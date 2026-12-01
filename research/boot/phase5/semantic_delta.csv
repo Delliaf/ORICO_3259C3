@@ -1,0 +1,11 @@
+bank,w1_offset,observed_effect,grade,hardware_confirmation
+0,8D64,save five FA bytes FCD0..FCD4 and temporarily reconfigure,A,no
+0,A009,restore five FA bytes and reselect pad via A06B,A,no
+0,A06B,SFR E6 selects 0C/0E pad and updates EC88/89,A,no
+0,9F72,initialize LED runtime table directly,A,no
+0,A480,conditional FA0D 08/18 and F19F acknowledge,A,no
+1,14C3,FA00+2*F787 receives 0A,A,no
+1,2450,F011/F111 determine adjacent FA pair writes,A,no
+1,17FF,GPIO sample gates copy-start labeled path,A,no
+1,1C14,copy-complete label reference and state change,B,no
+1,1D0E,copy-resume label reference and state change,B,no
