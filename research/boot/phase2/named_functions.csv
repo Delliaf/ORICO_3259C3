@@ -1,0 +1,27 @@
+block,offset,proposed_name,confidence,evidence
+W1 b0,A1B8,reset_register_init,A,reset LJMP and MOVX writes
+W1 b1,22B2,reset_register_init,A,reset LJMP and MOVX writes
+W1 b0,6E58,vector03_handler,A,vector and RETI
+W1 b0,9012,vector13_handler,A,vector and RETI
+W1 b1,230F,vector03_handler,A,vector and RETI
+W1 b1,1CBF,vector13_handler,A,vector and RETI
+W1 b0,A6A2,dispatch_fc02_mode,A,three modes
+W1 b1,2282,dispatch_fc02_mode,A,three modes
+W1 b0,A5D4,init_callback_list,B,self links E7D9
+W1 b1,2475,init_callback_list,B,self links D25B
+W1 b0,93C3,dispatch_next_callback,B,indirect jump descriptor
+W1 b1,1E0F,dispatch_next_callback,B,indirect jump descriptor
+W1 b0,97D7,link_callback_node,B,next prev fields
+W1 b0,AD44,dispatch_iram3f40,A,read pointer and jump
+W1 b0,AC0F,check_f69d_and_set_callback,A,F69D check and A0FB pointer
+W1 b0,A0FB,conditional_f3_block_write,A,exact local MOVX path; caller candidate
+W1 b0,95A5,conditional_f1_block_write,A,exact local MOVX path; caller not proven
+W1 b0,598F,restore_ea_set_f69d,A,EA and F69D writes
+W1 b0,7CB5,consume_inline_dword,A,popped return pointer and 4 MOVC reads
+W1 b0,7CE6,inline_switch8,B,record parser; raw call candidates
+W1 b0,A7CA,configure_timer_serial_sfr,B,SFR writes not physical semantics
+MFG 4021,3F37,mfg_reset_prefix,A,origin +200 and reset target
+DLL,10016680,parse_56x_standby_timer,A,named API call and response parse
+DLL,1000FFA0,process_56x_config_candidate,B,4KiB buffer
+DLL,10011640,56x_programming_path,B,called from named update APIs
+DLL,10002CA0,load_mfg_resource,A,resource API and copy
