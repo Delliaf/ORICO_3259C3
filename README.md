@@ -1,0 +1,22 @@
+# ORICO 3259C3 — NAS Edition / Firmware Research
+
+Обратное проектирование оригинальной прошивки JMicron project 0565, версия 105.1.0.7, USB 152D:0561. Цель: надёжное хранение данных, корректная идентификация HDD/SSD, сохранение UASP и двух независимых LUN.
+
+**Статус: исследование. Не прошивать.** Ни один модифицированный образ не утверждён для установки. Не использовать диски с личными данными для испытаний.
+
+## Навигация
+
+- [AGENTS.md](AGENTS.md) — обязательные правила для всех агентов.
+- [STATUS.md](STATUS.md) — состояние работ, блокеры, следующие шаги.
+- [ROADMAP.md](ROADMAP.md) — независимые направления и критерии завершения.
+- [CHANGELOG.md](CHANGELOG.md) — история изменений проекта.
+- [docs/findings/INDEX.md](docs/findings/INDEX.md) — реестр находок по постоянным ID.
+- [docs/audit/REPORT_RU.md](docs/audit/REPORT_RU.md) — исходный технический аудит 0.1.
+- [docs/architecture.md](docs/architecture.md) — карта адресов и соглашения.
+- [docs/workflow.md](docs/workflow.md) — параллельная работа и передачи задач.
+- [docs/validation.md](docs/validation.md) — тестирование и критерии допуска.
+- [firmware/baseline.json](firmware/baseline.json) — эталонный SHA-256 и параметры.
+- [tools/README.md](tools/README.md) — воспроизведение анализа.
+- [GitHub Issues](https://github.com/Delliaf/ORICO_3259C3/issues) — рабочая очередь.
+
+Документация на русском; стабильные идентификаторы, код и имена файлов — ASCII. Репозиторий является единственным источником актуального состояния. Исходные образы и личные логи хранятся локально вне Git.
