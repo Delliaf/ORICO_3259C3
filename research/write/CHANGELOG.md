@@ -1,0 +1,3 @@
+# W04 changes (task-local)
+
+2026-12-01: F05 correction to original audit gate polarity; tested status and callback selection. F04 mapped mode-page dispatch, WCE template and state copies. F06 identified bounded FUA candidate flag. Added reproducible 1044-case synthetic probe. No hardware validation or modified image. See 2026-12-01-write-trace.md and handoff. Coordinator may integrate this note into global CHANGELOG after review.
