@@ -12,3 +12,10 @@
 - Hardware recovery, boot selection, end-to-end write completion and durability remain unverified.
 
 Use dated entries with ID, change, test evidence, limitations and PR link. Do not relabel an untested build as release.
+
+### Repository tooling and task queue — 2026-12-01
+- Imported original audit.py and test_fragments.py (Git blob hashes match archived scripts), baseline summary, CRC and fragment-test outputs.
+- Added baseline hash verifier, synthetic decoder/VM smoke tests and offline GitHub Actions workflow.
+- Created W01–W08 issues; linked in ROADMAP and STATUS. No active workers assigned.
+- Original audit and fragment tests rerun locally, PASS. New CI result pending verification.
+- No production image, flash operation or hardware test.
