@@ -30,7 +30,9 @@ public class SharedRegionDecompile extends GhidraScript {
     }
     public void run()throws Exception{
         need(currentProgram.getLanguageID().toString().equals("8051:BE:16:JMS56x-W2-alu-experimental"),"W2 profile required");
-        String[] args=getScriptArgs();need(args.length==3,"plan, expected SHA256, new output required");
+        String[] args=getScriptArgs();need(args.length==3||args.length==4,"plan, expected SHA256, new output, optional timeout seconds");
+        int timeout=args.length==4?Integer.parseInt(args[3]):15;
+        need(timeout>=15&&timeout<=120,"timeout range");
         Path plan=Path.of(args[0]);need(sha(Files.readAllBytes(plan)).equals(args[1]),"plan identity");
         List<String> rows=Files.readAllLines(plan);String[] h=rows.get(0).split("\t");
         need(h.length==4&&h[0].equals("H")&&h[3].matches("[0-9a-f]{64}"),"header");
@@ -104,7 +106,7 @@ public class SharedRegionDecompile extends GhidraScript {
                         memory.write(String.format("%04X\t%04X\t%s\t%s\t%d\n",b.entry,pc,op.getMnemonic(),sp.getName(),width));memRows++;
                     }
                 }
-                DecompileResults d=dec.decompileFunction(f,15,monitor);
+                DecompileResults d=dec.decompileFunction(f,timeout,monitor);
                 if(d.decompileCompleted()&&d.getDecompiledFunction()!=null){
                     String c=d.getDecompiledFunction().getC();
                     need(!c.isBlank(),"empty C");
