@@ -30,3 +30,6 @@ Before each bounded checkpoint read the current main [WORKSTREAMS.md](WORKSTREAM
 
 ## Resume without interruption (#17)
 At the next normal task checkpoint, read the current default-branch AGENTS.md and WORKSTREAMS.md through GitHub (not just the older checkout). Continue the exact existing task and branch; no new claim, reset, forced rebase, or task switch is required solely for this update. The pinned manifest is for reproducibility; the live PR listing and existing CI job summaries expose newer heads. Consume newer evidence only after reading its handoff. Do not copy raw user instructions or private artifacts into GitHub.
+
+## Existing third-party reference intake (#26)
+At the next normal checkpoint consult [ARTIFACTS.md](ARTIFACTS.md) for the owner's separately archived donor/tool files. Do not merge the resource branch, commit binaries in development branches, mirror vendor material, or weaken CI protections. Pin the resource commit and verify SHA-256 before offline inspection. No private originals, diagnostics or prompts may be uploaded. No change to active tasks or hardware approval.

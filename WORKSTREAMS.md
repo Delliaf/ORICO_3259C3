@@ -30,3 +30,6 @@ The table above remains a reproducible snapshot. [Current open PRs](https://gith
 
 ### CloudShell2 donor intake completed
 [Report](docs/references/cloudshell2-donor-intake-2026-12-02.md) / [JSON](docs/references/cloudshell2-donor-intake-2026-12-02.json), #26. Nine archives extracted, 8 unique images, 16 decoded W1 checksum/roundtrip passes. .2→.3 W2 payload identical, .3→.4 W1 identical; RAID manager unstripped ARM symbols and timer units documented. Owner-local inputs, no vendor binaries in Git. Consult at next normal checkpoint; no task reassignment.
+
+### Owner-uploaded reference files indexed
+See [ARTIFACTS.md](ARTIFACTS.md) and the [pinned resource catalog](https://github.com/Delliaf/ORICO_3259C3/tree/1c3b91a1f4e70e2ae8020f0b9eb01882ca414166/resources) for the ten already-uploaded files (5 donor archives, 4 tool archives, 1 guide). No binaries added to main. Continue existing task on existing branch; verify downloaded inputs, do not merge archive branch.
