@@ -39,6 +39,9 @@ public class ExportFlowPcode extends GhidraScript {
                     if(f[0].equals("C"))targets.add(end);
                     else {targets.add(Integer.parseInt(f[6]));for(String t:f[7].split(","))targets.add(Integer.parseInt(t.split(":")[1]));}
                     special.put(p,targets);
+                }else if(f[0].equals("D")){
+                    // Candidate callbacks are possible entries, not resolved flow.
+                    for(String t:f[5].split(","))runRoot(Integer.parseInt(t),roots,size,data);
                 }
             }
             for(int p:new int[]{0,3,0x13,0x3b,0x43,0xcf3e,0x59f7,0x5a10,0xab00,0xab1c,0xa22a,0xd954,0xdede,0xd6ef,0xd8b3,0xdcd9,0xdce4,0xdcef})if(valid(p,size,data))roots.add(p);
