@@ -1,0 +1,19 @@
+#ifndef ORICO_EMU_CPU_H
+#define ORICO_EMU_CPU_H
+#include "w1_cpu.h"
+/* Instruction-level flat CPU only. No timing, IRQ controller or physical map.
+ * The caller owns immutable CODE and bus context for the lifetime of the CPU.
+ * Bus callbacks return zero on success, otherwise must have no side effects. */
+enum emu_reason { EMU_OK, EMU_CODE, EMU_SFR, EMU_XDATA, EMU_PAGE,
+                  EMU_RESERVED, EMU_RETI, EMU_DIVZERO, EMU_BAD_ARGUMENT };
+enum emu_space { EMU_NONE, EMU_CODE_SPACE, EMU_SFR_SPACE, EMU_XDATA_SPACE };
+struct emu_fault {
+    enum emu_reason reason;
+    enum emu_space space;
+    uint16_t pc, address;
+    uint8_t opcode, opcode_valid, write;
+};
+void emu_init(w1_cpu *s, const uint8_t *code, size_t size);
+/* Returns EMU_OK or a trap, leaves CPU unchanged on trap. */
+enum emu_reason emu_step(w1_cpu *s, struct emu_fault *fault);
+#endif
