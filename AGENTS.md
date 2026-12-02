@@ -33,3 +33,6 @@ At the next normal task checkpoint, read the current default-branch AGENTS.md an
 
 ## Existing third-party reference intake (#26)
 At the next normal checkpoint consult [ARTIFACTS.md](ARTIFACTS.md) for the owner's separately archived donor/tool files. Do not merge the resource branch, commit binaries in development branches, mirror vendor material, or weaken CI protections. Pin the resource commit and verify SHA-256 before offline inspection. No private originals, diagnostics or prompts may be uploaded. No change to active tasks or hardware approval.
+
+### Latest archive pin (#26)
+See latest section of ARTIFACTS.md for updated archive index; the owner explicitly retained one already-uploaded backup in the separate archive branch. Do not copy it to other branches, public CI, issues or external mirrors. No general exception to private-input rules. Current archive branch must never be merged into development.

@@ -36,3 +36,6 @@ See [ARTIFACTS.md](ARTIFACTS.md) and the [pinned resource catalog](https://githu
 
 ### Additional third-party resources
 [Current reference index](https://github.com/Delliaf/ORICO_3259C3/blob/0fee057ac53a29c0090541420cd42c833ea8a8c0/resources/INDEX.md), [acquisition gaps](https://github.com/Delliaf/ORICO_3259C3/blob/0fee057ac53a29c0090541420cd42c833ea8a8c0/resources/MISSING.md), [checksums](https://github.com/Delliaf/ORICO_3259C3/blob/0fee057ac53a29c0090541420cd42c833ea8a8c0/resources/SHA256SUMS.txt), pinned at `0fee057ac53a29c0090541420cd42c833ea8a8c0`. 17 cataloged files, seven additional tools/collections. Consult at next normal checkpoint. No task reassignment, no active branch changes, no binary merge into main.
+
+### Latest resource catalog
+[Archive pin](https://github.com/Delliaf/ORICO_3259C3/tree/4f7968dba41f0f5d5c6bb81b4db498b7a557cb88/resources); 26 inputs organized; new JMS561U updater, MPTool releases, reader and product briefs indexed. Use existing research checkpoints, compare member hashes to avoid duplicate work. QFN64 JMS561 versus QFN76 JMS561U is a documentation lead for physical chip identification; not target identity proof. No active branch modifications.
