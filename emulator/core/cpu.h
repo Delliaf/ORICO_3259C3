@@ -38,4 +38,8 @@ enum emu_reason emu_step_mapped_readback(w1_cpu *s,struct emu_fault *fault,enum 
  * These are laboratory fixtures, not a physical selector or busy model. */
 enum emu_reason emu_step_mapped_queue(w1_cpu *s,struct emu_fault *fault,enum emu_profile profile,
                                 unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback,unsigned service_queue);
+/* Explicit service dispatch profile: context bytes 96/9A/9B become ordinary
+ * latches, not physical bank selection. Queue profile remains read-only. */
+enum emu_reason emu_step_mapped_dispatch(w1_cpu *s,struct emu_fault *fault,enum emu_profile profile,
+                                unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback,unsigned service_queue,unsigned service_dispatch);
 #endif

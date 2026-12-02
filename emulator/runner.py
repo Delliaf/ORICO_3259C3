@@ -31,11 +31,12 @@ class Snapshot:
     taskfile_latch: int | None = None
     service_readback: int | None = None
     service_queue: bool = False
+    service_dispatch: bool = False
 
 
 class CpuSession:
     """Native instruction engine with opaque C ABI, no peripheral defaults."""
-    def __init__(self, code, pc=0, library=None, *, profile='flat', bus=None, irq=None, ie_map=None, taskfile_latch=None, service_readback=None, service_queue=False):
+    def __init__(self, code, pc=0, library=None, *, profile='flat', bus=None, irq=None, ie_map=None, taskfile_latch=None, service_readback=None, service_queue=False, service_dispatch=False):
         self.irq = irq
         # None = strict legacy; () = opt-in IE latch with no interrupt sources.
         if ie_map is not None:
@@ -55,6 +56,9 @@ class CpuSession:
         if type(service_queue) is not bool or (service_queue and (profile!='flat' or ie_map is None)):
             raise ValueError('service queue requires explicit flat IE profile')
         self.service_queue=service_queue
+        if type(service_dispatch) is not bool or (service_dispatch and not service_queue):
+            raise ValueError('dispatch requires explicit service queue profile')
+        self.service_dispatch=service_dispatch
         self.handle = None
         kinds = None
         if isinstance(code, CodeMap):
@@ -74,7 +78,7 @@ class CpuSession:
         lib = self.lib = C.CDLL(str(library or BUILD/LIBNAME))
         lib.emu_session_abi.argtypes = []
         lib.emu_session_abi.restype = C.c_uint
-        if lib.emu_session_abi() != 9:
+        if lib.emu_session_abi() != 10:
             raise ValueError('unsupported CPU library ABI')
         lib.emu_session_create.argtypes = [C.POINTER(C.c_uint8), C.c_size_t, C.c_uint16, C.POINTER(C.c_uint8)]
         lib.emu_session_create.restype = C.c_void_p
@@ -98,6 +102,8 @@ class CpuSession:
         lib.emu_session_readback.restype = None
         lib.emu_session_service_queue.argtypes = [C.c_void_p, C.c_uint]
         lib.emu_session_service_queue.restype = None
+        lib.emu_session_service_dispatch.argtypes = [C.c_void_p, C.c_uint]
+        lib.emu_session_service_dispatch.restype = None
         lib.emu_session_bus.argtypes = [C.c_void_p, READ, WRITE]
         lib.emu_session_bus.restype = None
         lib.emu_session_restore.argtypes = [C.c_void_p, C.c_uint16, C.POINTER(C.c_uint8), C.POINTER(C.c_uint8)]
@@ -114,6 +120,7 @@ class CpuSession:
         lib.emu_session_taskfile_latch(self.handle, taskfile_latch or 0)
         lib.emu_session_readback(self.handle, service_readback or 0)
         lib.emu_session_service_queue(self.handle, service_queue)
+        lib.emu_session_service_dispatch(self.handle, service_dispatch)
         if bus is not None:
             def read(_, address, out):
                 try:
@@ -161,7 +168,7 @@ class CpuSession:
         s = self.state()
         return Snapshot(self.code_sha256, self.profile, s['pc'], s['iram'], s['sfr'],
                         self.bus.snapshot() if self.bus is not None else None,
-                        self.irq.snapshot() if self.irq is not None else None,self.ie_map,self.taskfile_latch,self.service_readback,self.service_queue)
+                        self.irq.snapshot() if self.irq is not None else None,self.ie_map,self.taskfile_latch,self.service_readback,self.service_queue,self.service_dispatch)
 
     def restore(self, snapshot):
         self._active()
@@ -172,6 +179,8 @@ class CpuSession:
             type(snapshot.sfr) is not bytes or len(snapshot.sfr) != 128 or
             (self.profile != 'flat' and snapshot.sfr[6] > 1)):
             raise ValueError('invalid CPU snapshot')
+        if snapshot.service_dispatch!=self.service_dispatch:
+            raise ValueError('service dispatch profile mismatch')
         if snapshot.service_queue!=self.service_queue:
             raise ValueError('service queue profile mismatch')
         if snapshot.service_readback!=self.service_readback:
