@@ -62,3 +62,7 @@ See [ORIGINAL_PHASE20_A.md](ORIGINAL_PHASE20_A.md) / [ORIGINAL_PHASE20_B.md](ORI
 
 ## Bounded original helper ABI and decompiler export
 [BOUNDED_ABI.md](BOUNDED_ABI.md) documents new separate `8051:BE:16:JMS56x-W2-b0-analysis` language and per-helper compiler conventions. Use `install_b0_analysis.py` after isolated setup; `test_bounded_abi.sh` verifies original W2 helper contracts with dynamic ALU and bounded bank0 profiles and exports local C, CFG, storage and raw/high memory access TSV. Only four verified bank0 helper bodies; not a whole-firmware analysis or universal ABI. Owner-local original and outputs must never be published. Dynamic ALU remains execution reference; use memory.tsv rather than assuming ordinary C pointers preserve address spaces.
+
+
+## Original W2 P-code context propagation
+[CONTEXT_FLOW.md](CONTEXT_FLOW.md) documents headless candidate CFG extraction, strict known-bit propagation and explicit conditional DPS/PSW context analysis. Run test_context_flow.sh with verified owner-local original and pinned E0/Phase20 data. Exported call-context and memory-site tables can be imported as conditional Ghidra comments using flow_annotation_plan.py / AnnotateFlowSites.java. These do not assert physical MMIO or universal ABI. Keep original images, generated TSVs and annotated Ghidra projects private. No full call-return summaries or complete indirect graph yet.
