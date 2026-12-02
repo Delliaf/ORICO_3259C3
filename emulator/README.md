@@ -56,6 +56,10 @@ See [E2b-RESET](docs/E2B_RESET.md) for configurable synthetic reset and optional
 
 [Persistent virtual media and abstract ATA](docs/E3B_FILE_ATA.md): dedicated SQLite sparse overlay, transactional FUA/FLUSH/TRIM, restart/reopen and independent explicit ATA ports. No physical SATA link or firmware MMIO transport yet. SMART is synthetic and makes no health claim.
 
+## E3c: timed dual-port queues and DMA buffers
+
+[Deterministic command scheduling and DMA](docs/E3C_QUEUES_DMA.md): abstract NCQ tags, independent ports, overlap and FLUSH barriers, explicit timeout/abort/reset/link events, bounded scatter/gather buffers, and in-memory queue snapshots. No SATA FIS/MMIO, actual DMA registers or IRQ linkage. The report includes a runnable synthetic example and a bounded analogue of the PR11 timeout incident.
+
 ## Design and milestones
 
 | Stage | Acceptance | Status |
@@ -63,7 +67,7 @@ See [E2b-RESET](docs/E2B_RESET.md) for configurable synthetic reset and optional
 | E0 | SHA, both banks, 10 outer CRCs, two inner checksums, read-only synthetic tests | implemented; original input NOT RUN |
 | E1 | Runtime byte fetch, standard ISA, explicit traps, independent CPU tests | implemented flat probe; incomplete extensions/semantic validation |
 | E2 | CODE/IRAM/SFR/XDATA routing, dual DPTR, reset, IRQ and ROM boundaries | partial: explicit bus, experimental dual DPTR/IRQ, sparse CODE/ROM traps, replay; synthetic reset; physical map, timings and ROM open |
-| E3 | Deterministic clock, virtual ATA disks with image/snapshot/cache/fault semantics | partial: persistent sparse overlay and abstract ATA; timed queues/NCQ/DMA open |
+| E3 | Deterministic clock, virtual ATA disks with image/snapshot/cache/fault semantics | partial: persistent media, abstract ATA, timed NCQ queue and DMA buffer model; physical transport open |
 | E4 | Evidence-linked controller DMA, USB BOT/UAS and independent port events | open |
 | E5 | Boot and all 18 scenario outcomes; differential regression original vs modified | open |
 

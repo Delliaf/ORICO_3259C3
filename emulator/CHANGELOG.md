@@ -17,3 +17,5 @@
 2026-12-02 — E2c: explicit opt-in MOVX page A0/96 hypotheses, ABI v5; 8192 Ghidra P-code/native comparisons and 264 uCsim PASS, strict defaults unchanged. Source 383d3cfff43c8f5fdcb28ff05c1b861c8a0b5c7a. See docs/E2C_PAGE.md; handoff #20. No silicon evidence.
 
 2026-12-02 — E3b: SQLite persistent sparse overlay, transactional FUA/FLUSH/TRIM, reopen/crash and failure tests; abstract dual-port ATA commands, IDENTIFY and synthetic SMART. Source d5570c2cbee558dcf09fc3e77fd6e19adaea46ea. ATL 56/56 Python, 567644 C, 264 uCsim PASS; targeted storage/ATA 18/18. See docs/E3B_FILE_ATA.md. No firmware-driven transport/hardware validation.
+
+2026-12-02 — E3c: deterministic dual-port timed queues, abstract NCQ tags and barriers, explicit hang/timeout/abort/reset/link events, queue replay and bounded scatter/gather DMA. Source e5a453714014d2452f3562dcd3dd71389a60ba18. ATL 71/71 Python, 567644 C, 264 uCsim PASS; targeted queue/DMA 15/15. S18 synthetic timeout/reset analogue, not firmware causation. See docs/E3C_QUEUES_DMA.md. No physical FIS/MMIO/USB or original SPI execution.

@@ -31,3 +31,17 @@ All scenarios require deterministic event order and explicit model provenance. E
 - [PR14 W01](https://github.com/Delliaf/ORICO_3259C3/pull/14): Window1 reset/phase6 vector evidence, phase7 queue context records, phase9 transport gates, phase10/11 SRST/FC02/FCD8 boundaries; no physical DMA/IRQ/rail proof.
 
 Differential tests must classify differences as explicitly allowed by a versioned expectation, unexpected, or indeterminate because a model trapped. Equal synthetic traces do not establish device equivalence.
+
+### E3c model-level checkpoint (2026-12-02)
+
+See [E3c report](E3C_QUEUES_DMA.md). **All 18 full firmware-driven acceptance scenarios remain NOT RUN.** The following are synthetic partial checks only, not status upgrades for F01–F08:
+
+| Scenario | Executed model-level checks | Remaining boundary |
+|---|---|---|
+| S02–S05 | Independent media/IDENTIFY, RPM/TRIM separation, ATA transfers, persistence and explicit failures | Firmware LUN mapping / transport |
+| S06–S09 | 64 tags, parallel disjoint commands, overlapping order, overflow, deadlines and hang | Real SATA queues / timing |
+| S10–S13 | Abstract disconnect/reconnect, suspend, port/global reset and abort | USB/link/rail and actual firmware IRQ |
+| S14–S16 | Volatile/durable overlays, abrupt process reopen, sector oracle, DMA bounds and port isolation | Physical power interruption and end-to-end firmware |
+| S18 | Same synthetic initial state: independent timeout versus explicitly injected global reset; distinct completion results and data outcome | Actual LUN routing, USB removal/rearrival, root cause |
+
+S01 and S17 remain open for actual boot and standby policy. No real SPI or hardware run.
