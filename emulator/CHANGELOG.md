@@ -3,3 +3,5 @@
 2026-12-02 — E0: SHA/CRC, two-bank Window1 codec intake and immutable Window2 views. Source checkpoint a254c9fa9430ade6d9fa3716029f74502a7e7f27; docs checkpoint c85ab06f92edf518d2054cbefbd01b5e909aa201. 9/9 Python tests PASS. Original image NOT RUN.
 
 2026-12-02 — E1: exact Phase14 helper header, runtime native 8051 decoder, strict faults, opaque ABI, Python probe/CLI, one-command native build, 8 C groups (567640 step/trap checks) and 13/13 Python tests PASS. Sanitized C rerun PASS. Source/test checkpoint 7687ba151a844511125be79b7a862fb3de1e4a64. No physical validation. All work scoped to emulator/. See docs/E0.md, docs/E1.md, docs/scenarios.md. Next E2; no merge or release.
+
+2026-12-02 — E2a: explicit XDATA policies/events/trace, experimental fixed-pair dual DPTR profile, ABI v2 callbacks and CPU+bus in-memory snapshot/replay. Source checkpoint 86700f5c139ec2dd489e1814e0f81dd9d6d1c272. 19/19 Python tests + 567640 C checks PASS locally; legacy C sanitizer rerun PASS; ATL Python 3.12.14 BusTests 3/3 PASS. Original SPI not available; physical validation and E2b IRQ/ROM remain open. See docs/E2A.md.
