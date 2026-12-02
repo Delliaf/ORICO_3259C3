@@ -34,11 +34,11 @@ def generate(base):
     for i in range(8):
         oldsem=f"slot:1 = (PSW & 0x18) + {i}; export *[INTMEM]:1 slot;"
         if s.count(oldsem)!=(2 if i<2 else 1):raise ValueError("bank constructor count")
-        s=s.replace(oldsem,f"export *[INTMEM]:1 {i};")
+        s=s.replace(f'BankRn: "R{i}" is rnidx={i} {{ {oldsem} }}',f'BankRn: "R{i}" is rnidx={i} {{ export *[INTMEM]:1 rnidx; }}')
+        if i<2:
+            s=install.replace_once(s,f'RiX: "@R{i}" is riidx={i} {{ {oldsem} }}',f'RiX: "@R{i}" is riidx={i} {{ export *[INTMEM]:1 riidx; }}')
     for i in range(2):
         s=install.replace_once(s,f"slot:1 = (PSW & 0x18) + {i}; ptr:1 = *[INTMEM]:1 slot;",f"ptr:1 = *[INTMEM]:1 {i};")
-        # RiX is already replaced by the corresponding identical export above;
-        # there are two occurrences for R0/R1 so handle them in a separate pass.
     prefix="jms56x_w2_b0_analysis"
     variant="JMS56x-W2-b0-analysis"
     lang="8051:BE:16:"+variant
