@@ -51,3 +51,7 @@ See REPORT_DIAG6G.md, diag6g.py, RESULTS_DIAG6G.json, diagnostic_decode.py, test
 ## DIAG.6h — additional VPD83/B0 branches
 
 See REPORT_DIAG6H.md, diag6h.py, RESULTS_DIAG6H.json. 1760 original-fragment cases PASS twice; exact blobs verified. B0 per-context branch all256 exponent bytes in four synthetic contexts, VPD83 optional NAA descriptor (56/68-byte response), configured/generated serial and alternate 3459 formatting. Initial wider Cartesian run timed out; not counted. Remaining string-space modifications and invalid contexts, ordinary B0 broader domain, USB management carrier, DF deep branches and address ownership still open. No hardware, patch, live whitelist, independent Ghidra/E4 replay or Windows EXE.
+
+## DIAG.6i — Flash backup path
+
+See REPORT_DIAG6I.md, diag6i.py, RESULTS_DIAG6I.json. 7940 original-fragment scenarios PASS twice, exact blobs verified. JM_AllFlashBackup host wrapper uses 32768-byte chunks via DF/10 FA (not READ BUFFER 3C); stock 0C69 state0->6->7 -> BF5B transfers 24-bit address/length metadata to SPI-like hardware, including 04/03 stream and 714C trigger. Two expected nonprogress cases in unbounded DEDE poll. Physical SPI bus/bytes and USB delivery NOT proven; zero-length and 4FF9 configuration mutation checked. No live whitelist, hardware, patch, independent E4/Ghidra replay. Next XDATA candidate evidence/address ownership, 3C separate branch, Flash info, other address spaces and management carrier.
