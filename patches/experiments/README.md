@@ -1,0 +1,16 @@
+# Report-only functional experiments
+
+Research only, **not approved for hardware**. No full SPI image is exported. Do not copy private inputs, reports, or temporary code views to Git.
+
+F01: evaluates the exact W02 branch+index hypothesis from PR #12 (f96adee94ecadf98b7c0583657082099d9b72eba); not a new semantic fix. The original, prior branch-only, and branch+index variants are compared on actual W2 instructions and explicit synthetic inputs. Only the VPD B1 rotation field path is changed. Other VPD pages and UNMAP gates are deliberately untouched.
+
+From repo root:
+```sh
+python3 patches/nas_build.py evaluate-f01 /owner-local/binaries_only.zip --emulator-root /path/to/pinned-emulator-checkout
+python3 patches/nas_build.py evaluate-f01 /owner-local/binaries_only.zip --emulator-root /path/to/pinned-emulator-checkout --module status_dispatch --module event_scan
+python3 -m unittest discover -s patches/experiments -p 'test_*.py' -v
+```
+
+The optional registered Native modules are individually requalified as before, then all edits packed once from the verified original. The actual packed W2 views are reexecuted. The command refuses output directories, arbitrary manifests and unknown/unqualified modules. The existing Original Reference, Classic and Native modes are unchanged. Classic remains a structural experiment builder, not permission to flash. This command reports a hypothesis, never a release or installation candidate.
+
+Toolchain and pinned emulator core: see [native README](../native/README.md). See [handoff](../../release/handoffs/2026-12-02-W08.4-f01.md) for matrix counts, provenance, limitations and evidence required to advance.

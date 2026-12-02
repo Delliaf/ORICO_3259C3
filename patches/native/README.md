@@ -25,3 +25,5 @@ Native module inventory:
 - always_on, drive_identity, trim_unmap, write_cache, flush_fua, queue_manager, port_recovery, reset_diagnostics: not registered, disabled. Existing streams own semantics.
 
 Both native modules use original allocated CODE spans, no additional static IRAM/XRAM or stack beyond original call/return. Neither is a bug fix. Interior entry/indirect branch and IRQ timing remain unresolved. Event scan changes DPTR setup from repeated literal loads to selected-DPTR increments under the experimental profile; no hardware claim. No release approval.
+
+Functional hypothesis experiments are separate from Native selection; see [report-only F01 evaluator](../experiments/README.md). No approved functional feature.

@@ -10,7 +10,7 @@ HERE=Path(__file__).resolve().parent
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode",choices=("original-reference","nas-classic","nas-native"))
+    p.add_argument("mode",choices=("original-reference","nas-classic","nas-native","evaluate-f01"))
     p.add_argument("baseline",type=Path)
     p.add_argument("--manifest",type=Path)
     p.add_argument("--emulator-root",type=Path)
@@ -18,7 +18,13 @@ def main():
     p.add_argument("--experimental-output-dir",type=Path)
     a=p.parse_args()
     args=[sys.executable]
-    if a.mode=="nas-native":
+    if a.mode=="evaluate-f01":
+        if a.manifest or a.experimental_output_dir or not a.emulator_root:
+            p.error("evaluate-f01 is report-only; --emulator-root required")
+        args += [str(HERE/"experiments/identity.py"),str(a.baseline),"--emulator-root",str(a.emulator_root)]
+        for name in a.module or []:
+            args += ["--module",name]
+    elif a.mode=="nas-native":
         if a.manifest or not a.emulator_root:
             p.error("native accepts only registered modules; --emulator-root required")
         args += [str(HERE/"native/multi.py"),str(a.baseline),"--emulator-root",str(a.emulator_root)]
