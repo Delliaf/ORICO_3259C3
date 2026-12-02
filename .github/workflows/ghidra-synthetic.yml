@@ -1,0 +1,65 @@
+name: Ghidra synthetic smoke
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/ghidra-synthetic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ghidra-synthetic-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  synthetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      W07_PIN: 86bf70e6019388d5a821d055bfa9963be3306ea6
+      JDK_SHA: 760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0
+      GHIDRA_SHA: 2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 86bf70e6019388d5a821d055bfa9963be3306ea6
+          persist-credentials: false
+      - name: Confirm source pin
+        run: test "$(git rev-parse HEAD)" = "$W07_PIN"
+      - name: Cache upstream archives only
+        uses: actions/cache@v4
+        with:
+          path: ~/orico-tool-downloads
+          key: orico-linux-x64-${{ env.JDK_SHA }}-${{ env.GHIDRA_SHA }}
+      - name: Restore and verify public toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$HOME/orico-tool-downloads"
+          T="$RUNNER_TEMP/orico-tools"
+          mkdir -p "$D" "$T/jdk" "$T/home"
+          if ! printf '%s  %s\n' "$JDK_SHA" "$D/jdk.tar.gz" | sha256sum -c -; then
+            curl -fsSL --retry 2 --max-time 300 'https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz' -o "$D/jdk.tar.gz"
+          fi
+          if ! printf '%s  %s\n' "$GHIDRA_SHA" "$D/ghidra.zip" | sha256sum -c -; then
+            curl -fsSL --retry 2 --max-time 300 'https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip' -o "$D/ghidra.zip"
+          fi
+          printf '%s  %s\n' "$JDK_SHA" "$D/jdk.tar.gz" | sha256sum -c -
+          printf '%s  %s\n' "$GHIDRA_SHA" "$D/ghidra.zip" | sha256sum -c -
+          tar -xzf "$D/jdk.tar.gz" --strip-components=1 -C "$T/jdk"
+          unzip -q "$D/ghidra.zip" -d "$T"
+          G="$T/ghidra_12.2_PUBLIC"
+          chmod +x "$G/support/analyzeHeadless" "$G/support/sleigh"
+          find "$G" -type f \( -name '*.sh' -o -name decompile -o -name sleigh -o -name demangler_gnu_v2_41 \) -exec chmod +x {} +
+          echo "JAVA_HOME=$T/jdk" >> "$GITHUB_ENV"
+          echo "$T/jdk/bin" >> "$GITHUB_PATH"
+          echo "JAVA_TOOL_OPTIONS=-Duser.home=$T/home" >> "$GITHUB_ENV"
+          echo "GHIDRA_HOME=$G" >> "$GITHUB_ENV"
+      - name: Synthetic Ghidra and stock 8051
+        run: |
+          java -version
+          sh tools/ghidra-jms56x/test.sh "$GHIDRA_HOME"
+      - name: Synthetic CODE-domain tests
+        run: python3 tools/ghidra-jms56x/test_code_data_audit.py
+      - name: Scope of evidence
+        if: always()
+        run: |
+          echo "W07 pin: $W07_PIN. Synthetic only; pinned original evidence, real-image Ghidra graph/replay, hardware and firmware qualification NOT RUN." >> "$GITHUB_STEP_SUMMARY"
