@@ -109,7 +109,7 @@ def analyze(code,ev):
     require((len(copies),len(switches),sum(len(s["cases"]) for s in switches),len(callbacks),sum(writers.values()))==(17,4,47,9,388),"unexpected Phase20 counts")
     movc=[]
     for row in ev["movc_origins.csv"]:
-        if row["context"]!="W2": continue
+        if row["context"]!="W2both": continue
         p=num(row["cpu"])
         require(at(p,1)[0] in (0x83,0x93),"MOVC opcode mismatch")
         movc.append({"address":p,"class":row["origin_class"],"evidence":row["conditional_evidence"]})
