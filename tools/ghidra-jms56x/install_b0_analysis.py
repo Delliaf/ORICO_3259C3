@@ -39,7 +39,7 @@ def generate(base):
         if i<2:
             s=install.replace_once(s,f'RiX: "@R{i}" is riidx={i} {{ {oldsem} }}',f'RiX: "@R{i}" is riidx={i} {{ export JM_R{i}; }}')
     for i in range(2):
-        s=install.replace_once(s,f"slot:1 = (PSW & 0x18) + {i}; ptr:1 = *[INTMEM]:1 slot;",f"ptr:1 = *[INTMEM]:1 {i};")
+        s=install.replace_once(s,f"slot:1 = (PSW & 0x18) + {i}; ptr:1 = *[INTMEM]:1 slot;",f"ptr:1 = JM_R{i};")
     prefix="jms56x_w2_b0_analysis"
     variant="JMS56x-W2-b0-analysis"
     lang="8051:BE:16:"+variant
