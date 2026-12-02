@@ -18,3 +18,6 @@ Source snapshot: 7 research PRs, 277 changed paths, no duplicate paths or deleti
 
 ## Live updates
 The table above remains a reproducible snapshot. [Current open PRs](https://github.com/Delliaf/ORICO_3259C3/pulls) and [offline CI job summaries](https://github.com/Delliaf/ORICO_3259C3/actions/workflows/offline.yml) show live heads; the existing workflow generates a comparison against pins. For an on-demand read-only report run `python coordination/live.py`. Do not replace pins or interrupt a current task just because a head advanced.
+
+## External research reference (2026-12-02)
+[Issue #22](https://github.com/Delliaf/ORICO_3259C3/issues/22): [iXBT review](docs/references/ixbt-2026-12-02.md) and [machine-readable leads](docs/references/ixbt-2026-12-02.json). JMS561U/0565 recovery report, clone-mode tool leads, configuration preservation, identity/TRIM and fault scenarios. External anecdotal evidence only, not a new task assignment or proof of target hardware. Read relevant sections at next normal checkpoint; existing branch scope unchanged.
