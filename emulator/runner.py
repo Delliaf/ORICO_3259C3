@@ -14,7 +14,7 @@ from .tools.build import BUILD, LIBNAME
 REASONS = ('ok', 'unmapped-code', 'unmodeled-sfr', 'unmodeled-xdata', 'unknown-movx-page',
            'reserved-opcode', 'unmodeled-reti', 'divide-by-zero', 'bad-argument', 'unknown-mask-rom')
 SPACES = ('none', 'code', 'sfr', 'xdata')
-PROFILES = ('flat', 'dual-dptr-experimental')
+PROFILES = ('flat', 'dual-dptr-experimental', 'page-a0-hypothesis', 'page-96-hypothesis')
 READ = C.CFUNCTYPE(C.c_int, C.c_void_p, C.c_uint16, C.POINTER(C.c_uint8))
 WRITE = C.CFUNCTYPE(C.c_int, C.c_void_p, C.c_uint16, C.c_uint8)
 
@@ -52,7 +52,7 @@ class CpuSession:
         lib = self.lib = C.CDLL(str(library or BUILD/LIBNAME))
         lib.emu_session_abi.argtypes = []
         lib.emu_session_abi.restype = C.c_uint
-        if lib.emu_session_abi() != 4:
+        if lib.emu_session_abi() != 5:
             raise ValueError('unsupported CPU library ABI')
         lib.emu_session_create.argtypes = [C.POINTER(C.c_uint8), C.c_size_t, C.c_uint16, C.POINTER(C.c_uint8)]
         lib.emu_session_create.restype = C.c_void_p

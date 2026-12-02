@@ -6,7 +6,7 @@
  * Bus callbacks return zero on success, otherwise must have no side effects. */
 enum emu_reason { EMU_OK, EMU_CODE, EMU_SFR, EMU_XDATA, EMU_PAGE,
                   EMU_RESERVED, EMU_RETI, EMU_DIVZERO, EMU_BAD_ARGUMENT, EMU_MASK_ROM };
-enum emu_profile { EMU_FLAT, EMU_DUAL_DPTR_EXPERIMENTAL };
+enum emu_profile { EMU_FLAT, EMU_DUAL_DPTR_EXPERIMENTAL, EMU_PAGE_A0_HYPOTHESIS, EMU_PAGE_96_HYPOTHESIS };
 enum emu_space { EMU_NONE, EMU_CODE_SPACE, EMU_SFR_SPACE, EMU_XDATA_SPACE };
 struct emu_fault {
     enum emu_reason reason;

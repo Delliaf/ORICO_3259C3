@@ -8,7 +8,7 @@
 #define API __attribute__((visibility("default")))
 #endif
 struct session { w1_cpu cpu; enum emu_profile profile; uint8_t map[65536]; uint8_t code[]; };
-API unsigned emu_session_abi(void) { return 4; }
+API unsigned emu_session_abi(void) { return 5; }
 API void *emu_session_create(const uint8_t *code,size_t size,uint16_t pc,const uint8_t *map) {
     if (!code || !size || size>65536) return NULL;
     if (map && size!=65536) return NULL;
@@ -43,7 +43,7 @@ API void emu_session_state(void *handle,uint8_t *iram,uint8_t *sfr) {
 
 API int emu_session_profile(void *handle,unsigned profile) {
     struct session *s=handle;
-    if (profile>1 || (profile==1 && direct_get(&s->cpu,0x86)>1)) return -1;
+    if (profile>3 || (profile!=0 && direct_get(&s->cpu,0x86)>1)) return -1;
     s->profile=(enum emu_profile)profile; return 0;
 }
 API void emu_session_bus(void *handle,w1_xread_fn rd,w1_xwrite_fn wr) {
@@ -51,6 +51,6 @@ API void emu_session_bus(void *handle,w1_xread_fn rd,w1_xwrite_fn wr) {
 }
 API int emu_session_restore(void *handle,uint16_t pc,const uint8_t *iram,const uint8_t *sfr) {
     struct session *s=handle;
-    if (!iram || !sfr || (s->profile==EMU_DUAL_DPTR_EXPERIMENTAL && sfr[6]>1)) return -1;
+    if (!iram || !sfr || (s->profile!=EMU_FLAT && sfr[6]>1)) return -1;
     memcpy(s->cpu.iram,iram,256); memcpy(s->cpu.sfr,sfr,128); s->cpu.pc=pc; return 0;
 }

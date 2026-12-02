@@ -13,8 +13,12 @@ static uint8_t code(struct step *t, uint16_t a) {
     return t->s.code[a];
 }
 static uint8_t next(struct step *t) { uint16_t p=t->s.pc++; return code(t,p); }
+/* Candidate page source only in explicitly selected experimental profile. */
+static unsigned page_sfr(enum emu_profile profile) {
+    return profile==EMU_PAGE_A0_HYPOTHESIS?0xa0u:profile==EMU_PAGE_96_HYPOTHESIS?0x96u:0u;
+}
 static unsigned core_direct(const struct step *t,unsigned a) {
-    return (t->profile==EMU_DUAL_DPTR_EXPERIMENTAL && a>=0x84 && a<=0x86) || a<128 || a==0x81 || a==0x82 || a==0x83 || a==0xd0 || a==0xe0 || a==0xf0;
+    return (t->profile!=EMU_FLAT && a>=0x84 && a<=0x86) || (page_sfr(t->profile)!=0 && a==page_sfr(t->profile)) || a<128 || a==0x81 || a==0x82 || a==0x83 || a==0xd0 || a==0xe0 || a==0xf0;
 }
 static uint8_t rd(struct step *t,unsigned a) {
     if (!core_direct(t,a)) { fail(t,EMU_SFR,EMU_SFR_SPACE,a,0); return 0; }
@@ -33,7 +37,7 @@ static void bwr(struct step *t,unsigned b,unsigned v) {
 }
 /* Phase15 w2_cpu.h: fixed pair hypothesis, NOT a silicon specification. */
 static unsigned dp_base(const struct step *t) {
-    return 0x82u+(t->profile==EMU_DUAL_DPTR_EXPERIMENTAL?2u*direct_get(&t->s,0x86):0u);
+    return 0x82u+(t->profile!=EMU_FLAT?2u*direct_get(&t->s,0x86):0u);
 }
 static uint16_t selected_dp(const struct step *t) {
     unsigned a=dp_base(t); return (uint16_t)(direct_get(&t->s,a)|((unsigned)direct_get(&t->s,a+1)<<8));
@@ -57,9 +61,9 @@ void emu_init(w1_cpu *s,const uint8_t *bytes,size_t size) {
     memset(s,0,sizeof *s); s->code=bytes; s->code_size=size; direct_put(s,0x81,7);
 }
 enum emu_reason emu_step_mapped(w1_cpu *s,struct emu_fault *out,enum emu_profile profile,unsigned irq_active,const uint8_t *map) {
-    if (!s || !out || (profile!=EMU_FLAT && profile!=EMU_DUAL_DPTR_EXPERIMENTAL)) return EMU_BAD_ARGUMENT;
+    if (!s || !out || (profile<EMU_FLAT || profile>EMU_PAGE_96_HYPOTHESIS)) return EMU_BAD_ARGUMENT;
     struct step t={0}; t.s=*s; t.f.pc=s->pc; t.profile=profile; t.map=map;
-    if (profile==EMU_DUAL_DPTR_EXPERIMENTAL && direct_get(s,0x86)>1) { fail(&t,EMU_SFR,EMU_SFR_SPACE,0x86,0); goto done; }
+    if (profile!=EMU_FLAT && direct_get(s,0x86)>1) { fail(&t,EMU_SFR,EMU_SFR_SPACE,0x86,0); goto done; }
     unsigned op=next(&t), lo=op&15, hi=op>>4;
     if (t.f.reason) goto done;
     t.f.opcode=(uint8_t)op; t.f.opcode_valid=1;
@@ -172,7 +176,12 @@ enum emu_reason emu_step_mapped(w1_cpu *s,struct emu_fault *out,enum emu_profile
         else if (!s->xwrite || s->xwrite(s->ctx,target,a)) fail(&t,EMU_XDATA,EMU_XDATA_SPACE,target,1);
         break;
     case 0xe2: case 0xe3: case 0xf2: case 0xf3:
-        fail(&t,EMU_PAGE,EMU_XDATA_SPACE,rn_get(&t.s,op&1),op>=0xf0); break;
+        d=page_sfr(profile);
+        if (!d) { fail(&t,EMU_PAGE,EMU_XDATA_SPACE,rn_get(&t.s,op&1),op>=0xf0); break; }
+        target=(uint16_t)(((unsigned)direct_get(&t.s,d)<<8)|rn_get(&t.s,op&1));
+        if (op<0xf0) { if (!s->xread || s->xread(s->ctx,target,&b)) fail(&t,EMU_XDATA,EMU_XDATA_SPACE,target,0); else A(b); }
+        else if (!s->xwrite || s->xwrite(s->ctx,target,a)) fail(&t,EMU_XDATA,EMU_XDATA_SPACE,target,1);
+        break;
     case 0xe4: A(0); break;
     case 0xf4: A(~a); break;
     default: fail(&t,EMU_RESERVED,EMU_CODE_SPACE,t.f.pc,0); break;
