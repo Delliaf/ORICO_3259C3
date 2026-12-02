@@ -35,3 +35,7 @@ See REPORT_DIAG6C.md, diag6c.py, RESULTS_DIAG6C.json. 1970 scenarios PASS twice 
 ## DIAG.6d — status, cleanup, ingress prefix
 
 See REPORT_DIAG6D.md, diag6d.py, RESULTS_DIAG6D.json. 45388 scenarios PASS twice, including expected fatal/nonprogress. A58D no-sense status header and mode-specific setup -> B974 ->551C verified with explicit ready states. B974 has no local timeout for 50E2 drain; 935F invalid sense length -> D6B7 fatal loop. 551C bit23 queue record copy all slots to 35D0 verified, C65E stub, stop55D1. Complete scheduler, sense path, other DF command branches, safe read map, actual USB and UART forwarding unresolved. No hardware, patch or independent Ghidra/E4 replay.
+
+## DIAG.6e — local DF state map and read provenance
+
+See REPORT_DIAG6E.md, diag6e.py, RESULTS_DIAG6E.json. 78336 scenarios PASS twice, including all 256 state values, three complete selector scans, all fixed-pair byte combinations, context byte/producer, alternate setup and actual C65E queue consumption. 34F8 is saved operation context, not UART history. Eight states mapped, deeper mutating operation bodies and scheduler integration open. Windows diagnostic-only requirements recorded; no live transport until separate safe read contract and hardware approval. No device I/O, patch, independent Ghidra/E4 replay.
