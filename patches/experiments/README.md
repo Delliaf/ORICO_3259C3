@@ -52,3 +52,7 @@ W08.13 full all run completed PASS on Original/Classic/4-module Hybrid EXP05. Ne
 ## W08.15 — common memory helper research
 
 Four additional SDCC-linked W2 candidates are report-only, not default Hybrid modules. `memory_eval.py` verifies actual packed local ABI and explicitly measures CODE-as-data counterexamples on original, prior Hybrid and combined experiment. All modified profiles expose changed code bytes to a synthetic arbitrary pointer. Actual reachable source ranges remain unproved. See [W08.15](../../release/handoffs/2026-12-03-W08.15-memory-helpers.md).
+
+## W08.17 — W1b0 initializers
+
+`w1_eval.py` links three exact W1 bank0 extents, verifies encoded/decoded packing and other-bank preservation, and replays actual upstream caller and ABI15 startup/service oracles. Each module and combined image are report-only, independent of ordinary Hybrid. No actual physical IRQ, transport or release proof. See [W08.17](../../release/handoffs/2026-12-03-W08.17-w1-initializers.md).
