@@ -1,0 +1,18 @@
+# W01 remaining functional and hardware dependencies
+
+Updated at A6n/23A. States are evidence scope, not percentages or release status.
+
+| Block | Current evidence | Remaining decisive work |
+|---|---|---|
+| W1 service protocol | 16 local routes; 12/16 bounded bodies; 03/04 and 03/06 ingress now composed incl 7857/72C6 and queue, parser and terminal bounded | autonomous completion, full packet ingress/egress, integrity arithmetic and physical transfers; remaining routes not promoted |
+| W1 startup | logical reset prefix known; A6BC->93C3 continuous accepted fixture and fatal boundary comparisons; two-node ring | FC02 reset/ROM/physical mapping, actual config copy/FE and logger, initial EC1A callback A0FB, IRQ event routing |
+| W2 startup | E4A strict traps and Ghidra/W2 shared regions, DIAG E8 context | physical map, W2 foreground startup sequence, actual inter-window handshake, E8 and A6 semantics |
+| Scheduler/IRQ | E4B_MAIN_LOOP actual ring dispatch, local software EA5B set/clear | actual producer caller/registration, C4/C5 clear, B2/B3/D1, D816 provenance, pending paths, W1/W2 events |
+| ATA/USB/SCSI | W2 local dispatch and E4B synthetic virtual ATA, DIAG transport setup | continuous actual USB ingress -> UASP/BOT -> SCSI -> taskfile -> DMA -> IRQ -> USB response, LUN/context/port mapping, two concurrent ports |
+| Identity/SMART | B2 SMART gate/checksum, local IDENTIFY construction, DIAG VPD | actual disk RPM/capacity provenance, SMART source, report vs physical device |
+| UNMAP/FLUSH/FUA | W08.12 bounded capacity-table guard, RAID local FLUSH, E4B virtual persistence | physical capacity freshness/units, TRIM range, real completion/error/durability |
+| MMIO | bounded logical traces, 362 unresolved W1 MOVX from prior Phase16 | reduce unresolved addresses with selector/flow proofs; F2/F3/FC87/FE/FB, DMA producers, unknown registers |
+| SPI/NVRAM/ROM | codec, donor and W2 PIO evidence, DIAG.6j XDATA/CODE classification | physical SPI map, watchdog/reset, MFG vs Mask ROM interface; no assumption MFG=ROM |
+| Native ABI/build | SDCC objects for new ingress/startup; Ghidra conditional ABI, W08 guard modules | target adapter, original ABI/stack/IRQ, linker memory map and replacement differential; no full Native firmware |
+
+Priority next: initial callback and event provenance, then W2 and continuous I/O, not raw test count. A6n closes prior integration task but does not close whole RAID hardware dependency.
