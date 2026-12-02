@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "source": {
+    "title": "CloudShell2 JSM561 USB to SATA Bridge Firmware Upgrade Guide",
+    "url": "https://wiki.odroid.com/accessory/add-on_boards/xu4_cloudshell2/firmware_upgrade",
+    "last_update": "2018-06-12 10:46",
+    "pdf_print_date": "2026-12-02 23:43",
+    "pdf_sha256": "155a7346137d59da555712126afbddb5ec0c46039c4261678477e184aed0b691",
+    "pdf_bytes": 513068,
+    "pages": 11
+  },
+  "compared_w01_commit": "0e299360d07d9667e5566c5361698953157ebac7",
+  "leads": [
+    {
+      "id": "HK-01",
+      "pages": [
+        1,
+        2
+      ],
+      "owners": "W01/W05/W07",
+      "priority": "P0",
+      "report": "Hardkernel revision history: standard JMS561b 8.0.3.7 (2016-09-19) SATA error/disconnect on SMART especially devstat on second disk; 158.1.0.1 (2017-06-16) BOT only, Linux RAID application; 158.1.0.2 (2017-07-28) WD My Book Duo-like SMART reporting, duplicated serial/SMART on two devices; 158.1.0.3 (2017-08-03) SATA Port 1 SMART log display fix, duplication remains; 158.1.0.4 (2017-09-06) UAS enabled, unresolved disconnect and duplicate identity. RAID manager display labels V9E.01.00.01 for first three releases and V9E.01.00.04 for last; do not use display label alone as exact donor version.",
+      "limit": "Vendor report for CloudShell2 RAID hardware/firmware, not ORICO. Vendor attributes disconnect to UAS host drivers and identity duplication to hardware RAID limitations; causal explanation not independently validated. Document does not establish whether non-RAID paths can fix it.",
+      "next": "Acquire versioned donors owner-local; hash and compare image format, decoded W1/W2 function signatures, per-port SMART and transport changes between .001/.002/.003/.004. Verify exact version from binary, not filename.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "HK-02",
+      "pages": [
+        1,
+        9
+      ],
+      "owners": "W02/W04/W05/emulator",
+      "priority": "P0",
+      "report": "Some drives stop responding or detach during SMART queries and do not return until reboot. devstat especially on second disk (revision table); Hardkernel OMV workaround removes -l scttemp and -l scterc for 158.1.0.4.",
+      "limit": "No CDB trace or root cause; not all SMART is unsafe. Our PR11 incident began with READ(16) timeout, no proof these queries caused it. No reproduction on ORICO.",
+      "next": "Offline static trace ATA pass-through(12/16), port selection, SMART/READ LOG EXT and SCT command/data phases; model second disk, unsupported log, slow/aborted response, pending writes, mixed commands, UAS/BOT and bounded recovery. No new hardware commands; unsupported/failing command must return honest status, preserve healthy port.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "HK-03",
+      "pages": [
+        6,
+        7,
+        8
+      ],
+      "owners": "W01/W05/W08",
+      "priority": "P0",
+      "report": "JMS561FwUpdate CLI documents -t in minutes: 0 disables auto spin-down, 1/2 do not work, minimum working/default stated 3. Supports timer-only update or update with firmware. -nNV takes precedence over -t; internal-code mode may use default NVRAM despite requested behavior. Guide requires safe power cycle for firmware activation.",
+      "limit": "Documented behavior for CloudShell2 release; no proof same units, bounds or persistence on ORICO. -nNV wording update without NVRAM does not establish byte-for-byte preservation or bank mapping; timer not power rail control. No power cycle authorized.",
+      "next": "Compare host utility option parsing, W01 Phase2 56x-specific getter 100173F0/10016680 and setter 10006950, and Linux MODE SELECT power page path. Verify units and exact config write/readback boundaries offline; preserve all unrelated settings, distinguish temporary vs persistent timer.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "HK-04",
+      "pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "owners": "W01/W08",
+      "priority": "P1",
+      "report": "Windows GUI screenshots show Type 3 EEPROM profile, separate EEPROM Update/Verify and Firmware Update/Check, clone option, Write Two Flash, string source options and Standby Timer. Guide downloads 1.16.14.34, step text references executable 1.16.14.1; p3/4 screenshots show 1.16.14.1, p5/6 show 1.16.14.34. Firmware example selection .004; success screenshot shows another filename (do not infer exact written image from success alone).",
+      "limit": "Mixed versions/screenshots; no original INI/config bytes or execution trace. UI options do not prove physical flash count or actual rail behavior; preserve original identifiers and config.",
+      "next": "Extract archives locally; compare GUI gates, INI keys, Type 3, clone, two-flash and update/verify logic with existing static W01 analysis; don't execute or flash.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "HK-05",
+      "pages": [
+        10
+      ],
+      "owners": "W01/W02/W05/W07/emulator",
+      "priority": "P0",
+      "report": "JMS56X HW RAID Manager V8.0.0.1 console utility; described as supported after 8.0.3.7. Documented management surface includes enumeration/controller status (GC/DC), RAID and SATA info (SR/SS), per-disk SMART (SM), firmware version (SF), rebuilding progress (GR), identify disk (ID), standby timer (ST), alarm (SA), RAID create/delete (CR/DR), spare add/delete (AS/DS), exit (EX).",
+      "limit": "Human CLI commands are not wire protocol; actual semantics and availability on ORICO unknown. Some operations destructive or modify persistent state. Even apparently informational calls can trigger known SMART failures.",
+      "next": "Static analysis of included user guide and executable: identify SCSI CDB or vendor request dispatch, response structure, controller/RAID/physical disk indexes, register access and error handling. Compare W01 service commands and emulator unknown traps. No live execution.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "HK-06",
+      "pages": [
+        7
+      ],
+      "owners": "W01/W08",
+      "priority": "P1",
+      "report": "Linux firmware update output says backup ROM code and programming/compare success; examples combine update with backup path.",
+      "limit": "Marketing/UI term ROM code does not prove internal mask ROM extraction or standalone backup-only path. Successful compare does not imply safe firmware or physical behavior.",
+      "next": "Compare extracted updater exact hash with existing W01 reverse engineering; distinguish external SPI backup from immutable ROM, check readback length, coverage and metadata exclusions.",
+      "target_hardware_validated": false
+    }
+  ],
+  "acquisition": [
+    {
+      "file": "jsm561_fws.zip",
+      "url": "https://wiki.odroid.com/_media/accessory/add-on_boards/xu4_cloudshell2/jsm561_fws.zip",
+      "page": 3,
+      "priority": "P0",
+      "purpose": "Versioned Hardkernel donor firmware series; contents and archive hash not yet verified",
+      "download_verified": false
+    },
+    {
+      "file": "raidmgr_static_cloudshell2.zip",
+      "url": "https://wiki.odroid.com/_media/accessory/add-on_boards/xu4_cloudshell2/raidmgr_static_cloudshell2.zip",
+      "page": 10,
+      "priority": "P0",
+      "purpose": "Static analysis of JMS56X management utility and included guide; protocol and actual effects unverified",
+      "download_verified": false
+    },
+    {
+      "file": "JMMassProd2_v1_16_14_34.zip",
+      "url": "https://dn.odroid.com/cs2/JMMassProd2_v1_16_14_34.zip",
+      "page": 3,
+      "priority": "P1",
+      "purpose": "Already indexed IXBT-02; compare hashes and embedded configuration with earlier v1.16.14.1; do not assume same binary from mixed guide labels",
+      "download_verified": false
+    },
+    {
+      "file": "jms561_fw_updater_onxu4.tgz",
+      "url": "https://wiki.odroid.com/_media/accessory/add-on_boards/xu4_cloudshell2/jms561_fw_updater_onxu4.tgz",
+      "page": 6,
+      "priority": "P1",
+      "purpose": "Compare extracted Linux executable SHA256 against already-analyzed 1c3acdb7f078b67a45cf57653aaa275df7749eed66058fa18807f281c9c758a5",
+      "download_verified": false
+    },
+    {
+      "file": "chopsmartinfo.zip",
+      "url": "https://wiki.odroid.com/_media/accessory/add-on_boards/xu4_cloudshell2/chopsmartinfo.zip",
+      "page": 9,
+      "priority": "P1",
+      "purpose": "Inspect workaround source and exact SMART command exclusions; do not execute or change host software",
+      "download_verified": false
+    }
+  ]
+}
