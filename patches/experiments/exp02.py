@@ -18,11 +18,14 @@ import event_scan
 import durability
 import trim_guard
 import identity
+import parking
+import session_gate
 require=base.require
 
-W05_PIN="00c941daefa34372a70ef1cf2a888d30127e22e1"
+W05_PIN="40800c619c486df587d2243f7ba558e83a393a2c"
 W05_EMU_PIN="917e974a935a9f75fccd585964f6d9bc52c4983c"
-W05_FILES={"classic-exp02.json":"3485e6e8cd6dd452ecef3f8fc7f9d449d0dff896",
+W05_FILES={"test_parking_native.c":"e479ed0b7102beeead4b612c28d6e8fcb830150a",
+           "classic-exp02.json":"3485e6e8cd6dd452ecef3f8fc7f9d449d0dff896",
            "test_identity_native.c":"84c7d8f080661ab445606ea0106bf8b12e12760c",
            "test_standby_native.c":"b03f168bbcf98f172804d7b2c73fa75e396a24ed"}
 W05_CORE={"cpu.c":"a25aa914142c4da71fb78d648089355cdfa74a55",
@@ -52,7 +55,7 @@ def verify_files(root,files):
 
 def check_layout(modules):
     for m in modules:
-        require(not any(multi.overlaps((m.start,m.end),p) for p in PROTECTED),
+        require(not any(multi.overlaps((m.start,m.end),p) for p in (*PROTECTED,*parking.SPANS)),
                 "native code intersects EXP02 context")
         require(not any(multi.overlaps((o,o+len(old)),p) for o,old,_,_ in PATCHES for p in m.protected),
                 "EXP02 edit intersects protected native dependency")
@@ -92,7 +95,7 @@ def construct(raw,native_image,modules,manifest):
     if not modules:
         require(report["output_sha256"]==CLASSIC_SHA and report["changed_bytes"]==42,
                 "EXP02 classic result mismatch")
-    return image,report
+    return image,report,{**manifest,"edits":edits}
 
 def w05_test(raw,image,recovery_root,recovery_emulator_root,td):
     src=recovery_root.resolve()/"research/recovery/classic"
@@ -109,7 +112,7 @@ def w05_test(raw,image,recovery_root,recovery_emulator_root,td):
         results[name]=result
     return results
 
-def evaluate(raw,emulator_root,recovery_root,recovery_emulator_root,names=()):
+def evaluate(raw,emulator_root,recovery_root,recovery_emulator_root,names=(),session_emulator_root=None):
     require(base.legacy.sha(raw)==base.legacy.SHA,"baseline hash")
     src=recovery_root.resolve()/"research/recovery/classic"
     verify_files(src,W05_FILES)
@@ -118,11 +121,13 @@ def evaluate(raw,emulator_root,recovery_root,recovery_emulator_root,names=()):
     modules=multi.select(names) if names else []
     check_layout(modules)
     native_image,native_report=multi.build(raw,emulator_root,names) if modules else (raw,None)
-    packed,report=construct(raw,native_image,modules,manifest)
+    packed,report,packed_manifest=construct(raw,native_image,modules,manifest)
     with tempfile.TemporaryDirectory(prefix="orico-w08-exp02-") as directory:
         td=Path(directory)
         w05=w05_test(raw,packed,recovery_root,recovery_emulator_root,td)
         matrix=identity.differential(raw,packed,emulator_root,td)
+        park=parking.gate(raw,packed,packed_manifest,src/"test_parking_native.c",
+                          recovery_emulator_root.resolve()/"emulator/core",td)
         composition=None
         if modules:
             comp=td/"combined";comp.mkdir()
@@ -135,7 +140,8 @@ def evaluate(raw,emulator_root,recovery_root,recovery_emulator_root,names=()):
             "changed_bytes":report["changed_bytes"],"configuration_preserved":report["configuration_preserved"],
             "outer_crc_count":len(report["crc_after"]["outer"]),"inner_checksum_count":len(report["crc_after"]["inner"]),
             "image_exported":False,"hardware_validated":False,"release_approved":False,
-            "w05":w05,"w08_identity":matrix,"native_qualification":native_report,
+            "w05":w05,"parking_regression":park,"w08_identity":matrix,
+            "session_regression":session_gate.gate(raw,packed,session_emulator_root) if session_emulator_root is not None else None,"native_qualification":native_report,
             "final_packed_native_regression":composition,
             "w04_regression":durability.gate(raw,packed,emulator_root),
             "w03_regression":trim_guard.gate(raw,packed,emulator_root),
@@ -152,11 +158,12 @@ def main():
     p.add_argument("--emulator-root",type=Path,required=True)
     p.add_argument("--recovery-root",type=Path,required=True)
     p.add_argument("--recovery-emulator-root",type=Path,required=True)
+    p.add_argument("--session-emulator-root",type=Path,help="optional pinned ABI8 checkout for virtual media and ISR regression")
     p.add_argument("--module",action="append",choices=sorted(multi.REGISTRY))
     a=p.parse_args()
     try:
         report=evaluate(base.legacy.load(a.baseline),a.emulator_root,a.recovery_root,
-                        a.recovery_emulator_root,a.module or ())
+                        a.recovery_emulator_root,a.module or (),a.session_emulator_root)
         print(json.dumps(report,indent=2,sort_keys=True))
     except (OSError,ValueError,TypeError,RuntimeError,subprocess.TimeoutExpired) as e:
         print("FAIL: "+str(e),file=sys.stderr);return 1
