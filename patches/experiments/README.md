@@ -56,3 +56,7 @@ Four additional SDCC-linked W2 candidates are report-only, not default Hybrid mo
 ## W08.17 — W1b0 initializers
 
 `w1_eval.py` links three exact W1 bank0 extents, verifies encoded/decoded packing and other-bank preservation, and replays actual upstream caller and ABI15 startup/service oracles. Each module and combined image are report-only, independent of ordinary Hybrid. No actual physical IRQ, transport or release proof. See [W08.17](../../release/handoffs/2026-12-03-W08.17-w1-initializers.md).
+
+## W08.18 — cross-window EXP05
+
+`cross_eval.py` reconstructs the exact prior four-module W2 Hybrid and combines three registered W1b0 initializers, independently validates all views, runs actual packed startup and current C09B and local W2 gates. Historical ABI9/14 session and parking gates requiring unchanged W1 remain excluded from this joint experiment; no default profile or output. See [W08.18](../../release/handoffs/2026-12-03-W08.18-cross-window.md).
