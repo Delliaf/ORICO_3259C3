@@ -25,11 +25,13 @@ class Snapshot:
     iram: bytes
     sfr: bytes
     bus: object
+    irq: object = None
 
 
 class CpuSession:
     """Native instruction engine with opaque C ABI, no peripheral defaults."""
-    def __init__(self, code, pc=0, library=None, *, profile='flat', bus=None):
+    def __init__(self, code, pc=0, library=None, *, profile='flat', bus=None, irq=None):
+        self.irq = irq
         self.handle = None
         if not isinstance(code, bytes) or not 1 <= len(code) <= 65536:
             raise ValueError('CODE must contain 1..65536 immutable bytes')
@@ -43,7 +45,7 @@ class CpuSession:
         lib = self.lib = C.CDLL(str(library or BUILD/LIBNAME))
         lib.emu_session_abi.argtypes = []
         lib.emu_session_abi.restype = C.c_uint
-        if lib.emu_session_abi() != 2:
+        if lib.emu_session_abi() != 3:
             raise ValueError('unsupported CPU library ABI')
         lib.emu_session_create.argtypes = [C.POINTER(C.c_uint8), C.c_size_t, C.c_uint16]
         lib.emu_session_create.restype = C.c_void_p
@@ -51,7 +53,9 @@ class CpuSession:
         lib.emu_session_destroy.restype = None
         lib.emu_session_pc.argtypes = [C.c_void_p]
         lib.emu_session_pc.restype = C.c_uint
-        lib.emu_session_step.argtypes = [C.c_void_p, C.POINTER(C.c_uint16)]
+        lib.emu_session_step.argtypes = [C.c_void_p, C.POINTER(C.c_uint16), C.c_uint]
+        lib.emu_session_irq_enter.argtypes = [C.c_void_p, C.c_uint16]
+        lib.emu_session_irq_enter.restype = C.c_int
         lib.emu_session_step.restype = C.c_int
         lib.emu_session_state.argtypes = [C.c_void_p, C.POINTER(C.c_uint8), C.POINTER(C.c_uint8)]
         lib.emu_session_state.restype = None
@@ -114,7 +118,8 @@ class CpuSession:
     def snapshot(self):
         s = self.state()
         return Snapshot(self.code_sha256, self.profile, s['pc'], s['iram'], s['sfr'],
-                        self.bus.snapshot() if self.bus is not None else None)
+                        self.bus.snapshot() if self.bus is not None else None,
+                        self.irq.snapshot() if self.irq is not None else None)
 
     def restore(self, snapshot):
         self._active()
@@ -129,25 +134,46 @@ class CpuSession:
             raise ValueError('snapshot bus mismatch')
         if self.bus is not None:
             self.bus.validate(snapshot.bus)
+        if (self.irq is None) != (snapshot.irq is None):
+            raise ValueError('snapshot IRQ mismatch')
+        if self.irq is not None:
+            self.irq.validate(snapshot.irq)
         iram = (C.c_uint8 * 256).from_buffer_copy(snapshot.iram)
         sfr = (C.c_uint8 * 128).from_buffer_copy(snapshot.sfr)
         if self.lib.emu_session_restore(self.handle, snapshot.pc, iram, sfr):
             raise ValueError('native restore rejected')
         if self.bus is not None:
             self.bus.restore(snapshot.bus)
+        if self.irq is not None:
+            self.irq.restore(snapshot.irq)
 
     def step(self):
         self.callback_error = None
+        handle = self._active()
+        source = self.irq.candidate() if self.irq is not None else None
+        if source is not None:
+            pc = self.pc
+            failed = self.lib.emu_session_irq_enter(handle, source.vector)
+            if not failed:
+                self.irq.accept(source)
+            return {'pc': pc, 'next_pc': self.pc, 'opcode': None,
+                    'reason': 'unmapped-code' if failed else 'ok', 'space': 'code',
+                    'address': source.vector, 'write': False,
+                    'detail': None, 'event': 'irq-entry', 'irq': source.name}
         result = (C.c_uint16 * 6)()
-        reason = self.lib.emu_session_step(self._active(), result)
+        reason = self.lib.emu_session_step(handle, result, bool(self.irq is not None and self.irq.active))
         if not 0 <= reason < len(REASONS) or not 0 <= result[4] < len(SPACES):
             raise RuntimeError('invalid native response')
         if reason == 0 and self.bus is not None:
             self.bus.advance()
-        return {'pc': result[0], 'next_pc': self.pc, 'opcode': result[2] if result[3] else None,
+        retired = self.irq.reti() if reason == 0 and result[3] and result[2] == 0x32 and self.irq is not None else None
+        report = {'pc': result[0], 'next_pc': self.pc, 'opcode': result[2] if result[3] else None,
                 'reason': REASONS[reason], 'space': SPACES[result[4]],
                 'address': result[1] if reason else None,
                 'write': bool(result[5]) if reason else None, 'detail': self.callback_error}
+        if retired is not None:
+            report.update(event='irq-return', irq=retired)
+        return report
 
     def run(self, budget=10000, breakpoints=(), trace=False):
         if type(budget) is not int or not 1 <= budget <= 1000000:
@@ -156,7 +182,7 @@ class CpuSession:
         if any(type(p) is not int or not 0 <= p <= 65535 for p in stops):
             raise ValueError('invalid breakpoint')
         events, coverage = [], set()
-        executed, last, stop = 0, None, 'budget'
+        executed, entries, last, stop = 0, 0, None, 'budget'
         for _ in range(budget):
             if self.pc in stops:
                 stop = 'breakpoint'
@@ -167,10 +193,15 @@ class CpuSession:
             if last['reason'] != 'ok':
                 stop = 'trap'
                 break
+            if last.get('event') == 'irq-entry':
+                entries += 1
+                continue
             coverage.add(last['pc'])
             executed += 1
         report = {'stop': stop, 'steps': executed, 'pc': self.pc, 'last': last,
                   'coverage': sorted(coverage)}
+        if self.irq is not None:
+            report['irq_entries'] = entries
         if trace:
             report['trace'] = events
         return report
