@@ -44,11 +44,17 @@ Optional CLI profile: `--profile dual-dptr-experimental` (fixed pairs from Phase
 
 ## E2b: interrupt arbitration and sparse CODE
 
-Explicit experimental interrupt controller: see [E2b-IRQ](docs/E2B_IRQ.md). Sparse immutable CODE ranges, explicit unresolved ROM traps and bank/window context identity: see [E2b-CODE](docs/E2B_CODE.md). Native ABI v4 requires rebuilding the shared library. Unknown ROM is never simulated as successful execution. Physical bank-switch and IRQ mappings remain unverified.
+Explicit experimental interrupt controller: see [E2b-IRQ](docs/E2B_IRQ.md). Sparse immutable CODE ranges, explicit unresolved ROM traps and bank/window context identity: see [E2b-CODE](docs/E2B_CODE.md). Native ABI v5 requires rebuilding the shared library. Unknown ROM is never simulated as successful execution. Physical bank-switch and IRQ mappings remain unverified.
 
 ## E2b reset and E3a virtual medium
 
 See [E2b-RESET](docs/E2B_RESET.md) for configurable synthetic reset and optional independent uCsim instruction comparison (`python -m emulator.tools.differential`). See [E3a virtual medium](docs/E3A_MEDIA.md) for sparse per-drive copy-on-write sectors, cache/FUA/FLUSH, model power loss, TRIM and fault injection. Medium is standalone and in-memory, not connected to actual SATA controller MMIO.
+
+## E2c and E3b: P-code validation, persistent media and ATA
+
+[Explicit MOVX page hypotheses and Ghidra comparison](docs/E2C_PAGE.md): opt-in CLI/API profiles `page-a0-hypothesis` and `page-96-hypothesis`. Defaults still trap unresolved paged MOVX. Reproduce with `python -m emulator.tools.ghidra_compare /path/to/ghidra` after installing the pinned PR21 profiles.
+
+[Persistent virtual media and abstract ATA](docs/E3B_FILE_ATA.md): dedicated SQLite sparse overlay, transactional FUA/FLUSH/TRIM, restart/reopen and independent explicit ATA ports. No physical SATA link or firmware MMIO transport yet. SMART is synthetic and makes no health claim.
 
 ## Design and milestones
 
@@ -57,7 +63,7 @@ See [E2b-RESET](docs/E2B_RESET.md) for configurable synthetic reset and optional
 | E0 | SHA, both banks, 10 outer CRCs, two inner checksums, read-only synthetic tests | implemented; original input NOT RUN |
 | E1 | Runtime byte fetch, standard ISA, explicit traps, independent CPU tests | implemented flat probe; incomplete extensions/semantic validation |
 | E2 | CODE/IRAM/SFR/XDATA routing, dual DPTR, reset, IRQ and ROM boundaries | partial: explicit bus, experimental dual DPTR/IRQ, sparse CODE/ROM traps, replay; synthetic reset; physical map, timings and ROM open |
-| E3 | Deterministic clock, virtual ATA disks with image/snapshot/cache/fault semantics | partial: in-memory medium and safety semantics; persistent images/ATA timing open |
+| E3 | Deterministic clock, virtual ATA disks with image/snapshot/cache/fault semantics | partial: persistent sparse overlay and abstract ATA; timed queues/NCQ/DMA open |
 | E4 | Evidence-linked controller DMA, USB BOT/UAS and independent port events | open |
 | E5 | Boot and all 18 scenario outcomes; differential regression original vs modified | open |
 
