@@ -4,7 +4,7 @@ import argparse,hashlib,json
 from pathlib import Path
 BASE='6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f'
 PAGES={0:None,0x80:None,0x83:None,0xb0:64,0xb1:64,0xb2:8,0xc1:12,0xc3:87}
-KINDS=('chip_identity','vpd','power_current','fixed_pair','saved_context')
+KINDS=('chip_identity','vpd','power_current','fixed_pair','saved_context','sense_fixed','status_header','alternate_status')
 def decode(kind,data):
     if kind not in KINDS or not isinstance(data,bytes) or len(data)>65539:raise ValueError('unsupported response or size')
     r={'kind':kind,'profile_baseline_sha256':BASE,'capture_provenance':'unverified offline input','live_allowed':False,'received_length':len(data),'fields':{}}
@@ -41,6 +41,24 @@ def decode(kind,data):
         if len(data)>=20:
             field('timer_raw_be32',16,4);n=int.from_bytes(data[16:20],'big',signed=True)
             f['vendor_host_scaled_timer']=((abs(n)//10)*(-1 if n<0 else 1)) if f['standby_enable'] else 0
+    elif kind=='sense_fixed':
+        expected=18
+        if data and data[0]!=0x70:raise ValueError('unexpected stock fixed sense format')
+        if len(data)>=8 and data[7]!=10:raise ValueError('unexpected stock additional sense length')
+        field('sense_key_raw',2,1,'hex');field('asc',12,1,'hex');field('ascq',13,1,'hex')
+        field('information',3,4,'redact');field('command_specific_information',8,4,'redact')
+    elif kind in ('status_header','alternate_status'):
+        if data and data[0]!=3:raise ValueError('unexpected stock status header type')
+        if len(data)<16:
+            r.update(status='truncated_header',expected_length=None if kind=='status_header' else 34);return r
+        n=int.from_bytes(data[14:16],'big')
+        if n not in (0,18) or (kind=='alternate_status' and n!=18):raise ValueError('unexpected stock sense length')
+        expected=16+n
+        field('tag',2,2,'hex');field('scsi_status',6,1,'hex');f['declared_sense_length']=n
+        if kind=='status_header' and n:
+            f['sense']=decode('sense_fixed',data[16:34])['fields']
+        elif kind=='alternate_status':
+            field('alternate_context_status',16,1,'hex');field('sense_key_raw',18,1,'hex');field('asc',28,1,'hex');field('ascq',29,1,'hex')
     elif kind=='fixed_pair':expected=2;field('opaque_pair',0,2,'hex')
     else:expected=1;field('saved_context_byte',0,1,'hex')
     r['expected_length']=expected;r['status']='complete' if len(data)==expected else 'truncated' if len(data)<expected else 'trailing_bytes'
