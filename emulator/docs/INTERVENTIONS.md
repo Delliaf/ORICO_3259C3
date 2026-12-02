@@ -24,3 +24,14 @@ Scope: original logical W1b0 startup, booted fixed-route service laboratory and 
 | I18 | Baseline-only W1Boot parse and bounded original harness | W05 EXP02/R1/R2 and W08 EXP05/Hybrid/Native need explicit packed-image SHA/layout and same-scenario adapter. No candidate production claims. | W05 #5, W08 #8 | open |
 
 Current measurable delta: previous partial W1 initialization replaced on booted path by 27955..28662 original instructions from logical reset, actual ring root+background and SP5F. 8 booted sessions,104 successful local commands,8 retained faults;216 explicit receive/completion entries and52 FD readiness observations. Positive standard boot uses one config transfer and115 UART completions. No physical transport, full reset chain or S01-S18 acceptance implied. See E4A_STARTUP.md.
+
+## E4A-W2-C013 amendment (2026-12-03)
+
+| ID | Location / intervention | Reason and missing evidence | Coordination | Status |
+|---|---|---|---|---|
+| I02 | W2StartupBus new C013/BAB8 finite site/value permissions; 37/39/44 individual bytes | Exact original writes, RMW 0072/0082 and 35B5 zero-loop read observed. No broad MMIO, physical reset values/side effects not established. | W01 #1, Ghidra #20 | A code, C map |
+| I19 | C03C XDATA0017 and BAC1 XDATA5056 explicit initial observations | Actual OR 01/02, explicit byte seed only; missing input traps. No inferred hardware status or auto-completion. | W01 #1, DIAG #1 | C active |
+| I08 | Separate W2 logical reset now reaches D0C3/XDATA5023 | C013 actual return; BAB8/D0C0 nested, 240B not reached. D0C0/5023/5027, W1/W2 transport and IRQ producer unresolved. | W01 #1, W05 #5, Ghidra #20 | partial |
+| I09 | 551C/55CE->C65E static ingress leads, DIAG2E descriptor selector | No CDB receive or USB response demonstrated; 0000 write latch is NOT a speed/status model. | W01/DIAG #1, W05 #5 | open |
+
+12 original reset cases/12 replays; latest 25825 instructions (+189), no new runtime event injections. W1 historical profile unchanged; no reduction in I09/I13 explicit service callback entries yet. See E4A_W2_C013.md. Full physical boot and transport remain unqualified.
