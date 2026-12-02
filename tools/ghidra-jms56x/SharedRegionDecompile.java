@@ -64,10 +64,12 @@ public class SharedRegionDecompile extends GhidraScript {
         DecompInterface dec=new DecompInterface();
         try(BufferedWriter manifest=Files.newBufferedWriter(out.resolve("functions.tsv"));
             BufferedWriter calls=Files.newBufferedWriter(out.resolve("calls.tsv"));
-            BufferedWriter memory=Files.newBufferedWriter(out.resolve("memory.tsv"))){
+            BufferedWriter memory=Files.newBufferedWriter(out.resolve("memory.tsv"));
+            BufferedWriter cfg=Files.newBufferedWriter(out.resolve("edges.tsv"))){
             manifest.write("entry\tname\tinstructions\tstatus\tc_chars\tdefault_abi_unverified\tdiagnostic\n");
             calls.write("entry\tcaller\ttarget\tpartitioned_target\n");
             memory.write("entry\tpc\toperation\tspace\twidth\n");
+            cfg.write("entry\tsource\ttarget\tkind\ttarget_in_region\n");
             need(dec.openProgram(currentProgram),"decompiler open");
             for(Body b:bodies.values()){
                 monitor.checkCancelled();
@@ -87,6 +89,9 @@ public class SharedRegionDecompile extends GhidraScript {
                 insCount+=b.instructions.size();
                 for(int pc:b.instructions.keySet()){
                     Instruction i=getInstructionAt(a(pc));
+                    for(Address t:i.getFlows())cfg.write(String.format("%04X\t%04X\t%04X\t%s\t%b\n",b.entry,pc,t.getOffset(),i.getFlowType().isCall()?"call":"branch",b.instructions.containsKey((int)t.getOffset())));
+                    Address ft=i.getFallThrough();
+                    if(ft!=null)cfg.write(String.format("%04X\t%04X\t%04X\t%s\t%b\n",b.entry,pc,ft.getOffset(),i.getFlowType().isCall()?"barrier":"fall",b.instructions.containsKey((int)ft.getOffset())));
                     if(i.getFlowType().isCall())for(Address t:i.getFlows()){
                         calls.write(String.format("%04X\t%04X\t%04X\t%b\n",b.entry,pc,t.getOffset(),bodies.containsKey((int)t.getOffset())));edges++;
                     }
