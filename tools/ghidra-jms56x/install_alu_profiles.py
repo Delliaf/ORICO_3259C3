@@ -34,7 +34,8 @@ macro jm_sub(v,cin) {
     wide:2 = zext(rhs) + zext(c);
     lo:1 = (rhs & 15) + c;
     res:1 = old - rhs - c;
-    PSW[7,1] = zext(old):2 < wide;
+    oldwide:2 = zext(old);
+    PSW[7,1] = oldwide < wide;
     PSW[6,1] = (old & 15) < lo;
     PSW[2,1] = ((old ^ rhs) & (old ^ res) & 0x80) != 0;
     ACC = res;
