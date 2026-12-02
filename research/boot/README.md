@@ -5,3 +5,7 @@ Scope defined in ROADMAP.md. Before work, claim a GitHub issue and branch from c
 ## Current research index — phases 1–11
 
 See [consolidated/INDEX.md](consolidated/INDEX.md), [integrity audit](consolidated/INTEGRITY_RU.md), [evidence and amendments](consolidated/EVIDENCE_RU.md), [open questions](consolidated/OPEN_QUESTIONS.md), and [phase11 handoff](phase11/HANDOFF.md). Phase 1 repository note: [codec recovery](2026-12-01-mptool-deep.md). The consolidated index and bulk runner use the complete owner-local archive layout; local-only links/data are not in Git. No firmware or hardware changes; draft research only.
+
+## Current amendment — phase 12
+
+See [consolidated/CURRENT_PHASE12.md](consolidated/CURRENT_PHASE12.md) and [phase12 report](phase12/REPORT_PHASE12_RU.md). W1 candidate graph fixed point reached for paired assignments and explicit list registrations (94.73% b0, 80.92% b1). Remaining orphan/data ranges explicitly classified; no claim of complete firmware recovery. Eight additional test groups passed. Prior historical index retained. No hardware operations or firmware modifications.
