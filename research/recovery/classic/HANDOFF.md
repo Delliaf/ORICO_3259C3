@@ -60,3 +60,7 @@ New read-only original W1b0 examination: 0DFD checks SFR B9; nonzero 0E04 loads 
 ## W1 FD failure checkpoint
 
 [EXP02-W1-FAILURE-HANDOFF.md](EXP02-W1-FAILURE-HANDOFF.md), report 116bd008fbed45fe319e8e33c20a889d64b0b031, source 3f9bb9b023fa4cbce33b508e74aba533741f2e91. ABI10 ec7a7e6 pinned. Actual A430 AD99 failure -> four consumer entries write ADA7 -> four independently entered gates reach 9A62; separate 76A6 selects local 76BC failure. 10368 pairs, 935040 instructions, four decoded negative controls rejected. Scheduler routing/physical port and actual recovery unproven. Next callback installation/scheduler and 9CB1/A6 selective cleanup; no firmware edits, preserve parking/durability.
+
+## Narrow selective-recovery eligibility checkpoint
+
+[EXP02-SELECTIVE-HANDOFF.md](EXP02-SELECTIVE-HANDOFF.md), report a943a6755ef0a5b036ddade7d8cdf2d262ae7afd, tested source 9837736b68e2a3e22a33ca1b97f2f8e7d2138ef8. Latest ABI11 5747308 used for 256 AD3A/9CB1 gate cases and eight A6 initialization traps; 14592 instructions, three negative controls rejected. Prefix unlinks selected node; subsequent common-register effects remain unqualified. A6 initialized B4 at W1b0 6C74 and W1b1 147D, physical selector semantics unresolved. No firmware change, no packed rebuild this turn after workspace loss. Classic scope restricted to minimal original-code patches, not full reconstruction; preserve flush, explicit stop and USB-removal parking. Next qualify a single specific failing call site or retain original reset if unsafe.
