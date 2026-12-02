@@ -1,0 +1,30 @@
+# W07 W2 batch decompilation and ABI variants — 2026-12-02
+
+PR #21 / #20, parent 540ff3f6d21dce715b88a505e538dda10f0c4f1a. Main AGENTS 8bf6af52db5fbd6db86fe2fd512f356d37aad1de, ARTIFACTS fd50dd7b591af24c2d36035196b1064f5dc05f66, WORKSTREAMS ab2e756ad8f23440892f12a266def687b9cb636e, README/STATUS/ROADMAP/findings/architecture/workflow consulted. Live W01 DIAG.6d 9f0e09df631660c869782569be7763a225c6f3e8 and E4B REQUEST 01c7e5d41153013a25b06fe4321601e693a99256 reports and handoffs read. No new hardware semantics imported. Scope tools/ghidra-jms56x only.
+
+## Inputs and implementation
+Existing isolated /workspace/w07-w1-f3ba64e in active ATL orico-w07-ghidra, Ghidra 12.2, Temurin 25.0.5.1+2, Python 3.13.5. Prior verified owner archive and E0 pin as W1_FLOW.md. Restored prior W2 scripts from parent; phase20_plan.py checks six CSV blobs at W01 pin 6a340aac9139de81f9c72957af0015ae91e7da89 and original dispatch bytes. Actual PHASE20_PLAN_PASS: copies17, switches4, switch records47, callbacks9, MOVC43, edges323, both W2 views match. Both logical W2 views independently extracted, cmp equal; original logical CODE 0..DF64 SHA256 2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54. Regenerated graph once because both W2 byte-identical; not independent hardware banks or physical address proof. FLOW_PCODE_EXPORT_PASS visited25590 bytes48188 ops299982 edges28221 conflicts0 unresolved11, import success.
+
+w2_function_plan.py reuses conservative ordinary partition from W1, direct CALL targets only. Rejects cross-entry bodies, overlap, special continuation, unresolved exits, nonordinary terminal and no RET. 12 local labels manually selected from exact DIAG6B blob 1f2c761c66c945eeda8314ff53cd189641ff2dfa and DIAG6D blob 9720ca28355c8cdc677ef34cd5719fe48dfdcb37 at W01 pin above, plus BOUNDED_ABI.md blob 3b061e79dcffa839721fd4d725321f9147652525 at parent. Validates report address presence and hashes, not automatic proof of name semantics. Callback/fragment labels not forced into functions. No shared symbol registry change.
+W2BatchDecompile.java adapts W1 ordinary candidate importer, validates plan/code hashes, exact disassembly spans, local branches/fallthrough and ordinary terminal; labels carry evidence comments, raw memory spaces preserved separately from C. Dynamic ALU profile with default ABI explicitly unverified; no whole-program fixed bank0. All original bytes unchanged. verify_w2_batch.py checks C inventory/manifest/edge and raw memory multisets against graph, not pseudocode semantics or ABI.
+index_w2_variants.py links the four separately bounded ABI exports to ordinary counterparts, retaining conditional bank0 entry assumptions and explicit unverified ordinary ABI. It inventories direct jumps/fallthrough/conditional edges entering known CALL targets; not evidence of proper tail calls, actual shared-tail ownership or safe thunk conversion. Does not modify code or infer function arguments outside four prior helper contracts.
+
+## Actual verified results
+- W2 plan: 295 accepted of 420 call targets, 11248 body instructions, 12 labels, 5 named functions. 125 rejected: cross-entry106, no-ret1, overlap6, special-continuation9, unresolved3. Plan SHA256 94907b57ac4d972ad91b70b5cbc773f3909b94146bebad198d9cbc06cef03daf.
+- W2_BATCH_DECOMPILE_PASS bank=0 functions=295 completed=295 failed=0 labels=12 instructions=11248 call_edges=464 memory_rows=8810 code_unchanged=true, import success, exit0. W2_BATCH_VERIFY_PASS bank=0 functions=295 C=295 labels=12 calls=464 memory=8810, exit0. Raw memory split INTMEM3686, EXTMEM5096, CODE28; C chars1162093 without warning, zero manifest diagnostics. C quality not established by completion.
+- Named bodies 59F7,5A10,A001,AB00,AB1C; other seven evidence labels only. No claim of complete USB ingress or safe vendor diagnostic commands.
+- Separately installed prior W2-b0-analysis profile and reran BoundedABIExport.java on second identical W2 view: BOUNDED_ABI_EXPORT_PASS functions=4 params=18 instructions=72 edges=80, import success and exit0. Same four Phase15 helper contracts as previous checkpoint, no new ABI or execution tests.
+- W2_EXPORT_INDEX_PASS ordinary=295 bounded=4 cross_entries=139 kinds={'direct-jump-entry':122,'fallthrough-entry':12,'conditional-or-multi-edge':5}, exit0. All 139 are candidate structural edges, not resolved tail calls. No increase in function partition via speculative boundaries.
+- Across previous W1 batch and this W2 export: 828 ordinary C files, 18140 instructions in accepted bodies, 911 direct call edges, 12618 raw memory rows. W2 duplicate banks counted once; four bounded variants are alternative exports, not additional functions. 18140/48958 candidate instructions (~37.05%) across three distinct logical views. Not percent firmware reconstruction or C semantic correctness.
+
+## Reproduce
+Use bootstrap-isolated.sh with pinned JDK and Java home. E0 and Phase20 inputs as CONTEXT_FLOW.md; label evidence directory must contain exact DIAG6B/DIAG6D reports and parent BOUNDED_ABI.md. Run:
+    sh test_w2_batch.sh "$G" "$SPI_ZIP" "$E0" "$PHASE20_EVIDENCE" "$LABEL_EVIDENCE" "$NEW_PRIVATE_OUT"
+Individual graph, batch, verifier, bounded rerun and index commands completed exit0. Unified wrapper not executed as a single command; shell syntax and Python compilation checked. All five source blobs matched local ATL:
+- w2_function_plan.py b50ca97078ad0a8d8e9b013917fbbc69c24c882d
+- W2BatchDecompile.java 9ed029dc0adc6def320e4e668bf5ae0d332b60c4
+- verify_w2_batch.py ed34bbdc8da5b60482641a1d149ab021fca7c9e6
+- index_w2_variants.py 115c62238efdb55f5fc749012efe43cf1b1680e0
+- test_w2_batch.sh 0ce1497a9abd0c47742a0477dfd0cf5dc437a7fa
+
+No generated original-derived C, original images, P-code, private TSV or Ghidra database committed. No native/uCsim/old inline-SPI replay this checkpoint. No hardware, firmware, sibling, resource, CI, merge or release changes. Next prioritize proven shared-entry/tail region representation (not forced call conversion), per-function ABI and caller context, SFR provenance and improved C fidelity. Physical banks/Mask ROM/paged MOVX remain unresolved.
