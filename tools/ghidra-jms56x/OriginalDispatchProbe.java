@@ -40,6 +40,7 @@ public class OriginalDispatchProbe extends GhidraScript {
         check(e.getExecutionAddress().equals(a("CODE",pc+3)),"SP next PC");
         int sp=reg(e,"SP"), direct=e.readMemoryByte(a("SFR",0x81))&255;
         println(String.format("ORIGINAL_SP_PROBE pc=%04X expected=%02X register=%02X backing=%02X match=%s",pc,expected,sp,direct,sp==expected));
+        if(currentProgram.getLanguageID().toString().contains("-SP-experimental")) check(sp==expected,"fixed SP alias mismatch");
     }
     public void run()throws Exception{
         String[] args=getScriptArgs();
@@ -49,7 +50,7 @@ public class OriginalDispatchProbe extends GhidraScript {
             try{stackProbe(e,Integer.decode(args[3]),Integer.decode(args[4]));}finally{e.dispose();}
             println("ORIGINAL_W1_PROBE_PASS checks="+checks+" steps="+steps);return;
         }
-        check(currentProgram.getLanguageID().toString().equals("8051:BE:16:JMS56x-W2-experimental"),"strict W2 profile required");
+        check(Set.of("8051:BE:16:JMS56x-W2-experimental","8051:BE:16:JMS56x-W2-SP-experimental").contains(currentProgram.getLanguageID().toString()),"strict W2 profile required");
         List<String> rows=Files.readAllLines(Path.of(args[1]));
         String[] h=rows.get(0).split("\t");check(h[0].equals("H"),"missing identity");hash(h[1],n(h[2]));
         EmulatorHelper e=new EmulatorHelper(currentProgram);
