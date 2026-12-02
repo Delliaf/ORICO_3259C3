@@ -1,0 +1,218 @@
+{
+  "abi": 15,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": 24,
+  "foreground_entries": 12,
+  "hardware_validated": false,
+  "logical_views": 2,
+  "matrix_sha256": "9402528de65736af2412db7a13ad9728bc5be3230cc9928616c679521a5ec639",
+  "replays": 24,
+  "rows": [
+    {
+      "access_count": 0,
+      "access_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "foreground_entry": false,
+      "inputs": [],
+      "pc": 51313,
+      "readback": false,
+      "sp": 117,
+      "steps": 26219,
+      "stop": "trap",
+      "terminal": [
+        51313,
+        28756
+      ]
+    },
+    {
+      "access_count": 8,
+      "access_sha256": "328dc388f9beeeecb5692dd48b75dffd1809c0d2417b35d458504130a7621259",
+      "foreground_entry": false,
+      "inputs": [],
+      "pc": 51334,
+      "readback": true,
+      "sp": 117,
+      "steps": 26234,
+      "stop": "trap",
+      "terminal": [
+        51334,
+        28761
+      ]
+    },
+    {
+      "access_count": 10,
+      "access_sha256": "09adb523ee78df994c70d912e0c904ae047916dcb981fba232d960338b3a2f46",
+      "foreground_entry": false,
+      "inputs": [
+        0
+      ],
+      "pc": 51341,
+      "readback": true,
+      "sp": 117,
+      "steps": 26238,
+      "stop": "trap",
+      "terminal": [
+        51341,
+        28760
+      ]
+    },
+    {
+      "access_count": 12,
+      "access_sha256": "19ca3939b0e24404aeeeb15dfe4043e216e58ebf9d1279af3fd833c3d52a70d8",
+      "foreground_entry": false,
+      "inputs": [
+        0,
+        0
+      ],
+      "pc": 54673,
+      "readback": true,
+      "sp": 115,
+      "steps": 26244,
+      "stop": "trap",
+      "terminal": [
+        54673,
+        20473
+      ]
+    },
+    {
+      "access_count": 13,
+      "access_sha256": "ff0ca3d711b3131b913fda833e9c63e4b7195c54c2857c9b2c91c14a839901f0",
+      "foreground_entry": false,
+      "inputs": [
+        0,
+        0,
+        0
+      ],
+      "pc": 54679,
+      "readback": true,
+      "sp": 115,
+      "steps": 26247,
+      "stop": "trap",
+      "terminal": [
+        54679,
+        28762
+      ]
+    },
+    {
+      "access_count": 13,
+      "access_sha256": "50016d15cdbac35cf6dc261ac295ebc3d499b1d350655c18b81023b79bbbe860",
+      "foreground_entry": false,
+      "inputs": [
+        0,
+        0,
+        1
+      ],
+      "pc": 54684,
+      "readback": true,
+      "sp": 115,
+      "steps": 26247,
+      "stop": "trap",
+      "terminal": [
+        54684,
+        28762
+      ]
+    },
+    {
+      "access_count": 15,
+      "access_sha256": "788a764fd25af21f7c062d798d84f7d650744fd6a36454828e96c9050f0d29b7",
+      "foreground_entry": true,
+      "inputs": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pc": 9227,
+      "readback": true,
+      "sp": 113,
+      "steps": 26252,
+      "stop": "breakpoint",
+      "terminal": null
+    },
+    {
+      "access_count": 15,
+      "access_sha256": "00b2be4c310758655b816a90762332fddfa9de3e7e62e9d1d52f1f186a90c805",
+      "foreground_entry": true,
+      "inputs": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "pc": 9227,
+      "readback": true,
+      "sp": 113,
+      "steps": 26252,
+      "stop": "breakpoint",
+      "terminal": null
+    },
+    {
+      "access_count": 15,
+      "access_sha256": "00540fa552a1175a98f3fbb5630e40ed5215e0627ce505cb612181e0deb8141c",
+      "foreground_entry": true,
+      "inputs": [
+        255,
+        255,
+        0,
+        255
+      ],
+      "pc": 9227,
+      "readback": true,
+      "sp": 113,
+      "steps": 26252,
+      "stop": "breakpoint",
+      "terminal": null
+    },
+    {
+      "access_count": 15,
+      "access_sha256": "f0876b5a59073be71c526da46eb216e9a29ddba1ac14fc491fb17781b4367db8",
+      "foreground_entry": true,
+      "inputs": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "pc": 9227,
+      "readback": true,
+      "sp": 113,
+      "steps": 26252,
+      "stop": "breakpoint",
+      "terminal": null
+    },
+    {
+      "access_count": 15,
+      "access_sha256": "ef343e91b5b4159521f85a1f9a939dede13ba8385c302fa023506669643e72bf",
+      "foreground_entry": true,
+      "inputs": [
+        128,
+        85,
+        0,
+        170
+      ],
+      "pc": 9227,
+      "readback": true,
+      "sp": 113,
+      "steps": 26252,
+      "stop": "breakpoint",
+      "terminal": null
+    },
+    {
+      "access_count": 15,
+      "access_sha256": "4729c224847bd65be063557c4c09c4617801b7fca82e16a9e16e33f739282b61",
+      "foreground_entry": true,
+      "inputs": [
+        85,
+        128,
+        128,
+        85
+      ],
+      "pc": 9227,
+      "readback": true,
+      "sp": 113,
+      "steps": 26252,
+      "stop": "breakpoint",
+      "terminal": null
+    }
+  ],
+  "scope": "continuous logical reset to original 240B entry; no foreground iteration/USB proof"
+}

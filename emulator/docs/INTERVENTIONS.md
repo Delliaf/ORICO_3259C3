@@ -45,3 +45,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-C09B amendment
 - I08/I20: actual original C09B return; explicit 7019/7C20 observations, 7C20 nonzero never auto-clears. Exact MMIO site/value guard, no general hardware model. C871/7054 read remains denied. 16 cases/replays, no new event injections, no physical ingress reduction.
+
+## E4A-W2-240B amendment
+- I08/I20: actual original logical 240B entry reached; explicit same-byte readback of prior7054..56 and four explicit inputs, no physical configuration provenance. Old strict default preserved. New 24 native cases/replays; no completed foreground turn or transport/event reduction. Next DEE1/714C; no automatic ready.
