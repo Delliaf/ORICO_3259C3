@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "kind": "checkpoint_inventory_not_integration_or_release",
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "main_before_docs": "c55a090a24044d73b68043f03040a893de03c2b1",
+  "active": [
+    {
+      "pr": 10,
+      "issue": 8,
+      "id": "W08",
+      "branch": "research/W08-offline-builder",
+      "commit": "2864602a4a844fe493950ebdee853c184c2d10ac",
+      "changed_files": 97,
+      "checkpoint": "W08.15",
+      "handoff": "release/handoffs/2026-12-03-W08.15-memory-helpers.md",
+      "next": "Establish reachable CODE-as-data ranges; qualify linked helpers and EXP05 independently; no combined release."
+    },
+    {
+      "pr": 11,
+      "issue": 5,
+      "id": "W05",
+      "branch": "research/W05-incident-20261201",
+      "commit": "afe753527e59cbefafbf0458211ff3a7acc4f2b2",
+      "changed_files": 53,
+      "checkpoint": "ABI15 abort ownership; R1 unchanged",
+      "handoff": "research/recovery/classic/ABORT-OWNER-ABI15-HANDOFF.md",
+      "next": "Prove tag/context ownership, complete response and recovery path; retain errors and isolate ports."
+    },
+    {
+      "pr": 14,
+      "issue": 1,
+      "id": "W01 + DIAG",
+      "branch": "research/W01-mptool-deep",
+      "commit": "84ed3d5dc1eb173b3c223112f867d2959d1cd829",
+      "changed_files": 498,
+      "checkpoint": "Phase23D / DIAG.2i",
+      "handoff": "research/boot/phase22/REPORT_23D.md",
+      "diagnostic_handoff": "research/boot/diag/HANDOFF.md",
+      "next": "Actual W2 queue, foreground and ATA descriptor paths; 54D0/bit23, C013 boot, IRQ bit7B, ABD3 and CODE-pointer source ranges. DIAG: clock/pinmux, management carrier and offline adapters."
+    },
+    {
+      "pr": 16,
+      "issue": 15,
+      "id": "W07/emulator",
+      "branch": "research/emulator",
+      "commit": "46f0959e5d10329efa74ee113bb912de3888a92c",
+      "changed_files": 132,
+      "checkpoint": "E4A-W2-C013 / ABI15",
+      "handoff": "emulator/HANDOFF.md",
+      "next": "Continue W2 D0C0 through strict MMIO boundaries, BAB8/C09B and 240B; real ingress, handover, concurrent two-port behavior."
+    },
+    {
+      "pr": 21,
+      "issue": 20,
+      "id": "W07/Ghidra",
+      "branch": "research/W07-ghidra-jms56x",
+      "commit": "ed7c0b1eacfdb84e2cc23238d9442cf0eaa988b0",
+      "changed_files": 116,
+      "checkpoint": "W1 RAID descriptor/transfer contracts",
+      "handoff": "tools/ghidra-jms56x/HANDOFF.md",
+      "next": "EC1A/AD44, W2 C013/240B, per-function ABI and W01 classification; CODE-pointer provenance."
+    }
+  ],
+  "archived": [
+    {
+      "pr": 9,
+      "issue": 4,
+      "id": "W04",
+      "commit": "7054865681ff33fa59e364786c3957a1742c7557",
+      "merge": "652597388731ab8227694a26924dbcdc3a560c69",
+      "result": "1044 + 5376 bounded checks PASS"
+    },
+    {
+      "pr": 12,
+      "issue": 2,
+      "id": "W02",
+      "commit": "f96adee94ecadf98b7c0583657082099d9b72eba",
+      "merge": "f8809bc15bbe3f5c39140159eeeb394e8b4d9e4e",
+      "result": "900 bounded checks PASS"
+    },
+    {
+      "pr": 13,
+      "issue": 1,
+      "id": "W01 early",
+      "commit": "b99a1e95cc0ae7896105dedc4115851a827bcb62",
+      "merge": "c55a090a24044d73b68043f03040a893de03c2b1",
+      "result": "10 decoder rejections and 3 byte spans reproduced"
+    }
+  ],
+  "reference_issues_completed": [
+    22,
+    24,
+    26
+  ],
+  "open_without_active_pr": [
+    {
+      "issue": 2,
+      "id": "W02",
+      "status": "RPM provenance and actual mapping open; prior research merged"
+    },
+    {
+      "issue": 3,
+      "id": "W03",
+      "status": "UNMAP safety open; W08 experiments do not close issue"
+    },
+    {
+      "issue": 4,
+      "id": "W04",
+      "status": "durability/FUA/ATA semantics open; prior research merged"
+    },
+    {
+      "issue": 6,
+      "id": "W06",
+      "status": "owner visual identity recorded; board tracing and isolated bench deferred"
+    },
+    {
+      "issue": 7,
+      "id": "W07 common",
+      "status": "cross-tool integration and reproducibility remains open"
+    },
+    {
+      "issue": 17,
+      "id": "Coordination",
+      "status": "ongoing"
+    }
+  ],
+  "historical_integration_manifest": "coordination/manifest.json",
+  "resource_pin": "02e86fadfa8a4565642de6768beb4f3325f31f56",
+  "limitations": [
+    "No current combined integration checkout or full replay",
+    "896 active changed paths, no pairwise overlap in enumerated PR lists before archival merges; not semantic compatibility",
+    "No physical validation or release approval",
+    "Active heads may advance; read live PRs before consuming evidence"
+  ]
+}

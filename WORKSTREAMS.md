@@ -1,4 +1,33 @@
-# Workstream synchronization — 2026-12-02
+# Workstream synchronization — current checkpoint 2026-12-03
+
+Coordinator [#17](https://github.com/Delliaf/ORICO_3259C3/issues/17). [Current checkpoint inventory](coordination/current.json) is a dated index of reviewed handoffs, **not an integrated source tree or release**. The historical [integration manifest](coordination/manifest.json) remains unchanged for reproducibility. Use live PR heads before each task; do not reset/rebase or change scope solely because the index changed.
+
+| Active stream | Issue / PR | Reviewed head | Checkpoint / next |
+|---|---|---|---|
+| W08 | #8 / [#10](https://github.com/Delliaf/ORICO_3259C3/pull/10) | [2864602a4a84](https://github.com/Delliaf/ORICO_3259C3/commit/2864602a4a844fe493950ebdee853c184c2d10ac) | W08.15. Establish reachable CODE-as-data ranges; qualify linked helpers and EXP05 independently; no combined release. |
+| W05 | #5 / [#11](https://github.com/Delliaf/ORICO_3259C3/pull/11) | [afe753527e59](https://github.com/Delliaf/ORICO_3259C3/commit/afe753527e59cbefafbf0458211ff3a7acc4f2b2) | ABI15 abort ownership; R1 unchanged. Prove tag/context ownership, complete response and recovery path; retain errors and isolate ports. |
+| W01 + DIAG | #1 / [#14](https://github.com/Delliaf/ORICO_3259C3/pull/14) | [84ed3d5dc1eb](https://github.com/Delliaf/ORICO_3259C3/commit/84ed3d5dc1eb173b3c223112f867d2959d1cd829) | Phase23D / DIAG.2i. Actual W2 queue, foreground and ATA descriptor paths; 54D0/bit23, C013 boot, IRQ bit7B, ABD3 and CODE-pointer source ranges. DIAG: clock/pinmux, management carrier and offline adapters. |
+| W07/emulator | #15 / [#16](https://github.com/Delliaf/ORICO_3259C3/pull/16) | [46f0959e5d10](https://github.com/Delliaf/ORICO_3259C3/commit/46f0959e5d10329efa74ee113bb912de3888a92c) | E4A-W2-C013 / ABI15. Continue W2 D0C0 through strict MMIO boundaries, BAB8/C09B and 240B; real ingress, handover, concurrent two-port behavior. |
+| W07/Ghidra | #20 / [#21](https://github.com/Delliaf/ORICO_3259C3/pull/21) | [ed7c0b1eacfd](https://github.com/Delliaf/ORICO_3259C3/commit/ed7c0b1eacfdb84e2cc23238d9442cf0eaa988b0) | W1 RAID descriptor/transfer contracts. EC1A/AD44, W2 C013/240B, per-function ABI and W01 classification; CODE-pointer provenance. |
+
+W01 and DIAG share PR14 but retain separate owned paths. W05 Classic, W08 Native/Hybrid, emulator and Ghidra continue on existing branches. No combined qualification; CODE-as-data reads can expose modified instructions; no hardware/release approval.
+
+## Accepted historical research in main
+
+- PR #9 (W04), merge 652597388731: 1044 + 5376 bounded checks PASS. Technical issue #4 remains open.
+- PR #12 (W02), merge f8809bc15bbe: 900 bounded checks PASS. Technical issue #2 remains open.
+- PR #13 (W01 early), merge c55a090a2404: 10 decoder rejections and 3 byte spans reproduced. Technical issue #1 remains open.
+
+Reference intake issues #22/#24/#26 completed; their reports and archive pins remain accessible. W02 #2, W03 #3, W04 #4, W06 #6, common tools #7, coordinator #17 remain open. No new task reservation implied. W06 [board identification](hardware/BOARD-20261203.md): owner reports physical JMS561U, likely 512KiB SPI; exact electrical wiring unknown; photographs/bench deferred.
+
+## Branch policy
+
+Main = accepted evidence, shared docs and safe tooling; active draft PRs = experimental work; integration/* = reproducible offline snapshots, not releases; resources/* = isolated archive, never merge. Merged branch refs retained for now; do not delete references used in handoffs or reset active work. A future unified integration snapshot must use pinned commits and joint tests, not automatic merging into main.
+
+---
+
+## Historical snapshot and external reference history (2026-12-02)
+
 
 Coordinator: [#17](https://github.com/Delliaf/ORICO_3259C3/issues/17). [Machine-readable pinned snapshot](coordination/manifest.json). Active PR heads may advance; check live issue and PR before each bounded task. This index does not claim that a session is running.
 

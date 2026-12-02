@@ -28,3 +28,7 @@ Use dated entries with ID, change, test evidence, limitations and PR link. Do no
 ### Coordination follow-up — 2026-12-02 (#17)
 - Added live read-only PR head comparison to existing CI job summary, tested synthetic report generation, strengthened tracked-path hygiene.
 - Added integration-only synthetic cross-CRC/inner-checksum boundary checks, builder and emulator suites and host C compile. No new scheduled workflow, no write token, no raw artifacts or hardware access. Existing research branches remain untouched.
+
+### Coordinator housekeeping — 2026-12-03 (#17)
+- Independently replayed exact Git-blob-matched historical Python probes with original read-only baseline: PR9 1044+5376, PR12 900, PR13 measurements and three byte checks / ten rejected decoders. Python 3.13.5, all exit 0. Merged research-only PR9/12/13, preserving open technical issues.
+- Closed completed reference intake #22/#24/#26 after verifying merged canonical docs and archive catalog. Updated current checkpoint inventory, root navigation and owner visual board note. Historical integration manifest and active research refs unchanged. No joint latest-head regression or physical test; no firmware/release approval.

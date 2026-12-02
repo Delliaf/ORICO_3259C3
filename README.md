@@ -1,6 +1,6 @@
 # ORICO 3259C3 — NAS Edition / Firmware Research
 
-Обратное проектирование оригинальной прошивки JMicron project 0565, версия 105.1.0.7, USB 152D:0561. Цель: надёжное хранение данных, корректная идентификация HDD/SSD, сохранение UASP и двух независимых LUN.
+Обратное проектирование оригинальной прошивки JMicron JMS561U (маркировка со слов владельца), project 0565, версия 105.1.0.7, USB 152D:0561. Цель: надёжное хранение данных, корректная идентификация HDD/SSD, сохранение UASP и двух независимых LUN.
 
 **Статус: исследование. Не прошивать.** Ни один модифицированный образ не утверждён для установки. Не использовать диски с личными данными для испытаний.
 
@@ -26,3 +26,8 @@
 - [ARTIFACTS.md](ARTIFACTS.md) — owner-local input inventory, never upload originals.
 - [Shared evidence indexes](shared/README.md) — versioned partial register/symbol/ABI references.
 - [Coordination manifest and check](coordination/README.md) — reproducible research snapshots; no release approval.
+
+## Current research checkpoint (2026-12-03)
+- [Current inventory](coordination/current.json) — five active PRs, accepted historical research and remaining issues.
+- [Physical board](hardware/BOARD-20261203.md) — W06 identification; wiring and physical validation deferred.
+- Historical integration snapshot and resource archive are not release branches. No approved firmware image.
