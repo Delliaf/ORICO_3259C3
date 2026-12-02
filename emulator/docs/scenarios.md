@@ -69,3 +69,5 @@ E4B-COMPLETION: original W1 marker writers and completion discriminator now exec
 E4B-INTEGRITY: bounded original response finalizer reaches RET and schedules 99A2 using explicit FB stream or host CRC hypothesis. Pre-loss matrix passed; restored source needs rerun. No full service-to-finalizer integration, physical integrity engine or host delivery. See [integrity report](E4B_INTEGRITY.md).
 
 E4B-FINALIZER: 96 successful original service lifecycle paths through nested finalizer RET with explicit CRC hypothesis and 25 bounded 99A2 cases. No actual peripheral invocation, failed W2 recovery, or full USB transfer. See [finalizer report](E4B_FINALIZER.md).
+
+E4B-REQUEST: original W1 gate and three management groups execute under explicit status/CRC fixtures. 1536 gate cases,96 management chains; no actual gate-to-ATA or USB completion, full S01–S18 acceptance not established. See [request report](E4B_REQUEST.md).

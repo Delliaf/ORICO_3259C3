@@ -112,3 +112,7 @@ See [E4B integrity](docs/E4B_INTEGRITY.md). ABI11 explicit 8F=10/FB stream fixtu
 ### E4B nested finalizer and dispatch
 
 See [E4B finalizer](docs/E4B_FINALIZER.md). ABI11 recovery revalidated: 103/103 Python,590948 C,4608 original finalizer cases and matching packet digest. New original nested return frames verified in 96 service chains, plus 25 bounded 99A2 cases; no physical CRC or host delivery.
+
+### E4B original request gate
+
+See [E4B request](docs/E4B_REQUEST.md). ABI12 explicit F2/F3 and 8F=03 write fixture; original gate 1536 cases and 96 gate/99A2/management/finalizer chains, independent optional host CRC preflight. No physical integrity engine, automatic callback or USB delivery. Rebuild ABI12.
