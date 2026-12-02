@@ -32,3 +32,7 @@ W2 original queue producer/consumer and foreground reconstructed, actual scan ca
 ## Phase23F update
 
 Actual C041/6595/9CDF/541D->54D0 or5511, 551C/TUR/A58D/B974 local chain reproduced, repeated command same CPU. 3000 slot producer, physical readiness and counter readbacks, deferred5215, error recovery, true IRQ and port ownership remain open. SDCC object compilation restored, target linking/ABI and independent native replay not proven. See REPORT_23F.md.
+
+## Phase23G update
+
+Integrated original mode1 RW registration/descriptor/completion/retirement; eight two-record deferred5215 sessions; conditional changing7096 observation affects status, no physical false GOOD proof. Candidate graph and CF44 boot clear narrow slot producer search, unresolved dynamic/ROM/DMA paths remain. SDCC object compiled, not linked. Next AB86 other mode, recovery7CC0, actual producer and native. See REPORT_23G.md.
