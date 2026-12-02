@@ -19,3 +19,8 @@ Use dated entries with ID, change, test evidence, limitations and PR link. Do no
 - Created W01–W08 issues; linked in ROADMAP and STATUS. No active workers assigned.
 - Original audit and fragment tests rerun locally, PASS. New CI result pending verification.
 - No production image, flash operation or hardware test.
+
+### Coordination — 2026-12-02 (#17)
+- Updated status and workstream index from seven pinned research PRs; added owner-local artifact inventory and partial shared evidence indexes with provenance.
+- Added structural offline checker and synchronization amendment; existing workstream paths, source branches, firmware and release gates unchanged.
+- Prepared pinned integration snapshot plan; actual tree audit and test status recorded separately in #17. No target firmware, hardware action or deployment.

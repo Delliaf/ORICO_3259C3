@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "interfaces": [
+    {
+      "id": "firmware.w2.abi",
+      "status": "partial candidate, not a target ABI",
+      "source": {
+        "commit": "ef13b3b33b6c2e66b54626c4b31a0d10b224c133",
+        "path": "research/boot/phase15/abi_contract.csv"
+      },
+      "blockers": [
+        "Mask ROM",
+        "FE page source",
+        "physical bank map",
+        "IRQ timing",
+        "SDCC target link"
+      ]
+    },
+    {
+      "id": "emulator.native",
+      "status": "host ABI v2; not hardware ABI",
+      "source": {
+        "commit": "efef63b5e3ddb0b6d5336c26baa075a906a6c629",
+        "path": "emulator/docs/E2A.md"
+      },
+      "blockers": [
+        "cold boot",
+        "real trace comparison",
+        "IRQ/ROM",
+        "physical mapping"
+      ]
+    }
+  ],
+  "compatibility": "Do not conflate native host ABI, classic 8051 ABI, and unknown hardware ABI. Pin sources; explicit unknown traps."
+}

@@ -1,31 +1,18 @@
-# Current status — 2026-12-01
+# Current status — 2026-12-02
 
-Baseline audit 0.1 imported. State: **research-only, no approved image**.
+Research only. **No approved image, hardware validation or target firmware release.** Original baseline hash unchanged. The live task queue and pinned checkpoints are in [WORKSTREAMS.md](WORKSTREAMS.md) and [coordination/manifest.json](coordination/manifest.json).
 
-| Stream | State | Next concrete step |
+| Stream | Latest recorded state | Next |
 |---|---|---|
-| W01 Image/CRC/boot | static baseline established | prove physical flash size, mask ROM and active-bank behavior |
-| W02 Identification | candidate, synthetic test | trace source of RPM and LUN→port map, review VPD |
-| W03 TRIM | partial proof | trace lengths, bounds, mapping, error completion and policy |
-| W04 Write/cache | partial proof | trace WRITE/NCQ/FUA/FLUSH to final host completion |
-| W05 Reset/recovery | open | trace USB disconnect and SATA reset, LUN isolation |
-| W06 Hardware | blocked | establish isolated test rig, SPI marking/voltage, recovery |
-| W07 Tooling | initial offline audit | pin hashes, independent verification, reproducible tests |
-| W08 Integration | blocked | release gates require hardware evidence |
+| W01 | Window1 reversible codec; Phase16A/B host C and 362 unresolved global W1 MOVX; W2 residual 286 unknown bytes plus 842 orphan candidates | ROM, physical map, target toolchain/ABI; context-sensitive analysis |
+| W02 | 900 synthetic cases; branch+index candidate matches injected RPM | prove RPM provenance and actual port mapping |
+| W03 | UNMAP bounds and high-LBA finding still open | port, bounds and completion proof |
+| W04 | FLUSH gate traced; cache and FUA candidates | durable completion and order, hardware evidence |
+| W05 | incident documented; W1/W2 guard and reset candidates | independent port recovery, rail semantics, error integrity |
+| W06 | blocked | isolated recovery rig and explicit approval |
+| W07 | baseline tools; emulator E2a in #15/#16 | real input comparison, explicit IRQ/ROM/physical map, integrate tests |
+| W08 | offline guarded builder | W1 inner checksum, common integration verification; G0–G6 |
 
-Current owner report: two 4 TB WD40EFAX SMR, cache disabled on both via SMART, volumes not dirty at last check. This does not prove durability. Prior ATA errors and NTFS journal write failure; causality unresolved. No active hardware experiment or background agent is implied.
+The original and all experimental code remain separate from deployment. Native C/ASM reconstruction is a parallel research goal, not a replacement for validated recovery or release gates. Host compilation is not 8051 compilation. See [artifact inventory](ARTIFACTS.md), [workflow](docs/workflow.md) and [findings](docs/findings/INDEX.md).
 
-Priority: W04/W05 and W03 in parallel, W02 separately; W01/W07 support all. No production flashing before W06 and validation gates. See [finding index](docs/findings/INDEX.md).
-
-## Work queue
-
-- [W01 — issue #1](https://github.com/Delliaf/ORICO_3259C3/issues/1)
-- [W02 — issue #2](https://github.com/Delliaf/ORICO_3259C3/issues/2)
-- [W03 — issue #3](https://github.com/Delliaf/ORICO_3259C3/issues/3)
-- [W04 — issue #4](https://github.com/Delliaf/ORICO_3259C3/issues/4)
-- [W05 — issue #5](https://github.com/Delliaf/ORICO_3259C3/issues/5)
-- [W06 — issue #6](https://github.com/Delliaf/ORICO_3259C3/issues/6)
-- [W07 — issue #7](https://github.com/Delliaf/ORICO_3259C3/issues/7)
-- [W08 — issue #8](https://github.com/Delliaf/ORICO_3259C3/issues/8)
-
-Baseline audit and original scripts imported; original script blob hashes compared with local archive and matched. Local baseline audit and fragment tests rerun successfully on original input. New offline CI configured; remote CI result not yet verified. No hardware testing performed in this repository initialization.
+Historical status remains available in Git at db5264c15f0b27717d10fb68461862c2f5b2a668. Current snapshot is dated; live branch heads and issue handoffs are authoritative for subsequent activity.

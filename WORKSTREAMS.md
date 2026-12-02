@@ -1,0 +1,17 @@
+# Workstream synchronization — 2026-12-02
+
+Coordinator: [#17](https://github.com/Delliaf/ORICO_3259C3/issues/17). [Machine-readable pinned snapshot](coordination/manifest.json). Active PR heads may advance; check live issue and PR before each bounded task. This index does not claim that a session is running.
+
+| Stream | Issue | PR | Pinned head | Checkpoint / blocker |
+|---|---|---|---|---|
+| W04 | [#4](https://github.com/Delliaf/ORICO_3259C3/issues/4) | [#9](https://github.com/Delliaf/ORICO_3259C3/pull/9) | [7054865](https://github.com/Delliaf/ORICO_3259C3/commit/7054865681ff33fa59e364786c3957a1742c7557) | FLUSH gate, cache and FUA candidates |
+| W08 | [#8](https://github.com/Delliaf/ORICO_3259C3/issues/8) | [#10](https://github.com/Delliaf/ORICO_3259C3/pull/10) | [a48115d](https://github.com/Delliaf/ORICO_3259C3/commit/a48115d59ed803dc58c475e83f676d034d610326) | Offline builder; W1 inner CRC integration pending |
+| W05 | [#5](https://github.com/Delliaf/ORICO_3259C3/issues/5) | [#11](https://github.com/Delliaf/ORICO_3259C3/pull/11) | [787f707](https://github.com/Delliaf/ORICO_3259C3/commit/787f7075db9b2cf72ec6f4cabb891ec4d00784ed) | Sanitized incident; root cause and port isolation open |
+| W02 | [#2](https://github.com/Delliaf/ORICO_3259C3/issues/2) | [#12](https://github.com/Delliaf/ORICO_3259C3/pull/12) | [f96adee](https://github.com/Delliaf/ORICO_3259C3/commit/f96adee94ecadf98b7c0583657082099d9b72eba) | Synthetic identity matrix; RPM provenance open |
+| W01-early | [#1](https://github.com/Delliaf/ORICO_3259C3/issues/1) | [#13](https://github.com/Delliaf/ORICO_3259C3/pull/13) | [b99a1e9](https://github.com/Delliaf/ORICO_3259C3/commit/b99a1e95cc0ae7896105dedc4115851a827bcb62) | Historical pre-decode observations; superseded by PR14 for codec |
+| W01 | [#1](https://github.com/Delliaf/ORICO_3259C3/issues/1) | [#14](https://github.com/Delliaf/ORICO_3259C3/pull/14) | [ef13b3b](https://github.com/Delliaf/ORICO_3259C3/commit/ef13b3b33b6c2e66b54626c4b31a0d10b224c133) | Phase16A/B; 362 global unresolved W1 MOVX, host models; target compiler blocked |
+| W07/emulator | [#15](https://github.com/Delliaf/ORICO_3259C3/issues/15) | [#16](https://github.com/Delliaf/ORICO_3259C3/pull/16) | [efef63b](https://github.com/Delliaf/ORICO_3259C3/commit/efef63b5e3ddb0b6d5336c26baa075a906a6c629) | E2a explicit bus, experimental dual DPTR, replay; real SPI NOT RUN |
+| W03 | [#3](https://github.com/Delliaf/ORICO_3259C3/issues/3) | — | — | UNMAP bounds/port/error path open |
+| W06 | [#6](https://github.com/Delliaf/ORICO_3259C3/issues/6) | — | — | isolated rig/recovery and owner approval required |
+
+Source snapshot: 7 research PRs, 277 changed paths, no duplicate paths or deletions in pinned trees. Not evidence of semantic compatibility. Integration snapshot target: `integration/research-20261202` (verify the ref exists before use). All research PRs remain independent and draft. See [ARTIFACTS.md](ARTIFACTS.md) and [shared/README.md](shared/README.md).
