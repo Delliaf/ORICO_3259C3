@@ -38,13 +38,17 @@ Use --bank 0/1 and --window 1/2 explicitly. --pc 0x1234 and --breakpoint 0x2345 
 
 E1 uses the Phase14 C helpers with independent runtime opcode fetch, not generated firmware-specific lift. The flat code mapping remains experimental. See [E1 validation](docs/E1.md) for precise limitations and test evidence.
 
+## E2a: explicit XDATA and experimental dual DPTR
+
+Optional CLI profile: `--profile dual-dptr-experimental` (fixed pairs from Phase15; physical semantics not validated). The default flat CPU profile remains strict. In Python, create a `Bus` with explicit `Region` policies, attach to `CpuSession(..., bus=bus)`, schedule deterministic byte events, and use `snapshot()` / `restore()` to repeat instruction traces. No hardware addresses mapped by default. ABI v2 requires rebuilding the native library. See [E2a validation and API example](docs/E2A.md).
+
 ## Design and milestones
 
 | Stage | Acceptance | Status |
 |---|---|---|
 | E0 | SHA, both banks, 10 outer CRCs, two inner checksums, read-only synthetic tests | implemented; original input NOT RUN |
 | E1 | Runtime byte fetch, standard ISA, explicit traps, independent CPU tests | implemented flat probe; incomplete extensions/semantic validation |
-| E2 | CODE/IRAM/SFR/XDATA routing, dual DPTR, reset, IRQ and ROM boundaries | open |
+| E2 | CODE/IRAM/SFR/XDATA routing, dual DPTR, reset, IRQ and ROM boundaries | partial: explicit bus, experimental dual DPTR, in-memory replay; IRQ/ROM/physical map open |
 | E3 | Deterministic clock, virtual ATA disks with image/snapshot/cache/fault semantics | open |
 | E4 | Evidence-linked controller DMA, USB BOT/UAS and independent port events | open |
 | E5 | Boot and all 18 scenario outcomes; differential regression original vs modified | open |
