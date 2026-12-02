@@ -62,5 +62,5 @@ def gate(raw,packed,root,*,manifest=None,taskfile_source=None,capacity=False):
                                                                   td/"emulator/core",td)
         if capacity:
             import capacity_guard
-            result["capacity_provenance"]=capacity_guard.gate(raw,packed,manifest,td/"emulator/core",td) if abi==9 else {"status":"not-run","reason":"ABI9 capacity oracle required"}
+            result["capacity_provenance"]=capacity_guard.gate(raw,packed,manifest,td/"emulator/core",td,checked=capacity=="checked") if abi==9 else {"status":"not-run","reason":"ABI9 capacity oracle required"}
     return {"emulator_pin":PINS[abi][0],"session_abi":abi,**result}

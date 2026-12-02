@@ -7,6 +7,7 @@ import build as base
 import identity
 import f03
 import f03_end
+import f03_capacity
 import multi
 
 HERE=Path(__file__).resolve().parent
@@ -26,17 +27,18 @@ def check_layout(modules):
     for m in modules:
         require(not any(multi.overlaps((m.start,m.end),p) for p in SPANS),"capacity dependency overlap")
 
-def summary(result):
-    require(result==COUNTS and all(type(v) is int for v in result.values()),"capacity provenance matrix incomplete")
+def summary(result,checked=False):
+    expected={**COUNTS,"out_of_capacity_accepted_pairs":0,"candidate_steps":2235328} if checked else COUNTS
+    require(result==expected and all(type(v) is int for v in result.values()),"capacity provenance matrix incomplete")
 
-def gate(raw,packed,manifest,core,td):
-    """Caller supplies verified session core. Only EXP04 accepted."""
+def gate(raw,packed,manifest,core,td,checked=False):
+    """Caller supplies verified session core. Only exact EXP04/05 accepted."""
     require(base.legacy.sha(raw)==base.legacy.SHA,"capacity baseline")
     base.packer.verify(packed)
     for p in base.packer.W2:
         require(base.legacy.sha(packed[p+f03.START:p+f03.END])==f03.COMPILED and
-                base.legacy.sha(packed[p+f03_end.START:p+f03_end.END])==f03_end.COMPILED,
-                "capacity experiment requires EXP04")
+                base.legacy.sha(packed[p+f03_end.START:p+f03_end.END])==(f03_capacity.COMPILED if checked else f03_end.COMPILED),
+                "capacity experiment requires exact EXP04/05")
         for a,b in SPANS:
             require(raw[p+a:p+b]==packed[p+a:p+b],"capacity dependency changed")
     exe=td/"capacity-guard"
@@ -49,7 +51,8 @@ def gate(raw,packed,manifest,core,td):
             path.write_bytes(image[p:p+base.LIMIT]);paths.append(path)
         return paths
     old=views(raw,"stock");new=views(packed,"candidate")
-    result=json.loads(base.run([exe,*old,*new],td,timeout=120));summary(result)
+    mode=["checked"] if checked else []
+    result=json.loads(base.run([exe,*old,*new,*mode],td,timeout=120));summary(result,checked)
     rejected=[]
     for name,o,a,b in MUTATIONS:
         # Mutate both sides. Differential equality alone cannot reject these.
@@ -60,13 +63,15 @@ def gate(raw,packed,manifest,core,td):
         require(sr["configuration_preserved"] and cr["configuration_preserved"] and
                 not sr["release_approved"] and not cr["release_approved"],"capacity negative structure")
         bad_old=views(stock_mutant,"bad-stock");bad_new=views(candidate_mutant,"bad-candidate")
-        p=subprocess.run([str(x) for x in (exe,*bad_old,*bad_new)],cwd=td,capture_output=True,text=True,timeout=120)
+        p=subprocess.run([str(x) for x in (exe,*bad_old,*bad_new,*mode)],cwd=td,capture_output=True,text=True,timeout=120)
         require(p.returncode==1 and "FAIL line " in p.stderr,"capacity oracle missed "+name)
         rejected.append(name)
     return {**result,"negative_controls_rejected":rejected,
+            "out_of_capacity_rejected_pairs":2048 if checked else 0,
+            "synthetic_capacity_check_passed":checked,
             "source":"IDENTIFY 36C8/3678 -> 3E08+6*index or 3F98 -> 4CFE+78h*context",
             "consumer":"READ CAPACITY(16) local fragment, IRAM43 index, explicit subtract-one model",
             "capacity_validation_proven":False,"capacity_table_freshness_proven":False,
             "physical_port_mapping_proven":False,"hardware_arithmetic_proven":False,
-            "out_of_capacity_counterexample_is_local":True,"actual_dsm_dispatch_proven":False,
+            "capacity_observation_is_local":True,"out_of_capacity_counterexample_is_local":not checked,"actual_dsm_dispatch_proven":False,
             "hardware_validated":False,"release_approved":False}

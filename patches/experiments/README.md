@@ -36,3 +36,7 @@ Add `--experimental-f03` to `evaluate-exp02` to build a report-only experimental
 ## W08.11 — EXP04 capacity provenance
 
 Full Hybrid EXP04 qualified. The ABI9 session path now adds a bounded capacity-source/promotion/READ CAPACITY fragment check and explicit out-of-capacity UNMAP counterexamples. It protects current behavior but does not approve it: 2,048 local out-of-capacity ranges still accepted. ABI8 reports this new test not-run. No new firmware edits. See [W08.11 handoff](../../release/handoffs/2026-12-02-W08.11-capacity.md).
+
+## W08.12 — EXP05 capacity-table candidate
+
+`--experimental-f03-capacity` selects report-only EXP05 and requires exact ABI9 session root; excludes EXP04 flag. Actual packed Classic tests reject all 2,048 previously reproduced local out-of-table ranges. Uses the RC16 context table under explicit stable-buffer/table assumptions, adds one temporary stack byte. Does not prove physical capacity, mapping, freshness, host completion or IRQ safety. No export. See [W08.12](../../release/handoffs/2026-12-02-W08.12-f03-capacity.md).

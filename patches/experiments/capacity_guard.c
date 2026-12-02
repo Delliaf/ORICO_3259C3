@@ -64,7 +64,7 @@ static unsigned run(w1_cpu *c,unsigned start,unsigned end){
  c->pc=start;
  for(unsigned i=0;i<4096;i++){
   struct emu_fault f;
-  if(c->pc==end)return i;
+  if(c->pc==end||(end==0x3168&&c->pc==0x497d))return i;
   if(emu_step_mapped_ie(c,&f,EMU_DUAL_DPTR_EXPERIMENTAL,0,NULL,1)!=EMU_OK){
    fprintf(stderr,"trap pc=%04x address=%04x reason=%d\n",f.pc,f.address,f.reason);return 0;
   }
@@ -96,7 +96,9 @@ int main(int argc,char **argv){
  const uint64_t sizes[]={0,1,0x12345678,0x123456789abcULL,MASK48};
  unsigned long long total=0,producers=0,indexed=0,shared=0,promotions=0,consumers=0,
   zero_count_table=0,range_pairs=0,capacity_missed=0,valid_ranges=0,oldsteps=0,newsteps=0,alu=0;
- CHECK(argc==5);
+ CHECK(argc==5||argc==6);
+ unsigned checked=argc==6&&!strcmp(argv[5],"checked");
+ CHECK(argc==5||checked);
  for(unsigned bank=0;bank<2;bank++){
   CHECK(load(argv[1+bank],orig)&&load(argv[3+bank],mod));
   for(unsigned rb=0;rb<4;rb++)for(unsigned ea=0;ea<2;ea++){
@@ -167,11 +169,22 @@ int main(int argc,char **argv){
     map_le(&x,0x3558,0xa5a5a5a5,4,1);map_le(&x,0x355c,0xa5a5,2,1);map_le(&x,0x355e,0xa5a5a5a5a5a5ULL,6,1);
     b=a;b.code=mod;b.ctx=&y;y=x;
     unsigned n=run(&a,0x496c,0x3168),m=run(&b,0x496c,0x3168);
-    CHECK(n&&m&&a.pc==0x3168&&b.pc==0x3168&&a.iram[0x42]==0&&b.iram[0x42]==0);
-    CHECK(le(&x,0x355e,6)==lba&&le(&y,0x355e,6)==lba&&le(&x,0x3558,4)==blocks&&le(&y,0x3558,4)==blocks);
-    for(unsigned j=0;j<y.t;j++)CHECK(y.trace[j].a<0x4cfe||y.trace[j].a>0x4cfe + 0x78*7+5);
+    CHECK(n&&m&&a.pc==0x3168&&a.iram[0x42]==0);
+    unsigned invalid=lba>=count||blocks>count-lba;
+    CHECK(le(&x,0x355e,6)==lba&&le(&x,0x3558,4)==blocks);
+    if(checked&&invalid){
+     CHECK(b.pc==0x497d&&b.iram[0x41]==3&&b.iram[0x42]==1&&get(&y,0x3488+lun)==6&&y.writes==4);
+     CHECK(le(&y,0x355e,6)==0xa5a5a5a5a5a5ULL&&le(&y,0x3558,4)==0xa5a5a5a5);
+    }else{
+     CHECK(b.pc==0x3168&&b.iram[0x42]==0&&le(&y,0x355e,6)==lba&&le(&y,0x3558,4)==blocks);
+    }
+    unsigned table_reads=0;
+    for(unsigned j=0;j<y.t;j++)if(y.trace[j].a>=0x4cfe&&y.trace[j].a<=0x4cfe + 0x78*7+5){
+     CHECK(checked&&!y.trace[j].w&&table_reads<6&&y.trace[j].a==0x4cfe + 0x78*i+table_reads);table_reads++;
+    }
+    CHECK(table_reads==(checked?6:0));
     for(unsigned j=0;j<x.t;j++)CHECK(x.trace[j].a<0x4cfe||x.trace[j].a>0x4cfe + 0x78*7+5);
-    if(lba>=count||blocks>count-lba)capacity_missed++;else valid_ranges++;
+    if(invalid){if(!checked)capacity_missed++;}else valid_ranges++;
     range_pairs++;oldsteps+=n;newsteps+=m;total++;
    }
   }
