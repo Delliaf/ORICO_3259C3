@@ -21,3 +21,6 @@ The table above remains a reproducible snapshot. [Current open PRs](https://gith
 
 ## External research reference (2026-12-02)
 [Issue #22](https://github.com/Delliaf/ORICO_3259C3/issues/22): [iXBT review](docs/references/ixbt-2026-12-02.md) and [machine-readable leads](docs/references/ixbt-2026-12-02.json). JMS561U/0565 recovery report, clone-mode tool leads, configuration preservation, identity/TRIM and fault scenarios. External anecdotal evidence only, not a new task assignment or proof of target hardware. Read relevant sections at next normal checkpoint; existing branch scope unchanged.
+
+## Additional enclosure research (2026-12-02)
+[Issue #24](https://github.com/Delliaf/ORICO_3259C3/issues/24): [4PDA comparative report](docs/references/4pda-2026-12-02.md), [structured leads](docs/references/4pda-2026-12-02.json). Same-model positive report, dual-bay failure anecdotes, cold-start/VBUS and identity, comparative tool sources (JMS578 ROM research is NOT authorization for destructive operations). Read at relevant normal checkpoint; no task reassignment.

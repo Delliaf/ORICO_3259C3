@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "source": "https://4pda.to/forum/index.php?showtopic=510629",
+  "date": "2026-12-02",
+  "parts": [
+    {
+      "part": 1,
+      "bytes": 288906,
+      "lines": 3371,
+      "headers": 500,
+      "sha256": "8e8f4604351456a60417808de431635dffeb39f988b9adaa8cc0c06e183a783e",
+      "from": "2013-10-21",
+      "to": "2023-10-02"
+    },
+    {
+      "part": 2,
+      "bytes": 307185,
+      "lines": 3240,
+      "headers": 500,
+      "sha256": "eaf257c7d1dcb6037747ee1bf39e849462258e0379fabbbf5db31dd0a6307847",
+      "from": "2023-10-03",
+      "to": "2024-04-09"
+    },
+    {
+      "part": 3,
+      "bytes": 367096,
+      "lines": 4334,
+      "headers": 500,
+      "sha256": "94df8ef3f9b9bebfbf18428fda9ff2a02dfaf51597cfe6e0686e8c154a840c5b",
+      "from": "2024-04-09",
+      "to": "2024-12-03"
+    },
+    {
+      "part": 4,
+      "bytes": 324780,
+      "lines": 3852,
+      "headers": 500,
+      "sha256": "6f6f20f1b009d3fdff6e0aabc0fe3b31bb5032cf861ebf3d87c28349853eee28",
+      "from": "2024-12-03",
+      "to": "2025-05-27"
+    },
+    {
+      "part": 5,
+      "bytes": 270627,
+      "lines": 3088,
+      "headers": 500,
+      "sha256": "40866ac5e89c74ee578da98314c7efd2822de85403c48eca7e9c472aad798526",
+      "from": "2025-05-29",
+      "to": "2026-05-21"
+    },
+    {
+      "part": 6,
+      "bytes": 79298,
+      "lines": 1113,
+      "headers": 145,
+      "sha256": "34dfbcac92d8c4dbc3382682a6aa5200c3a24ec32f38be10e330c6805ba57bf0",
+      "from": "2026-05-21",
+      "to": "2026-11-09"
+    }
+  ],
+  "scan": {
+    "direct_blocks": 29,
+    "secondary_blocks": 67,
+    "method": "targeted keyword review and adjacent context"
+  },
+  "leads": [
+    {
+      "id": "4PDA-01",
+      "priority": "P0",
+      "workstreams": "W01/W05/W07",
+      "part": 2,
+      "line": 2964,
+      "author": "Vyacheslav-S",
+      "date": "2024-03-11 18:56",
+      "url": "https://4pda.to/forum/index.php?showtopic=510629&st=960",
+      "report": "Same ORICO 3259C3 / 152D:0561, reported JMS561, two WD30EFRX 3TB, Orange Pi 3 LTS + OMV, roughly two years working; network limited by GbE; spindles stop when idle and resume on requests.",
+      "limit": "Post #962 verified online; #966 also reports no disk problems. No chip photograph/firmware version, no proof our physical SKU or safety. Compare host behavior rather than change model designation.",
+      "followup": "Keep positive control scenario for two ports and repeated idle/wake; collect firmware and board identity only if owner supplies.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "4PDA-02",
+      "priority": "P0",
+      "workstreams": "W05/W04/emulator",
+      "part": 1,
+      "line": 716,
+      "author": "CyberFenixPro",
+      "date": "2021-05-14 12:15",
+      "url": "https://4pda.to/forum/index.php?showtopic=510629",
+      "report": "ORICO 3259RU3 reported JMS561 RAID1; SMART failure, controller disconnect during backup/write, all disks disappear, filesystem inaccessible after power cycle. Earlier 07–08 May posts report prior errors and possible contacts/power.",
+      "limit": "RAID model is not 3259C3; no raw trace or confirmed cause; earlier errors not identified because screenshot absent. The reply links iXBT page 128, so do not double-count as independent iXBT incident.",
+      "followup": "Compare PR11 incident; test shared transport failure, pending writes, explicit errors and port isolation. RAID-specific behavior separate.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "4PDA-03",
+      "priority": "P0",
+      "workstreams": "W05/W04/W06/emulator",
+      "part": 3,
+      "line": 1879,
+      "author": "alpesyn",
+      "date": "2024-08-22 19:59",
+      "url": "https://4pda.to/forum/index.php?showtopic=510629",
+      "report": "MAIWO dual-bay RAID enclosure reported JMS561, EXOS 8/12 TB; original PSU reported ripple and replaced. Later LED state changed in idle without disconnect, then filesystem damage on both disks; further episode unexpected activity then inaccessible volumes after ~15 min, repeated after reboot.",
+      "limit": "No scope waveform, storage mode, logs or drive diagnostics; no causal link between LEDs, PSU, firmware and data loss. 15 minutes not watchdog constant. Different board.",
+      "followup": "Model independent media stall, controller-wide failure, cached writes, no false durable completion; verify LEDs never treated as proof safe to power off.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "4PDA-04",
+      "priority": "P0",
+      "workstreams": "W01/W05/emulator",
+      "part": 2,
+      "line": 864,
+      "author": "Nobody4",
+      "date": "2023-11-06 09:34 / 10:52 / 12:17",
+      "url": "https://4pda.to/forum/index.php?showtopic=510629&st=620",
+      "report": "Acasis EC7252 reported JMS561. External power first leads to spin-up then shutdown; subsequent USB connect requires reconnect after long power-off. Timer adjustment reportedly ineffective. #631–632 verified online; user says normal loaded operation.",
+      "limit": "No VBUS waveform, rail state or register trace; host connect/disconnect and cold state are hypotheses, not confirmed MMIO.",
+      "followup": "Add cold boot power-before-USB, USB-before-power, simultaneous, long off vs warm reset, late attach, loss/reappearance of VBUS while external rail remains. Assert no unintended rail-off and bounded recovery.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "4PDA-05",
+      "priority": "P0",
+      "workstreams": "W01/W06/W08",
+      "part": 2,
+      "line": 748,
+      "author": "Nobody4",
+      "date": "2023-11-03 07:29 / 11-04 11:10",
+      "url": "https://4pda.to/forum/index.php?showtopic=510629&st=600",
+      "report": "Acasis update failed with changed PID and USB error; subsequent post at part2 line802 reports recovery successful. Author suspects supplied INI targeted another controller.",
+      "limit": "Recovery suggestion at line754 was extrapolated from ASMedia, not confirmed pin mapping; no exact recovered image or mechanism established; manufacturer responsibility speculative.",
+      "followup": "Offline compare INI project selection, preserve config, validate backup; no pin shorting or real hardware action. Cross-reference IXBT-01/02/06.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "4PDA-06",
+      "priority": "P1",
+      "workstreams": "W05/W01",
+      "part": 2,
+      "line": 2158,
+      "author": "Nobody4",
+      "date": "2023-12-28 10:10",
+      "url": "https://4pda.to/forum/index.php?showtopic=510629&st=820",
+      "report": "MAIWO K35272U3 reported JMS561; disks do not stop in idle, stop only upon USB removal. Author asks about EEPROM/Firmware Update and Acasis crossflash.",
+      "limit": "Not proof rail remains powered, board compatibility or same firmware; no successful crossflash reported.",
+      "followup": "Compare configurable idle behavior and detach behavior; obtain OEM images only for static comparison.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "4PDA-07",
+      "priority": "P0",
+      "workstreams": "W02/W03/W07",
+      "part": 4,
+      "line": 1055,
+      "author": "Sunshineman",
+      "date": "2025-02-04 16:32 / 19:23",
+      "url": "https://4pda.to/forum/index.php?showtopic=510629",
+      "report": "Acasis EC7252 with two Samsung 850 EVO in individual-disk mode, reported JMS561. Windows identifies SSD as HDD, author says TRIM not working; CrystalDiskInfo works, Samsung utility does not.",
+      "limit": "No direct UNMAP trace or actual trimcheck in text; cannot infer TRIM from media type or vendor utility compatibility. Inverse of our F01 symptom.",
+      "followup": "Test HDD/TRIM capable, SSD/without provisioning, mixed two ports, B1 vs B0/B2 independently, SAT12/16 per LUN.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "4PDA-08",
+      "priority": "P0",
+      "workstreams": "W01/W08",
+      "part": 3,
+      "line": 67,
+      "author": "Panamaaa",
+      "date": "2024-04-12 11:03",
+      "url": "https://4pda.to/forum/index.php?showtopic=510629",
+      "report": "Links to Zibri JMS577/578/579 firmware customizer; user reports generated image was accepted. Part3 line2932 reports changing standby on DEXP JMS579.",
+      "limit": "Different generation; not a native firmware compiler, no 56x compatibility; verify license and pin revision before code import.",
+      "followup": "Study generator JS and config/CRC transformations offline; compare structurally with W08, do not transplant offsets.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "4PDA-09",
+      "priority": "P1",
+      "workstreams": "W01/W08",
+      "part": 6,
+      "line": 325,
+      "author": "Technics66 / Stasiz",
+      "date": "2026-06-18 19:56–22:47",
+      "url": "https://4pda.to/forum/index.php?showtopic=510629",
+      "report": "JMS583 NVRAM string length experiment: prefix 0E 03 for JMS583, changed to 26 03 for JMS583 USB to NVMe; empty 02 03. PID A580 vs 0583. Map to HDD String suggested; MPTool 1.16.16.3 / 1.16.16.5 attachments mentioned; timer visibility reportedly chip-dependent.",
+      "limit": "Interpretation as USB string descriptor length/type 03 is a hypothesis consistent with 6/18 UTF-16 code units plus 2-byte header, not proven ORICO offset. Attachments absent; host cached disk name not proof firmware persists identity.",
+      "followup": "Trace USB descriptor construction and MPTool GUI gating in current dumps/tools; keep NVRAM data separate from code.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "4PDA-10",
+      "priority": "P1",
+      "workstreams": "W05/emulator",
+      "part": 6,
+      "line": 305,
+      "author": "Technics66",
+      "date": "2026-06-17 20:44 / 21:54",
+      "url": "https://4pda.to/forum/index.php?showtopic=510629",
+      "report": "JMS583 + NVMe measured about 400 mA idle, 610 mA read, 560 mA with LED off after five minutes. RTL9210 comparison 225/630/135 mA. Reply says deeper sleep later possible.",
+      "limit": "Other architecture and device; single user's USB meter observations, no rail trace or validated temperature. LED off does not prove sleep or low power.",
+      "followup": "Model LED, media idle, PHY, rail and background work separately. No numeric transfer to JMS56x.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "4PDA-11",
+      "priority": "P1",
+      "workstreams": "W04/W05/emulator",
+      "part": 1,
+      "line": 1361,
+      "author": "S-trace",
+      "date": "2022-10-26 23:53",
+      "url": "https://4pda.to/forum/index.php?showtopic=510629",
+      "report": "AgeStar JMS576 (152D:0576), Linux 6.0.2, repeatable random mixed workload errors, app 4 MiB blocks through LVM-Thin; disabling UAS reportedly did not fix disconnect.",
+      "limit": "No actual on-wire command sizes, no logs or root cause; not JMS56x.",
+      "followup": "Add mixed random I/O and variable host segmentation with BOT/UAS independent tests; do not assume disabling UAS solves fault.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "4PDA-12",
+      "priority": "P1",
+      "workstreams": "W01/W07",
+      "part": 4,
+      "line": 605,
+      "author": "Stasiz",
+      "date": "2024-12-28 09:28",
+      "url": "https://4pda.to/forum/index.php?showtopic=510629",
+      "report": "FwUpdateTool_v1_19_16_49__jms_fw_reader.zip attachment, part4 line2196 references FwUpdateTool_v1_19_17_6.zip; part4 line3369 references jm583_00.02.01.04_AGESTAR_nvram.zip and StandbyTimer in JMEEPROM.",
+      "limit": "Only names in text; binaries not supplied; versions overlap existing W01 and iXBT leads.",
+      "followup": "Check inventory and hashes before requesting duplicates; compare OEM config schema offline.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "4PDA-13",
+      "priority": "P1",
+      "workstreams": "W01/W06",
+      "part": 5,
+      "line": 1732,
+      "author": "vit2002",
+      "date": "2025-11-21 18:29",
+      "url": "https://4pda.to/forum/index.php?showtopic=510629",
+      "report": "Owner of dead two-disk dock reports physical JMS561U and asks for dump / whether JMS561 image can work.",
+      "limit": "Question, not successful recovery; no model/board, firmware or verification.",
+      "followup": "Do not equate 561 and 561U; prioritize donor images and physical marking.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "4PDA-14",
+      "priority": "P1",
+      "workstreams": "W05/W08",
+      "part": 6,
+      "line": 416,
+      "author": "chapadmitry",
+      "date": "2026-07-25 14:53",
+      "url": "https://4pda.to/forum/index.php?showtopic=510629",
+      "report": "Acasis EC7252 JMS561 owner wants disable head parking via MPT; no verified solution in that post.",
+      "limit": "Head parking, spindle stop and rail-off distinct; no reported success.",
+      "followup": "Use ATA SMART counter semantics and observe state separately in emulator; no production setting changes.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "4PDA-15",
+      "priority": "P1",
+      "workstreams": "W01/W02",
+      "part": 2,
+      "line": 647,
+      "author": "odinniki",
+      "date": "2023-11-01 14:08",
+      "url": "https://4pda.to/forum/index.php?showtopic=510629&st=600",
+      "report": "Acasis EC7352 / Ugreen CM198 suggested JMS561U; later part5 line2194 calls EC7352 JMS561 and mentions possible partition loss.",
+      "limit": "Conflicting user reports; no board proof; not an established donor compatibility matrix.",
+      "followup": "List as candidate devices only; require physical mark and firmware hash.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "4PDA-16",
+      "priority": "P2",
+      "workstreams": "W05/W06",
+      "part": 5,
+      "line": 62,
+      "author": "Atashka-56",
+      "date": "2025-05-31 23:07",
+      "url": "https://4pda.to/forum/index.php?showtopic=510629",
+      "report": "Ugreen CM472 and ORICO 3588US3 reported electronic power switch requiring manual restart after power loss.",
+      "limit": "Other board, unknown power-control topology. Suggestions in replies not validated.",
+      "followup": "Separate power restoration/autostart policy from intentional manual off. No electrical modification.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "4PDA-17",
+      "priority": "P2",
+      "workstreams": "W05/W07",
+      "part": 6,
+      "line": 353,
+      "author": "svew332",
+      "date": "2026-06-20 19:42 / 23:21",
+      "url": "https://4pda.to/forum/index.php?showtopic=510629",
+      "report": "6 TB HDD parking reportedly increased via adapter and reduced directly attached SATA/PSU; bridge model unspecified.",
+      "limit": "No SMART log or chip identity; not evidence of ORICO defect.",
+      "followup": "Include idle/polling profiles and distinguish head unload from spindle/rail state.",
+      "target_hardware_validated": false
+    }
+  ],
+  "external_tools": [
+    {
+      "name": "Zibri/JMS579",
+      "url": "https://github.com/Zibri/JMS579",
+      "status": "Forum 4PDA-08; public repository listing and README opened; JS customizer for 577/578/579. No license displayed in opened listing; not imported."
+    },
+    {
+      "name": "Zibri/JMS578",
+      "url": "https://github.com/Zibri/JMS578",
+      "status": "Forum 4PDA-08; exact link reported, not independently opened."
+    },
+    {
+      "name": "Zibri web customizer",
+      "url": "https://zibri.github.io/JMS579/index2.html",
+      "status": "Forum 4PDA-08; not executed."
+    },
+    {
+      "name": "BertoldVdb/jms578flash",
+      "url": "https://github.com/BertoldVdb/jms578flash",
+      "status": "External follow-up, README opened 2026-12-02; MIT tool, Go packages image/jmshal/jmsmods/jmstasks/scsi/spiflash. Author describes boot ROM, vendor-command paths, firmware extraction and SPI access; ROM license unknown. IMPORTANT: ROM-dump operation explicitly erases flash; do not execute. JMS578 only, static reading of public source for comparison; no assumption of 56x compatibility. No ROM bytes retrieved."
+    },
+    {
+      "name": "derexiaon/adata-hd710pro-trim-uas",
+      "url": "https://github.com/derexiaon/adata-hd710pro-trim-uas",
+      "status": "External search result only; page open failed. NVRAM/trim/uas comparison candidate, not independently verified."
+    }
+  ]
+}
