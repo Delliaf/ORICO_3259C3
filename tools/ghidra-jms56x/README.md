@@ -50,3 +50,7 @@ Keep W01 and emulator ownership unchanged. Next: independently compare valid-dom
 ## Upstream attribution
 
 Ghidra by NSA, Apache-2.0, official tag [Ghidra_12.2_build](https://github.com/NationalSecurityAgency/ghidra/tree/Ghidra_12.2_build). Generator uses the installed upstream 8051 SLEIGH/processor/compiler files, pinned by SHA-256, with a local derivative; preserve upstream license and notices when redistributing generated files. No third-party ASMedia code imported, no upstream binaries or generated source copied into this repository.
+
+
+## Original-image checkpoint (2026-12-02)
+See [ORIGINAL_PHASE20_A.md](ORIGINAL_PHASE20_A.md) / [ORIGINAL_PHASE20_B.md](ORIGINAL_PHASE20_B.md) for verified original-image W1/W2 imports, new opt-in SP-corrected language profiles, Phase20 dispatch plan and annotations, and actual P-code execution of original Dual DPTR and SPI fragments. Use `bootstrap-isolated.sh` in a new private tool directory and `test_original.sh` with locally verified owner input (never public CI). New `code_context.py` profiles `jms56x-w1-sp` and `jms56x-w2-sp`; old profiles retained. No physical ABI, page source, bank mapping or ROM proof. No generated project databases or firmware bytes committed.
