@@ -9,7 +9,11 @@ public class OriginalW2HardwareProbe extends GhidraScript {
     int checks=0,steps=0,dpCases=0,spiCases=0;
     Address a(String s,long x){return currentProgram.getAddressFactory().getAddressSpace(s).getAddress(x);}
     int reg(EmulatorHelper e,String s){return e.readRegister(s).intValue();}
-    void set(EmulatorHelper e,String s,int x){e.writeRegister(s,x);}
+    boolean banked(){return currentProgram.getLanguageID().toString().contains("-alu-experimental");}
+    void set(EmulatorHelper e,String s,int x){
+        if(banked()&&s.matches("R[0-7]"))e.writeMemory(a("INTMEM",(reg(e,"PSW")&0x18)+(s.charAt(1)-'0')),new byte[]{(byte)x});
+        else e.writeRegister(s,x);
+    }
     void check(boolean b,String why)throws Exception{if(!b)throw new Exception(why);checks++;}
     int get(EmulatorHelper e,String s,int p){return e.readMemoryByte(a(s,p))&255;}
     void put(EmulatorHelper e,String s,int p,int v){e.writeMemory(a(s,p),new byte[]{(byte)v});}
@@ -30,7 +34,7 @@ public class OriginalW2HardwareProbe extends GhidraScript {
         start(e,entry,0);set(e,"R3",length);set(e,"R4",dst>>8);set(e,"R5",dst&255);set(e,"R6",src>>8);set(e,"R7",src&255);
         // Ghidra's legacy BITS space is distinct from SFR storage. Seed/read the bit
         // used by this fragment; this is not a proof of cross-alias semantics.
-        put(e,"BITS",0xaf,ea);
+        if(banked())put(e,"SFR",0xa8,0x35|(ea<<7));else put(e,"BITS",0xaf,ea);
         byte[] expected=new byte[bytes];
         for(int i=0;i<bytes;i++){
             int v=entry==0xab00?(i*17+length)&255:currentProgram.getMemory().getByte(a("CODE",src+i))&255;
@@ -42,7 +46,7 @@ public class OriginalW2HardwareProbe extends GhidraScript {
         check(done(e),"Dual DPTR return budget");
         check(reg(e,"SP")==0xa0,"Dual DPTR SP");
         check(reg(e,"JM_DPSEL")==0,"Dual DPTR selector restored");
-        check(get(e,"BITS",0xaf)==ea,"EA bit restored");
+        check(banked()?get(e,"SFR",0xa8)==(0x35|(ea<<7)):get(e,"BITS",0xaf)==ea,"EA bit restored");
         for(int i=0;i<bytes;i++)check(get(e,"EXTMEM",dst+i)==(expected[i]&255),"Dual DPTR copied byte");
         check(get(e,"EXTMEM",dst-1)==0x5a&&get(e,"EXTMEM",dst+bytes)==0xa5,"Dual DPTR neighbor");
         dpCases++;
@@ -75,7 +79,7 @@ public class OriginalW2HardwareProbe extends GhidraScript {
         spiCases++;
     }
     public void run()throws Exception{
-        check(currentProgram.getLanguageID().toString().equals("8051:BE:16:JMS56x-W2-SP-experimental"),"wrong profile");
+        check(Set.of("8051:BE:16:JMS56x-W2-SP-experimental","8051:BE:16:JMS56x-W2-alu-experimental").contains(currentProgram.getLanguageID().toString()),"wrong profile");
         byte[] code=new byte[0xdf65];check(currentProgram.getMemory().getBytes(a("CODE",0),code)==code.length,"CODE read");
         check(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(code)).equals("2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54"),"baseline CODE mismatch");
         EmulatorHelper e=new EmulatorHelper(currentProgram);
