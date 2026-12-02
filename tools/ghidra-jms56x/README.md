@@ -102,3 +102,7 @@ See [ORIGINAL_PHASE20_A.md](ORIGINAL_PHASE20_A.md) / [ORIGINAL_PHASE20_B.md](ORI
 
 ## W1 RAID fragment contracts
 [RAID_CONTRACTS.md](RAID_CONTRACTS.md) documents original W1b0 descriptor caller 4330..4339 (7857) and transfer fragment 72C6..72FA, with bounded SFR/XDATA fixtures, stack and ordered-write oracle. 1152 Ghidra scenarios passed; 96 expected strict native SFR stops retained, not full native equivalence. test_raid_contracts.sh full run PASS. Generated traces and contracts stay private.
+
+
+## CODE-as-data provenance audit
+[CODE_DATA_PROVENANCE.md](CODE_DATA_PROVENANCE.md) and code_data_audit.py audit pinned W01 evidence against seven W05/W08 reserved interval profiles. 39 conditional finite MOVC origins, four unresolved dynamic sources, no finite intersection with existing reserved spans; no global reachability or release approval. Five input blobs verified, 15 local Python test groups PASS twice, deterministic catalog report. Optional raw Ghidra/context mode NOT RUN due exhausted ATL compute credit; pre-call domains not actual post-frame proof. Keep generated reports private.
