@@ -54,3 +54,7 @@ Ghidra by NSA, Apache-2.0, official tag [Ghidra_12.2_build](https://github.com/N
 
 ## Original-image checkpoint (2026-12-02)
 See [ORIGINAL_PHASE20_A.md](ORIGINAL_PHASE20_A.md) / [ORIGINAL_PHASE20_B.md](ORIGINAL_PHASE20_B.md) for verified original-image W1/W2 imports, new opt-in SP-corrected language profiles, Phase20 dispatch plan and annotations, and actual P-code execution of original Dual DPTR and SPI fragments. Use `bootstrap-isolated.sh` in a new private tool directory and `test_original.sh` with locally verified owner input (never public CI). New `code_context.py` profiles `jms56x-w1-sp` and `jms56x-w2-sp`; old profiles retained. No physical ABI, page source, bank mapping or ROM proof. No generated project databases or firmware bytes committed.
+
+
+## Banked IRAM and ALU checkpoint
+[ALIAS_ALU.md](ALIAS_ALU.md) documents new separate alias/ALU execution languages, original IRQ tests and native differential. Use install_alias_profiles.py / install_alu_profiles.py after isolated Ghidra setup. New Rn storage uses INTMEM[(PSW & 0x18)+n]; generic compiler spec remains a placeholder. test_alias_alu.sh requires pinned native core, optional verified owner-local original for IRQ. Do not select as a validated compiler ABI or physical hardware model.
