@@ -46,4 +46,8 @@ enum emu_reason emu_step_mapped_dispatch(w1_cpu *s,struct emu_fault *fault,enum 
  * No CRC, timing or physical engine is inferred by the CPU. */
 enum emu_reason emu_step_mapped_integrity(w1_cpu *s,struct emu_fault *fault,enum emu_profile profile,
                                 unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback,unsigned service_queue,unsigned service_dispatch,unsigned service_integrity);
+/* Explicit request gate fixture: write-only F2/F3 and 8F=03.
+ * No physical integrity engine or automatic accept is modeled. */
+enum emu_reason emu_step_mapped_gate(w1_cpu *s,struct emu_fault *fault,enum emu_profile profile,
+                                unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback,unsigned service_queue,unsigned service_dispatch,unsigned service_integrity,unsigned service_gate);
 #endif

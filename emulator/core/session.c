@@ -7,8 +7,8 @@
 #else
 #define API __attribute__((visibility("default")))
 #endif
-struct session { w1_cpu cpu; enum emu_profile profile; unsigned ie_enabled, taskfile_latch, service_readback, service_queue, service_dispatch, service_integrity; uint8_t map[65536]; uint8_t code[]; };
-API unsigned emu_session_abi(void) { return 11; }
+struct session { w1_cpu cpu; enum emu_profile profile; unsigned ie_enabled, taskfile_latch, service_readback, service_queue, service_dispatch, service_integrity, service_gate; uint8_t map[65536]; uint8_t code[]; };
+API unsigned emu_session_abi(void) { return 12; }
 API void *emu_session_create(const uint8_t *code,size_t size,uint16_t pc,const uint8_t *map) {
     if (!code || !size || size>65536) return NULL;
     if (map && size!=65536) return NULL;
@@ -17,14 +17,14 @@ API void *emu_session_create(const uint8_t *code,size_t size,uint16_t pc,const u
     if (!s) return NULL;
     memset(s->map,0,sizeof s->map);
     if (map) memcpy(s->map,map,size); else memset(s->map,1,size);
-    memcpy(s->code,code,size); emu_init(&s->cpu,s->code,size);s->cpu.pc=pc;s->profile=EMU_FLAT;s->ie_enabled=0;s->taskfile_latch=0;s->service_readback=0;s->service_queue=0;s->service_dispatch=0;s->service_integrity=0;return s;
+    memcpy(s->code,code,size); emu_init(&s->cpu,s->code,size);s->cpu.pc=pc;s->profile=EMU_FLAT;s->ie_enabled=0;s->taskfile_latch=0;s->service_readback=0;s->service_queue=0;s->service_dispatch=0;s->service_integrity=0;s->service_gate=0;return s;
 }
 API void emu_session_destroy(void *handle) { free(handle); }
 API unsigned emu_session_pc(void *handle) { return ((struct session *)handle)->cpu.pc; }
 /* result[0..9]: PC, address, opcode, valid, space, write, IE flags/value, opcode latch addr/value */
 API int emu_session_step(void *handle,uint16_t *result,unsigned irq_active) {
     struct session *s=handle;struct emu_fault f;
-    enum emu_reason reason=emu_step_mapped_integrity(&s->cpu,&f,s->profile,irq_active,s->map,s->ie_enabled,s->taskfile_latch,s->service_readback,s->service_queue,s->service_dispatch,s->service_integrity);
+    enum emu_reason reason=emu_step_mapped_gate(&s->cpu,&f,s->profile,irq_active,s->map,s->ie_enabled,s->taskfile_latch,s->service_readback,s->service_queue,s->service_dispatch,s->service_integrity,s->service_gate);
     result[0]=f.pc;result[1]=f.address;result[2]=f.opcode;result[3]=f.opcode_valid;result[4]=(uint16_t)f.space;result[5]=f.write;
     result[6]=reason==EMU_OK?f.ie_access:0;result[7]=direct_get(&s->cpu,0xa8);
     result[8]=reason==EMU_OK?f.taskfile_write:0;result[9]=f.taskfile_value;
@@ -65,6 +65,9 @@ API void emu_session_service_dispatch(void *handle,unsigned enabled) {
 }
 API void emu_session_service_integrity(void *handle,unsigned enabled) {
     ((struct session *)handle)->service_integrity=!!enabled;
+}
+API void emu_session_service_gate(void *handle,unsigned enabled) {
+    ((struct session *)handle)->service_gate=!!enabled;
 }
 API void emu_session_bus(void *handle,w1_xread_fn rd,w1_xwrite_fn wr) {
     struct session *s=handle; s->cpu.xread=rd; s->cpu.xwrite=wr;
