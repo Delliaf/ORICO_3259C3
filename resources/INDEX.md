@@ -2,7 +2,7 @@
 
 Archive-only branch; do not merge into development. Repository public. Existing owner-uploaded files moved without byte changes. Redistribution rights and publisher authenticity not verified. Do not mirror, run vendor tools against hardware, or cross-flash. No new private inputs may be uploaded by agents. Existing owner backup retained only on explicit owner request; may contain device-specific identifiers. No history rewrite performed.
 
-26 files, 26362514 bytes, distinct archive SHA-256 values.
+27 files, 27733889 bytes, distinct archive SHA-256 values.
 
 | File | Bytes | Purpose |
 |---|---:|---|
@@ -33,9 +33,12 @@ Archive-only branch; do not merge into development. Repository public. Existing 
 | [Jms561-mptool.zip](<vendor_tools/Jms561-mptool.zip>) | 1235352 | Radxa MPTool package; compare archive members before reanalysis |
 | [raidmgr_static_cloudshell2.zip](<vendor_tools/raidmgr_static_cloudshell2.zip>) | 2264664 | ARM ELF and JMicron manual; priority |
 
+| [JMicron_MPTool_1.16.16.3.zip](vendor_tools/JMicron_MPTool_1.16.16.3.zip) | 1371375 | 4PDA Stasiz 2026-06-18; ZIP CRC previously checked; distinct EXE/DLL from 1.16.16.5; test.bin matches known test.bin; original packaging contains third-party logs, do not mirror. |
+
 Verify from repository root with `sha256sum -c resources/SHA256SUMS.txt`. [MANIFEST.json](MANIFEST.json) includes original blob IDs and selected member matches. Different original packages are retained even when EXEs or firmware members coincide. Station-Drivers CE702 .3/.4 images match known donors; MPTool 1.16.16.5 EXE and DLL match the 4PDA package, INIs differ. FwUpdater561U RAR and ZIP contain identical EXE, RAR additionally has readme. Two original 512 KiB SPI reads match baseline raw SHA-256, not ZIP SHA-256. No execution, target build, hardware verification, malware scan or license verification performed.
 
 `ORICO_MPTool_Research_Handoff.zip` removed from current tree at owner's request, not purged from Git history. [Outstanding acquisition leads](MISSING.md). [Donor intake](../docs/references/cloudshell2-donor-intake-2026-12-02.md).
 
-### Acquisition correction
-See [MISSING.md](MISSING.md): the owner supplied MPTool 1.16.16.3 as a chat attachment (CRC verified, not yet in GitHub). Box and Station-Drivers leads point to already cataloged packages according to owner; older Mail.ru link unavailable. No new binary objects added and manifest unchanged.
+
+### Final MPTool intake
+MPTool 1.16.16.3 received and indexed. Prior Box and Station-Drivers leads are already covered; older Mail.ru lead unavailable (owner report). See [MISSING.md](MISSING.md). No new download is required to continue current research.

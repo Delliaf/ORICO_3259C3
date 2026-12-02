@@ -117,6 +117,13 @@
       "description": "ZIP packaging of same named tool version; member equality not yet verified"
     },
     {
+      "path": "resources/vendor_tools/JMicron_MPTool_1.16.16.3.zip",
+      "bytes": 1371375,
+      "git_blob_sha": "af0a44ff23050bd183c37c769545c18fa21383f9",
+      "sha256": "2096f66ebb16b36e6bcd13bc2690b9e7f12a2c362e4dd3af6bc6961591035ed0",
+      "description": "4PDA Stasiz 2026-06-18; ZIP CRC previously checked; distinct EXE/DLL from 1.16.16.5; test.bin matches known test.bin; original packaging contains third-party logs, do not mirror."
+    },
+    {
       "path": "resources/vendor_tools/JMMassProd_v1_16_15_12.zip",
       "bytes": 1076590,
       "git_blob_sha": "e2e74bd91a1f4e355ca6791de82adcc2eaa49447",
@@ -190,9 +197,10 @@
   "source_commits": [
     "069a507628572f3f0d2e7631b961b4c0ac10b73d",
     "0f51e7dda855e468c6426194cfaff093ac9cd69d",
-    "ef13d0c4b8d3d686b89d50460715fb1b61c8e0da"
+    "ef13d0c4b8d3d686b89d50460715fb1b61c8e0da",
+    "0ac8c4463f5079aaeb5d000564fe7575bbab69b4"
   ],
-  "verification": "Initial ten files matched local originals; seven additional files read from GitHub in base64, decoded sizes and SHA-256 calculated (SHA-256 implementation self-tested using abc). New archive member integrity and origin authenticity not verified. Latest intake: nine existing root files matched owner-local bytes by Git blob and SHA-256; five ZIPs passed CRC (including owner backup); two RARs extracted with libarchive; two PDF source briefs readable. Existing blobs moved unchanged. No publisher authenticity or malware verification.",
+  "verification": "Initial ten files matched local originals; seven additional files read from GitHub in base64, decoded sizes and SHA-256 calculated (SHA-256 implementation self-tested using abc). New archive member integrity and origin authenticity not verified. Latest intake: nine existing root files matched owner-local bytes by Git blob and SHA-256; five ZIPs passed CRC (including owner backup); two RARs extracted with libarchive; two PDF source briefs readable. Existing blobs moved unchanged. No publisher authenticity or malware verification. Final MPTool 1.16.16.3 owner upload matched previously checked local archive by Git blob and byte count; original packaging unchanged.",
   "owner_backup": {
     "archive_sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
     "spi_bytes": 524288,
