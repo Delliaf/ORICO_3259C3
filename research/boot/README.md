@@ -9,3 +9,7 @@ See [consolidated/INDEX.md](consolidated/INDEX.md), [integrity audit](consolidat
 ## Current amendment — phase 12
 
 See [consolidated/CURRENT_PHASE12.md](consolidated/CURRENT_PHASE12.md) and [phase12 report](phase12/REPORT_PHASE12_RU.md). W1 candidate graph fixed point reached for paired assignments and explicit list registrations (94.73% b0, 80.92% b1). Remaining orphan/data ranges explicitly classified; no claim of complete firmware recovery. Eight additional test groups passed. Prior historical index retained. No hardware operations or firmware modifications.
+
+## Phase 13 — Window 1 machine-level closure
+
+See [current phase13](consolidated/CURRENT_PHASE13.md), [report](phase13/REPORT_PHASE13_RU.md) and [handoff](phase13/HANDOFF.md). Complete original-only assembly and lossless IR regenerate locally; 25181 instruction encodings and full image equality verified. This is not a standalone replacement or hardware validation. No binary-bearing listings committed.

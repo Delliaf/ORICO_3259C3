@@ -1,0 +1,75 @@
+{
+  "banks": [
+    {
+      "all_decoded_instruction_bytes": 42448,
+      "bank": 0,
+      "candidate_bytes": 42195,
+      "candidate_nodes": 20783,
+      "decoded_sha256": "5cfe657b2bc65d2153eed3d6ff3db9d42f1c007d4bd9b4f27f15cc6f6e5e19ea",
+      "indirect_sites": 18,
+      "movx_sites": 3575,
+      "orphan_nodes": 128,
+      "partition": {
+        "candidate-code": 42195,
+        "inline-constant-data": 20,
+        "inline-switch-data": 417,
+        "isolated-ret": 14,
+        "lookup-data-candidate": 24,
+        "orphan-code": 239,
+        "probable-string-pool": 1551,
+        "zero-bytes": 80
+      },
+      "payload_bytes": 44540,
+      "resolved_movx_sites": 2511,
+      "sfr_registers": 82,
+      "unique_literal_xdata": 786
+    },
+    {
+      "all_decoded_instruction_bytes": 8797,
+      "bank": 1,
+      "candidate_bytes": 8283,
+      "candidate_nodes": 4014,
+      "decoded_sha256": "6a894a91c13ae9af8b8c569f0a9575c44ceff4e09fea75fb99da1f02a0e23d10",
+      "indirect_sites": 7,
+      "movx_sites": 743,
+      "orphan_nodes": 256,
+      "partition": {
+        "candidate-code": 8283,
+        "isolated-ret": 9,
+        "lookup-data-candidate": 24,
+        "orphan-code": 505,
+        "probable-string-pool": 1355,
+        "zero-bytes": 60
+      },
+      "payload_bytes": 10236,
+      "resolved_movx_sites": 628,
+      "sfr_registers": 58,
+      "unique_literal_xdata": 284
+    }
+  ],
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "fragment_cases": {
+    "bank1_pad_snapshot_restore": 256,
+    "clock_snapshot": 512,
+    "context2_dispatch": 768,
+    "context_scan_flat": 36,
+    "event_flag_or": 256,
+    "event_mask_or": 65536,
+    "fc84_init": 1,
+    "hex16_serial": 1536,
+    "hex32_serial": 3072,
+    "indexed_context_pad": 256,
+    "listen_sfr_restore": 65536,
+    "pad_clear": 512,
+    "pad_poll_flat": 1,
+    "secondary_context_setup": 256
+  },
+  "full_image_roundtrip": true,
+  "hardware_validation": false,
+  "indirect_sites": 25,
+  "instruction_encodings_verified": 25181,
+  "mnemonic_assembly_roundtrip": true,
+  "orphan_functions": 18,
+  "standalone_replacement": false,
+  "total_fragment_cases": 138534
+}
