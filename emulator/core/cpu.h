@@ -6,6 +6,7 @@
  * Bus callbacks return zero on success, otherwise must have no side effects. */
 enum emu_reason { EMU_OK, EMU_CODE, EMU_SFR, EMU_XDATA, EMU_PAGE,
                   EMU_RESERVED, EMU_RETI, EMU_DIVZERO, EMU_BAD_ARGUMENT };
+enum emu_profile { EMU_FLAT, EMU_DUAL_DPTR_EXPERIMENTAL };
 enum emu_space { EMU_NONE, EMU_CODE_SPACE, EMU_SFR_SPACE, EMU_XDATA_SPACE };
 struct emu_fault {
     enum emu_reason reason;
@@ -16,4 +17,5 @@ struct emu_fault {
 void emu_init(w1_cpu *s, const uint8_t *code, size_t size);
 /* Returns EMU_OK or a trap, leaves CPU unchanged on trap. */
 enum emu_reason emu_step(w1_cpu *s, struct emu_fault *fault);
+enum emu_reason emu_step_profile(w1_cpu *s, struct emu_fault *fault, enum emu_profile profile);
 #endif
