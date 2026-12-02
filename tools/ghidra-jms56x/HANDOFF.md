@@ -1,0 +1,3 @@
+# Task-local changelog / handoff
+
+2026-12-02 — EXP-20261202-ghidra-jms56x: separate opt-in W2 fixed-pair DPTR candidate SLEIGH language, opaque unknown selectors and paged MOVX, hash-pinned E0 SPI/ZIP importer, restoration/bootstrap and synthetic regressions. Ghidra 12.2, JDK 25.0.5.1, Python 3.13.5, Debian 13 x86_64. After ATL restart and restoration: 227/227 assertions, stock 8051 smoke, 9/9 importer scenarios PASS; see README for exact commands, hashes, source pins and limits. Source scope tools/ghidra-jms56x only. No original bytes, device I/O, root registry or branch changes outside scope. Next compare against native emulator and uCsim with pinned synthetic fixtures; physical DPTR/ROM/bank/MMIO/ABI still unresolved. No firmware release approval.
