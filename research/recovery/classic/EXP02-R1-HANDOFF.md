@@ -1,0 +1,29 @@
+# W05 Classic EXP02-R1 — current power-condition page consistency
+
+Issue #5 / PR #11. Parent b360349d6bf1f5d04de79c8f3757953bb7d42852; tested source cd3cec8bfa45c0714b4455c1aadaa24b70ebcc6c. Scope: minimal original machine-code patches only, no full reconstruction. No hardware, merge, or release approval.
+
+## Inputs and synchronization
+Read current main AGENTS / ARTIFACTS / WORKSTREAMS (blobs 8bf6af52db5fbd6db86fe2fd512f356d37aad1de / fd50dd7b591af24c2d36035196b1064f5dc05f66 / ab2e756ad8f23440892f12a266def687b9cb636e), #17 recent coordination, W05 selective handoff, W08.9 b860a70e2a6ca802079b3ef2ebdc88c4c3e36fae, W01 2de9efad43f20b5ce694c3ef05b8355f0f385473 A6c, W07 169a39d4a8062d9fa37cd9e34c26c0b4819d693f handoff. Emulator at start 03b1a03c8cc905b61f5f98893401fde013e6f033, advanced midtask to cbbffb4fae8e35783ef46ab7d142b235e6b4e78b E4B-FINALIZER: cpu.c 5e0d665b0e242270b90cc1583ea4cb7e0a36dffd / cpu.h 7b9d6977c025e3292548c5b901a37261a5449b11 / w1_cpu.h 6531553378c6b952ba20e4a86b016140fcd49eb8 unchanged across those heads and verified locally by qualifier. W08.10 EXP04 UNMAP and new W07 W1 checkpoint coordination notices reviewed, not integrated. No Ghidra rerun or full upstream emulator suite. Use exact existing W08 builder from 7805e305a3bab3e14348d3484688572f5a25137f; restored original in existing W05 private scratch, Python now available; raw SHA256 6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f verified. No changes to sibling directories or runtime environment. No private binary publication.
+
+## Actual patch
+Original W2 3DCA is power-condition page builder (header 9A 26, 40 bytes total, pointer advance 28h). Direct call sites 2A86 and 2AC4. Page control 00 executes 3E41; reads 4C6D then 3E45 ANL A,#01, writes page+3; copies 4C6E..71 to page+8..11 using AB00. PC 40/80/C0 and other values use distinct original paths. Existing EXP02 bypasses the automatic timer at 6A99 but leaves this reported enable bit unchanged. New candidate changes W2 offset 3E45 expected 5401 to 5400, one actual changed byte at 3E46, both W2 copies. All other fields and branches retained. This masks only the current page enable report to zero; threshold remains configured and reported. It does NOT disable MODE SELECT writes, changeable mask, default or saved page values, or alter the underlying config. Full SCSI MODE SELECT consistency, host transfer and hardware meaning of mode bits are not established. No change to explicit stop/flush, ATA preparation, actual USB detach paths, W1, watchdog, reset or rail controls.
+
+The new manifest is an independent optional R1 extension of EXP02, not W08 EXP03/EXP04 and not a combined UNMAP patch. Existing EXP02 and all prior test sources untouched. Actual packed candidate 524288 B SHA256 015f006652e1de8135850acb1113c5889b7ae01477aabd80386ffa0decab7491, EXP02 SHA256 59ce311be3970c4bd88a217ad13b94cb25a6c3b8f2828f7e4d8ec0c0095b8d47. R1 12 code +32 dependent CRC/header/mirror bytes (44 total), original-reference rebuild identical, two candidate builds/reports identical, all 10 outer CRC and 2 inner checksums verified, W1/config/suffix preserved. Only new code differences vs EXP02 at flash 13E46/33E46. File-level rollback by verified original, no physical restoration test.
+
+## Tests
+Actual three-image native comparison: both W2 copies, all four register banks, six PC inputs (00,40,80,C0,01,FF), all 256 flag values, six timer values (0,1,600,18000,12345678,FFFFFFFF), two page pointer/IE fixtures including page crossing. 147456 triples, 167362560 retired instructions, including 24576 current-page triples, 12288 corrected enable reports, 122880 other modes unchanged. Current-page +3 is sole allowed bus write value difference; full final IRAM/SFR, synthetic XRAM (after normalizing that byte), exact bus address/order and other write values identical; original and EXP02 equal. Strict bus, original AB00 with existing dual DPTR/IE profile, no peripheral/USB completion modeled.
+
+Rebuilt actual R1 and recompiled original unchanged W05 identity, timer and parking tests with ABI11: 82944 identity executions (same 0 candidate oracle mismatches; reserved RPM issue remains), 204800 timer executions +64 tail +64 route (1664 original schedules prevented), 28816 parking pairs (2048 loss-route, 128 explicit stop, 64 flush+standby preparation subset). Exact previous outputs; no physical park proof. Four suites repeated byte-identical; qualifier exit0. Three valid-CRC deliberately incorrect control images rejected: missing-current-fix, wrong-timer-pointer, alter-default-flag. All temporary negative files removed. Other W05 recovery/ABI suites not rerun here.
+
+Source blobs verified against local tested bytes:
+- classic-exp02-power-page-r1.json df0fcfcc26f2d0548179480d0917d3a9d80b928f
+- test_power_page_abi11.c 79b030b46989976d113577615a21681d775fc450
+- qualify_power_page_r1.py f2c8c31ac6ea446fa6c1bbfac81e99953d4680d0
+
+Reproduction (offline, owner-local input only):
+```sh
+python3 research/recovery/classic/qualify_power_page_r1.py /owner-local/binaries_only.zip --builder-root /path/to/W08-pinned --emulator-root /path/to/emulator-03b1a03
+```
+
+## Remaining narrow scope
+9CB1 selective prefix is verified from prior checkpoint, but A6/96 semantics and safe final completion are not established; no direct replacement of shared reset or global suppression of parking. Keep original common reset and explicit command paths until a specific failing call site and safe equivalent error completion are proven. F01/F02 physical RPM/port producer and F07 actual detach-to-park still open. W08 owns integration; review optional R1 with current MODE SELECT/mask semantics, do not claim a completed standards-conformant power policy or combine automatically with EXP04. No new firmware redesign, release, hardware or merge. G3–G6 open, full G2 incomplete.
