@@ -1,0 +1,170 @@
+#include "cpu.h"
+#include <string.h>
+
+struct step { w1_cpu s; struct emu_fault f; };
+static void fail(struct step *t, enum emu_reason r, enum emu_space space, unsigned addr, unsigned write) {
+    if (!t->f.reason) { t->f.reason=r; t->f.space=space; t->f.address=(uint16_t)addr; t->f.write=(uint8_t)write; }
+}
+static uint8_t code(struct step *t, uint16_t a) {
+    if (!t->s.code || a>=t->s.code_size) { fail(t,EMU_CODE,EMU_CODE_SPACE,a,0); return 0; }
+    return t->s.code[a];
+}
+static uint8_t next(struct step *t) { uint16_t p=t->s.pc++; return code(t,p); }
+static unsigned core_direct(unsigned a) {
+    return a<128 || a==0x81 || a==0x82 || a==0x83 || a==0xd0 || a==0xe0 || a==0xf0;
+}
+static uint8_t rd(struct step *t,unsigned a) {
+    if (!core_direct(a)) { fail(t,EMU_SFR,EMU_SFR_SPACE,a,0); return 0; }
+    return direct_get(&t->s,a);
+}
+static void wr(struct step *t,unsigned a,uint8_t v) {
+    if (!core_direct(a)) { fail(t,EMU_SFR,EMU_SFR_SPACE,a,1); return; }
+    direct_put(&t->s,a,v);
+}
+static unsigned brd(struct step *t,unsigned b) { return (rd(t,bit_byte(b))>>(b&7))&1; }
+static void bwr(struct step *t,unsigned b,unsigned v) {
+    unsigned a=bit_byte(b);
+    if (!core_direct(a)) { fail(t,EMU_SFR,EMU_SFR_SPACE,a,1); return; }
+    bit_put(&t->s,b,v);
+}
+static void relative(struct step *t,uint8_t r) { t->s.pc=(uint16_t)(t->s.pc+(r<128?(int)r:(int)r-256)); }
+/* Operand families: immediate, direct, @Ri, Rn. */
+static uint8_t source(struct step *t,unsigned n) {
+    if (n==4) return next(t);
+    if (n==5) { unsigned a=next(t); return rd(t,a); }
+    if (n<8) return ri_get(&t->s,n&1);
+    return rn_get(&t->s,n&7);
+}
+static uint8_t logic(unsigned group,uint8_t a,uint8_t b) {
+    return group==4 ? (uint8_t)(a|b) : group==5 ? (uint8_t)(a&b) : (uint8_t)(a^b);
+}
+void emu_init(w1_cpu *s,const uint8_t *bytes,size_t size) {
+    if (!s) return;
+    memset(s,0,sizeof *s); s->code=bytes; s->code_size=size; direct_put(s,0x81,7);
+}
+enum emu_reason emu_step(w1_cpu *s,struct emu_fault *out) {
+    if (!s || !out) return EMU_BAD_ARGUMENT;
+    struct step t={0}; t.s=*s; t.f.pc=s->pc;
+    unsigned op=next(&t), lo=op&15, hi=op>>4;
+    if (t.f.reason) goto done;
+    t.f.opcode=(uint8_t)op; t.f.opcode_valid=1;
+    uint8_t a=direct_get(s,0xe0), b=0, v=0, off=0;
+    unsigned cy=bit_get(s,0xd7), d=0, x=0;
+    uint16_t target=0;
+#define A(value) direct_put(&t.s,0xe0,(uint8_t)(value))
+#define CY(value) bit_put(&t.s,0xd7,(value))
+    if ((op&0x1f)==1 || (op&0x1f)==0x11) {
+        b=next(&t); target=(uint16_t)((t.s.pc&0xf800)|((op&0xe0)<<3)|b);
+        if (op&0x10) push_pc(&t.s,t.s.pc);
+        t.s.pc=target;
+    } else if ((hi==2 || hi==3 || hi==9) && lo>=4) {
+        b=source(&t,lo); alu(&t.s,b,hi==2?0:cy,hi==9);
+    } else if (hi>=4 && hi<=6 && lo>=2) {
+        if (lo<4) { d=next(&t); b=lo==2?a:next(&t); v=rd(&t,d); wr(&t,d,logic(hi,v,b)); }
+        else { b=source(&t,lo); A(logic(hi,a,b)); }
+    } else if (hi<=1 && lo>=4) {
+        int delta=hi?-1:1;
+        if (lo==4) A(a+delta);
+        else if (lo==5) { d=next(&t); v=rd(&t,d); wr(&t,d,(uint8_t)(v+delta)); }
+        else if (lo<8) ri_put(&t.s,lo&1,(uint8_t)(ri_get(&t.s,lo&1)+delta));
+        else rn_put(&t.s,lo&7,(uint8_t)(rn_get(&t.s,lo&7)+delta));
+    } else if (hi==7 && lo>=4) {
+        if (lo==4) { b=next(&t); A(b); }
+        else if (lo==5) { d=next(&t); b=next(&t); wr(&t,d,b); }
+        else { b=next(&t); if (lo<8) ri_put(&t.s,lo&1,b); else rn_put(&t.s,lo&7,b); }
+    } else if (hi==8 && lo>=5) {
+        if (lo==5) { x=next(&t); d=next(&t); b=rd(&t,x); }
+        else { d=next(&t); b=lo<8?ri_get(&t.s,lo&1):rn_get(&t.s,lo&7); }
+        wr(&t,d,b);
+    } else if (hi==10 && lo>=6) {
+        d=next(&t); b=rd(&t,d); if (lo<8) ri_put(&t.s,lo&1,b); else rn_put(&t.s,lo&7,b);
+    } else if (hi==11 && lo>=4) {
+        b=next(&t); off=next(&t);
+        v=lo<=5?a:lo<8?ri_get(&t.s,lo&1):rn_get(&t.s,lo&7);
+        if (lo==5) b=rd(&t,b);
+        CY(v<b); if (v!=b) relative(&t,off);
+    } else if (hi==12 && lo>=5) {
+        if (lo==5) { d=next(&t); b=rd(&t,d); wr(&t,d,a); }
+        else if (lo<8) { b=ri_get(&t.s,lo&1); ri_put(&t.s,lo&1,a); }
+        else { b=rn_get(&t.s,lo&7); rn_put(&t.s,lo&7,a); }
+        A(b);
+    } else if (hi==13 && lo>=8) {
+        off=next(&t); b=(uint8_t)(rn_get(&t.s,lo&7)-1); rn_put(&t.s,lo&7,b); if (b) relative(&t,off);
+    } else if ((hi==14 || hi==15) && lo>=5) {
+        if (lo==5) { d=next(&t); if (hi==14) A(rd(&t,d)); else wr(&t,d,a); }
+        else if (lo<8) { if (hi==14) A(ri_get(&t.s,lo&1)); else ri_put(&t.s,lo&1,a); }
+        else { if (hi==14) A(rn_get(&t.s,lo&7)); else rn_put(&t.s,lo&7,a); }
+    } else switch (op) {
+    case 0x00: break;
+    case 0x02: case 0x12:
+        b=next(&t); v=next(&t); target=(uint16_t)((b<<8)|v);
+        if (op==0x12) push_pc(&t.s,t.s.pc);
+        t.s.pc=target; break;
+    case 0x03: A((a>>1)|(a<<7)); break;
+    case 0x13: A((a>>1)|(cy<<7)); CY(a&1); break;
+    case 0x23: A((a<<1)|(a>>7)); break;
+    case 0x33: A((a<<1)|cy); CY(a>>7); break;
+    case 0x10: case 0x20: case 0x30:
+        d=next(&t); off=next(&t); x=brd(&t,d);
+        if (op==0x10 && x) bwr(&t,d,0);
+        if (x!=(op==0x30)) relative(&t,off);
+        break;
+    case 0x22: t.s.pc=pop_pc(&t.s); break;
+    case 0x32: fail(&t,EMU_RETI,EMU_NONE,t.f.pc,0); break;
+    case 0x40: case 0x50: case 0x60: case 0x70: case 0x80:
+        off=next(&t);
+        if (op==0x80 || (op==0x40&&cy) || (op==0x50&&!cy) || (op==0x60&&!a) || (op==0x70&&a)) relative(&t,off);
+        break;
+    case 0x72: case 0x82: case 0xa0: case 0xb0:
+        d=next(&t); x=brd(&t,d)^(op>=0xa0);
+        CY((op==0x72 || op==0xa0)?(cy|x):(cy&x)); break;
+    case 0x73: t.s.pc=(uint16_t)(dp_get(&t.s)+a); break;
+    case 0x83: A(code(&t,(uint16_t)(t.s.pc+a))); break;
+    case 0x84:
+        b=direct_get(&t.s,0xf0);
+        if (!b) { fail(&t,EMU_DIVZERO,EMU_NONE,t.f.pc,0); break; }
+        A(a/b); direct_put(&t.s,0xf0,(uint8_t)(a%b)); CY(0); bit_put(&t.s,0xd2,0); break;
+    case 0x90: b=next(&t); v=next(&t); dp_put(&t.s,(uint16_t)((b<<8)|v)); break;
+    case 0x92: d=next(&t); bwr(&t,d,cy); break;
+    case 0x93: A(code(&t,(uint16_t)(dp_get(&t.s)+a))); break;
+    case 0xa2: d=next(&t); CY(brd(&t,d)); break;
+    case 0xa3: dp_put(&t.s,(uint16_t)(dp_get(&t.s)+1)); break;
+    case 0xa4:
+        x=a*direct_get(&t.s,0xf0); A(x); direct_put(&t.s,0xf0,(uint8_t)(x>>8)); CY(0); bit_put(&t.s,0xd2,x>255); break;
+    case 0xa5: fail(&t,EMU_RESERVED,EMU_CODE_SPACE,t.f.pc,0); break;
+    case 0xb2: d=next(&t); x=brd(&t,d); bwr(&t,d,!x); break;
+    case 0xb3: CY(!cy); break;
+    case 0xc0:
+        d=next(&t); v=(uint8_t)(direct_get(&t.s,0x81)+1); direct_put(&t.s,0x81,v);
+        b=rd(&t,d); t.s.iram[v]=b; break;
+    case 0xc2: case 0xd2: d=next(&t); bwr(&t,d,op==0xd2); break;
+    case 0xc3: CY(0); break;
+    case 0xc4: A((a<<4)|(a>>4)); break;
+    case 0xd0: d=next(&t); b=pop(&t.s); wr(&t,d,b); break;
+    case 0xd3: CY(1); break;
+    case 0xd4:
+        x=a; if ((x&15)>9 || bit_get(&t.s,0xd6)) x+=6;
+        if (x>255) cy=1;
+        x&=255; if ((x&0xf0)>0x90 || cy) x+=0x60;
+        if (x>255) cy=1;
+        A(x); CY(cy); break;
+    case 0xd5: d=next(&t); off=next(&t); b=(uint8_t)(rd(&t,d)-1); wr(&t,d,b); if (b) relative(&t,off); break;
+    case 0xd6: case 0xd7:
+        b=ri_get(&t.s,op&1); ri_put(&t.s,op&1,(uint8_t)((b&0xf0)|(a&15))); A((a&0xf0)|(b&15)); break;
+    case 0xe0: case 0xf0:
+        target=dp_get(&t.s);
+        if (op==0xe0) { if (!s->xread || s->xread(s->ctx,target,&b)) fail(&t,EMU_XDATA,EMU_XDATA_SPACE,target,0); else A(b); }
+        else if (!s->xwrite || s->xwrite(s->ctx,target,a)) fail(&t,EMU_XDATA,EMU_XDATA_SPACE,target,1);
+        break;
+    case 0xe2: case 0xe3: case 0xf2: case 0xf3:
+        fail(&t,EMU_PAGE,EMU_XDATA_SPACE,rn_get(&t.s,op&1),op>=0xf0); break;
+    case 0xe4: A(0); break;
+    case 0xf4: A(~a); break;
+    default: fail(&t,EMU_RESERVED,EMU_CODE_SPACE,t.f.pc,0); break;
+    }
+#undef A
+#undef CY
+    if (!t.f.reason) { parity(&t.s); *s=t.s; }
+done:
+    *out=t.f; return t.f.reason;
+}
