@@ -106,3 +106,7 @@ See [ORIGINAL_PHASE20_A.md](ORIGINAL_PHASE20_A.md) / [ORIGINAL_PHASE20_B.md](ORI
 
 ## CODE-as-data provenance audit
 [CODE_DATA_PROVENANCE.md](CODE_DATA_PROVENANCE.md) and code_data_audit.py audit pinned W01 evidence against seven W05/W08 reserved interval profiles. 39 conditional finite MOVC origins, four unresolved dynamic sources, no finite intersection with existing reserved spans; no global reachability or release approval. Five input blobs verified, 15 local Python test groups PASS twice, deterministic catalog report. Optional raw Ghidra/context mode NOT RUN due exhausted ATL compute credit; pre-call domains not actual post-frame proof. Keep generated reports private.
+
+### Cross-view CODE-as-data audit
+
+See [CODE_DATA_CROSSVIEW.md](CODE_DATA_CROSSVIEW.md). Owner-local archive and SPI backup must match exact pinned SHA256. Use code_data_crossview.py for all logical views, optionally merge the hash-gated W2 catalog and audit schema2 manifests. Conditional ranges do not establish global safe replacement; unknown pointers, IRQ and physical mapping remain open. No original bytes or generated listings in Git.
