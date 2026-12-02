@@ -90,3 +90,7 @@ See [ORIGINAL_PHASE20_A.md](ORIGINAL_PHASE20_A.md) / [ORIGINAL_PHASE20_B.md](ORI
 
 ## Conditional register contracts and carry-return ABI
 [ABI_CONTRACTS.md](ABI_CONTRACTS.md) documents automatic bounded per-entry read-before-write and preservation masks, plus two verified original carry-return helpers. The local PSW-byte return override restores five otherwise missing call-to-branch dependencies; not a universal convention. Full test_abi_checkpoint.sh executed successfully on verified owner-local W2 and pinned native core. Generated original-derived C and tables remain private.
+
+
+## Practical ABI registry and W08 integration
+[PRACTICAL_ABI.md](PRACTICAL_ABI.md) documents a common opt-in loader of seven independently scoped ABI declarations, including C685 R7 return, and original caller replay on Ghidra and ABI14 native core. Exact plan hashes, separate dynamic/bank0 projects, explicit uncertainty; no global ABI. W08 fragment boundary audit preserves actual branch/fallthrough edges and rejects ordinary function interpretation for A178 and UNMAP spans. test_practical_abi.sh reproduces the checkpoint in a private environment; see report for exact qualification status. Do not commit generated original-derived outputs.
