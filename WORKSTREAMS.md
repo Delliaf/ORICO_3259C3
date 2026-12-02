@@ -33,3 +33,6 @@ The table above remains a reproducible snapshot. [Current open PRs](https://gith
 
 ### Owner-uploaded reference files indexed
 See [ARTIFACTS.md](ARTIFACTS.md) and the [pinned resource catalog](https://github.com/Delliaf/ORICO_3259C3/tree/1c3b91a1f4e70e2ae8020f0b9eb01882ca414166/resources) for the ten already-uploaded files (5 donor archives, 4 tool archives, 1 guide). No binaries added to main. Continue existing task on existing branch; verify downloaded inputs, do not merge archive branch.
+
+### Additional third-party resources
+[Current reference index](https://github.com/Delliaf/ORICO_3259C3/blob/0fee057ac53a29c0090541420cd42c833ea8a8c0/resources/INDEX.md), [acquisition gaps](https://github.com/Delliaf/ORICO_3259C3/blob/0fee057ac53a29c0090541420cd42c833ea8a8c0/resources/MISSING.md), [checksums](https://github.com/Delliaf/ORICO_3259C3/blob/0fee057ac53a29c0090541420cd42c833ea8a8c0/resources/SHA256SUMS.txt), pinned at `0fee057ac53a29c0090541420cd42c833ea8a8c0`. 17 cataloged files, seven additional tools/collections. Consult at next normal checkpoint. No task reassignment, no active branch changes, no binary merge into main.
