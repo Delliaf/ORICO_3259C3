@@ -82,3 +82,7 @@ See [ORIGINAL_PHASE20_A.md](ORIGINAL_PHASE20_A.md) / [ORIGINAL_PHASE20_B.md](ORI
 
 ## W2 batch decompiler and ABI variants
 [W2_BATCH.md](W2_BATCH.md) describes 295 ordinary W2 candidate function exports, provenance-linked labels, structural verification and an index linking four separate bounded bank0 ABI variants. Both W2 views are byte-identical and counted once. test_w2_batch.sh packages component commands; wrapper not yet run. Cross-entry transfer inventory does not imply resolved tail calls. Default ABI remains unverified. Keep all generated original-derived C and databases private.
+
+
+## Entry-scoped shared-tail decompilation
+[SHARED_REGIONS.md](SHARED_REGIONS.md) documents overlapping W2 candidate regions, temporary per-entry Ghidra bodies, exact CFG verification and bounded retry of timed-out decompilation. No JMP-to-CALL conversion or exclusive ownership assigned. 110 additional candidate entry C exports; 405 total W2 entry variants including ordinary bodies. Default ABI still unverified, not global function count or semantic equivalence. test_shared_regions.sh packages individual successful runs; wrapper not yet run. Original-derived outputs stay owner-local.
