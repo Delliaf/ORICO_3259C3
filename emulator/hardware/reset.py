@@ -1,6 +1,6 @@
 """Explicit experimental reset policies, not physical JMicron reset semantics."""
 from dataclasses import dataclass, replace
-from .bus import integer
+from .bus import integer,BusState
 
 @dataclass(frozen=True)
 class ResetPolicy:
@@ -38,6 +38,8 @@ def reset_snapshot(cpu, policy):
     regs[0x50]=(regs[0x50]&0xfe)|(regs[0x60].bit_count()&1)
     bus=old.bus
     if bus is not None:
+        if type(bus) is not BusState:
+            raise ValueError('stateful peripheral reset policy unresolved')
         if not policy.preserve_xdata:
             values=tuple((a,cpu.bus.rules[a].reset) for a,_ in bus.values)
         else:
