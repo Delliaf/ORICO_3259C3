@@ -70,3 +70,7 @@ See [ORIGINAL_PHASE20_A.md](ORIGINAL_PHASE20_A.md) / [ORIGINAL_PHASE20_B.md](ORI
 
 ## Bounded call-return summaries
 [RETURN_SUMMARIES.md](RETURN_SUMMARIES.md) describes opt-in leaf_returns.py and nested_returns.py, using prior verified raw P-code graphs to propagate state through bounded ordinary returns. Both Ghidra and the independently compiled native emulator validate predicted masks on original helper code. The normal-return, DPS0/1 and flat architectural assumptions remain explicit; unmodeled effects fall back to TOP. test_return_summaries.sh packages the component tests (combined wrapper not yet run). No universal ABI, recursive/loop summaries or physical hardware claims.
+
+
+## W1 single-DPTR analysis
+[W1_FLOW.md](W1_FLOW.md) documents separate bank-specific logical W1 candidate graph intake, P-code export, four-bank PSW context propagation and bounded return summaries. test_w1_flow.sh packages owner-local original extraction and Ghidra/native replay; combined wrapper not yet run. Both original W1 views independently verified; strict native SFR traps retained. Candidate graph smaller than W01 Phase13, no physical CODE/ROM/page proof. Do not mix W1 with the W2 dual-DPTR profile.
