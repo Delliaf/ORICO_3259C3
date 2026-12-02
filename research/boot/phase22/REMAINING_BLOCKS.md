@@ -20,3 +20,7 @@ Priority next: initial callback and event provenance, then W2 and continuous I/O
 ## Phase23B update
 
 Scheduler: logical IRQ producers E7A2/E7A8/E7AF verified, native idle IRQ and separate real producer->dispatcher replay verified; strict D2/E6 traps remain. C4/C5 no direct clear in classified W1; F69D new nonzero source and D816 remain unresolved. Startup AC0F/A0FB bounded C added (W05 prior native evidence). Completion producer chains FD/F7 identified statically, require chained execution. Third target C object compiles; original interrupt ABI, adapter, link and physical events open. See REPORT_23B.md. No promotion of 12/16 service bodies or full Native.
+
+## Phase23C update
+
+Actual original local service packet selection, task registration, scheduler, FD/F7 mode1 producer chains and terminal response/root-only cleanup executed in flat logical VM; 270 sessions/2064 differential task turns. Native ABI15 strict FD83B9 E1 and F7 89F1 B1 boundaries, six F7 default error cleanups. Alternate modes first token only, mode3 DMA excluded; external status and synthetic integrity stream not actual CRC/ATA result. Next W2 foreground/USB/SCSI, actual IRQ routing and W1 alternate paths. Physical transport, C4/C5 clear, D816, adapter and link remain open. No promotion of 12/16 local service bodies, no deployable firmware.
