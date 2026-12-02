@@ -89,6 +89,20 @@ class Bus:
         self.values[address] = (self.values[address] & ~r.write_mask) | (value & r.write_mask)
         self.trace.append((self.tick, 'write', address, value, 'ok'))
 
+    def inject(self, values):
+        """Atomic external event at current instruction boundary (not CPU write)."""
+        if type(values) is not tuple or not values:
+            raise ValueError('explicit immutable event batch required')
+        seen=set()
+        for a,v in values:
+            integer(a,65535);integer(v,255)
+            if a not in self.rules or a in seen or any(e[2]==a for e in self.pending):
+                raise ValueError('invalid/conflicting event target')
+            seen.add(a)
+        for a,v in values:
+            self.values[a]=v
+            self.trace.append((self.tick,'event',a,v,'ok'))
+
     def schedule(self, tick, address, value):
         integer(tick, 2**63-1)
         integer(address, 65535)
