@@ -109,14 +109,29 @@ class Media:
         self.cache=enabled
 
     def trim(self, lba, count):
-        addresses=self._range(lba,count,'trim')
+        self.trim_ranges(((lba,count),))
+
+    def trim_ranges(self, ranges):
+        # Validate all descriptors before any mutation or fault consumption.
+        if not isinstance(ranges,(tuple,list)) or len(ranges)>64:
+            raise MediaError('invalid-data','trim')
+        addresses=[]
+        total=0
+        for item in ranges:
+            if not isinstance(item,(tuple,list)) or len(item)!=2:
+                raise MediaError('invalid-data','trim')
+            r=self._range(*item,'trim')
+            total+=len(r)
+            if total>MAX_TRANSFER:
+                raise MediaError('bounds','trim')
+            addresses.append(r)
         if not self.trim_supported:
             raise MediaError('unsupported','trim')
         self._check('trim')
-        # Explicit model policy: successful TRIM commits zeros, invalidates dirty sectors.
-        for a in addresses:
-            self._durable[a]=ZERO
-            self._dirty.pop(a,None)
+        for r in addresses:
+            for a in r:
+                self._durable[a]=ZERO
+                self._dirty.pop(a,None)
 
     def power_loss(self):
         self._dirty.clear()
