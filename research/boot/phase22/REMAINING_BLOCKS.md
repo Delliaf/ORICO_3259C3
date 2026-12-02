@@ -24,3 +24,7 @@ Scheduler: logical IRQ producers E7A2/E7A8/E7AF verified, native idle IRQ and se
 ## Phase23C update
 
 Actual original local service packet selection, task registration, scheduler, FD/F7 mode1 producer chains and terminal response/root-only cleanup executed in flat logical VM; 270 sessions/2064 differential task turns. Native ABI15 strict FD83B9 E1 and F7 89F1 B1 boundaries, six F7 default error cleanups. Alternate modes first token only, mode3 DMA excluded; external status and synthetic integrity stream not actual CRC/ATA result. Next W2 foreground/USB/SCSI, actual IRQ routing and W1 alternate paths. Physical transport, C4/C5 clear, D816, adapter and link remain open. No promotion of 12/16 local service bodies, no deployable firmware.
+
+## Phase23D update
+
+W2 original queue producer/consumer and foreground reconstructed, actual scan caller53C7, TUR local response and READ/WRITE6/10/16 to descriptor6300..6313 and ABD3 observed completion gate. 1142 bounded sessions, 69142 compared writes. Explicit external MMIO observations, not hardware transport; 54D0 ingress, C013 boot, bit23/7B IRQ, error recovery and real response still open. No native replay/SDCC/link or deployment. See REPORT_23D.md.
