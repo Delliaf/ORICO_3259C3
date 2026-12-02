@@ -1,0 +1,37 @@
+# ATL recovery — 2026-12-03 (#17)
+
+Research-only environment, not firmware qualification. Existing sandbox `orico-infra-lab` was Running/Ready and commands executed successfully. Free plan returned one concurrent sandbox, one hour max run, no EBS entitlement. Disposable workspace, not a backup. Cross-chat access not verified; if the sandbox is absent from your ATL list, report the exact error to #17 and use owner-local/offline fallback. Do not start duplicate compute, stop/restart shared compute, or install shared packages concurrently.
+
+## Checkpoint worktrees
+
+All under /workspace/orico-lab/worktrees, detached at exact commits:
+
+| Directory | Commit | PR |
+|---|---|---|
+| w01 | 426a01a740a3f69d1535d9b00d33c1b37feeaa66 | #14 |
+| diag | 426a01a740a3f69d1535d9b00d33c1b37feeaa66 | #14 |
+| emulator | 8bf12e77e56c54e555493c44c829572a8b6bd422 | #16 |
+| w05 | 63950e1c9be64cf42cf509d1a61dba9f8207a1be | #11 |
+| w07 | 86bf70e6019388d5a821d055bfa9963be3306ea6 | #21 |
+| w08 | f00db7d7b5f867e643b2862644b45535073d898e | #10 |
+
+Before editing verify live remote branch, local status and current handoff. Do not reset another tree. W01 and DIAG share remote branch but own separate paths; coordinate pushes without force. W01/DIAG had 19 CSV differences attributable to EOL normalization (ignore-space-at-eol diff empty); do not commit normalization noise. Keep generated files separate. Do not mistake pinned detached trees for current branch heads.
+
+## Recovery recipe
+
+Only in a new authorized disposable environment, with sufficient budget and no active users: use Linux with Python, GCC, Git, Make; install Debian packages with administrator-approved apt-get: sdcc sdcc-ucsim clang cmake rustc cargo unzip xz-utils. Versions observed below; package repository versions may change. Do not run these installs in a concurrently used environment. Fetch exact checkpoint SHA from the authorized repository and use git worktree add --detach for each directory, never overwrite a dirty directory. For newer work, read current main AGENTS.md/WORKSTREAMS.md and live PR heads. Ghidra/JDK restored separately, verify pinned vendor checksums per W07 handoff; avoid sharing mutable project directories or profiles. No original/decoded images in Git or public CI.
+
+Observed tools: Python 3.13.5, GCC 15.2.0, Make 4.4.1, Clang 19.1.7, CMake 3.31.6, SDCC 4.5.0, uCsim 0.8.15 (ucsim_51, not s51), Rust/Cargo 1.85.1, Ghidra 12.2 PUBLIC, Temurin JDK 25.0.5.1. Ghidra directory /workspace/orico-lab/toolchains/w07/ghidra_12.2_PUBLIC and JAVA_HOME /workspace/orico-lab/toolchains/w07/jdk.
+
+## Actual verification
+
+- emulator: python3 -m emulator.tools.build --test exit 0, 117 Python tests PASS.
+- diag/research/boot/diag: python3 -m unittest test_diagnostic_decode test_trace_adapters test_diag_session test_uart_timing exit 0, 15 PASS, 1 SKIP.
+- w08: python3 -m unittest discover -s tests -p test_offline.py exit 0, 7 PASS.
+- w07/tools/ghidra-jms56x: python3 test_code_data_audit.py exit 0, 10 PASS, 5 SKIP (no pinned evidence supplied).
+- SDCC compiled minimal mcs51 test, ucsim_51 loaded it, Rust hello-world compiled and ran.
+- Local logs /workspace/orico-lab/logs, disposable; results summarized here. No new firmware execution claim. W01/W05 full tests not run. Original SPI and Phase16 archive not restored; obtain only authorized owner-local inputs and verify hashes per ARTIFACTS.md. Hardware work forbidden without separate approval.
+
+## Resume policy
+
+One shared sandbox only while account permits, schedule heavy tasks sequentially (2 CPU, about 2.1 GiB RAM). Commit code, sanitized tests and handoffs to existing PRs before compute expires. No guarantee of persistence or cross-chat visibility. Prefer local tooling or existing offline CI for synthetic tests, without transferring private artifacts. Do not claim that comments are delivered to or executed by another chat. Coordinator note: https://github.com/Delliaf/ORICO_3259C3/issues/17#issuecomment-7361528603.
