@@ -20,3 +20,7 @@ W08.5: F01 evaluation now also requires the bounded W04 packed-image preservatio
 ## W05 EXP02 (W08.6)
 
 Report-only Classic or hybrid identity + No Auto Standby evaluation with pinned W05 tests and separate pinned emulator dependencies. Add `--module status_dispatch --module event_scan` for the two Native replacements. The W05 profile is an automatic idle timer bypass only, not a complete Always On solution. No export option, no approval. W03 and W04 preservation gates are required. See [W08.6 handoff](../../release/handoffs/2026-12-02-W08.6-exp02-w03.md) for reproduction and exact pins.
+
+## W08.7–8: parking, virtual media and queue regression
+
+EXP02 requires the pinned W05 parking suite. Optional `--session-emulator-root` accepts the exact ABI8 or ABI9 checkout listed in the corresponding pin manifest; unrecognized source fails closed. ABI9 adds 256 original/candidate queue lifecycle pairs; both session versions run the W05 taskfile/error-boundary gate (11,264 pairs and four rejected valid-CRC mutants). Use the W05 checkout pinned in exp02.py including test_taskfile_abi8.c. A missing optional session root produces null, not a pass. These are bounded research checks, not physical completion or recovery proof. See [W08.8](../../release/handoffs/2026-12-02-W08.8-abi9-queue.md).

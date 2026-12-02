@@ -9,6 +9,7 @@ sys.path.insert(0,str(HERE))
 import exp02 as e
 import parking as p
 import session_gate as g
+import taskfile_guard as tf
 from dataclasses import replace
 from types import SimpleNamespace
 import json
@@ -48,6 +49,24 @@ class Session(unittest.TestCase):
             for name in pins["files"]:
                 p=root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text("invalid")
             with self.assertRaisesRegex(ValueError,"unpinned session dependency"):g.verified_sources(root,Path(b))
+    def test_abi9_manifest(self):
+        pins=g.load_pins(9)
+        self.assertEqual(pins["commit"],g.PIN9)
+        self.assertIn("emulator/tools/queue_probe.py",pins["files"])
+        self.assertEqual(len(pins["files"]),33)
+    def test_unknown_abi_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);(root/"emulator").mkdir()
+            (root/"emulator/runner.py").write_text("unknown")
+            with self.assertRaisesRegex(ValueError,"unknown session ABI"):g.select_abi(root)
+    def test_taskfile_source_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);src=root/"test.c";src.write_text("invalid")
+            with self.assertRaisesRegex(ValueError,"W05 taskfile source mismatch"):
+                tf.gate(b"",b"",{},src,root,root)
+    def test_taskfile_mutations_unique(self):
+        self.assertEqual(len({m[1] for m in tf.MUTATIONS}),4)
+        self.assertEqual(sum(v for k,v in tf.EXPECTED.items() if k.endswith("_pairs")),11264)
     def test_cli_other_modes_reject_session_root(self):
         p=subprocess.run([sys.executable,str(HERE.parent/"nas_build.py"),"original-reference",
                           "missing.zip","--session-emulator-root","."],capture_output=True,text=True)
