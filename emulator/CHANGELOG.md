@@ -9,3 +9,5 @@
 2026-12-02 — E2b-IRQ: opt-in explicit interrupt controller, two priorities, nested entry/RETI, pending/mask state and deterministic replay; ABI v3. Source checkpoint af245242f35f89a45b9783cce2f69020bd314462. ATL full build 25/25 Python + 567640 C checks PASS; legacy C sanitizer PASS. Synthetic IRQ only; physical map, uCsim differential, Mask ROM and original SPI NOT RUN. See docs/E2B_IRQ.md.
 
 2026-12-02 — E2b-CODE: immutable sparse CODE map, explicit unresolved ROM traps, opcode/operand/MOVC/IRQ checked fetch and bank/window context identity; ABI v4. Source checkpoint d2d6289cb890263393fbfc10480c27ee393123e1. ATL 32/32 Python groups, exhaustive 65536 address classification, 567644 C checks and C ASan/UBSan PASS. No physical map, ROM execution, original SPI or uCsim differential. See docs/E2B_CODE.md.
+
+2026-12-02 — E2b-RESET: explicit synthetic cold/warm reset policy and independent uCsim comparator. Source checkpoint ef0369ab30bd92377507984786d2bbb5bf0b2584. ATL 35/35 Python, 567644 C checks, C ASan/UBSan and 264 uCsim differential cases PASS. Physical reset and original SPI NOT RUN. See docs/E2B_RESET.md.
