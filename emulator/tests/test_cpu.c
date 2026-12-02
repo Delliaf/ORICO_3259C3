@@ -205,8 +205,36 @@ static void service_readback_latches(void) {
         assert(get(0xe0)==v);count++;
     }
 }
+static void service_queue_latches(void) {
+    const unsigned selectors[]={0x96,0x9a,0x9b};
+    for(unsigned i=0;i<sizeof selectors/sizeof selectors[0];i++) {
+        unsigned a=selectors[i];
+        for(unsigned v=0;v<256;v++) {
+            init(0xe5,a,0);put(a,v);trap(EMU_SFR);
+            assert(emu_step_mapped_queue(&cpu,&fault,EMU_FLAT,0,NULL,1,0,0,1)==EMU_OK);
+            assert(get(0xe0)==v);count++;
+            init(0xf5,a,0);put(a,v);w1_cpu before=cpu;
+            assert(emu_step_mapped_queue(&cpu,&fault,EMU_FLAT,0,NULL,1,0,0,1)==EMU_SFR);
+            assert(fault.address==a && fault.write && memcmp(&before,&cpu,sizeof cpu)==0);count++;
+            init(0x05,a,0);put(a,v);before=cpu;
+            assert(emu_step_mapped_queue(&cpu,&fault,EMU_FLAT,0,NULL,1,0,0,1)==EMU_SFR);
+            assert(memcmp(&before,&cpu,sizeof cpu)==0);count++;
+        }
+    }
+    for(unsigned a=0xc4;a<=0xc5;a++)for(unsigned v=0;v<256;v++) {
+        init(0x75,a,v);trap(EMU_SFR);
+        assert(emu_step_mapped_queue(&cpu,&fault,EMU_FLAT,0,NULL,1,0,0,1)==EMU_OK);
+        assert(get(a)==v);count++;
+        init(0xe5,a,0);put(a,v);
+        assert(emu_step_mapped_queue(&cpu,&fault,EMU_FLAT,0,NULL,1,0,0,1)==EMU_OK);
+        assert(get(0xe0)==v);count++;
+    }
+    init(0x75,0xe8,0);w1_cpu before=cpu;
+    assert(emu_step_mapped_queue(&cpu,&fault,EMU_FLAT,0,NULL,1,0,0,1)==EMU_SFR);
+    assert(memcmp(&before,&cpu,sizeof cpu)==0);count++;
+}
 int main(void) {
-    all_opcodes();arithmetic();mul_div();decimal();compare_loop();control_stack();memory_bits();bus_and_faults();mapped_code();ie_latch();taskfile_latch();service_readback_latches();
-    printf("PASS: 12 groups, %u step/trap checks; 256 opcode classifications, exhaustive arithmetic, synthetic only\n",count);
+    all_opcodes();arithmetic();mul_div();decimal();compare_loop();control_stack();memory_bits();bus_and_faults();mapped_code();ie_latch();taskfile_latch();service_readback_latches();service_queue_latches();
+    printf("PASS: 13 groups, %u step/trap checks; 256 opcode classifications, exhaustive arithmetic, synthetic only\n",count);
     return 0;
 }

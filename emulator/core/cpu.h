@@ -34,4 +34,8 @@ enum emu_reason emu_step_mapped_io(w1_cpu *s,struct emu_fault *fault,enum emu_pr
  * Zero retains the strict legacy profile. No automatic transfer or SFR side effect. */
 enum emu_reason emu_step_mapped_readback(w1_cpu *s,struct emu_fault *fault,enum emu_profile profile,
                                 unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback);
+/* Explicit service queue context: 96/9A/9B read-only, C4/C5 byte latches.
+ * These are laboratory fixtures, not a physical selector or busy model. */
+enum emu_reason emu_step_mapped_queue(w1_cpu *s,struct emu_fault *fault,enum emu_profile profile,
+                                unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback,unsigned service_queue);
 #endif
