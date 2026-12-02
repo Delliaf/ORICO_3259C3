@@ -128,3 +128,7 @@ See [E4B write](docs/E4B_WRITE.md). 16 original service-command sequences, 304 s
 ### E4B persistent service laboratory
 
 See [E4B persistent](docs/E4B_PERSISTENT.md). One fixed F7 or FD route per instance, persistent W1/W2 CPU and scheduler/media, original ABF1 indirect callback dispatch. 1280 dispatcher cases,16 sessions/240 successful commands/16 retained faults; repeat identical. FD C4 readiness and EA5B inhibition explicitly observed. ABI13 unchanged; no autonomous hardware scheduler, physical DMA or USB.
+
+### E4B original main loop
+
+See [E4B main loop](docs/E4B_MAIN_LOOP.md). ABI14: actual root E7D9 and service E792 initialized, actual 93C3 ring selection and return frames, accepted gate tail and idle unregistration. 16 persistent sessions,2992 original loop turns,240 successes/16 retained faults, explicit receive/completion and FD readiness events. 110 Python/598884 C/ASan+UBSan PASS. Not full cold boot, physical DMA or USB. Rebuild ABI14.
