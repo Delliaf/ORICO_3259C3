@@ -1,0 +1,1 @@
+Existing owner-uploaded backup, retained at owner's express request. This repository is public; device identifiers may be present. Do not mirror, alter, expose identifiers, use public CI or flash production hardware. Verify raw baseline hash before isolated read-only analysis. Keeping this file here is not a general permission to publish other private artifacts.

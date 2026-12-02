@@ -1,9 +1,16 @@
 {
   "schema_version": 1,
   "source_commit": "069a507628572f3f0d2e7631b961b4c0ac10b73d",
-  "scope": "Third-party reference archive only; not for integration",
+  "scope": "Owner-uploaded reference archive only, including one explicitly retained existing owner backup; not for integration",
   "distribution_rights": "unverified",
   "files": [
+    {
+      "path": "resources/firmware_donors/JMS561_107.01.00.04(station-drivers.com).zip",
+      "bytes": 3161085,
+      "git_blob_sha": "5869c122d78f6f5cc1e16936db7fceadb2b80ff1",
+      "sha256": "b8ae880506ba10c1468f56eecc5ffc1ff6393df81368fbe480d15afcc12c520c",
+      "description": "53 files; CE702 .3/.4 images and MPTool 1.16.16.5 binaries match known copies; includes OEM hibernation XLS and distinct INI"
+    },
     {
       "path": "resources/firmware_donors/jms561_Hardkernel_v158.001.000.001.rar",
       "bytes": 74903,
@@ -54,11 +61,46 @@
       "description": "ODROID guide"
     },
     {
+      "path": "resources/manuals/JMS561_Product+Brief.pdf",
+      "bytes": 159202,
+      "git_blob_sha": "e7c8f7b3aa8a7d830b200214dc2c8df799232480",
+      "sha256": "3652d376376dd5779584a2a07811f01d94b1fa7c2cf399ea2c784c7231a61586",
+      "description": "JMS561 brief 2014-02-11, QFN64 and 8051/VIA ROM diagram"
+    },
+    {
+      "path": "resources/manuals/jms561u.pdf",
+      "bytes": 118226,
+      "git_blob_sha": "e89b51535ab6125aa6227379c048feaae7b64757",
+      "sha256": "21b413afb8a1765dd5bcb1c401adec6cf5ae8e165ed39caa066ef1d4ca4364e1",
+      "description": "JMS561U rev0.1.0, QFN76 and pinout; confidential/copying prohibited marking, already owner-uploaded; no further mirroring"
+    },
+    {
+      "path": "resources/owner_backups/binaries_only.zip",
+      "bytes": 232659,
+      "git_blob_sha": "1a4efce913ea346d96d29435efbfe340fd262339",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "description": "Existing owner-uploaded backup retained by explicit owner request; original read-only, not for redistribution or CI"
+    },
+    {
       "path": "resources/vendor_tools/chopsmartinfo.zip",
       "bytes": 807,
       "git_blob_sha": "90efa5e67d86ad812c22ad8680376a559b2db507",
       "sha256": "b4addcdf5bf3677a6294cf28033a89eb4315e2a806b2f0ad7378f57b880a5d03",
       "description": "Historical OMV workaround; do not execute"
+    },
+    {
+      "path": "resources/vendor_tools/FwUpdater561U_v1_0_2_0.rar",
+      "bytes": 457288,
+      "git_blob_sha": "5e28f6030c298226521429749caf9491ce4a8a12",
+      "sha256": "b6406f1f30434ce6c38452bdc86e1eef9ed2c2a07a7f4595282b211edf47955e",
+      "description": "Same updater EXE as ZIP; extra readme; retained original packaging"
+    },
+    {
+      "path": "resources/vendor_tools/FwUpdater561U_v1_0_2_0.zip",
+      "bytes": 754745,
+      "git_blob_sha": "d18179e3d49ef882c76c116edf5f795d4d4f2327",
+      "sha256": "baa15c9871494b0080ae84cad4a4990757769892af2b1be26186beed0654ac3d",
+      "description": "JMS561U updater; embedded firmware resource not extracted in this intake"
     },
     {
       "path": "resources/vendor_tools/FwUpdateTool_v1_19_17_6.rar",
@@ -73,6 +115,20 @@
       "git_blob_sha": "2d9e215f62797327df43015d641a7f1ad7786e60",
       "sha256": "000d8bc3d8299a3a9569e6b1f25a16d632494646680819492ece6e09d3227c4b",
       "description": "ZIP packaging of same named tool version; member equality not yet verified"
+    },
+    {
+      "path": "resources/vendor_tools/JMMassProd_v1_16_15_12.zip",
+      "bytes": 1076590,
+      "git_blob_sha": "e2e74bd91a1f4e355ca6791de82adcc2eaa49447",
+      "sha256": "fcb33a1a4dd9821f83942e1951bf107f730caf66ead7f2e19af7ef083115c632",
+      "description": "Intermediate MPTool release; test.bin matches 1.16.16.5"
+    },
+    {
+      "path": "resources/vendor_tools/JMMassProd_v1_16_16_5.zip",
+      "bytes": 1780563,
+      "git_blob_sha": "735435a5023e13e58f9587814da54bf027091128",
+      "sha256": "50428e2cee33d85631c396e195954e18915a13be0028ad37327eaa78907a9bea",
+      "description": "4PDA package; same EXE/DLL as Station-Drivers package; different INI, JMS583 images and logs"
     },
     {
       "path": "resources/vendor_tools/JMMassProd_v1_16_16_7.rar",
@@ -94,6 +150,13 @@
       "git_blob_sha": "2abeaec55f9d493e6dc4559ae855cc70fd0cf7eb",
       "sha256": "604fdddbcadfdf2fb610586a4368f555be6fcce69da09237716b05714e9d945e",
       "description": "MPTool; static analysis only"
+    },
+    {
+      "path": "resources/vendor_tools/jms_fw_reader.rar",
+      "bytes": 20687,
+      "git_blob_sha": "d8baf3353ad9ce521115cbdb1164eae77a921b6f",
+      "sha256": "dc9eb398c1a90855e102edd328993d3c347de312672bcd5264f7223f168b5e8b",
+      "description": "Reader executable and readme/history; actual 56x compatibility not verified"
     },
     {
       "path": "resources/vendor_tools/jms561_fw_updater_onxu4.tgz",
@@ -126,7 +189,53 @@
   ],
   "source_commits": [
     "069a507628572f3f0d2e7631b961b4c0ac10b73d",
-    "0f51e7dda855e468c6426194cfaff093ac9cd69d"
+    "0f51e7dda855e468c6426194cfaff093ac9cd69d",
+    "ef13d0c4b8d3d686b89d50460715fb1b61c8e0da"
   ],
-  "verification": "Initial ten files matched local originals; seven additional files read from GitHub in base64, decoded sizes and SHA-256 calculated (SHA-256 implementation self-tested using abc). New archive member integrity and origin authenticity not verified."
+  "verification": "Initial ten files matched local originals; seven additional files read from GitHub in base64, decoded sizes and SHA-256 calculated (SHA-256 implementation self-tested using abc). New archive member integrity and origin authenticity not verified. Latest intake: nine existing root files matched owner-local bytes by Git blob and SHA-256; five ZIPs passed CRC (including owner backup); two RARs extracted with libarchive; two PDF source briefs readable. Existing blobs moved unchanged. No publisher authenticity or malware verification.",
+  "owner_backup": {
+    "archive_sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+    "spi_bytes": 524288,
+    "identical_reads": 2,
+    "raw_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+    "retention": "Explicit owner instruction; public repository already contained this file; no new copying or mirroring authorized."
+  },
+  "removed_from_current_tree": [
+    "ORICO_MPTool_Research_Handoff.zip"
+  ],
+  "member_matches": [
+    {
+      "name": "FwUpdater561U_v1_0_2_0.exe",
+      "sha256": "16a6ad70871d363ffbf4c64cb0ac45e0d54917e373e0e37b2f518c3251669b0f",
+      "packages": [
+        "FwUpdater561U_v1_0_2_0.zip",
+        "FwUpdater561U_v1_0_2_0.rar"
+      ]
+    },
+    {
+      "name": "JMMassProd_v1_16_16_5.exe",
+      "sha256": "d3c7fccac6fb3ad95b8a11ff0cc39bac0ed0e061f6f3e0db13fba582adcd1be5",
+      "packages": [
+        "JMMassProd_v1_16_16_5.zip",
+        "JMS561_107.01.00.04(station-drivers.com).zip"
+      ]
+    },
+    {
+      "name": "JMFWUpdateDll.dll",
+      "sha256": "1d63cc6b5495799f19e579b69f690df4864258fda38e6bc1c73ddbe5fe6daccc",
+      "packages": [
+        "JMMassProd_v1_16_16_5.zip",
+        "JMS561_107.01.00.04(station-drivers.com).zip"
+      ]
+    },
+    {
+      "name": "test.bin",
+      "sha256": "0b5bd71a8d26a0f92040e6ddab57bc4f028c0ed1e4770360715b7585ec8b5554",
+      "packages": [
+        "JMMassProd_v1_16_15_12.zip",
+        "JMMassProd_v1_16_16_5.zip",
+        "JMS561_107.01.00.04(station-drivers.com).zip"
+      ]
+    }
+  ]
 }
