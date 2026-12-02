@@ -1,0 +1,236 @@
+{
+  "abi": 15,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": 30,
+  "hardware_validated": false,
+  "matrix_sha256": "53cb77a14656d93e441db090d608a74c0d3f78631dfce27110d488491439d0ca",
+  "replays": 30,
+  "rows": [
+    {
+      "access_count": 0,
+      "access_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "busy": [
+        0,
+        0
+      ],
+      "idle": null,
+      "pc": 57057,
+      "reply": null,
+      "reply_position": 0,
+      "steps": 26270,
+      "stop": "trap",
+      "transaction": -1
+    },
+    {
+      "access_count": 165,
+      "access_sha256": "90697726a2aa9c219b28d9cb080b4fd39d03389888045d34f8a1da6e7b7da40c",
+      "busy": [
+        0,
+        0
+      ],
+      "idle": 1,
+      "pc": 57054,
+      "reply": null,
+      "reply_position": 0,
+      "steps": 26764,
+      "stop": "budget",
+      "transaction": -1
+    },
+    {
+      "access_count": 165,
+      "access_sha256": "f3d35940555c84929ad7f3e46f68784d9691f3cb0397d1ba6710c3195ab3e629",
+      "busy": [
+        0,
+        0
+      ],
+      "idle": 255,
+      "pc": 57054,
+      "reply": null,
+      "reply_position": 0,
+      "steps": 26764,
+      "stop": "budget",
+      "transaction": -1
+    },
+    {
+      "access_count": 164,
+      "access_sha256": "339d8b50804fc98e932ad01bd72f766fecb404a40494c0c3c5ee0c7c27df92cc",
+      "busy": [
+        null,
+        0
+      ],
+      "idle": 0,
+      "pc": 57054,
+      "reply": null,
+      "reply_position": 0,
+      "steps": 26764,
+      "stop": "budget",
+      "transaction": 0
+    },
+    {
+      "access_count": 158,
+      "access_sha256": "69f340b80909e474fde61e0faf1a73371af69def55585ec57930efe86eaf3ff6",
+      "busy": [
+        0,
+        null
+      ],
+      "idle": 0,
+      "pc": 57057,
+      "reply": null,
+      "reply_position": 0,
+      "steps": 26764,
+      "stop": "budget",
+      "transaction": 1
+    },
+    {
+      "access_count": 11,
+      "access_sha256": "fece33bdd582f8405213f55e5a71d2d9d990a29dfe31dc721b374393b9008e10",
+      "busy": [
+        0,
+        0
+      ],
+      "idle": 0,
+      "pc": 41572,
+      "reply": null,
+      "reply_position": 0,
+      "steps": 26324,
+      "stop": "trap",
+      "transaction": 2
+    },
+    {
+      "access_count": 15,
+      "access_sha256": "38cfe8d37239f9a343d7400c618444bc08b36507ca545d04c23e6b422cce906e",
+      "busy": [
+        0,
+        0
+      ],
+      "idle": 0,
+      "pc": 56537,
+      "reply": "00000000",
+      "reply_position": 4,
+      "steps": 26343,
+      "stop": "trap",
+      "transaction": 2
+    },
+    {
+      "access_count": 15,
+      "access_sha256": "4df7e9a3ef5ef8a168db0467a1b77f762dd1bc6b4cc752a2a9915991fa25ca9e",
+      "busy": [
+        0,
+        0
+      ],
+      "idle": 0,
+      "pc": 56537,
+      "reply": "ffffffff",
+      "reply_position": 4,
+      "steps": 26343,
+      "stop": "trap",
+      "transaction": 2
+    },
+    {
+      "access_count": 15,
+      "access_sha256": "8bd79d5f0c302e76cf680863f4fcecf1f948bf961bd7871430af811bcdec0c06",
+      "busy": [
+        0,
+        0
+      ],
+      "idle": 0,
+      "pc": 56537,
+      "reply": "1c345678",
+      "reply_position": 4,
+      "steps": 26343,
+      "stop": "trap",
+      "transaction": 2
+    },
+    {
+      "access_count": 19,
+      "access_sha256": "7d15a0bad33b6b8b21718c21e6785a4f7ef5e7ac6c086bc4dfdb320e91af860d",
+      "busy": [
+        1,
+        3
+      ],
+      "idle": 0,
+      "pc": 56537,
+      "reply": "00000000",
+      "reply_position": 4,
+      "steps": 26355,
+      "stop": "trap",
+      "transaction": 2
+    },
+    {
+      "access_count": 19,
+      "access_sha256": "99841c5e809f884cf4ab599ff9084881683fd15c1746bd4e5f37b2d7f4550755",
+      "busy": [
+        1,
+        3
+      ],
+      "idle": 0,
+      "pc": 56537,
+      "reply": "ffffffff",
+      "reply_position": 4,
+      "steps": 26355,
+      "stop": "trap",
+      "transaction": 2
+    },
+    {
+      "access_count": 19,
+      "access_sha256": "596c6b34bcf9f07a313234841572e1211c06702f7474665d439654b0c62c18bc",
+      "busy": [
+        1,
+        3
+      ],
+      "idle": 0,
+      "pc": 56537,
+      "reply": "1c345678",
+      "reply_position": 4,
+      "steps": 26355,
+      "stop": "trap",
+      "transaction": 2
+    },
+    {
+      "access_count": 23,
+      "access_sha256": "e6183bce4cf22bf5aff7b7eb5be28aa18c69e8e1251dac31bb460344e63ee56f",
+      "busy": [
+        7,
+        1
+      ],
+      "idle": 0,
+      "pc": 56537,
+      "reply": "00000000",
+      "reply_position": 4,
+      "steps": 26367,
+      "stop": "trap",
+      "transaction": 2
+    },
+    {
+      "access_count": 23,
+      "access_sha256": "1f7e2aca6c6504f1793f49ee48f3e0fe25341d7f8842ba2be95d18cc2253788b",
+      "busy": [
+        7,
+        1
+      ],
+      "idle": 0,
+      "pc": 56537,
+      "reply": "ffffffff",
+      "reply_position": 4,
+      "steps": 26367,
+      "stop": "trap",
+      "transaction": 2
+    },
+    {
+      "access_count": 23,
+      "access_sha256": "7e7138ac660be9ae961af3ba9958715f3d9e3c84c6447bd4b2681f04aaa4738b",
+      "busy": [
+        7,
+        1
+      ],
+      "idle": 0,
+      "pc": 56537,
+      "reply": "1c345678",
+      "reply_position": 4,
+      "steps": 26367,
+      "stop": "trap",
+      "transaction": 2
+    }
+  ],
+  "scope": "continuous reset, exact 240B SPI sequence; UART boundary"
+}

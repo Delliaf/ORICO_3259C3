@@ -69,3 +69,6 @@
 
 ## E4A-W2-240B (2026-12-03)
 - Actual reset to A9AF LJMP240B, both W2 views,26252 instructions/SP71,24 cases/replays,12 entries/12 strict traps. Final 123 Python/598884 C PASS. Next DEE1/714C at26270. See docs/E4A_W2_240B.md.
+
+## E4A-W2-240B-PIO (2026-12-03)
+- Actual 240B D847 and A234 SPI sequences, explicit idle/two busy counts/four-byte reply; 30 original reset cases/replays,18 reach strict DCD9/SFR98,8 wait,4 omitted traps;4 targeted groups PASS, repeat exact. See docs/E4A_W2_240B_PIO.md.
