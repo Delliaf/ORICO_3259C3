@@ -25,15 +25,28 @@ w2_bank1 = image.code(1, 2)
 
 These views are not a proven CODE address map. Selecting a bank/window in the API is not simulating a hardware bank switch.
 
+## E1: runtime CPU and strict probe (implemented, partial ISA validation)
+
+One-command native host build and tests (Python 3.10+ and GCC/Clang-like C11 compiler):
+
+```sh
+python -m emulator.tools.build --test
+python -m emulator.runner /path/to/binaries_only.zip --bank 0 --window 1 --steps 10000 --trace
+```
+
+Use --bank 0/1 and --window 1/2 explicitly. --pc 0x1234 and --breakpoint 0x2345 are optional; --expected-sha256 selects an explicitly identified modified image. The probe returns JSON with PC, register summary, instruction coverage and optional trace. Exit 2 means an explicit unknown-operation trap; exit 0 means breakpoint or budget, not successful boot. No peripherals are invented. The Python API is emulator.runner.CpuSession (context manager, step(), state(), run()).
+
+E1 uses the Phase14 C helpers with independent runtime opcode fetch, not generated firmware-specific lift. The flat code mapping remains experimental. See [E1 validation](docs/E1.md) for precise limitations and test evidence.
+
 ## Design and milestones
 
 | Stage | Acceptance | Status |
 |---|---|---|
 | E0 | SHA, both banks, 10 outer CRCs, two inner checksums, read-only synthetic tests | implemented; original input NOT RUN |
-| E1 | Runtime byte fetch, standard ISA, explicit traps, independent CPU tests | open |
+| E1 | Runtime byte fetch, standard ISA, explicit traps, independent CPU tests | implemented flat probe; incomplete extensions/semantic validation |
 | E2 | CODE/IRAM/SFR/XDATA routing, dual DPTR, reset, IRQ and ROM boundaries | open |
 | E3 | Deterministic clock, virtual ATA disks with image/snapshot/cache/fault semantics | open |
 | E4 | Evidence-linked controller DMA, USB BOT/UAS and independent port events | open |
 | E5 | Boot and all 18 scenario outcomes; differential regression original vs modified | open |
 
-Never substitute a high-level SCSI responder for actual execution of firmware and claim end-to-end equivalence. Hardware models must distinguish observed effects, inferred behavior and experimental assumptions. See [E0 handoff](docs/E0.md) and [regression matrix](docs/scenarios.md).
+Never substitute a high-level SCSI responder for actual execution of firmware and claim end-to-end equivalence. Hardware models must distinguish observed effects, inferred behavior and experimental assumptions. See [E0 handoff](docs/E0.md), [E1 handoff](docs/E1.md) and [regression matrix](docs/scenarios.md).
