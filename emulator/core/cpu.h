@@ -5,7 +5,7 @@
  * The caller owns immutable CODE and bus context for the lifetime of the CPU.
  * Bus callbacks return zero on success, otherwise must have no side effects. */
 enum emu_reason { EMU_OK, EMU_CODE, EMU_SFR, EMU_XDATA, EMU_PAGE,
-                  EMU_RESERVED, EMU_RETI, EMU_DIVZERO, EMU_BAD_ARGUMENT };
+                  EMU_RESERVED, EMU_RETI, EMU_DIVZERO, EMU_BAD_ARGUMENT, EMU_MASK_ROM };
 enum emu_profile { EMU_FLAT, EMU_DUAL_DPTR_EXPERIMENTAL };
 enum emu_space { EMU_NONE, EMU_CODE_SPACE, EMU_SFR_SPACE, EMU_XDATA_SPACE };
 struct emu_fault {
@@ -20,4 +20,8 @@ enum emu_reason emu_step(w1_cpu *s, struct emu_fault *fault);
 enum emu_reason emu_step_profile(w1_cpu *s, struct emu_fault *fault, enum emu_profile profile);
 /* Explicit controller context, not a physical interrupt map. */
 enum emu_reason emu_step_context(w1_cpu *s,struct emu_fault *fault,enum emu_profile profile,unsigned irq_active);
+/* CODE kinds: 0 unmapped, 1 supplied byte, 2 unknown mask ROM.
+ * Optional 65536-byte map; native session owns all supplied bytes. */
+enum emu_reason emu_step_mapped(w1_cpu *s,struct emu_fault *fault,enum emu_profile profile,
+                                unsigned irq_active,const uint8_t *map);
 #endif
