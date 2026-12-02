@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "profile": "8051:BE:16:JMS56x-W2-experimental",
+  "scope": {
+    "project": "0565",
+    "version": "105.1.0.7",
+    "window": 2,
+    "bank": "both (candidate software behavior)",
+    "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f"
+  },
+  "confidence": "B",
+  "physical_validated": false,
+  "source": {
+    "commit": "ef13b3b33b6c2e66b54626c4b31a0d10b224c133",
+    "paths": [
+      "research/boot/phase15/w2_cpu.h",
+      "research/boot/phase15/abi_contract.csv",
+      "research/boot/phase15/project/include/jmicron_sfr_sdcc.h"
+    ],
+    "example_cpu_entries": [
+      "0xAB00",
+      "0xAB1C"
+    ]
+  },
+  "pairs": [
+    {
+      "low": "0x82",
+      "high": "0x83",
+      "name": "DPTR"
+    },
+    {
+      "low": "0x84",
+      "high": "0x85",
+      "name": "JM_DPTR1"
+    }
+  ],
+  "selector": {
+    "space": "SFR",
+    "address": "0x86",
+    "valid_values": [
+      0,
+      1
+    ],
+    "reset": null,
+    "other_values": "opaque userop on implicit selected-pointer instruction"
+  },
+  "selected_opcodes": [
+    "0x90",
+    "0xA3",
+    "0xE0",
+    "0xF0",
+    "0x93",
+    "0x73"
+  ],
+  "unmodeled_paged_movx": [
+    "0xE2",
+    "0xE3",
+    "0xF2",
+    "0xF3"
+  ],
+  "unresolved": [
+    "physical bank/window switching",
+    "Mask ROM",
+    "physical SFR alias and paging",
+    "interrupt controller and timing",
+    "peripheral MMIO semantics",
+    "JMicron ABI",
+    "standard inherited SFR bit-space and flag semantics"
+  ],
+  "physical_mapping_verified": false
+}
