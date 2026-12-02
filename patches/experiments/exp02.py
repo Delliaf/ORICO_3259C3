@@ -22,6 +22,7 @@ import parking
 import session_gate
 import f03
 import f03_end
+import capacity_guard
 require=base.require
 
 W05_PIN="9be059bc7a63b98e575fbf14ecf0cbe4a57ebc10"
@@ -79,6 +80,7 @@ def construct(raw,native_image,modules,manifest,extra=None,end_extra=None):
     if end_extra is not None:
         require(extra is not None,"F03 end requires prefix")
         f03_end.check_layout(modules)
+        capacity_guard.check_layout(modules)
         f03_end.validate_edit(end_extra)
         edits.append(end_extra)
     for m in modules:
@@ -162,7 +164,7 @@ def evaluate(raw,emulator_root,recovery_root,recovery_emulator_root,names=(),ses
             "outer_crc_count":len(report["crc_after"]["outer"]),"inner_checksum_count":len(report["crc_after"]["inner"]),
             "image_exported":False,"hardware_validated":False,"release_approved":False,
             "w05":w05,"parking_regression":park,"w08_identity":matrix,
-            "session_regression":session_gate.gate(raw,packed,session_emulator_root,manifest=packed_manifest,taskfile_source=src/"test_taskfile_abi8.c") if session_emulator_root is not None else None,"native_qualification":native_report,
+            "session_regression":session_gate.gate(raw,packed,session_emulator_root,manifest=packed_manifest,taskfile_source=src/"test_taskfile_abi8.c",capacity=experimental_f03_end) if session_emulator_root is not None else None,"native_qualification":native_report,
             "final_packed_native_regression":composition,
             "w04_regression":durability.gate(raw,packed,emulator_root),
             "w03_regression":f03_end.gate(raw,packed,packed_manifest,emulator_root,end_compiler,compiler) if experimental_f03_end else f03.gate(raw,packed,packed_manifest,emulator_root,compiler) if experimental_f03 else trim_guard.gate(raw,packed,emulator_root),

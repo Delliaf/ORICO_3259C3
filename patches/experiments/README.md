@@ -32,3 +32,7 @@ Add `--experimental-f03` to `evaluate-exp02` to build a report-only experimental
 ## W08.10 — EXP04 F03 end-LBA candidate
 
 `--experimental-f03-end` in `evaluate-exp02` implies the EXP03 prefix and adds a guarded end-range width check. Classic EXP04 verified on final packed code; Hybrid not yet rerun. Crossing the 48-bit last-sector boundary is rejected; equality is legal. The explicit initialized continuation fixture clears the stage on rejection, while injected stale continuation still selects the old callback (reachability unknown). Capacity, physical mapping, host error completion and actual asynchronous scheduler behavior remain unproven. No export. See [W08.10 handoff](../../release/handoffs/2026-12-02-W08.10-f03-end.md).
+
+## W08.11 — EXP04 capacity provenance
+
+Full Hybrid EXP04 qualified. The ABI9 session path now adds a bounded capacity-source/promotion/READ CAPACITY fragment check and explicit out-of-capacity UNMAP counterexamples. It protects current behavior but does not approve it: 2,048 local out-of-capacity ranges still accepted. ABI8 reports this new test not-run. No new firmware edits. See [W08.11 handoff](../../release/handoffs/2026-12-02-W08.11-capacity.md).

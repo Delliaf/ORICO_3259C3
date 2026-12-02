@@ -35,7 +35,7 @@ def verified_sources(root,dest,abi=8):
                      "unpinned session dependency: "+path)
         out=dest/p;out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(data)
 
-def gate(raw,packed,root,*,manifest=None,taskfile_source=None):
+def gate(raw,packed,root,*,manifest=None,taskfile_source=None,capacity=False):
     base.require(base.legacy.sha(raw)==base.legacy.SHA,"session baseline")
     base.packer.verify(packed)
     abi=select_abi(root.resolve())
@@ -60,4 +60,7 @@ def gate(raw,packed,root,*,manifest=None,taskfile_source=None):
             import taskfile_guard
             result["w05_taskfile_regression"]=taskfile_guard.gate(raw,packed,manifest,taskfile_source,
                                                                   td/"emulator/core",td)
+        if capacity:
+            import capacity_guard
+            result["capacity_provenance"]=capacity_guard.gate(raw,packed,manifest,td/"emulator/core",td) if abi==9 else {"status":"not-run","reason":"ABI9 capacity oracle required"}
     return {"emulator_pin":PINS[abi][0],"session_abi":abi,**result}
