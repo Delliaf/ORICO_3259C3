@@ -57,3 +57,7 @@ Read newly published W01 A6n/23A 8fafe8efbf671fbe7f85b4ef48dd1b6734138933 (repor
 
 ### Verification update
 After the report was drafted, both final allowlisted export runs completed with PASS (dynamic 2, bank0 5), followed by PRACTICAL_ABI_VERIFY_PASS entries=7 params=18 event_returns=5 w08_spans=4. Overall wrapper and negative-control terminal result not yet confirmed at this checkpoint. The original component execution results above are independently established.
+
+
+### 2026-12-03 completed regression amendment
+At the next checkpoint the final previous test_practical_abi.sh log was recovered with PRACTICAL_ABI_FULL_PASS, both allowed plans and verifier PASS, expected mutated-plan rejection, native/Ghidra caller replay and exact trace hash OK. This supersedes the pending terminal status above. No source changes to the practical ABI tools.
