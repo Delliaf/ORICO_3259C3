@@ -48,3 +48,7 @@ Use `python3 patches/experiments/restore_env.py /owner-local/w08-env --github-cl
 ## W08.14 — ABI15 startup and placement qualification
 
 W08.13 full all run completed PASS on Original/Classic/4-module Hybrid EXP05. New ABI15 startup and actual packed caller/stack gates pass independently on the same images; full all command after final routing change not rerun. Restore fresh environment with new 142-source lock; `--environment-root` now resolves seven roots, retaining ABI9 and ABI14. EXP05 stack +1 byte beyond existing frame, full-stack wrap and denied-read traps remain explicit blockers; no physical IRQ/transport proof. See [W08.14](../../release/handoffs/2026-12-03-W08.14-abi15-placement.md).
+
+## W08.15 — common memory helper research
+
+Four additional SDCC-linked W2 candidates are report-only, not default Hybrid modules. `memory_eval.py` verifies actual packed local ABI and explicitly measures CODE-as-data counterexamples on original, prior Hybrid and combined experiment. All modified profiles expose changed code bytes to a synthetic arbitrary pointer. Actual reachable source ranges remain unproved. See [W08.15](../../release/handoffs/2026-12-03-W08.15-memory-helpers.md).

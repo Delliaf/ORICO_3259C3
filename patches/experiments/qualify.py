@@ -32,6 +32,7 @@ BLOCKERS=(
  {"id":"F03-completion","owner":"W03/W05/emulator","state":"open","detail":"host sense, real callback ownership; 64 injected stale flag paths unresolved"},
  {"id":"F04-F06","owner":"W04","state":"open","detail":"physical write durability, cache/FUA/FLUSH completion"},
  {"id":"F07-F08","owner":"W05","state":"open","detail":"detach-to-park, safe selective recovery, A6/96 semantics"},
+ {"id":"code-data","owner":"W01/Ghidra/W08","state":"open","detail":"generic CODE reads/copies may observe modified executable bytes; actual caller reachability unproven"},
  {"id":"native","owner":"W01/W08","state":"open","detail":"complete target W1/W2 code, ROM and memory/IRQ/stack map"},
  {"id":"hardware","owner":"W06","state":"blocked","detail":"G0 physical confirmation, G3-G6 and owner approval"}
 )
@@ -50,6 +51,17 @@ def gate_status(original,structural,qualification,latest):
       "G5":{"state":"not-run","reason":"soak"},
       "G6":{"state":"blocked","reason":"independent review, compatibility and approval"}
     }
+
+def code_data_risk(raw,packed):
+    # This is an address exposure count, not a proof of runtime data reads.
+    require(len(raw)==len(packed)==0x80000,"code-data image length")
+    counts=[sum(a!=b for a,b in zip(raw[p:p+base.LIMIT],packed[p:p+base.LIMIT]))
+            for p in base.packer.W2]
+    return {"changed_w2_code_addresses_by_bank":counts,"changed_w2_code_addresses_total":sum(counts),
+            "generic_read_entry":"0x59F7","code_copy_entry":"0xAB1C",
+            "potential_alias":any(counts),"actual_reachability_proven":False,
+            "full_code_data_equivalence_proven":False,
+            "experiment":"patches/experiments/memory_eval.py"}
 
 def build_one(raw,mode,profile,roots,modules):
     require(mode in MODES[:-1],"unknown mode")
@@ -76,7 +88,7 @@ def build_one(raw,mode,profile,roots,modules):
     result={"schema":1,"mode":mode,"profile":"reference" if mode=="original-reference" else profile,
             "standalone_native":False,"research_only":True,"release_approved":False,"hardware_validated":False,
             "structural":structural,"qualification":qual,"historical_abi14":latest,"current_emulator":startup,
-            "placement_regression":placement,
+            "placement_regression":placement,"code_data_risk":code_data_risk(raw,packed),
             "module_map": [{"name":m.name,"window":"W2","banks":[0,1],"start":hex(m.start),
                              "end_exclusive":hex(m.end),"protected":[[hex(a),hex(b)] for a,b in m.protected],
                              "placement":"original allocated extent","rom_dependency":"none in local linked body",

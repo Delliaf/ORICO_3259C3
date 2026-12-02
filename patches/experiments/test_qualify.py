@@ -41,6 +41,15 @@ class Qualification(unittest.TestCase):
         self.assertEqual(len(manifest["files"]),50)
         self.assertEqual(pg.STACK["peak_delta"],3)
         self.assertEqual(pg.STACK["full_stack_wrap_counterexamples"],128)
+    def test_code_data_risk(self):
+        a=bytes(0x80000);b=bytearray(a);b[0x10000+7]=1;b[0x30000+7]=1;b[0x40000]=1
+        r=q.code_data_risk(a,b)
+        self.assertEqual(r["changed_w2_code_addresses_by_bank"],[1,1])
+        self.assertEqual(r["changed_w2_code_addresses_total"],2)
+        self.assertFalse(r["actual_reachability_proven"])
+        self.assertTrue(r["potential_alias"])
+        self.assertFalse(q.code_data_risk(a,a)["potential_alias"])
+        with self.assertRaises(ValueError):q.code_data_risk(b"x",b"x")
     def test_bad_trace(self):
         with tempfile.TemporaryDirectory() as d:
             f=Path(d)/"trace";f.write_text("invalid")
