@@ -31,12 +31,13 @@ def proto(name,inputs,outputs):
 def generate(base):
     old,oldlang,files=install_alu_profiles.generate(base,2)
     s=files[old+".sinc"]
+    s=install.replace_once(s,"define register offset=0x00  size=1 [ R0 R1 R2 R3 R4 R5 R6 R7 ];","define register offset=0x00  size=1 [ R0 R1 R2 R3 R4 R5 R6 R7 ];\ndefine INTMEM offset=0 size=1 [ JM_R0 JM_R1 JM_R2 JM_R3 JM_R4 JM_R5 JM_R6 JM_R7 ];")
     for i in range(8):
         oldsem=f"slot:1 = (PSW & 0x18) + {i}; export *[INTMEM]:1 slot;"
         if s.count(oldsem)!=(2 if i<2 else 1):raise ValueError("bank constructor count")
-        s=s.replace(f'BankRn: "R{i}" is rnidx={i} {{ {oldsem} }}',f'BankRn: "R{i}" is rnidx={i} {{ export *[INTMEM]:1 rnidx; }}')
+        s=s.replace(f'BankRn: "R{i}" is rnidx={i} {{ {oldsem} }}',f'BankRn: "R{i}" is rnidx={i} & JM_R{i} {{ export JM_R{i}; }}')
         if i<2:
-            s=install.replace_once(s,f'RiX: "@R{i}" is riidx={i} {{ {oldsem} }}',f'RiX: "@R{i}" is riidx={i} {{ export *[INTMEM]:1 riidx; }}')
+            s=install.replace_once(s,f'RiX: "@R{i}" is riidx={i} {{ {oldsem} }}',f'RiX: "@R{i}" is riidx={i} & JM_R{i} {{ export JM_R{i}; }}')
     for i in range(2):
         s=install.replace_once(s,f"slot:1 = (PSW & 0x18) + {i}; ptr:1 = *[INTMEM]:1 slot;",f"ptr:1 = *[INTMEM]:1 {i};")
     prefix="jms56x_w2_b0_analysis"
