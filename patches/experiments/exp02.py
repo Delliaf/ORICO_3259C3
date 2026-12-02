@@ -20,6 +20,7 @@ import trim_guard
 import identity
 import parking
 import session_gate
+import f03
 require=base.require
 
 W05_PIN="9be059bc7a63b98e575fbf14ecf0cbe4a57ebc10"
@@ -61,7 +62,7 @@ def check_layout(modules):
         require(not any(multi.overlaps((o,o+len(old)),p) for o,old,_,_ in PATCHES for p in m.protected),
                 "EXP02 edit intersects protected native dependency")
 
-def construct(raw,native_image,modules,manifest):
+def construct(raw,native_image,modules,manifest,extra=None):
     check_layout(modules)
     windows=base.verify_original(raw)
     expected_edits=[identity.manifest_edit(o,old,new,f) for o,old,new,f in PATCHES]
@@ -70,6 +71,10 @@ def construct(raw,native_image,modules,manifest):
     require([normalized(e) for e in manifest["edits"]]==expected_edits,"W05 manifest differs from exact profile")
     codes={}
     edits=list(manifest["edits"])
+    if extra is not None:
+        f03.check_layout(modules)
+        f03.validate_edit(extra)
+        edits.append(extra)
     for m in modules:
         start=base.packer.W2[0]+m.start
         code=native_image[start:start+m.end-m.start]
@@ -85,6 +90,9 @@ def construct(raw,native_image,modules,manifest):
         for o,old,new,_ in PATCHES:
             require(expected[o:o+len(old)]==old,"EXP02 expected bytes")
             expected[o:o+len(old)]=new
+        if extra is not None:
+            require(expected[f03.START:f03.END]==bytes.fromhex(extra["expected"]),"F03 original mismatch")
+            expected[f03.START:f03.END]=bytes.fromhex(extra["replacement"])
         for m in modules:
             expected[m.start:m.end]=codes[m.name]
             for a,b in m.protected:
@@ -93,7 +101,7 @@ def construct(raw,native_image,modules,manifest):
     for start,length in base.packer.W1:
         require(raw[start:start+length]==image[start:start+length],"unexpected W1 change")
     require(raw[0x40000:]==image[0x40000:],"unexpected suffix change")
-    if not modules:
+    if not modules and extra is None:
         require(report["output_sha256"]==CLASSIC_SHA and report["changed_bytes"]==42,
                 "EXP02 classic result mismatch")
     return image,report,{**manifest,"edits":edits}
@@ -113,7 +121,7 @@ def w05_test(raw,image,recovery_root,recovery_emulator_root,td):
         results[name]=result
     return results
 
-def evaluate(raw,emulator_root,recovery_root,recovery_emulator_root,names=(),session_emulator_root=None):
+def evaluate(raw,emulator_root,recovery_root,recovery_emulator_root,names=(),session_emulator_root=None,experimental_f03=False):
     require(base.legacy.sha(raw)==base.legacy.SHA,"baseline hash")
     src=recovery_root.resolve()/"research/recovery/classic"
     verify_files(src,W05_FILES)
@@ -122,7 +130,8 @@ def evaluate(raw,emulator_root,recovery_root,recovery_emulator_root,names=(),ses
     modules=multi.select(names) if names else []
     check_layout(modules)
     native_image,native_report=multi.build(raw,emulator_root,names) if modules else (raw,None)
-    packed,report,packed_manifest=construct(raw,native_image,modules,manifest)
+    extra,compiler=f03.prepare(raw,modules) if experimental_f03 else (None,None)
+    packed,report,packed_manifest=construct(raw,native_image,modules,manifest,extra)
     with tempfile.TemporaryDirectory(prefix="orico-w08-exp02-") as directory:
         td=Path(directory)
         w05=w05_test(raw,packed,recovery_root,recovery_emulator_root,td)
@@ -134,7 +143,7 @@ def evaluate(raw,emulator_root,recovery_root,recovery_emulator_root,names=(),ses
             comp=td/"combined";comp.mkdir()
             composition=event_scan.packed_diff([raw[p:p+base.LIMIT] for p in base.packer.W2],
                     [packed[p:p+base.LIMIT] for p in base.packer.W2],emulator_root,comp)
-    return {"experiment":"W05_EXP02_identity_no_auto_standby","status":"hypothesis-not-approved",
+    return {"experiment":"W08_EXP03_F03_high_start_lba" if experimental_f03 else "W05_EXP02_identity_no_auto_standby","status":"hypothesis-not-approved",
             "source_pin":W05_PIN,"w05_emulator_pin":W05_EMU_PIN,
             "selected_native_modules":[m.name for m in modules],
             "baseline_sha256":base.legacy.SHA,"in_memory_image_sha256":report["output_sha256"],
@@ -145,12 +154,12 @@ def evaluate(raw,emulator_root,recovery_root,recovery_emulator_root,names=(),ses
             "session_regression":session_gate.gate(raw,packed,session_emulator_root,manifest=packed_manifest,taskfile_source=src/"test_taskfile_abi8.c") if session_emulator_root is not None else None,"native_qualification":native_report,
             "final_packed_native_regression":composition,
             "w04_regression":durability.gate(raw,packed,emulator_root),
-            "w03_regression":trim_guard.gate(raw,packed,emulator_root),
+            "w03_regression":f03.gate(raw,packed,packed_manifest,emulator_root,compiler) if experimental_f03 else trim_guard.gate(raw,packed,emulator_root),
             "limitations":["automatic timer only; no physical rail control or USB-loss/recovery fix",
                            "reported timer mode page may still claim enabled",
                            "no proof of all interior entries or physical IRQ timing",
                            "RPM provenance and physical mapping remain unresolved",
-                           "F03 truncation and F02 capability index preserved, not repaired",
+                           ("F03 local high-start rejection only; capacity, end LBA and host completion unproven; F02 remains" if experimental_f03 else "F03 truncation and F02 capability index preserved, not repaired"),
                            "no hardware or deployment approval"]}
 
 def main():
@@ -160,11 +169,12 @@ def main():
     p.add_argument("--recovery-root",type=Path,required=True)
     p.add_argument("--recovery-emulator-root",type=Path,required=True)
     p.add_argument("--session-emulator-root",type=Path,help="optional pinned ABI8/9 checkout for virtual media, ISR and recovery regression")
+    p.add_argument("--experimental-f03",action="store_true")
     p.add_argument("--module",action="append",choices=sorted(multi.REGISTRY))
     a=p.parse_args()
     try:
         report=evaluate(base.legacy.load(a.baseline),a.emulator_root,a.recovery_root,
-                        a.recovery_emulator_root,a.module or (),a.session_emulator_root)
+                        a.recovery_emulator_root,a.module or (),a.session_emulator_root,a.experimental_f03)
         print(json.dumps(report,indent=2,sort_keys=True))
     except (OSError,ValueError,TypeError,RuntimeError,subprocess.TimeoutExpired) as e:
         print("FAIL: "+str(e),file=sys.stderr);return 1

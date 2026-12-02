@@ -24,3 +24,7 @@ Report-only Classic or hybrid identity + No Auto Standby evaluation with pinned 
 ## W08.7–8: parking, virtual media and queue regression
 
 EXP02 requires the pinned W05 parking suite. Optional `--session-emulator-root` accepts the exact ABI8 or ABI9 checkout listed in the corresponding pin manifest; unrecognized source fails closed. ABI9 adds 256 original/candidate queue lifecycle pairs; both session versions run the W05 taskfile/error-boundary gate (11,264 pairs and four rejected valid-CRC mutants). Use the W05 checkout pinned in exp02.py including test_taskfile_abi8.c. A missing optional session root produces null, not a pass. These are bounded research checks, not physical completion or recovery proof. See [W08.8](../../release/handoffs/2026-12-02-W08.8-abi9-queue.md).
+
+## W08.9 — EXP03 F03 candidate
+
+Add `--experimental-f03` to `evaluate-exp02` to build a report-only experimental high start-LBA rejection on the original malformed-descriptor error route. SDCC required even for Classic; no export or arbitrary manifest. It preserves zero-count no-op and valid-width local behavior, and rejects nonzero ranges with start LBA outside 48 bits. Not a complete UNMAP safety fix: capacity, end LBA, physical mapping, host error completion and autonomous continuation remain unproven. Default EXP02 unchanged. See [W08.9](../../release/handoffs/2026-12-02-W08.9-f03.md).
