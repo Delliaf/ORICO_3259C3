@@ -16,3 +16,7 @@ Updated at A6n/23A. States are evidence scope, not percentages or release status
 | Native ABI/build | SDCC objects for new ingress/startup; Ghidra conditional ABI, W08 guard modules | target adapter, original ABI/stack/IRQ, linker memory map and replacement differential; no full Native firmware |
 
 Priority next: initial callback and event provenance, then W2 and continuous I/O, not raw test count. A6n closes prior integration task but does not close whole RAID hardware dependency.
+
+## Phase23B update
+
+Scheduler: logical IRQ producers E7A2/E7A8/E7AF verified, native idle IRQ and separate real producer->dispatcher replay verified; strict D2/E6 traps remain. C4/C5 no direct clear in classified W1; F69D new nonzero source and D816 remain unresolved. Startup AC0F/A0FB bounded C added (W05 prior native evidence). Completion producer chains FD/F7 identified statically, require chained execution. Third target C object compiles; original interrupt ABI, adapter, link and physical events open. See REPORT_23B.md. No promotion of 12/16 service bodies or full Native.
