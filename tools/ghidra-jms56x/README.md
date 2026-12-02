@@ -78,3 +78,7 @@ See [ORIGINAL_PHASE20_A.md](ORIGINAL_PHASE20_A.md) / [ORIGINAL_PHASE20_B.md](ORI
 
 ## W1 batch decompiler
 [W1_BATCH.md](W1_BATCH.md) describes provenance-bound labels, conservative function partition, private headless C/call/memory export and independent structural verifier. 533 candidate W1 functions exported across both banks; default ABI unverified and shared tails/unresolved entries excluded. test_w1_batch.sh packages component commands; wrapper not yet run. W2 batch and physical MMIO/ABI remain open. Never commit generated original-derived C or projects.
+
+
+## W2 batch decompiler and ABI variants
+[W2_BATCH.md](W2_BATCH.md) describes 295 ordinary W2 candidate function exports, provenance-linked labels, structural verification and an index linking four separate bounded bank0 ABI variants. Both W2 views are byte-identical and counted once. test_w2_batch.sh packages component commands; wrapper not yet run. Cross-entry transfer inventory does not imply resolved tail calls. Default ABI remains unverified. Keep all generated original-derived C and databases private.
