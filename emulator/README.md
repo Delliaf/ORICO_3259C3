@@ -44,7 +44,7 @@ Optional CLI profile: `--profile dual-dptr-experimental` (fixed pairs from Phase
 
 ## E2b: interrupt arbitration and sparse CODE
 
-Explicit experimental interrupt controller: see [E2b-IRQ](docs/E2B_IRQ.md). Sparse immutable CODE ranges, explicit unresolved ROM traps and bank/window context identity: see [E2b-CODE](docs/E2B_CODE.md). Native ABI v5 requires rebuilding the shared library. Unknown ROM is never simulated as successful execution. Physical bank-switch and IRQ mappings remain unverified.
+Explicit experimental interrupt controller: see [E2b-IRQ](docs/E2B_IRQ.md). Sparse immutable CODE ranges, explicit unresolved ROM traps and bank/window context identity: see [E2b-CODE](docs/E2B_CODE.md). Native ABI v6 requires rebuilding the shared library. Unknown ROM is never simulated as successful execution. Physical bank-switch and IRQ mappings remain unverified.
 
 ## E2b reset and E3a virtual medium
 
@@ -63,6 +63,10 @@ See [E2b-RESET](docs/E2B_RESET.md) for configurable synthetic reset and optional
 ## E4A / E4C: original code execution and SPI PIO
 
 [Original-image checkpoint](docs/E4A_ORIGINAL_E4C_SPI.md): verified baseline, eight original reset-entry traces, up to 25081 instructions before the next explicit fault. Run `python -m emulator.tools.boot_probe /owner-local/binaries_only.zip --out /owner-local/new-report` (outside source tree). `python -m emulator.tools.spi_probe /owner-local/binaries_only.zip --out /owner-local/new-spi.json` executes original W2 A22A in both banks with explicitly synthetic SPI responses. No full boot, physical reset mapping or hardware validation. See sanitized summaries in docs/results/.
+
+## E4A-IE / IRQ: original interrupt entry
+
+[IE/IRQ checkpoint](docs/E4A_IE_IRQ.md): ABI6 explicit `ie_map` candidate A8 byte/bit latch and per-source eligibility; strict default unchanged. Original W2 reset entry reaches E8 after 25083 instructions under explicit scratch+IE hypothesis. `python -m emulator.tools.irq_probe /owner-local/binaries_only.zip --out /owner-local/new-irq.json` validates original four W2 vector/prologue paths and stops on first unknown XDATA read. No physical IRQ binding, complete ISR or full boot claim.
 
 ## Design and milestones
 

@@ -1,0 +1,188 @@
+{
+  "banks": [
+    {
+      "bank": 0,
+      "vectors": [
+        {
+          "cases": 16,
+          "fault": {
+            "address": 14,
+            "detail": "XDATA read not modeled/permitted",
+            "next_pc": 38778,
+            "opcode": 224,
+            "pc": 38778,
+            "reason": "unmodeled-xdata",
+            "space": "xdata",
+            "write": false
+          },
+          "handler_pc": 38762,
+          "injected_ie_bit": 0,
+          "instructions_before_fault": 8,
+          "prologue_end_pc": 38775,
+          "prologue_steps": 6,
+          "replay": true,
+          "sp": 118,
+          "vector": 3
+        },
+        {
+          "cases": 16,
+          "fault": {
+            "address": 28672,
+            "detail": "XDATA read not modeled/permitted",
+            "next_pc": 29601,
+            "opcode": 224,
+            "pc": 29601,
+            "reason": "unmodeled-xdata",
+            "space": "xdata",
+            "write": false
+          },
+          "handler_pc": 29585,
+          "injected_ie_bit": 2,
+          "instructions_before_fault": 8,
+          "prologue_end_pc": 29598,
+          "prologue_steps": 6,
+          "replay": true,
+          "sp": 118,
+          "vector": 19
+        },
+        {
+          "cases": 16,
+          "fault": {
+            "address": 20484,
+            "detail": "XDATA read not modeled/permitted",
+            "next_pc": 28269,
+            "opcode": 224,
+            "pc": 28269,
+            "reason": "unmodeled-xdata",
+            "space": "xdata",
+            "write": false
+          },
+          "handler_pc": 28253,
+          "injected_ie_bit": 3,
+          "instructions_before_fault": 8,
+          "prologue_end_pc": 28266,
+          "prologue_steps": 6,
+          "replay": true,
+          "sp": 118,
+          "vector": 59
+        },
+        {
+          "cases": 16,
+          "fault": {
+            "address": 31968,
+            "detail": "XDATA read not modeled/permitted",
+            "next_pc": 34604,
+            "opcode": 224,
+            "pc": 34604,
+            "reason": "unmodeled-xdata",
+            "space": "xdata",
+            "write": false
+          },
+          "handler_pc": 34593,
+          "injected_ie_bit": 4,
+          "instructions_before_fault": 6,
+          "prologue_end_pc": 34601,
+          "prologue_steps": 4,
+          "replay": true,
+          "sp": 117,
+          "vector": 67
+        }
+      ],
+      "window": 2
+    },
+    {
+      "bank": 1,
+      "vectors": [
+        {
+          "cases": 16,
+          "fault": {
+            "address": 14,
+            "detail": "XDATA read not modeled/permitted",
+            "next_pc": 38778,
+            "opcode": 224,
+            "pc": 38778,
+            "reason": "unmodeled-xdata",
+            "space": "xdata",
+            "write": false
+          },
+          "handler_pc": 38762,
+          "injected_ie_bit": 0,
+          "instructions_before_fault": 8,
+          "prologue_end_pc": 38775,
+          "prologue_steps": 6,
+          "replay": true,
+          "sp": 118,
+          "vector": 3
+        },
+        {
+          "cases": 16,
+          "fault": {
+            "address": 28672,
+            "detail": "XDATA read not modeled/permitted",
+            "next_pc": 29601,
+            "opcode": 224,
+            "pc": 29601,
+            "reason": "unmodeled-xdata",
+            "space": "xdata",
+            "write": false
+          },
+          "handler_pc": 29585,
+          "injected_ie_bit": 2,
+          "instructions_before_fault": 8,
+          "prologue_end_pc": 29598,
+          "prologue_steps": 6,
+          "replay": true,
+          "sp": 118,
+          "vector": 19
+        },
+        {
+          "cases": 16,
+          "fault": {
+            "address": 20484,
+            "detail": "XDATA read not modeled/permitted",
+            "next_pc": 28269,
+            "opcode": 224,
+            "pc": 28269,
+            "reason": "unmodeled-xdata",
+            "space": "xdata",
+            "write": false
+          },
+          "handler_pc": 28253,
+          "injected_ie_bit": 3,
+          "instructions_before_fault": 8,
+          "prologue_end_pc": 28266,
+          "prologue_steps": 6,
+          "replay": true,
+          "sp": 118,
+          "vector": 59
+        },
+        {
+          "cases": 16,
+          "fault": {
+            "address": 31968,
+            "detail": "XDATA read not modeled/permitted",
+            "next_pc": 34604,
+            "opcode": 224,
+            "pc": 34604,
+            "reason": "unmodeled-xdata",
+            "space": "xdata",
+            "write": false
+          },
+          "handler_pc": 34593,
+          "injected_ie_bit": 4,
+          "instructions_before_fault": 6,
+          "prologue_end_pc": 34601,
+          "prologue_steps": 4,
+          "replay": true,
+          "sp": 117,
+          "vector": 67
+        }
+      ],
+      "window": 2
+    }
+  ],
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "hardware_validated": false,
+  "scope": "original W2 vector/prologue and first XDATA trap, injected IRQ and IE bindings; not complete ISR or physical mapping",
+  "total_cases": 128
+}

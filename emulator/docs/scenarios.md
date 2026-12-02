@@ -49,3 +49,7 @@ S01 and S17 remain open for actual boot and standby policy. No real SPI or hardw
 ### E4A / E4C original-code checkpoint
 
 S01 now has eight bounded original reset-entry diagnostic executions (strict and explicit alternative policies), but no full cold boot. W2 reached SFR A8 after 25081 instructions under candidate scratch mapping. Original W2 SPI A22A runs with a bounded experimental PIO model, including permanent busy without inferred timeout. See [E4A/E4C report](E4A_ORIGINAL_E4C_SPI.md). All 18 full firmware-driven acceptance scenarios remain NOT RUN to completion; original USB/SATA data path not yet linked.
+
+### E4A-IE / IRQ checkpoint
+
+Original W2 boot candidate advances to E8 SFR write at A968 (25083 instructions). Four original interrupt entry paths in both banks tested with explicit injected IRQ and synthetic IE source bindings, stop on first unmodeled read. These checks do not prove device IRQ routing, recovery or a complete ISR. Full S01–S18 acceptance remains incomplete. See [E4A-IE/IRQ](E4A_IE_IRQ.md).
