@@ -1,11 +1,14 @@
 #include "cpu.h"
 #include <string.h>
 
-struct step { w1_cpu s; struct emu_fault f; enum emu_profile profile; };
+struct step { w1_cpu s; struct emu_fault f; enum emu_profile profile; const uint8_t *map; };
 static void fail(struct step *t, enum emu_reason r, enum emu_space space, unsigned addr, unsigned write) {
     if (!t->f.reason) { t->f.reason=r; t->f.space=space; t->f.address=(uint16_t)addr; t->f.write=(uint8_t)write; }
 }
 static uint8_t code(struct step *t, uint16_t a) {
+    if (t->map && t->map[a]!=1) {
+        fail(t,t->map[a]==2?EMU_MASK_ROM:EMU_CODE,EMU_CODE_SPACE,a,0); return 0;
+    }
     if (!t->s.code || a>=t->s.code_size) { fail(t,EMU_CODE,EMU_CODE_SPACE,a,0); return 0; }
     return t->s.code[a];
 }
@@ -53,9 +56,9 @@ void emu_init(w1_cpu *s,const uint8_t *bytes,size_t size) {
     if (!s) return;
     memset(s,0,sizeof *s); s->code=bytes; s->code_size=size; direct_put(s,0x81,7);
 }
-enum emu_reason emu_step_context(w1_cpu *s,struct emu_fault *out,enum emu_profile profile,unsigned irq_active) {
+enum emu_reason emu_step_mapped(w1_cpu *s,struct emu_fault *out,enum emu_profile profile,unsigned irq_active,const uint8_t *map) {
     if (!s || !out || (profile!=EMU_FLAT && profile!=EMU_DUAL_DPTR_EXPERIMENTAL)) return EMU_BAD_ARGUMENT;
-    struct step t={0}; t.s=*s; t.f.pc=s->pc; t.profile=profile;
+    struct step t={0}; t.s=*s; t.f.pc=s->pc; t.profile=profile; t.map=map;
     if (profile==EMU_DUAL_DPTR_EXPERIMENTAL && direct_get(s,0x86)>1) { fail(&t,EMU_SFR,EMU_SFR_SPACE,0x86,0); goto done; }
     unsigned op=next(&t), lo=op&15, hi=op>>4;
     if (t.f.reason) goto done;
@@ -179,6 +182,10 @@ enum emu_reason emu_step_context(w1_cpu *s,struct emu_fault *out,enum emu_profil
     if (!t.f.reason) { parity(&t.s); *s=t.s; }
 done:
     *out=t.f; return t.f.reason;
+}
+
+enum emu_reason emu_step_context(w1_cpu *s,struct emu_fault *out,enum emu_profile profile,unsigned irq_active) {
+    return emu_step_mapped(s,out,profile,irq_active,NULL);
 }
 
 enum emu_reason emu_step_profile(w1_cpu *s,struct emu_fault *out,enum emu_profile profile) { return emu_step_context(s,out,profile,0); }
