@@ -54,4 +54,7 @@ enum emu_reason emu_step_mapped_gate(w1_cpu *s,struct emu_fault *fault,enum emu_
  * No interrupt generation or physical readiness inferred. */
 enum emu_reason emu_step_mapped_deferred(w1_cpu *s,struct emu_fault *fault,enum emu_profile profile,
                                 unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback,unsigned service_queue,unsigned service_dispatch,unsigned service_integrity,unsigned service_gate,unsigned service_deferred);
+/* Explicit gate-tail write latches; exact PCs and values only. */
+enum emu_reason emu_step_mapped_event(w1_cpu *s,struct emu_fault *fault,enum emu_profile profile,
+                                unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback,unsigned service_queue,unsigned service_dispatch,unsigned service_integrity,unsigned service_gate,unsigned service_deferred,unsigned service_event);
 #endif
