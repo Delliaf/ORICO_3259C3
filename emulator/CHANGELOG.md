@@ -13,3 +13,7 @@
 2026-12-02 — E2b-RESET: explicit synthetic cold/warm reset policy and independent uCsim comparator. Source checkpoint ef0369ab30bd92377507984786d2bbb5bf0b2584. ATL 35/35 Python, 567644 C checks, C ASan/UBSan and 264 uCsim differential cases PASS. Physical reset and original SPI NOT RUN. See docs/E2B_RESET.md.
 
 2026-12-02 — E3a: independent sparse virtual media, cache/FUA/FLUSH, model power loss, deterministic TRIM, fault injection and snapshots; 48-bit LBA bounds. Source checkpoint aa506ffd9dfb984731bf58e316fc73a9aaa421df. ATL 41/41 Python, 567644 C and 264 uCsim cases PASS; 1000-operation seeded media oracle. No host-file persistence or controller integration. See docs/E3A_MEDIA.md.
+
+2026-12-02 — E2c: explicit opt-in MOVX page A0/96 hypotheses, ABI v5; 8192 Ghidra P-code/native comparisons and 264 uCsim PASS, strict defaults unchanged. Source 383d3cfff43c8f5fdcb28ff05c1b861c8a0b5c7a. See docs/E2C_PAGE.md; handoff #20. No silicon evidence.
+
+2026-12-02 — E3b: SQLite persistent sparse overlay, transactional FUA/FLUSH/TRIM, reopen/crash and failure tests; abstract dual-port ATA commands, IDENTIFY and synthetic SMART. Source d5570c2cbee558dcf09fc3e77fd6e19adaea46ea. ATL 56/56 Python, 567644 C, 264 uCsim PASS; targeted storage/ATA 18/18. See docs/E3B_FILE_ATA.md. No firmware-driven transport/hardware validation.
