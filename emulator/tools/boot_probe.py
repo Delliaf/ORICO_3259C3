@@ -25,6 +25,7 @@ def cases(image,budget=30000):
             yield run_case(image,bank,window,'strict',budget)
         yield run_case(image,bank,1,'w1-first-latch-candidate',budget)
         yield run_case(image,bank,2,'w2-clear-candidate',budget)
+        yield run_case(image,bank,2,'w2-ie-candidate',budget)
 
 def run_case(image,bank,window,policy,budget):
     if policy=='strict':
@@ -32,14 +33,14 @@ def run_case(image,bank,window,policy,budget):
     elif policy=='w1-first-latch-candidate' and window==1:
         address=0xf0f4 if bank==0 else 0xfc3d
         regions=(Region(address,address,'first W1 store, write-only latch hypothesis',readable=False),)
-    elif policy=='w2-clear-candidate' and window==2:
+    elif policy in ('w2-clear-candidate','w2-ie-candidate') and window==2:
         # Observed CF44..CF50 initialization loop; not a physical RAM proof.
         regions=(Region(0x3000,0x4fef,'W2 CF44..CF50 candidate scratch initialization'),)
     else:
         raise ValueError('unsupported explicit boot policy')
     m=CodeMap.image_view(image,bank,window)
     bus=Bus(regions)
-    with CpuSession(m,pc=0,profile='flat',bus=bus) as cpu:
+    with CpuSession(m,pc=0,profile='flat',bus=bus,ie_map=() if policy=='w2-ie-candidate' else None) as cpu:
         r=cpu.run(budget,trace=True)
         end=state_dict(cpu)
     last=r['last']
@@ -61,6 +62,7 @@ def sanitized(report):
         rows.append({k:r[k] for k in ('bank','window','profile','policy','mapping','map_sha256','steps','stop','bus_tick')}
                     | {'pc':r['state']['pc'],'fault':last,
                        'registers':{k:r['state'][k] for k in ('a','b','sp','psw','dptr')},
+                       'ie_events':[{'pc':e['pc'],**e['ie_access']} for e in r['trace'] if 'ie_access' in e],
                        'xdata_write_count':sum(x[1]=='write' and x[4]=='ok' for x in r['bus_trace']),
                        'trace_sha256':hashlib.sha256(json.dumps(r['trace'],sort_keys=True,separators=(',',':')).encode()).hexdigest()})
     return {'baseline_sha256':report['baseline_sha256'],'hardware_validated':False,'runs':rows}

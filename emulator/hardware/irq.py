@@ -39,15 +39,16 @@ class Interrupts:
         if name not in self.by_name:
             raise ValueError('unknown IRQ')
         self.pending.add(name)
-    def candidate(self):
-        if not self.enabled:
+    def candidate(self,eligible=None):
+        if eligible is None and not self.enabled:
             return None
         threshold = self.by_name[self.active[-1]].priority if self.active else -1
         ready = [self.by_name[n] for n in self.pending - self.masked
+                 if eligible is None or n in eligible
                  if self.by_name[n].priority > threshold]
         return min(ready, key=lambda s: (-s.priority, s.vector, s.name), default=None)
-    def accept(self, source):
-        if source != self.candidate() or source is None:
+    def accept(self, source,eligible=None):
+        if source != self.candidate(eligible) or source is None:
             raise ValueError('IRQ not eligible')
         self.pending.remove(source.name)
         self.active.append(source.name)

@@ -7,8 +7,8 @@
 #else
 #define API __attribute__((visibility("default")))
 #endif
-struct session { w1_cpu cpu; enum emu_profile profile; uint8_t map[65536]; uint8_t code[]; };
-API unsigned emu_session_abi(void) { return 5; }
+struct session { w1_cpu cpu; enum emu_profile profile; unsigned ie_enabled; uint8_t map[65536]; uint8_t code[]; };
+API unsigned emu_session_abi(void) { return 6; }
 API void *emu_session_create(const uint8_t *code,size_t size,uint16_t pc,const uint8_t *map) {
     if (!code || !size || size>65536) return NULL;
     if (map && size!=65536) return NULL;
@@ -17,15 +17,16 @@ API void *emu_session_create(const uint8_t *code,size_t size,uint16_t pc,const u
     if (!s) return NULL;
     memset(s->map,0,sizeof s->map);
     if (map) memcpy(s->map,map,size); else memset(s->map,1,size);
-    memcpy(s->code,code,size); emu_init(&s->cpu,s->code,size);s->cpu.pc=pc;s->profile=EMU_FLAT;return s;
+    memcpy(s->code,code,size); emu_init(&s->cpu,s->code,size);s->cpu.pc=pc;s->profile=EMU_FLAT;s->ie_enabled=0;return s;
 }
 API void emu_session_destroy(void *handle) { free(handle); }
 API unsigned emu_session_pc(void *handle) { return ((struct session *)handle)->cpu.pc; }
-/* result[0..5]: original PC, address, opcode, opcode valid, space, write */
+/* result[0..7]: PC, address, opcode, valid, space, write, IE access flags, post IE */
 API int emu_session_step(void *handle,uint16_t *result,unsigned irq_active) {
     struct session *s=handle;struct emu_fault f;
-    enum emu_reason reason=emu_step_mapped(&s->cpu,&f,s->profile,irq_active,s->map);
+    enum emu_reason reason=emu_step_mapped_ie(&s->cpu,&f,s->profile,irq_active,s->map,s->ie_enabled);
     result[0]=f.pc;result[1]=f.address;result[2]=f.opcode;result[3]=f.opcode_valid;result[4]=(uint16_t)f.space;result[5]=f.write;
+    result[6]=reason==EMU_OK?f.ie_access:0;result[7]=direct_get(&s->cpu,0xa8);
     return (int)reason;
 }
 /* Entry is atomic; unknown vectors do not modify CPU or acknowledge IRQ. */
@@ -45,6 +46,9 @@ API int emu_session_profile(void *handle,unsigned profile) {
     struct session *s=handle;
     if (profile>3 || (profile!=0 && direct_get(&s->cpu,0x86)>1)) return -1;
     s->profile=(enum emu_profile)profile; return 0;
+}
+API void emu_session_ie(void *handle,unsigned enabled) {
+    ((struct session *)handle)->ie_enabled=!!enabled;
 }
 API void emu_session_bus(void *handle,w1_xread_fn rd,w1_xwrite_fn wr) {
     struct session *s=handle; s->cpu.xread=rd; s->cpu.xwrite=wr;

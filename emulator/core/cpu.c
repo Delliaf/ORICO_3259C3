@@ -1,7 +1,7 @@
 #include "cpu.h"
 #include <string.h>
 
-struct step { w1_cpu s; struct emu_fault f; enum emu_profile profile; const uint8_t *map; };
+struct step { w1_cpu s; struct emu_fault f; enum emu_profile profile; const uint8_t *map; unsigned ie_enabled; };
 static void fail(struct step *t, enum emu_reason r, enum emu_space space, unsigned addr, unsigned write) {
     if (!t->f.reason) { t->f.reason=r; t->f.space=space; t->f.address=(uint16_t)addr; t->f.write=(uint8_t)write; }
 }
@@ -18,21 +18,24 @@ static unsigned page_sfr(enum emu_profile profile) {
     return profile==EMU_PAGE_A0_HYPOTHESIS?0xa0u:profile==EMU_PAGE_96_HYPOTHESIS?0x96u:0u;
 }
 static unsigned core_direct(const struct step *t,unsigned a) {
-    return (t->profile!=EMU_FLAT && a>=0x84 && a<=0x86) || (page_sfr(t->profile)!=0 && a==page_sfr(t->profile)) || a<128 || a==0x81 || a==0x82 || a==0x83 || a==0xd0 || a==0xe0 || a==0xf0;
+    return (t->ie_enabled && a==0xa8) || (t->profile!=EMU_FLAT && a>=0x84 && a<=0x86) || (page_sfr(t->profile)!=0 && a==page_sfr(t->profile)) || a<128 || a==0x81 || a==0x82 || a==0x83 || a==0xd0 || a==0xe0 || a==0xf0;
 }
 static uint8_t rd(struct step *t,unsigned a) {
     if (!core_direct(t,a)) { fail(t,EMU_SFR,EMU_SFR_SPACE,a,0); return 0; }
+    if (a==0xa8) t->f.ie_access|=1;
     return direct_get(&t->s,a);
 }
 static void wr(struct step *t,unsigned a,uint8_t v) {
     if (!core_direct(t,a)) { fail(t,EMU_SFR,EMU_SFR_SPACE,a,1); return; }
     if (a==0x86 && v>1) { fail(t,EMU_SFR,EMU_SFR_SPACE,a,1); return; }
+    if (a==0xa8) t->f.ie_access|=2;
     direct_put(&t->s,a,v);
 }
 static unsigned brd(struct step *t,unsigned b) { return (rd(t,bit_byte(b))>>(b&7))&1; }
 static void bwr(struct step *t,unsigned b,unsigned v) {
     unsigned a=bit_byte(b);
     if (!core_direct(t,a)) { fail(t,EMU_SFR,EMU_SFR_SPACE,a,1); return; }
+    if (a==0xa8) t->f.ie_access|=3;
     bit_put(&t->s,b,v);
 }
 /* Phase15 w2_cpu.h: fixed pair hypothesis, NOT a silicon specification. */
@@ -60,9 +63,9 @@ void emu_init(w1_cpu *s,const uint8_t *bytes,size_t size) {
     if (!s) return;
     memset(s,0,sizeof *s); s->code=bytes; s->code_size=size; direct_put(s,0x81,7);
 }
-enum emu_reason emu_step_mapped(w1_cpu *s,struct emu_fault *out,enum emu_profile profile,unsigned irq_active,const uint8_t *map) {
+enum emu_reason emu_step_mapped_ie(w1_cpu *s,struct emu_fault *out,enum emu_profile profile,unsigned irq_active,const uint8_t *map,unsigned ie_enabled) {
     if (!s || !out || (profile<EMU_FLAT || profile>EMU_PAGE_96_HYPOTHESIS)) return EMU_BAD_ARGUMENT;
-    struct step t={0}; t.s=*s; t.f.pc=s->pc; t.profile=profile; t.map=map;
+    struct step t={0}; t.s=*s; t.f.pc=s->pc; t.profile=profile; t.map=map; t.ie_enabled=ie_enabled;
     if (profile!=EMU_FLAT && direct_get(s,0x86)>1) { fail(&t,EMU_SFR,EMU_SFR_SPACE,0x86,0); goto done; }
     unsigned op=next(&t), lo=op&15, hi=op>>4;
     if (t.f.reason) goto done;
@@ -191,6 +194,10 @@ enum emu_reason emu_step_mapped(w1_cpu *s,struct emu_fault *out,enum emu_profile
     if (!t.f.reason) { parity(&t.s); *s=t.s; }
 done:
     *out=t.f; return t.f.reason;
+}
+
+enum emu_reason emu_step_mapped(w1_cpu *s,struct emu_fault *out,enum emu_profile profile,unsigned irq_active,const uint8_t *map) {
+    return emu_step_mapped_ie(s,out,profile,irq_active,map,0);
 }
 
 enum emu_reason emu_step_context(w1_cpu *s,struct emu_fault *out,enum emu_profile profile,unsigned irq_active) {

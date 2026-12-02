@@ -131,8 +131,31 @@ static void mapped_code(void) {
     assert(emu_step_mapped(&cpu,&fault,EMU_FLAT,0,map)==EMU_CODE);
     assert(fault.address==3 && !fault.opcode_valid && memcmp(&before,&cpu,sizeof cpu)==0);count++;
 }
+static void ie_latch(void) {
+    for(unsigned value=0;value<256;value++) {
+        init(0x75,0xa8,value);
+        trap(EMU_SFR);
+        assert(emu_step_mapped_ie(&cpu,&fault,EMU_FLAT,0,NULL,1)==EMU_OK);
+        assert(get(0xa8)==value && fault.ie_access==2);count++;
+        for(unsigned bit=0;bit<8;bit++) {
+            init(0xd2,0xa8+bit,0);put(0xa8,value);
+            assert(emu_step_mapped_ie(&cpu,&fault,EMU_FLAT,0,NULL,1)==EMU_OK);
+            assert(get(0xa8)==(value|(1u<<bit)) && fault.ie_access==3);count++;
+            init(0xc2,0xa8+bit,0);put(0xa8,value);
+            assert(emu_step_mapped_ie(&cpu,&fault,EMU_FLAT,0,NULL,1)==EMU_OK);
+            assert(get(0xa8)==(value&~(1u<<bit)) && fault.ie_access==3);count++;
+            init(0xa2,0xa8+bit,0);put(0xa8,value);
+            assert(emu_step_mapped_ie(&cpu,&fault,EMU_FLAT,0,NULL,1)==EMU_OK);
+            assert(bit_get(&cpu,0xd7)==((value>>bit)&1) && fault.ie_access==1);count++;
+        }
+    }
+    init(0x75,0xe8,0);
+    w1_cpu before=cpu;
+    assert(emu_step_mapped_ie(&cpu,&fault,EMU_FLAT,0,NULL,1)==EMU_SFR);
+    assert(fault.address==0xe8 && memcmp(&before,&cpu,sizeof cpu)==0);count++;
+}
 int main(void) {
-    all_opcodes();arithmetic();mul_div();decimal();compare_loop();control_stack();memory_bits();bus_and_faults();mapped_code();
-    printf("PASS: 9 groups, %u step/trap checks; 256 opcode classifications, exhaustive arithmetic, synthetic only\n",count);
+    all_opcodes();arithmetic();mul_div();decimal();compare_loop();control_stack();memory_bits();bus_and_faults();mapped_code();ie_latch();
+    printf("PASS: 10 groups, %u step/trap checks; 256 opcode classifications, exhaustive arithmetic, synthetic only\n",count);
     return 0;
 }

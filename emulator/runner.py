@@ -27,12 +27,22 @@ class Snapshot:
     sfr: bytes
     bus: object
     irq: object = None
+    ie_map: tuple | None = None
 
 
 class CpuSession:
     """Native instruction engine with opaque C ABI, no peripheral defaults."""
-    def __init__(self, code, pc=0, library=None, *, profile='flat', bus=None, irq=None):
+    def __init__(self, code, pc=0, library=None, *, profile='flat', bus=None, irq=None, ie_map=None):
         self.irq = irq
+        # None = strict legacy; () = opt-in IE latch with no interrupt sources.
+        if ie_map is not None:
+            if type(ie_map) is not tuple or any(type(x) is not tuple or len(x)!=2 or not isinstance(x[0],str) or type(x[1]) is not int or not 0<=x[1]<=6 for x in ie_map):
+                raise ValueError('explicit IE bindings required')
+            names={n for n,b in ie_map};bits={b for n,b in ie_map}
+            if len(names)!=len(ie_map) or len(bits)!=len(ie_map) or names!=(set(irq.by_name) if irq is not None else set()):
+                raise ValueError('IE bindings must cover sources uniquely')
+            ie_map=tuple(sorted(ie_map))
+        self.ie_map=ie_map
         self.handle = None
         kinds = None
         if isinstance(code, CodeMap):
@@ -52,7 +62,7 @@ class CpuSession:
         lib = self.lib = C.CDLL(str(library or BUILD/LIBNAME))
         lib.emu_session_abi.argtypes = []
         lib.emu_session_abi.restype = C.c_uint
-        if lib.emu_session_abi() != 5:
+        if lib.emu_session_abi() != 6:
             raise ValueError('unsupported CPU library ABI')
         lib.emu_session_create.argtypes = [C.POINTER(C.c_uint8), C.c_size_t, C.c_uint16, C.POINTER(C.c_uint8)]
         lib.emu_session_create.restype = C.c_void_p
@@ -68,6 +78,8 @@ class CpuSession:
         lib.emu_session_state.restype = None
         lib.emu_session_profile.argtypes = [C.c_void_p, C.c_uint]
         lib.emu_session_profile.restype = C.c_int
+        lib.emu_session_ie.argtypes = [C.c_void_p, C.c_uint]
+        lib.emu_session_ie.restype = None
         lib.emu_session_bus.argtypes = [C.c_void_p, READ, WRITE]
         lib.emu_session_bus.restype = None
         lib.emu_session_restore.argtypes = [C.c_void_p, C.c_uint16, C.POINTER(C.c_uint8), C.POINTER(C.c_uint8)]
@@ -80,6 +92,7 @@ class CpuSession:
         if lib.emu_session_profile(self.handle, PROFILES.index(profile)):
             self.close()
             raise ValueError('native CPU profile rejected')
+        lib.emu_session_ie(self.handle, ie_map is not None)
         if bus is not None:
             def read(_, address, out):
                 try:
@@ -127,7 +140,7 @@ class CpuSession:
         s = self.state()
         return Snapshot(self.code_sha256, self.profile, s['pc'], s['iram'], s['sfr'],
                         self.bus.snapshot() if self.bus is not None else None,
-                        self.irq.snapshot() if self.irq is not None else None)
+                        self.irq.snapshot() if self.irq is not None else None,self.ie_map)
 
     def restore(self, snapshot):
         self._active()
@@ -138,6 +151,8 @@ class CpuSession:
             type(snapshot.sfr) is not bytes or len(snapshot.sfr) != 128 or
             (self.profile != 'flat' and snapshot.sfr[6] > 1)):
             raise ValueError('invalid CPU snapshot')
+        if snapshot.ie_map!=self.ie_map:
+            raise ValueError('IE profile mismatch')
         if (self.bus is None) != (snapshot.bus is None):
             raise ValueError('snapshot bus mismatch')
         if self.bus is not None:
@@ -164,17 +179,21 @@ class CpuSession:
     def step(self):
         self.callback_error = None
         handle = self._active()
-        source = self.irq.candidate() if self.irq is not None else None
+        eligible=None
+        if self.irq is not None and self.ie_map is not None:
+            ie=self.state()['sfr'][0x28]
+            eligible={n for n,b in self.ie_map if ie&0x80 and ie&(1<<b)}
+        source = self.irq.candidate(eligible) if self.irq is not None else None
         if source is not None:
             pc = self.pc
             failed = self.lib.emu_session_irq_enter(handle, source.vector)
             if not failed:
-                self.irq.accept(source)
+                self.irq.accept(source,eligible)
             return {'pc': pc, 'next_pc': self.pc, 'opcode': None,
                     'reason': REASONS[failed], 'space': 'code',
                     'address': source.vector, 'write': False,
                     'detail': None, 'event': 'irq-entry', 'irq': source.name}
-        result = (C.c_uint16 * 6)()
+        result = (C.c_uint16 * 8)()
         reason = self.lib.emu_session_step(handle, result, bool(self.irq is not None and self.irq.active))
         if not 0 <= reason < len(REASONS) or not 0 <= result[4] < len(SPACES):
             raise RuntimeError('invalid native response')
@@ -185,6 +204,8 @@ class CpuSession:
                 'reason': REASONS[reason], 'space': SPACES[result[4]],
                 'address': result[1] if reason else None,
                 'write': bool(result[5]) if reason else None, 'detail': self.callback_error}
+        if result[6]:
+            report['ie_access']={'read':bool(result[6]&1),'write':bool(result[6]&2),'value_after':result[7]}
         if retired is not None:
             report.update(event='irq-return', irq=retired)
         return report
