@@ -31,3 +31,7 @@ See REPORT_DIAG6B.md, diag6b.py, RESULTS_DIAG6B.json. Actual W2 48EA/5A93 dispat
 ## DIAG.6c — W2 response transport setup
 
 See REPORT_DIAG6C.md, diag6c.py, RESULTS_DIAG6C.json. 1970 scenarios PASS twice including two expected nonprogress cases. Actual IRAM41=4 dispatch 7FFD/9537 to 8069/958D ->808A -> continuation9B39. Integrated explicit stages 0D17 read -> response setup ->9B39 write pointer3A00/length and mode-dependent transport registers. CFDA busy guard tested; 7026 bit0 poll has no local timeout, synthetic clearance only. Continuation A58D; actual egress/status/ingress, scheduling, safe read map and UART forwarding remain unproven. No hardware commands, patch, independent E4/Ghidra replay or other directory changes.
+
+## DIAG.6d — status, cleanup, ingress prefix
+
+See REPORT_DIAG6D.md, diag6d.py, RESULTS_DIAG6D.json. 45388 scenarios PASS twice, including expected fatal/nonprogress. A58D no-sense status header and mode-specific setup -> B974 ->551C verified with explicit ready states. B974 has no local timeout for 50E2 drain; 935F invalid sense length -> D6B7 fatal loop. 551C bit23 queue record copy all slots to 35D0 verified, C65E stub, stop55D1. Complete scheduler, sense path, other DF command branches, safe read map, actual USB and UART forwarding unresolved. No hardware, patch or independent Ghidra/E4 replay.
