@@ -66,12 +66,13 @@ public class CarryABIExport extends GhidraScript {
         Path plan=Path.of(args[0]),out=Path.of(args[2]);need(sha(Files.readAllBytes(plan)).equals(args[1]),"plan identity");
         byte[] code=new byte[0xdf65];need(currentProgram.getMemory().getBytes(a(0),code)==code.length,"CODE read");
         need(sha(code).equals("2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54"),"baseline");
-        List<String> rows=Files.readAllLines(plan);need(rows.size()==4&&rows.get(0).equals("H\t"+sha(code)),"plan header");
+        List<String> rows=Files.readAllLines(plan);need((rows.size()==4||rows.size()==5)&&rows.get(0).equals("H\t"+sha(code)),"plan header");
         Map<Integer,Function> fs=new TreeMap<>();
         for(String row:rows.subList(1,rows.size())){
-            String[] r=row.split("\t");int pc=Integer.parseInt(r[1]);need(r.length==4&&r[0].equals("F")&&Set.of(0x4225,0xca3c,0xcaa2).contains(pc),"plan function");
+            String[] r=row.split("\t");int pc=Integer.parseInt(r[1]);need(r.length==4&&r[0].equals("F")&&Set.of(0x4225,0xca3c,0xcaa2,0x2b8d).contains(pc),"plan function");
             need(fs.put(pc,make(pc,r[2],r[3]))==null,"duplicate");
         }
+        need(fs.keySet().containsAll(Set.of(0x4225,0xca3c,0xcaa2)),"required bodies");
         Files.createDirectory(out);StringBuilder audit=new StringBuilder("stage\tfunction\tcall_pc\ttarget\toutput\tdependent_branches\n");
         DecompInterface dec=new DecompInterface();try{
             need(dec.openProgram(currentProgram),"decompiler");
@@ -87,6 +88,6 @@ public class CarryABIExport extends GhidraScript {
         }finally{dec.dispose();}
         Files.writeString(out.resolve("audit.tsv"),audit.toString());
         byte[] after=new byte[code.length];need(currentProgram.getMemory().getBytes(a(0),after)==after.length&&Arrays.equals(code,after),"CODE changed");
-        println("CARRY_ABI_EXPORT_PASS functions=3 overrides=2 variants=6 code_unchanged=true");
+        println("CARRY_ABI_EXPORT_PASS functions="+fs.size()+" overrides=2 variants="+(2*fs.size())+" code_unchanged=true");
     }
 }
