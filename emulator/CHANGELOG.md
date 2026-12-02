@@ -61,3 +61,5 @@
 - Native exploratory W2b0 advances to BAE8/XDATA704A, 25988 retired instructions (+163).
 - Independent pinned Phase16 actual-call probe: 530 cases,512 returns to C0AA,18 omitted-input traps,8 mutant rejections; two reports byte-identical. New standalone guarded native mode staged, NOT RUN (ATL compute credit exhaustion); prior ABI15 unchanged.
 - See docs/E4A_W2_BAB8.md and HANDOFF.md; no firmware/hardware or sibling changes.
+
+- BAB8 native qualification after ATL recovery: 26/26 cases and replay, 8 actual returns C0AA/SP73,18 omitted traps,25992 instructions; 117 Python/598884 C PASS. See report amendment; strict next D9E9/7026.

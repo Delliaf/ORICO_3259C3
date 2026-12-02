@@ -40,3 +40,5 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 - I08: Native exploratory bank0 progression to BAE8/XDATA704A, 25988 retired instructions. Independent Phase16 local C0A7 call reaches C0AA after BAEC RET in 512/512 supplied-input cases. No native continuation qualification yet.
 - I20: Eight explicit RMW inputs 5023/27/2B/2F/33/37/3B/3F and 704A; exact read/OR/write/read/AND/write (704A OR20) observed in reference. Ordinary byte storage and initial values are C hypotheses; missing inputs stop. 5056 also appears in W05 abort path; no per-port meaning. No automatic hardware effects. W01 #1 / W05 #5 / Ghidra #20.
 - Native adapter staged opt-in; pending full replay. No decrease in physical ingress or callback interventions. See E4A_W2_BAB8.md.
+
+- I08/I20 amendment: native BAB8 now qualified on 26 reset-origin cases, 26 replays, both banks; exact C0AA/SP73 at25992. Explicit observations and C physical-model classification unchanged. Next D9E9/7026. No physical ingress or callback intervention reduction.
