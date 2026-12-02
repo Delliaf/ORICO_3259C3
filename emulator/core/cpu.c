@@ -1,7 +1,7 @@
 #include "cpu.h"
 #include <string.h>
 
-struct step { w1_cpu s; struct emu_fault f; };
+struct step { w1_cpu s; struct emu_fault f; enum emu_profile profile; };
 static void fail(struct step *t, enum emu_reason r, enum emu_space space, unsigned addr, unsigned write) {
     if (!t->f.reason) { t->f.reason=r; t->f.space=space; t->f.address=(uint16_t)addr; t->f.write=(uint8_t)write; }
 }
@@ -10,22 +10,33 @@ static uint8_t code(struct step *t, uint16_t a) {
     return t->s.code[a];
 }
 static uint8_t next(struct step *t) { uint16_t p=t->s.pc++; return code(t,p); }
-static unsigned core_direct(unsigned a) {
-    return a<128 || a==0x81 || a==0x82 || a==0x83 || a==0xd0 || a==0xe0 || a==0xf0;
+static unsigned core_direct(const struct step *t,unsigned a) {
+    return (t->profile==EMU_DUAL_DPTR_EXPERIMENTAL && a>=0x84 && a<=0x86) || a<128 || a==0x81 || a==0x82 || a==0x83 || a==0xd0 || a==0xe0 || a==0xf0;
 }
 static uint8_t rd(struct step *t,unsigned a) {
-    if (!core_direct(a)) { fail(t,EMU_SFR,EMU_SFR_SPACE,a,0); return 0; }
+    if (!core_direct(t,a)) { fail(t,EMU_SFR,EMU_SFR_SPACE,a,0); return 0; }
     return direct_get(&t->s,a);
 }
 static void wr(struct step *t,unsigned a,uint8_t v) {
-    if (!core_direct(a)) { fail(t,EMU_SFR,EMU_SFR_SPACE,a,1); return; }
+    if (!core_direct(t,a)) { fail(t,EMU_SFR,EMU_SFR_SPACE,a,1); return; }
+    if (a==0x86 && v>1) { fail(t,EMU_SFR,EMU_SFR_SPACE,a,1); return; }
     direct_put(&t->s,a,v);
 }
 static unsigned brd(struct step *t,unsigned b) { return (rd(t,bit_byte(b))>>(b&7))&1; }
 static void bwr(struct step *t,unsigned b,unsigned v) {
     unsigned a=bit_byte(b);
-    if (!core_direct(a)) { fail(t,EMU_SFR,EMU_SFR_SPACE,a,1); return; }
+    if (!core_direct(t,a)) { fail(t,EMU_SFR,EMU_SFR_SPACE,a,1); return; }
     bit_put(&t->s,b,v);
+}
+/* Phase15 w2_cpu.h: fixed pair hypothesis, NOT a silicon specification. */
+static unsigned dp_base(const struct step *t) {
+    return 0x82u+(t->profile==EMU_DUAL_DPTR_EXPERIMENTAL?2u*direct_get(&t->s,0x86):0u);
+}
+static uint16_t selected_dp(const struct step *t) {
+    unsigned a=dp_base(t); return (uint16_t)(direct_get(&t->s,a)|((unsigned)direct_get(&t->s,a+1)<<8));
+}
+static void selected_put(struct step *t,uint16_t v) {
+    unsigned a=dp_base(t); direct_put(&t->s,a,(uint8_t)v); direct_put(&t->s,a+1,(uint8_t)(v>>8));
 }
 static void relative(struct step *t,uint8_t r) { t->s.pc=(uint16_t)(t->s.pc+(r<128?(int)r:(int)r-256)); }
 /* Operand families: immediate, direct, @Ri, Rn. */
@@ -42,9 +53,10 @@ void emu_init(w1_cpu *s,const uint8_t *bytes,size_t size) {
     if (!s) return;
     memset(s,0,sizeof *s); s->code=bytes; s->code_size=size; direct_put(s,0x81,7);
 }
-enum emu_reason emu_step(w1_cpu *s,struct emu_fault *out) {
-    if (!s || !out) return EMU_BAD_ARGUMENT;
-    struct step t={0}; t.s=*s; t.f.pc=s->pc;
+enum emu_reason emu_step_profile(w1_cpu *s,struct emu_fault *out,enum emu_profile profile) {
+    if (!s || !out || (profile!=EMU_FLAT && profile!=EMU_DUAL_DPTR_EXPERIMENTAL)) return EMU_BAD_ARGUMENT;
+    struct step t={0}; t.s=*s; t.f.pc=s->pc; t.profile=profile;
+    if (profile==EMU_DUAL_DPTR_EXPERIMENTAL && direct_get(s,0x86)>1) { fail(&t,EMU_SFR,EMU_SFR_SPACE,0x86,0); goto done; }
     unsigned op=next(&t), lo=op&15, hi=op>>4;
     if (t.f.reason) goto done;
     t.f.opcode=(uint8_t)op; t.f.opcode_valid=1;
@@ -118,17 +130,17 @@ enum emu_reason emu_step(w1_cpu *s,struct emu_fault *out) {
     case 0x72: case 0x82: case 0xa0: case 0xb0:
         d=next(&t); x=brd(&t,d)^(op>=0xa0);
         CY((op==0x72 || op==0xa0)?(cy|x):(cy&x)); break;
-    case 0x73: t.s.pc=(uint16_t)(dp_get(&t.s)+a); break;
+    case 0x73: t.s.pc=(uint16_t)(selected_dp(&t)+a); break;
     case 0x83: A(code(&t,(uint16_t)(t.s.pc+a))); break;
     case 0x84:
         b=direct_get(&t.s,0xf0);
         if (!b) { fail(&t,EMU_DIVZERO,EMU_NONE,t.f.pc,0); break; }
         A(a/b); direct_put(&t.s,0xf0,(uint8_t)(a%b)); CY(0); bit_put(&t.s,0xd2,0); break;
-    case 0x90: b=next(&t); v=next(&t); dp_put(&t.s,(uint16_t)((b<<8)|v)); break;
+    case 0x90: b=next(&t); v=next(&t); selected_put(&t,(uint16_t)((b<<8)|v)); break;
     case 0x92: d=next(&t); bwr(&t,d,cy); break;
-    case 0x93: A(code(&t,(uint16_t)(dp_get(&t.s)+a))); break;
+    case 0x93: A(code(&t,(uint16_t)(selected_dp(&t)+a))); break;
     case 0xa2: d=next(&t); CY(brd(&t,d)); break;
-    case 0xa3: dp_put(&t.s,(uint16_t)(dp_get(&t.s)+1)); break;
+    case 0xa3: selected_put(&t,(uint16_t)(selected_dp(&t)+1)); break;
     case 0xa4:
         x=a*direct_get(&t.s,0xf0); A(x); direct_put(&t.s,0xf0,(uint8_t)(x>>8)); CY(0); bit_put(&t.s,0xd2,x>255); break;
     case 0xa5: fail(&t,EMU_RESERVED,EMU_CODE_SPACE,t.f.pc,0); break;
@@ -152,7 +164,7 @@ enum emu_reason emu_step(w1_cpu *s,struct emu_fault *out) {
     case 0xd6: case 0xd7:
         b=ri_get(&t.s,op&1); ri_put(&t.s,op&1,(uint8_t)((b&0xf0)|(a&15))); A((a&0xf0)|(b&15)); break;
     case 0xe0: case 0xf0:
-        target=dp_get(&t.s);
+        target=selected_dp(&t);
         if (op==0xe0) { if (!s->xread || s->xread(s->ctx,target,&b)) fail(&t,EMU_XDATA,EMU_XDATA_SPACE,target,0); else A(b); }
         else if (!s->xwrite || s->xwrite(s->ctx,target,a)) fail(&t,EMU_XDATA,EMU_XDATA_SPACE,target,1);
         break;
@@ -168,3 +180,5 @@ enum emu_reason emu_step(w1_cpu *s,struct emu_fault *out) {
 done:
     *out=t.f; return t.f.reason;
 }
+
+enum emu_reason emu_step(w1_cpu *s,struct emu_fault *out) { return emu_step_profile(s,out,EMU_FLAT); }
