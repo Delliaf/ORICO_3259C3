@@ -44,3 +44,7 @@ New read-only original W1b0 examination: 0DFD checks SFR B9; nonzero 0E04 loads 
 ## Parking preservation checkpoint
 
 [EXP02-PARKING-HANDOFF.md](EXP02-PARKING-HANDOFF.md), report c343ebb6d8c8f7586ab40b4cc932771ffa1b7c6c, tested source 4261d68c2422a0c45be5cdac4d73ebf04f119623. New acceptance rule: preserve explicit stop and normal parking on physical USB removal; no blanket-disable of disk head unload or protective paths. Actual packed EXP02 native 28,816 pairs, three deliberately broken packed negative controls rejected, 48 W2 spans and both W1 windows identical. Bit4-clear signal skips stock auto timer already. Physical detach-to-park completion remains open at DF21/E8/IRQ and W1 shared control. EXP02 hash and patch unchanged. Continue independent recovery and parking end-to-end before release.
+
+## ABI8 taskfile checkpoint
+
+[EXP02-ABI8-HANDOFF.md](EXP02-ABI8-HANDOFF.md), report 3dbd0517492c2235cb240b775cc4b5b50e33b4b9, tested source 140ee8214c70278eb0050b037926a6f89a335a66. Fresh emulator HEAD 0411bf74863f1480d16f8d2750a469770437d119 pinned, all previous four suites replayed unchanged. New 11,264 actual native pairs incl staging/readback to strict E8 trap, completion/error/timeout branches and CBAD cleanup, four valid-CRC negative controls rejected. No physical completion. CBAD preserves queue count and pending pointers locally; next follow queue producers/consumers and D695 reset, prove E8 and detach-to-park; do not assume stale replay. No new firmware bytes, EXP02 unchanged. Recheck live emulator HEAD before each checkpoint and record tested pin.
