@@ -98,3 +98,7 @@ See [ORIGINAL_PHASE20_A.md](ORIGINAL_PHASE20_A.md) / [ORIGINAL_PHASE20_B.md](ORI
 
 ## W1 startup-call contracts
 [W1_STARTUP_ABI.md](W1_STARTUP_ABI.md) documents exact original LCALL/RET state contracts for five W1b0 startup initializers and one explicitly entered root-only dispatcher turn. Native ABI15/Ghidra each768 scenarios, complete IRAM/selected register/14-cell XDATA and ordered bus traces equal; independent oracle and full wrapper PASS. No physical IRQ, universal ABI or full startup claim. test_w1_startup.sh reproduces private trace and contracts.json.
+
+
+## W1 RAID fragment contracts
+[RAID_CONTRACTS.md](RAID_CONTRACTS.md) documents original W1b0 descriptor caller 4330..4339 (7857) and transfer fragment 72C6..72FA, with bounded SFR/XDATA fixtures, stack and ordered-write oracle. 1152 Ghidra scenarios passed; 96 expected strict native SFR stops retained, not full native equivalence. test_raid_contracts.sh full run PASS. Generated traces and contracts stay private.
