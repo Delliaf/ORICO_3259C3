@@ -31,3 +31,13 @@ Reproduce using the pinned original W2 segment and prior CONTEXT_FLOW.md exporte
     analyzeHeadless PRIVATE_PROJECTS code-data-replay -import PRIVATE_W2/segment-0.bin -processor 8051:BE:16:JMS56x-W2-alu-experimental -noanalysis -scriptPath W07_TOOL_DIR -postScript CodeDataReplay.java
 
 Retain full TOP for unknown paths. Next map the eight missing MOVC instruction candidates without treating them as reached roots, separate graph coverage and per-entry ABI, then generic-pointer producer and IRQ/indirect closure. W05 E1/E2 and W08.18 replacement safety remains open. No merge or release authorization.
+
+## W2 separate orphan-candidate graph coverage (2026-12-03)
+
+Main unchanged af824d57fcc004bfb7fdcfd5e55e2f842b1e840e. W01 b50d1711e05384ceff357654db0388ac3b258925, W08 c3185b2348502ee0ae3dae1343b8658ede132795 unchanged. Latest W05 19ec97a5bb47f2e208ebb3f80b331e22ebc7016a ingress/error ownership handoff: no new edit spans; inconsistent inputs unresolved. Emulator fcd1f541b8dca36e34b01653a0287e43b119eacd E4A-W2-240B-PIO: two original startup transactions, 30 reset-origin cases, next DCD9 UART and 5A93 selector. No physical proof or new CODE safety.
+
+New MovcCandidateCoverage.java verifies original and prior graph hashes and explores two bounded explicit candidate roots 5AB9 and C96A, stopping at known graph boundary 5AE6 and region end C98E. No old graph byte overlap, no implicit promotion to reachable roots. Actual Ghidra run exit0 / import succeeded: 52 instructions,81 bytes,646 P-code ops,57 edges,3 external unexpanded,1 computed unresolved,1 terminal. All eight previously absent MOVC instructions confirmed with actual CODE LOAD P-code; no extras. Original bytes hash unchanged. Combined *inventory* coverage 43/43 W2 MOVC, 25642 unique candidate instructions; not a merged execution graph. All-path TOP unchanged. Source SHA256 a5d862940eb5701ce2a8e57ef548b0a319a12f1a9a268980ede86543b1293f6d; private output TSV SHA256 c00ca7669ab3b2f30dfaf61a140877070dab8ce735aef5ff08f31c3d3cc0106c. One actual run only. No raw image or generated graph committed.
+
+    analyzeHeadless PRIVATE_PROJECTS movc-candidate -import PRIVATE_W2/segment-0.bin -processor 8051:BE:16:JMS56x-W2-alu-experimental -noanalysis -scriptPath W07_TOOL_DIR -postScript MovcCandidateCoverage.java PRIVATE_EXPORT/pcode.tsv PRIVATE_CANDIDATES.tsv
+
+Next W2 computed selector 5A93 and UART startup cross-engine checks, actual helper caller provenance, W1 shared tails and individual ABI, preserve unknown IRQ/ROM/physical mapping. W07 not complete.
