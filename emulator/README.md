@@ -84,3 +84,7 @@ Never substitute a high-level SCSI responder for actual execution of firmware an
 ### E4A-ISR original handler matrix
 
 See [E4A-ISR](docs/E4A_ISR_MATRIX.md) and `python -m emulator.tools.isr_matrix /owner-local/binaries_only.zip --out /owner-local/new-isr.json`. All four original W2 handlers reach RETI under some explicit synthetic status fixtures; other branches trap rather than invent hardware replies. No physical acknowledgment semantics or IRQ routing claim.
+
+### E4B events and ATA payload processing
+
+See [E4B event bridge and checksum probes](docs/E4B_EVENTS_ATA.md). PeripheralLab connects explicit virtual ATA completion routes to CPU/IRQ and retains real errors. Original W2 handlers execute on events; original W1 checksum loops process virtual IDENTIFY/SMART data. Requests and payload copy are harness-driven, not original transport. Physical routing, DMA, USB and complete boot remain unresolved.
