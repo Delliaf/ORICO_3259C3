@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
   "source_commit": "069a507628572f3f0d2e7631b961b4c0ac10b73d",
-  "scope": "Owner-uploaded reference materials only; public archive branch, not for integration",
+  "scope": "Third-party reference archive only; not for integration",
   "distribution_rights": "unverified",
   "files": [
     {
-      "path": "resources/vendor_tools/JMMassProd2_v1_16_14_34.zip",
-      "bytes": 834906,
-      "git_blob_sha": "2abeaec55f9d493e6dc4559ae855cc70fd0cf7eb",
-      "sha256": "604fdddbcadfdf2fb610586a4368f555be6fcce69da09237716b05714e9d945e",
-      "description": "MPTool; static analysis only"
+      "path": "resources/firmware_donors/jms561_Hardkernel_v158.001.000.001.rar",
+      "bytes": 74903,
+      "git_blob_sha": "0d7d293d1cb1ca44a3380024285abe39512d9257",
+      "sha256": "872ae72c8b5c60beeaca2a8ae456734e69b7ba64fd7b48bd6071881b8fdd11a3",
+      "description": "Duplicate image in series ZIP; original packaging retained"
     },
     {
       "path": "resources/firmware_donors/JMS561-CE702-Release-v107.001.000.003-20180706.rar",
@@ -19,6 +19,13 @@
       "description": "CE702 donor; previously cataloged image"
     },
     {
+      "path": "resources/firmware_donors/jms561b_v8.1.3.6.rar",
+      "bytes": 78464,
+      "git_blob_sha": "59b0481e64ad1ab55a3375dd06397791dc443e08",
+      "sha256": "266b97cc3344db77300f6640104982dab99a633233c5fe6e6b9d95aec9c5d779",
+      "description": "Radxa donor; previously cataloged image"
+    },
+    {
       "path": "resources/firmware_donors/JMS561B-Coltech_CE702_v107.01.00.04_20240830.rar",
       "bytes": 77018,
       "git_blob_sha": "66a83dfc649486f139e72b21d6329a320f51e373",
@@ -26,39 +33,11 @@
       "description": "CE702 donor; previously cataloged image"
     },
     {
-      "path": "resources/vendor_tools/chopsmartinfo.zip",
-      "bytes": 807,
-      "git_blob_sha": "90efa5e67d86ad812c22ad8680376a559b2db507",
-      "sha256": "b4addcdf5bf3677a6294cf28033a89eb4315e2a806b2f0ad7378f57b880a5d03",
-      "description": "Historical OMV workaround; do not execute"
-    },
-    {
-      "path": "resources/manuals/cloudshell2_jsm561_usb_to_sata_bridge_firmware_upgrade_guide.pdf",
-      "bytes": 513068,
-      "git_blob_sha": "70a3e3156d45b8215ab07ec78d927db676791df0",
-      "sha256": "155a7346137d59da555712126afbddb5ec0c46039c4261678477e184aed0b691",
-      "description": "ODROID guide"
-    },
-    {
-      "path": "resources/firmware_donors/jms561_Hardkernel_v158.001.000.001.rar",
-      "bytes": 74903,
-      "git_blob_sha": "0d7d293d1cb1ca44a3380024285abe39512d9257",
-      "sha256": "872ae72c8b5c60beeaca2a8ae456734e69b7ba64fd7b48bd6071881b8fdd11a3",
-      "description": "Duplicate image in series ZIP; original packaging retained"
-    },
-    {
-      "path": "resources/vendor_tools/jms561_fw_updater_onxu4.tgz",
-      "bytes": 1074260,
-      "git_blob_sha": "7e4b04de2fa09d8a93e0d665a5b4f9339bd35d21",
-      "sha256": "af7a495066cbf1cc0451717f4f992a5ac183fbcdd875463c8acfd488102a51da",
-      "description": "Linux updater and donor series; updater previously analyzed"
-    },
-    {
-      "path": "resources/firmware_donors/jms561b_v8.1.3.6.rar",
-      "bytes": 78464,
-      "git_blob_sha": "59b0481e64ad1ab55a3375dd06397791dc443e08",
-      "sha256": "266b97cc3344db77300f6640104982dab99a633233c5fe6e6b9d95aec9c5d779",
-      "description": "Radxa donor; previously cataloged image"
+      "path": "resources/firmware_donors/JMS56x-main.zip",
+      "bytes": 5568515,
+      "git_blob_sha": "05d5ac07bfc9d9a58a0935f08272f24845024476",
+      "sha256": "e4258a75bed3a4fd05cd0eaf15c1c59c13f732e20b0e4dfaedc3d36922a32fb6",
+      "description": "Mixed xRetia JMS56x research archive, includes tools and firmware; provenance and member inventory to verify"
     },
     {
       "path": "resources/firmware_donors/jsm561_fws.zip",
@@ -68,11 +47,86 @@
       "description": "Five Hardkernel-series images; priority"
     },
     {
+      "path": "resources/manuals/cloudshell2_jsm561_usb_to_sata_bridge_firmware_upgrade_guide.pdf",
+      "bytes": 513068,
+      "git_blob_sha": "70a3e3156d45b8215ab07ec78d927db676791df0",
+      "sha256": "155a7346137d59da555712126afbddb5ec0c46039c4261678477e184aed0b691",
+      "description": "ODROID guide"
+    },
+    {
+      "path": "resources/vendor_tools/chopsmartinfo.zip",
+      "bytes": 807,
+      "git_blob_sha": "90efa5e67d86ad812c22ad8680376a559b2db507",
+      "sha256": "b4addcdf5bf3677a6294cf28033a89eb4315e2a806b2f0ad7378f57b880a5d03",
+      "description": "Historical OMV workaround; do not execute"
+    },
+    {
+      "path": "resources/vendor_tools/FwUpdateTool_v1_19_17_6.rar",
+      "bytes": 766712,
+      "git_blob_sha": "30748c1a2d8f73a736ca6873a774d094eada7be0",
+      "sha256": "b73ca8c9feb218676a3282213a71d879f7e0500380a8e8300ac8de69dafc1fd1",
+      "description": "Original RAR packaging; extraction not checked in this intake"
+    },
+    {
+      "path": "resources/vendor_tools/FwUpdateTool_v1_19_17_6.zip",
+      "bytes": 1085837,
+      "git_blob_sha": "2d9e215f62797327df43015d641a7f1ad7786e60",
+      "sha256": "000d8bc3d8299a3a9569e6b1f25a16d632494646680819492ece6e09d3227c4b",
+      "description": "ZIP packaging of same named tool version; member equality not yet verified"
+    },
+    {
+      "path": "resources/vendor_tools/JMMassProd_v1_16_16_7.rar",
+      "bytes": 1099080,
+      "git_blob_sha": "024403dcddda903aeddec520ff0e469caa28a13a",
+      "sha256": "89ad1f81650b15c3eac6cbd932c6678c66d23ca79bf1bed4acd010aeb4c04bba",
+      "description": "Additional MPTool version"
+    },
+    {
+      "path": "resources/vendor_tools/JMMassProd2_v1_16_14_1.exe",
+      "bytes": 2621440,
+      "git_blob_sha": "6854031874b224ac13a0f803d9dda4991695de94",
+      "sha256": "1d48dc6081383e9567c0ec5f4e244e7ac0503e5d33105bec0e6e9aff0551294c",
+      "description": "Earlier MPTool; static inspection only"
+    },
+    {
+      "path": "resources/vendor_tools/JMMassProd2_v1_16_14_34.zip",
+      "bytes": 834906,
+      "git_blob_sha": "2abeaec55f9d493e6dc4559ae855cc70fd0cf7eb",
+      "sha256": "604fdddbcadfdf2fb610586a4368f555be6fcce69da09237716b05714e9d945e",
+      "description": "MPTool; static analysis only"
+    },
+    {
+      "path": "resources/vendor_tools/jms561_fw_updater_onxu4.tgz",
+      "bytes": 1074260,
+      "git_blob_sha": "7e4b04de2fa09d8a93e0d665a5b4f9339bd35d21",
+      "sha256": "af7a495066cbf1cc0451717f4f992a5ac183fbcdd875463c8acfd488102a51da",
+      "description": "Linux updater and donor series; updater previously analyzed"
+    },
+    {
+      "path": "resources/vendor_tools/Jms561-fw-update.zip",
+      "bytes": 434393,
+      "git_blob_sha": "5f2c6fd23eb5afb96c0aeda4611b75add9937913",
+      "sha256": "274ef8db917782dc52f579131c255382ceea8e2210c4363222667066313bd99d",
+      "description": "Radxa updater package; may overlap prior Linux updater"
+    },
+    {
+      "path": "resources/vendor_tools/Jms561-mptool.zip",
+      "bytes": 1235352,
+      "git_blob_sha": "6f6d30bdaeb4c3b7bd5438b571e83326f286ae92",
+      "sha256": "95e0f21dd187a446ffd0e145622b7a21be972c8186c80d10a7df33b7ef9c54a4",
+      "description": "Radxa MPTool package; compare archive members before reanalysis"
+    },
+    {
       "path": "resources/vendor_tools/raidmgr_static_cloudshell2.zip",
       "bytes": 2264664,
       "git_blob_sha": "1d44e66e010bea1d4bdd76165d247664e3d8990b",
       "sha256": "65d055a96493c78169b898730e774c2891e9c4c562250cd58982ea83144afbc7",
       "description": "ARM ELF and JMicron manual; priority"
     }
-  ]
+  ],
+  "source_commits": [
+    "069a507628572f3f0d2e7631b961b4c0ac10b73d",
+    "0f51e7dda855e468c6426194cfaff093ac9cd69d"
+  ],
+  "verification": "Initial ten files matched local originals; seven additional files read from GitHub in base64, decoded sizes and SHA-256 calculated (SHA-256 implementation self-tested using abc). New archive member integrity and origin authenticity not verified."
 }
