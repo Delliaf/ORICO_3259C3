@@ -42,3 +42,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 - Native adapter staged opt-in; pending full replay. No decrease in physical ingress or callback interventions. See E4A_W2_BAB8.md.
 
 - I08/I20 amendment: native BAB8 now qualified on 26 reset-origin cases, 26 replays, both banks; exact C0AA/SP73 at25992. Explicit observations and C physical-model classification unchanged. Next D9E9/7026. No physical ingress or callback intervention reduction.
+
+## E4A-W2-C09B amendment
+- I08/I20: actual original C09B return; explicit 7019/7C20 observations, 7C20 nonzero never auto-clears. Exact MMIO site/value guard, no general hardware model. C871/7054 read remains denied. 16 cases/replays, no new event injections, no physical ingress reduction.

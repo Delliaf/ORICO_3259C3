@@ -63,3 +63,6 @@
 - See docs/E4A_W2_BAB8.md and HANDOFF.md; no firmware/hardware or sibling changes.
 
 - BAB8 native qualification after ATL recovery: 26/26 cases and replay, 8 actual returns C0AA/SP73,18 omitted traps,25992 instructions; 117 Python/598884 C PASS. See report amendment; strict next D9E9/7026.
+
+## E4A-W2-C09B (2026-12-03)
+- Actual C09B return and 003E/B38F, DE01 bounded poll, new strict C871/XDATA7054 at26219. 16 reset cases/16 replays and3 targeted groups PASS; explicit nonzero poll remains pending. See docs/E4A_W2_C09B.md.

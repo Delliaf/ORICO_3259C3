@@ -1,0 +1,126 @@
+{
+  "abi": 15,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": 16,
+  "hardware_validated": false,
+  "logical_views": 2,
+  "matrix_sha256": "649d9666d127e81c48d9afe83dcbbac30cf276780a0ac9aa431d9206387f3853",
+  "replays": 16,
+  "rows": [
+    {
+      "access_count": 18,
+      "access_sha256": "610b5f3eb40a3dcbaa42298fca4ae53e32ac1d464a8ba105e74e9df942eac444",
+      "c09b_returned": true,
+      "pc": 44860,
+      "sp": 115,
+      "steps": 26086,
+      "stop": "trap",
+      "terminal": [
+        44860,
+        28697
+      ],
+      "x7019": null,
+      "x7c20": null
+    },
+    {
+      "access_count": 46,
+      "access_sha256": "b5ac311c5aeb45fc7f5b009e547780440877d1395d42ee111471af50b5a1db84",
+      "c09b_returned": true,
+      "pc": 56836,
+      "sp": 115,
+      "steps": 26199,
+      "stop": "trap",
+      "terminal": [
+        56836,
+        31776
+      ],
+      "x7019": 0,
+      "x7c20": null
+    },
+    {
+      "access_count": 52,
+      "access_sha256": "323203e46b4bfe8667e6d51a3865743031aa789ad5653c5899324ae94a6ed5ea",
+      "c09b_returned": true,
+      "pc": 51313,
+      "sp": 117,
+      "steps": 26219,
+      "stop": "trap",
+      "terminal": [
+        51313,
+        28756
+      ],
+      "x7019": 0,
+      "x7c20": 0
+    },
+    {
+      "access_count": 52,
+      "access_sha256": "fe8e9cb8425e71f20aa4fab63062c007b96b2ba1500d68602e8bbbc4d6f5ff26",
+      "c09b_returned": true,
+      "pc": 51313,
+      "sp": 117,
+      "steps": 26219,
+      "stop": "trap",
+      "terminal": [
+        51313,
+        28756
+      ],
+      "x7019": 128,
+      "x7c20": 0
+    },
+    {
+      "access_count": 52,
+      "access_sha256": "64b2c9035c9df5d839a01d480ca4afd071d2a25f0479321b65ce81a39754d133",
+      "c09b_returned": true,
+      "pc": 51313,
+      "sp": 117,
+      "steps": 26219,
+      "stop": "trap",
+      "terminal": [
+        51313,
+        28756
+      ],
+      "x7019": 255,
+      "x7c20": 0
+    },
+    {
+      "access_count": 52,
+      "access_sha256": "a493bedf19e7ce81fff5aa0a673270d0f36fffed4aada4b11ccfe86d2e7fc7d4",
+      "c09b_returned": true,
+      "pc": 51313,
+      "sp": 117,
+      "steps": 26219,
+      "stop": "trap",
+      "terminal": [
+        51313,
+        28756
+      ],
+      "x7019": 85,
+      "x7c20": 0
+    },
+    {
+      "access_count": 148,
+      "access_sha256": "682c9ae521eae46e10d644886963cbb460583b9d2c94f0f20b4066343d7ad282",
+      "c09b_returned": true,
+      "pc": 56833,
+      "sp": 115,
+      "steps": 26504,
+      "stop": "budget",
+      "terminal": null,
+      "x7019": 0,
+      "x7c20": 1
+    },
+    {
+      "access_count": 148,
+      "access_sha256": "02c86f9d47d7d834966080edc7a918e0520174a071277884f417441cb19ceb2a",
+      "c09b_returned": true,
+      "pc": 56833,
+      "sp": 115,
+      "steps": 26504,
+      "stop": "budget",
+      "terminal": null,
+      "x7019": 255,
+      "x7c20": 255
+    }
+  ],
+  "scope": "continuous reset through C09B; DE01 wait or C871 boundary"
+}
