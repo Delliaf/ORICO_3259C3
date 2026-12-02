@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "source_base": "db5264c15f0b27717d10fb68461862c2f5b2a668",
+  "integration_ref": "integration/research-20261202",
+  "kind": "research_snapshot_not_release",
+  "workstreams": [
+    {
+      "pr": 9,
+      "issue": 4,
+      "id": "W04",
+      "branch": "research/W04-write-trace",
+      "commit": "7054865681ff33fa59e364786c3957a1742c7557",
+      "changed_files": 8,
+      "status": "FLUSH gate, cache and FUA candidates",
+      "handoff": "research/write/handoffs/2026-12-01-completion-followup.md"
+    },
+    {
+      "pr": 10,
+      "issue": 8,
+      "id": "W08",
+      "branch": "research/W08-offline-builder",
+      "commit": "a48115d59ed803dc58c475e83f676d034d610326",
+      "changed_files": 9,
+      "status": "Offline builder; W1 inner CRC integration pending",
+      "handoff": "release/handoffs/2026-12-01-W08-builder.md"
+    },
+    {
+      "pr": 11,
+      "issue": 5,
+      "id": "W05",
+      "branch": "research/W05-incident-20261201",
+      "commit": "787f7075db9b2cf72ec6f4cabb891ec4d00784ed",
+      "changed_files": 2,
+      "status": "Sanitized incident; root cause and port isolation open",
+      "handoff": null
+    },
+    {
+      "pr": 12,
+      "issue": 2,
+      "id": "W02",
+      "branch": "research/W02-identity-matrix",
+      "commit": "f96adee94ecadf98b7c0583657082099d9b72eba",
+      "changed_files": 4,
+      "status": "Synthetic identity matrix; RPM provenance open",
+      "handoff": "research/identity/handoffs/2026-12-01-matrix.md"
+    },
+    {
+      "pr": 13,
+      "issue": 1,
+      "id": "W01-early",
+      "branch": "research/W01-mptool-window1",
+      "commit": "b99a1e95cc0ae7896105dedc4115851a827bcb62",
+      "changed_files": 3,
+      "status": "Historical pre-decode observations; superseded by PR14 for codec",
+      "handoff": "research/boot/handoffs/2026-12-01-mptool-window1.md"
+    },
+    {
+      "pr": 14,
+      "issue": 1,
+      "id": "W01",
+      "branch": "research/W01-mptool-deep",
+      "commit": "ef13b3b33b6c2e66b54626c4b31a0d10b224c133",
+      "changed_files": 231,
+      "status": "Phase16A/B; 362 global unresolved W1 MOVX, host models; target compiler blocked",
+      "handoff": "research/boot/phase16/HANDOFF.md"
+    },
+    {
+      "pr": 16,
+      "issue": 15,
+      "id": "W07/emulator",
+      "branch": "research/emulator",
+      "commit": "efef63b5e3ddb0b6d5336c26baa075a906a6c629",
+      "changed_files": 20,
+      "status": "E2a explicit bus, experimental dual DPTR, replay; real SPI NOT RUN",
+      "handoff": "emulator/docs/E2A.md"
+    }
+  ],
+  "unrepresented_tasks": [
+    {
+      "id": "W03",
+      "issue": 3,
+      "status": "Open; TRIM bounds, mapping and completion"
+    },
+    {
+      "id": "W06",
+      "issue": 6,
+      "status": "Blocked on owner-approved isolated hardware/recovery"
+    }
+  ],
+  "limitations": [
+    "Pinned snapshot, not live heads",
+    "No hardware validation",
+    "No full integrated test yet",
+    "Local inputs not guaranteed across sessions"
+  ]
+}

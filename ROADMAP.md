@@ -27,3 +27,6 @@ Milestones: M0 reproducible baseline; M1 evidence closure for minimal identifica
 - [W08 — issue #8](https://github.com/Delliaf/ORICO_3259C3/issues/8)
 
 All issues initially unclaimed. Independent branches should be created when a task is claimed; no placeholder or active background worker is implied.
+
+## Amendment — 2026-12-02
+W01 additionally develops native C/ASM reconstruction offline; W07/emulator has independent issue #15, path `emulator/` and PR #16. No change to existing W01–W08 ownership or release gates. Coordinator #17 owns synchronization and shared evidence indexes, and prepares isolated pinned integration snapshots. Native firmware target linking and emulator hardware behavior remain blocked; these are not M3/M4 approvals. See [WORKSTREAMS.md](WORKSTREAMS.md) for current checkpoints.

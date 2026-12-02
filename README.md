@@ -20,3 +20,9 @@
 - [GitHub Issues](https://github.com/Delliaf/ORICO_3259C3/issues) — рабочая очередь.
 
 Документация на русском; стабильные идентификаторы, код и имена файлов — ASCII. Репозиторий является единственным источником актуального состояния. Исходные образы и личные логи хранятся локально вне Git.
+
+## Cross-stream coordination (2026-12-02)
+- [WORKSTREAMS.md](WORKSTREAMS.md) — dated index of current research PRs, pinned commits, next steps.
+- [ARTIFACTS.md](ARTIFACTS.md) — owner-local input inventory, never upload originals.
+- [Shared evidence indexes](shared/README.md) — versioned partial register/symbol/ABI references.
+- [Coordination manifest and check](coordination/README.md) — reproducible research snapshots; no release approval.
