@@ -34,7 +34,7 @@ Recovery group 9/9 PASS:
 - reset events 19072 pairs/2139200 each R1/R2; same actual local IRQ and shared descriptor reset effects.
 - taskfile 11264 pairs/2119168 each R1/R2; E8 strict trap and explicit completion fixtures retained.
 - identical W1 views: FD 10368 pairs/935040, SLEEP 1024/508192, selective 256 gates/14592 with 128 unlink-to-A6 traps and 8 init traps. Shared recovery preserved, not fixed.
-Power group: fresh R1 147456 triples/167362560 instructions PASS, exact old result. R2 MODE SENSE and MODE SELECT fresh ABI13 combined command not yet returned at report checkpoint; prior exact R2 qualification from 8ddd239 on cb7bab7 remains valid historical evidence only. No unconfirmed fresh test credited.
+Power group 3/3 PASS, combined command exit0: R1 147456 triples/167362560 instructions, 12288 corrected current flags; R2 147456 triples/167362560 instructions, 73728 corrected standard flags, 49152 other inputs unchanged; R2 MODE SELECT 245760 pairs/39425280 instructions, 3840 enable rejections, 3840 unchanged accepted, 238080 unchanged invalid. All exact prior positive summaries. Total 22 successful runs across 14 source tests, 403814240 retired instructions including both original and candidates; shared W1 executed once. This counts bounded test invocations, not full firmware coverage.
 
 ## Release decision
 
