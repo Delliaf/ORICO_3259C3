@@ -91,7 +91,7 @@ def generate(base,window):
     # W2 selected DPTR read constructors have multi-line control flow.
     if window==2:
         for name in (":MOVC  Areg,ADPTR",":MOVX  Areg,ATDPTR"):
-            pattern=r"(^"+re.escape(name)+r"[^\n{]*\{.*?)(\n    \})"
+            pattern=r"(^"+re.escape(name)+r"[^\n{]*\{.*?)(\n[ \t]*\})"
             s,count=re.subn(pattern,lambda m:m[1]+"\n        jm_parity();"+m[2],s,flags=re.M|re.S)
             if count!=1: raise ValueError("multi-line parity anchor "+name)
     prefix=f"jms56x_w{window}_alu_experimental"
