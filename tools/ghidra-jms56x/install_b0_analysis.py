@@ -35,9 +35,9 @@ def generate(base):
     for i in range(8):
         oldsem=f"slot:1 = (PSW & 0x18) + {i}; export *[INTMEM]:1 slot;"
         if s.count(oldsem)!=(2 if i<2 else 1):raise ValueError("bank constructor count")
-        s=s.replace(f'BankRn: "R{i}" is rnidx={i} {{ {oldsem} }}',f'BankRn: "R{i}" is rnidx={i} & JM_R{i} {{ export JM_R{i}; }}')
+        s=s.replace(f'BankRn: "R{i}" is rnidx={i} {{ {oldsem} }}',f'BankRn: "R{i}" is rnidx={i} {{ export JM_R{i}; }}')
         if i<2:
-            s=install.replace_once(s,f'RiX: "@R{i}" is riidx={i} {{ {oldsem} }}',f'RiX: "@R{i}" is riidx={i} & JM_R{i} {{ export JM_R{i}; }}')
+            s=install.replace_once(s,f'RiX: "@R{i}" is riidx={i} {{ {oldsem} }}',f'RiX: "@R{i}" is riidx={i} {{ export JM_R{i}; }}')
     for i in range(2):
         s=install.replace_once(s,f"slot:1 = (PSW & 0x18) + {i}; ptr:1 = *[INTMEM]:1 slot;",f"ptr:1 = *[INTMEM]:1 {i};")
     prefix="jms56x_w2_b0_analysis"
