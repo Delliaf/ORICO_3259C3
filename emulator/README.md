@@ -92,3 +92,7 @@ See [E4B event bridge and checksum probes](docs/E4B_EVENTS_ATA.md). PeripheralLa
 ### E4B taskfile producer
 
 See [E4B taskfile checkpoint](docs/E4B_TASKFILE.md). Explicit AA/BA opcode capture; original W1 taskfile copy feeds virtual ATA decoder/scheduler and original W2 ISR via separate experimental sessions. 1024 C-reference copy comparisons and 176 chains. No physical trigger, bank/port mapping, DMA or USB transport proof. Rebuild ABI7 before running.
+
+### E4B response readback and descriptor
+
+See [E4B readback](docs/E4B_READBACK.md). Original W1 response prefixes return status/fields and prepare source, destination and length. Explicit ABI8 readback profile, validated bounded harness copy of actual virtual ATA payload after original W2 RETI. 960 C-reference readback cases and 288 payload chains. No automatic hardware DMA, actual completion token or queue cleanup inferred. Rebuild ABI8 before running.
