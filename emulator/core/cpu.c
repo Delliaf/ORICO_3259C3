@@ -53,7 +53,7 @@ void emu_init(w1_cpu *s,const uint8_t *bytes,size_t size) {
     if (!s) return;
     memset(s,0,sizeof *s); s->code=bytes; s->code_size=size; direct_put(s,0x81,7);
 }
-enum emu_reason emu_step_profile(w1_cpu *s,struct emu_fault *out,enum emu_profile profile) {
+enum emu_reason emu_step_context(w1_cpu *s,struct emu_fault *out,enum emu_profile profile,unsigned irq_active) {
     if (!s || !out || (profile!=EMU_FLAT && profile!=EMU_DUAL_DPTR_EXPERIMENTAL)) return EMU_BAD_ARGUMENT;
     struct step t={0}; t.s=*s; t.f.pc=s->pc; t.profile=profile;
     if (profile==EMU_DUAL_DPTR_EXPERIMENTAL && direct_get(s,0x86)>1) { fail(&t,EMU_SFR,EMU_SFR_SPACE,0x86,0); goto done; }
@@ -122,7 +122,7 @@ enum emu_reason emu_step_profile(w1_cpu *s,struct emu_fault *out,enum emu_profil
         if (x!=(op==0x30)) relative(&t,off);
         break;
     case 0x22: t.s.pc=pop_pc(&t.s); break;
-    case 0x32: fail(&t,EMU_RETI,EMU_NONE,t.f.pc,0); break;
+    case 0x32: if (irq_active) t.s.pc=pop_pc(&t.s); else fail(&t,EMU_RETI,EMU_NONE,t.f.pc,0); break;
     case 0x40: case 0x50: case 0x60: case 0x70: case 0x80:
         off=next(&t);
         if (op==0x80 || (op==0x40&&cy) || (op==0x50&&!cy) || (op==0x60&&!a) || (op==0x70&&a)) relative(&t,off);
@@ -180,5 +180,7 @@ enum emu_reason emu_step_profile(w1_cpu *s,struct emu_fault *out,enum emu_profil
 done:
     *out=t.f; return t.f.reason;
 }
+
+enum emu_reason emu_step_profile(w1_cpu *s,struct emu_fault *out,enum emu_profile profile) { return emu_step_context(s,out,profile,0); }
 
 enum emu_reason emu_step(w1_cpu *s,struct emu_fault *out) { return emu_step_profile(s,out,EMU_FLAT); }
