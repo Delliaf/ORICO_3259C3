@@ -104,3 +104,7 @@ See [E4B queue](docs/E4B_QUEUE.md). Original W1 circular-list helpers and servic
 ### E4B completion producers and response prefix
 
 See [E4B completion](docs/E4B_COMPLETION.md). Original W1 A7AA/A430 generate markers under explicit flag fixtures; original 73F4/76A6 choose response branch. 1879 producer/discriminator cases, 352 service chains incl. 64 hypothetical local error callbacks with real W2 trap retained. Original response 8272 reaches SFR8F strict integrity boundary; observed synthetic payload/trailer overlap. No physical invocation, CRC engine or host transfer. Rebuild ABI10.
+
+### E4B response integrity (recovery checkpoint)
+
+See [E4B integrity](docs/E4B_INTEGRITY.md). ABI11 explicit 8F=10/FB stream fixture and separately opt-in host CRC hypothesis; original finalizer executes to RET. Pre-loss 4608 original cases plus replay, 103/103 Python, 590948 C checks and ASan/UBSan PASS. Disposable lab lost before export; restored source requires rerun, not certified. No physical CRC or host delivery. Rebuild ABI11.
