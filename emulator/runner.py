@@ -36,11 +36,12 @@ class Snapshot:
     service_gate: bool = False
     service_deferred: bool = False
     service_event: bool = False
+    startup_latches: str | None = None
 
 
 class CpuSession:
     """Native instruction engine with opaque C ABI, no peripheral defaults."""
-    def __init__(self, code, pc=0, library=None, *, profile='flat', bus=None, irq=None, ie_map=None, taskfile_latch=None, service_readback=None, service_queue=False, service_dispatch=False, service_integrity=False, service_gate=False, service_deferred=False, service_event=False):
+    def __init__(self, code, pc=0, library=None, *, profile='flat', bus=None, irq=None, ie_map=None, taskfile_latch=None, service_readback=None, service_queue=False, service_dispatch=False, service_integrity=False, service_gate=False, service_deferred=False, service_event=False, startup_latches=None):
         self.irq = irq
         # None = strict legacy; () = opt-in IE latch with no interrupt sources.
         if ie_map is not None:
@@ -75,6 +76,9 @@ class CpuSession:
         if type(service_event) is not bool or (service_event and not service_deferred):
             raise ValueError('event requires explicit deferred profile')
         self.service_event=service_event
+        if startup_latches not in (None,'w1b0','w1b1','w2') or (startup_latches is not None and (profile!='flat' or ie_map is None)):
+            raise ValueError('explicit flat IE startup latch profile required')
+        self.startup_latches=startup_latches
         self.handle = None
         kinds = None
         if isinstance(code, CodeMap):
@@ -94,7 +98,7 @@ class CpuSession:
         lib = self.lib = C.CDLL(str(library or BUILD/LIBNAME))
         lib.emu_session_abi.argtypes = []
         lib.emu_session_abi.restype = C.c_uint
-        if lib.emu_session_abi() != 14:
+        if lib.emu_session_abi() != 15:
             raise ValueError('unsupported CPU library ABI')
         lib.emu_session_create.argtypes = [C.POINTER(C.c_uint8), C.c_size_t, C.c_uint16, C.POINTER(C.c_uint8)]
         lib.emu_session_create.restype = C.c_void_p
@@ -128,6 +132,8 @@ class CpuSession:
         lib.emu_session_service_deferred.restype = None
         lib.emu_session_service_event.argtypes = [C.c_void_p, C.c_uint]
         lib.emu_session_service_event.restype = None
+        lib.emu_session_startup_latches.argtypes = [C.c_void_p, C.c_uint]
+        lib.emu_session_startup_latches.restype = None
         lib.emu_session_bus.argtypes = [C.c_void_p, READ, WRITE]
         lib.emu_session_bus.restype = None
         lib.emu_session_restore.argtypes = [C.c_void_p, C.c_uint16, C.POINTER(C.c_uint8), C.POINTER(C.c_uint8)]
@@ -149,6 +155,7 @@ class CpuSession:
         lib.emu_session_service_gate(self.handle, service_gate)
         lib.emu_session_service_deferred(self.handle, service_deferred)
         lib.emu_session_service_event(self.handle, service_event)
+        lib.emu_session_startup_latches(self.handle,(None,"w1b0","w1b1","w2").index(startup_latches))
         if bus is not None:
             def read(_, address, out):
                 try:
@@ -196,7 +203,7 @@ class CpuSession:
         s = self.state()
         return Snapshot(self.code_sha256, self.profile, s['pc'], s['iram'], s['sfr'],
                         self.bus.snapshot() if self.bus is not None else None,
-                        self.irq.snapshot() if self.irq is not None else None,self.ie_map,self.taskfile_latch,self.service_readback,self.service_queue,self.service_dispatch,self.service_integrity,self.service_gate,self.service_deferred,self.service_event)
+                        self.irq.snapshot() if self.irq is not None else None,self.ie_map,self.taskfile_latch,self.service_readback,self.service_queue,self.service_dispatch,self.service_integrity,self.service_gate,self.service_deferred,self.service_event,self.startup_latches)
 
     def restore(self, snapshot):
         self._active()
@@ -207,6 +214,8 @@ class CpuSession:
             type(snapshot.sfr) is not bytes or len(snapshot.sfr) != 128 or
             (self.profile != 'flat' and snapshot.sfr[6] > 1)):
             raise ValueError('invalid CPU snapshot')
+        if snapshot.startup_latches!=self.startup_latches:
+            raise ValueError('startup latch profile mismatch')
         if snapshot.service_event!=self.service_event:
             raise ValueError('service event profile mismatch')
         if snapshot.service_deferred!=self.service_deferred:

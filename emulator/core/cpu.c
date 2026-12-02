@@ -1,7 +1,7 @@
 #include "cpu.h"
 #include <string.h>
 
-struct step { w1_cpu s; struct emu_fault f; enum emu_profile profile; const uint8_t *map; unsigned ie_enabled, taskfile_latch, service_readback, service_queue, service_dispatch, service_integrity, service_gate, service_deferred, service_event; };
+struct step { w1_cpu s; struct emu_fault f; enum emu_profile profile; const uint8_t *map; unsigned ie_enabled, taskfile_latch, service_readback, service_queue, service_dispatch, service_integrity, service_gate, service_deferred, service_event, startup_latches; };
 static void fail(struct step *t, enum emu_reason r, enum emu_space space, unsigned addr, unsigned write) {
     if (!t->f.reason) { t->f.reason=r; t->f.space=space; t->f.address=(uint16_t)addr; t->f.write=(uint8_t)write; }
 }
@@ -20,7 +20,60 @@ static unsigned page_sfr(enum emu_profile profile) {
 static unsigned core_direct(const struct step *t,unsigned a) {
     return (t->service_dispatch && (a==0x96 || a==0x9a || a==0x9b)) || (t->service_queue && (a==0xc4 || a==0xc5)) || (t->service_readback && a>=0xfc && a<=0xff) || (t->ie_enabled && a==0xa8) || (t->profile!=EMU_FLAT && a>=0x84 && a<=0x86) || (page_sfr(t->profile)!=0 && a==page_sfr(t->profile)) || a<128 || a==0x81 || a==0x82 || a==0x83 || a==0xd0 || a==0xe0 || a==0xf0;
 }
+/* Scope each observation to a decoded original instruction site and opcode.
+ * No general SFR access, automatic ready state, UART transmission or clock. */
+static unsigned startup_direct(const struct step *t,unsigned a,unsigned write,uint8_t v) {
+    unsigned pc=t->f.pc,op=t->f.opcode,mode=t->startup_latches;
+    if (mode==1 || mode==2) {
+        unsigned base=mode==1?0xa7cau:0x269au;
+        if (a==0x89 && ((pc==base && op==0x53) || (pc==base+3 && op==0x43)))
+            return !write || (pc==base?v<16:(v&0xf0)==0x20);
+        if (mode==1) {
+            /* DIAG-observed TX byte sites and the corresponding TI polls.
+             * TI is only a latch here; external completion is optional. */
+            if (write && a==0x99 && ((pc==0x9cfe&&op==0xf5) || (pc==0x9d0e&&op==0x75&&v==0x0d) ||
+                                      (pc==0xad19&&op==0xf5) || (pc==0xa95e&&op==0x8f))) return 1;
+            if (write && ((op==0x75&&((pc==0x94fe&&a==0xb4&&v==0x3c)||(pc==0x9504&&a==0xb7&&v==0xe4)||
+                                      (pc==0x6c71&&a==0xa4&&v==0x3c)||(pc==0x6c74&&a==0xa6&&v==0xb4)||(pc==0x6c77&&a==0xa7&&v==0xe4))) ||
+                          (op==0xf5&&pc==0x9502&&a==0xb6&&v==0))) return 1;
+            if (a==0x97 && ((pc==0x5887&&op==0x85&&!write) ||
+                  (write && ((op==0x75&&v==1&&(pc==0x9fe3||pc==0xaa2e||pc==0x6cc7||pc==0x6d30)) ||
+                             (op==0xf5&&v==0&&(pc==0x9ff5||pc==0xaa32||pc==0x6cb2||pc==0x6cf4||pc==0x6d23||pc==0x6d3a)) ||
+                             (op==0x85&&(pc==0xa005||pc==0xaa34)))))) return 1;
+        }
+        if (!write && mode==1 && a==0xe6 && ((pc==0xa06b || pc==0xa07b) && op==0xe5)) return 1;
+        if (write && mode==1 && op==0xf5 && ((a==0x80 && (pc==0x633c||pc==0x6343)) || (a==0x90&&pc==0x6349) || (a==0xa0&&pc==0x634d))) return 1;
+        if (write && op==0x75) {
+            if (a==0x8d && ((mode==1 && ((pc==0xa7d8&&v==0xea)||(pc==0xa7dd&&v==0xec))) || (mode==2&&pc==0x26a0&&v==0xec))) return 1;
+            if (a==0x98 && v==0x50 && pc==(mode==1?0xa7e0u:0x26a3u)) return 1;
+            if (a==0x87 && v==0x80 && pc==(mode==1?0xa7e3u:0x26a6u)) return 1;
+        }
+    }
+    if (mode==3 && write) {
+        if (op==0x75 && ((pc==0xa968&&a==0xe8&&v==2) ||
+                          (pc==0xa96b&&a==0x89&&v==0x21) ||
+                          (pc==0xa96e&&a==0x8d&&v==0xf2) ||
+                          (pc==0xa973&&a==0x98&&v==0x50) ||
+                          (pc==0xa976&&a==0x87&&v==0x80))) return 1;
+        if (pc==0xa971 && op==0xf5 && a==0x8b && v==0) return 1;
+    }
+    return 0;
+}
+static unsigned startup_bit(const struct step *t,unsigned b,unsigned v) {
+    unsigned pc=t->f.pc,op=t->f.opcode,mode=t->startup_latches;
+    if (mode==1 && op==0xc2 && b==0x99 && v==0 &&
+        (pc==0x9d03||pc==0x9d14||pc==0xa60a||pc==0xa613||pc==0xa963)) return 1;
+    if ((mode==1&&pc==0xa7e6)||(mode==2&&pc==0x26a9))
+        return op==0xd2&&b==0x8e&&v==1;
+    if (mode==3)
+        return (pc==0xa979&&op==0xd2&&b==0x99&&v==1) ||
+               (pc==0xa97b&&op==0xd2&&b==0x8e&&v==1) ||
+               (pc==0xa97d&&op==0xc2&&b==0x88&&v==0) ||
+               (pc==0xa981&&op==0xc2&&b==0x8a&&v==0);
+    return 0;
+}
 static uint8_t rd(struct step *t,unsigned a) {
+    if (startup_direct(t,a,0,0)) return direct_get(&t->s,a);
     if (t->service_deferred && a==0xb9) return direct_get(&t->s,a);
     if (t->service_integrity && a==0xfb) return direct_get(&t->s,a);
     if (t->service_queue && (a==0x96 || a==0x9a || a==0x9b)) return direct_get(&t->s,a);
@@ -30,6 +83,7 @@ static uint8_t rd(struct step *t,unsigned a) {
     return direct_get(&t->s,a);
 }
 static void wr(struct step *t,unsigned a,uint8_t v) {
+    if (startup_direct(t,a,1,v)) { direct_put(&t->s,a,v);return; }
     if (t->service_event && t->f.opcode==0x75 && ((t->f.pc==0x6e4a && a==0xb3 && v==0x97) ||
                              (t->f.pc==0x6e4d && a==0xb2 && v==0x94) ||
                              (t->f.pc==0x6e50 && a==0xd1 && v==9))) {
@@ -52,8 +106,15 @@ static void wr(struct step *t,unsigned a,uint8_t v) {
     if (a==0xa8) t->f.ie_access|=2;
     direct_put(&t->s,a,v);
 }
-static unsigned brd(struct step *t,unsigned b) { return (rd(t,bit_byte(b))>>(b&7))&1; }
+static unsigned brd(struct step *t,unsigned b) {
+    unsigned pc=t->f.pc;
+    if (t->startup_latches==1 && t->f.opcode==0x30 &&
+        ((b==0x99 && (pc==0x9d00||pc==0x9d11||pc==0xa607||pc==0xa610||pc==0xa960)) ||
+         (b==0x81 && pc==0x950a))) return bit_get(&t->s,b);
+    return (rd(t,bit_byte(b))>>(b&7))&1;
+}
 static void bwr(struct step *t,unsigned b,unsigned v) {
+    if (startup_bit(t,b,v)) { bit_put(&t->s,b,v);return; }
     unsigned a=bit_byte(b);
     if (!core_direct(t,a)) { fail(t,EMU_SFR,EMU_SFR_SPACE,a,1); return; }
     if (a==0xa8) t->f.ie_access|=3;
@@ -84,9 +145,9 @@ void emu_init(w1_cpu *s,const uint8_t *bytes,size_t size) {
     if (!s) return;
     memset(s,0,sizeof *s); s->code=bytes; s->code_size=size; direct_put(s,0x81,7);
 }
-enum emu_reason emu_step_mapped_event(w1_cpu *s,struct emu_fault *out,enum emu_profile profile,unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback,unsigned service_queue,unsigned service_dispatch,unsigned service_integrity,unsigned service_gate,unsigned service_deferred,unsigned service_event) {
+enum emu_reason emu_step_mapped_startup(w1_cpu *s,struct emu_fault *out,enum emu_profile profile,unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback,unsigned service_queue,unsigned service_dispatch,unsigned service_integrity,unsigned service_gate,unsigned service_deferred,unsigned service_event,unsigned startup_latches) {
     if (!s || !out || (profile<EMU_FLAT || profile>EMU_PAGE_96_HYPOTHESIS)) return EMU_BAD_ARGUMENT;
-    struct step t={0}; t.s=*s; t.f.pc=s->pc; t.profile=profile; t.map=map; t.ie_enabled=ie_enabled; t.taskfile_latch=taskfile_latch==0xaa||taskfile_latch==0xba?taskfile_latch:0; t.service_readback=service_readback==0xab||service_readback==0xbb?service_readback:0; t.service_queue=!!service_queue; t.service_dispatch=t.service_queue && !!service_dispatch; t.service_integrity=t.service_readback && profile==EMU_FLAT && !!service_integrity; t.service_gate=t.service_integrity && !!service_gate; t.service_deferred=t.service_gate && t.service_dispatch && !!service_deferred; t.service_event=t.service_deferred && !!service_event;
+    struct step t={0}; t.s=*s; t.f.pc=s->pc; t.profile=profile; t.map=map; t.ie_enabled=ie_enabled; t.taskfile_latch=taskfile_latch==0xaa||taskfile_latch==0xba?taskfile_latch:0; t.service_readback=service_readback==0xab||service_readback==0xbb?service_readback:0; t.service_queue=!!service_queue; t.service_dispatch=t.service_queue && !!service_dispatch; t.service_integrity=t.service_readback && profile==EMU_FLAT && !!service_integrity; t.service_gate=t.service_integrity && !!service_gate; t.service_deferred=t.service_gate && t.service_dispatch && !!service_deferred; t.service_event=t.service_deferred && !!service_event; t.startup_latches=profile==EMU_FLAT && ie_enabled && startup_latches<=3?startup_latches:0;
     if (profile!=EMU_FLAT && direct_get(s,0x86)>1) { fail(&t,EMU_SFR,EMU_SFR_SPACE,0x86,0); goto done; }
     unsigned op=next(&t), lo=op&15, hi=op>>4;
     if (t.f.reason) goto done;
@@ -216,6 +277,10 @@ enum emu_reason emu_step_mapped_event(w1_cpu *s,struct emu_fault *out,enum emu_p
 done:
     if (t.f.reason) { t.f.taskfile_write=0; t.f.taskfile_value=0; }
     *out=t.f; return t.f.reason;
+}
+
+enum emu_reason emu_step_mapped_event(w1_cpu *s,struct emu_fault *out,enum emu_profile profile,unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback,unsigned service_queue,unsigned service_dispatch,unsigned service_integrity,unsigned service_gate,unsigned service_deferred,unsigned service_event) {
+    return emu_step_mapped_startup(s,out,profile,irq_active,map,ie_enabled,taskfile_latch,service_readback,service_queue,service_dispatch,service_integrity,service_gate,service_deferred,service_event,0);
 }
 
 enum emu_reason emu_step_mapped_deferred(w1_cpu *s,struct emu_fault *out,enum emu_profile profile,unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback,unsigned service_queue,unsigned service_dispatch,unsigned service_integrity,unsigned service_gate,unsigned service_deferred) {

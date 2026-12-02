@@ -46,13 +46,13 @@ def initialize(cpu,task_node=None):
     regs=bytearray(s.sfr);regs[1]=7
     cpu.restore(replace(s,pc=LOOP,sfr=bytes(regs)))
 
-def select(cpu,pool):
+def select(cpu,pool,*,stack_base=7):
     """Execute 25 original instructions to the selected node callback.
 
     The caller may inspect the computed target before executing any of its
     instructions. A target outside a known callback set is not guessed.
     """
-    if cpu.pc!=LOOP or cpu.state()['sfr'][1]!=7 or cpu.bus.pending:
+    if type(stack_base) is not int or not 1<=stack_base<=253 or cpu.pc!=LOOP or cpu.state()['sfr'][1]!=stack_base or cpu.bus.pending:
         raise ValueError('original loop boundary required')
     before=ring(cpu,pool)
     b=cpu.bus
@@ -64,15 +64,15 @@ def select(cpu,pool):
     st=cpu.state()
     if r['stop']!='breakpoint' or r['steps']!=24 or r['last']['pc']!=0x93eb or r['last']['opcode']!=0x73 or cpu.pc!=target:
         raise RuntimeError(f'original loop selection stopped: {r}')
-    if cursor(cpu)!=node or st['sfr'][1]!=9 or st['iram'][8:10]!=LOOP.to_bytes(2,'little') or ring(cpu,pool)!=(node,)+before[:-1]:
+    if cursor(cpu)!=node or st['sfr'][1]!=stack_base+2 or st['iram'][stack_base+1:stack_base+3]!=LOOP.to_bytes(2,'little') or ring(cpu,pool)!=(node,)+before[:-1]:
         raise RuntimeError('original loop stack or cursor mismatch')
     reads=[t[2] for t in b.trace[start:] if t[1]=='read' and t[4]=='ok']
     if reads!=[old+2,old+3,node,node+1] or len(b.trace[start:])!=4:
         raise RuntimeError('original loop access sequence mismatch')
     return node,target
 
-def return_to_loop(cpu,budget=512):
+def return_to_loop(cpu,budget=512,*,stack_base=7):
     r=cpu.run(budget,breakpoints=(LOOP,))
-    if r['stop']!='breakpoint' or r['last']['opcode']!=0x22 or cpu.state()['sfr'][1]!=7:
+    if r['stop']!='breakpoint' or r['last']['opcode']!=0x22 or cpu.state()['sfr'][1]!=stack_base:
         raise RuntimeError(f'original callback did not return: {r}')
     return r['steps']

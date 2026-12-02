@@ -54,6 +54,7 @@ class MainLoopService:
         if route not in ROUTES:raise ValueError('explicit service route required')
         self.route=route;copy,response,node,scratch,off,pending,_=route
         self.pool=(ROOT,SERVICE,node)
+        self.stack_base=7;self.idle_nodes=(ROOT,);self.extra_callbacks=()
         self.completion=F7_COMPLETION if copy==F7 else FD_COMPLETION
         self.entry,self.deferred=(0xa51c,0x6f4b) if copy==F7 else (0xa340,0x74dc)
         self.bus=Bus(regions_for(route))
@@ -84,26 +85,33 @@ class MainLoopService:
             raise ValueError('invalid explicit guard observation')
         self.bus.inject(((0xea5b,value),));self.events.append(('guard',value))
 
+    def _idle_ring(self):
+        actual=ring(self.cpu,self.pool)
+        return len(actual)==len(self.idle_nodes) and any(actual==self.idle_nodes[i:]+self.idle_nodes[:i] for i in range(len(self.idle_nodes)))
+
+    def _return(self):
+        return return_to_loop(self.cpu,stack_base=self.stack_base)
+
     def _event(self,pc):
         # Explicit external event entry from the original loop boundary.
         # Return frame is LOOP, so the real RET resumes original scheduling.
-        if self.cpu.pc!=LOOP or self.cpu.state()['sfr'][1]!=7:
+        if self.cpu.pc!=LOOP or self.cpu.state()['sfr'][1]!=self.stack_base:
             raise RuntimeError('external event requires loop boundary')
-        enter(self.cpu,pc)
-        st=self.cpu.snapshot();ram=bytearray(st.iram)
-        ram[8:10]=LOOP.to_bytes(2,'little')
-        self.cpu.restore(replace(st,iram=bytes(ram)))
+        st=self.cpu.snapshot();ram=bytearray(st.iram);regs=bytearray(st.sfr)
+        ram[self.stack_base+1:self.stack_base+3]=LOOP.to_bytes(2,'little')
+        regs[1]=self.stack_base+2
+        self.cpu.restore(replace(st,pc=pc,iram=bytes(ram),sfr=bytes(regs)))
         self.events.append(('external-entry',pc))
 
     def _turn(self,stops=()):
-        node,target=select(self.cpu,self.pool)
+        node,target=select(self.cpu,self.pool,stack_base=self.stack_base)
         self.events.append(('turn',node,target))
         if (node,target) not in ((ROOT,ROOT_CALLBACK),(SERVICE,SERVICE_CALLBACK),
-                                 (self.route[2],TASK_NODES[self.route[2]])):
+                                 (self.route[2],TASK_NODES[self.route[2]]))+self.extra_callbacks:
             raise RuntimeError(f'unknown node callback {node:04x}/{target:04x}')
         r=self.cpu.run(512,breakpoints=(LOOP,*stops))
         if r['stop']!='breakpoint':raise RuntimeError(f'original callback stopped: {r}')
-        if self.cpu.pc==LOOP and (r['last']['opcode']!=0x22 or self.cpu.state()['sfr'][1]!=7):
+        if self.cpu.pc==LOOP and (r['last']['opcode']!=0x22 or self.cpu.state()['sfr'][1]!=self.stack_base):
             raise RuntimeError('bad original loop return')
         return node,target
 
@@ -116,7 +124,7 @@ class MainLoopService:
             if not host_packet_valid(raw):return {'kind':'host-crc-rejected'}
             if raw!=p:raise ValueError('packet differs from request fixture')
         b=self.bus;c=self.cpu
-        if c.pc!=LOOP or ring(c,self.pool)!=(ROOT,) or any(b.values[a] for a in (0xe787,0xe799,0xe79c)) or self.lab.inflight or self.lab.retired or self.lab.scheduler.completions():
+        if c.pc!=LOOP or not self._idle_ring() or any(b.values[a] for a in (0xe787,0xe799,0xe79c)) or self.lab.inflight or self.lab.retired or self.lab.scheduler.completions():
             raise RuntimeError('original root not idle')
         self.phase='executing';self.pending=(request,port,latency,timeout,p)
         try:
@@ -124,11 +132,12 @@ class MainLoopService:
             if self.route[0]==F7:b.inject(((0xf704,1),(0xf705,p[12])))
             st=c.snapshot();regs=bytearray(st.sfr);regs[0x7e]=1
             c.restore(replace(st,sfr=bytes(regs)))
+            before=ring(c,self.pool)
             self._event(ENTRY)
             g=gate(c,require_host_crc=True)
             if g['kind']!='accepted':self.phase='faulted';return g
             # Actual A87E insertion and actual 6E53 RET, no skipped tail.
-            if return_to_loop(c)!=90 or ring(c,self.pool)!=(ROOT,SERVICE) or b.values[0xe79c]!=1 or self.handler()!=CALLBACK or b.values[0xeb73]!=1:
+            if self._return()!=90 or ring(c,self.pool)!=before[:1]+(SERVICE,)+before[1:] or b.values[0xe79c]!=1 or self.handler()!=CALLBACK or b.values[0xeb73]!=1:
                 raise RuntimeError('original receive registration mismatch')
             return self._run_pending()
         except Exception:
@@ -161,10 +170,11 @@ class MainLoopService:
                 self.phase='wait'
                 return {'kind':'wait','handler':marker,'guard':b.values[0xea5b]}
         else:raise RuntimeError('diagnostic turn budget')
+        before=ring(c,self.pool)
         tf=capture(c,copy,BASE)
         if decode(tf,data=req.data)!=req:raise RuntimeError('taskfile mismatch')
-        return_to_loop(c)
-        if ring(c,self.pool)!=(SERVICE,node,ROOT) or token(c,self.completion)!=pending or self.handler()!=self.completion.dispatcher:
+        self._return()
+        if ring(c,self.pool)!=before[:1]+(node,)+before[1:] or token(c,self.completion)!=pending or self.handler()!=self.completion.dispatcher:
             raise RuntimeError('actual task-node registration mismatch')
         issued=c.snapshot()
         serial=submit(self.lab.scheduler,tf,port,0,data=req.data,latency=latency,timeout=timeout)
@@ -180,7 +190,7 @@ class MainLoopService:
         b.inject(((response.status,result.status),)+tuple((response.fields+i,v) for i,v in enumerate(tf.fields[2:])))
         # Actual callback producer, still externally triggered.
         self._event(self.completion.producer)
-        return_to_loop(c)
+        self._return()
         if token(c,self.completion)!=self.completion.success:raise RuntimeError('completion marker mismatch')
         # ROOT -> actual task callback -> E792/ABF1 -> original discriminator.
         for _ in range(6):
@@ -193,10 +203,10 @@ class MainLoopService:
         if r['stop']!='breakpoint' or node in ring(c,self.pool) or b.values[BASE+11]!=0:
             raise RuntimeError(f'original cleanup stopped: {r}')
         st=c.state();sp=st['sfr'][1];ret=int.from_bytes(st['iram'][sp-1:sp+1],'little')
-        if sp!=11 or ret!=(0x74db if copy==F7 else 0x7781):
+        if sp!=self.stack_base+4 or ret!=(0x74db if copy==F7 else 0x7781):
             raise RuntimeError('bad nested return')
         finalize(c,BASE,crc_hypothesis=True,return_pc=ret,stack_pointer=sp)
-        return_to_loop(c)
+        self._return()
         packet_out=bytes(b.values[BASE+i] for i in range(512))
         if self.handler()!=CALLBACK or b.values[0xe799] or b.values[0xe787] or not host_packet_valid(packet_out):
             raise RuntimeError('original response mismatch')
@@ -204,9 +214,9 @@ class MainLoopService:
             raise RuntimeError('response payload mismatch')
         # Idle 99A2 calls AADD, removing E792 from the original ring.
         for _ in range(4):
-            if ring(c,self.pool)==(ROOT,):break
+            if self._idle_ring():break
             self._turn()
-        if ring(c,self.pool)!=(ROOT,) or b.values[0xe79c] or c.pc!=LOOP:
+        if not self._idle_ring() or b.values[0xe79c] or c.pc!=LOOP:
             raise RuntimeError('original idle unregister mismatch')
         self.commands+=1;self.phase='idle';self.pending=None
         return {'kind':'local-response','serial':serial,'result':result,
