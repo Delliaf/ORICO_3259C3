@@ -25,3 +25,7 @@ python -m unittest discover -s patches -p 'test_builder.py' -v
 ```
 
 No new CI workflow in this branch; W07 can integrate firmware-free suite after review.
+
+## W08.2 unified builder and first native module
+
+Use [native/README.md](native/README.md) for all three modes via nas_build.py. Legacy v1/v2 entry points retained. Native is a bounded experimental equivalence build, not a functional fix or release.

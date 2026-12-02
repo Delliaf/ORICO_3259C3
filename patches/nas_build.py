@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Unified research-only ORICO builder. No hardware commands."""
+import argparse
+from pathlib import Path
+import subprocess
+import sys
+import builder
+
+HERE=Path(__file__).resolve().parent
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("mode",choices=("original-reference","nas-classic","nas-native"))
+    p.add_argument("baseline",type=Path)
+    p.add_argument("--manifest",type=Path)
+    p.add_argument("--emulator-root",type=Path)
+    p.add_argument("--experimental-output-dir",type=Path)
+    a=p.parse_args()
+    args=[sys.executable]
+    if a.mode=="nas-native":
+        if a.manifest or not a.emulator_root:
+            p.error("native accepts only the fixed qualified module; --emulator-root required")
+        args += [str(HERE/"native/build.py"),str(a.baseline),"--emulator-root",str(a.emulator_root)]
+    else:
+        if a.emulator_root:
+            p.error("--emulator-root is for native only")
+        manifest=a.manifest or HERE/"original-reference.json"
+        if a.mode=="nas-classic" and not a.manifest:
+            p.error("classic requires explicit --manifest")
+        try:
+            if builder.strict_json(manifest).get("mode")!=a.mode:
+                p.error("manifest mode mismatch")
+        except (OSError,ValueError,TypeError,AttributeError) as e:
+            p.error(str(e))
+        args += [str(HERE/"builder_v2.py"),str(a.baseline),str(manifest)]
+    if a.experimental_output_dir is not None:
+        dest=a.experimental_output_dir.resolve()
+        if dest.is_relative_to(HERE.parent) or dest.exists():
+            p.error("output must be a new directory outside the source tree")
+        args += ["--experimental-output-dir",str(dest)]
+    return subprocess.run(args).returncode
+
+if __name__=="__main__":
+    sys.exit(main())
