@@ -94,3 +94,7 @@ See [ORIGINAL_PHASE20_A.md](ORIGINAL_PHASE20_A.md) / [ORIGINAL_PHASE20_B.md](ORI
 
 ## Practical ABI registry and W08 integration
 [PRACTICAL_ABI.md](PRACTICAL_ABI.md) documents a common opt-in loader of seven independently scoped ABI declarations, including C685 R7 return, and original caller replay on Ghidra and ABI14 native core. Exact plan hashes, separate dynamic/bank0 projects, explicit uncertainty; no global ABI. W08 fragment boundary audit preserves actual branch/fallthrough edges and rejects ordinary function interpretation for A178 and UNMAP spans. test_practical_abi.sh reproduces the checkpoint in a private environment; see report for exact qualification status. Do not commit generated original-derived outputs.
+
+
+## W1 startup-call contracts
+[W1_STARTUP_ABI.md](W1_STARTUP_ABI.md) documents exact original LCALL/RET state contracts for five W1b0 startup initializers and one explicitly entered root-only dispatcher turn. Native ABI15/Ghidra each768 scenarios, complete IRAM/selected register/14-cell XDATA and ordered bus traces equal; independent oracle and full wrapper PASS. No physical IRQ, universal ABI or full startup claim. test_w1_startup.sh reproduces private trace and contracts.json.
