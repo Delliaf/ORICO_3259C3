@@ -6,6 +6,7 @@ import ghidra.program.model.address.*;
 import ghidra.program.model.data.*;
 import ghidra.program.model.listing.*;
 import ghidra.program.model.symbol.*;
+import ghidra.program.model.pcode.*;
 import java.util.*;
 import java.nio.file.*;
 import java.security.*;
@@ -24,6 +25,16 @@ public class BoundedABIExport extends GhidraScript {
             new VariableStorage(currentProgram,addr(a.space,a.offset),a.size);
         return new ParameterImpl(a.name,t,v,currentProgram,SourceType.USER_DEFINED);
     }
+    String memorySpace(PcodeOp op)throws Exception{
+        need(op.getInput(0).isConstant(),"nonconstant space ID");
+        AddressSpace space=currentProgram.getAddressFactory().getAddressSpace((int)op.getInput(0).getOffset());
+        need(space!=null,"unknown memory space");return space.getName();
+    }
+    void memoryRow(StringBuilder table,int entry,int pc,PcodeOp op,String stage)throws Exception{
+        if(op.getOpcode()!=PcodeOp.LOAD&&op.getOpcode()!=PcodeOp.STORE)return;
+        Varnode pointer=op.getInput(1);int width=op.getOpcode()==PcodeOp.LOAD?op.getOutput().getSize():op.getInput(2).getSize();
+        table.append(String.format("%04X\t%04X\t%s\t%s\t%s\t%d\t%s\n",entry,pc,stage,op.getMnemonic(),memorySpace(op),width,pointer.isConstant()?Long.toHexString(pointer.getOffset()):"dynamic"));
+    }
     public void run()throws Exception{
         need(currentProgram.getLanguageID().toString().equals("8051:BE:16:JMS56x-W2-b0-analysis"),"bounded bank0 profile required");
         byte[] code=new byte[0xdf65];
@@ -37,6 +48,8 @@ public class BoundedABIExport extends GhidraScript {
         };
         Path out=Path.of(getScriptArgs()[0]);Files.createDirectory(out);
         StringBuilder graph=new StringBuilder("function\tfrom\tto\tkind\n");
+        StringBuilder mem=new StringBuilder("function\tpc\tstage\top\tspace\twidth\taddress\n");
+        StringBuilder storage=new StringBuilder("function\tparameter\tstorage\n");
         StringBuilder manifest=new StringBuilder("entry\tname\tconvention\tparams\tbytes\tinstructions\tedges\tc_chars\n");
         int total=0,edges=0,params=0;
         DecompInterface dec=new DecompInterface();
@@ -66,6 +79,7 @@ public class BoundedABIExport extends GhidraScript {
                     // Bound profile requires no writes to PSW bank bits. Exact original
                     // hash plus reviewed four bodies; reject any direct PSW operand.
                     need(!i.toString().contains("PSW"),"PSW operand outside bounded bank0 contract");
+                    for(PcodeOp op:i.getPcode())memoryRow(mem,s.begin,p,op,"raw");
                     p+=i.getLength();covered+=i.getLength();local++;
                 }
                 need(covered==s.end-s.begin,"body coverage");
@@ -79,11 +93,18 @@ public class BoundedABIExport extends GhidraScript {
                 f.updateFunction(s.convention,ret,args,Function.FunctionUpdateType.CUSTOM_STORAGE,true,SourceType.USER_DEFINED);
                 f.setComment("W01 Phase15 ABI contract, W07 bounded bank0 analysis; selector0 entry hypothesis; no universal calling convention or physical mapping. Void denotes no declared semantic result, not no register clobber.");
                 need(f.hasCustomVariableStorage()&&f.getParameterCount()==args.size(),"signature storage");
-                for(int i=0;i<args.size();i++)need(f.getParameter(i).getVariableStorage().equals(args.get(i).getVariableStorage()),"argument storage");
+                for(int i=0;i<args.size();i++){
+                    need(f.getParameter(i).getVariableStorage().equals(args.get(i).getVariableStorage()),"argument storage");
+                    storage.append(String.format("%04X\t%s\t%s\n",s.begin,f.getParameter(i).getName(),f.getParameter(i).getVariableStorage()));
+                }
                 dec.flushCache();
                 DecompileResults d=dec.decompileFunction(f,60,monitor);
                 need(d.decompileCompleted()&&d.getDecompiledFunction()!=null,"decompile "+s.name+": "+d.getErrorMessage());
-                String c=d.getDecompiledFunction().getC();
+                need(d.getHighFunction()!=null&&d.getHighFunction().getFunctionPrototype().getNumParams()==args.size(),"high prototype parameter count");
+                var ops=d.getHighFunction().getPcodeOps();while(ops.hasNext()){
+                    PcodeOp op=ops.next();memoryRow(mem,s.begin,(int)op.getSeqnum().getTarget().getOffset(),op,"high");
+                }
+                String c="/* ANALYSIS ONLY: bank0 entry assumed. Read memory.tsv for CODE/EXTMEM/INTMEM distinctions; C is not compilable firmware. */\n"+d.getDecompiledFunction().getC();
                 need(c.contains(s.name),"name absent from C");
                 for(Arg a:s.args)need(c.contains(a.name),"argument absent from C: "+a.name);
                 Files.writeString(out.resolve(s.name+".c"),c);
@@ -93,6 +114,8 @@ public class BoundedABIExport extends GhidraScript {
         }finally{dec.dispose();}
         Files.writeString(out.resolve("cfg.tsv"),graph.toString());
         Files.writeString(out.resolve("functions.tsv"),manifest.toString());
+        Files.writeString(out.resolve("memory.tsv"),mem.toString());
+        Files.writeString(out.resolve("storage.tsv"),storage.toString());
         println("BOUNDED_ABI_EXPORT_PASS functions=4 params="+params+" instructions="+total+" edges="+edges);
     }
 }
