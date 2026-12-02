@@ -21,7 +21,7 @@ def host_crc_candidate(payload):
         raise ValueError('exact 508-byte candidate payload required')
     return inner_checksum(payload).to_bytes(4,'little')
 
-def finalize(cpu,base,*,stream=None,crc_hypothesis=False):
+def finalize(cpu,base,*,stream=None,crc_hypothesis=False,return_pc=RETURN,stack_pointer=9):
     """Run original finalizer to its real RET. No host transport follows.
 
     Requires explicit synthetic caller frame and aligned packet. Unknown
@@ -31,8 +31,10 @@ def finalize(cpu,base,*,stream=None,crc_hypothesis=False):
         raise ValueError('select exactly one explicit four-byte stream or CRC hypothesis')
     if base not in (0xd200,0xd400) or cpu.pc!=START or cpu.profile!='flat' or not cpu.service_integrity or cpu.irq is not None or type(cpu.bus) is not Bus or cpu.bus.pending:
         raise ValueError('explicit isolated integrity fixture required')
+    if type(return_pc) is not int or not 0<=return_pc<=65535 or type(stack_pointer) is not int or not 2<=stack_pointer<=255:
+        raise ValueError('invalid explicit caller frame')
     st=cpu.state()
-    if st['iram'][0x1a:0x1c]!=base.to_bytes(2,'big') or st['sfr'][1]!=9 or st['iram'][8:10]!=RETURN.to_bytes(2,'little'):
+    if st['iram'][0x1a:0x1c]!=base.to_bytes(2,'big') or st['sfr'][1]!=stack_pointer or st['iram'][stack_pointer-1:stack_pointer+1]!=return_pc.to_bytes(2,'little'):
         raise ValueError('explicit caller frame required')
     b=cpu.bus
     required=tuple(range(base,base+512))+tuple(range(0xe787,0xe792))+(0xe798,0xe799,0xe79a,0xe79b,0xe79d,0xfc84,0xfc85)
@@ -58,7 +60,7 @@ def finalize(cpu,base,*,stream=None,crc_hypothesis=False):
         raise RuntimeError(f'unexpected integrity mode write: {r}')
     used=0;steps=369
     for _ in range(128):
-        if cpu.pc==RETURN:break
+        if cpu.pc==return_pc:break
         if cpu.pc==READ:
             if used>=4:raise RuntimeError('FB stream exhausted')
             s=cpu.snapshot()
@@ -70,10 +72,10 @@ def finalize(cpu,base,*,stream=None,crc_hypothesis=False):
         if pc==READ and (r['opcode'],r['next_pc'],cpu.state()['sfr'][0x60])!=(0xe5,0x82cc,stream[used-1]):
             raise RuntimeError('unexpected FB read')
     else:raise RuntimeError('response instruction budget exhausted')
-    if used!=4 or cpu.pc!=RETURN or r['pc']!=END or r['opcode']!=0x22:
+    if used!=4 or cpu.pc!=return_pc or r['pc']!=END or r['opcode']!=0x22:
         raise RuntimeError('original finalizer did not return')
     final=cpu.state()
-    if final['sfr'][1]!=7 or final['iram'][0x14:0x16]!=b'\x99\xa2' or b.values[0xe787]!=0 or b.values[0xe798]!=(0 if state==2 else e798) or b.values[0xe799]!=(0 if state==1 else e799):
+    if final['sfr'][1]!=stack_pointer-2 or final['iram'][0x14:0x16]!=b'\x99\xa2' or b.values[0xe787]!=0 or b.values[0xe798]!=(0 if state==2 else e798) or b.values[0xe799]!=(0 if state==1 else e799):
         raise RuntimeError('response lifecycle mismatch')
     if state==1:
         if final['sfr'][0x7c:0x80]!=bytes((0,base>>8,0,base>>8)) or (b.values[0xfc84],b.values[0xfc85])!=(3,2):

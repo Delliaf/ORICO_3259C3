@@ -69,7 +69,7 @@ def producer_matrix(code,reference):
                 counts[kind]+=1;counts['instructions']+=n;counts['dispatch_steps']+=m
     return counts
 
-def lifecycle(code,w2,route,base,nodes,port,op,mode,failure,length_words=240):
+def lifecycle(code,w2,route,base,nodes,port,op,mode,failure,length_words=240,*,finish_integrity=False):
     copy,response,node,scratch,off,pending,_=route
     completion=F7_COMPLETION if copy==F7 else FD_COMPLETION
     regions=[Region(base,base+511,'service packet'),
@@ -78,6 +78,8 @@ def lifecycle(code,w2,route,base,nodes,port,op,mode,failure,length_words=240):
              Region(response.staging,response.staging+511,'payload staging'),
              Region(0xe788,0xe791,'event trailer fixture',write_mask=0),
              Region(0xe79a,0xe79b,'tag fixture',write_mask=0)]
+    if finish_integrity:
+        regions.extend((Region(0xe787,0xe787,'response active fixture'),Region(0xe798,0xe799,'response pending fixtures'),Region(0xe79d,0xe79d,'response state fixture',reset=1,write_mask=0)))
     regions.extend(Region(a,a,'service scratch candidate') for a in scratch)
     regions.extend(Region(a,a,'completion candidate input',write_mask=0) for a in completion.registers)
     if copy==F7:regions.append(Region(0xf704,0xf705,'failure compare candidate',write_mask=0))
@@ -88,7 +90,7 @@ def lifecycle(code,w2,route,base,nodes,port,op,mode,failure,length_words=240):
     p[508:]=b'\x11\x22\x33\x44'
     bus.inject(tuple((base+i,v) for i,v in enumerate(p))+tuple((0xe788+i,i*17) for i in range(10))+((0xe79a,0x5a),(0xe79b,0xa5)))
     if copy==F7:bus.inject(((0xf704,1),(0xf705,p[12])))
-    with init_cpu(code,bus,nodes,ie_map=(),service_queue=True,service_dispatch=True,taskfile_latch=copy.sfr,service_readback=response.final_sfr) as cpu:
+    with init_cpu(code,bus,nodes,ie_map=(),service_queue=True,service_dispatch=True,taskfile_latch=copy.sfr,service_readback=response.final_sfr,service_integrity=finish_integrity) as cpu:
         s=cpu.snapshot();regs=bytearray(s.sfr);regs[0x16]=1;regs[0x1a]=2;regs[0x1b]=3
         cpu.restore(replace(s,sfr=bytes(regs)));enter(cpu,copy.entry,packet=base)
         t=capture(cpu,copy,base);r=cpu.run(512,breakpoints=(RETURN,))
@@ -140,15 +142,29 @@ def lifecycle(code,w2,route,base,nodes,port,op,mode,failure,length_words=240):
                 assert bus.values[base+11]==(4 if failure else 0)
                 if mode==2 and not failure:assert bytes(bus.values[base+32+i] for i in range(2*length_words))==result.data[32:32+2*length_words]
                 pretrailer=bytes(bus.values[base+i] for i in range(508,512))
-                fr=response_prefix(cpu,base)
+                if finish_integrity:
+                    from emulator.storage.integrity import finalize
+                    st=cpu.state()
+                    sp=st['sfr'][1]
+                    ret=int.from_bytes(st['iram'][sp-1:sp+1],'little')
+                    assert sp==11 and ret==(0x74db if copy==F7 else 0x7781), (sp,hex(ret))
+                    fr=finalize(cpu,base,crc_hypothesis=True,return_pc=ret,stack_pointer=sp)
+                    tail=cpu.run(128,breakpoints=(RETURN,))
+                    assert tail['stop']=='breakpoint' and cpu.state()['sfr'][1]==7,tail
+                else:
+                    fr=response_prefix(cpu,base)
                 assert bus.values[base+11]==(4 if failure else 0)
-                assert bytes(bus.values[base+i] for i in range(508,512))==pretrailer
+                if finish_integrity:
+                    from emulator.storage.integrity import host_crc_candidate
+                    assert bytes(bus.values[base+i] for i in range(508,512))==host_crc_candidate(bytes(bus.values[base+i] for i in range(508)))
+                else:
+                    assert bytes(bus.values[base+i] for i in range(508,512))==pretrailer
                 if mode==2 and not failure:
                     assert bytes(bus.values[base+32+i] for i in range(464))==result.data[32:496]
                     assert bytes(bus.values[base+i] for i in range(496,508))==bytes(i*17 for i in range(10))+bytes((0xa5,0x5a))
                 return {'token':mark,'producer_steps':np,'dispatch_steps':nd,'readback_steps':nr,
                         'cleanup_steps':rr['steps'],'prefix_steps':fr['steps'],'local_status':bus.values[base+11],
-                        'fault':fr['last'],'packet_sha256':hashlib.sha256(bytes(bus.values[base+i] for i in range(512))).hexdigest()}
+                        'fault':fr.get('last'),'packet_sha256':hashlib.sha256(bytes(bus.values[base+i] for i in range(512))).hexdigest()}
             out=finish();final=cpu.snapshot();cpu.restore(issued)
             assert finish()==out and cpu.snapshot()==final
             if failure:
