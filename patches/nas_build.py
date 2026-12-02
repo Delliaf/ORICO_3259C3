@@ -18,11 +18,12 @@ def main():
     p.add_argument("--recovery-root",type=Path)
     p.add_argument("--recovery-emulator-root",type=Path)
     p.add_argument("--experimental-f03",action="store_true")
+    p.add_argument("--experimental-f03-end",action="store_true")
     p.add_argument("--module",action="append",help="repeat to select registered Native modules")
     p.add_argument("--experimental-output-dir",type=Path)
     a=p.parse_args()
     args=[sys.executable]
-    if a.experimental_f03 and a.mode!="evaluate-exp02":
+    if (a.experimental_f03 or a.experimental_f03_end) and a.mode!="evaluate-exp02":
         p.error("--experimental-f03 is report-only in evaluate-exp02")
     if a.mode!="evaluate-exp02" and (a.recovery_root or a.recovery_emulator_root or a.session_emulator_root):
         p.error("recovery roots are for evaluate-exp02 only")
@@ -32,6 +33,8 @@ def main():
         args += [str(HERE/"experiments/exp02.py"),str(a.baseline),"--emulator-root",str(a.emulator_root),"--recovery-root",str(a.recovery_root),"--recovery-emulator-root",str(a.recovery_emulator_root)]
         if a.experimental_f03:
             args += ["--experimental-f03"]
+        if a.experimental_f03_end:
+            args += ["--experimental-f03-end"]
         if a.session_emulator_root:
             args += ["--session-emulator-root",str(a.session_emulator_root)]
         for name in a.module or []:

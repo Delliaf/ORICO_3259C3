@@ -28,3 +28,7 @@ EXP02 requires the pinned W05 parking suite. Optional `--session-emulator-root` 
 ## W08.9 — EXP03 F03 candidate
 
 Add `--experimental-f03` to `evaluate-exp02` to build a report-only experimental high start-LBA rejection on the original malformed-descriptor error route. SDCC required even for Classic; no export or arbitrary manifest. It preserves zero-count no-op and valid-width local behavior, and rejects nonzero ranges with start LBA outside 48 bits. Not a complete UNMAP safety fix: capacity, end LBA, physical mapping, host error completion and autonomous continuation remain unproven. Default EXP02 unchanged. See [W08.9](../../release/handoffs/2026-12-02-W08.9-f03.md).
+
+## W08.10 — EXP04 F03 end-LBA candidate
+
+`--experimental-f03-end` in `evaluate-exp02` implies the EXP03 prefix and adds a guarded end-range width check. Classic EXP04 verified on final packed code; Hybrid not yet rerun. Crossing the 48-bit last-sector boundary is rejected; equality is legal. The explicit initialized continuation fixture clears the stage on rejection, while injected stale continuation still selects the old callback (reachability unknown). Capacity, physical mapping, host error completion and actual asynchronous scheduler behavior remain unproven. No export. See [W08.10 handoff](../../release/handoffs/2026-12-02-W08.10-f03-end.md).
