@@ -117,8 +117,22 @@ static void bus_and_faults(void) {
     cpu.pc=2;trap(EMU_CODE);assert(!fault.opcode_valid);
     init(0xe2,0,0);rn_put(&cpu,0,0x89);trap(EMU_PAGE);assert(fault.address==0x89&&!fault.write);
 }
+static void mapped_code(void) {
+    static uint8_t map[65536];
+    init(0x12,0x12,0x34);
+    memset(map,0,sizeof map);map[0]=map[1]=1;map[2]=2;
+    w1_cpu before=cpu;
+    assert(emu_step_mapped(&cpu,&fault,EMU_FLAT,0,map)==EMU_MASK_ROM);
+    assert(fault.address==2 && fault.opcode_valid && memcmp(&before,&cpu,sizeof cpu)==0);count++;
+    map[2]=1;map[0x1234]=1;bytes[0x1234]=0x22;
+    assert(emu_step_mapped(&cpu,&fault,EMU_FLAT,0,map)==EMU_OK && cpu.pc==0x1234);count++;
+    assert(emu_step_mapped(&cpu,&fault,EMU_FLAT,0,map)==EMU_OK && cpu.pc==3);count++;
+    before=cpu;
+    assert(emu_step_mapped(&cpu,&fault,EMU_FLAT,0,map)==EMU_CODE);
+    assert(fault.address==3 && !fault.opcode_valid && memcmp(&before,&cpu,sizeof cpu)==0);count++;
+}
 int main(void) {
-    all_opcodes();arithmetic();mul_div();decimal();compare_loop();control_stack();memory_bits();bus_and_faults();
-    printf("PASS: 8 groups, %u step/trap checks; 256 opcode classifications, exhaustive arithmetic, synthetic only\n",count);
+    all_opcodes();arithmetic();mul_div();decimal();compare_loop();control_stack();memory_bits();bus_and_faults();mapped_code();
+    printf("PASS: 9 groups, %u step/trap checks; 256 opcode classifications, exhaustive arithmetic, synthetic only\n",count);
     return 0;
 }
