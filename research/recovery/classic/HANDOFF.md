@@ -40,3 +40,7 @@ New read-only original W1b0 examination: 0DFD checks SFR B9; nonzero 0E04 loads 
 ## Subsequent checkpoint (2026-12-02)
 
 [EXP02-HANDOFF.md](EXP02-HANDOFF.md): separate No Auto Standby candidate plus composed EXP02, tested source c85b13b8fa574c5c6e6902007c19094e2249c931, report c7f53c15e3fcb3eeb7fbf9c5867498d9c406039e. 204800 timer executions +64 tail +64 route per suite, 1664 stock scheduled cases prevented by candidate; combined identity regression identical to EXP01. No complete Always On or release approval. Continue USB loss/rail and independent recovery, timer reporting and physical mapping review.
+
+## Parking preservation checkpoint
+
+[EXP02-PARKING-HANDOFF.md](EXP02-PARKING-HANDOFF.md), report c343ebb6d8c8f7586ab40b4cc932771ffa1b7c6c, tested source 4261d68c2422a0c45be5cdac4d73ebf04f119623. New acceptance rule: preserve explicit stop and normal parking on physical USB removal; no blanket-disable of disk head unload or protective paths. Actual packed EXP02 native 28,816 pairs, three deliberately broken packed negative controls rejected, 48 W2 spans and both W1 windows identical. Bit4-clear signal skips stock auto timer already. Physical detach-to-park completion remains open at DF21/E8/IRQ and W1 shared control. EXP02 hash and patch unchanged. Continue independent recovery and parking end-to-end before release.
