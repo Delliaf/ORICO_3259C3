@@ -14,16 +14,19 @@ def main():
     p.add_argument("baseline",type=Path)
     p.add_argument("--manifest",type=Path)
     p.add_argument("--emulator-root",type=Path)
+    p.add_argument("--module",action="append",help="repeat to select registered Native modules")
     p.add_argument("--experimental-output-dir",type=Path)
     a=p.parse_args()
     args=[sys.executable]
     if a.mode=="nas-native":
         if a.manifest or not a.emulator_root:
-            p.error("native accepts only the fixed qualified module; --emulator-root required")
-        args += [str(HERE/"native/build.py"),str(a.baseline),"--emulator-root",str(a.emulator_root)]
+            p.error("native accepts only registered modules; --emulator-root required")
+        args += [str(HERE/"native/multi.py"),str(a.baseline),"--emulator-root",str(a.emulator_root)]
+        for name in a.module or []:
+            args += ["--module",name]
     else:
-        if a.emulator_root:
-            p.error("--emulator-root is for native only")
+        if a.emulator_root or a.module:
+            p.error("--emulator-root and --module are for native only")
         manifest=a.manifest or HERE/"original-reference.json"
         if a.mode=="nas-classic" and not a.manifest:
             p.error("classic requires explicit --manifest")
