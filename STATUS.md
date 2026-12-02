@@ -1,18 +1,17 @@
-# Current status — 2026-12-02
+# Current status — 2026-12-03
 
-Research only. **No approved image, hardware validation or target firmware release.** Original baseline hash unchanged. The live task queue and pinned checkpoints are in [WORKSTREAMS.md](WORKSTREAMS.md) and [coordination/manifest.json](coordination/manifest.json).
+**Research only. No approved firmware image, physical validation or release.** Original baseline SHA unchanged. See [current workstreams](WORKSTREAMS.md), [checkpoint inventory](coordination/current.json), and [release gates](docs/validation.md).
 
-| Stream | Latest recorded state | Next |
+| Stream | Reviewed checkpoint | Outstanding work |
 |---|---|---|
-| W01 | Window1 reversible codec; Phase16A/B host C and 362 unresolved global W1 MOVX; W2 residual 286 unknown bytes plus 842 orphan candidates | ROM, physical map, target toolchain/ABI; context-sensitive analysis |
-| W02 | 900 synthetic cases; branch+index candidate matches injected RPM | prove RPM provenance and actual port mapping |
-| W03 | UNMAP bounds and high-LBA finding still open | port, bounds and completion proof |
-| W04 | FLUSH gate traced; cache and FUA candidates | durable completion and order, hardware evidence |
-| W05 | incident documented; W1/W2 guard and reset candidates | independent port recovery, rail semantics, error integrity |
-| W06 | blocked | isolated recovery rig and explicit approval |
-| W07 | baseline tools; emulator E2a in #15/#16 | real input comparison, explicit IRQ/ROM/physical map, integrate tests |
-| W08 | offline guarded builder | W1 inner checksum, common integration verification; G0–G6 |
+| W01 / DIAG | Phase23D / DIAG.2i; original queue/descriptor execution, offline diagnostic infrastructure | actual W2 startup and event producers, ROM/ABI, reachable CODE reads, UART clock/pinmux/transport |
+| W02 | PR12 merged as verified offline evidence, 900 bounded tests | RPM provenance, real port mapping |
+| W03 | Open; W08 experiments cover candidate UNMAP/capacity paths | actual bounds, target, completion and hardware semantics |
+| W04 | PR9 merged as verified offline evidence, 6420 bounded checks | end-to-end durability/FUA/ATA completion |
+| W05 Classic | ABI15 abort ownership, R1 unchanged | independent port recovery, context ownership, truthful errors; no unconditional abort replacement |
+| W06 | Owner visual JMS561U marking; board ID PCBA-05-000-0456, likely SPI NOR 512KiB | exact flash ID/voltage, board routing and isolated recovery deferred; see [board note](hardware/BOARD-20261203.md) |
+| W07 emulator | E4A-W2-C013, 117 Python / 598884 C tests reported | strict W2 boot progression, event producers, actual ingress and two-port session |
+| W07 Ghidra | RAID descriptor/transfer fragments and bounded ABI | per-function contracts, actual code/data range provenance and independent cross-check |
+| W08 | W08.15; SDCC-linked helpers, CODE-data exposure blocker | prove reachable CODE ranges, joint qualification; no approved Classic/Hybrid/Native release |
 
-The original and all experimental code remain separate from deployment. Native C/ASM reconstruction is a parallel research goal, not a replacement for validated recovery or release gates. Host compilation is not 8051 compilation. See [artifact inventory](ARTIFACTS.md), [workflow](docs/workflow.md) and [findings](docs/findings/INDEX.md).
-
-Historical status remains available in Git at db5264c15f0b27717d10fb68461862c2f5b2a668. Current snapshot is dated; live branch heads and issue handoffs are authoritative for subsequent activity.
+Main now includes historical W01/W02/W04 research, not experimental firmware builds. Five active draft PRs retained. Historical integration pins and resource archive remain separate; no joint latest-head regression has been run by coordinator. Reported checkpoint test counts belong to the respective workstreams, not new independent coordinator execution. Reference / Classic / Hybrid / Native are distinct research goals. Hardware work remains deferred and individually authorized.

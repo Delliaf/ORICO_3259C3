@@ -36,3 +36,6 @@ At the next normal checkpoint consult [ARTIFACTS.md](ARTIFACTS.md) for the owner
 
 ### Latest archive pin (#26)
 See latest section of ARTIFACTS.md for updated archive index; the owner explicitly retained one already-uploaded backup in the separate archive branch. Do not copy it to other branches, public CI, issues or external mirrors. No general exception to private-input rules. Current archive branch must never be merged into development.
+
+## Current checkpoint index (2026-12-03; #17)
+Use current main WORKSTREAMS.md and coordination/current.json to locate active streams and reviewed heads. coordination/manifest.json is the historical integration pin; do not silently substitute new heads or change shared evidence pins. Read hardware/BOARD-20261203.md for owner-reported physical JMS561U and unresolved board wiring. Historical PR9/12/13 evidence is now in main; issues #1/#2/#4 remain open. No changes to task scope, active branches, hardware approval or release gates.
