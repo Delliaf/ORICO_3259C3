@@ -13,7 +13,3 @@ See [consolidated/CURRENT_PHASE12.md](consolidated/CURRENT_PHASE12.md) and [phas
 ## Phase 13 — Window 1 machine-level closure
 
 See [current phase13](consolidated/CURRENT_PHASE13.md), [report](phase13/REPORT_PHASE13_RU.md) and [handoff](phase13/HANDOFF.md). Complete original-only assembly and lossless IR regenerate locally; 25181 instruction encodings and full image equality verified. This is not a standalone replacement or hardware validation. No binary-bearing listings committed.
-
-## Phase 14 — host C models and dynamic XDATA catalogue
-
-See [current phase14](consolidated/CURRENT_PHASE14.md), [report](phase14/REPORT_PHASE14_RU.md) and [handoff](phase14/HANDOFF.md). All 25,181 classified W1 instructions translate to compilable host C; 19 independent entry projections tested. Dynamic domains: 224 conditional singleton, 515 bounded, 440 unresolved among previously unknown MOVX sites. Generated full C/IR and detailed tables remain owner-local. Not a target firmware build, no hardware operations or release approval.
