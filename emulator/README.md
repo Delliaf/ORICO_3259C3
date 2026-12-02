@@ -124,3 +124,7 @@ See [E4B deferred ATA](docs/E4B_DEFERRED_ATA.md). ABI13 explicit B9/F5/BB fixtur
 ### E4B virtual-media write durability
 
 See [E4B write](docs/E4B_WRITE.md). 16 original service-command sequences, 304 successful local responses, 64 retained failures, 80 target virtual power cycles on memory/SQLite stores. Explicit outbound data and fresh CPU sessions; no physical DMA, USB or hardware durability. ABI13 unchanged. Repeat matrix unconfirmed after sandbox stop; exact source blobs verified.
+
+### E4B persistent service laboratory
+
+See [E4B persistent](docs/E4B_PERSISTENT.md). One fixed F7 or FD route per instance, persistent W1/W2 CPU and scheduler/media, original ABF1 indirect callback dispatch. 1280 dispatcher cases,16 sessions/240 successful commands/16 retained faults; repeat identical. FD C4 readiness and EA5B inhibition explicitly observed. ABI13 unchanged; no autonomous hardware scheduler, physical DMA or USB.

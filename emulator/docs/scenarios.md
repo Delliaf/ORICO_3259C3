@@ -75,3 +75,5 @@ E4B-REQUEST: original W1 gate and three management groups execute under explicit
 E4B-DEFERRED-ATA: original request to local ATA reply now exercised for 48 read-like chains; 16 W2 failure paths retain pending state with no response. Explicit callback and peripheral fixtures, no physical USB delivery, full S01–S18 not established. See [deferred ATA report](E4B_DEFERRED_ATA.md).
 
 E4B-WRITE: bounded original service request paths for WRITE/FLUSH/FUA/cache policy with explicit virtual-media persistence and peer isolation. 304 successes,64 expected failures,80 target power cycles. First matrix PASS; repeat not confirmed due sandbox loss. No continuous firmware scheduler, physical DMA/USB or full S01–S18 acceptance. See [write report](E4B_WRITE.md).
+
+E4B-PERSISTENT: 16 persistent sessions execute 240 successful original service-command paths and 16 retained faults, actual ABF1 computed jumps. Fixed route per instance, explicit readiness/IRQ/CRC and data transfer fixtures, no original cold boot or USB transport. See [persistent report](E4B_PERSISTENT.md).
