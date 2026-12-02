@@ -86,3 +86,7 @@ See [ORIGINAL_PHASE20_A.md](ORIGINAL_PHASE20_A.md) / [ORIGINAL_PHASE20_B.md](ORI
 
 ## Entry-scoped shared-tail decompilation
 [SHARED_REGIONS.md](SHARED_REGIONS.md) documents overlapping W2 candidate regions, temporary per-entry Ghidra bodies, exact CFG verification and bounded retry of timed-out decompilation. No JMP-to-CALL conversion or exclusive ownership assigned. 110 additional candidate entry C exports; 405 total W2 entry variants including ordinary bodies. Default ABI still unverified, not global function count or semantic equivalence. test_shared_regions.sh packages individual successful runs; wrapper not yet run. Original-derived outputs stay owner-local.
+
+
+## Conditional register contracts and carry-return ABI
+[ABI_CONTRACTS.md](ABI_CONTRACTS.md) documents automatic bounded per-entry read-before-write and preservation masks, plus two verified original carry-return helpers. The local PSW-byte return override restores five otherwise missing call-to-branch dependencies; not a universal convention. Full test_abi_checkpoint.sh executed successfully on verified owner-local W2 and pinned native core. Generated original-derived C and tables remain private.
