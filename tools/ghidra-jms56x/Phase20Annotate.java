@@ -38,7 +38,7 @@ public class Phase20Annotate extends GhidraScript {
         tableRefs++;
     }
     public void run()throws Exception{
-        need(currentProgram.getLanguageID().toString().equals("8051:BE:16:JMS56x-W2-experimental"),"strict W2 language required");
+        need(Set.of("8051:BE:16:JMS56x-W2-experimental","8051:BE:16:JMS56x-W2-SP-experimental").contains(currentProgram.getLanguageID().toString()),"strict W2 language required");
         List<String> rows=Files.readAllLines(Path.of(getScriptArgs()[0]));
         String[] h=rows.get(0).split("\t");need(h[0].equals("H"),"missing identity");
         byte[] b=new byte[n(h[2])];
