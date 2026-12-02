@@ -1,0 +1,87 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": {
+    "synthetic_register_read": 2048,
+    "w1_tx": 2048,
+    "w2_tx": 1536
+  },
+  "dll": {
+    "body": "1001EA00",
+    "device_handler": "unconfirmed",
+    "export": "JM_GetRegister",
+    "ioctl": "0004D014",
+    "ordinal": 78,
+    "transport": "Windows SCSI_PASS_THROUGH_DIRECT",
+    "vendor_family": "DF/10"
+  },
+  "interfaces": {
+    "5712": [
+      [
+        0,
+        0,
+        2,
+        8,
+        6,
+        80
+      ],
+      [
+        0,
+        1,
+        4,
+        8,
+        6,
+        98
+      ]
+    ],
+    "578B": [
+      [
+        0,
+        0,
+        2,
+        8,
+        6,
+        80
+      ],
+      [
+        0,
+        1,
+        4,
+        8,
+        6,
+        98
+      ]
+    ],
+    "7D8F": [
+      [
+        0,
+        0,
+        2,
+        8,
+        6,
+        80
+      ]
+    ],
+    "7DBB": [
+      [
+        0,
+        0,
+        2,
+        8,
+        6,
+        80
+      ]
+    ],
+    "7DDB": [
+      [
+        0,
+        0,
+        2,
+        8,
+        6,
+        80
+      ]
+    ]
+  },
+  "scope": "offline descriptor parsing, original CPU fragments, synthetic separate address spaces, static x86 disassembly; no live IO",
+  "total": 5632
+}
