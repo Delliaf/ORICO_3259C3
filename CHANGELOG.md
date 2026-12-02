@@ -24,3 +24,7 @@ Use dated entries with ID, change, test evidence, limitations and PR link. Do no
 - Updated status and workstream index from seven pinned research PRs; added owner-local artifact inventory and partial shared evidence indexes with provenance.
 - Added structural offline checker and synchronization amendment; existing workstream paths, source branches, firmware and release gates unchanged.
 - Prepared pinned integration snapshot plan; actual tree audit and test status recorded separately in #17. No target firmware, hardware action or deployment.
+
+### Coordination follow-up — 2026-12-02 (#17)
+- Added live read-only PR head comparison to existing CI job summary, tested synthetic report generation, strengthened tracked-path hygiene.
+- Added integration-only synthetic cross-CRC/inner-checksum boundary checks, builder and emulator suites and host C compile. No new scheduled workflow, no write token, no raw artifacts or hardware access. Existing research branches remain untouched.

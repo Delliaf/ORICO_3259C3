@@ -5,26 +5,39 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  pull-requests: read
 jobs:
   offline:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Syntax check
-        run: python -m compileall -q tools tests
+        run: python -m compileall -q tools tests coordination
       - name: Synthetic tests
         run: python -m unittest discover -s tests -p 'test_*.py' -v
       - name: Reject committed private or firmware images
+        run: python coordination/guard.py
+      - name: Coordination schema and dashboard tests
         run: |
-          python - <<'PY'
-          import subprocess
-          from pathlib import PurePosixPath
-          forbidden = {'.bin', '.rom', '.img', '.zip', '.7z', '.evtx', '.pcap', '.pcapng', '.key', '.pem'}
-          names = subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\0')
-          bad = [n for n in names if n and (n.startswith('local/') or PurePosixPath(n).suffix.lower() in forbidden)]
-          if bad:
-              raise SystemExit('Forbidden tracked files: ' + ', '.join(bad))
-          PY
+          python coordination/check.py
+          python -m unittest discover -s coordination -p 'test_live.py' -v
+      - name: Live read-only PR index
+        if: always()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python coordination/live.py --summary
+      - name: Pinned integration and cross-workstream checks
+        if: startsWith(github.ref, 'refs/heads/integration/')
+        run: |
+          python coordination/check.py --integration
+          python -m unittest coordination.test_cross -v
+          python -m unittest discover -s patches -p 'test_*.py' -v
+          python -m emulator.tools.build --test
+          make -C research/boot/phase16/project host BUILD="$RUNNER_TEMP/orico-host"
+          echo "Synthetic cross-stream tests only. Original SPI, target link, hardware and durability NOT RUN." >> "$GITHUB_STEP_SUMMARY"

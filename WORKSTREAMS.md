@@ -15,3 +15,6 @@ Coordinator: [#17](https://github.com/Delliaf/ORICO_3259C3/issues/17). [Machine-
 | W06 | [#6](https://github.com/Delliaf/ORICO_3259C3/issues/6) | — | — | isolated rig/recovery and owner approval required |
 
 Source snapshot: 7 research PRs, 277 changed paths, no duplicate paths or deletions in pinned trees. Not evidence of semantic compatibility. Integration snapshot target: `integration/research-20261202` (verify the ref exists before use). All research PRs remain independent and draft. See [ARTIFACTS.md](ARTIFACTS.md) and [shared/README.md](shared/README.md).
+
+## Live updates
+The table above remains a reproducible snapshot. [Current open PRs](https://github.com/Delliaf/ORICO_3259C3/pulls) and [offline CI job summaries](https://github.com/Delliaf/ORICO_3259C3/actions/workflows/offline.yml) show live heads; the existing workflow generates a comparison against pins. For an on-demand read-only report run `python coordination/live.py`. Do not replace pins or interrupt a current task just because a head advanced.
