@@ -88,3 +88,7 @@ See [E4A-ISR](docs/E4A_ISR_MATRIX.md) and `python -m emulator.tools.isr_matrix /
 ### E4B events and ATA payload processing
 
 See [E4B event bridge and checksum probes](docs/E4B_EVENTS_ATA.md). PeripheralLab connects explicit virtual ATA completion routes to CPU/IRQ and retains real errors. Original W2 handlers execute on events; original W1 checksum loops process virtual IDENTIFY/SMART data. Requests and payload copy are harness-driven, not original transport. Physical routing, DMA, USB and complete boot remain unresolved.
+
+### E4B taskfile producer
+
+See [E4B taskfile checkpoint](docs/E4B_TASKFILE.md). Explicit AA/BA opcode capture; original W1 taskfile copy feeds virtual ATA decoder/scheduler and original W2 ISR via separate experimental sessions. 1024 C-reference copy comparisons and 176 chains. No physical trigger, bank/port mapping, DMA or USB transport proof. Rebuild ABI7 before running.

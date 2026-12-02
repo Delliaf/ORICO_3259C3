@@ -57,3 +57,5 @@ Original W2 boot candidate advances to E8 SFR write at A968 (25083 instructions)
 E4A-ISR: original handlers now reach RETI in 3264 explicit synthetic status cases across both W2 banks, with deterministic replay. Other cases stop on unsupported MMIO. No complete device-triggered IRQ or full S01–S18 acceptance. See [matrix](E4A_ISR_MATRIX.md).
 
 E4B: model-level ATA requests now generate explicitly routed original W2 IRQ execution; two disks, FUA/FLUSH, UNC and timeout, retained failure status, pending second-port notification, joint replay tested. Original W1 checksum loops process virtual IDENTIFY/SMART payloads. These are bounded original-code partial checks, not full firmware-driven S01–S18 completion. See [E4B](E4B_EVENTS_ATA.md).
+
+E4B-TASKFILE: bounded original W1 packet-copy producer now drives virtual ATA via explicit candidate decoder, then original W2 handler in separate sessions. 176 cases cover mixed media, read/write, FUA/FLUSH, cache disable, SMART/TRIM, bounds/UNC/timeout, independent media sentinel and replay. No physical bank/port map, firmware DMA, USB host request or full S01–S18 acceptance. See [taskfile report](E4B_TASKFILE.md).
