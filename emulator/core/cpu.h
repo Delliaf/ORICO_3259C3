@@ -18,4 +18,6 @@ void emu_init(w1_cpu *s, const uint8_t *code, size_t size);
 /* Returns EMU_OK or a trap, leaves CPU unchanged on trap. */
 enum emu_reason emu_step(w1_cpu *s, struct emu_fault *fault);
 enum emu_reason emu_step_profile(w1_cpu *s, struct emu_fault *fault, enum emu_profile profile);
+/* Explicit controller context, not a physical interrupt map. */
+enum emu_reason emu_step_context(w1_cpu *s,struct emu_fault *fault,enum emu_profile profile,unsigned irq_active);
 #endif
