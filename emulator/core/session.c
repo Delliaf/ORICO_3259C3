@@ -8,7 +8,7 @@
 #define API __attribute__((visibility("default")))
 #endif
 struct session { w1_cpu cpu; enum emu_profile profile; uint8_t code[]; };
-API unsigned emu_session_abi(void) { return 2; }
+API unsigned emu_session_abi(void) { return 3; }
 API void *emu_session_create(const uint8_t *code,size_t size,uint16_t pc) {
     if (!code || !size || size>65536) return NULL;
     struct session *s=malloc(sizeof *s+size);
@@ -18,11 +18,19 @@ API void *emu_session_create(const uint8_t *code,size_t size,uint16_t pc) {
 API void emu_session_destroy(void *handle) { free(handle); }
 API unsigned emu_session_pc(void *handle) { return ((struct session *)handle)->cpu.pc; }
 /* result[0..5]: original PC, address, opcode, opcode valid, space, write */
-API int emu_session_step(void *handle,uint16_t *result) {
+API int emu_session_step(void *handle,uint16_t *result,unsigned irq_active) {
     struct session *s=handle;struct emu_fault f;
-    enum emu_reason reason=emu_step_profile(&s->cpu,&f,s->profile);
+    enum emu_reason reason=emu_step_context(&s->cpu,&f,s->profile,irq_active);
     result[0]=f.pc;result[1]=f.address;result[2]=f.opcode;result[3]=f.opcode_valid;result[4]=(uint16_t)f.space;result[5]=f.write;
     return (int)reason;
+}
+/* Entry is atomic; unknown vectors do not modify CPU or acknowledge IRQ. */
+API int emu_session_irq_enter(void *handle,uint16_t vector) {
+    struct session *s=handle;
+    if (vector>=s->cpu.code_size) return -1;
+    push_pc(&s->cpu,s->cpu.pc);
+    s->cpu.pc=vector;
+    return 0;
 }
 API void emu_session_state(void *handle,uint8_t *iram,uint8_t *sfr) {
     struct session *s=handle;
