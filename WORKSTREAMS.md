@@ -27,3 +27,6 @@ The table above remains a reproducible snapshot. [Current open PRs](https://gith
 
 ## Vendor-documented JMS561 failure history (2026-12-02)
 [Issue #26](https://github.com/Delliaf/ORICO_3259C3/issues/26): [Hardkernel CloudShell2 guide review](docs/references/cloudshell2-jms561-2026-12-02.md), [structured reference](docs/references/cloudshell2-jms561-2026-12-02.json). P0 donor release series, SMART failure/second-port case, timer semantics and JMS56X RAID manager. Exact links extracted from guide; not verified on target. Consult at next normal checkpoint; no task reassignment.
+
+### CloudShell2 donor intake completed
+[Report](docs/references/cloudshell2-donor-intake-2026-12-02.md) / [JSON](docs/references/cloudshell2-donor-intake-2026-12-02.json), #26. Nine archives extracted, 8 unique images, 16 decoded W1 checksum/roundtrip passes. .2→.3 W2 payload identical, .3→.4 W1 identical; RAID manager unstripped ARM symbols and timer units documented. Owner-local inputs, no vendor binaries in Git. Consult at next normal checkpoint; no task reassignment.
