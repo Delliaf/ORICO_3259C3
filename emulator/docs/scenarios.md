@@ -73,3 +73,5 @@ E4B-FINALIZER: 96 successful original service lifecycle paths through nested fin
 E4B-REQUEST: original W1 gate and three management groups execute under explicit status/CRC fixtures. 1536 gate cases,96 management chains; no actual gate-to-ATA or USB completion, full S01–S18 acceptance not established. See [request report](E4B_REQUEST.md).
 
 E4B-DEFERRED-ATA: original request to local ATA reply now exercised for 48 read-like chains; 16 W2 failure paths retain pending state with no response. Explicit callback and peripheral fixtures, no physical USB delivery, full S01–S18 not established. See [deferred ATA report](E4B_DEFERRED_ATA.md).
+
+E4B-WRITE: bounded original service request paths for WRITE/FLUSH/FUA/cache policy with explicit virtual-media persistence and peer isolation. 304 successes,64 expected failures,80 target power cycles. First matrix PASS; repeat not confirmed due sandbox loss. No continuous firmware scheduler, physical DMA/USB or full S01–S18 acceptance. See [write report](E4B_WRITE.md).

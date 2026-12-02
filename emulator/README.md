@@ -120,3 +120,7 @@ See [E4B request](docs/E4B_REQUEST.md). ABI12 explicit F2/F3 and 8F=03 write fix
 ### E4B original deferred ATA
 
 See [E4B deferred ATA](docs/E4B_DEFERRED_ATA.md). ABI13 explicit B9/F5/BB fixtures, original request gate and dispatcher connect to original deferred ATA handlers; 288 gate cases,48 successful local chains,16 retained W2 fault chains. No autonomous callback, physical integrity/DMA or USB delivery. Rebuild ABI13.
+
+### E4B virtual-media write durability
+
+See [E4B write](docs/E4B_WRITE.md). 16 original service-command sequences, 304 successful local responses, 64 retained failures, 80 target virtual power cycles on memory/SQLite stores. Explicit outbound data and fresh CPU sessions; no physical DMA, USB or hardware durability. ABI13 unchanged. Repeat matrix unconfirmed after sandbox stop; exact source blobs verified.
