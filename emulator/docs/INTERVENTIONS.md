@@ -35,3 +35,8 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 | I09 | 551C/55CE->C65E static ingress leads, DIAG2E descriptor selector | No CDB receive or USB response demonstrated; 0000 write latch is NOT a speed/status model. | W01/DIAG #1, W05 #5 | open |
 
 12 original reset cases/12 replays; latest 25825 instructions (+189), no new runtime event injections. W1 historical profile unchanged; no reduction in I09/I13 explicit service callback entries yet. See E4A_W2_C013.md. Full physical boot and transport remain unqualified.
+
+## E4A-W2-BAB8 amendment (2026-12-03)
+- I08: Native exploratory bank0 progression to BAE8/XDATA704A, 25988 retired instructions. Independent Phase16 local C0A7 call reaches C0AA after BAEC RET in 512/512 supplied-input cases. No native continuation qualification yet.
+- I20: Eight explicit RMW inputs 5023/27/2B/2F/33/37/3B/3F and 704A; exact read/OR/write/read/AND/write (704A OR20) observed in reference. Ordinary byte storage and initial values are C hypotheses; missing inputs stop. 5056 also appears in W05 abort path; no per-port meaning. No automatic hardware effects. W01 #1 / W05 #5 / Ghidra #20.
+- Native adapter staged opt-in; pending full replay. No decrease in physical ingress or callback interventions. See E4A_W2_BAB8.md.

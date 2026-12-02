@@ -56,3 +56,8 @@
 - Restored final ABI15: full 113 Python/598884 C, ASan/UBSan, original startup and main-loop SHA exact.
 - New optional guarded W2 startup profile: continuous PC0000 -> actual C013 RET -> BAB8/D0C0 -> strict D0C3/XDATA5023, 25825 retired instructions (+189), two views,12 cases/12 replays. 44 exact-site/value candidate bytes on deepest profile, explicit 0017/5056 inputs, no unknown-read guesses or external events.
 - Final 117 Python/598884 C PASS; new report repeat exact. See docs/E4A_W2_C013.md, HANDOFF.md, INTERVENTIONS.md. Native ABI15 unchanged, 240B/physical transport/hardware still open. No firmware or sibling changes.
+
+## E4A-W2-BAB8 (2026-12-03)
+- Native exploratory W2b0 advances to BAE8/XDATA704A, 25988 retired instructions (+163).
+- Independent pinned Phase16 actual-call probe: 530 cases,512 returns to C0AA,18 omitted-input traps,8 mutant rejections; two reports byte-identical. New standalone guarded native mode staged, NOT RUN (ATL compute credit exhaustion); prior ABI15 unchanged.
+- See docs/E4A_W2_BAB8.md and HANDOFF.md; no firmware/hardware or sibling changes.
