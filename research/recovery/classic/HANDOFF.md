@@ -56,3 +56,7 @@ New read-only original W1b0 examination: 0DFD checks SFR B9; nonzero 0E04 loads 
 ## Shared reset event checkpoint
 
 [EXP02-RESET-EVENTS-HANDOFF.md](EXP02-RESET-EVENTS-HANDOFF.md), report f0c4f4497837fa4098383347f2922f7782bef708, tested source e50c79ba4002ba1cc166e041f40aa32eed8c5ea4. Six direct W2 DB95/DBA1 call signatures, five nonboot callers also invoke AF33 shared descriptor initialization. Original IRQ 0043/8721 produces 35B2/35B3, verified 19072 original/candidate pairs, 2139200 instructions, four negative controls rejected on ABI9 fc689dd; positive replay identical on ABI10 ec7a7e6 (advanced mid-task). No ordinary ATA timeout-to-common-reset proof, no physical mapping/parking, no new firmware bytes. Next W1 per-port error/completion markers, 721D interior gate 72C8 and physical context mapping. Preserve parking and durability.
+
+## W1 FD failure checkpoint
+
+[EXP02-W1-FAILURE-HANDOFF.md](EXP02-W1-FAILURE-HANDOFF.md), report 116bd008fbed45fe319e8e33c20a889d64b0b031, source 3f9bb9b023fa4cbce33b508e74aba533741f2e91. ABI10 ec7a7e6 pinned. Actual A430 AD99 failure -> four consumer entries write ADA7 -> four independently entered gates reach 9A62; separate 76A6 selects local 76BC failure. 10368 pairs, 935040 instructions, four decoded negative controls rejected. Scheduler routing/physical port and actual recovery unproven. Next callback installation/scheduler and 9CB1/A6 selective cleanup; no firmware edits, preserve parking/durability.
