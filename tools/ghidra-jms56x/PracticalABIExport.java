@@ -32,6 +32,7 @@ public class PracticalABIExport extends GhidraScript {
         need(h.length==3&&h[0].equals("H")&&h[1].equals(SHA),"header");
         boolean bank0=h[2].equals("b0");
         need(bank0||h[2].equals("dynamic"),"profile");
+        need(args[1].equals(bank0?"daf184db5cddcd8d2681da5cd2f2c76fd057dbc36c52688b4f34d0db5e207a44":"c4d117be47c909da0524b29de61fee8108c2b4d19887d2b35800465915f67c9b"),"unqualified ABI plan; review required");
         String expected=bank0?"8051:BE:16:JMS56x-W2-b0-analysis":"8051:BE:16:JMS56x-W2-alu-experimental";
         need(currentProgram.getLanguageID().toString().equals(expected),"profile mismatch");
         Set<Integer> allowed=bank0?B0:DYNAMIC,seen=new HashSet<>();
