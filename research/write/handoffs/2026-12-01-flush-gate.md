@@ -1,0 +1,5 @@
+# W04 handoff — 2026-12-01
+
+Issue #4, branch research/W04-write-trace, base db5264c15f0b27717d10fb68461862c2f5b2a668. Scope: F04–F06, offline only. Baseline and evidence: [write trace](../2026-12-01-write-trace.md), [probe](../probe.py). Original dump unchanged. Local Python 3.13.5 exit 0, 1044 bounded cases, CC8E stub; physical verification NOT RUN (no isolated hardware). Original audit correction: DDA4 waits when bit10 set.
+
+Next steps: (1) trace per-LUN status from CCAC/IRAM42 through UASP status IU and BOT CSW; (2) map bit19 consumer and clearing, hardware descriptor and ATA FUA; (3) trace WCE state 4C5B/4C75/4E04 to actual ATA SET FEATURES, reset and passthrough, ensure no false reporting; (4) coordinate W05 on bit10 clear/recovery and stale completion risk. No release, no new finding IDs, no approved patch. Reservation released at handoff; review this PR before extending.
