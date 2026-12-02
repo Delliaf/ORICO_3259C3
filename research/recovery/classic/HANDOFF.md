@@ -36,3 +36,7 @@ New read-only original W1b0 examination: 0DFD checks SFR B9; nonzero 0E04 loads 
 2. W05 trace timer service and unsolicited opcode production, rail GPIO and reset distinction. Do not suppress watchdog or recovery handler.
 3. W05/W07 use actual fault/cleanup path with independently modeled queued I/O, isolate other port; W04/W03 separately close FLUSH/FUA/cache and UNMAP. Error must propagate without stale command replay.
 4. W08 integrates only independently reviewed manifests, compares combined image and rejects overlaps. G0/G1 structure and bounded G2 evidence only; full G2 and physical G3–G6 open. File rollback uses verified original; device recovery not tested. No production release, hardware operations, merge, or original image publication.
+
+## Subsequent checkpoint (2026-12-02)
+
+[EXP02-HANDOFF.md](EXP02-HANDOFF.md): separate No Auto Standby candidate plus composed EXP02, tested source c85b13b8fa574c5c6e6902007c19094e2249c931, report c7f53c15e3fcb3eeb7fbf9c5867498d9c406039e. 204800 timer executions +64 tail +64 route per suite, 1664 stock scheduled cases prevented by candidate; combined identity regression identical to EXP01. No complete Always On or release approval. Continue USB loss/rail and independent recovery, timer reporting and physical mapping review.
