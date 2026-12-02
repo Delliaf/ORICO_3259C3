@@ -1,0 +1,331 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": 352,
+  "full_report_sha256": "ae4b8edbd02a1504988c5e658aa0eea753ba47c46fea22296baa6c5f2c0fa4a4",
+  "hardware_validated": false,
+  "hypothetical_failure_callbacks": 64,
+  "producer_matrix": {
+    "dispatch_steps": 36630,
+    "failure": 827,
+    "instructions": 19017,
+    "pending": 542,
+    "success": 510
+  },
+  "reference_blob": "9888749d0a22fc1b902566b7c05017f8a4a923c1",
+  "scope": "original W1 producer/discriminator/cleanup and trailer prefix, explicit flag and callback fixtures; W2 error remains trapped; no physical routing or CRC/host transmission",
+  "successes": 288,
+  "summary": [
+    {
+      "cases": 48,
+      "cleanup_steps": [
+        94
+      ],
+      "dispatch_steps": [
+        23
+      ],
+      "failure": null,
+      "faults": [],
+      "length_words": 0,
+      "local_status": 0,
+      "mode": 0,
+      "prefix_steps": [
+        368
+      ],
+      "producer_steps": [
+        12
+      ],
+      "readback_steps": [
+        146
+      ],
+      "route": 28513,
+      "token": 44456,
+      "trailer_overlap_bytes": 0
+    },
+    {
+      "cases": 48,
+      "cleanup_steps": [
+        94
+      ],
+      "dispatch_steps": [
+        23
+      ],
+      "failure": null,
+      "faults": [],
+      "length_words": 232,
+      "local_status": 0,
+      "mode": 2,
+      "prefix_steps": [
+        368
+      ],
+      "producer_steps": [
+        12
+      ],
+      "readback_steps": [
+        200
+      ],
+      "route": 28513,
+      "token": 44456,
+      "trailer_overlap_bytes": 0
+    },
+    {
+      "cases": 48,
+      "cleanup_steps": [
+        94
+      ],
+      "dispatch_steps": [
+        23
+      ],
+      "failure": null,
+      "faults": [],
+      "length_words": 240,
+      "local_status": 0,
+      "mode": 2,
+      "prefix_steps": [
+        368
+      ],
+      "producer_steps": [
+        12
+      ],
+      "readback_steps": [
+        200
+      ],
+      "route": 28513,
+      "token": 44456,
+      "trailer_overlap_bytes": 16
+    },
+    {
+      "cases": 16,
+      "cleanup_steps": [
+        102
+      ],
+      "dispatch_steps": [
+        19
+      ],
+      "failure": "unc",
+      "faults": [
+        [
+          28291,
+          20486,
+          true,
+          "unmodeled-xdata"
+        ],
+        [
+          29623,
+          28696,
+          false,
+          "unmodeled-xdata"
+        ]
+      ],
+      "length_words": 0,
+      "local_status": 4,
+      "mode": 0,
+      "prefix_steps": [
+        368
+      ],
+      "producer_steps": [
+        9
+      ],
+      "readback_steps": [
+        0
+      ],
+      "route": 28513,
+      "token": 44457,
+      "trailer_overlap_bytes": 0
+    },
+    {
+      "cases": 16,
+      "cleanup_steps": [
+        102
+      ],
+      "dispatch_steps": [
+        19
+      ],
+      "failure": "timeout",
+      "faults": [
+        [
+          28315,
+          20484,
+          true,
+          "unmodeled-xdata"
+        ],
+        [
+          57017,
+          28680,
+          true,
+          "unmodeled-xdata"
+        ]
+      ],
+      "length_words": 0,
+      "local_status": 4,
+      "mode": 0,
+      "prefix_steps": [
+        368
+      ],
+      "producer_steps": [
+        9
+      ],
+      "readback_steps": [
+        0
+      ],
+      "route": 28513,
+      "token": 44457,
+      "trailer_overlap_bytes": 0
+    },
+    {
+      "cases": 48,
+      "cleanup_steps": [
+        95
+      ],
+      "dispatch_steps": [
+        20
+      ],
+      "failure": null,
+      "faults": [],
+      "length_words": 0,
+      "local_status": 0,
+      "mode": 0,
+      "prefix_steps": [
+        368
+      ],
+      "producer_steps": [
+        15
+      ],
+      "readback_steps": [
+        146
+      ],
+      "route": 29935,
+      "token": 44459,
+      "trailer_overlap_bytes": 0
+    },
+    {
+      "cases": 48,
+      "cleanup_steps": [
+        95
+      ],
+      "dispatch_steps": [
+        20
+      ],
+      "failure": null,
+      "faults": [],
+      "length_words": 232,
+      "local_status": 0,
+      "mode": 2,
+      "prefix_steps": [
+        368
+      ],
+      "producer_steps": [
+        15
+      ],
+      "readback_steps": [
+        200
+      ],
+      "route": 29935,
+      "token": 44459,
+      "trailer_overlap_bytes": 0
+    },
+    {
+      "cases": 48,
+      "cleanup_steps": [
+        95
+      ],
+      "dispatch_steps": [
+        20
+      ],
+      "failure": null,
+      "faults": [],
+      "length_words": 240,
+      "local_status": 0,
+      "mode": 2,
+      "prefix_steps": [
+        368
+      ],
+      "producer_steps": [
+        15
+      ],
+      "readback_steps": [
+        200
+      ],
+      "route": 29935,
+      "token": 44459,
+      "trailer_overlap_bytes": 16
+    },
+    {
+      "cases": 16,
+      "cleanup_steps": [
+        95
+      ],
+      "dispatch_steps": [
+        16
+      ],
+      "failure": "unc",
+      "faults": [
+        [
+          28291,
+          20486,
+          true,
+          "unmodeled-xdata"
+        ],
+        [
+          29623,
+          28696,
+          false,
+          "unmodeled-xdata"
+        ]
+      ],
+      "length_words": 0,
+      "local_status": 4,
+      "mode": 0,
+      "prefix_steps": [
+        368
+      ],
+      "producer_steps": [
+        12
+      ],
+      "readback_steps": [
+        0
+      ],
+      "route": 29935,
+      "token": 44441,
+      "trailer_overlap_bytes": 0
+    },
+    {
+      "cases": 16,
+      "cleanup_steps": [
+        95
+      ],
+      "dispatch_steps": [
+        16
+      ],
+      "failure": "timeout",
+      "faults": [
+        [
+          28315,
+          20484,
+          true,
+          "unmodeled-xdata"
+        ],
+        [
+          57017,
+          28680,
+          true,
+          "unmodeled-xdata"
+        ]
+      ],
+      "length_words": 0,
+      "local_status": 4,
+      "mode": 0,
+      "prefix_steps": [
+        368
+      ],
+      "producer_steps": [
+        12
+      ],
+      "readback_steps": [
+        0
+      ],
+      "route": 29935,
+      "token": 44441,
+      "trailer_overlap_bytes": 0
+    }
+  ]
+}

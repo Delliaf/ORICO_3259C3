@@ -63,3 +63,5 @@ E4B-TASKFILE: bounded original W1 packet-copy producer now drives virtual ATA vi
 E4B-READBACK: original W1 prefixes now process injected response bytes and produce descriptors after virtual ATA / original W2 IRQ. 288 bounded payload cases, strict copy bounds and no transfer on failed results, separate harness joins sessions. No autonomous firmware DMA or full S01–S18 acceptance. See [readback report](E4B_READBACK.md).
 
 E4B-QUEUE: original W1 command submission and circular-list helpers now execute; 192 successful local queue cleanups after explicit virtual ATA/original W2 return, 64 faulted queues retained, no fabricated success. Separate original W2 session and explicit response entry remain; no full host transmission or S01–S18 acceptance. See [queue report](E4B_QUEUE.md).
+
+E4B-COMPLETION: original W1 marker writers and completion discriminator now execute before local cleanup and response prefix. 288 successful local paths, 64 hypothetical failure callbacks checked with actual W2 trap/queue retained. 8272 stops at unknown 8F integrity write; no full host packet or S01–S18 acceptance. See [completion report](E4B_COMPLETION.md).

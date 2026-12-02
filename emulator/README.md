@@ -100,3 +100,7 @@ See [E4B readback](docs/E4B_READBACK.md). Original W1 response prefixes return s
 ### E4B original service queue
 
 See [E4B queue](docs/E4B_QUEUE.md). Original W1 circular-list helpers and service submission reach actual RET; original readback and queue cleanup reach common 8272 on explicit successful ATA/IRQ response. 284 list calls and 256 service scenarios. No physical completion token producer, autonomous DMA or host completion inferred. Rebuild ABI9.
+
+### E4B completion producers and response prefix
+
+See [E4B completion](docs/E4B_COMPLETION.md). Original W1 A7AA/A430 generate markers under explicit flag fixtures; original 73F4/76A6 choose response branch. 1879 producer/discriminator cases, 352 service chains incl. 64 hypothetical local error callbacks with real W2 trap retained. Original response 8272 reaches SFR8F strict integrity boundary; observed synthetic payload/trailer overlap. No physical invocation, CRC engine or host transfer. Rebuild ABI10.
