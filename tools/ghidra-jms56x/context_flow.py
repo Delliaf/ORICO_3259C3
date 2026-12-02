@@ -58,7 +58,7 @@ def main():
     with (o.out/"memory-contexts.tsv").open("w") as mf,(o.out/"call-contexts.tsv").open("w") as cf:
         m=csv.writer(mf,delimiter="\t",lineterminator="\n");c=csv.writer(cf,delimiter="\t",lineterminator="\n")
         m.writerow(["pc","dps_entry","bank_entry","pcode_index","operation","space","width","value","known_mask"])
-        c.writerow(["caller","target","dps_entry","bank_entry","A","PSW","DPS","selected_DPTR"]+["R"+str(i) for i in range(8)])
+        c.writerow(["caller","target","dps_entry","bank_entry","A","PSW","DPS","selected_DPTR"]+["R"+str(i) for i in range(8)]+["DPTR0","DPTR1"])
         for (pc,dps,bank),s in sorted(states.items()):
             ctx_at[pc].add((dps,bank))
             after,access,unknown=p.execute(ops[pc],s,spaces,code,True)
@@ -72,13 +72,15 @@ def main():
             for t,k in edges[pc]:
                 if k!="call":continue
                 ctx=p.context(s,regs,code) # BEFORE stack writes, not callee state
-                c.writerow([f"{pc:04X}",f"{t:04X}",dps,bank]+ctx[1:])
+                primary=p.fmt(p.read(s,regs["DPTR"],code),2)
+                secondary=p.fmt(p.read(s,regs["JM_DPTR1"],code),2)
+                c.writerow([f"{pc:04X}",f"{t:04X}",dps,bank]+ctx[1:]+[primary,secondary])
                 calls["contexts"]+=1
                 calls["known_selected_dptr_contexts"]+="/" not in ctx[4]
                 known=sum("/" not in v for v in ctx[5:])
                 calls["contexts_with_known_rn"]+=known>0
                 cs=call_sites.setdefault((pc,t),[])
-                cs.append((dps,bank,ctx,known))
+                cs.append((dps,bank,ctx,known,primary,secondary))
     groups=Counter()
     with (o.out/"memory-sites.tsv").open("w") as f:
         w=csv.writer(f,delimiter="\t",lineterminator="\n")
@@ -97,13 +99,19 @@ def main():
         if t in (0x59f7,0x5a10,0xab00,0xab1c):
             helpers["sites"]+=1
             helpers["sites_with_any_known_rn"]+=any(x[3]>0 for x in rows)
-            # Relevant input byte registers from Phase15; DPTR/ACC required for write.
+            # Phase15 5A10 reads the primary DPL/DPH as offset, not the
+            # selected pointer. Values are pre-call, not proof of callee state.
             required=(1,2,3) if t in (0x59f7,0x5a10) else (3,4,5,6,7)
-            def complete(row):
+            def args(row):
                 ctx=row[2]
-                return all("/" not in ctx[5+i] for i in required) and (t!=0x5a10 or all("/" not in ctx[i] for i in (1,4)))
+                return tuple(ctx[5+i] for i in required)+((row[4],ctx[1]) if t==0x5a10 else ())
+            def complete(row):return all("/" not in v for v in args(row))
             helpers["sites_with_any_complete_args"]+=any(map(complete,rows))
             helpers["sites_with_all_complete_args"]+=all(map(complete,rows))
+            dps0=[r for r in rows if r[0]==0]
+            helpers["sites_with_dps0_context"]+=bool(dps0)
+            helpers["sites_with_all_complete_args_dps0"]+=bool(dps0) and all(map(complete,dps0))
+            helpers["sites_with_same_complete_args_dps0"]+=bool(dps0) and all(map(complete,dps0)) and len({args(r) for r in dps0})==1
     summary={"instructions":len(ops),"instruction_contexts":len(states),"instructions_analyzed":len(ctx_at),
              "iterations":it,"known_invalid_selector_destinations_excluded":len(dropped),
              "raw_access_contexts":dict(accesses),"logical_memory_sites":dict(groups),"calls":dict(calls),"helpers":dict(helpers),
