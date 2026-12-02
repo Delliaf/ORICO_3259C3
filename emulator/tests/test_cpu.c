@@ -179,8 +179,34 @@ static void taskfile_latch(void) {
         assert(!fault.taskfile_write && memcmp(&before,&cpu,sizeof cpu)==0);count++;
     }
 }
+static void service_readback_latches(void) {
+    for(unsigned a=0xab;a<=0xbb;a+=0x10) {
+        for(unsigned v=0;v<256;v++) {
+            init(0xe5,a,0);put(a,v);trap(EMU_SFR);
+            assert(emu_step_mapped_readback(&cpu,&fault,EMU_FLAT,0,NULL,0,0,a)==EMU_OK);
+            assert(get(0xe0)==v);count++;
+            init(0xf5,a,0);put(a,v);w1_cpu before=cpu;
+            assert(emu_step_mapped_readback(&cpu,&fault,EMU_FLAT,0,NULL,0,0,a)==EMU_SFR);
+            assert(fault.address==a && fault.write && memcmp(&before,&cpu,sizeof cpu)==0);count++;
+            init(0x05,a,0);put(a,v);before=cpu;
+            assert(emu_step_mapped_readback(&cpu,&fault,EMU_FLAT,0,NULL,0,0,a)==EMU_SFR);
+            assert(memcmp(&before,&cpu,sizeof cpu)==0);count++;
+            init(0xe5,a^0x10,0);before=cpu;
+            assert(emu_step_mapped_readback(&cpu,&fault,EMU_FLAT,0,NULL,0,0,a)==EMU_SFR);
+            assert(memcmp(&before,&cpu,sizeof cpu)==0);count++;
+        }
+    }
+    for(unsigned a=0xfc;a<=0xff;a++)for(unsigned v=0;v<256;v++) {
+        init(0x75,a,v);trap(EMU_SFR);
+        assert(emu_step_mapped_readback(&cpu,&fault,EMU_FLAT,0,NULL,0,0,0xab)==EMU_OK);
+        assert(get(a)==v);count++;
+        init(0xe5,a,0);put(a,v);
+        assert(emu_step_mapped_readback(&cpu,&fault,EMU_FLAT,0,NULL,0,0,0xbb)==EMU_OK);
+        assert(get(0xe0)==v);count++;
+    }
+}
 int main(void) {
-    all_opcodes();arithmetic();mul_div();decimal();compare_loop();control_stack();memory_bits();bus_and_faults();mapped_code();ie_latch();taskfile_latch();
-    printf("PASS: 11 groups, %u step/trap checks; 256 opcode classifications, exhaustive arithmetic, synthetic only\n",count);
+    all_opcodes();arithmetic();mul_div();decimal();compare_loop();control_stack();memory_bits();bus_and_faults();mapped_code();ie_latch();taskfile_latch();service_readback_latches();
+    printf("PASS: 12 groups, %u step/trap checks; 256 opcode classifications, exhaustive arithmetic, synthetic only\n",count);
     return 0;
 }

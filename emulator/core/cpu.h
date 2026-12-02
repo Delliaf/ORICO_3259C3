@@ -30,4 +30,8 @@ enum emu_reason emu_step_mapped_ie(w1_cpu *s,struct emu_fault *fault,enum emu_pr
 /* Explicit experimental write-only taskfile opcode latch, AA or BA (0 disables). */
 enum emu_reason emu_step_mapped_io(w1_cpu *s,struct emu_fault *fault,enum emu_profile profile,
                                 unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch);
+/* Experimental service readback: AB/BB read-only; FC..FF ordinary pointer latches.
+ * Zero retains the strict legacy profile. No automatic transfer or SFR side effect. */
+enum emu_reason emu_step_mapped_readback(w1_cpu *s,struct emu_fault *fault,enum emu_profile profile,
+                                unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback);
 #endif
