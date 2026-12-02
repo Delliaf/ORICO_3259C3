@@ -1,0 +1,160 @@
+"""Explicit synthetic DMA scatter/gather adapter over the command scheduler.
+
+Host memory is a bounded private byte buffer, NOT controller XDATA or a
+physical PCI/SATA address space. Outbound data is captured at submission;
+inbound data is copied before completion is delivered via take(). Descriptor
+ranges remain exclusively reserved until take(), including failed commands.
+This does not model real DMA timing, PRD encoding or cache coherence.
+"""
+from dataclasses import dataclass, replace
+from .ata import (Request,READ,READ_DMA,READ_EXT,READ_DMA_EXT,WRITE,WRITE_DMA,
+    WRITE_EXT,WRITE_DMA_EXT,WRITE_DMA_FUA_EXT,IDENTIFY,DSM,SMART,no_link)
+from .scheduler import Scheduler,QueueRejected,READ_FPDMA,WRITE_FPDMA,bounded
+from .media import SECTOR,MAX_TRANSFER
+
+INBOUND=(READ,READ_DMA,READ_EXT,READ_DMA_EXT,READ_FPDMA,IDENTIFY)
+OUTBOUND=(WRITE,WRITE_DMA,WRITE_EXT,WRITE_DMA_EXT,WRITE_DMA_FUA_EXT,WRITE_FPDMA,DSM)
+MAX_MEMORY=MAX_TRANSFER*SECTOR
+MAX_DESCRIPTORS=256
+
+@dataclass(frozen=True)
+class Span:
+    address:int
+    length:int
+    def __post_init__(self):
+        bounded(self.address,0,MAX_MEMORY-1,'DMA address')
+        bounded(self.length,1,MAX_MEMORY-self.address,'DMA length')
+
+@dataclass(frozen=True)
+class Transfer:
+    serial:int
+    port:int
+    tag:int
+    spans:tuple
+    inbound:bool
+
+def overlaps(a,b):
+    return a.address<b.address+b.length and b.address<a.address+a.length
+
+class DmaAdapter:
+    """Exclusive scheduler adapter; do not submit/take through scheduler directly."""
+    def __init__(self,scheduler,*,memory_size=1<<20):
+        if not isinstance(scheduler,Scheduler):
+            raise TypeError('Scheduler required')
+        if scheduler._pending or scheduler._completed:
+            raise ValueError('DMA adapter requires an empty scheduler')
+        self.scheduler=scheduler
+        self._memory=bytearray(bounded(memory_size,1,MAX_MEMORY,'memory size'))
+        self._transfers={}
+
+    @property
+    def memory_size(self):
+        return len(self._memory)
+
+    def _span(self,address,length):
+        span=Span(address,length)
+        if span.address+span.length>self.memory_size:
+            raise ValueError('DMA span outside host buffer')
+        return span
+
+    def _reserved(self,span):
+        return any(overlaps(span,s) for t in self._transfers.values() for s in t.spans)
+
+    def read_memory(self,address,length):
+        s=self._span(address,length)
+        return bytes(self._memory[s.address:s.address+s.length])
+
+    def write_memory(self,address,data):
+        if type(data) is not bytes:
+            raise ValueError('immutable bytes required')
+        s=self._span(address,len(data))
+        if self._reserved(s):
+            raise QueueRejected('dma-buffer-busy')
+        self._memory[s.address:s.address+s.length]=data
+
+    def _shape(self,request):
+        op=request.opcode
+        if op==SMART and request.feature==0xd0:
+            return True,SECTOR
+        if op==IDENTIFY:
+            return True,SECTOR
+        if op==DSM:
+            if request.count!=1:
+                raise ValueError('only one DSM descriptor block supported')
+            return False,SECTOR
+        if op not in (*INBOUND,*OUTBOUND):
+            raise ValueError('unsupported DMA command')
+        small=op in (READ,READ_DMA,WRITE,WRITE_DMA)
+        if small and request.count>255:
+            raise ValueError('invalid 28-bit sector count')
+        count=request.count or (256 if small else 65536)
+        return op in INBOUND,count*SECTOR
+
+    def submit(self,port,tag,request,spans=(),**timing):
+        if not isinstance(request,Request) or request.data:
+            raise ValueError('DMA request payload must come only from host memory')
+        if type(spans) is not tuple or len(spans)>MAX_DESCRIPTORS:
+            raise ValueError('bounded immutable descriptor tuple required')
+        if not spans:
+            # Non-data operations can pass the same command barrier.
+            if request.opcode in (*INBOUND,*OUTBOUND) or (request.opcode==SMART and request.feature==0xd0):
+                raise ValueError('DMA descriptors required')
+            return self.scheduler.submit(port,tag,request,**timing)
+        inbound,length=self._shape(request)
+        checked=[]
+        for s in spans:
+            if not isinstance(s,Span):
+                raise ValueError('invalid DMA descriptor')
+            self._span(s.address,s.length)
+            if any(overlaps(s,other) for other in checked) or self._reserved(s):
+                raise QueueRejected('dma-buffer-busy')
+            checked.append(s)
+        if sum(s.length for s in checked)!=length:
+            raise ValueError('DMA transfer length mismatch')
+        if not inbound:
+            data=b''.join(self.read_memory(s.address,s.length) for s in checked)
+            request=replace(request,data=data)
+        serial=self.scheduler.submit(port,tag,request,**timing)
+        self._transfers[(port,tag)]=Transfer(serial,port,tag,tuple(checked),inbound)
+        return serial
+
+    def take(self,port,tag,serial):
+        c=self.scheduler.take(port,tag,serial)
+        t=self._transfers.pop((port,tag),None)
+        if t is None:
+            return c
+        if t.serial!=serial:
+            raise RuntimeError('DMA ownership invariant broken')
+        if t.inbound and c.result.ok:
+            if len(c.result.data)!=sum(s.length for s in t.spans):
+                return replace(c,result=no_link('dma-transfer-length'))
+            offset=0
+            for s in t.spans:
+                self._memory[s.address:s.address+s.length]=c.result.data[offset:offset+s.length]
+                offset+=s.length
+            return replace(c,result=replace(c.result,data=b''))
+        return c
+
+    def advance(self,ticks=1):
+        return self.scheduler.advance(ticks)
+
+    def abort(self,port,tag,serial):
+        self.scheduler.abort(port,tag,serial)
+
+    def reset_port(self,port):
+        self.scheduler.reset_port(port)
+
+    def reset_all(self):
+        self.scheduler.reset_all()
+
+    def disconnect(self,port,*,power_loss=False):
+        self.scheduler.disconnect(port,power_loss=power_loss)
+
+    def reconnect(self,port,*,power_on=False):
+        self.scheduler.reconnect(port,power_on=power_on)
+
+    def suspend(self,port):
+        self.scheduler.suspend(port)
+
+    def resume(self,port):
+        self.scheduler.resume(port)
