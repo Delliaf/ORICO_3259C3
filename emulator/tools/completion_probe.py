@@ -69,8 +69,10 @@ def producer_matrix(code,reference):
                 counts[kind]+=1;counts['instructions']+=n;counts['dispatch_steps']+=m
     return counts
 
-def lifecycle(code,w2,route,base,nodes,port,op,mode,failure,length_words=240,*,finish_integrity=False):
+def lifecycle(code,w2,route,base,nodes,port,op,mode,failure,length_words=240,*,finish_integrity=False,from_request=False):
     copy,response,node,scratch,off,pending,_=route
+    if from_request and (base!=0xd400 or not finish_integrity):
+        raise ValueError("bounded D400 request only")
     completion=F7_COMPLETION if copy==F7 else FD_COMPLETION
     regions=[Region(base,base+511,'service packet'),
              Region(response.status,response.fields+8,'taskfile response candidate'),
@@ -79,7 +81,15 @@ def lifecycle(code,w2,route,base,nodes,port,op,mode,failure,length_words=240,*,f
              Region(0xe788,0xe791,'event trailer fixture',write_mask=0),
              Region(0xe79a,0xe79b,'tag fixture',write_mask=0)]
     if finish_integrity:
-        regions.extend((Region(0xe787,0xe787,'response active fixture'),Region(0xe798,0xe799,'response pending fixtures'),Region(0xe79d,0xe79d,'response state fixture',reset=1,write_mask=0)))
+        regions.extend((Region(0xe787,0xe787,'response active fixture'),Region(0xe798,0xe799,'response pending fixtures'),Region(0xe79d,0xe79d,'response state fixture',reset=1,write_mask=255 if from_request else 0)))
+    if from_request:
+        regions.extend((Region(0xe8d4,0xe8d7,'configuration fixture',write_mask=0),
+                        Region(0xfcf7,0xfcf7,'gate trigger'),
+                        Region(0xfcf8,0xfcf8,'gate status',write_mask=0),
+                        Region(0xfcfc,0xfcfc,'gate status',write_mask=0),
+                        Region(0xfd1b,0xfd1b,'entry gate',write_mask=0),
+                        Region(0xfd11,0xfd11,'entry gate',reset=1,write_mask=0),
+                        Region(0xf75b,0xf75b,'entry gate',reset=1,write_mask=0)))
     regions.extend(Region(a,a,'service scratch candidate') for a in scratch)
     regions.extend(Region(a,a,'completion candidate input',write_mask=0) for a in completion.registers)
     if copy==F7:regions.append(Region(0xf704,0xf705,'failure compare candidate',write_mask=0))
@@ -88,11 +98,32 @@ def lifecycle(code,w2,route,base,nodes,port,op,mode,failure,length_words=240,*,f
     p=bytearray(512);p[:32]=packet(op,0xc24f00 if op==SMART else HIGH if op==READ_DMA_EXT else 0,feature=0xd0 if op==SMART else 0)
     p[12]=port+1;p[13]=mode;p[14]=16;p[15]=length_words;p[11]=0xa5
     p[508:]=b'\x11\x22\x33\x44'
+    if from_request:
+        from emulator.storage.integrity import host_crc_candidate
+        p[9]=3 if copy==F7 else 2;p[10]=3
+        p[508:]=host_crc_candidate(bytes(p[:508]))
     bus.inject(tuple((base+i,v) for i,v in enumerate(p))+tuple((0xe788+i,i*17) for i in range(10))+((0xe79a,0x5a),(0xe79b,0xa5)))
     if copy==F7:bus.inject(((0xf704,1),(0xf705,p[12])))
-    with init_cpu(code,bus,nodes,ie_map=(),service_queue=True,service_dispatch=True,taskfile_latch=copy.sfr,service_readback=response.final_sfr,service_integrity=finish_integrity) as cpu:
+    with init_cpu(code,bus,nodes,ie_map=(),service_queue=True,service_dispatch=True,taskfile_latch=copy.sfr,service_readback=response.final_sfr,service_integrity=finish_integrity,service_gate=from_request,service_deferred=from_request) as cpu:
         s=cpu.snapshot();regs=bytearray(s.sfr);regs[0x16]=1;regs[0x1a]=2;regs[0x1b]=3
-        cpu.restore(replace(s,sfr=bytes(regs)));enter(cpu,copy.entry,packet=base)
+        if from_request:
+            from emulator.storage.request_gate import gate,ENTRY,CONFIG
+            ram=bytearray(s.iram);ram[0x18:0x1a]=CONFIG.to_bytes(2,'big')
+            regs[0x7e]=1;regs[0x39]=1
+            cpu.restore(replace(s,sfr=bytes(regs),iram=bytes(ram)));enter(cpu,ENTRY)
+            g=gate(cpu,require_host_crc=True);assert g['kind']=='accepted'
+            entry=0xa51c if copy==F7 else 0xa340
+            deferred=0x6f4b if copy==F7 else 0x74dc
+            enter(cpu,0x99a2,packet=base)
+            for want in (entry,deferred):
+                rr=cpu.run(512,breakpoints=(RETURN,))
+                assert rr['stop']=='breakpoint' and cpu.state()['iram'][0x14:0x16]==want.to_bytes(2,'big'),rr
+                enter(cpu,want)
+            rr=cpu.run(512,breakpoints=(copy.entry,RETURN))
+            assert rr['stop']=='breakpoint' and cpu.pc==copy.entry,rr
+            assert bus.values[0xe787]==1 and bus.values[0xe799]==1
+        else:
+            cpu.restore(replace(s,sfr=bytes(regs)));enter(cpu,copy.entry,packet=base)
         t=capture(cpu,copy,base);r=cpu.run(512,breakpoints=(RETURN,))
         assert r['stop']=='breakpoint' and ring(cpu,POOL)==nodes[:1]+(node,)+nodes[1:]
         assert token(cpu,completion)==pending
@@ -116,6 +147,11 @@ def lifecycle(code,w2,route,base,nodes,port,op,mode,failure,length_words=240,*,f
                 result=next(c.result for c in e.scheduler.completions() if c.serial==serial)
                 assert not result.ok and reports[-1]['reason']=='unmodeled-xdata'
                 assert serial not in e.retired and cpu.snapshot()==issued
+                if from_request:
+                    assert bus.values[0xe799]==1 and bus.values[0xe787]==1
+                    return {'route':copy.entry,'base':base,'port':port,'opcode':op,
+                            'failure':failure,'actual_queue_retained':True,'w2_fault':reports[-1],
+                            'local_status':bus.values[base+11],'response_generated':False}
                 # Explicit alternate W1 callback, not a bypass of the W2 trap.
                 w2_before=e.snapshot()
             else:
@@ -154,6 +190,8 @@ def lifecycle(code,w2,route,base,nodes,port,op,mode,failure,length_words=240,*,f
                 else:
                     fr=response_prefix(cpu,base)
                 assert bus.values[base+11]==(4 if failure else 0)
+                if from_request:
+                    assert bus.values[0xe799]==0 and bus.values[0xe787]==0
                 if finish_integrity:
                     from emulator.storage.integrity import host_crc_candidate
                     assert bytes(bus.values[base+i] for i in range(508,512))==host_crc_candidate(bytes(bus.values[base+i] for i in range(508)))

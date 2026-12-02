@@ -50,4 +50,8 @@ enum emu_reason emu_step_mapped_integrity(w1_cpu *s,struct emu_fault *fault,enum
  * No physical integrity engine or automatic accept is modeled. */
 enum emu_reason emu_step_mapped_gate(w1_cpu *s,struct emu_fault *fault,enum emu_profile profile,
                                 unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback,unsigned service_queue,unsigned service_dispatch,unsigned service_integrity,unsigned service_gate);
+/* Explicit deferred service fixtures: B9 read-only, F5=04/0F writes.
+ * No interrupt generation or physical readiness inferred. */
+enum emu_reason emu_step_mapped_deferred(w1_cpu *s,struct emu_fault *fault,enum emu_profile profile,
+                                unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback,unsigned service_queue,unsigned service_dispatch,unsigned service_integrity,unsigned service_gate,unsigned service_deferred);
 #endif

@@ -1,7 +1,7 @@
 #include "cpu.h"
 #include <string.h>
 
-struct step { w1_cpu s; struct emu_fault f; enum emu_profile profile; const uint8_t *map; unsigned ie_enabled, taskfile_latch, service_readback, service_queue, service_dispatch, service_integrity, service_gate; };
+struct step { w1_cpu s; struct emu_fault f; enum emu_profile profile; const uint8_t *map; unsigned ie_enabled, taskfile_latch, service_readback, service_queue, service_dispatch, service_integrity, service_gate, service_deferred; };
 static void fail(struct step *t, enum emu_reason r, enum emu_space space, unsigned addr, unsigned write) {
     if (!t->f.reason) { t->f.reason=r; t->f.space=space; t->f.address=(uint16_t)addr; t->f.write=(uint8_t)write; }
 }
@@ -21,6 +21,7 @@ static unsigned core_direct(const struct step *t,unsigned a) {
     return (t->service_dispatch && (a==0x96 || a==0x9a || a==0x9b)) || (t->service_queue && (a==0xc4 || a==0xc5)) || (t->service_readback && a>=0xfc && a<=0xff) || (t->ie_enabled && a==0xa8) || (t->profile!=EMU_FLAT && a>=0x84 && a<=0x86) || (page_sfr(t->profile)!=0 && a==page_sfr(t->profile)) || a<128 || a==0x81 || a==0x82 || a==0x83 || a==0xd0 || a==0xe0 || a==0xf0;
 }
 static uint8_t rd(struct step *t,unsigned a) {
+    if (t->service_deferred && a==0xb9) return direct_get(&t->s,a);
     if (t->service_integrity && a==0xfb) return direct_get(&t->s,a);
     if (t->service_queue && (a==0x96 || a==0x9a || a==0x9b)) return direct_get(&t->s,a);
     if (t->service_readback && a==t->service_readback) return direct_get(&t->s,a);
@@ -29,6 +30,9 @@ static uint8_t rd(struct step *t,unsigned a) {
     return direct_get(&t->s,a);
 }
 static void wr(struct step *t,unsigned a,uint8_t v) {
+    if (t->service_deferred && ((a==0xf5 && (v==4 || v==15)) || (a==0xbb && v==0x50))) {
+        direct_put(&t->s,a,v);return;
+    }
     if (t->service_gate && (a==0xf2 || a==0xf3 || (a==0x8f && v==3))) {
         direct_put(&t->s,a,v);return;
     }
@@ -75,9 +79,9 @@ void emu_init(w1_cpu *s,const uint8_t *bytes,size_t size) {
     if (!s) return;
     memset(s,0,sizeof *s); s->code=bytes; s->code_size=size; direct_put(s,0x81,7);
 }
-enum emu_reason emu_step_mapped_gate(w1_cpu *s,struct emu_fault *out,enum emu_profile profile,unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback,unsigned service_queue,unsigned service_dispatch,unsigned service_integrity,unsigned service_gate) {
+enum emu_reason emu_step_mapped_deferred(w1_cpu *s,struct emu_fault *out,enum emu_profile profile,unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback,unsigned service_queue,unsigned service_dispatch,unsigned service_integrity,unsigned service_gate,unsigned service_deferred) {
     if (!s || !out || (profile<EMU_FLAT || profile>EMU_PAGE_96_HYPOTHESIS)) return EMU_BAD_ARGUMENT;
-    struct step t={0}; t.s=*s; t.f.pc=s->pc; t.profile=profile; t.map=map; t.ie_enabled=ie_enabled; t.taskfile_latch=taskfile_latch==0xaa||taskfile_latch==0xba?taskfile_latch:0; t.service_readback=service_readback==0xab||service_readback==0xbb?service_readback:0; t.service_queue=!!service_queue; t.service_dispatch=t.service_queue && !!service_dispatch; t.service_integrity=t.service_readback && profile==EMU_FLAT && !!service_integrity; t.service_gate=t.service_integrity && !!service_gate;
+    struct step t={0}; t.s=*s; t.f.pc=s->pc; t.profile=profile; t.map=map; t.ie_enabled=ie_enabled; t.taskfile_latch=taskfile_latch==0xaa||taskfile_latch==0xba?taskfile_latch:0; t.service_readback=service_readback==0xab||service_readback==0xbb?service_readback:0; t.service_queue=!!service_queue; t.service_dispatch=t.service_queue && !!service_dispatch; t.service_integrity=t.service_readback && profile==EMU_FLAT && !!service_integrity; t.service_gate=t.service_integrity && !!service_gate; t.service_deferred=t.service_gate && t.service_dispatch && !!service_deferred;
     if (profile!=EMU_FLAT && direct_get(s,0x86)>1) { fail(&t,EMU_SFR,EMU_SFR_SPACE,0x86,0); goto done; }
     unsigned op=next(&t), lo=op&15, hi=op>>4;
     if (t.f.reason) goto done;
@@ -207,6 +211,10 @@ enum emu_reason emu_step_mapped_gate(w1_cpu *s,struct emu_fault *out,enum emu_pr
 done:
     if (t.f.reason) { t.f.taskfile_write=0; t.f.taskfile_value=0; }
     *out=t.f; return t.f.reason;
+}
+
+enum emu_reason emu_step_mapped_gate(w1_cpu *s,struct emu_fault *out,enum emu_profile profile,unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback,unsigned service_queue,unsigned service_dispatch,unsigned service_integrity,unsigned service_gate) {
+    return emu_step_mapped_deferred(s,out,profile,irq_active,map,ie_enabled,taskfile_latch,service_readback,service_queue,service_dispatch,service_integrity,service_gate,0);
 }
 
 enum emu_reason emu_step_mapped_integrity(w1_cpu *s,struct emu_fault *out,enum emu_profile profile,unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback,unsigned service_queue,unsigned service_dispatch,unsigned service_integrity) {
