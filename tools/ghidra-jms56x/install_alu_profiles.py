@@ -54,16 +54,16 @@ def generate(base,window):
             body=f"jm_{'sub' if op=='SUBB' else 'add'}({arg},{'0:1' if op=='ADD' else '$(CY)'});"
             s=install.replace_instruction(s,f":{op} Areg,{arg}",body)
     s=install.replace_instruction(s,":DA Areg","""wide:2 = zext(ACC); c:1 = $(CY);
-        if ((ACC & 15) <= 9 && $(AC)==0) goto <high>;
+        if ((ACC & 15) <= 9 && $(AC)==0) goto <jm_da_high>;
         wide = wide + 6;
-        <high> if (wide <= 255) goto <lowbyte>;
+        <jm_da_high> if (wide <= 255) goto <jm_da_low>;
         c = 1;
-        <lowbyte> wide = wide & 255;
+        <jm_da_low> wide = wide & 255;
         if ((wide & 0xf0) <= 0x90 && c==0) goto <done>;
         wide = wide + 0x60;
-        <done> if (wide <= 255) goto <finish>;
+        <done> if (wide <= 255) goto <jm_da_finish>;
         c = 1;
-        <finish> ACC = wide:1; $(CY)=c; jm_parity();""")
+        <jm_da_finish> ACC = wide:1; $(CY)=c; jm_parity();""")
     s=install.replace_instruction(s,":DIV ABreg","""if (B != 0) goto <valid>;
         jms_divzero(); goto inst_next;
         <valid> old:1 = ACC; ACC = old / B; B = old % B;
