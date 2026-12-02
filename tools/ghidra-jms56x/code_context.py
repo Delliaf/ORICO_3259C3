@@ -10,6 +10,7 @@ from pathlib import Path
 import subprocess
 import sys
 from import_spi import parser, BASELINE, PIN
+from page_hypothesis import valid_sfr
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
@@ -65,11 +66,17 @@ def main():
     a.add_argument("--code-limit",type=lambda s:int(s,0))
     a.add_argument("--rom-spec",type=Path,help="local JSON list of explicitly declared intervals")
     a.add_argument("--profile",choices=["standard","jms56x-w2"],default="standard")
+    a.add_argument("--page-sfr",type=lambda s:int(s,0),help="explicit previously installed page hypothesis")
+    a.add_argument("--ack-page-hypothesis",action="store_true")
     a.add_argument("--expected-sha256",default=BASELINE)
     a.add_argument("--prepare-only",action="store_true")
     o=a.parse_args()
     if o.profile=="jms56x-w2" and o.window!=2:
         a.error("candidate W2 language is restricted to Window 2")
+    if o.page_sfr is not None and (o.profile!="jms56x-w2" or o.window!=2 or not valid_sfr(o.page_sfr) or not o.ack_page_hypothesis):
+        a.error("page hypothesis requires W2 profile, valid non-aliased SFR and explicit acknowledgment")
+    if o.ack_page_hypothesis and o.page_sfr is None:
+        a.error("acknowledgment requires --page-sfr")
     os.umask(0o077)
     spi=parser(o.emulator_root.resolve())
     image=spi.parse(spi.read_source(o.spi),o.expected_sha256)
@@ -78,8 +85,10 @@ def main():
     spec=json.loads(o.rom_spec.read_text()) if o.rom_spec else []
     items=build_segments(code,o.code_base,limit,spec,o.rom_spec.resolve().parent if o.rom_spec else Path.cwd())
     lang="8051:BE:16:JMS56x-W2-experimental" if o.profile=="jms56x-w2" else "8051:BE:16:default"
+    if o.page_sfr is not None:
+        lang=f"8051:BE:16:JMS56x-W2-page{o.page_sfr:02X}-hypothesis"
     manifest={"schema":1,"spi_sha256":image.digest,"parser_pin":PIN,"bank":o.bank,"window":o.window,
-              "profile":lang,"physical_mapping_verified":False,"state":"prepared",
+              "profile":lang,"page_sfr_hypothesis":o.page_sfr,"physical_mapping_verified":False,"state":"prepared",
               "segments":[m for m,_ in items]}
     identity={k:v for k,v in manifest.items() if k!="state"}
     manifest["context_sha256"]=sha(json.dumps(identity,sort_keys=True,separators=(",",":")).encode())
