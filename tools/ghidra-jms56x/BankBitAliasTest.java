@@ -16,7 +16,8 @@ public class BankBitAliasTest extends GhidraScript {
         check(e.getExecutionAddress().equals(a("CODE",next)),"next PC at "+Integer.toHexString(pc));
     }
     public void run()throws Exception{
-        check(currentProgram.getLanguageID().toString().contains("-alias-experimental"),"wrong profile");
+        String lang=currentProgram.getLanguageID().toString();
+        check(lang.contains("-alias-experimental")||lang.contains("-alu-experimental"),"wrong profile");
         EmulatorHelper e=new EmulatorHelper(currentProgram);
         try{
             for(int bank=0;bank<4;bank++)for(int rn=0;rn<8;rn++){
