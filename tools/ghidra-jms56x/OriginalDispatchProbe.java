@@ -13,11 +13,7 @@ public class OriginalDispatchProbe extends GhidraScript {
     int n(String s){return Integer.parseInt(s);}
     void check(boolean yes,String why)throws Exception{if(!yes)throw new Exception(why);checks++;}
     int reg(EmulatorHelper e,String s){return e.readRegister(s).intValue();}
-    boolean banked(){return currentProgram.getLanguageID().toString().contains("-alu-experimental");}
-    void set(EmulatorHelper e,String s,int x){
-        if(banked()&&s.matches("R[0-7]"))e.writeMemory(a("INTMEM",(reg(e,"PSW")&0x18)+(s.charAt(1)-'0')),new byte[]{(byte)x});
-        else e.writeRegister(s,x);
-    }
+    void set(EmulatorHelper e,String s,int x){e.writeRegister(s,x);}
     void reset(EmulatorHelper e,int pc,int dp,int key){
         set(e,"SP",0xa0);set(e,"PSW",0);set(e,"DPTR",dp);set(e,"JM_DPSEL",0);set(e,"JM_DPTR1",0);
         set(e,"ACC",key&255);set(e,"B",key>>8);
@@ -44,7 +40,7 @@ public class OriginalDispatchProbe extends GhidraScript {
         check(e.getExecutionAddress().equals(a("CODE",pc+3)),"SP next PC");
         int sp=reg(e,"SP"), direct=e.readMemoryByte(a("SFR",0x81))&255;
         println(String.format("ORIGINAL_SP_PROBE pc=%04X expected=%02X register=%02X backing=%02X match=%s",pc,expected,sp,direct,sp==expected));
-        if(banked()||currentProgram.getLanguageID().toString().contains("-SP-experimental")) check(sp==expected,"fixed SP alias mismatch");
+        if(currentProgram.getLanguageID().toString().contains("-SP-experimental")) check(sp==expected,"fixed SP alias mismatch");
     }
     public void run()throws Exception{
         String[] args=getScriptArgs();
@@ -54,7 +50,7 @@ public class OriginalDispatchProbe extends GhidraScript {
             try{stackProbe(e,Integer.decode(args[3]),Integer.decode(args[4]));}finally{e.dispose();}
             println("ORIGINAL_W1_PROBE_PASS checks="+checks+" steps="+steps);return;
         }
-        check(Set.of("8051:BE:16:JMS56x-W2-experimental","8051:BE:16:JMS56x-W2-SP-experimental","8051:BE:16:JMS56x-W2-alu-experimental").contains(currentProgram.getLanguageID().toString()),"strict W2 profile required");
+        check(Set.of("8051:BE:16:JMS56x-W2-experimental","8051:BE:16:JMS56x-W2-SP-experimental").contains(currentProgram.getLanguageID().toString()),"strict W2 profile required");
         List<String> rows=Files.readAllLines(Path.of(args[1]));
         String[] h=rows.get(0).split("\t");check(h[0].equals("H"),"missing identity");hash(h[1],n(h[2]));
         EmulatorHelper e=new EmulatorHelper(currentProgram);
