@@ -1,0 +1,32 @@
+space,bank,address_or_range,neutral_role,grade,evidence,limits
+SFR,both,81,stack_pointer,A,phase6 boot_ranges.csv; phase3 stack tests,architectural role in model; timing not verified
+SFR,both,82-83,data_pointer_low_high,A,phase13 decoded operations; phase14 pointer tests,logical DPTR; mapping conditional
+SFR,both,D0,processor_status_word,A,8051 standard instruction model and original register-bank accesses,physical extensions unknown
+SFR,both,E0,accumulator,A,phase13 instruction decode,architectural role
+SFR,both,F0,B_arithmetic_register,A,phase13 MUL and DIV instructions,architectural role
+SFR,both,A8,interrupt_enable_candidate,B,phase3 callback masking; phase6 IRQ dispatch,EA program behavior verified; actual interrupt controller not modeled
+SFR,both,98-99,serial_control_data_candidate,B,phase13 UART tests with synthetic ready bit,physical UART timing unknown
+SFR,both,96,indexed_context_selector,B,phase3 IRQ; phase5 F787; phase10 event context,not physical LUN or pin proof
+SFR,both,97,secondary_context_selector,B,phase3 pwr host/device labels; phase10 events,not rail enable proof
+SFR,both,E6,context_configuration_selector,B,phase5 completion and phase14 A009,source and hardware meaning unknown
+SFR,both,A6,context_mask_candidate,B,phase11 A189/9CBF; phase13 AD5D,not proven 1 shifted by port
+XDATA,both,FC02,software_mode_selector,A,phase11 mode table and reset initialization,not physical SPI bank selection
+XDATA,both,FC3C,mode_associated_control,C,phase10/11 writes 60; phase2 default writes 80,hardware reset semantics unknown
+XDATA,both,FC3D,mode_associated_control,C,phase2 reset and mode2 writes,hardware semantics unknown
+XDATA,both,F0F4/F1F4/F2F4/F3F4,host_device_mode_candidate,B,phase2 and phase3 reset writes and vendor labels,do not equate to HDD rail control
+XDATA,both,FB03/FB08/FB09,GPIO_mux_selection_candidate,B,phase4 GPIO check and different bank initialization,physical pad numbers unknown
+XDATA,both,FA06/FA13,pad_config_candidate,B,phase4 save clear restore,physical function unknown
+XDATA,both,FAA6/FAB3,GPIO_sample_candidate,B,phase4 GPIO-3/8 label,polarity unknown
+XDATA,both,FBFF,GMUX_BOND_status_candidate,B,phase4 bonding diagnostic,do not bypass check
+XDATA,both,FCD0-FCD4,saved_pad_values,A,phase5 save and restore; phase13 b1; phase14 C tests,only selected configuration bytes
+XDATA,0,EC86/EC87/ECA4/ECA5/EC88/EC89,LED_pad_lookup_candidate,B,phase4 LED paths; phase5 9F72; phase14 A009,physical GPIO mapping unknown
+XDATA,0,FA0D,conditional_pad_state,A,phase5 A480; phase14 ordered trace,physical pad role unknown
+XDATA,0,F19F,conditional_pad_gate_and_ack,A,phase5 A480; phase14 ordered trace,producer unknown
+XDATA,0,F211/F311,conditional_pad_inputs,A,phase5 A480; phase14 ordered trace,hardware status meaning unknown
+XDATA,1,F787,index_for_pad_address,A,phase5 completion; phase14 14C3,allowed hardware index range unknown
+XDATA,0,FCD8,software_context_mask,A,phase11 A189/9CBF; phase14 C test,not universal bank1 role; reset retention unknown
+XDATA,1,FCD8,mode_dependent_storage,A,phase11 0369 and reset path,not universal context mask
+XDATA,both,FD4C-FD4F,event_related_write_group,B,phase10 CF FF FF FF writes,not proven alias of W2 634C-634F
+XDATA,both,FDF3,link_generation_candidate,B,phase10 generation diagnostic and branches,not physical SATA generation proof
+XDATA,both,FD45/FD08/FD09,link_parameter_candidates,B,phase10 generation fragment,exact physical semantics unknown
+XDATA,0,E78A/E791,software_event_flags,A,phase13 AD5D/AD75; phase14 C test,hardware producer unknown
