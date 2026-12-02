@@ -27,3 +27,7 @@ See REPORT_DIAG6A.md, diag6a.py, RESULTS_DIAG6A.json. All five normal W2 configu
 ## DIAG.6b — original W2 register-read service confirmed
 
 See REPORT_DIAG6B.md, diag6b.py, RESULTS_DIAG6B.json. Actual W2 48EA/5A93 dispatch DF ->49E4->0C69, state0 FD continuation then state1 read branch 0CE9..0D4A via AB00, address/length fields align with host JM_GetRegister; 7437 original-fragment scenarios PASS twice. XDATA response staging and transfer length proven, actual USB ingress/egress, safe MMIO reads and full scheduling not proven. No direct UART history or SBUF read. Low length zero copies 256 and high length is separately retained, do not assume safe generic reads. Continue firmware-only transport path and curated safe state evidence; no live commands, firmware modifications or other directories.
+
+## DIAG.6c — W2 response transport setup
+
+See REPORT_DIAG6C.md, diag6c.py, RESULTS_DIAG6C.json. 1970 scenarios PASS twice including two expected nonprogress cases. Actual IRAM41=4 dispatch 7FFD/9537 to 8069/958D ->808A -> continuation9B39. Integrated explicit stages 0D17 read -> response setup ->9B39 write pointer3A00/length and mode-dependent transport registers. CFDA busy guard tested; 7026 bit0 poll has no local timeout, synthetic clearance only. Continuation A58D; actual egress/status/ingress, scheduling, safe read map and UART forwarding remain unproven. No hardware commands, patch, independent E4/Ghidra replay or other directory changes.
