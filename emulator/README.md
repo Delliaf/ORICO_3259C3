@@ -108,3 +108,7 @@ See [E4B completion](docs/E4B_COMPLETION.md). Original W1 A7AA/A430 generate mar
 ### E4B response integrity (recovery checkpoint)
 
 See [E4B integrity](docs/E4B_INTEGRITY.md). ABI11 explicit 8F=10/FB stream fixture and separately opt-in host CRC hypothesis; original finalizer executes to RET. Pre-loss 4608 original cases plus replay, 103/103 Python, 590948 C checks and ASan/UBSan PASS. Disposable lab lost before export; restored source requires rerun, not certified. No physical CRC or host delivery. Rebuild ABI11.
+
+### E4B nested finalizer and dispatch
+
+See [E4B finalizer](docs/E4B_FINALIZER.md). ABI11 recovery revalidated: 103/103 Python,590948 C,4608 original finalizer cases and matching packet digest. New original nested return frames verified in 96 service chains, plus 25 bounded 99A2 cases; no physical CRC or host delivery.

@@ -67,3 +67,5 @@ E4B-QUEUE: original W1 command submission and circular-list helpers now execute;
 E4B-COMPLETION: original W1 marker writers and completion discriminator now execute before local cleanup and response prefix. 288 successful local paths, 64 hypothetical failure callbacks checked with actual W2 trap/queue retained. 8272 stops at unknown 8F integrity write; no full host packet or S01–S18 acceptance. See [completion report](E4B_COMPLETION.md).
 
 E4B-INTEGRITY: bounded original response finalizer reaches RET and schedules 99A2 using explicit FB stream or host CRC hypothesis. Pre-loss matrix passed; restored source needs rerun. No full service-to-finalizer integration, physical integrity engine or host delivery. See [integrity report](E4B_INTEGRITY.md).
+
+E4B-FINALIZER: 96 successful original service lifecycle paths through nested finalizer RET with explicit CRC hypothesis and 25 bounded 99A2 cases. No actual peripheral invocation, failed W2 recovery, or full USB transfer. See [finalizer report](E4B_FINALIZER.md).
