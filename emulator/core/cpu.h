@@ -42,4 +42,8 @@ enum emu_reason emu_step_mapped_queue(w1_cpu *s,struct emu_fault *fault,enum emu
  * latches, not physical bank selection. Queue profile remains read-only. */
 enum emu_reason emu_step_mapped_dispatch(w1_cpu *s,struct emu_fault *fault,enum emu_profile profile,
                                 unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback,unsigned service_queue,unsigned service_dispatch);
+/* Explicit integrity fixture: write-only 8F=10 and read-only FB byte.
+ * No CRC, timing or physical engine is inferred by the CPU. */
+enum emu_reason emu_step_mapped_integrity(w1_cpu *s,struct emu_fault *fault,enum emu_profile profile,
+                                unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback,unsigned service_queue,unsigned service_dispatch,unsigned service_integrity);
 #endif

@@ -254,8 +254,30 @@ static void service_dispatch_latches(void) {
         assert(memcmp(&before,&cpu,sizeof cpu)==0);count++;
     }
 }
+static void service_integrity_latches(void) {
+    for(unsigned v=0;v<256;v++) {
+        init(0x75,0x8f,v);w1_cpu before=cpu;
+        assert(emu_step_mapped_integrity(&cpu,&fault,EMU_FLAT,0,NULL,0,0,0xbb,0,0,0)==EMU_SFR);
+        assert(memcmp(&before,&cpu,sizeof cpu)==0);count++;
+        enum emu_reason r=emu_step_mapped_integrity(&cpu,&fault,EMU_FLAT,0,NULL,0,0,0xbb,0,0,1);
+        assert(r==(v==0x10?EMU_OK:EMU_SFR));
+        if(v==0x10)assert(get(0x8f)==v);else assert(memcmp(&before,&cpu,sizeof cpu)==0);
+        count++;
+        init(0xe5,0xfb,0);put(0xfb,v);before=cpu;
+        assert(emu_step_mapped_integrity(&cpu,&fault,EMU_FLAT,0,NULL,0,0,0,0,0,1)==EMU_SFR);
+        assert(memcmp(&before,&cpu,sizeof cpu)==0);count++;
+        assert(emu_step_mapped_integrity(&cpu,&fault,EMU_FLAT,0,NULL,0,0,0xbb,0,0,1)==EMU_OK);
+        assert(get(0xe0)==v);count++;
+        init(0xf5,0xfb,0);put(0xe0,v);before=cpu;
+        assert(emu_step_mapped_integrity(&cpu,&fault,EMU_FLAT,0,NULL,0,0,0xbb,0,0,1)==EMU_SFR);
+        assert(memcmp(&before,&cpu,sizeof cpu)==0);count++;
+        init(0xe5,0x8f,0);before=cpu;
+        assert(emu_step_mapped_integrity(&cpu,&fault,EMU_FLAT,0,NULL,0,0,0xbb,0,0,1)==EMU_SFR);
+        assert(memcmp(&before,&cpu,sizeof cpu)==0);count++;
+    }
+}
 int main(void) {
-    all_opcodes();arithmetic();mul_div();decimal();compare_loop();control_stack();memory_bits();bus_and_faults();mapped_code();ie_latch();taskfile_latch();service_readback_latches();service_queue_latches();service_dispatch_latches();
-    printf("PASS: 14 groups, %u step/trap checks; 256 opcode classifications, exhaustive arithmetic, synthetic only\n",count);
+    all_opcodes();arithmetic();mul_div();decimal();compare_loop();control_stack();memory_bits();bus_and_faults();mapped_code();ie_latch();taskfile_latch();service_readback_latches();service_queue_latches();service_dispatch_latches();service_integrity_latches();
+    printf("PASS: 15 groups, %u step/trap checks; 256 opcode classifications, exhaustive arithmetic, synthetic only\n",count);
     return 0;
 }
