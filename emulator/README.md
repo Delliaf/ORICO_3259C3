@@ -132,3 +132,7 @@ See [E4B persistent](docs/E4B_PERSISTENT.md). One fixed F7 or FD route per insta
 ### E4B original main loop
 
 See [E4B main loop](docs/E4B_MAIN_LOOP.md). ABI14: actual root E7D9 and service E792 initialized, actual 93C3 ring selection and return frames, accepted gate tail and idle unregistration. 16 persistent sessions,2992 original loop turns,240 successes/16 retained faults, explicit receive/completion and FD readiness events. 110 Python/598884 C/ASan+UBSan PASS. Not full cold boot, physical DMA or USB. Rebuild ABI14.
+
+### E4A original logical startup and booted service
+
+See [E4A startup](docs/E4A_STARTUP.md) and [intervention registry](docs/INTERVENTIONS.md). ABI15: original W1b0 logical PC0000 through complete 93A2 call sequence to93C3 (27955..28662 instructions), actual SP5F/root+background ring; 8 booted service sessions,104 successes/8 retained faults. Separate W2 startup25636 instructions then strict C017/XDATA0000 trap. Explicit config delivery/UART completion/receive/completion/readiness remain. No physical reset or ordinary USB/SCSI proof. Rebuild ABI15.
