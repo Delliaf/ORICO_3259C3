@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "source": {
+    "url": "https://forum.ixbt.com/topic.cgi?id=11:24190",
+    "bytes": 3500000,
+    "sha256": "f97c5e03e2d89b20b5676c94b29cc65463e9ecfde4e178af13ee2e1a3ceb8f83",
+    "lines": 38807,
+    "matched_numbered_headers": 4993,
+    "last_post": 5090,
+    "attachments_available": false
+  },
+  "status": "external leads, not verified on target",
+  "leads": [
+    {
+      "id": "IXBT-01",
+      "priority": "P0",
+      "owners": "W01/W06",
+      "posts": "5041–5045",
+      "url": "https://forum.ixbt.com/topic.cgi?id=11:24190:5043#5043",
+      "date": "2024-11-12/14",
+      "device": "ORICO 6228US3-C",
+      "observation": "Physical marking JMS561U reported, updater sees 152D:0565 after failed update and recovery entry; ordinary updater rejects image; user reports successful clone-mode update with FwUpdater561U resource and JMMassProd2 1.16.14.34.",
+      "limit": "No board photo or dump in text. Different model; clone claim speculation. USB PID in recovery is not internal project ID. Does not prove our die or ROM implementation.",
+      "next": "Investigate chip selection, resource/header validation and clone-vs-normal host paths offline; obtain board marking before chip claim.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "IXBT-02",
+      "priority": "P0",
+      "owners": "W01/W08",
+      "posts": "5044",
+      "url": "https://forum.ixbt.com/topic.cgi?id=11:24190:5044#5044",
+      "date": "2024-11-14",
+      "device": "JMS561U recovery tooling",
+      "observation": "Resource .rsrc/1028/FW/FW_FOR_UPDATE and exact package names FwUpdater561U_v1_0_2_0.zip, JMMassProd2_v1_16_14_34.zip; clone firmware update reported.",
+      "limit": "Archive downloads, contents, hashes and compatibility NOT VERIFIED; no hardware reproduction.",
+      "next": "Extract and hash vendor files owner-local; compare PE resources, image header/CRC, command flows, ROM dispatch, non-destructive recovery assumptions.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "IXBT-03",
+      "priority": "P1",
+      "owners": "W01/W02",
+      "posts": "3557–3558",
+      "url": "https://forum.ixbt.com/topic.cgi?id=11:24190:3557#3557",
+      "date": "2019-04-19",
+      "device": "Sabrent UC-30",
+      "observation": "Linux USB ID 152D:1561 labeled JMS561U, uas at 5000M; SAT SMART works. Reply suggests photo shows 578, and IDs may be configured.",
+      "limit": "Explicitly conflicting evidence, not JMS561U hardware identification. Database name is not silicon.",
+      "next": "Keep VID/PID, project, recovery ID, physical marking and revision separate.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "IXBT-04",
+      "priority": "P1",
+      "owners": "W01/W06/W07",
+      "posts": "5024–5033",
+      "url": "https://forum.ixbt.com/topic.cgi?id=11:24190:5024#5024",
+      "date": "2024-10-05/06",
+      "device": "ORICO 6228US3-C",
+      "observation": "Reports SATA300, incorrect SMART, tested different drives/cable/PSU; MPTool 1.16.14.25 and FwUpdateTool 1.19.16.24 identify JMS578; attempts with JMS578 firmware did not resolve link. Reply suggests 561/561U; #5033 alternative 578+port multiplier.",
+      "limit": "No verified board marking in this subthread. Different user from #5043. Do not equate reports or infer one silicon SKU. User speed units inconsistent.",
+      "next": "Test link negotiation and independent port SMART; no crossflash; obtain board and topology evidence.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "IXBT-05",
+      "priority": "P0",
+      "owners": "W05/emulator",
+      "posts": "5036,5039",
+      "url": "https://forum.ixbt.com/topic.cgi?id=11:24190:5036#5036",
+      "date": "2024-10-14/24",
+      "device": "ORICO 6228US3-C thread",
+      "observation": "Another user reports recurring controller dropout requiring button restart. Original poster denies dropouts and says different firmware works so far.",
+      "limit": "No event log, load or verified chip for affected user; no root cause or long-term proof.",
+      "next": "Add scenario external controller disconnect/recovery and bounded fault handling; compare stock and future code, not claim reproduced incident.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "IXBT-06",
+      "priority": "P0",
+      "owners": "W01/W05/W08",
+      "posts": "3865,3876,3879",
+      "url": "https://forum.ixbt.com/topic.cgi?id=11:24190:3865#3865",
+      "date": "2020-12-07/22",
+      "device": "JMS578 and JMicron MPTool",
+      "observation": "INI keys StandbyTimer=10 and EnJMS561StandbyTime=1 observed; user reports timer 0 stops standby after EEPROM Update, other identity/description changed due to bundled foreign INI.",
+      "limit": "Example physical bridge JMS578, not our 0565. No field offset or units established for our image; Save INI not full backup.",
+      "next": "Trace parser/key references, config read/modify/write, exact original byte preservation; separate spindle standby/PHY/rails.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "IXBT-07",
+      "priority": "P1",
+      "owners": "W02/W07",
+      "posts": "3324,3843–3845",
+      "url": "https://forum.ixbt.com/topic.cgi?id=11:24190:3843#3843",
+      "date": "2020-11-02/03",
+      "device": "JMS578 NAS identity",
+      "observation": "Four identical reported serials cause FreeNAS/TrueNAS multipath confusion. EnSNfromHDDSN observed in JMicron INI (#3844), effect unknown. Separate firmware serial edits reported successful (#3845); ASMedia pass-through is separate case.",
+      "limit": "No proof JMicron option works, nor exact VPD page causing issue. Do not reproduce edits or infer CRC absent on ORICO.",
+      "next": "Test per-LUN VPD 80/83, USB iSerial vs ATA serial/WWN; stable identity on restart, swap and partial reset; trace config source.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "IXBT-08",
+      "priority": "P0",
+      "owners": "W02/W03/W07",
+      "posts": "4500–4502",
+      "url": "https://forum.ixbt.com/topic.cgi?id=11:24190:4501#4501",
+      "date": "2022-10-17/11-07",
+      "device": "JMS576/578",
+      "observation": "Windows reported SSD as HDD but TRIM still worked; Linux detection workaround referenced kernel bug 200679; post #4502 describes VPD B0 maximum UNMAP LBA count and descriptor count.",
+      "limit": "VPD B1/B2 relevance is our proposed test, not stated in #4502. Exact host algorithm not established; no blanket claim zero means unsupported in every standard revision.",
+      "next": "Separate rotation classification, LBPU/LBPRZ/LBPME and B0 limits. Test supported/unsupported UNMAP, zero/maximum/overflow, both LUNs, 512/4096 logical sectors.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "IXBT-09",
+      "priority": "P1",
+      "owners": "W03/W04/emulator",
+      "posts": "3983,3986–3987,3994,4002–4003",
+      "url": "https://forum.ixbt.com/topic.cgi?id=11:24190:3983#3983",
+      "date": "2021-05-03/08",
+      "device": "JMS580",
+      "observation": "Participants dispute whether DSM TRIM and deterministic zero readback are both required; Samsung 870 EVO reported to support zero readback yet trimcheck failed. Firmware 00.01.00.05 reported to fix TRIM; another user notes LED behavior changed.",
+      "limit": "DRAT/RZAT prerequisite is disputed, not a standard requirement or proven JMS56x behavior. Different chip family.",
+      "next": "Test independent ATA DSM support, DRAT, RZAT, SCSI provisioning reporting and observed completion/readback; no false GOOD.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "IXBT-10",
+      "priority": "P1",
+      "owners": "W03/W04/emulator",
+      "posts": "4097–4101",
+      "url": "https://forum.ixbt.com/topic.cgi?id=11:24190:4101#4101",
+      "date": "2021-07-01",
+      "device": "Various USB-SATA bridges",
+      "observation": "Author observed SCSI UNMAP 0x42 in BOT and UASP on supporting bridges; sometimes BOT command appears deferred until another request.",
+      "limit": "No captured trace attached; model unspecified; not proof ORICO queues or ordering.",
+      "next": "Exercise BOT/UASP independently, deferred commands and barrier/error handling; retain command timing as hypothetical.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "IXBT-11",
+      "priority": "P0",
+      "owners": "W05/emulator",
+      "posts": "4492–4496",
+      "url": "https://forum.ixbt.com/topic.cgi?id=11:24190:4492#4492",
+      "date": "2022-10-08/11",
+      "device": "JMS576",
+      "observation": "Repeated USB disconnect after about 4m33s even during activity; timer changes and cable swap did not solve; different disk reported normal. Problem disk had poor SMART and was stable directly via SATA.",
+      "limit": "No proven cause; 273-second observed interval on different bridge, not our watchdog constant.",
+      "next": "Fault injection disk stall/timeouts, transport reset, independent port isolation, compare host/device timing; no physical action.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "IXBT-12",
+      "priority": "P1",
+      "owners": "W01/W07",
+      "posts": "4481–4487,4494",
+      "url": "https://forum.ixbt.com/topic.cgi?id=11:24190:4487#4487",
+      "date": "2022-10-06/10",
+      "device": "JMS576/578/580/583/901 tools",
+      "observation": "JMMassProd 1.16.15.12 recognizes 576 but does not backup; modified updater 1.19.16.24 accepts 576; reported block reads 1 KiB, larger 583 image appears to exceed buffer; reader archive created.",
+      "limit": "Reported size/buffer hypothesis not verified. Different protocol generations; reader author excludes 53x/55x, 901 untested, 56x unmentioned.",
+      "next": "Inspect only read-only host code offline; compare chunk sizes, bounds, chip dispatch and length constraints with current W01 analysis.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "IXBT-13",
+      "priority": "P0",
+      "owners": "W08/W01",
+      "posts": "4520–4521",
+      "url": "https://forum.ixbt.com/topic.cgi?id=11:24190:4520#4520",
+      "date": "2022-12-17",
+      "device": "JMS576",
+      "observation": "Repeated backup after writing same image reportedly changes 0x207 and four bytes 0x3FC–0x3FF; latter suspected CRC.",
+      "limit": "Not proof random field or equivalent header layout; source gives one byte comparison, not full images. Our W08 independently established header CRC at +0x3FC; 0x207 semantics not established.",
+      "next": "Investigate updater preserve/modify behavior with local donor and before/after hashes; distinguish 0x207 from our known +0x208 mirror; no writes to hardware.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "IXBT-14",
+      "priority": "P1",
+      "owners": "W07/W01",
+      "posts": "4661–4663,4759,4784,4910–4916",
+      "url": "https://forum.ixbt.com/topic.cgi?id=11:24190:4912#4912",
+      "date": "2023-06 / 2024-05",
+      "device": "JMS576/578/583/586R tools",
+      "observation": "Reader 0.11a mentioned, request for 586R support, updater 1.19.16.49 reportedly reads 576 as 580 family; reported 67072-byte firmware size for that updater.",
+      "limit": "No 56x support confirmed; 586R request not implementation; third-party archive unverified.",
+      "next": "Compare known readback paths and version-specific limits; no reliance on filenames as silicon evidence.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "IXBT-15",
+      "priority": "P1",
+      "owners": "W05/W06/emulator",
+      "posts": "3913–3914",
+      "url": "https://forum.ixbt.com/topic.cgi?id=11:24190:3913#3913",
+      "date": "2021-01-26",
+      "device": "JMS578 / JMS576 with VIA host",
+      "observation": "UASP throughput on VL805 reported ~5 MB/s vs normal ~160 MB/s, same enclosure ~400 MB/s on Intel host; related VIA hub issue on 576.",
+      "limit": "Anecdote on unrelated hosts; no defect identified.",
+      "next": "Include BOT/UASP and host controller variability in test plan; do not disable UASP globally or modify drivers.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "IXBT-16",
+      "priority": "P1",
+      "owners": "W05/W06",
+      "posts": "3308,4006–4008,4176–4185",
+      "url": "https://forum.ixbt.com/topic.cgi?id=11:24190:3308#3308",
+      "date": "2018-04 / 2021-05/10",
+      "device": "JMS578/580 boards",
+      "observation": "JMS578 board supply reportedly 0.8 V instead of 1.2 V with component substitution restoring operation; JMS580 users disagree on standby causing unsafe shutdown count; separate damaged-chip report.",
+      "limit": "Board-specific anecdote, no causal proof for ORICO. No transferable voltage/rail/pin assignment or component prescription.",
+      "next": "Inspect ORICO board only with explicit owner approval; separate supply fault, thermal fault, reset and logical standby in emulator.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "IXBT-17",
+      "priority": "P1",
+      "owners": "W02/W05/W07",
+      "posts": "3390–3392,3557,4339–4343",
+      "url": "https://forum.ixbt.com/topic.cgi?id=11:24190:4339#4339",
+      "date": "2018/2019/2022",
+      "device": "JMS-family and ORICO single disk",
+      "observation": "SAT passthrough reported; SMART behavior differed when 12-byte SCSI commands enabled/disabled in Victoria, with partial ATA identify; JMS567/JMS580 examples differ.",
+      "limit": "Some board markings in missing images; no validated 12/16-byte equivalence on ORICO.",
+      "next": "Test ATA PASS-THROUGH(12)/(16), SMART/IDENTIFY and sense/status independently per LUN; distinguish host tools from actual firmware.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "IXBT-18",
+      "priority": "P1",
+      "owners": "W05/W08",
+      "posts": "4930,4962,4965,5057–5058",
+      "url": "https://forum.ixbt.com/topic.cgi?id=11:24190:5058#5058",
+      "date": "2024-09/12",
+      "device": "ORICO 25PW1-C3 JMS576",
+      "observation": "Initial standby works once then wake and no sleep; later user reports 10 min standby restored by different firmware 01.02.01.04 With Nvram.",
+      "limit": "Different device and author-reported fix only; no verified NVRAM diff or power rail effect.",
+      "next": "Model idle timer restart after wake, host polling and preserved configuration; don't crossflash.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "IXBT-19",
+      "priority": "P1",
+      "owners": "W05/W06",
+      "posts": "4563,4577,4351–4353",
+      "url": "https://forum.ixbt.com/topic.cgi?id=11:24190:4563#4563",
+      "date": "2022-05 / 2023-02/03",
+      "device": "JMS576/578 and other bridge",
+      "observation": "ORICO 25PW1-C3 filesystem RAW persisted across firmware changes; separate SSD failed even via direct SATA; ORICO 6139U3 board differed from manufacturer firmware name and disconnected with old NEC host.",
+      "limit": "No proof bridge damaged SSD or same root cause; 6139U3 example is ASMedia, not JMS56x.",
+      "next": "Preserve host/cable/PSU/media fault alternatives, no premature blame. No production testing.",
+      "target_hardware_validated": false
+    },
+    {
+      "id": "IXBT-20",
+      "priority": "P2",
+      "owners": "W01/W06",
+      "posts": "3067,2745,2947,4618–4621",
+      "url": "https://forum.ixbt.com/topic.cgi?id=11:24190:3067#3067",
+      "date": "2014–2023",
+      "device": "JMS561/JMS566/567",
+      "observation": "RAIDON GR2660-B3 listing JMS561 RAID0/1/JBOD; JMS566 reported BOT-only despite family UASP claim; JMS567 different firmware/device capabilities.",
+      "limit": "Product descriptions and unrelated controllers; no confirmed donor compatibility.",
+      "next": "Reference only for alternate hardware topology and firmware-vs-feature separation.",
+      "target_hardware_validated": false
+    }
+  ],
+  "tool_links": [
+    {
+      "name": "MPTool clone mode",
+      "file": "JMMassProd2_v1_16_14_34.zip",
+      "url": "https://dn.odroid.com/cs2/JMMassProd2_v1_16_14_34.zip",
+      "posts": "5044",
+      "status": "Exact link in export; availability and hash not checked; P0"
+    },
+    {
+      "name": "JMS561U update package",
+      "file": "FwUpdater561U_v1_0_2_0.zip",
+      "url": "https://www.station-drivers.com/index.php/component/remository/Drivers/Jmicron/JMS561-Sata-USB-3_0-Controller/",
+      "posts": "5044",
+      "status": "Original link ellipsized; catalog is alternate discovery link, not verified direct download; P0"
+    },
+    {
+      "name": "Vendor product brief",
+      "file": "JMS561U",
+      "url": "https://www.jmicron.com/file/download/1017/JMS561U_Product+Brief.pdf",
+      "posts": "5031",
+      "status": "Link in export; public URL, contents not reread in this review"
+    },
+    {
+      "name": "Vendor product brief",
+      "file": "JMS578",
+      "url": "https://www.jmicron.com/file/download/1013/JMS578_Product+Brief.pdf",
+      "posts": "5031",
+      "status": "Link in export; contrast only"
+    },
+    {
+      "name": "Reader",
+      "file": "jms_fw_reader.rar",
+      "url": "http://vlo.name:3000/tmph/jms_fw_reader.rar",
+      "posts": "4494",
+      "status": "Unverified HTTP link; no 56x support demonstrated; do not execute"
+    },
+    {
+      "name": "Updater 1.19.16.49",
+      "file": "FwUpdateTool_v1_19_16_49.exe",
+      "url": "https://cloud.mail.ru/public/P7Jz/itGhSq8nJ",
+      "posts": "4912",
+      "status": "Third-party, unverified; offline inspect only"
+    },
+    {
+      "name": "Linux provisioning issue",
+      "file": "Kernel Bugzilla 200679 comment 8",
+      "url": "https://bugzilla.kernel.org/show_bug.cgi?id=200679#c8",
+      "posts": "4500",
+      "status": "Linked in export; contents not independently read"
+    },
+    {
+      "name": "JMS578 donor catalog",
+      "file": "USBDev",
+      "url": "https://www.usbdev.ru/files/jmicron/jms578firmware/",
+      "posts": "5028,5039",
+      "status": "Different family; offline comparison only"
+    },
+    {
+      "name": "JMS578 OEM tooling",
+      "file": "ODROID wiki",
+      "url": "https://wiki.odroid.com/odroid-xu4/software/jms578_fw_update",
+      "posts": "5024",
+      "status": "Different family; not compatible by implication"
+    }
+  ]
+}
