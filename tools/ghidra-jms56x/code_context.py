@@ -65,14 +65,16 @@ def main():
     a.add_argument("--code-base",type=lambda s:int(s,0),default=0)
     a.add_argument("--code-limit",type=lambda s:int(s,0))
     a.add_argument("--rom-spec",type=Path,help="local JSON list of explicitly declared intervals")
-    a.add_argument("--profile",choices=["standard","jms56x-w2"],default="standard")
+    a.add_argument("--profile",choices=["standard","jms56x-w2","jms56x-w1-sp","jms56x-w2-sp"],default="standard")
     a.add_argument("--page-sfr",type=lambda s:int(s,0),help="explicit previously installed page hypothesis")
     a.add_argument("--ack-page-hypothesis",action="store_true")
     a.add_argument("--expected-sha256",default=BASELINE)
     a.add_argument("--prepare-only",action="store_true")
     o=a.parse_args()
-    if o.profile=="jms56x-w2" and o.window!=2:
+    if o.profile in ("jms56x-w2","jms56x-w2-sp") and o.window!=2:
         a.error("candidate W2 language is restricted to Window 2")
+    if o.profile=="jms56x-w1-sp" and o.window!=1:
+        a.error("candidate W1 language is restricted to Window 1")
     if o.page_sfr is not None and (o.profile!="jms56x-w2" or o.window!=2 or not valid_sfr(o.page_sfr) or not o.ack_page_hypothesis):
         a.error("page hypothesis requires W2 profile, valid non-aliased SFR and explicit acknowledgment")
     if o.ack_page_hypothesis and o.page_sfr is None:
@@ -84,7 +86,8 @@ def main():
     limit=o.code_limit if o.code_limit is not None else (min(len(code),0xdf65) if o.window==2 else len(code))
     spec=json.loads(o.rom_spec.read_text()) if o.rom_spec else []
     items=build_segments(code,o.code_base,limit,spec,o.rom_spec.resolve().parent if o.rom_spec else Path.cwd())
-    lang="8051:BE:16:JMS56x-W2-experimental" if o.profile=="jms56x-w2" else "8051:BE:16:default"
+    lang={"standard":"8051:BE:16:default","jms56x-w2":"8051:BE:16:JMS56x-W2-experimental",
+          "jms56x-w1-sp":"8051:BE:16:JMS56x-W1-SP-experimental","jms56x-w2-sp":"8051:BE:16:JMS56x-W2-SP-experimental"}[o.profile]
     if o.page_sfr is not None:
         lang=f"8051:BE:16:JMS56x-W2-page{o.page_sfr:02X}-hypothesis"
     manifest={"schema":1,"spi_sha256":image.digest,"parser_pin":PIN,"bank":o.bank,"window":o.window,
