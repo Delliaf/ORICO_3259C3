@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """W08.3: registered, independently qualified native modules, offline only."""
 import argparse
+from functools import partial
 from dataclasses import dataclass
 import json
 from pathlib import Path
@@ -11,6 +12,7 @@ import build as base
 import event_scan as scan
 import durability
 import trim_guard
+import carry_zero as carry
 
 require=base.require
 
@@ -29,6 +31,11 @@ REGISTRY={
                              "F05",((base.JOIN,base.RET+1),(0xccac,0xccca)),base.compile_status),
     "event_scan":Module("event_scan",scan.START,scan.END,scan.ORIGINAL,
                          "F08",(),scan.compile_scan),
+    "carry_zero_ca3c":Module("carry_zero_ca3c",0xca3c,0xca5e,carry.ORIGINAL,
+                            "F08",((0x4329,0x432e),(0x433f,0x4344),(0x4356,0x435b),(0x436f,0x4374)),
+                            partial(carry.compile_carry,start=0xca3c)),
+    "carry_zero_caa2":Module("carry_zero_caa2",0xcaa2,0xcac4,carry.ORIGINAL,
+                            "F08",((0xae7e,0xae83),),partial(carry.compile_carry,start=0xcaa2)),
 }
 DEFAULT=("status_dispatch",)
 # Functional NAS changes are deliberately absent from the registry.
@@ -106,6 +113,9 @@ def build(raw,emulator_root,names=DEFAULT):
             elif m.name=="event_scan":
                 sim=md/"ucsim";sim.mkdir()
                 result["ucsim"]=scan.ucsim_diff(windows[0],code,sim)
+            elif m.name.startswith("carry_zero_"):
+                sim=md/"ucsim";sim.mkdir()
+                result["ucsim"]=carry.ucsim_diff(windows[0][m.start:m.end],code,sim)
             else:
                 raise ValueError("module lacks qualification")
             results[m.name]=result
@@ -125,7 +135,8 @@ def build(raw,emulator_root,names=DEFAULT):
             comp=td/"packed-check";comp.mkdir()
             modified=[image[p:p+base.LIMIT] for p in base.packer.W2]
             composition=scan.packed_diff(windows,modified,emulator_root,comp)
-        return image,{"mode":"nas-native-experimental","status":"experimental-not-approved",
+        carry_regression=final_carry(raw,image,modules,emulator_root,td)
+        return image,{"mode":"nas-hybrid-experimental","standalone_native":False,"status":"experimental-not-approved",
                       "hardware_validated":False,"release_approved":False,
                       "selected_modules":[m.name for m in modules],"modules":results,
                       "blocked_functional_modules":list(BLOCKED),
@@ -134,12 +145,19 @@ def build(raw,emulator_root,names=DEFAULT):
                       "configuration_preserved":packed["configuration_preserved"],
                       "outer_crc_count":len(packed["crc_after"]["outer"]),
                       "inner_checksum_count":len(packed["crc_after"]["inner"]),
-                      "packed_composition":composition,"w04_regression":w04,"w03_regression":w03,
+                      "packed_composition":composition,"packed_carry_regression":carry_regression,"w04_regression":w04,"w03_regression":w03,
                       "limits":["no proof of all interior entries or physical IRQ timing",
                                 "logical scan DPTR increment assumes experimental selected-DPTR semantics",
                                 "no physical MMIO or durability proof",
                                 "no functional bug fix, release or device rollback approval"]}
 
+
+def final_carry(raw,image,modules,emulator_root,td):
+    if not any(m.name.startswith("carry_zero_") for m in modules):
+        return None
+    work=td/"packed-carry";work.mkdir()
+    return carry.packed_diff(base.verify_original(raw),
+               [image[p:p+base.LIMIT] for p in base.packer.W2],emulator_root,work)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

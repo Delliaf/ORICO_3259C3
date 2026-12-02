@@ -104,6 +104,7 @@ def evaluate(raw,emulator_root,names=()):
             # original or new status according to the selected module subset.
             combined=scan.packed_diff([raw[p:p+base.LIMIT] for p in base.packer.W2],
                     [packed[p:p+base.LIMIT] for p in base.packer.W2],emulator_root,comp)
+        carry_regression=multi.final_carry(raw,packed,modules,emulator_root,td)
     return {"experiment":"F01_W02_branch_plus_index","status":"hypothesis-not-approved",
             "source_pin":PIN,"selected_native_modules":[m.name for m in modules],
             "baseline_sha256":base.legacy.SHA,"in_memory_image_sha256":report["output_sha256"],
@@ -111,7 +112,7 @@ def evaluate(raw,emulator_root,names=()):
             "configuration_preserved":report["configuration_preserved"],
             "changed_bytes":report["changed_bytes"],"outer_crc_count":len(report["crc_after"]["outer"]),
             "inner_checksum_count":len(report["crc_after"]["inner"]),"matrix":matrix,
-            "native_qualification":native_report,"final_packed_native_regression":combined,
+            "native_qualification":native_report,"final_packed_native_regression":combined,"final_packed_carry_regression":carry_regression,
             "w04_regression":w04,"w03_regression":w03,
             "limitations":["only logical LUN/port indices 0 and 1; input RPM table injected",
                            "not proof of ATA IDENTIFY word 217 provenance or physical port mapping",

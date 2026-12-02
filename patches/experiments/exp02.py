@@ -134,7 +134,7 @@ def w05_test(raw,image,recovery_root,recovery_emulator_root,td):
         results[name]=result
     return results
 
-def evaluate(raw,emulator_root,recovery_root,recovery_emulator_root,names=(),session_emulator_root=None,experimental_f03=False,experimental_f03_end=False,experimental_f03_capacity=False):
+def evaluate(raw,emulator_root,recovery_root,recovery_emulator_root,names=(),session_emulator_root=None,experimental_f03=False,experimental_f03_end=False,experimental_f03_capacity=False,*,return_artifacts=False):
     require(base.legacy.sha(raw)==base.legacy.SHA,"baseline hash")
     require(not (experimental_f03_end and experimental_f03_capacity),"choose EXP04 or EXP05")
     if experimental_f03_capacity:
@@ -161,7 +161,8 @@ def evaluate(raw,emulator_root,recovery_root,recovery_emulator_root,names=(),ses
             comp=td/"combined";comp.mkdir()
             composition=event_scan.packed_diff([raw[p:p+base.LIMIT] for p in base.packer.W2],
                     [packed[p:p+base.LIMIT] for p in base.packer.W2],emulator_root,comp)
-    return {"experiment":"W08_EXP05_F03_capacity_table" if experimental_f03_capacity else "W08_EXP04_F03_start_end_lba" if experimental_f03_end else "W08_EXP03_F03_high_start_lba" if experimental_f03 else "W05_EXP02_identity_no_auto_standby","status":"hypothesis-not-approved",
+        carry_regression=multi.final_carry(raw,packed,modules,emulator_root,td)
+    result={"experiment":"W08_EXP05_F03_capacity_table" if experimental_f03_capacity else "W08_EXP04_F03_start_end_lba" if experimental_f03_end else "W08_EXP03_F03_high_start_lba" if experimental_f03 else "W05_EXP02_identity_no_auto_standby","status":"hypothesis-not-approved",
             "source_pin":W05_PIN,"w05_emulator_pin":W05_EMU_PIN,
             "selected_native_modules":[m.name for m in modules],
             "baseline_sha256":base.legacy.SHA,"in_memory_image_sha256":report["output_sha256"],
@@ -170,7 +171,7 @@ def evaluate(raw,emulator_root,recovery_root,recovery_emulator_root,names=(),ses
             "image_exported":False,"hardware_validated":False,"release_approved":False,
             "w05":w05,"parking_regression":park,"w08_identity":matrix,
             "session_regression":session_gate.gate(raw,packed,session_emulator_root,manifest=packed_manifest,taskfile_source=src/"test_taskfile_abi8.c",capacity="checked" if experimental_f03_capacity else experimental_f03_end) if session_emulator_root is not None else None,"native_qualification":native_report,
-            "final_packed_native_regression":composition,
+            "final_packed_native_regression":composition,"final_packed_carry_regression":carry_regression,
             "w04_regression":durability.gate(raw,packed,emulator_root),
             "w03_regression":f03_capacity.gate(raw,packed,packed_manifest,emulator_root,end_compiler,compiler) if experimental_f03_capacity else f03_end.gate(raw,packed,packed_manifest,emulator_root,end_compiler,compiler) if experimental_f03_end else f03.gate(raw,packed,packed_manifest,emulator_root,compiler) if experimental_f03 else trim_guard.gate(raw,packed,emulator_root),
             "limitations":["automatic timer only; no physical rail control or USB-loss/recovery fix",
@@ -179,6 +180,7 @@ def evaluate(raw,emulator_root,recovery_root,recovery_emulator_root,names=(),ses
                            "RPM provenance and physical mapping remain unresolved",
                            ("F03 synthetic table check only; actual physical mapping, table freshness, stack headroom, host completion and autonomous stale-state reachability unproven; F02 remains" if experimental_f03_capacity else "F03 local start/end width only; capacity, host completion and autonomous stale-state reachability unproven; F02 remains" if experimental_f03_end else "F03 local high-start rejection only; capacity, end LBA and host completion unproven; F02 remains" if experimental_f03 else "F03 truncation and F02 capability index preserved, not repaired"),
                            "no hardware or deployment approval"]}
+    return (packed,report,packed_manifest,result) if return_artifacts else result
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

@@ -10,7 +10,7 @@ HERE=Path(__file__).resolve().parent
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode",choices=("original-reference","nas-classic","nas-native","evaluate-f01","evaluate-exp02"))
+    p.add_argument("mode",choices=("original-reference","nas-classic","nas-hybrid","nas-native","evaluate-f01","evaluate-exp02"))
     p.add_argument("baseline",type=Path)
     p.add_argument("--manifest",type=Path)
     p.add_argument("--emulator-root",type=Path)
@@ -51,14 +51,16 @@ def main():
         for name in a.module or []:
             args += ["--module",name]
     elif a.mode=="nas-native":
+        p.error("standalone Native is blocked; use nas-hybrid for original code plus C/ASM modules")
+    elif a.mode=="nas-hybrid":
         if a.manifest or not a.emulator_root:
-            p.error("native accepts only registered modules; --emulator-root required")
+            p.error("hybrid accepts only registered modules; --emulator-root required")
         args += [str(HERE/"native/multi.py"),str(a.baseline),"--emulator-root",str(a.emulator_root)]
         for name in a.module or []:
             args += ["--module",name]
     else:
         if a.module or (a.emulator_root and a.mode!="nas-classic"):
-            p.error("--module is for native/evaluate-f01; --emulator-root also accepts classic")
+            p.error("--module is for hybrid/evaluate-f01; --emulator-root also accepts classic")
         manifest=a.manifest or HERE/"original-reference.json"
         if a.mode=="nas-classic" and not a.manifest:
             p.error("classic requires explicit --manifest")
