@@ -96,3 +96,7 @@ See [E4B taskfile checkpoint](docs/E4B_TASKFILE.md). Explicit AA/BA opcode captu
 ### E4B response readback and descriptor
 
 See [E4B readback](docs/E4B_READBACK.md). Original W1 response prefixes return status/fields and prepare source, destination and length. Explicit ABI8 readback profile, validated bounded harness copy of actual virtual ATA payload after original W2 RETI. 960 C-reference readback cases and 288 payload chains. No automatic hardware DMA, actual completion token or queue cleanup inferred. Rebuild ABI8 before running.
+
+### E4B original service queue
+
+See [E4B queue](docs/E4B_QUEUE.md). Original W1 circular-list helpers and service submission reach actual RET; original readback and queue cleanup reach common 8272 on explicit successful ATA/IRQ response. 284 list calls and 256 service scenarios. No physical completion token producer, autonomous DMA or host completion inferred. Rebuild ABI9.
