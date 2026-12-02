@@ -60,15 +60,19 @@ See [E2b-RESET](docs/E2B_RESET.md) for configurable synthetic reset and optional
 
 [Deterministic command scheduling and DMA](docs/E3C_QUEUES_DMA.md): abstract NCQ tags, independent ports, overlap and FLUSH barriers, explicit timeout/abort/reset/link events, bounded scatter/gather buffers, and in-memory queue snapshots. No SATA FIS/MMIO, actual DMA registers or IRQ linkage. The report includes a runnable synthetic example and a bounded analogue of the PR11 timeout incident.
 
+## E4A / E4C: original code execution and SPI PIO
+
+[Original-image checkpoint](docs/E4A_ORIGINAL_E4C_SPI.md): verified baseline, eight original reset-entry traces, up to 25081 instructions before the next explicit fault. Run `python -m emulator.tools.boot_probe /owner-local/binaries_only.zip --out /owner-local/new-report` (outside source tree). `python -m emulator.tools.spi_probe /owner-local/binaries_only.zip --out /owner-local/new-spi.json` executes original W2 A22A in both banks with explicitly synthetic SPI responses. No full boot, physical reset mapping or hardware validation. See sanitized summaries in docs/results/.
+
 ## Design and milestones
 
 | Stage | Acceptance | Status |
 |---|---|---|
-| E0 | SHA, both banks, 10 outer CRCs, two inner checksums, read-only synthetic tests | implemented; original input NOT RUN |
+| E0 | SHA, both banks, 10 outer CRCs, two inner checksums, read-only synthetic tests | implemented; original baseline verified in E4A |
 | E1 | Runtime byte fetch, standard ISA, explicit traps, independent CPU tests | implemented flat probe; incomplete extensions/semantic validation |
 | E2 | CODE/IRAM/SFR/XDATA routing, dual DPTR, reset, IRQ and ROM boundaries | partial: explicit bus, experimental dual DPTR/IRQ, sparse CODE/ROM traps, replay; synthetic reset; physical map, timings and ROM open |
 | E3 | Deterministic clock, virtual ATA disks with image/snapshot/cache/fault semantics | partial: persistent media, abstract ATA, timed NCQ queue and DMA buffer model; physical transport open |
-| E4 | Evidence-linked controller DMA, USB BOT/UAS and independent port events | open |
+| E4 | Evidence-linked controller DMA, USB BOT/UAS and independent port events | partial: original reset-entry probes and bounded SPI PIO; physical MMIO/USB/SATA open |
 | E5 | Boot and all 18 scenario outcomes; differential regression original vs modified | open |
 
 Never substitute a high-level SCSI responder for actual execution of firmware and claim end-to-end equivalence. Hardware models must distinguish observed effects, inferred behavior and experimental assumptions. See [E0 handoff](docs/E0.md), [E1 handoff](docs/E1.md) and [regression matrix](docs/scenarios.md).

@@ -1,0 +1,60 @@
+{
+  "banks": [
+    {
+      "bank": 0,
+      "cases": 3072,
+      "entry_pc": 41514,
+      "permanent_busy": {
+        "pc": 57058,
+        "polls": 61,
+        "steps": 250,
+        "stop": "budget"
+      },
+      "successful_steps": 298752,
+      "unknown_716d": {
+        "fault": {
+          "address": 29037,
+          "detail": "XDATA write not modeled/permitted",
+          "next_pc": 55366,
+          "opcode": 240,
+          "pc": 55366,
+          "reason": "unmodeled-xdata",
+          "space": "xdata",
+          "write": true
+        },
+        "steps": 1
+      },
+      "window": 2
+    },
+    {
+      "bank": 1,
+      "cases": 3072,
+      "entry_pc": 41514,
+      "permanent_busy": {
+        "pc": 57058,
+        "polls": 61,
+        "steps": 250,
+        "stop": "budget"
+      },
+      "successful_steps": 298752,
+      "unknown_716d": {
+        "fault": {
+          "address": 29037,
+          "detail": "XDATA write not modeled/permitted",
+          "next_pc": 55366,
+          "opcode": 240,
+          "pc": 55366,
+          "reason": "unmodeled-xdata",
+          "space": "xdata",
+          "write": true
+        },
+        "steps": 1
+      },
+      "window": 2
+    }
+  ],
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "hardware_validated": false,
+  "scope": "original code and synthetic SPI register responses; poll count is not physical timing; budget is not hardware timeout",
+  "total_cases": 6144
+}

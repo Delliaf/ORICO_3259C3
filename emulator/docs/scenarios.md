@@ -45,3 +45,7 @@ See [E3c report](E3C_QUEUES_DMA.md). **All 18 full firmware-driven acceptance sc
 | S18 | Same synthetic initial state: independent timeout versus explicitly injected global reset; distinct completion results and data outcome | Actual LUN routing, USB removal/rearrival, root cause |
 
 S01 and S17 remain open for actual boot and standby policy. No real SPI or hardware run.
+
+### E4A / E4C original-code checkpoint
+
+S01 now has eight bounded original reset-entry diagnostic executions (strict and explicit alternative policies), but no full cold boot. W2 reached SFR A8 after 25081 instructions under candidate scratch mapping. Original W2 SPI A22A runs with a bounded experimental PIO model, including permanent busy without inferred timeout. See [E4A/E4C report](E4A_ORIGINAL_E4C_SPI.md). All 18 full firmware-driven acceptance scenarios remain NOT RUN to completion; original USB/SATA data path not yet linked.
