@@ -1,0 +1,63 @@
+context,cpu,origin_class,conditional_evidence
+W1b0,2C40,local-literal-base,"base 9747, A mask <= FF; conditional on contiguous prefix and selector0"
+W1b0,333B,local-literal-base,"base 9747, A mask <= 03; conditional on contiguous prefix and selector0"
+W1b0,3401,local-literal-base,"base 9747, A mask <= 07; conditional on contiguous prefix and selector0"
+W1b0,585C,local-literal-base,"base 974B, A mask <= 00; conditional on contiguous prefix and selector0"
+W1b0,5C3E,local-literal-base,"base 9747, A mask <= FF; conditional on contiguous prefix and selector0"
+W1b0,6EEB,local-literal-base,"base 974B, A mask <= 00; conditional on contiguous prefix and selector0"
+W1b0,6F2F,local-literal-base,"base 974B, A mask <= 00; conditional on contiguous prefix and selector0"
+W1b0,7CCD,inline-runtime,caller-return-address inline helper (phase12/14)
+W1b0,7CEC,inline-runtime,caller-return-address inline helper (phase12/14)
+W1b0,7CF1,inline-runtime,caller-return-address inline helper (phase12/14)
+W1b0,7CF6,inline-runtime,caller-return-address inline helper (phase12/14)
+W1b0,7CFA,inline-runtime,caller-return-address inline helper (phase12/14)
+W1b0,7D03,inline-runtime,caller-return-address inline helper (phase12/14)
+W1b0,9CFB,register-pair,R6:R7 UART logger CODE pointer
+W1b0,9D0A,register-pair,R6:R7 UART logger CODE pointer
+W1b0,AD18,local-literal-base,"base ABA1, A mask <= 0F; conditional on contiguous prefix and selector0"
+W1b1,2125,register-pair,R6:R7 UART logger CODE pointer
+W1b1,2134,register-pair,R6:R7 UART logger CODE pointer
+W1b1,2748,local-literal-base,"base 26BD, A mask <= 0F; conditional on contiguous prefix and selector0"
+W2both,01FF,local-literal-base,"base BDB2, A mask <= FF; conditional on contiguous prefix and selector0"
+W2both,02B2,local-literal-base,"base BDBA, A mask <= FF; conditional on contiguous prefix and selector0"
+W2both,0364,local-literal-base,"base BDCA, A mask <= FF; conditional on contiguous prefix and selector0"
+W2both,2211,local-literal-base,"base BDD2, A mask <= 0F; conditional on contiguous prefix and selector0"
+W2both,23F0,local-literal-base,"base BDD2, A mask <= 0F; conditional on contiguous prefix and selector0"
+W2both,3BB4,local-literal-base,"base BDD2, A mask <= 0F; conditional on contiguous prefix and selector0"
+W2both,3BBF,local-literal-base,"base BDD2, A mask <= 0F; conditional on contiguous prefix and selector0"
+W2both,3BCF,local-literal-base,"base BDD2, A mask <= 0F; conditional on contiguous prefix and selector0"
+W2both,3BDA,local-literal-base,"base BDD2, A mask <= 0F; conditional on contiguous prefix and selector0"
+W2both,3CD7,local-literal-base,"base DE75, A mask <= 07; conditional on contiguous prefix and selector0"
+W2both,55F5,local-literal-base,"base DE75, A mask <= FF; conditional on contiguous prefix and selector0"
+W2both,5691,computed-sense-table,"0x5BEB + 3*index + field, full 16-bit product; bounds unresolved"
+W2both,56A6,computed-sense-table,"0x5BEB + 3*index + field, full 16-bit product; bounds unresolved"
+W2both,56BE,computed-sense-table,"0x5BEB + 3*index + field, full 16-bit product; bounds unresolved"
+W2both,5A0E,register-pair,CODE pointer from R2:R1 or R6:R7
+W2both,5A7A,inline-runtime,caller return address/inline data; 21 known LCALL sites
+W2both,5A99,inline-runtime,caller return address/inline data; 21 known LCALL sites
+W2both,5A9E,inline-runtime,caller return address/inline data; 21 known LCALL sites
+W2both,5AA3,inline-runtime,caller return address/inline data; 21 known LCALL sites
+W2both,5AA7,inline-runtime,caller return address/inline data; 21 known LCALL sites
+W2both,5AB0,inline-runtime,caller return address/inline data; 21 known LCALL sites
+W2both,5ABF,inline-runtime,caller return address/inline data; 21 known LCALL sites
+W2both,5AC4,inline-runtime,caller return address/inline data; 21 known LCALL sites
+W2both,5AC9,inline-runtime,caller return address/inline data; 21 known LCALL sites
+W2both,5ACD,inline-runtime,caller return address/inline data; 21 known LCALL sites
+W2both,5AD6,inline-runtime,caller return address/inline data; 21 known LCALL sites
+W2both,5ADC,inline-runtime,caller return address/inline data; 21 known LCALL sites
+W2both,61AD,computed-sense-table,"0x5BEB + 3*index + field, full 16-bit product; bounds unresolved"
+W2both,61C2,computed-sense-table,"0x5BEB + 3*index + field, full 16-bit product; bounds unresolved"
+W2both,61DA,computed-sense-table,"0x5BEB + 3*index + field, full 16-bit product; bounds unresolved"
+W2both,6863,local-literal-base,"base DE75, A mask <= 07; conditional on contiguous prefix and selector0"
+W2both,752D,computed-sense-table,0x5BEB + ((3*index)&255) + field; high product discarded; bounds unresolved
+W2both,7541,computed-sense-table,0x5BEB + ((3*index)&255) + field; high product discarded; bounds unresolved
+W2both,7560,computed-sense-table,0x5BEB + ((3*index)&255) + field; high product discarded; bounds unresolved
+W2both,7802,local-literal-base,"base DE75, A mask <= 07; conditional on contiguous prefix and selector0"
+W2both,AB2E,dual-dptr-copy,source R6:R7; selector1; phase7 hypothesis
+W2both,C4B9,local-literal-base,"base DE75, A mask <= FF; conditional on contiguous prefix and selector0"
+W2both,C979,local-literal-base,"base BDD2, A mask <= 0F; conditional on contiguous prefix and selector0"
+W2both,C981,local-base-across-call,"BDD2+low nibble R6; normal UART return preserves DPTR and R6, no IRQ; C981 orphan entry not proven"
+W2both,CE8A,local-literal-base,"base BDD2, A mask <= 0F; conditional on contiguous prefix and selector0"
+W2both,CE92,local-base-across-call,"BDD2+low nibble R6; normal UART return preserves DPTR and R6, no IRQ; C981 orphan entry not proven"
+W2both,D6F4,register-pair,CODE pointer from R2:R1 or R6:R7
+W2both,D8B8,register-pair,CODE pointer from R2:R1 or R6:R7
