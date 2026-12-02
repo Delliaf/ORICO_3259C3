@@ -24,3 +24,6 @@ The table above remains a reproducible snapshot. [Current open PRs](https://gith
 
 ## Additional enclosure research (2026-12-02)
 [Issue #24](https://github.com/Delliaf/ORICO_3259C3/issues/24): [4PDA comparative report](docs/references/4pda-2026-12-02.md), [structured leads](docs/references/4pda-2026-12-02.json). Same-model positive report, dual-bay failure anecdotes, cold-start/VBUS and identity, comparative tool sources (JMS578 ROM research is NOT authorization for destructive operations). Read at relevant normal checkpoint; no task reassignment.
+
+## Vendor-documented JMS561 failure history (2026-12-02)
+[Issue #26](https://github.com/Delliaf/ORICO_3259C3/issues/26): [Hardkernel CloudShell2 guide review](docs/references/cloudshell2-jms561-2026-12-02.md), [structured reference](docs/references/cloudshell2-jms561-2026-12-02.json). P0 donor release series, SMART failure/second-port case, timer semantics and JMS56X RAID manager. Exact links extracted from guide; not verified on target. Consult at next normal checkpoint; no task reassignment.
