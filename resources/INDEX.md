@@ -36,3 +36,6 @@ Archive-only branch; do not merge into development. Repository public. Existing 
 Verify from repository root with `sha256sum -c resources/SHA256SUMS.txt`. [MANIFEST.json](MANIFEST.json) includes original blob IDs and selected member matches. Different original packages are retained even when EXEs or firmware members coincide. Station-Drivers CE702 .3/.4 images match known donors; MPTool 1.16.16.5 EXE and DLL match the 4PDA package, INIs differ. FwUpdater561U RAR and ZIP contain identical EXE, RAR additionally has readme. Two original 512 KiB SPI reads match baseline raw SHA-256, not ZIP SHA-256. No execution, target build, hardware verification, malware scan or license verification performed.
 
 `ORICO_MPTool_Research_Handoff.zip` removed from current tree at owner's request, not purged from Git history. [Outstanding acquisition leads](MISSING.md). [Donor intake](../docs/references/cloudshell2-donor-intake-2026-12-02.md).
+
+### Acquisition correction
+See [MISSING.md](MISSING.md): the owner supplied MPTool 1.16.16.3 as a chat attachment (CRC verified, not yet in GitHub). Box and Station-Drivers leads point to already cataloged packages according to owner; older Mail.ru link unavailable. No new binary objects added and manifest unchanged.
