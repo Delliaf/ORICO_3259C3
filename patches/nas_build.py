@@ -31,8 +31,8 @@ def main():
         for name in a.module or []:
             args += ["--module",name]
     else:
-        if a.emulator_root or a.module:
-            p.error("--emulator-root and --module are for native only")
+        if a.module or (a.emulator_root and a.mode!="nas-classic"):
+            p.error("--module is for native/evaluate-f01; --emulator-root also accepts classic")
         manifest=a.manifest or HERE/"original-reference.json"
         if a.mode=="nas-classic" and not a.manifest:
             p.error("classic requires explicit --manifest")
@@ -41,7 +41,10 @@ def main():
                 p.error("manifest mode mismatch")
         except (OSError,ValueError,TypeError,AttributeError) as e:
             p.error(str(e))
-        args += [str(HERE/"builder_v2.py"),str(a.baseline),str(manifest)]
+        if a.emulator_root:
+            args += [str(HERE/"native/checked_classic.py"),str(a.baseline),str(manifest),"--emulator-root",str(a.emulator_root)]
+        else:
+            args += [str(HERE/"builder_v2.py"),str(a.baseline),str(manifest)]
     if a.experimental_output_dir is not None:
         dest=a.experimental_output_dir.resolve()
         if dest.is_relative_to(HERE.parent) or dest.exists():

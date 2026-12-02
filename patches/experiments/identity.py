@@ -16,6 +16,7 @@ sys.path.insert(0,str(HERE.parent/"native"))
 import multi
 import build as base
 import event_scan as scan
+import durability
 
 require=base.require
 PIN="f96adee94ecadf98b7c0583657082099d9b72eba"
@@ -90,6 +91,7 @@ def evaluate(raw,emulator_root,names=()):
     check_layout(modules)
     native_image,native_report=multi.build(raw,emulator_root,names) if modules else (raw,None)
     packed,report=construct(raw,native_image,modules)
+    w04=durability.gate(raw,packed,emulator_root)
     with tempfile.TemporaryDirectory(prefix="orico-w08-f01-") as directory:
         td=Path(directory)
         matrix=differential(raw,packed,emulator_root,td)
@@ -108,6 +110,7 @@ def evaluate(raw,emulator_root,names=()):
             "changed_bytes":report["changed_bytes"],"outer_crc_count":len(report["crc_after"]["outer"]),
             "inner_checksum_count":len(report["crc_after"]["inner"]),"matrix":matrix,
             "native_qualification":native_report,"final_packed_native_regression":combined,
+            "w04_regression":w04,
             "limitations":["only logical LUN/port indices 0 and 1; input RPM table injected",
                            "not proof of ATA IDENTIFY word 217 provenance or physical port mapping",
                            "no changes to B0/B2/UNMAP capability consumers",

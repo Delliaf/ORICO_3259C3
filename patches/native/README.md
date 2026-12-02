@@ -27,3 +27,7 @@ Native module inventory:
 Both native modules use original allocated CODE spans, no additional static IRAM/XRAM or stack beyond original call/return. Neither is a bug fix. Interior entry/indirect branch and IRQ timing remain unresolved. Event scan changes DPTR setup from repeated literal loads to selected-DPTR increments under the experimental profile; no hardware claim. No release approval.
 
 Functional hypothesis experiments are separate from Native selection; see [report-only F01 evaluator](../experiments/README.md). No approved functional feature.
+
+## W04 preservation gate (W08.5)
+
+Unified Native builds now automatically compare original and packed W2 behavior on 67,584 bounded FLUSH gate/completion, error preservation, WCE and FUA scenarios, plus six rejected negative controls. Report-only F01 repeats the gate on its final hybrid. Checked Classic is available with `--emulator-root /path/to/pinned-emulator-checkout`; without that option Classic is structural-only. A failed gate prevents output. Local behavior equivalence is not physical durability or FUA translation proof. CC8E is an explicit synthetic boundary, not executed. Lower-level historical tools retain prior behavior. See [W08.5 handoff](../../release/handoffs/2026-12-02-W08.5-w04-gate.md).

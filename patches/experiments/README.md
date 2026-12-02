@@ -14,3 +14,5 @@ python3 -m unittest discover -s patches/experiments -p 'test_*.py' -v
 The optional registered Native modules are individually requalified as before, then all edits packed once from the verified original. The actual packed W2 views are reexecuted. The command refuses output directories, arbitrary manifests and unknown/unqualified modules. The existing Original Reference, Classic and Native modes are unchanged. Classic remains a structural experiment builder, not permission to flash. This command reports a hypothesis, never a release or installation candidate.
 
 Toolchain and pinned emulator core: see [native README](../native/README.md). See [handoff](../../release/handoffs/2026-12-02-W08.4-f01.md) for matrix counts, provenance, limitations and evidence required to advance.
+
+W08.5: F01 evaluation now also requires the bounded W04 packed-image preservation gate, including six rejected mutation controls; no FLUSH/FUA/cache changes or durability approval. See [W08.5](../../release/handoffs/2026-12-02-W08.5-w04-gate.md).
