@@ -1,0 +1,3 @@
+# Phase 21 handoff — 21A
+
+Continue in PR #14 only. Resource pin 1c3b91a1f4e70e2ae8020f0b9eb01882ca414166; do not merge. Baseline remains unchanged. 21A donor differential and C trace tests pass. Next compare F011/F111, FD1A, F6xx and SFR96/E6 with target 105.1.0.7, W2 UAS descriptor/handler differences and ARM RAID protocol. Do not equate donor port mapping with target. Phase20 remaining 362 W1 global MOVX, callbacks D454/D972/D976/DA17/BE77, CODE/MOVC, Sense index>=86, ROM/physical bank/ABI thunk/SDCC integration remain open. No firmware output, device I/O, destructive ROM operations, or merge. Other streams retain ownership.

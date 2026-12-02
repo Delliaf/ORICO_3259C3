@@ -1,0 +1,47 @@
+{
+  "archive_sha256": "0094689d76f434ba9c447ec9916e8bcb2e8f8a0261cd2b9693ad1925cad8b9cf",
+  "candidate_graph": {
+    "new_nodes": 2644,
+    "new_stops": {},
+    "old_nodes": 2634,
+    "old_stops": {}
+  },
+  "diff_2_3": [
+    11,
+    9742,
+    4
+  ],
+  "diff_3_4": [
+    11,
+    0,
+    58237
+  ],
+  "images_verified": 5,
+  "inner_checks": 10,
+  "limits": "candidate vectors + selected seeds; overlap stops not completeness. Fixed SFR96/E6, bank0 selector0, flat XDATA, no IRQ or physical side effects; donor only, no target patch",
+  "mapped_call_root_entry_count": 77,
+  "mapped_instruction_counts": {
+    "excluded_changed_region_or_tail": 44,
+    "identical_bytes": 2434,
+    "mapped_not_in_new_candidate_graph": 1,
+    "other_difference": 35,
+    "relocated_direct_target": 120
+  },
+  "roundtrips": 10,
+  "selected_new": {
+    "caller": "BFAB",
+    "entry": "A137",
+    "extent": 106
+  },
+  "selected_old": {
+    "caller": "BF95",
+    "entry": "A4E3",
+    "extent": 84
+  },
+  "tests": {
+    "new": 18432,
+    "old": 18432
+  },
+  "w1_3_4_equal": true,
+  "w2_2_3_equal": true
+}
