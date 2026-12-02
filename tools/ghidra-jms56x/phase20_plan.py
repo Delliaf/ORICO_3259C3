@@ -133,7 +133,7 @@ def main():
     plan.update({"schema":1,"baseline":im.digest,"w01_pin":PIN,"w2_sha256":sha(code),"banks":[0,1],"physical_mapping_verified":False})
     o.out.mkdir(mode=0o700,parents=False,exist_ok=False)
     (o.out/"dispatch.json").write_text(json.dumps(plan,indent=2)+"\n")
-    lines=[]
+    lines=[f"H\t{plan['w2_sha256']}\t{len(code)}"]
     for c in plan["copies"]: lines.append(f"C\t{c['call']}\t{c['start']}\t{c['end']}\t{c['helper']}")
     for c in plan["switches"]:
         lines.append(f"S\t{c['call']}\t{c['start']}\t{c['end']}\t{c['helper']}\t{c['key_bits']}\t{c['default']}\t"+",".join(f"{r['key']}:{r['target']}" for r in c["cases"]))
