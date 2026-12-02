@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Classic structural build with mandatory bounded W04 regression, offline only."""
+"""Classic structural build with mandatory bounded W03/W04 regression, offline only."""
 import argparse
 import json
 from pathlib import Path
@@ -7,11 +7,13 @@ import subprocess
 import sys
 import build as base
 import durability
+import trim_guard
 
 def build(raw,manifest,emulator_root):
     base.require(type(manifest) is dict and manifest.get("mode")=="nas-classic","classic manifest required")
     image,report=base.packer.build(raw,manifest)
-    return image,{**report,"w04_regression":durability.gate(raw,image,emulator_root)}
+    return image,{**report,"w04_regression":durability.gate(raw,image,emulator_root),
+                  "w03_regression":trim_guard.gate(raw,image,emulator_root)}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

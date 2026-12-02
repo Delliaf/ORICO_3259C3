@@ -31,3 +31,7 @@ Functional hypothesis experiments are separate from Native selection; see [repor
 ## W04 preservation gate (W08.5)
 
 Unified Native builds now automatically compare original and packed W2 behavior on 67,584 bounded FLUSH gate/completion, error preservation, WCE and FUA scenarios, plus six rejected negative controls. Report-only F01 repeats the gate on its final hybrid. Checked Classic is available with `--emulator-root /path/to/pinned-emulator-checkout`; without that option Classic is structural-only. A failed gate prevents output. Local behavior equivalence is not physical durability or FUA translation proof. CC8E is an explicit synthetic boundary, not executed. Lower-level historical tools retain prior behavior. See [W08.5 handoff](../../release/handoffs/2026-12-02-W08.5-w04-gate.md).
+
+## W03 preservation gate (W08.6)
+
+Unified Native, checked Classic and final functional evaluations now require an additional 1,664-pair original/packed parser and capability regression plus three rejected controls. It explicitly reports retained F03 high-LBA truncation and F02 logical-index capability ambiguity, and does not prove capacity validation, physical port isolation or UNMAP safety. See [W08.6 handoff](../../release/handoffs/2026-12-02-W08.6-exp02-w03.md).

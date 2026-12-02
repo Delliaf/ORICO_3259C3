@@ -10,6 +10,7 @@ import tempfile
 import build as base
 import event_scan as scan
 import durability
+import trim_guard
 
 require=base.require
 
@@ -116,6 +117,7 @@ def build(raw,emulator_root,names=DEFAULT):
         image,packed=base.packer.build(raw,manifest)
         verify_packed(raw,image,modules,codes)
         w04=durability.gate(raw,image,emulator_root)
+        w03=trim_guard.gate(raw,image,emulator_root)
         # Recheck packed images, not merely individual object files. A scan-selected
         # build includes actual status code (original or replacement) in this test.
         composition=None
@@ -132,7 +134,7 @@ def build(raw,emulator_root,names=DEFAULT):
                       "configuration_preserved":packed["configuration_preserved"],
                       "outer_crc_count":len(packed["crc_after"]["outer"]),
                       "inner_checksum_count":len(packed["crc_after"]["inner"]),
-                      "packed_composition":composition,"w04_regression":w04,
+                      "packed_composition":composition,"w04_regression":w04,"w03_regression":w03,
                       "limits":["no proof of all interior entries or physical IRQ timing",
                                 "logical scan DPTR increment assumes experimental selected-DPTR semantics",
                                 "no physical MMIO or durability proof",

@@ -16,3 +16,7 @@ The optional registered Native modules are individually requalified as before, t
 Toolchain and pinned emulator core: see [native README](../native/README.md). See [handoff](../../release/handoffs/2026-12-02-W08.4-f01.md) for matrix counts, provenance, limitations and evidence required to advance.
 
 W08.5: F01 evaluation now also requires the bounded W04 packed-image preservation gate, including six rejected mutation controls; no FLUSH/FUA/cache changes or durability approval. See [W08.5](../../release/handoffs/2026-12-02-W08.5-w04-gate.md).
+
+## W05 EXP02 (W08.6)
+
+Report-only Classic or hybrid identity + No Auto Standby evaluation with pinned W05 tests and separate pinned emulator dependencies. Add `--module status_dispatch --module event_scan` for the two Native replacements. The W05 profile is an automatic idle timer bypass only, not a complete Always On solution. No export option, no approval. W03 and W04 preservation gates are required. See [W08.6 handoff](../../release/handoffs/2026-12-02-W08.6-exp02-w03.md) for reproduction and exact pins.

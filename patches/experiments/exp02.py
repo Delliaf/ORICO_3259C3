@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""W08.6: compose the pinned W05 EXP02 research profile and optional Native modules.
+
+Only local temporary test inputs; no exported SPI image, no hardware I/O.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE.parent/"native"))
+import build as base
+import multi
+import event_scan
+import durability
+import trim_guard
+import identity
+require=base.require
+
+W05_PIN="00c941daefa34372a70ef1cf2a888d30127e22e1"
+W05_EMU_PIN="917e974a935a9f75fccd585964f6d9bc52c4983c"
+W05_FILES={"classic-exp02.json":"3485e6e8cd6dd452ecef3f8fc7f9d449d0dff896",
+           "test_identity_native.c":"84c7d8f080661ab445606ea0106bf8b12e12760c",
+           "test_standby_native.c":"b03f168bbcf98f172804d7b2c73fa75e396a24ed"}
+W05_CORE={"cpu.c":"a25aa914142c4da71fb78d648089355cdfa74a55",
+          "cpu.h":"87929a58e9bbd87c2827284aa2f7998097512e91",
+          "w1_cpu.h":"6531553378c6b952ba20e4a86b016140fcd49eb8"}
+EXPECTED_TIMER={"timer_cases":204800,"stock_scheduled":1664,"candidate_prevented":1664,
+                "stock_busy_deferrals":1664,"stock_below_threshold":3072,"tail_cases":64,
+                "route_cases":64,"instructions":1019072,"serial_stub_calls":11648}
+EXPECTED_IDENTITY={"native_cases":82944,"instructions":3195136,"stock_port_oracle_mismatches":14400,
+                   "candidate_port_oracle_mismatches":0,"alternate_mode_cases":41472,
+                   "candidate_reserved_passthrough_cases":6912}
+CLASSIC_SHA="59ce311be3970c4bd88a217ad13b94cb25a6c3b8f2828f7e4d8ec0c0095b8d47"
+# All tested W05 contexts are reserved as ranges, not just the edited bytes.
+PROTECTED=((0x2096,0x20fa),(0x55d1,0x55e4),(0x6a76,0x6b44),
+           (0x3dca,0x3f1b),(0xd375,0xd3a1),(0xd0a7,0xd0c0),
+           (0xb82a,0xb899),(0xbf2c,0xbf54),(0xd349,0xd375),
+           (0xd38b,0xd3a1))
+PATCHES=((0x20ad,b"\x60\x08",b"\x80\x08","F01"),
+         (0x20b7,b"\xe5\x40",b"\xe5\x43","F02"),
+         (0x6a99,b"\x20\x1a\x03",b"\x02\x6b\x37","F07"))
+
+def verify_files(root,files):
+    for name,expected in files.items():
+        data=(root/name).read_bytes()
+        blob=hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+        require(blob==expected,"unpinned W05 dependency: "+name)
+
+def check_layout(modules):
+    for m in modules:
+        require(not any(multi.overlaps((m.start,m.end),p) for p in PROTECTED),
+                "native code intersects EXP02 context")
+        require(not any(multi.overlaps((o,o+len(old)),p) for o,old,_,_ in PATCHES for p in m.protected),
+                "EXP02 edit intersects protected native dependency")
+
+def construct(raw,native_image,modules,manifest):
+    check_layout(modules)
+    windows=base.verify_original(raw)
+    expected_edits=[identity.manifest_edit(o,old,new,f) for o,old,new,f in PATCHES]
+    def normalized(e):
+        return {**e,"expected":e["expected"].lower(),"replacement":e["replacement"].lower()}
+    require([normalized(e) for e in manifest["edits"]]==expected_edits,"W05 manifest differs from exact profile")
+    codes={}
+    edits=list(manifest["edits"])
+    for m in modules:
+        start=base.packer.W2[0]+m.start
+        code=native_image[start:start+m.end-m.start]
+        codes[m.name]=code
+        edits.append(identity.manifest_edit(m.start,windows[0][m.start:m.end],code,m.finding))
+    if modules:
+        multi.verify_packed(raw,native_image,modules,codes)
+    else:
+        require(raw==native_image,"unexpected native image")
+    image,report=base.packer.build(raw,{**manifest,"edits":edits})
+    for p,w in zip(base.packer.W2,windows):
+        expected=bytearray(w)
+        for o,old,new,_ in PATCHES:
+            require(expected[o:o+len(old)]==old,"EXP02 expected bytes")
+            expected[o:o+len(old)]=new
+        for m in modules:
+            expected[m.start:m.end]=codes[m.name]
+            for a,b in m.protected:
+                require(raw[p+a:p+b]==image[p+a:p+b],"protected native dependency changed")
+        require(image[p:p+base.LIMIT]==expected,"unexpected W2 changes")
+    for start,length in base.packer.W1:
+        require(raw[start:start+length]==image[start:start+length],"unexpected W1 change")
+    require(raw[0x40000:]==image[0x40000:],"unexpected suffix change")
+    if not modules:
+        require(report["output_sha256"]==CLASSIC_SHA and report["changed_bytes"]==42,
+                "EXP02 classic result mismatch")
+    return image,report
+
+def w05_test(raw,image,recovery_root,recovery_emulator_root,td):
+    src=recovery_root.resolve()/"research/recovery/classic"
+    core=recovery_emulator_root.resolve()/"emulator/core"
+    verify_files(src,W05_FILES);verify_files(core,W05_CORE)
+    (td/"original.bin").write_bytes(raw);(td/"candidate.bin").write_bytes(image)
+    results={}
+    for name,expected in (("standby",EXPECTED_TIMER),("identity",EXPECTED_IDENTITY)):
+        exe=td/("test_"+name)
+        base.run(["gcc","-std=c11","-O2","-Wall","-Wextra","-Werror","-pedantic",
+                  "-I",core,core/"cpu.c",src/f"test_{name}_native.c","-o",exe],td)
+        result=json.loads(base.run([exe,"original.bin","candidate.bin"],td))
+        require(result==expected,"W05 matrix mismatch: "+name)
+        results[name]=result
+    return results
+
+def evaluate(raw,emulator_root,recovery_root,recovery_emulator_root,names=()):
+    require(base.legacy.sha(raw)==base.legacy.SHA,"baseline hash")
+    src=recovery_root.resolve()/"research/recovery/classic"
+    verify_files(src,W05_FILES)
+    verify_files(recovery_emulator_root.resolve()/"emulator/core",W05_CORE)
+    manifest=base.legacy.strict_json(src/"classic-exp02.json")
+    modules=multi.select(names) if names else []
+    check_layout(modules)
+    native_image,native_report=multi.build(raw,emulator_root,names) if modules else (raw,None)
+    packed,report=construct(raw,native_image,modules,manifest)
+    with tempfile.TemporaryDirectory(prefix="orico-w08-exp02-") as directory:
+        td=Path(directory)
+        w05=w05_test(raw,packed,recovery_root,recovery_emulator_root,td)
+        matrix=identity.differential(raw,packed,emulator_root,td)
+        composition=None
+        if modules:
+            comp=td/"combined";comp.mkdir()
+            composition=event_scan.packed_diff([raw[p:p+base.LIMIT] for p in base.packer.W2],
+                    [packed[p:p+base.LIMIT] for p in base.packer.W2],emulator_root,comp)
+    return {"experiment":"W05_EXP02_identity_no_auto_standby","status":"hypothesis-not-approved",
+            "source_pin":W05_PIN,"w05_emulator_pin":W05_EMU_PIN,
+            "selected_native_modules":[m.name for m in modules],
+            "baseline_sha256":base.legacy.SHA,"in_memory_image_sha256":report["output_sha256"],
+            "changed_bytes":report["changed_bytes"],"configuration_preserved":report["configuration_preserved"],
+            "outer_crc_count":len(report["crc_after"]["outer"]),"inner_checksum_count":len(report["crc_after"]["inner"]),
+            "image_exported":False,"hardware_validated":False,"release_approved":False,
+            "w05":w05,"w08_identity":matrix,"native_qualification":native_report,
+            "final_packed_native_regression":composition,
+            "w04_regression":durability.gate(raw,packed,emulator_root),
+            "w03_regression":trim_guard.gate(raw,packed,emulator_root),
+            "limitations":["automatic timer only; no physical rail control or USB-loss/recovery fix",
+                           "reported timer mode page may still claim enabled",
+                           "no proof of all interior entries or physical IRQ timing",
+                           "RPM provenance and physical mapping remain unresolved",
+                           "F03 truncation and F02 capability index preserved, not repaired",
+                           "no hardware or deployment approval"]}
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("baseline",type=Path)
+    p.add_argument("--emulator-root",type=Path,required=True)
+    p.add_argument("--recovery-root",type=Path,required=True)
+    p.add_argument("--recovery-emulator-root",type=Path,required=True)
+    p.add_argument("--module",action="append",choices=sorted(multi.REGISTRY))
+    a=p.parse_args()
+    try:
+        report=evaluate(base.legacy.load(a.baseline),a.emulator_root,a.recovery_root,
+                        a.recovery_emulator_root,a.module or ())
+        print(json.dumps(report,indent=2,sort_keys=True))
+    except (OSError,ValueError,TypeError,RuntimeError,subprocess.TimeoutExpired) as e:
+        print("FAIL: "+str(e),file=sys.stderr);return 1
+    return 0
+if __name__=="__main__":
+    sys.exit(main())
