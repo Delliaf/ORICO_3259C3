@@ -16,7 +16,8 @@ public class OriginalIRQAliasProbe extends GhidraScript {
     void put(EmulatorHelper e,String s,int p,int v){e.writeMemory(a(s,p),new byte[]{(byte)v});}
     void step(EmulatorHelper e)throws Exception{check(e.step(monitor),"step "+e.getExecutionAddress()+" "+e.getLastError());steps++;}
     public void run()throws Exception{
-        check(currentProgram.getLanguageID().toString().equals("8051:BE:16:JMS56x-W2-alias-experimental"),"wrong profile");
+        String lang=currentProgram.getLanguageID().toString();
+        check(Set.of("8051:BE:16:JMS56x-W2-alias-experimental","8051:BE:16:JMS56x-W2-alu-experimental").contains(lang),"wrong profile");
         byte[] code=new byte[0xdf65];
         check(currentProgram.getMemory().getBytes(a("CODE",0),code)==code.length,"CODE read");
         check(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(code)).equals("2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54"),"baseline mismatch");
@@ -46,6 +47,7 @@ public class OriginalIRQAliasProbe extends GhidraScript {
             }
         }finally{e.dispose();}
         check(cases==64,"case count");
+        if(lang.contains("-alu-experimental"))check(parityMismatches==0,"corrected parity mismatch");
         println("ORIGINAL_IRQ_ALIAS_PASS cases="+cases+" checks="+checks+" steps="+steps+" parity_mismatches="+parityMismatches);
     }
 }
