@@ -17,11 +17,11 @@ from emulator.memory.spi import BASELINE,parse,read_source
 from emulator.memory.code_map import CodeMap
 from emulator.runner import CpuSession
 from emulator.hardware.bus import Bus,Region
-from emulator.storage.taskfile import F7,FD,capture,submit
+from emulator.storage.taskfile import F7,FD,capture,submit,decode
 from emulator.storage.service_queue import RETURN,ring,enter
 from emulator.storage.readback import readback,apply_payload
 from emulator.storage.completion import F7_COMPLETION,FD_COMPLETION,token,produce,dispatch,response_prefix
-from emulator.storage.ata import READ_DMA_EXT,IDENTIFY,SMART,good,bad,UNC
+from emulator.storage.ata import READ_DMA_EXT,IDENTIFY,SMART,good,bad,UNC,Request,WRITE_DMA_EXT,WRITE_DMA_FUA_EXT,FLUSH_EXT,SET_FEATURES
 from emulator.tools.taskfile_probe import packet,setup,HIGH,PAYLOAD
 from emulator.tools.event_probe import drive
 from emulator.tools.queue_probe import POOL,ROUTES,COMMON,seed,init_cpu
@@ -69,10 +69,18 @@ def producer_matrix(code,reference):
                 counts[kind]+=1;counts['instructions']+=n;counts['dispatch_steps']+=m
     return counts
 
-def lifecycle(code,w2,route,base,nodes,port,op,mode,failure,length_words=240,*,finish_integrity=False,from_request=False):
+def lifecycle(code,w2,route,base,nodes,port,op,mode,failure,length_words=240,*,finish_integrity=False,from_request=False,media_pair=None,request=None,reset_after=False):
     copy,response,node,scratch,off,pending,_=route
     if from_request and (base!=0xd400 or not finish_integrity):
         raise ValueError("bounded D400 request only")
+    if (media_pair is None)!=(request is None) or type(reset_after) is not bool or (reset_after and request is None):
+        raise ValueError('explicit media pair and command fixture required')
+    if request is not None:
+        if (not from_request or not isinstance(request,Request) or request.opcode!=op
+            or op not in (WRITE_DMA_EXT,WRITE_DMA_FUA_EXT,FLUSH_EXT,SET_FEATURES,READ_DMA_EXT)
+            or request.count!=1 or (mode!=2 if op==READ_DMA_EXT else mode!=0)
+            or (mode==2 and length_words!=232) or (mode==0 and length_words!=0)):
+            raise ValueError('unsupported explicit write lifecycle fixture')
     completion=F7_COMPLETION if copy==F7 else FD_COMPLETION
     regions=[Region(base,base+511,'service packet'),
              Region(response.status,response.fields+8,'taskfile response candidate'),
@@ -96,6 +104,8 @@ def lifecycle(code,w2,route,base,nodes,port,op,mode,failure,length_words=240,*,f
     regions.extend(Region(n,n+5,'queue node fixture') for n in POOL)
     bus=Bus(regions);seed(bus,nodes)
     p=bytearray(512);p[:32]=packet(op,0xc24f00 if op==SMART else HIGH if op==READ_DMA_EXT else 0,feature=0xd0 if op==SMART else 0)
+    if request is not None:
+        p[:32]=packet(op,request.lba,request.count,request.feature)
     p[12]=port+1;p[13]=mode;p[14]=16;p[15]=length_words;p[11]=0xa5
     p[508:]=b'\x11\x22\x33\x44'
     if from_request:
@@ -133,30 +143,43 @@ def lifecycle(code,w2,route,base,nodes,port,op,mode,failure,length_words=240,*,f
         assert dispatch(cpu,completion,base,None)[0]==RETURN
         assert ring(cpu,POOL)==nodes[:1]+(node,)+nodes[1:] and bus.values[base+11]==0xa5
         issued=cpu.snapshot()
-        e,a,b=setup(w2)
+        if request is not None:
+            assert decode(t,data=request.data)==request
+        e,a,b=setup(w2,media_pair)
         disk,other=(a,b) if port==0 else (b,a)
         with e.cpu:
-            disk.write(HIGH,PAYLOAD,fua=True)
-            other.write(HIGH,bytes([0xa7])*512,fua=True)
+            if request is None:
+                disk.write(HIGH,PAYLOAD,fua=True)
+                other.write(HIGH,bytes([0xa7])*512,fua=True)
+            other_before=other.snapshot()
             if failure=='unc':disk.fail_next('read','uncorrectable')
             timing={'latency':None,'timeout':1} if failure=='timeout' else {'latency':1}
-            serial=submit(e.scheduler,t,port,0,**timing)
+            serial=submit(e.scheduler,t,port,0,data=request.data if request is not None else b"",**timing)
             reports=drive(e,1)
-            assert other.read(HIGH)==bytes([0xa7])*512
+            assert other.snapshot()==other_before
+            if request is None:assert other.read(HIGH)==bytes([0xa7])*512
             if failure:
                 result=next(c.result for c in e.scheduler.completions() if c.serial==serial)
                 assert not result.ok and reports[-1]['reason']=='unmodeled-xdata'
                 assert serial not in e.retired and cpu.snapshot()==issued
                 if from_request:
                     assert bus.values[0xe799]==1 and bus.values[0xe787]==1
-                    return {'route':copy.entry,'base':base,'port':port,'opcode':op,
+                    report={'route':copy.entry,'base':base,'port':port,'opcode':op,
                             'failure':failure,'actual_queue_retained':True,'w2_fault':reports[-1],
                             'local_status':bus.values[base+11],'response_generated':False}
+                    if request is not None:
+                        report|={'ata_status':result.status,'ata_error':result.error,'ata_detail':result.detail}
+                    return report
                 # Explicit alternate W1 callback, not a bypass of the W2 trap.
                 w2_before=e.snapshot()
             else:
                 assert reports[-1].get('event')=='irq-return'
-                result=e.take(port,0,serial).result;assert result.ok and len(result.data)==512
+                result=e.take(port,0,serial).result
+                assert result.ok and len(result.data)==(0 if request is not None and op!=READ_DMA_EXT else 512)
+                if reset_after:
+                    before_reset=disk.snapshot()
+                    e.scheduler.reset_port(port)
+                    assert disk.snapshot()==before_reset and other.snapshot()==other_before
             def finish():
                 # Explicit flag fixture, original producer writes marker.
                 bus.inject(tuple(zip(completion.registers,fixture_values(completion,'failure' if failure else 'success'))))
@@ -209,6 +232,8 @@ def lifecycle(code,w2,route,base,nodes,port,op,mode,failure,length_words=240,*,f
                 assert e.snapshot()==w2_before
                 cpu.restore(issued)
                 assert ring(cpu,POOL)==nodes[:1]+(node,)+nodes[1:] and bus.values[base+11]==0xa5
+        if request is not None:
+            out|={'ata_status':result.status,'ata_error':result.error,'data_sha256':hashlib.sha256(result.data).hexdigest(),'virtual_reset_after_irq':reset_after}
         return out|{'route':copy.entry,'base':base,'port':port,'opcode':op,'mode':mode,
                     'length_words':length_words if mode==2 else 0,'trailer_overlap_bytes':max(0,2*length_words-464) if mode==2 else 0,
                     'failure':failure,'hypothetical_failure_callback':bool(failure),

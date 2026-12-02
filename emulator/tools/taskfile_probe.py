@@ -68,9 +68,14 @@ def cpu_copy(code,route,base,p,*,strict=False,replay=False):
             assert capture(cpu,route,base)==t and cpu.snapshot()==final
         return t
 
-def setup(code):
-    a=Media(CAPACITY,name='p0',kind='hdd',trim=True)
-    b=Media(CAPACITY,name='p1',kind='ssd',trim=True)
+def setup(code,media_pair=None):
+    if media_pair is None:
+        a=Media(CAPACITY,name='p0',kind='hdd',trim=True)
+        b=Media(CAPACITY,name='p1',kind='ssd',trim=True)
+    else:
+        if type(media_pair) is not tuple or len(media_pair)!=2 or any(not isinstance(m,Media) for m in media_pair):
+            raise ValueError('explicit pair of virtual media required')
+        a,b=media_pair
     sched=Scheduler(DualPorts(AtaDevice(a,rpm=5400),AtaDevice(b)))
     bus=Bus([Region(0x7000,0x7000,'explicit original ISR fixture',write_mask=0),
              Region(0x5004,0x5006,'explicit original ISR fixture',write_mask=0)])
