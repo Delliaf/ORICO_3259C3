@@ -7,6 +7,8 @@ from unittest.mock import patch
 import qualify as q
 import restore_env as restore
 import latest_gate as latest
+import abi15_gate as a15
+import placement_gate as pg
 class Qualification(unittest.TestCase):
     def test_registered_four(self):
         self.assertEqual(set(q.MODULES),set(q.exp02.multi.REGISTRY))
@@ -28,11 +30,21 @@ class Qualification(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"latest emulator mismatch"):latest.verify_sources(root,dest)
     def test_restore_lock(self):
         lock=json.loads(restore.LOCK.read_text())
-        self.assertEqual(len(restore.validate_lock(lock)["sources"]),91)
+        self.assertEqual(len(restore.validate_lock(lock)["sources"]),142)
         lock["sources"][0]["path"]="../escape"
         with self.assertRaises(ValueError):restore.validate_lock(lock)
     def test_environment_missing(self):
         with self.assertRaises(SystemExit):q.main(["nas-hybrid","missing.zip","--environment-root","missing-env"])
+    def test_abi15_pin(self):
+        manifest=json.loads((a15.HERE/"abi15-pins.json").read_text())
+        self.assertEqual(manifest["commit"],a15.PIN)
+        self.assertEqual(len(manifest["files"]),50)
+        self.assertEqual(pg.STACK["peak_delta"],3)
+        self.assertEqual(pg.STACK["full_stack_wrap_counterexamples"],128)
+    def test_bad_trace(self):
+        with tempfile.TemporaryDirectory() as d:
+            f=Path(d)/"trace";f.write_text("invalid")
+            with self.assertRaises(ValueError):pg.state_rows(f)
     def test_gate_no_claim(self):
         s=q.gate_status(False,{"crc_after":{"outer":[1]*10,"inner":[1,2]},"configuration_preserved":True},{},{})
         self.assertEqual(s["G2"]["state"],"partial")

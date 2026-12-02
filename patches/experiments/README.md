@@ -44,3 +44,7 @@ Full Hybrid EXP04 qualified. The ABI9 session path now adds a bounded capacity-s
 ## W08.13 — unified qualification
 
 Use `python3 patches/experiments/restore_env.py /owner-local/w08-env --github-cli` (or `--cache`), then `python3 patches/experiments/qualify.py all /owner-local/binaries_only.zip --environment-root /owner-local/w08-env --profile exp05`. Default profile EXP02; EXP05 explicit; R1/R2 not combined. Original, Classic and Hybrid are distinct; standalone Native rejects. Optional external local output only after gates, never a release. Four registered W2 modules; current ABI14 separately pinned alongside historical ABI9. See [W08.13 status and limits](../../release/handoffs/2026-12-02-W08.13-qualification.md).
+
+## W08.14 — ABI15 startup and placement qualification
+
+W08.13 full all run completed PASS on Original/Classic/4-module Hybrid EXP05. New ABI15 startup and actual packed caller/stack gates pass independently on the same images; full all command after final routing change not rerun. Restore fresh environment with new 142-source lock; `--environment-root` now resolves seven roots, retaining ABI9 and ABI14. EXP05 stack +1 byte beyond existing frame, full-stack wrap and denied-read traps remain explicit blockers; no physical IRQ/transport proof. See [W08.14](../../release/handoffs/2026-12-03-W08.14-abi15-placement.md).

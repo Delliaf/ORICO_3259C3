@@ -17,6 +17,8 @@ import zipfile
 import restore_env
 import exp02
 import latest_gate
+import abi15_gate
+import placement_gate
 
 base=exp02.base
 HERE=Path(__file__).resolve().parent
@@ -56,7 +58,7 @@ def build_one(raw,mode,profile,roots,modules):
         manifest=base.legacy.strict_json(HERE.parent/"original-reference.json")
         packed,structural=base.packer.build(raw,manifest)
         require(packed==raw and structural["changed_bytes"]==0,"reference not byte-identical")
-        qual=None;latest=None
+        qual=None;latest=None;startup=None;placement=None
     else:
         require(profile in PROFILES,"unknown profile")
         require(bool(modules)==(mode=="nas-hybrid"),"invalid module selection")
@@ -65,13 +67,16 @@ def build_one(raw,mode,profile,roots,modules):
         latest=latest_gate.gate(raw,packed,roots["latest"],any(n.startswith("carry_zero_") for n in modules),
              manifest=manifest,taskfile_source=roots["w05"]/"research/recovery/classic/test_taskfile_abi8.c",
              capacity=(profile=="exp05") if profile in ("exp04","exp05") else None)
+        startup=abi15_gate.gate(raw,packed,roots["abi15"])
+        placement=placement_gate.gate(raw,packed,roots["abi15"],roots["ghidra"],profile=="exp05")
     # Independent repacking check. It includes every actual edit, not a reconstruction of report counts.
     again,second=base.packer.build(raw,manifest)
     require(again==packed and second==structural,"packed image/report not reproducible")
     require(base.legacy.sha(packed)==structural["output_sha256"],"packed digest mismatch")
     result={"schema":1,"mode":mode,"profile":"reference" if mode=="original-reference" else profile,
             "standalone_native":False,"research_only":True,"release_approved":False,"hardware_validated":False,
-            "structural":structural,"qualification":qual,"current_emulator":latest,
+            "structural":structural,"qualification":qual,"historical_abi14":latest,"current_emulator":startup,
+            "placement_regression":placement,
             "module_map": [{"name":m.name,"window":"W2","banks":[0,1],"start":hex(m.start),
                              "end_exclusive":hex(m.end),"protected":[[hex(a),hex(b)] for a,b in m.protected],
                              "placement":"original allocated extent","rom_dependency":"none in local linked body",
@@ -87,7 +92,7 @@ def build_one(raw,mode,profile,roots,modules):
                           "W2":"fixed original extents, both banks; no free-space inference",
                           "global_stack_and_irq":"unproven",
                           "individual_config":"preserved"},
-            "gates":gate_status(mode=="original-reference",structural,qual,latest),
+            "gates":gate_status(mode=="original-reference",structural,qual,startup),
             "blockers":list(BLOCKERS),
             "rollback":{"sha256":base.legacy.SHA,"file_level_only":True,"physical_restore_proven":False}}
     return packed,manifest,result
@@ -120,16 +125,16 @@ def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("mode",choices=MODES);p.add_argument("baseline",type=Path)
     p.add_argument("--profile",choices=PROFILES,default="exp02")
-    for option in ("w08","w05","w05core","abi9","latest"):
+    for option in ("w08","w05","w05core","abi9","latest","abi15","ghidra"):
         p.add_argument("--"+option+"-root",type=Path)
-    p.add_argument("--environment-root",type=Path,help="root restored by restore_env.py; replaces five roots")
+    p.add_argument("--environment-root",type=Path,help="root restored by restore_env.py; replaces seven roots")
     p.add_argument("--module",action="append",choices=MODULES)
     p.add_argument("--local-output-dir",type=Path)
     a=p.parse_args(argv)
     if a.mode=="nas-native":p.error("standalone Native blocked; no output")
     if a.mode in ("original-reference","nas-classic") and a.module:p.error("modules require Hybrid")
     if a.mode=="original-reference" and a.profile!="exp02":p.error("reference has no experimental profile")
-    roots={n:getattr(a,n+"_root") for n in ("w08","w05","w05core","abi9","latest")}
+    roots={n:getattr(a,n+"_root") for n in ("w08","w05","w05core","abi9","latest","abi15","ghidra")}
     if a.environment_root:
         if a.mode=="original-reference" or any(v is not None for v in roots.values()):
             p.error("environment root is for Classic/Hybrid/all instead of individual roots")
@@ -137,16 +142,16 @@ def main(argv=None):
         try:
             record=json.loads((env/"environment.json").read_text())
             require(record["lock_sha256"]==restore_env.sha(restore_env.LOCK.read_bytes(),"sha256"),"environment lock mismatch")
-            require(record["verified_sources"]==91 and record["verified_packages"]==3,"environment incomplete")
+            require(record["verified_sources"]==142 and record["verified_packages"]==3,"environment incomplete")
             toolchain=env/"toolchain/root/usr"
             require((toolchain/"bin/sdcc").is_file() and (toolchain/"bin/ucsim_51").is_file(),"toolchain missing")
         except (OSError,ValueError,TypeError,KeyError) as e:
             p.error(str(e))
-        roots=dict(zip(("w08","w05","w05core","abi9","latest"),
-                   (env/"deps"/n for n in ("emu-w08","w05","emu-w05","emu-abi9","emu-abi14"))))
+        roots=dict(zip(("w08","w05","w05core","abi9","latest","abi15","ghidra"),
+                   (env/"deps"/n for n in ("emu-w08","w05","emu-w05","emu-abi9","emu-abi14","emu-abi15","ghidra-w08"))))
         os.environ["PATH"]=str(toolchain/"bin")+os.pathsep+os.environ.get("PATH","")
         os.environ["SDCC_HOME"]=str(toolchain)
-    if a.mode!="original-reference" and any(v is None for v in roots.values()):p.error("all five pinned dependency roots required")
+    if a.mode!="original-reference" and any(v is None for v in roots.values()):p.error("all seven pinned dependency roots required")
     if a.mode=="original-reference" and any(v is not None for v in roots.values()):p.error("reference does not use external dependencies")
     if a.local_output_dir:
         dest=a.local_output_dir.resolve()
