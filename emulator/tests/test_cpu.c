@@ -154,8 +154,33 @@ static void ie_latch(void) {
     assert(emu_step_mapped_ie(&cpu,&fault,EMU_FLAT,0,NULL,1)==EMU_SFR);
     assert(fault.address==0xe8 && memcmp(&before,&cpu,sizeof cpu)==0);count++;
 }
+static void taskfile_latch(void) {
+    for(unsigned a=0xaa;a<=0xba;a+=0x10) {
+        for(unsigned v=0;v<256;v++) {
+            init(0xf5,a,0);put(0xe0,v);
+            trap(EMU_SFR);
+            assert(emu_step_mapped_io(&cpu,&fault,EMU_FLAT,0,NULL,0,a)==EMU_OK);
+            assert(cpu.pc==2 && get(a)==v && fault.taskfile_write==a && fault.taskfile_value==v);count++;
+            init(0x75,a,v);
+            assert(emu_step_mapped_io(&cpu,&fault,EMU_FLAT,0,NULL,0,a)==EMU_OK);
+            assert(cpu.pc==3 && get(a)==v && fault.taskfile_write==a && fault.taskfile_value==v);count++;
+            init(0xe5,a,0);put(a,v);w1_cpu before=cpu;
+            assert(emu_step_mapped_io(&cpu,&fault,EMU_FLAT,0,NULL,0,a)==EMU_SFR);
+            assert(fault.address==a && !fault.write && !fault.taskfile_write && memcmp(&before,&cpu,sizeof cpu)==0);count++;
+            init(0x05,a,0);put(a,v);before=cpu;
+            assert(emu_step_mapped_io(&cpu,&fault,EMU_FLAT,0,NULL,0,a)==EMU_SFR);
+            assert(!fault.taskfile_write && memcmp(&before,&cpu,sizeof cpu)==0);count++;
+        }
+        init(0xf5,a,0);w1_cpu before=cpu;
+        assert(emu_step_mapped_io(&cpu,&fault,EMU_FLAT,0,NULL,0,a^0x10)==EMU_SFR);
+        assert(!fault.taskfile_write && memcmp(&before,&cpu,sizeof cpu)==0);count++;
+        init(0x75,a,0x55);cpu.code_size=2;before=cpu;
+        assert(emu_step_mapped_io(&cpu,&fault,EMU_FLAT,0,NULL,0,a)==EMU_CODE);
+        assert(!fault.taskfile_write && memcmp(&before,&cpu,sizeof cpu)==0);count++;
+    }
+}
 int main(void) {
-    all_opcodes();arithmetic();mul_div();decimal();compare_loop();control_stack();memory_bits();bus_and_faults();mapped_code();ie_latch();
-    printf("PASS: 10 groups, %u step/trap checks; 256 opcode classifications, exhaustive arithmetic, synthetic only\n",count);
+    all_opcodes();arithmetic();mul_div();decimal();compare_loop();control_stack();memory_bits();bus_and_faults();mapped_code();ie_latch();taskfile_latch();
+    printf("PASS: 11 groups, %u step/trap checks; 256 opcode classifications, exhaustive arithmetic, synthetic only\n",count);
     return 0;
 }

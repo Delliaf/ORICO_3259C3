@@ -12,7 +12,7 @@ struct emu_fault {
     enum emu_reason reason;
     enum emu_space space;
     uint16_t pc, address;
-    uint8_t opcode, opcode_valid, write, ie_access;
+    uint8_t opcode, opcode_valid, write, ie_access, taskfile_write, taskfile_value;
 };
 void emu_init(w1_cpu *s, const uint8_t *code, size_t size);
 /* Returns EMU_OK or a trap, leaves CPU unchanged on trap. */
@@ -27,4 +27,7 @@ enum emu_reason emu_step_mapped(w1_cpu *s,struct emu_fault *fault,enum emu_profi
 /* Opt-in IE byte/bit latch at A8. IRQ mapping remains caller-owned. */
 enum emu_reason emu_step_mapped_ie(w1_cpu *s,struct emu_fault *fault,enum emu_profile profile,
                                 unsigned irq_active,const uint8_t *map,unsigned ie_enabled);
+/* Explicit experimental write-only taskfile opcode latch, AA or BA (0 disables). */
+enum emu_reason emu_step_mapped_io(w1_cpu *s,struct emu_fault *fault,enum emu_profile profile,
+                                unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch);
 #endif

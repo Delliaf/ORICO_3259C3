@@ -1,7 +1,7 @@
 #include "cpu.h"
 #include <string.h>
 
-struct step { w1_cpu s; struct emu_fault f; enum emu_profile profile; const uint8_t *map; unsigned ie_enabled; };
+struct step { w1_cpu s; struct emu_fault f; enum emu_profile profile; const uint8_t *map; unsigned ie_enabled, taskfile_latch; };
 static void fail(struct step *t, enum emu_reason r, enum emu_space space, unsigned addr, unsigned write) {
     if (!t->f.reason) { t->f.reason=r; t->f.space=space; t->f.address=(uint16_t)addr; t->f.write=(uint8_t)write; }
 }
@@ -26,6 +26,9 @@ static uint8_t rd(struct step *t,unsigned a) {
     return direct_get(&t->s,a);
 }
 static void wr(struct step *t,unsigned a,uint8_t v) {
+    if (t->taskfile_latch && a==t->taskfile_latch) {
+        direct_put(&t->s,a,v);t->f.taskfile_write=(uint8_t)a;t->f.taskfile_value=v;return;
+    }
     if (!core_direct(t,a)) { fail(t,EMU_SFR,EMU_SFR_SPACE,a,1); return; }
     if (a==0x86 && v>1) { fail(t,EMU_SFR,EMU_SFR_SPACE,a,1); return; }
     if (a==0xa8) t->f.ie_access|=2;
@@ -63,9 +66,9 @@ void emu_init(w1_cpu *s,const uint8_t *bytes,size_t size) {
     if (!s) return;
     memset(s,0,sizeof *s); s->code=bytes; s->code_size=size; direct_put(s,0x81,7);
 }
-enum emu_reason emu_step_mapped_ie(w1_cpu *s,struct emu_fault *out,enum emu_profile profile,unsigned irq_active,const uint8_t *map,unsigned ie_enabled) {
+enum emu_reason emu_step_mapped_io(w1_cpu *s,struct emu_fault *out,enum emu_profile profile,unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch) {
     if (!s || !out || (profile<EMU_FLAT || profile>EMU_PAGE_96_HYPOTHESIS)) return EMU_BAD_ARGUMENT;
-    struct step t={0}; t.s=*s; t.f.pc=s->pc; t.profile=profile; t.map=map; t.ie_enabled=ie_enabled;
+    struct step t={0}; t.s=*s; t.f.pc=s->pc; t.profile=profile; t.map=map; t.ie_enabled=ie_enabled; t.taskfile_latch=taskfile_latch==0xaa||taskfile_latch==0xba?taskfile_latch:0;
     if (profile!=EMU_FLAT && direct_get(s,0x86)>1) { fail(&t,EMU_SFR,EMU_SFR_SPACE,0x86,0); goto done; }
     unsigned op=next(&t), lo=op&15, hi=op>>4;
     if (t.f.reason) goto done;
@@ -193,7 +196,12 @@ enum emu_reason emu_step_mapped_ie(w1_cpu *s,struct emu_fault *out,enum emu_prof
 #undef CY
     if (!t.f.reason) { parity(&t.s); *s=t.s; }
 done:
+    if (t.f.reason) { t.f.taskfile_write=0; t.f.taskfile_value=0; }
     *out=t.f; return t.f.reason;
+}
+
+enum emu_reason emu_step_mapped_ie(w1_cpu *s,struct emu_fault *out,enum emu_profile profile,unsigned irq_active,const uint8_t *map,unsigned ie_enabled) {
+    return emu_step_mapped_io(s,out,profile,irq_active,map,ie_enabled,0);
 }
 
 enum emu_reason emu_step_mapped(w1_cpu *s,struct emu_fault *out,enum emu_profile profile,unsigned irq_active,const uint8_t *map) {
