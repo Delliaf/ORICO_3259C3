@@ -7,11 +7,12 @@ import json
 from pathlib import Path
 import sys
 import zipfile
+from .memory.code_map import CodeMap
 from .memory.spi import BASELINE, ImageError, parse, read_source
 from .tools.build import BUILD, LIBNAME
 
 REASONS = ('ok', 'unmapped-code', 'unmodeled-sfr', 'unmodeled-xdata', 'unknown-movx-page',
-           'reserved-opcode', 'unmodeled-reti', 'divide-by-zero', 'bad-argument')
+           'reserved-opcode', 'unmodeled-reti', 'divide-by-zero', 'bad-argument', 'unknown-mask-rom')
 SPACES = ('none', 'code', 'sfr', 'xdata')
 PROFILES = ('flat', 'dual-dptr-experimental')
 READ = C.CFUNCTYPE(C.c_int, C.c_void_p, C.c_uint16, C.POINTER(C.c_uint8))
@@ -33,21 +34,27 @@ class CpuSession:
     def __init__(self, code, pc=0, library=None, *, profile='flat', bus=None, irq=None):
         self.irq = irq
         self.handle = None
-        if not isinstance(code, bytes) or not 1 <= len(code) <= 65536:
-            raise ValueError('CODE must contain 1..65536 immutable bytes')
+        kinds = None
+        if isinstance(code, CodeMap):
+            code_digest = code.digest()
+            code, kinds = code.materialize()
+        elif isinstance(code, bytes) and 1 <= len(code) <= 65536:
+            code_digest = hashlib.sha256(code).hexdigest()
+        else:
+            raise ValueError('CODE must be immutable bytes or CodeMap')
         if type(pc) is not int or not 0 <= pc <= 65535:
             raise ValueError('invalid PC')
         if profile not in PROFILES:
             raise ValueError('invalid CPU profile')
         self.profile, self.bus = profile, bus
-        self.code_sha256 = hashlib.sha256(code).hexdigest()
+        self.code_sha256 = code_digest
         self.callback_error = None
         lib = self.lib = C.CDLL(str(library or BUILD/LIBNAME))
         lib.emu_session_abi.argtypes = []
         lib.emu_session_abi.restype = C.c_uint
-        if lib.emu_session_abi() != 3:
+        if lib.emu_session_abi() != 4:
             raise ValueError('unsupported CPU library ABI')
-        lib.emu_session_create.argtypes = [C.POINTER(C.c_uint8), C.c_size_t, C.c_uint16]
+        lib.emu_session_create.argtypes = [C.POINTER(C.c_uint8), C.c_size_t, C.c_uint16, C.POINTER(C.c_uint8)]
         lib.emu_session_create.restype = C.c_void_p
         lib.emu_session_destroy.argtypes = [C.c_void_p]
         lib.emu_session_destroy.restype = None
@@ -66,7 +73,8 @@ class CpuSession:
         lib.emu_session_restore.argtypes = [C.c_void_p, C.c_uint16, C.POINTER(C.c_uint8), C.POINTER(C.c_uint8)]
         lib.emu_session_restore.restype = C.c_int
         raw = (C.c_uint8 * len(code)).from_buffer_copy(code)
-        self.handle = lib.emu_session_create(raw, len(code), pc)
+        mapping = None if kinds is None else (C.c_uint8 * len(kinds)).from_buffer_copy(kinds)
+        self.handle = lib.emu_session_create(raw, len(code), pc, mapping)
         if not self.handle:
             raise MemoryError('native CPU allocation failed')
         if lib.emu_session_profile(self.handle, PROFILES.index(profile)):
@@ -157,7 +165,7 @@ class CpuSession:
             if not failed:
                 self.irq.accept(source)
             return {'pc': pc, 'next_pc': self.pc, 'opcode': None,
-                    'reason': 'unmapped-code' if failed else 'ok', 'space': 'code',
+                    'reason': REASONS[failed], 'space': 'code',
                     'address': source.vector, 'write': False,
                     'detail': None, 'event': 'irq-entry', 'irq': source.name}
         result = (C.c_uint16 * 6)()
@@ -213,11 +221,13 @@ def probe(image, bank, window, pc=0, budget=10000, breakpoints=(), trace=False, 
     limit = maximum if code_limit is None else code_limit
     if type(limit) is not int or not 1 <= limit <= len(data):
         raise ValueError('invalid CODE limit')
-    with CpuSession(data[:limit], pc, profile=profile, bus=bus) as cpu:
+    code_map = CodeMap.image_view(image, bank, window, limit=limit)
+    with CpuSession(code_map, pc, profile=profile, bus=bus) as cpu:
         report = cpu.run(budget, breakpoints, trace)
         sfr = cpu.state()['sfr']
     report.update({'image_sha256': image.digest, 'bank': bank, 'window': window,
                    'mapping': 'experimental-flat-offset-0', 'code_limit': limit,
+                   'code_map_sha256': code_map.digest(),
                    'hardware_validated': False, 'cpu_profile': profile, 'peripherals': 'unmodeled' if bus is None else 'explicit-xdata-model',
                    'registers': {'a': sfr[0x60], 'b': sfr[0x70], 'sp': sfr[1],
                                  'psw': sfr[0x50], 'dptr': sfr[2+2*(sfr[6] if profile != 'flat' else 0)] | (sfr[3+2*(sfr[6] if profile != 'flat' else 0)]<<8)}})
