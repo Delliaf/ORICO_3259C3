@@ -66,3 +66,7 @@ See [ORIGINAL_PHASE20_A.md](ORIGINAL_PHASE20_A.md) / [ORIGINAL_PHASE20_B.md](ORI
 
 ## Original W2 P-code context propagation
 [CONTEXT_FLOW.md](CONTEXT_FLOW.md) documents headless candidate CFG extraction, strict known-bit propagation and explicit conditional DPS/PSW context analysis. Run test_context_flow.sh with verified owner-local original and pinned E0/Phase20 data. Exported call-context and memory-site tables can be imported as conditional Ghidra comments using flow_annotation_plan.py / AnnotateFlowSites.java. These do not assert physical MMIO or universal ABI. Keep original images, generated TSVs and annotated Ghidra projects private. No full call-return summaries or complete indirect graph yet.
+
+
+## Bounded call-return summaries
+[RETURN_SUMMARIES.md](RETURN_SUMMARIES.md) describes opt-in leaf_returns.py and nested_returns.py, using prior verified raw P-code graphs to propagate state through bounded ordinary returns. Both Ghidra and the independently compiled native emulator validate predicted masks on original helper code. The normal-return, DPS0/1 and flat architectural assumptions remain explicit; unmodeled effects fall back to TOP. test_return_summaries.sh packages the component tests (combined wrapper not yet run). No universal ABI, recursive/loop summaries or physical hardware claims.
