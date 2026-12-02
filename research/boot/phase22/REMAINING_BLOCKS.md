@@ -28,3 +28,7 @@ Actual original local service packet selection, task registration, scheduler, FD
 ## Phase23D update
 
 W2 original queue producer/consumer and foreground reconstructed, actual scan caller53C7, TUR local response and READ/WRITE6/10/16 to descriptor6300..6313 and ABD3 observed completion gate. 1142 bounded sessions, 69142 compared writes. Explicit external MMIO observations, not hardware transport; 54D0 ingress, C013 boot, bit23/7B IRQ, error recovery and real response still open. No native replay/SDCC/link or deployment. See REPORT_23D.md.
+
+## Phase23F update
+
+Actual C041/6595/9CDF/541D->54D0 or5511, 551C/TUR/A58D/B974 local chain reproduced, repeated command same CPU. 3000 slot producer, physical readiness and counter readbacks, deferred5215, error recovery, true IRQ and port ownership remain open. SDCC object compilation restored, target linking/ABI and independent native replay not proven. See REPORT_23F.md.
