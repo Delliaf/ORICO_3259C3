@@ -1,0 +1,52 @@
+# Experimental JMS56x Window 2 Ghidra language
+
+Research-only tooling for ORICO 3259C3 project 0565, version 105.1.0.7. Issue [#20](https://github.com/Delliaf/ORICO_3259C3/issues/20). Independent tooling branch; no firmware bytes, original images, generated listings, or device operations.
+
+## Install / restore
+
+Ghidra 12.2 official release, OpenJDK 25, Python 3.10+; tested Debian 13 x86_64. The bootstrap below is for a developer-profile Linux sandbox with apt permissions. It verifies the upstream ZIP SHA-256. For an existing installation use install.py directly (four exact upstream source hashes checked). Only new `jms56x_w2_experimental.*` files are generated in the existing 8051 languages directory; standard 8051 sources remain unchanged.
+
+```sh
+sh tools/ghidra-jms56x/bootstrap-ghidra.sh
+G=/workspace/orico-lab/toolchains/ghidra_12.2_PUBLIC
+python3 tools/ghidra-jms56x/install.py "$G"
+sh tools/ghidra-jms56x/test.sh "$G"
+```
+
+Profile ID: `8051:BE:16:JMS56x-W2-experimental`. It is **opt-in for W2**, never select it by default for W1. In headless analysis use `-processor 8051:BE:16:JMS56x-W2-experimental -cspec default`. The latter is a generic placeholder ABI, not a recovered JMicron ABI. Each agent must use a separate Ghidra project directory. Keep heap bounded (`GHIDRA_HEADLESS_MAXMEM=768M` and `-max-cpu 1` for small cases). Do not run imports against another agent's project or commit generated outputs.
+
+## Verified SPI intake
+
+The importer uses the existing E0 codec and parser pinned at commit `efef63b5e3ddb0b6d5336c26baa075a906a6c629`; both source hashes are verified before executing them. Provide that checkout or an exact copy of the two files in emulator/memory. It requires a regular raw SPI file or the known ZIP layout, matching independent dumps/header for ZIP, SHA-256 and all ten outer CRCs and both inner checksums; baseline decoded hashes enforced for the original baseline. The optional expected hash is explicit for synthetic or separately identified same-layout input. Original is never overwritten.
+
+```sh
+python3 tools/ghidra-jms56x/import_spi.py /owner-local/binaries_only.zip \
+  --emulator-root /path/to/pinned-e0-checkout --ghidra "$G" \
+  --bank 0 --window 2 --profile jms56x-w2 \
+  --out /owner-local/new-b0w2-project
+```
+
+Output must be a new private directory: window.bin, manifest.json, Ghidra project and local analysis.log. All derived bytes must stay outside Git. By default import only, no speculative auto-analysis; use `--analyze` explicitly when appropriate or `--prepare-only` for extraction without Ghidra. Window 1 uses standard 8051 and requires `--window 1 --profile standard`. All windows are imported as separate flat offset-zero CODE views; this is not a proven physical CODE map. No automatic inter-window aliasing or dynamic bank switch, no inferred ROM. Repeat with explicit bank 1 as needed. For reproducible synthetic import regression:
+```sh
+python3 tools/ghidra-jms56x/test_import.py "$G" /path/to/pinned-e0-checkout
+```
+
+## Model and evidence
+
+Fixed-pair hypothesis from W01 Phase15, especially `research/boot/phase15/w2_cpu.h`, `abi_contract.csv` (AB00/AB1C) and `project/include/jmicron_sfr_sdcc.h` at commit `ef13b3b33b6c2e66b54626c4b31a0d10b224c133`. Compare emulator PR #16 E2a and E2b-CODE (live head at task start `02b49c81421a2c1f6adac3513d78da3d7ed57037`). See local candidate `profile.json`; this is not the coordinator-owned shared index, does not claim silicon verification, and defines no default reset.
+
+SFR 82/83 and 84/85 are fixed low/high backing pairs; selector 86 equals 0 or 1. Six opcodes (90, A3, E0, F0, 93, 73) use the selected pointer; direct byte aliases remain fixed. Unsupported selector use emits opaque `jms_unknown_dps`; unknown reads/targets remain opaque, Ghidra EmulatorHelper stops on the unimplemented operation. Direct writes of invalid selector are retained in static state; unlike the stricter native emulator, this profile traps on selected-pointer use, not every direct write. Paged MOVX E2/E3/F2/F3 emits opaque read/write rather than guessing an address page. Opaque ops are **not** an executable hardware model. Generic upstream SFR derivative labels stripped in candidate pspec; inherited bit-space mapping, register bank behavior, flags, SP and other standard semantics are not newly validated. Do not equate Ghidra P-code with a hardware oracle.
+
+## Verification checkpoint 2026-12-02
+
+Base main 94af7033f4e7c4a4a05e7f4e1439631f050a8617. Baseline SHA256 6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f (identity only; original input NOT RUN). Synthetic 192-byte CPU fixture SHA256 de78e4bb8e15f1c5d4c21d1d9147c220d664d5179e71082fd4bc786b405ff235. Synthetic SPI fixture SHA256 9f4ead752cc30d81b05de4725f46358d5c6bd8cc476f45eb41ab477cfc2985fd. Both generated locally by scripts; no binaries committed.
+
+After the disposable ATL environment stopped, restored tools and Ghidra from verified download, reconstructed source from recorded commands and reran the committed-source suite. `sh test.sh "$G"` exit 0: SLEIGH compile PASS (upstream-style NOP/extension/unreferenced Rel16 warnings), JMS56X_PASS checks=227, STOCK_8051_PASS. Decompiler recovered distinct XDATA writes 0x1234=0x11 and 0x5678=0x22. Expected 28 opaque operation stops including invalid selectors and paged MOVX. `python3 test_import.py "$G" e0-pinned` exit 0: IMPORT_REGRESSION_PASS cases=9; four view preparations, real synthetic Ghidra project import, reject wrong SHA, bad CRC, mismatched ZIP and invalid W1 profile. Source remains immutable. No original-image analysis, complete ISA differential, hardware verification, release build or deployment.
+
+## Next / rollback
+
+Keep W01 and emulator ownership unchanged. Next: independently compare valid-domain P-code traces against the pinned native emulator (and standard ISA against uCsim), extend evidence-linked neutral labels and add explicit candidate bank/ROM maps only after provenance is verified. Request review through #17. Do not merge as a firmware release. Rollback: stop selecting the experimental language or remove only its own generated `jms56x_w2_experimental.*` files from a stopped Ghidra installation; stock files were not edited. Sandbox storage is disposable; this repository, not ATL, is source of truth.
+
+## Upstream attribution
+
+Ghidra by NSA, Apache-2.0, official tag [Ghidra_12.2_build](https://github.com/NationalSecurityAgency/ghidra/tree/Ghidra_12.2_build). Generator uses the installed upstream 8051 SLEIGH/processor/compiler files, pinned by SHA-256, with a local derivative; preserve upstream license and notices when redistributing generated files. No third-party ASMedia code imported, no upstream binaries or generated source copied into this repository.
