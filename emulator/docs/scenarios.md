@@ -53,3 +53,5 @@ S01 now has eight bounded original reset-entry diagnostic executions (strict and
 ### E4A-IE / IRQ checkpoint
 
 Original W2 boot candidate advances to E8 SFR write at A968 (25083 instructions). Four original interrupt entry paths in both banks tested with explicit injected IRQ and synthetic IE source bindings, stop on first unmodeled read. These checks do not prove device IRQ routing, recovery or a complete ISR. Full S01–S18 acceptance remains incomplete. See [E4A-IE/IRQ](E4A_IE_IRQ.md).
+
+E4A-ISR: original handlers now reach RETI in 3264 explicit synthetic status cases across both W2 banks, with deterministic replay. Other cases stop on unsupported MMIO. No complete device-triggered IRQ or full S01–S18 acceptance. See [matrix](E4A_ISR_MATRIX.md).

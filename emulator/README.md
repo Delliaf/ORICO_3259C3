@@ -80,3 +80,7 @@ See [E2b-RESET](docs/E2B_RESET.md) for configurable synthetic reset and optional
 | E5 | Boot and all 18 scenario outcomes; differential regression original vs modified | open |
 
 Never substitute a high-level SCSI responder for actual execution of firmware and claim end-to-end equivalence. Hardware models must distinguish observed effects, inferred behavior and experimental assumptions. See [E0 handoff](docs/E0.md), [E1 handoff](docs/E1.md) and [regression matrix](docs/scenarios.md).
+
+### E4A-ISR original handler matrix
+
+See [E4A-ISR](docs/E4A_ISR_MATRIX.md) and `python -m emulator.tools.isr_matrix /owner-local/binaries_only.zip --out /owner-local/new-isr.json`. All four original W2 handlers reach RETI under some explicit synthetic status fixtures; other branches trap rather than invent hardware replies. No physical acknowledgment semantics or IRQ routing claim.
