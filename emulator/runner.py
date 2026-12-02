@@ -155,6 +155,12 @@ class CpuSession:
         if self.irq is not None:
             self.irq.restore(snapshot.irq)
 
+    def reset(self, policy):
+        """Apply an explicit synthetic reset; CODE identity remains unchanged."""
+        from .hardware.reset import reset_snapshot
+        self.restore(reset_snapshot(self,policy))
+        self.callback_error = None
+
     def step(self):
         self.callback_error = None
         handle = self._active()
