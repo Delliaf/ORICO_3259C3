@@ -27,3 +27,7 @@ Scope: ORICO 3259C3, project 0565, 105.1.0.7, physical JMS561U (owner observatio
 ## Next bounded work
 
 Classify raw direct-call candidates against W01/Ghidra instruction inventory and trace scheduler exclusion plus actual owner life. Native C452/B907/5CCB/18CF and fresh context-tagged IDENTIFY producer/consumer evidence are needed to design a correct RPM writer. Independently trace W1 GPIO/power policy without removing original safe stop/flush paths. Coordinate W08 on narrowly qualified profiles and CODE-as-data. No release, merge, or hardware operations.
+
+## Amendment — native scheduler and IDENTIFY checkpoint
+
+See [scheduler/IDENTIFY ownership report](SCHEDULER-IDENTIFY-OWNERSHIP-HANDOFF.md), 663e8762910067a5df6907b90e321e70841c747d. Actual7CC0 dispatch order now witnessed with real C452-produced callback, 32/256 explicit pending/error/active cases replace B907 within same turn and later discard5CCB. This rules out relying solely on bit10 scheduler gate for isolation, but upstream concurrency reachability, physical ownership and safe retirement remain unproved. Native IDENTIFY parser 448 pairs incl112 accepted synthetic cases independently confirms no Word217 or RPM cache access; observed diagnostic header rejected in state2. No safe new RPM hook yet, do not treat cache4C04..07 as dedicated RPM storage. No change to release gates, manifests or other readiness rows. Full G2 and G3–G6 open.
