@@ -63,7 +63,7 @@ static void check_trap(w1_cpu *c){
 int main(int argc,char **argv){
  assert(argc==3||argc==4);unsigned experimental=argc==4;
  static uint8_t images[2][524288];load(argv[1],images[0]);load(argv[2],images[1]);
- unsigned scope=0,group=0,selected=0,invalid=0,idle=0,rw_group=0,rw_selected=0,rw=0,producer=0,uart_strict=0;
+ unsigned scope=0,group=0,selected=0,invalid=0,idle=0,rw_group=0,rw_selected=0,rw=0,producer=0,uart_strict=0,stop_producer=0,owner_mismatch=0,owner_matched=0;
  const unsigned contexts[]={0,1,14,15,16,255};
  for(unsigned b=0;b<2;b++)for(unsigned rb=0;rb<4;rb++)for(unsigned mode=0;mode<2;mode++)
  for(unsigned i=0;i<6;i++)for(unsigned count=0;count<=2;count+=2){
@@ -119,12 +119,40 @@ int main(int argc,char **argv){
     set_cb(&c[v],0xd883);async_turn(&c[v],1);assert(recover_cb(&c[v])==0xd375&&slot(&f[v],0)==0xd38b&&c[v].iram[0x45]==2&&f[v].x[0x3513]==lane);}
   }compare(c,f,0,0);producer++;
  }
+ /* Actual CD06 producer -> D38B taskfile preparation. Two independent
+    continuations from a pre-submission snapshot: strict DD9A/E8 stop,
+    and explicit post-response D883 entry. No assumed physical response.
+    Changing 3513 between them is an artificial ownership counterexample. */
+ for(unsigned b=0;b<2;b++)for(unsigned rb=0;rb<4;rb++)for(unsigned lane=0;lane<2;lane++)
+ for(unsigned changed=0;changed<2;changed++)for(unsigned response=0;response<2;response++){
+  fixture f[2]={0};w1_cpu c[2];unsigned target=lane^changed;
+  for(unsigned v=0;v<2;v++){
+   base(&c[v],&f[v],images[v]+0x10000+0x20000*b,rb,14,lane,0,2);
+   c[v].iram[0x43]=lane;bit_put(&c[v],0x10,1);set_cb(&c[v],0xcd06);
+   f[v].x[0x3f9e]=0xa5;f[v].x[0x3f9f]=0x5a;
+   async_turn(&c[v],0);
+   assert(f[v].x[0x3513]==lane&&recover_cb(&c[v])==0xd38b&&c[v].iram[0x45]==2&&slot(&f[v],0)==0xc329&&slot(&f[v],1)==0xba4c&&slot(&f[v],2)==0);
+   async_turn(&c[v],0);assert(recover_cb(&c[v])==0xdd9a&&f[v].x[0x342e]==0xe5&&f[v].x[0x7e2d]==5);
+   fixture tf=f[v];w1_cpu tc=c[v];tc.ctx=&tf;
+   run_until(&tc,0x7cc0,0xd4c0,0,0);check_trap(&tc);
+   /* Post-response fixture starts before DD9A, not after the trap. */
+   f[v].x[0x342c]=response;f[v].x[0x3513]=target;set_cb(&c[v],0xd883);
+   async_turn(&c[v],1);assert(recover_cb(&c[v])==0xc329&&c[v].iram[0x45]==1&&slot(&f[v],0)==0xba4c);
+   async_turn(&c[v],0);assert(recover_cb(&c[v])==0xd883&&f[v].x[0x3f9e + target]==!response);
+   assert(f[v].x[0x3f9e + (target^1)]==(target?0xa5:0x5a));
+   async_turn(&c[v],1);assert(recover_cb(&c[v])==0xba4c&&c[v].iram[0x45]==0);
+   async_turn(&c[v],0);
+   if(response){assert(recover_cb(&c[v])==0xd349&&slot(&f[v],0)==0xd375&&slot(&f[v],1)==0xd38b&&slot(&f[v],2)==0xc329);async_turn(&c[v],0);assert(f[v].x[0x342e]==0xea&&f[v].x[0x7e2d]==0x2d&&recover_cb(&c[v])==0xdd9a);}
+   else assert(recover_cb(&c[v])==0xd883&&c[v].iram[0x45]==0);
+   assert(f[v].x[0x3513]==target&&f[v].x[0x348a]==0x55&&f[v].x[0x3feb]==2);
+  }compare(c,f,0,0);stop_producer++;if(changed)owner_mismatch++;else owner_matched++;
+ }
  for(unsigned b=0;b<2;b++)for(unsigned rb=0;rb<4;rb++){
   fixture f={0};w1_cpu c;base(&c,&f,images[0]+0x10000+0x20000*b,rb,14,0,0,2);
   set_cb(&c,0xaa9e);bit_put(&c,0x10,1);f.x[0x3514]=0;run_until(&c,0x7cc0,0xdcd9,0,0);
   struct emu_fault fault;w1_cpu before=c;assert(emu_step_mapped_ie(&c,&fault,EMU_FLAT,0,NULL,1)==EMU_SFR);
   assert(fault.pc==0xdcd9&&fault.address==0x98&&!fault.write&&!memcmp(c.iram,before.iram,256)&&!memcmp(c.sfr,before.sfr,128));uart_strict++;
  }
- printf("{\"scope_pairs\":%u,\"group_stack_replaced\":%u,\"selected_stack_replaced\":%u,\"invalid_or_empty\":%u,\"rw_pairs\":%u,\"rw_idle\":%u,\"rw_group\":%u,\"rw_selected\":%u,\"producer_pairs\":%u,\"strict_uart_cases\":%u,\"strict_e8_traps\":%llu,\"uart_tx\":%llu,\"uart_wait_steps\":%llu,\"instructions\":%llu}\n",scope,group,selected,invalid,rw,idle,rw_group,rw_selected,producer,uart_strict,strict_e8,uart_tx,uart_wait_steps,instructions);
+ printf("{\"scope_pairs\":%u,\"group_stack_replaced\":%u,\"selected_stack_replaced\":%u,\"invalid_or_empty\":%u,\"rw_pairs\":%u,\"rw_idle\":%u,\"rw_group\":%u,\"rw_selected\":%u,\"producer_pairs\":%u,\"stop_producer_pairs\":%u,\"owner_mismatch_pairs\":%u,\"owner_matched_pairs\":%u,\"strict_uart_cases\":%u,\"strict_e8_traps\":%llu,\"uart_tx\":%llu,\"uart_wait_steps\":%llu,\"instructions\":%llu}\n",scope,group,selected,invalid,rw,idle,rw_group,rw_selected,producer,stop_producer,owner_mismatch,owner_matched,uart_strict,strict_e8,uart_tx,uart_wait_steps,instructions);
  return 0;
 }
