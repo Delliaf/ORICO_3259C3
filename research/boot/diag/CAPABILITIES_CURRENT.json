@@ -263,8 +263,8 @@
       "purpose": "Selected reports, response decoding, comparisons and actual backup verification",
       "address_space": "local files",
       "original_handler": "not a firmware handler",
-      "request_response": "bench/flash/power/incidents plus session/response/timing/native/uart; read-only selected evidence import and storage-event correlation",
-      "physical_status": "persistent lab 46 collected /43 PASS /3 SKIP; prior standalone decoder1197 PASS; Windows event collector NOT RUN",
+      "request_response": "standard SCSI 13 response kinds/bundle, smart JSON and cross-report comparison, bench/flash/power/incidents/session/response/timing/native/uart",
+      "physical_status": "persistent source-only lab 58 collected/55 PASS/3 SKIP, 157234+ synthetic matrix cases",
       "limitations": "No live transport; Windows collector/GUI/Tk and private UART catalog not run; imported power digests not authenticated; event log coverage, physical disk attribution and causality not established; no portable EXE qualification.",
       "consumers": [
         "W01",
@@ -277,7 +277,8 @@
         "REPORT_DIAG7E.md",
         "REPORT_DIAG7F.md",
         "REPORT_DIAG7L.md",
-        "REPORT_DIAG7M.md"
+        "REPORT_DIAG7M.md",
+        "REPORT_DIAG7N.md"
       ],
       "live_authorized": false
     },
@@ -337,6 +338,28 @@
       ],
       "evidence": [
         "REPORT_DIAG7K.md"
+      ],
+      "live_authorized": false
+    },
+    {
+      "id": "standard_metadata_batch",
+      "purpose": "Read standard SCSI metadata and five mode page controls in two command widths",
+      "address_space": "standard SCSI metadata only",
+      "original_handler": "standard SCSI response interfaces; new forms not target-qualified",
+      "request_response": "050 optional closed batch, maximum51 requests, 37 new forms",
+      "physical_status": "80/80 mocked/software groups twice, actual Windows050 NOT RUN",
+      "limitations": "Owner isolated spare only; not a general live whitelist; read-side effects and physical support unknown; no setting writes, no vendor commands; logical LUN not physical bay",
+      "consumers": [
+        "DIAG",
+        "CLASSIC",
+        "W01",
+        "LEAD",
+        "EMU",
+        "W08"
+      ],
+      "evidence": [
+        "REPORT_DIAG7O.md",
+        "REPORT_DIAG7N.md"
       ],
       "live_authorized": false
     }

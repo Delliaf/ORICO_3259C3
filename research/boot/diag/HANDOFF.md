@@ -191,3 +191,7 @@ REPORT_DIAG7L.md. Termalin actual lowercase diag runner works; uppercase exit64,
 ## DIAG.7m — Windows storage incident timeline
 
 REPORT_DIAG7M.md. New read-only optional Windows System event collector and offline incidents mode: ten provider allowlist, bounded UTC groups, explicit missing/truncated coverage, multiple reported removals and signed reset/retry-to-removal gap. No root cause or ORICO attribution; no raw messages or serials. Five new test groups PASS; 46 collected/43 pass/3 skip on persistent lab. Windows PowerShell collector NOT RUN, actual incident input absent. 040 still missing; no device/settings operation, firmware, private transfer or ATL.
+
+## DIAG.7n/7o — batch storage diagnostics and USB Bench 0.5.0
+
+REPORT_DIAG7N.md: 13 standard response types, SMART JSON, selected cross-report comparison, 157234+ synthetic matrix cases; 58 workbench groups collected /55 PASS/3 SKIP. REPORT_DIAG7O.md/trial050: maximum51 standard requests, 37 new forms, first five preserve040, explicit STANDARD consent; only precise current unsupported statuses allowed to continue, other anomalies stop. 80/80 host tests twice, selftest PASS, exact patch replay. Actual Windows050 NOT RUN, no settings changed, no vendor/ATA passthrough/Flash/MMIO in default. Await physical report; legacy 040 importer does not yet support full050. No private transfer or release.
