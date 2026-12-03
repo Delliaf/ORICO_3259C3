@@ -73,3 +73,7 @@ REPORT_23J3I.md, w2_context_finalize23.py/.json, reconstruction_registry23j3i.js
 ## Phase23J.3j
 
 REPORT_23J3J.md, jm_w2_response_dispatch23.c, w2_response_dispatch23_test.py/.json, reconstruction_registry23j3j.json. 19304 host logical C comparisons (17392 full dispatch/1552 delegated8E1F entry/360 finalize),16240 reads/20504 writes/510224 steps, two identical results, owner-offset mutant rejected. Response continuation54/55 distinct from SATA6C/6D; 5DB6 state/guard paths and99F9 staging; DF45/D16B clears owner slot only mode0/owner<15, clears state/flags thenDF5E. IRQ/SFR guard and8E1F body excluded, no physical USB completion. Local only, no ATL or new CI, SDCC/native not run. Next8E1F/A0C2 and response callbacks,4C42..4C8F and actual RPM bounds/provenance. No hardware/patch/merge/release.
+
+## Phase23J.3k
+
+REPORT_23J3K.md, jm_w2_response_poll23.c, w2_response_poll23_test.py/.json, reconstruction_registry23j3k.json. 11904 logical C comparisons,5760 reads/10560 writes/125504 steps, two identical results, retained-EA mutant rejected. D49F/D713 and D4B3/D724 independent guard save slots and masks; C37F/C5C0/C5E8 polling,9ED8 staging,D9E4 reset. Guard nesting/timing/IRQ delivery and actual USB completion unproven. Local only, no ATL/manual CI/new workflow; target/native not run. Next8E1F/A0C2, BD50/BD81/DA1C and4C42, RPM provenance. No hardware/patch/release.
