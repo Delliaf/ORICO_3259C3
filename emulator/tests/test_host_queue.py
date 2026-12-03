@@ -119,3 +119,78 @@ class HostQueueTests(TestCase):
         self.assertEqual(q.take(b).data,block(0x11))
         self.assertEqual(q.snapshot(),end)
 
+
+    def test_file_backed_async_abrupt_exit(self):
+        # Independent parent opens the same two virtual media after a real
+        # child-process exit. Not a physical-drive power loss.
+        import subprocess, sys, tempfile
+        from pathlib import Path
+        from emulator.storage.file_media import FileMedia
+        child = """import os,sys
+from pathlib import Path
+from emulator.storage.file_media import FileMedia
+from emulator.storage.ata import AtaDevice,DualPorts
+from emulator.storage.scheduler import Scheduler
+from emulator.storage.dma import DmaAdapter
+from emulator.storage.host_queue import HostQueue
+from emulator.storage.scsi import GOOD
+root=Path(sys.argv[1])
+victim=int(sys.argv[2])
+mapping=tuple(map(int,sys.argv[3]))
+peer=1-victim
+media=[FileMedia(root/str(p),8,name=str(p),create=True) for p in (0,1)]
+q=HostQueue(DmaAdapter(Scheduler(DualPorts(*(AtaDevice(m) for m in media))),memory_size=4096),lun_to_port=mapping)
+def w(tag,lun,lba,value,fua,latency):
+    return q.submit(tag,lun,'write',lba=lba,count=1,data=bytes([value])*512,fua=fua,latency=latency)
+# Complete and consume durable FUA on each LUN.
+a=w(1,0,0,0x10,True,2)
+b=w(2,1,0,0x11,True,1)
+q.advance(2)
+assert q.ready()==(b,a)
+assert q.take(a).status==q.take(b).status==GOOD
+# Cache one write and schedule a flush behind it on the healthy LUN;
+# the other LUN's pending write is aborted before either command executes.
+a=w(1,peer,1,0x20+peer,False,4)
+f=q.submit(2,peer,'flush',latency=1)
+lost=w(3,victim,1,0x20+victim,True,None)
+q.disconnect(victim,power_loss=True)
+assert q.take(lost).status is None
+q.advance(4)
+assert q.ready()==(a,f)
+# Deliberately leave the successful flush status unread.
+assert q.take(a).status==GOOD
+# Independent cached write after flush remains unflushed even though GOOD.
+c=w(4,peer,2,0x30+peer,False,1)
+q.advance()
+assert q.take(c).status==GOOD
+os._exit(0)
+"""
+        for victim,mapping in product((0,1),((0,1),(1,0))):
+            with tempfile.TemporaryDirectory() as tmp:
+                subprocess.run([sys.executable,'-B','-c',child,tmp,str(victim),''.join(map(str,mapping))],check=True,timeout=20)
+                for lun,port in enumerate(mapping):
+                    with FileMedia(Path(tmp)/str(port),8,name=str(port)) as m:
+                        self.assertEqual(m.read(0,4),block(0x10+lun)+(block(0x20+lun) if lun!=victim else block(0))+bytes(1024))
+
+    def test_completed_owner_retained_until_consumed(self):
+        # A reset does not invent an abort for a previously completed task.
+        for mapping,lun in product(((0,1),(1,0)),(0,1)):
+            dma,media=fixture()
+            q=HostQueue(dma,lun_to_port=mapping)
+            t=q.submit(1,lun,'write',lba=4,count=1,data=block(0xd5),fua=True)
+            q.advance()
+            self.assertEqual(q.ready(),(t,))
+            q.reset_lun(lun)
+            self.assertEqual(q.ready(),(t,))
+            start=q.snapshot()
+            with self.assertRaises(QueueRejected): q.abort(t)
+            with self.assertRaises(QueueRejected): q.submit(1,1-lun,'read',count=1)
+            self.assertEqual(q.snapshot(),start)
+            self.assertEqual(q.take(t).status,GOOD)
+            self.assertEqual(media[mapping[lun]].read(4),block(0xd5))
+            self.assertEqual(media[mapping[1-lun]].read(4),block(0))
+            new=q.submit(1,1-lun,'read',lba=4,count=1)
+            self.assertGreater(new.serial,t.serial)
+            q.advance()
+            self.assertEqual(q.take(new).data,block(0))
+

@@ -169,3 +169,5 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 
 ## E2-BOT-REFERENCE
 - Two checkpoints: bounded offline transport framing, recovery/replay and actual temporary file-backed abrupt process exit. Seven new BOT groups,50 affected tests PASS. See docs/E2_BOT_REFERENCE.md.
+
+- 2026-12-03 E2 host-task queue: bounded async semantic oracle and virtual two-file crash persistence; 56 affected groups PASS. No UAS wire/original/physical qualification. See docs/E2_HOST_QUEUE.md.
