@@ -9,8 +9,8 @@
     8,
     17
   ],
-  "verified_checkpoint": "e673c99583948d7afaef12f185d491aadf926ff2",
-  "observed_head": "e673c99583948d7afaef12f185d491aadf926ff2",
+  "verified_checkpoint": "d27f4c0f76cac95ee04858168745408046eeaa46",
+  "observed_head": "d27f4c0f76cac95ee04858168745408046eeaa46",
   "owned_paths": [
     "patches/",
     "release/"
@@ -167,7 +167,7 @@
   ],
   "goal": "Complete an actual source-driven offline NAS Edition firmware builder, not synthetic test fixture optimization; progressively adopt independently reviewed target modules into verified image construction and eventual release-gated output.",
   "understanding": "Original 105.1.0.7 project0565, physical JMS561U owner-reported; exact 524288-byte SPI, both banks/windows, 10 outer and 2 inner checksums, config preserved. A verified packed hash is not hardware qualification. No speculative CODE padding, physical mapping, or ownership semantics.",
-  "current_state": "W08.48: real SDCC model-small provisional target link executed with 11 exact W01 REL objects and three real pinned runtime provider RELs; four runtime imports resolved in linker map, four HAL imports unresolved (30 references), expected linker exit 1. Two byte-identical diagnostic runs, five refusal controls, legacy W08.47 inventory unchanged. No completed Native target link, qualified image or export.",
+  "current_state": "W08.49: actual one-command source-driven registered full builder now freshly compiles 7 historical modules plus separate W01 Phase24LM 8 and 24NOP 3, reconstructs ten registered historical profiles, persists 20 exact output files including extension and joint Native prelink. Two independent full runs byte-identical 20/20; historical 13 files unchanged; ten negative saved-report controls plus CLI refusals. Real incomplete SDCC linker still rc1 due four HAL imports; no Native image or export.",
   "active_tasks": [
     "Legacy issue #8 / PR10 W08 builder and image qualification; current lease continues, no formal TASK ID supplied."
   ],
@@ -186,13 +186,15 @@
     "W08.45 actual eight-object allocation contract, nonzero address refusal, updated end-to-end source build verified 15/15 unchanged.",
     "W08.46 distinct pinned 24NOP source set, actual 3 double compiles matching W01 independent object pins; legacy 24LM unchanged.",
     "W08.47 actual 11-object input inventory, direct SDCC runtime provider provenance, separate overlay metadata and eight refusals; both saved layouts equal.",
-    "W08.48: nas_build.py probe-native-link runs actual SDCC linker with pinned W01 Native inputs and pinned runtime members; reproducible diagnostics, five refusal controls and no fake HAL or output image."
+    "W08.48: nas_build.py probe-native-link runs actual SDCC linker with pinned W01 Native inputs and pinned runtime members; reproducible diagnostics, five refusal controls and no fake HAL or output image.",
+    "W08.49: source_pipeline now compiles 24LM+24NOP with real pinned SDCC, validates both .lib archives and actual 11-object linker map, saves full distinct manifests/REL/provenance and independent report verifier. Two complete runs identical; ten negative controls; 13 historic outputs byte-identical."
   ],
   "unfinished": [
     "Review/implement actual `jm_xread`, `jm_xwrite`, `jm_cread` HAL and SDCC calling convention in target, target W2 CODE-space placement with bank/ROM/start/IRQ/stack and original CODE-as-data proof, then link library into independently qualified SPI image.",
     "Complete W01 response D228/673B and final USB/ATA/owner settlement paths; independently validate native original and new integration with EMU and INT.",
     "Four formal AUDIT F03/F05 blockers, modified image export, hardware restore and G3–G6 readiness remain open. No Native full image produced.",
-    "C03 runtime binding demonstrated only in provisional default link; reviewed physical W2 map, HAL/ROM ABI, IRQ/stack and independently qualified real target image still missing."
+    "C03 runtime binding demonstrated only in provisional default link; reviewed physical W2 map, HAL/ROM ABI, IRQ/stack and independently qualified real target image still missing.",
+    "Primary builder now has single-command 11 W01 Native object admission, but final target linker/ROM HAL, CODE map, IRQ/stack ABI, independent execution and G2-G6 remain blocked pending reviewed evidence; four formal audit blockers open."
   ],
   "discarded_hypotheses": [
     "Zero finite intersection is not a global CODE-as-data exclusion; E1/E2 synthetic witness not actual host reachability.",
@@ -441,6 +443,110 @@
         "mutated archive",
         "unexpected input file"
       ]
+    },
+    {
+      "id": "W08.49-unified-full-source-builder-two-runs",
+      "source": [
+        {
+          "commit": "83623bbe265296d7eab2ab71024c27e3fe0668dd",
+          "path": "patches/source_pipeline.py",
+          "blob": "bfbd11d39bc6a1abf194fb5d66761e0a6cfbccae"
+        },
+        {
+          "commit": "83623bbe265296d7eab2ab71024c27e3fe0668dd",
+          "path": "patches/source_artifacts.py",
+          "blob": "5f59cd5752d9b591437f076b08c7d0794faaf1f7"
+        },
+        {
+          "commit": "83623bbe265296d7eab2ab71024c27e3fe0668dd",
+          "path": "patches/test_source_pipeline_native_actual.py",
+          "blob": "17318db0c933066333169a4c5d91fc18111873de"
+        },
+        {
+          "commit": "83623bbe265296d7eab2ab71024c27e3fe0668dd",
+          "path": "patches/REGISTERED_BUILDER.md",
+          "blob": "a1df92af5d16901072ba38524f8a80037ff2748c"
+        },
+        {
+          "commit": "d27f4c0f76cac95ee04858168745408046eeaa46",
+          "path": "release/handoffs/2026-12-04-W08.49-actual-tests.json",
+          "blob": "8c050f10e60fd07a125c1b03d161fe8d3d701f93"
+        },
+        {
+          "commit": "d27f4c0f76cac95ee04858168745408046eeaa46",
+          "path": "release/handoffs/2026-12-04-W08.49-actual-pipeline.json",
+          "blob": "8930e6652bfac684fd0c8db39d9c3f13baf94641"
+        },
+        {
+          "commit": "d27f4c0f76cac95ee04858168745408046eeaa46",
+          "path": "release/handoffs/2026-12-04-W08.49-native-prelink.json",
+          "blob": "88a16a80561d9f58ba579f1dbe05f4fb7d9d9cef"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner original ZIP local-only, used in actual profile packing",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Verified read-only original ZIP in trusted W08 private laboratory; no original uploaded to GitHub"
+        },
+        {
+          "label": "Pinned SDCC mcs51 compiler Debian package",
+          "sha256": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3",
+          "availability": "verified_local",
+          "scope": "SDCC4.5.0 #15242; exact package cached in trusted lab"
+        },
+        {
+          "label": "Pinned SDCC library Debian package",
+          "sha256": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+          "availability": "verified_local",
+          "scope": "Exact small-model runtime sources cached in trusted W08 lab"
+        },
+        {
+          "label": "Pinned eight-module W01 phase24LM manifest",
+          "sha256": "bfdbba859173ce178a22028269fbb918c1e05132f67a96e437e94e6a23dfcd7a",
+          "availability": "verified_local",
+          "scope": "W08.43 exact 8 objects recompiled from pinned W01 sources in private lab"
+        },
+        {
+          "label": "Pinned three-module W01 phase24NOP manifest",
+          "sha256": "1dad3b4d5d09be0a120cc867070234cc438f13ac05d523eedb92e5d425db9b6c",
+          "availability": "verified_local",
+          "scope": "W08.46 exact three extension objects recompiled from pinned W01 source in private lab"
+        }
+      ],
+      "command": "orico-run --heavy w08 python3 -B patches/nas_build.py build-source OWNER_VERIFIED_ZIP --manifest-dir VERIFIED_MANIFESTS --package-cache PINNED_SDCC --w01-sources-dir PINNED_24LM --w01-extension-sources-dir PINNED_24NOP --probe-native-link --report-dir NEW_PRIVATE_DIRECTORY; repeat in another new directory; orico-run --light w08 python3 -B patches/test_source_pipeline_native_actual.py --first-dir FIRST --second-dir SECOND --historical-dir HISTORICAL_W08_45",
+      "tool_versions": {
+        "python": "3.12.3",
+        "sdcc": "4.5.0 #15242",
+        "sdar": "4.5.0 #15242"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "One real command recompiles seven registered historical and eleven W01 semantic source modules, reconstructs all ten original-reference registered profiles, verifies and persists complete distinct 24LM+24NOP provenance and real incomplete target-link diagnostics; two full runs identical; original preserved; negatives refused.",
+      "actual": "Two complete owner-original build-source runs, each 20/20 byte-identical output files; 10 registered profiles; pinned eight+three real W01 target-REL objects; four runtime providers resolved in provisional SDCC map, four HAL imports unresolved; 13 historic outputs byte-identical to prior W08.45; ten saved-output refusal checks plus orphaned option preflight refusals; no firmware/image/map export. Both pipeline SHA256 1be4830b7e308cdb893e39edb27517b7fa252328bea4ce5f27c95b7d59f37e3c.",
+      "result_sha256": "9226a7e689b3623599f2228a3808efac2f90841b95646e40a4182ad38e8d572c",
+      "limitations": [
+        "Native 11 modules are only target-link input components; SDCC provisional link still fails on four missing HAL symbols and does not provide reviewed physical CODE placement.",
+        "Actual original ZIP processed only in private lab; emitted historical profile images remain in-memory and no packed SPI is exported.",
+        "Full G2, hardware restoration/qualification, independent Native runtime semantic comparison and firmware release remain unqualified."
+      ],
+      "oracle": "Exact registered source/profile pins, W01 per-source Git blob identities and target REL hashes, two independent complete actual source builds, W08.45 saved historical output byte oracle and independent saved-artifact verifier",
+      "engine": "Pinned SDCC 4.5.0 actual compiling, sdar and ASlink plus original in-memory batch reconstruction and strict separate saved-artifact verifier",
+      "negative_controls": [
+        "wrong pipeline pin",
+        "wrong 24LM manifest pin",
+        "mutated 24NOP REL",
+        "mutated 24NOP archive",
+        "mutated 24NOP manifest",
+        "mutated combined prelink",
+        "unexpected output file",
+        "forged target link qualification",
+        "forged probe status",
+        "forged extension replaces base",
+        "CLI orphan extension",
+        "CLI probe without both sets"
+      ]
     }
   ],
   "blockers": [
@@ -450,7 +556,7 @@
     "BLK-AUD-TASK-17-002-02-03",
     "Full G2, actual physical restore/transport, global CODE/IRQ and Native placement/ROM/ABI unqualified; private input available now."
   ],
-  "next_action": "Consume independently reviewed C01/C02/C04/C05 target contracts (INT TASK-17-009); then implement reviewed HAL/ROM/startup and actual CODE placement for real final linker plus independent original-vs-native comparison. Avoid speculative hardware stubs and preserve independent EQ/profile scope.",
+  "next_action": "Consume new independently reviewed HAL/ROM/CODE-placement and target ABI contracts from W01/GHIDRA/INT for actual target completion and independent EMU oracle; do not infer missing hardware interfaces or fabricate link success. Retain one-command source-driven W08.49 regression, profiles/EQ separation, no output export. Continue any unblocked source-builder functionality under existing W08 lease.",
   "details": [
     {
       "commit": "5debde1e23e75a4a3d5040d8185dd46d0fd5e57e",
@@ -516,6 +622,26 @@
       "commit": "e673c99583948d7afaef12f185d491aadf926ff2",
       "path": "release/handoffs/2026-12-04-W08.48-target-link-probe.md",
       "blob": "370c3e6aa4501258d4d51006a59b42d893ed8d94"
+    },
+    {
+      "commit": "d27f4c0f76cac95ee04858168745408046eeaa46",
+      "path": "release/handoffs/2026-12-04-W08.49-actual-tests.json",
+      "blob": "8c050f10e60fd07a125c1b03d161fe8d3d701f93"
+    },
+    {
+      "commit": "d27f4c0f76cac95ee04858168745408046eeaa46",
+      "path": "release/handoffs/2026-12-04-W08.49-actual-pipeline.json",
+      "blob": "8930e6652bfac684fd0c8db39d9c3f13baf94641"
+    },
+    {
+      "commit": "d27f4c0f76cac95ee04858168745408046eeaa46",
+      "path": "release/handoffs/2026-12-04-W08.49-native-prelink.json",
+      "blob": "88a16a80561d9f58ba579f1dbe05f4fb7d9d9cef"
+    },
+    {
+      "commit": "83623bbe265296d7eab2ab71024c27e3fe0668dd",
+      "path": "release/handoffs/2026-12-04-W08.49-unified-native-source-build.md",
+      "blob": "9e05cd0990b98dfc08c21b254fcea65e423ee11a"
     }
   ]
 }
