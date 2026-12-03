@@ -9,8 +9,8 @@
     20,
     17
   ],
-  "verified_checkpoint": "50df99e6f28d36024cb391d3552b77b5b50bec93",
-  "observed_head": "50df99e6f28d36024cb391d3552b77b5b50bec93",
+  "verified_checkpoint": "a777ba55823a9f8728864d15378ff872c84ce086",
+  "observed_head": "a777ba55823a9f8728864d15378ff872c84ce086",
   "owned_paths": [
     "tools/ghidra-jms56x/"
   ],
@@ -82,7 +82,7 @@
   ],
   "goal": "Deterministic exact W1/W2 import and context-sensitive Ghidra decompilation/ABI/CODE-data provenance, opaque unknowns and independent cross-tool validation.",
   "understanding": "JMS561U owner-reported physical identity; logical W1b0/b1 and identical W2 views are not proven physical map. Separate archival machine lift, Ghidra P-code, native CPU and hardware evidence. ADR-0003 accepted; LEAD owns operations, INFRA CI/ATL, INT canonical knowledge, AUDIT independent reviews.",
-  "current_state": "Original W2 7702/DADF producer/gateway independently verified via two native EMU versions (old core32d3483 and current ef74883), actual isolated Ghidra12.2 original P-code, and two actual original Ghidra emitted C entry bodies with strictly reversible XDATA/DPS fixture substitutions. 384 explicit cases x three paths, 2,560 original instructions per engine; exact native/current-EMU/Ghidra ACC/B/PSW/SP/both DPTRs/DPS/256B IRAM/6 XDATA trace SHA256 93d3dc0c2dad61d5d3595f2c8f6c9251c6a498b0146e2171bf38b5dba7e5b00f, compiled adapted C full IRAM/XDATA memory equality 384 cases, three wrong-state oracles rejected. Two original Ghidra C outputs 2/2 (7702, DADF), new code-source effects scoped, no full register/ABI equivalence for C. Structural coverage UNCHANGED 53799/54544 classified (98.63%), 745 residual; prior20 simple W2 C bodies source-effect tests unchanged. No real producer reachability, status source, IRQ, bus, physical storage/power or release qualification.",
+  "current_state": "Original W2 7702/DADF source producer and adjacent C746 callback gateway separately independently verified by actual Ghidra12.2 original-P-code, legacy and current EMU native interpreter. 7702/DADF:384 synthetic scenarios/2560 original steps per engine, two Ghidra C source entry outputs scoped XDATA/IRAM original memory effect tested after reversible DPS/XDATA binding and original ACC/DPTR/PSW omission documented. C746:384 actual original bounded branch scenarios/2176 original steps per engine, exact full ACC/B/PSW/SP/both DPTRs/DPS/256 IRAM+six XDATA locations across Ghidra/native/current EMU trace SHA256 1b6354bb7d1b16553d2f4ddab3fbffb1687d61b993187672efe49d37a073e85f; native repeat and two wrong IRAM controls rejected. Distinct bounded stages total 768 scenarios/4736 steps per engine, NOT continuous real scheduler ingress. Original conditional behavior established: bit72 SET enters 7702->DADF installs C746 but subsequent direct C746 with bit72 SET does NOT install D2DB; needs independent clear/status event. Structural static still53799/54544 classified starts (98.63%),745 original residual; no real hardware event, XDATA status-source, ROM ABI, production data-integrity or firmware release qualification.",
   "active_tasks": [
     "Legacy issue #20 / PR21, existing GHIDRA scope; no new LEAD task ID assigned."
   ],
@@ -115,14 +115,15 @@
     "W2_ORIGINAL_ARITHMETIC_TABLE_QUALIFIED: exact original9 indexed JMP arithmetic setup bytes,95 classified LJMP table-stub entries not previously reviewed, all95 final targets already structural; independent original native/Ghidra12.2 instruction replay760 cases5952 steps each, all CPU/IRAM traces byte-identical SHA256 0d2f8f27b40d4dc077ba9c853e517191de55e11b937fd297e0977cd16f906a0a, native deterministic repeat, two deliberately wrong jump targets rejected. No source C semantic promotion.",
     "W2_POST_5AE6_BOUNDARY: four exact original 12 5A E6 CALL sites and four after-call candidate continuations, +15 distinct P-code-grounded review-only classified starts, unknown helper computed return/stack/PSW explicitly preserved. Two independent review generations byte-identical; no new callable function.",
     "ORIGINAL_REMAINING_745: reproducible pinned classification of remaining original W1b0 514/W1b1 137/W2 94 classified instruction starts; 128 have no direct classified incoming (W1b0 85, W1b1 27, W2 16); none has a direct predecessor in already-reviewed graph. All residual original addresses and incoming provenance remain private; prioritized bounded W1 call/ROM/stack and W2 B748/C922/D042 owners. No arbitrary roots or source C claims.",
-    "ORIGINAL_W2_GATEWAY_7702_DADF: 384 cases across three actual original code paths (direct DADF, 7702 bit72-set to DADF via LJMP, 7702 bit72-clear read/OR/write XDATA3401), four banks/two DPS/eight mask/two seeds. Actual original W2 native legacy and current EMU and Ghidra12.2 machine/P-code 2560 steps per engine with full 256-byte IRAM, CPU register and bounded XDATA trace byte-identical. Two original Ghidra C outputs from fresh original classified export, 8 exact reversible address/DPS host-fixture substitutions, GCC compiled memory effects identical. Three wrong-result controls rejected. Crucial ACC/DPTR/PSW source ABI gap recorded; no physical/live claim."
+    "ORIGINAL_W2_GATEWAY_7702_DADF: 384 cases across three actual original code paths (direct DADF, 7702 bit72-set to DADF via LJMP, 7702 bit72-clear read/OR/write XDATA3401), four banks/two DPS/eight mask/two seeds. Actual original W2 native legacy and current EMU and Ghidra12.2 machine/P-code 2560 steps per engine with full 256-byte IRAM, CPU register and bounded XDATA trace byte-identical. Two original Ghidra C outputs from fresh original classified export, 8 exact reversible address/DPS host-fixture substitutions, GCC compiled memory effects identical. Three wrong-result controls rejected. Crucial ACC/DPTR/PSW source ABI gap recorded; no physical/live claim.",
+    "ORIGINAL_W2_C746_BOUNDARIES: three original code frontiers (read7E20=0->SETB software bit07, write XDATA346C=01 then stop C753 before D5DA; read5A+bit72 clear->IRAM68:69=D2DB then stop C763 before UART; read5A+bit72 set->pointer retain stop C768 before 70A1). Four banks/two DPS/eight bit masks/two seeds =384 cases,2176 steps per engine; older native,current EMU and Ghidra12.2 byte-identical full CPU and 256-byte IRAM/XDATA trace sha256 1b6354bb7d1b16553d2f4ddab3fbffb1687d61b993187672efe49d37a073e85f; two mutants rejected and repeat byte-identical. Critical bit72 gate prevents automatic D2DB. No source C export or ABI assertion for C746."
   ],
   "unfinished": [
-    "C emitted for original W2 7702/DADF does not explicitly represent original ACC/DPTR/PSW parity/stack ABI. Address/DPS adapter is reversible, but verified only software IRAM and selected XDATA effects. W08 MUST NOT link or release emitted C as firmware replacement without register/stack/ABI contract.",
-    "Original 7702 entry is fixture-selected, and original DADF producer is not proven silicon-reset/IRQ/normal-scheduler reachable; EMU independent 7702-to-DADF source only; C746 dispatcher and XDATA000F status producer still separate and unverified physically.",
-    "745 original classified starts remain structurally unreviewed: W1b0=514, W1b1=137, W2=94. Missing classified direct predecessors do NOT establish unreachable status; source ROM/stack/indirect vector evidence still needed.",
-    "Original bounded independent generated-C memory effects proved for prior20 short W2 routines plus two new adapted source entry candidates. Other1,449 rooted ordinary C candidates and439 diagnostic branch C regions have not been independently source-equivalent.",
-    "All formal AUDIT F03/F05 and G0-G6/EQ physical/target/release blockers stay open: no physical disk/rail/USB/SATA, Mask ROM or durable storage qualification."
+    "Original 7702/DADF and C746 tests each use manually selected entry and synthetic XDATA with explicit exact RET/status or helper boundaries, NOT a connected continuous CPU or naturally observed hardware IRQ/scheduler event.",
+    "Original bit72 set at7702 enters DADF installs C746; C746 with bit72 set retains pointer. 70A1/714E original status path and XDATA000F producer not independently mapped to real hardware, so no reconnect/completion claim.",
+    "C746 zero branch stops before D5DA, nonzero clear branch stops before UART/DCD9, and set branch stops before LCALL70A1; these helper/IO contracts and target ABI remain open.",
+    "Previous 7702/DADF adapted emitted-C memory-effects pass does not express full original ACC/DPTR/PSW/stack ABI. W08 must not promote source to firmware replacement without proof.",
+    "745 classified instruction starts remain outside structural coverage, W1b0=514, W1b1=137, W2=94; original ROM/stack/indirect and actual IRQ provenance unknown. Formal F03/F05 and G0-G6/EQ blockers unchanged."
   ],
   "discarded_hypotheses": [
     "Do not infer Bank1 exclusively IRQ-owned: orphan C96A formatter.",
@@ -1242,14 +1243,88 @@
       "oracle": "Exact pinned owner-original W2 CODE 7702/DADF bytes, two pinned native CPU core revisions, independent actual original Ghidra P-code, byte-exact full original architectural trace, strict reversible original generated-C pointer/DPS binding and three negative controls.",
       "engine": "Original W2 native 8051 instruction CPU legacy+latest EMU, actual Ghidra12.2 original P-code, original emitted C adapted/host-compiled GCC13.3",
       "negative_controls": []
+    },
+    {
+      "id": "GHIDRA-W2-C746-ORIGINAL-BOUNDARY-TRIPLE-ENGINE",
+      "source": [
+        {
+          "commit": "a777ba55823a9f8728864d15378ff872c84ce086",
+          "path": "tools/ghidra-jms56x/original_w2_c746_native.c",
+          "blob": "79e5ccfae605f7704ee0183b0579da13b8c29383"
+        },
+        {
+          "commit": "a777ba55823a9f8728864d15378ff872c84ce086",
+          "path": "tools/ghidra-jms56x/OriginalW2C746Replay.java",
+          "blob": "efe5d779611a2ad6b862eab42d1a75113fc4c47e"
+        },
+        {
+          "commit": "a777ba55823a9f8728864d15378ff872c84ce086",
+          "path": "tools/ghidra-jms56x/test_original_w2_c746_boundary.sh",
+          "blob": "4dfb2ff9ce057f40f792728523d9880834f2ebc8"
+        },
+        {
+          "commit": "a777ba55823a9f8728864d15378ff872c84ce086",
+          "path": "tools/ghidra-jms56x/w2-c746-original-results.json",
+          "blob": "52bd8d85f14342ccd370043f0cdee5a2762035a3"
+        },
+        {
+          "commit": "a777ba55823a9f8728864d15378ff872c84ce086",
+          "path": "tools/ghidra-jms56x/W2_C746_ORIGINAL_BOUNDARIES.md",
+          "blob": "ac154215f3706a5388d328ec50cb46decb41bb52"
+        }
+      ],
+      "inputs": [],
+      "command": "Owner-isolated orico-run --heavy ghidra sh test_original_w2_c746_boundary.sh GHIDRA_ROOT ORIGINAL_PRIVATE_GHIDRA_SCRATCH PINNED_OLDER_EMU_CORE PINNED_CURRENT_EMU_CORE FRESH_PRIVATE_OUTPUT; original W2 CODE SHA and two EMU source blob pins; GCC native old/current, isolated original Ghidra12.2 P-code, precise PC/frontier/XDATA count, full 256-byte IRAM/CPU/XDATA trace match, native repeat and two deliberate wrong-bit07 oracles.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3",
+        "gcc": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "C746 original bounded C753/C763/C768 frontiers exactly reflect x7E20 zero or5A and software bit72; no unsupported D5DA, DCD9, 70A1 operations. Native and Ghidra full state match; latest EMU matches.",
+      "actual": "3 code branches x4 PSW banks x2 DPSEL x8 bit-mask x2 data seed=384 original software sessions and2176 original instruction steps per engine. Original native/current-EMU/Ghidra byte-exact full ACC/B/PSW/SP/DPTR0/DPTR1/DPS/256 IRAM and selected6 XDATA locations, trace SHA256 1b6354bb7d1b16553d2f4ddab3fbffb1687d61b993187672efe49d37a073e85f. Native repeat deterministic, original native/Ghidra intentionally wrong software bit07 oracles rejected. Guard consequence: initial bit72-set state retains original C746 pointer, does not directly install D2DB. No generated C source ABI or structural numerator increment.",
+      "result_sha256": "0374358ae15225e79bc6ef2e85accdfd6f0e1505d8d274ee66d8b4ad326b6e8d",
+      "limitations": [
+        "Standalone synthetic PC C746 and XDATA inputs; no continuous callback admission, actual source of status/XDATA000F, physical bus, IRQ/ROM/USB/SATA/disk/rail/target code proof. Stops before unqualified helpers/status and UART. No decompiled C source equivalence claimed."
+      ],
+      "oracle": "Exact pinned original W2 C746/C75A machine bytes, original native legacy+latest EMU source, actual Ghidra12.2 P-code, independent full-state byte oracle and two negative control mutations.",
+      "engine": "Original W2 native CPU legacy+latest, independent Ghidra12.2 original P-code, bounded IRAM/selected XDATA bus observer",
+      "negative_controls": []
     }
   ],
   "blockers": [
     "Technical special-flow/unknown ABI and physical/ROM constraints remain; no environment blocker. Strict SFR native excluded two W1 sites; not passed.",
     "Formal AUDIT blockers unchanged."
   ],
-  "next_action": "Independent original Ghidra/native scoped C746 callback gateway and XDATA000F status transition, including strict site-address/value bus ledger; distinguish physical XDATA status-source and true scheduler IRQ ingress from synthetic fixture. Pursue W1 original ROM/stack/indirect predecessors for 745 residual; keep source ABI failure explicitly visible to W08 and LEAD.",
+  "next_action": "Independent bounded original 70A1/714E XDATA000F status-dependent bit72 clear and exact status write path, with fail-closed unmodeled 5008; then original C746 second-dispatch under explicit synthetic event and full stack/source qualifier. Keep actual hardware status-source/IRQ provenance separate, no arbitrary 100% C coverage or release proof.",
   "details": [
+    {
+      "commit": "a777ba55823a9f8728864d15378ff872c84ce086",
+      "path": "tools/ghidra-jms56x/original_w2_c746_native.c",
+      "blob": "79e5ccfae605f7704ee0183b0579da13b8c29383"
+    },
+    {
+      "commit": "a777ba55823a9f8728864d15378ff872c84ce086",
+      "path": "tools/ghidra-jms56x/OriginalW2C746Replay.java",
+      "blob": "efe5d779611a2ad6b862eab42d1a75113fc4c47e"
+    },
+    {
+      "commit": "a777ba55823a9f8728864d15378ff872c84ce086",
+      "path": "tools/ghidra-jms56x/test_original_w2_c746_boundary.sh",
+      "blob": "4dfb2ff9ce057f40f792728523d9880834f2ebc8"
+    },
+    {
+      "commit": "a777ba55823a9f8728864d15378ff872c84ce086",
+      "path": "tools/ghidra-jms56x/w2-c746-original-results.json",
+      "blob": "52bd8d85f14342ccd370043f0cdee5a2762035a3"
+    },
+    {
+      "commit": "a777ba55823a9f8728864d15378ff872c84ce086",
+      "path": "tools/ghidra-jms56x/W2_C746_ORIGINAL_BOUNDARIES.md",
+      "blob": "ac154215f3706a5388d328ec50cb46decb41bb52"
+    },
     {
       "commit": "50df99e6f28d36024cb391d3552b77b5b50bec93",
       "path": "tools/ghidra-jms56x/original_w2_gateway_native.c",
