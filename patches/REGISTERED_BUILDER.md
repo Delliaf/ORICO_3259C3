@@ -1,4 +1,4 @@
-# Registered NAS Edition builder — W08.36
+# Registered NAS Edition builder — W08.37
 
 **Research only. Do not flash.** A successful build establishes exact file identity and structural validity, not hardware safety. Native remains blocked until complete target code, ROM, placement and ABI are known. This is a new front end to the existing tools, not a second packer.
 
@@ -120,3 +120,29 @@ Registered `check-input`, `pack`, `verify-image` and `qualify-registered` now re
 The full W08 checkout must include the exact sanitized `release/handoffs/2026-12-03-W08.35-packed-code-union.json` evidence. `profiles` and registered packing bind its pinned Git blob/SHA256 to the exact ten-profile registry and actual packed identity/diff count. Missing or modified evidence or a profile mismatch is refused. `code_data_evidence` describes historical exact packed comparison, explicitly not executed in the current invocation. Finite overlap is separate from the synthetic witness: E1/E2 each have two changed-byte hits across both banks; unknown paths and four latest W1 nested targets remain unresolved. No placement approval. Reports for formally blocked profiles retain G2 blocked even after bounded DIAG replay. Historical suite success is not a fresh compiler attestation (`qualification_fresh_compile=false`, `qualification_compile_attestation=not-attested-by-wrapper`) and cannot authorize export. All modified profiles remain report-only.
 
 Server source-only selftest: 16 groups PASS, five intentional private-input skips (21 total) before final boolean attestation refinement; the affected policy test rerun after refinement PASS. Actual owner-local archive and raw snapshot parser tested separately with exact source hash, not a fresh full registered pack or original-dependent suite. Windows/WSL and hardware remain untested. See W08.36 handoff.
+
+## W08.37 — batch-only offline workflow
+
+On a trusted owner-local complete checkout with the exact five W05 Git objects available locally, prepare a new manifest directory. No network request or original is used:
+```sh
+python3 -B patches/nas_build.py prepare-manifests NEW_MANIFEST_DIRECTORY
+python3 -B patches/nas_build.py batch-preflight --manifest-dir NEW_MANIFEST_DIRECTORY
+```
+If local Git objects are absent, supply the existing exact pinned W05 manifest directory (source commit e937439f5b33d8fbe7658ae85c41cb863efb4419). Preflight verifies the five exact manifest blobs, historical tool/module source pins, seven registered bodies, optional exact module bundle and W08.35 CODE evidence. It does not execute target firmware or attest a new compiler run.
+
+Owner-local only, with verified original:
+```sh
+python3 -B patches/nas_build.py pack-all PRIVATE_BACKUP.zip --manifest-dir NEW_MANIFEST_DIRECTORY --report NEW_REPORT.json
+python3 -B patches/nas_build.py verify-batch PRIVATE_BACKUP.zip NEW_REPORT.json --manifest-dir NEW_MANIFEST_DIRECTORY
+python3 -B patches/nas_build.py inspect-batch NEW_REPORT.json
+```
+Both pack-all and verify-batch require original input and rebuild all ten profiles in memory. Report is canonical UTF-8 JSON with exact input snapshot identity, source-only dependency lock, registered profile identities, actual byte diff counts, preserved audit hold and pinned historical CODE evidence. No firmware file output, not even reference. verify-batch compares exact canonical reconstruction including raw/ZIP input provenance and external/historical bundle origin. Use the same input archive/format and bundle option. inspect-batch verifies report schema and pinned registry, not execution; a plausible declaration can pass inspection without ever having been generated from original bytes. Only verify-batch actually reconstructs. Both private-input commands reject CI markers. New optional --bundle is a verified module container, not fresh compilation attestation.
+
+Actual server source-only suite 19 PASS/5 private SKIP; new orchestration uses synthetic images and explicit mocked packer, actual dependency preflight uses all five real pinned manifests and exact seven historical module bytes. Full new batch using original NOT RUN; prior W08.35 real ten-image evidence is retained, not a substitute for running this new command.
+
+To produce a small batch-only source kit on a trusted complete checkout:
+```sh
+python3 -B patches/batch_source_kit.py export NEW_KIT.tar.xz --manifest-dir NEW_MANIFEST_DIRECTORY
+python3 -B patches/batch_source_kit.py verify NEW_KIT.tar.xz --manifest-dir NEW_MANIFEST_DIRECTORY
+```
+Verify against trusted source checkout and exact manifests, not a self-reported archive pin file alone. Actual same-host kit 49476 bytes, SHA256 eea2aa5a0d75b5fb150cd94ba3656a2e0258f90b56422da290075d78dbaa423a; 31 source/manifest/evidence files plus SOURCE_PINS.json. Two byte-identical exports, six negative controls, actual isolated directory without Git ran batch-preflight and profiles with same report. Only batch runtime/preflight and needed source pins; not complete checkout or full historical qualification/toolchain kit. For owner-local use transfer source-only kit by authorized route, validate exact archive hash and extract only known regular paths. In extracted directory use manifests/ for batch commands. Full toolchain/cache restoration still requires W08.34 dependency ZIP and full checkout; neither archive contains owner original. Both source kit files retained in W08 scratch, no archive uploaded to Git. Cross-host transfer to current local container unavailable, Windows not tested, four formal blockers remain open.
