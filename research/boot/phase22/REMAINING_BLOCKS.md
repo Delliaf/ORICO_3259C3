@@ -52,3 +52,7 @@ Capacity table propagation and composed local RC16 proven with explicit readback
 ## Phase23J.2 update
 
 Original staged IDENTIFY geometry and provisioning source reconstructed, actual primary export and local RC16 composed. Real ATA fetch/3600 producer, actual context/port, full caller, other 1BB4 branches, arithmetic and data transmit remain open. No target link/native proof.
+
+## Phase23J.3a update
+
+See REPORT_23J3A.md, jm_w2_identify_fetch23.c, w2_identify_fetch23_test.py, w2_identify_fetch23_results.txt and reconstruction_registry23j3a.json. ATL stopped, #17 7364300192, no lifecycle action; isolated owner-local Phase16 444/444, both DIAG021 Flash passes exact baseline. C452/A11D EC/C27D/B70E/BA82 and mode0E B1 bounded C: 984 host comparisons,31200 writes,4416 reads,119976 generated reference steps, twice identical. Actual 37B2 word217=5400 RPM,3752 word169=1,3FA9=1,4C00..07 zero; non-atomic, mode/accepted transaction unproven. Static B907/D883/BE70->5CCB/18CF edges not continuous replay. Next callback/validity, DMA/IRQ, RPM writer, 5DB6/DF45 and physical port mapping. SDCC/native NOT RUN. Preserve DIAG/W05, no hardware/patch/merge/release.
