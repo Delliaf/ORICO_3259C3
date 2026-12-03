@@ -1,0 +1,96 @@
+{
+  "boundary_executed_after_stop": false,
+  "cases": 128,
+  "dependency_pins": {
+    "observed_EMU_head": "9ea371f10fcbf415db8ae0e654b18352d83527db",
+    "observed_W01_head": "60e395152512f59e84e35c0374f1a411d758d487",
+    "original_C746_source_commit": "a777ba55823a9f8728864d15378ff872c84ce086",
+    "original_gateway_source_commit": "50df99e6f28d36024cb391d3552b77b5b50bec93",
+    "previous_original_status_70A1_source_commit": "3065e33a6971b268b473dcadec1dd84825a545db",
+    "previous_status_checkpoint": "e8ff8060b38aa5515bd378f7b68694cb0a902201"
+  },
+  "exact_original_DADF_sources": 128,
+  "exact_original_computed_callbacks": 128,
+  "independent_traces": {
+    "Ghidra12_2_original_Pcode": true,
+    "current_EMU_cpu": true,
+    "original_native": true,
+    "source_C_decompiled_or_compiled": false,
+    "target_8051_linked_image": false
+  },
+  "iram_bytes_per_case": 256,
+  "latest_emu_core_commit": "9ea371f10fcbf415db8ae0e654b18352d83527db",
+  "limitations": [
+    "PC/SP scheduler admission at7CD0 intentionally chosen after original DADF source return; original device reset or IRQ/scheduler event not proven.",
+    "DPSEL0 only; computed JMP with DPS1 would not execute the same C746 target. No general DPS1 or stack overlap claim.",
+    "Status XDATA000F=0 or1 is provided synthetically; no actual status source/device clock/IRQ proof.",
+    "Status1 stops before DCD9, leaving two original nested frames; status0 naturally returns via C76B and stops at original 7CDD.",
+    "No real second-dispatch D2DB, physical USB/SATA/reconnect/power/disk or safe firmware/target source ABI proof."
+  ],
+  "manually_admitted_scheduler_PC": "7CD0",
+  "negative_controls_rejected": [
+    "native wrong callback pointer oracle",
+    "Ghidra wrong callback pointer oracle"
+  ],
+  "older_emu_core_commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+  "original_architecture_trace_sha256": "083f226de70b99cb9a509a3c5abff6ffa2ebb9168d43a88f09dd10adba70083d",
+  "original_code_sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+  "original_machine_steps_per_engine": 4224,
+  "original_native_ghidra_latest_emu_full_state_equal": true,
+  "original_native_repeated_exact": true,
+  "original_producer_CPU_PC": "DADF",
+  "prior_status_70A1_executions_per_engine": 896,
+  "prior_status_70A1_machine_steps_per_engine": 10112,
+  "real_original_computed_dispatch_sequence": [
+    "7CD0 IRAM68:69 -> 66:67",
+    "7CD6 R2:R1",
+    "7CDA LCALL5AE6",
+    "5AEB JMP @A+DPTR",
+    "C746 original callback read XDATA7E20=5A",
+    "C768 LCALL70A1 nested"
+  ],
+  "registers_compared": [
+    "ACC",
+    "B",
+    "PSW",
+    "SP",
+    "DPTR0",
+    "DPTR1",
+    "DPS"
+  ],
+  "scope": "original W2 DADF actual producer then manually selected 7CD0; real 5AE6 computed callback to C746 and nested original 70A1/714E software status, no natural physical IRQ",
+  "separately_verified_status_and_dispatch_executions_per_engine": 1024,
+  "separately_verified_status_and_dispatch_steps_per_engine": 14336,
+  "status_fixture": [
+    0,
+    1
+  ],
+  "structural_coverage_unchanged": {
+    "classified_global": 54544,
+    "remaining_unreviewed": 745,
+    "reviewed_unique": 53799
+  },
+  "target_C_source_compiled": false,
+  "verification": {
+    "hardware_operation": false,
+    "manual_scheduler_PC_and_SP_explicit": true,
+    "original_CODE_unchanged": true,
+    "private_role_output": "dispatch-status-full.bksdHT/results",
+    "repeat_original_native_trace_equal": true,
+    "three_independent_engine_traces_byte_equal": true,
+    "two_wrong_original_pointer_oracles_rejected": true
+  },
+  "verified_original_lifecycle_boundaries": {
+    "explicit_external_scheduler_admission": "ONLY host operation is select PC7CD0 and restore SP=A2 for synthetic scheduler after DADF RET; keep same CPU IRAM/PSW/XDATA/other registers",
+    "future_ingress": "No natural hardware IRQ, CPU reset, callback due clock, external status source or second D2DB turn shown",
+    "original_7CD0_5AE6": "actual original copy pointer IRAM68:69->66:67, R2:R1; LCALL5AE6, original 5AEB JMP @A+DPTR to C746",
+    "original_C746_70A1": "original C746 read5A and software bit72 set routes C768 LCALL70A1",
+    "original_initial_DADF": "CPU original W2 6 byte-backed steps write XDATA7E20=5A and software pointer IRAM68:69=C746 and return to synthetic DF65",
+    "status0": "original 715F RET -> C76B RET -> 7CDD; bit72 unchanged, SP=A2",
+    "status1": "original 714D XDATA000F write1 and 714E CLR bit72; stop before DCD9, SP=A6 with pending nested frames"
+  },
+  "xdata_observation_sites": [
+    "7E20",
+    "000F"
+  ]
+}
