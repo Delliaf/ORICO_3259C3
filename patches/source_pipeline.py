@@ -149,7 +149,11 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
             payload['standalone.json']=batch.canonical(standalone)
         if native_manifest is not None:
             payload['w01_objects.json']=batch.canonical(native_manifest)
-            payload.update({'w01_'+name:data for name,data in native_files.items()})
+            # The deterministic .lib keeps its exact archive name for the
+            # downstream target linker; individual .rel files are prefixed to
+            # avoid clashes with legacy generated source/target objects.
+            payload.update({name if name==native_manifest['archive_name'] else 'w01_'+name:data
+                            for name,data in native_files.items()})
         dest.mkdir(mode=0o700,exist_ok=False)
         created=[]
         try:
