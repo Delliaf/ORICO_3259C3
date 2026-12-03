@@ -44,3 +44,7 @@ Alternate bit00=0 receive AB86 and local RW/TUR through B974 and deferred5215 re
 ## Phase23I update
 
 RC10/16 response construction reconstructed; table producers, physical LUN, arithmetic freshness and actual data transmission open. RC16 local provisioning flags zero; exponent and PMI validation observations are conditional, not physical failures. See REPORT_23I.md. No target link/native proof.
+
+## Phase23J.1 update
+
+Capacity table propagation and composed local RC16 proven with explicit readbacks; primary/derived/7A copies and mode-sensitive select. Need actual source producers3E08/3F98/3F10/4C13, hardware compare/freshness, IDENTIFY/physical port and data transfer. Target object compile PASS, link/native pending.
