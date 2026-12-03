@@ -10,8 +10,8 @@
     6,
     17
   ],
-  "verified_checkpoint": "cf867f25d48c3fa44b1bce688bd4e825bb910fc0",
-  "observed_head": "cf867f25d48c3fa44b1bce688bd4e825bb910fc0",
+  "verified_checkpoint": "0e0a2911629bc62cd27026339e1c654ce384e5b5",
+  "observed_head": "0e0a2911629bc62cd27026339e1c654ce384e5b5",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -180,6 +180,21 @@
       "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
       "path": "emulator/docs/results/E4A_W2_CONTINUOUS.json",
       "blob": "4759c4183740388c0e8f033818642d02a7c357ae"
+    },
+    {
+      "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "path": "research/recovery/classic/ALWAYS-ON-RECONNECT-HANDOFF.md",
+      "blob": "4abfe77dde8ca825d782e687c20caabad988a8c8"
+    },
+    {
+      "commit": "82c9648fa6311872a0f26d1a08bc43778aa9cc41",
+      "path": "emulator/docs/E4A_W2_JOINT_BOOT.md",
+      "blob": "c73161bf59e82bb74496aaca2efce3894620b261"
+    },
+    {
+      "commit": "82c9648fa6311872a0f26d1a08bc43778aa9cc41",
+      "path": "emulator/docs/results/E4A_W2_JOINT_BOOT.json",
+      "blob": "1daa1a8bd00dba008a637d0a1c92227a38a538ca"
     }
   ],
   "local_inputs": [
@@ -187,12 +202,12 @@
       "label": "Owner-local identical stock physical backup files",
       "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
       "availability": "verified_local",
-      "scope": "Both exact 524288-byte images rehashed and used locally; no original transfer"
+      "scope": "Both exact owner-local backups rehashed and used locally; no transfer"
     }
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
   "understanding": "Original 0565/105.1.0.7, W2 logical XDATA vs MMIO vs image view distinct. Published 021 exact Flash backup, 030 five new scoped observations. Owner-local inputs remain private. Current role DIAG; LEAD assigns tasks; INT/AUDIT independently review, INFRA owns lifecycle. W01 same branch separate paths, CAS fast-forward only.",
-  "current_state": "DIAG.8g/h: OWNER redirects to original firmware behavior. Actual exact original instruction subset replay across retained timer sequences; 48364 calls,34 helpers,2556942 instructions across two views per image. Two backups agree. Selected W2 fixed latch references: two hold paths, one busy-expiry release. Actual clock producer and autonomous timer admission unresolved. SMART/Windows expansion paused.",
+  "current_state": "DIAG.8i: seven retained-state original timer policy histories: threshold changes, pause/resume, disarm/rearm, busy deferral and disabled helper sequences; 51 transitions/view,1433 modeled instructions/view; both original views and backups agree. EMU latest joint lab zero firmware-origin requests; autonomous timing/exit not established. SMART/Windows expansion paused.",
   "active_tasks": [
     "legacy #1 DIAG, PR14; no assigned new TASK ID"
   ],
@@ -213,13 +228,13 @@
     "Stock selected producer witness; direct actual media importer compatibility; independent historical rotation/provisioning comparison and strict selected request provenance",
     "Stock selected RC16 response-layout witness and historical actual decoded metadata comparison; direct saved SMART/USB Bench evidence integration",
     "Saved SMART history and event interval comparison; actual050 independent timing nesting and UTC alignment; exact existing PowerShell collector source copy verified",
-    "Original retained-state timer replay and fixed timer latch direct-reference verification; continuous EMU trace coverage gap identified"
+    "Original retained-state timer replay and fixed timer latch direct-reference verification; continuous EMU trace coverage gap identified",
+    "Original retained timer threshold, enable and helper sequence checks; linked evidence reviewed with CLASSIC and EMU"
   ],
   "unfinished": [
-    "Actual continuous timer admission and periodic event source, original reset/reconnect-to-idle connection",
-    "Internal error/state transitions and recovery, effective power/cache policy and fresh owner provenance",
-    "Physical policy/rail/spindle, completed parking/flush and persistence, existing formal gates",
-    "Existing offline tools retained; no further SMART/Windows/report expansion unless necessary to verify firmware"
+    "Actual autonomous timer admission, clock producer, original setter/commit and reconnect execution chain",
+    "Physical standby, durable completion/parking, rail, persistence and owner mapping",
+    "Firmware internal error recovery and independent transport evidence"
   ],
   "discarded_hypotheses": [
     "020 equal Flash files were repeated first block, invalid; 021 corrected.",
@@ -227,10 +242,9 @@
     "Manual A/B cannot be treated as physical slot; no LUN=connector assumption."
   ],
   "limitations": [
-    "Closed selected original instruction subset only; explicit helper entries and synthetic latch/link/busy observations. Stops before actual standby scheduling. Not full CPU, autonomous boot, IRQ, transport or hardware execution.",
-    "Fixed literal census of reviewed timer latch only; not complete writer census, indirect writers, other windows, ROM and silicon effects unresolved. No timing conversion or actual clock source proof.",
-    "EMU continuous aggregate consumed, not rerun or combined with local timer sequence. No actual physical spindle/rail, parking, persistence, release or trial approval.",
-    "No new hardware operations, firmware changes, vendor commands, setting writes or private transfer. Owner redirected to firmware; SMART and Windows-tool expansion paused."
+    "Closed original timer subset and existing rearm/disarm helpers; synthetic policy observations and explicit entries, stops at expiry boundary. Actual setter, autonomous admission, wall-clock rate, actual device state and protection/completion not established.",
+    "Both identical backups and logical views are agreement checks, not independent engine qualification. CLASSIC and EMU complementary results consumed, not rerun or connected to this execution.",
+    "No hardware operation, settings, firmware changes, private transfer or formal gate closure. No SMART/Windows expansion."
   ],
   "open_questions": [
     "Which physical discovery event/selector maps to observed logical LUN? W01 J3w AEA8/first query unresolved.",
@@ -240,17 +254,22 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "DIAG8G-retained-timer",
+      "id": "DIAG8I-policy-history",
       "source": [
         {
-          "commit": "cf867f25d48c3fa44b1bce688bd4e825bb910fc0",
+          "commit": "0e0a2911629bc62cd27026339e1c654ce384e5b5",
+          "path": "research/boot/diag/standby_policy_history.py",
+          "blob": "c5920f2d103debe4d874c584a2e129c8f163ef45"
+        },
+        {
+          "commit": "0e0a2911629bc62cd27026339e1c654ce384e5b5",
+          "path": "research/boot/diag/REPORT_DIAG8I.md",
+          "blob": "c5b7f67cd1dcb9b3e02b59ae4adf3e4a1941fdb6"
+        },
+        {
+          "commit": "0e0a2911629bc62cd27026339e1c654ce384e5b5",
           "path": "research/boot/diag/standby_sequence_witness.py",
           "blob": "32219dd523b5e7ae7372eaa4b9c6b4d17909454d"
-        },
-        {
-          "commit": "cf867f25d48c3fa44b1bce688bd4e825bb910fc0",
-          "path": "research/boot/diag/REPORT_DIAG8G.md",
-          "blob": "8332709781de75d39a8892354ab23f4bef025f1d"
         }
       ],
       "inputs": [
@@ -258,86 +277,44 @@
           "label": "Owner-local identical stock physical backup files",
           "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
           "availability": "verified_local",
-          "scope": "Both exact 524288-byte images rehashed and used locally; no original transfer"
+          "scope": "Both exact owner-local backups rehashed and used locally; no transfer"
         }
       ],
-      "command": "python -B standby_sequence_witness.py <owner-local exact backup> (each copy); cmp outputs",
+      "command": "python -B standby_policy_history.py <owner-local exact baseline> (both backup copies); cmp summaries; in-memory mutated baseline rejection",
       "tool_versions": {
         "python": "local CPython"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Retained counter and gate transitions match independent scenario expectations",
-      "actual": "Per view24182 timer calls,17 helper calls,1278471 original instructions. Both views and backup outputs identical; 48364 calls and2556942 instructions across both views per image.",
-      "result_sha256": "a432e959c0406d51dae41320fedfa7c934524e140b417e6a64a2ae4c0b6e1d00",
+      "expected": "7 linked histories with retained count/armed state and independent explicit expected transitions; stop at expiry boundary",
+      "actual": "7 histories,51 transitions per logical view (32 tick,7 helper,12 synthetic observations),1433 interpreted instructions; both views and backups agree; changed hash refused",
+      "result_sha256": "6087d63602d4141bf39ef96d54db4e21d92187a54a33859e89260d11526f7816",
       "limitations": [
-        "Closed selected original instruction subset only; explicit helper entries and synthetic latch/link/busy observations. Stops before actual standby scheduling. Not full CPU, autonomous boot, IRQ, transport or hardware execution."
+        "Closed original timer subset and existing rearm/disarm helpers; synthetic policy observations and explicit entries, stops at expiry boundary. Actual setter, autonomous admission, wall-clock rate, actual device state and protection/completion not established.",
+        "Both identical backups and logical views are agreement checks, not independent engine qualification. CLASSIC and EMU complementary results consumed, not rerun or connected to this execution."
       ],
-      "oracle": "Explicit independent counter, boundary and held/released condition expectations",
-      "engine": "CPython closed original instruction interpreter",
+      "oracle": "Explicit per-transition expected count, armed state and stop boundary",
+      "engine": "CPython existing DIAG8g closed original instruction witness",
       "negative_controls": [
-        "Earlier same-engine version: changed original hash refused, omitted synthetic clear prevented boundary"
+        "changed original hash refused"
       ]
-    },
-    {
-      "id": "DIAG8H-latch-static",
-      "source": [
-        {
-          "commit": "cf867f25d48c3fa44b1bce688bd4e825bb910fc0",
-          "path": "research/boot/diag/standby_latch_witness.py",
-          "blob": "1d78bf4258a3aed4198f939a711eb7239d9e939a"
-        },
-        {
-          "commit": "cf867f25d48c3fa44b1bce688bd4e825bb910fc0",
-          "path": "research/boot/diag/REPORT_DIAG8H.md",
-          "blob": "7b04c2cc34fdf37f48a6938864006fc3c352697b"
-        }
-      ],
-      "inputs": [
-        {
-          "label": "Owner-local identical stock physical backup files",
-          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
-          "availability": "verified_local",
-          "scope": "Both exact 524288-byte images rehashed and used locally; no original transfer"
-        }
-      ],
-      "command": "python -B standby_latch_witness.py <owner-local exact backup> (each copy); cmp outputs",
-      "tool_versions": {
-        "python": "local CPython"
-      },
-      "outcome": "pass",
-      "exit_code": 0,
-      "expected": "Three fixed literal matches and selected instruction anchors in each W2 view",
-      "actual": "Both views and backup summaries match; two hold paths, one selected busy release, no other raw literal match in W2 views",
-      "result_sha256": "0dfdae649460dd30c480d82bd8f8923326e065b58af65ec0f323cd98bb3fcecb",
-      "limitations": [
-        "Fixed literal census of reviewed timer latch only; not complete writer census, indirect writers, other windows, ROM and silicon effects unresolved. No timing conversion or actual clock source proof."
-      ],
-      "oracle": "Exact selected instruction anchors and fixed literal census",
-      "engine": "CPython static witness",
-      "negative_controls": []
     }
   ],
   "blockers": [
-    "Actual periodic event source and autonomous timer path unresolved; cannot convert modeled turns to physical time.",
-    "No physical behavior, transport, persistence or trial admission established; all formal audit/export holds remain."
+    "Actual operational model waiting exit and inter-window exchange not established; EMU latest joint lab zero firmware-origin requests.",
+    "Physical qualification and formal audit/export gates unchanged."
   ],
-  "next_action": "Prioritize original internal state machine and existing EMU/W01 trace correlation: identify observed ordinary timer admission and state changes without invented events, CPU reseeding, new live access or duplicate matrices. Then bounded firmware recovery/error behavior. SMART/Windows tool expansion paused per OWNER. No hardware commands, setting changes, firmware or private transfers.",
+  "next_action": "Continue firmware behavior, not SMART/Windows formatting; coordinate actual ordinary event admission and retained-state trace with EMU/W01, preserve current protective behavior and evidence boundaries. No new device operations or firmware changes.",
   "details": [
     {
-      "commit": "cf867f25d48c3fa44b1bce688bd4e825bb910fc0",
+      "commit": "0e0a2911629bc62cd27026339e1c654ce384e5b5",
       "path": "research/boot/diag/HANDOFF.md",
-      "blob": "59e0b62fe5b7acee96c7f7fd6269d6032ec25162"
+      "blob": "e54cd0afdf8adc3589d02c9fd65d889b1d1636ae"
     },
     {
-      "commit": "cf867f25d48c3fa44b1bce688bd4e825bb910fc0",
-      "path": "research/boot/diag/REPORT_DIAG8G.md",
-      "blob": "8332709781de75d39a8892354ab23f4bef025f1d"
-    },
-    {
-      "commit": "cf867f25d48c3fa44b1bce688bd4e825bb910fc0",
-      "path": "research/boot/diag/REPORT_DIAG8H.md",
-      "blob": "7b04c2cc34fdf37f48a6938864006fc3c352697b"
+      "commit": "0e0a2911629bc62cd27026339e1c654ce384e5b5",
+      "path": "research/boot/diag/REPORT_DIAG8I.md",
+      "blob": "c5b7f67cd1dcb9b3e02b59ae4adf3e4a1941fdb6"
     }
   ]
 }
