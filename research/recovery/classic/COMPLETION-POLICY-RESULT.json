@@ -1,0 +1,36 @@
+{
+  "scope": "portable host C component, synthetic lifecycle only",
+  "compiler": "GCC 13.3.0",
+  "flags": [
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-pedantic",
+    "-fsanitize=undefined",
+    "-fno-sanitize-recover=all"
+  ],
+  "builds": [
+    {
+      "optimization": "-O0",
+      "outcome": "pass"
+    },
+    {
+      "optimization": "-O2",
+      "outcome": "pass"
+    }
+  ],
+  "negative_control": {
+    "description": "previous equal per-port generation scheme",
+    "outcome": "rejected at generation separation assertion"
+  },
+  "source_blobs": {
+    "header": "a8f452e4002dc3d1bf4aa5613d22925487769b7c",
+    "implementation": "b2826b078ea6dae6252a204be19b76c168ca4248",
+    "test": "b00b3b743d31ec272c1f8d7b4c5bdaf3f3ae1590"
+  },
+  "original_replay": false,
+  "target_build": false,
+  "hardware_validated": false,
+  "release_approved": false
+}
