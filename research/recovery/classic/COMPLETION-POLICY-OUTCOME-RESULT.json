@@ -1,0 +1,22 @@
+{
+  "scope": "portable host and isolated generic fixture, not device integration",
+  "host": "GCC 13.3.0 O0/O2 UBSan PASS",
+  "negative_control": "stale settlement guard removed: rejected",
+  "generic": "SDCC4.2.0/uCsim0.6.4 C52; two runs per configuration",
+  "results": {
+    "stack_auto": {
+      "checks": 28,
+      "fixture_code_bytes": 6040,
+      "linker_xram_bytes": 82,
+      "stack_growth": 63
+    },
+    "static_large": {
+      "checks": 28,
+      "fixture_code_bytes": 5508,
+      "linker_xram_bytes": 173,
+      "stack_growth": 15
+    }
+  },
+  "actual_device_layout": false,
+  "release_approved": false
+}
