@@ -1,0 +1,257 @@
+{
+  "abi": 15,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": 16,
+  "diag_commit": "e7605462ce355e5038b5c2c521b64942fba7634e",
+  "hardware_validated": false,
+  "matrix_sha256": "54460952708f1ced22926881a811765fe709d4898868226c0278056a6d1d4b74",
+  "replays": 16,
+  "rows": [
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "cache_match": true,
+      "config": 0,
+      "fault": {
+        "address": 20612,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 31014,
+        "opcode": 224,
+        "pc": 31014,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "obs": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "pc": 31014,
+      "rmw_accesses": 0,
+      "steps": 27090,
+      "stop": "trap",
+      "trace_sha256": "35a47264e386514041ecbcff93f707074294856dfab7fa7aeea89b10b98de823",
+      "uart_sha256": "2d4de6608924441c131178ff95340ae6cf1b01439dba57fb7c954718c5d954fc",
+      "version_match": true,
+      "x7033": 0,
+      "x70f5": 0
+    },
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "cache_match": true,
+      "config": 0,
+      "fault": {
+        "address": 20613,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 31019,
+        "opcode": 224,
+        "pc": 31019,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "obs": [
+        0,
+        null,
+        null,
+        null,
+        null
+      ],
+      "pc": 31019,
+      "rmw_accesses": 2,
+      "steps": 27094,
+      "stop": "trap",
+      "trace_sha256": "f3cb40e9870a6666b43d4d5951534324cd1fc37ca6d7b8bf49c2e5d3b7941bfc",
+      "uart_sha256": "2d4de6608924441c131178ff95340ae6cf1b01439dba57fb7c954718c5d954fc",
+      "version_match": true,
+      "x7033": 0,
+      "x70f5": 0
+    },
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "cache_match": true,
+      "config": 0,
+      "fault": {
+        "address": 20617,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 31026,
+        "opcode": 224,
+        "pc": 31026,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "obs": [
+        0,
+        0,
+        null,
+        null,
+        null
+      ],
+      "pc": 31026,
+      "rmw_accesses": 4,
+      "steps": 27098,
+      "stop": "trap",
+      "trace_sha256": "c662c0611c5f494d4de5b3e23ffc165cb0e432fc1c8254b937fab711ae424104",
+      "uart_sha256": "2d4de6608924441c131178ff95340ae6cf1b01439dba57fb7c954718c5d954fc",
+      "version_match": true,
+      "x7033": 0,
+      "x70f5": 0
+    },
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "cache_match": true,
+      "config": 0,
+      "fault": {
+        "address": 20615,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 31033,
+        "opcode": 224,
+        "pc": 31033,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "obs": [
+        0,
+        0,
+        0,
+        null,
+        null
+      ],
+      "pc": 31033,
+      "rmw_accesses": 6,
+      "steps": 27102,
+      "stop": "trap",
+      "trace_sha256": "831d892f694c0dc7020c73499aadad2d9eab0797a68acc93b0924ba1a256cf29",
+      "uart_sha256": "2d4de6608924441c131178ff95340ae6cf1b01439dba57fb7c954718c5d954fc",
+      "version_match": true,
+      "x7033": 0,
+      "x70f5": 0
+    },
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "cache_match": true,
+      "config": 0,
+      "fault": {
+        "address": 20616,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 31038,
+        "opcode": 224,
+        "pc": 31038,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "obs": [
+        0,
+        0,
+        0,
+        0,
+        null
+      ],
+      "pc": 31038,
+      "rmw_accesses": 8,
+      "steps": 27106,
+      "stop": "trap",
+      "trace_sha256": "a5c0e31137f1cfe90bdaef84cb29985da06532a8cc6f91d291ec834de06e9816",
+      "uart_sha256": "2d4de6608924441c131178ff95340ae6cf1b01439dba57fb7c954718c5d954fc",
+      "version_match": true,
+      "x7033": 0,
+      "x70f5": 0
+    },
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "cache_match": true,
+      "config": 0,
+      "fault": null,
+      "obs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pc": 31103,
+      "rmw_accesses": 270,
+      "steps": 27929,
+      "stop": "breakpoint",
+      "trace_sha256": "a6dca9c15e529bf228bbd1edae3579270d5b07a69361ae1d9982fe0a1fde2257",
+      "uart_sha256": "2d4de6608924441c131178ff95340ae6cf1b01439dba57fb7c954718c5d954fc",
+      "version_match": true,
+      "x7033": 0,
+      "x70f5": 0
+    },
+    {
+      "busy": [
+        1,
+        3
+      ],
+      "cache_match": true,
+      "config": 1,
+      "fault": null,
+      "obs": [
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "pc": 31103,
+      "rmw_accesses": 270,
+      "steps": 27945,
+      "stop": "breakpoint",
+      "trace_sha256": "c20ae5064f7fb4a270e4ba09a6a503a143a40205cb01700a6fa2f4a54e0987b4",
+      "uart_sha256": "2d4de6608924441c131178ff95340ae6cf1b01439dba57fb7c954718c5d954fc",
+      "version_match": true,
+      "x7033": 2,
+      "x70f5": 255
+    },
+    {
+      "busy": [
+        7,
+        1
+      ],
+      "cache_match": true,
+      "config": 255,
+      "fault": null,
+      "obs": [
+        85,
+        170,
+        17,
+        128,
+        64
+      ],
+      "pc": 31103,
+      "rmw_accesses": 270,
+      "steps": 27956,
+      "stop": "breakpoint",
+      "trace_sha256": "4238ce377b2590d3b9e49420fc2a9ecd7914d736e0991302e7592d9054db2e62",
+      "uart_sha256": "2d4de6608924441c131178ff95340ae6cf1b01439dba57fb7c954718c5d954fc",
+      "version_match": true,
+      "x7033": 255,
+      "x70f5": 128
+    }
+  ],
+  "scope": "native reset through DIAG-corresponding SPI ID/header, explicit RMW and original CAE6/clear loops"
+}

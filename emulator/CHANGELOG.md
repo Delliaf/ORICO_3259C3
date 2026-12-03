@@ -95,3 +95,6 @@ Request fde5830c54a14808ab59c26922b92271 completed exit0. 54 reset-origin native
 
 ## E4A-W2-DIAG-021
 - Independent original fragment replay:18 SPI cases,4608 post-transfer cases,1248768 ordered writes; two identical reports. DIAG cached ID/header correspondence and exact CAE6 branches; native integration blocked by stopped ATL.
+
+## E4A-W2-DIAG-STARTUP
+- Native reset-origin DIAG corresponding cached SPI/header, exact 508x/CAE6/clear loops;16 cases/replays,6 reach797F,10 omitted traps. See docs/E4A_W2_DIAG_STARTUP.md.

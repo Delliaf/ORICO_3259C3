@@ -66,3 +66,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-DIAG-021 amendment
 - I08/I20: independent bounded fragment replay with explicit cached reply, verified-image readback candidate and synthetic register/mode observations. DIAG host observations are not reset defaults, W2 image view is not W1 RAM, no physical transfer assumption. No native profile change.
+
+## E4A-W2-DIAG-STARTUP amendment
+- I08/I20: explicit verified-image header readback under AB39 hypothesis, fixed DIAG ID, prior original cache/RAM/latch writes verified. Ordered RMW, no physical reset inference; only actual clear CAE6 branch. No legacy profile changes.
