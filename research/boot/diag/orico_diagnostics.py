@@ -20,10 +20,11 @@ import policy_observations as evidence
 import report_timing as batch_timing
 import power_stage as stage
 import capture_events
+import media_evidence as media
 
-MODES = ('session', 'response', 'timing', 'native', 'uart', 'bench', 'flash', 'power', 'incidents', 'standard', 'smart', 'batch', 'batch-partial', 'policy-evidence', 'batch-timing', 'power-stage', 'capture-events')
+MODES = ('session', 'response', 'timing', 'native', 'uart', 'bench', 'flash', 'power', 'incidents', 'standard', 'smart', 'batch', 'batch-partial', 'policy-evidence', 'batch-timing', 'power-stage', 'capture-events', 'media-evidence')
 LIMITS = {'session': 8<<20, 'response': 65539, 'timing': 4<<20,
-          'native': 32<<20, 'uart': 65536, 'bench': 1<<20, 'flash': bench.FLASH_SIZE, 'power': 1<<20, 'incidents': 4<<20, 'standard': 4<<20, 'smart': 4<<20, 'batch': 1<<20, 'batch-partial': 1<<20, 'policy-evidence': 1<<20, 'batch-timing': 1<<20, 'power-stage': 1<<20, 'capture-events': 1<<20}
+          'native': 32<<20, 'uart': 65536, 'bench': 1<<20, 'flash': bench.FLASH_SIZE, 'power': 1<<20, 'incidents': 4<<20, 'standard': 4<<20, 'smart': 4<<20, 'batch': 1<<20, 'batch-partial': 1<<20, 'policy-evidence': 1<<20, 'batch-timing': 1<<20, 'power-stage': 1<<20, 'capture-events': 1<<20, 'media-evidence': 1<<20}
 
 
 def local_path(name):
@@ -68,7 +69,13 @@ def analyze(mode, source, kind='vpd', catalog=None, spans=None):
     if mode not in MODES:
         raise ValueError('unknown analysis mode')
     raw = read_local(source, LIMITS[mode])
-    if mode == 'capture-events':
+    if mode == 'media-evidence':
+        if spans:
+            raise ValueError('media evidence does not take timestamp spans')
+        obj = load_json(raw)
+        result = media.compare(obj,load_json(read_local(catalog,LIMITS[mode]))) if catalog else media.extract(obj)
+        human = 'Selected media evidence: capacity, rotation and provisioning'
+    elif mode == 'capture-events':
         if not catalog or spans:
             raise ValueError('capture-events requires a capture and one Windows event report')
         result = capture_events.correlate(load_json(raw),load_json(read_local(catalog,LIMITS['incidents'])))

@@ -227,3 +227,7 @@ REPORT_DIAG7V.md. Early/skip power captures now compare to full or scoped stoppe
 ## DIAG.7w — capture/event correlation
 
 REPORT_DIAG7W.md. New capture-events mode, 120s surrounding window, explicit provider/window coverage, estimated step ordinal only when timestamps consistent. 5 new groups,85 collected/82 PASS/3 SKIP. Synthetic only, actual event log unavailable; no live operation, physical conclusion, private upload or gate closure.
+
+## DIAG.7x — media consistency evidence
+
+REPORT_DIAG7X.md. Actual 031/050 13 selected fields equal; 031 private passes reverified with prior verifier, cached candidate5400 vs B1=1 and zero rotation words; no physical attribution. New selected-only media-evidence mode,5 groups,90 collected/87 PASS/3 SKIP. W01 24B/C consumed as conditional distinction; no repeated firmware tests or changes.
