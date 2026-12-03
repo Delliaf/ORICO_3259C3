@@ -1,0 +1,156 @@
+{
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "views": [
+    {
+      "id": "w1b0",
+      "base_instructions": 20911,
+      "orphan": 0,
+      "bytes": 44544,
+      "instruction_bytes": 42448,
+      "remaining": 2096,
+      "movx_read": 1957,
+      "movx_write": 1618,
+      "movc": 16,
+      "iram_indirect": 4,
+      "fixed_projections": 50
+    },
+    {
+      "id": "w1b1",
+      "base_instructions": 4270,
+      "orphan": 0,
+      "bytes": 10240,
+      "instruction_bytes": 8797,
+      "remaining": 1443,
+      "movx_read": 389,
+      "movx_write": 354,
+      "movc": 3,
+      "iram_indirect": 1,
+      "fixed_projections": 6
+    },
+    {
+      "id": "w2",
+      "base_instructions": 28953,
+      "orphan": 410,
+      "bytes": 57189,
+      "instruction_bytes": 55422,
+      "remaining": 1767,
+      "movx_read": 2991,
+      "movx_write": 3012,
+      "paged_read": 1,
+      "paged_write": 1,
+      "movc": 43,
+      "iram_indirect": 13,
+      "fixed_projections": 16
+    }
+  ],
+  "ep0": {
+    "primary": 262144,
+    "guards": 6104,
+    "primary_rejected": 262035,
+    "guard_rejected": 2878,
+    "primary_vendor_accepted": 0,
+    "primary_outcomes": {
+      "pointer:01:3410": 1,
+      "pointer:01:3413": 1,
+      "pointer:01:3487": 1,
+      "reject": 262035,
+      "return_local": 2,
+      "set_address_local": 1,
+      "tail:0046": 4,
+      "tail:5F89": 32,
+      "tail:606E": 32,
+      "tail:630A": 32,
+      "tail:A48F": 1,
+      "tail:BB89": 1,
+      "tail:DE2E": 1
+    }
+  },
+  "projections_w2": [
+    [
+      "317C",
+      "43",
+      "3513"
+    ],
+    [
+      "4316",
+      "43",
+      "3513"
+    ],
+    [
+      "7F10",
+      "43",
+      "3513"
+    ],
+    [
+      "7F20",
+      "43",
+      "3513"
+    ],
+    [
+      "89D5",
+      "35",
+      "34F5"
+    ],
+    [
+      "8E44",
+      "43",
+      "3513"
+    ],
+    [
+      "8E60",
+      "43",
+      "3513"
+    ],
+    [
+      "8E8D",
+      "43",
+      "3513"
+    ],
+    [
+      "9F83",
+      "35",
+      "7806"
+    ],
+    [
+      "A358",
+      "@R0",
+      "3513"
+    ],
+    [
+      "B1B5",
+      "@R0",
+      "3513"
+    ],
+    [
+      "B83C",
+      "@R0",
+      "3513"
+    ],
+    [
+      "C8CF",
+      "43",
+      "3513"
+    ],
+    [
+      "C8F3",
+      "43",
+      "3513"
+    ],
+    [
+      "CCED",
+      "43",
+      "3513"
+    ],
+    [
+      "CD0B",
+      "43",
+      "3513"
+    ]
+  ],
+  "host_exports": 169,
+  "scsi_known_routes": 28,
+  "inventory_output_sha256": "b139336e111052e561ff28f7387c41be819466444148e2b06ba25b1a49ab3e7e",
+  "ep0_output_sha256": "b0eda9efa03341c56d8d674a3076fbc3cccafdb0c1439ea86c181d69652ff20f",
+  "hardware_test_new": false,
+  "scope": "verified candidate assembly and bounded original EP0 classifier; no universal reachability or hardware proof"
+}

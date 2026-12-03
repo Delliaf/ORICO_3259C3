@@ -115,3 +115,7 @@ See USB_BENCH_EXTENDED_020.md, USB_BENCH_EXTENDED_SELECTED.json, trial021/extend
 ## Owner 0.2.1 — exact baseline Flash, first MMIO and CPU trace proposal
 
 See USB_BENCH_CPU_TRACE.md, USB_BENCH_MMIO_021.json, verify_cpu_views.py. 589/589 GOOD, both corrected 512KiB FA backups exact baseline SHA, 32 chunks verified; MMIO 7CFF=17,7058/59=54/00,7026=0,50E2=0,714C=0 twice. W2 and image passes equal, 480 rows checked; image not W1 runtime. Actual AD8C mbto= arguments EA,E8,7CE1,7CD8,7CDC; 2048 stubbed-logger argument scenarios and1024 synthetic distinct-address-space FD cases twice. No direct IRAM/SFR/ROM transport proof; propose fixed bounded binary event ring with CPU context preservation and nonblocking overflow, placement/ABI/IRQ/DMA validation before implementation. No new hardware commands or patch, raw owner files local only.
+
+## Whole-view access survey / EP0
+
+REPORT_ACCESS_SURVEY.md and ACCESS_SURVEY_RESULTS.json; 54544 verified candidate instructions incl410 W2 orphan, 72 fixed CPU->XDATA projections, 169 DLL export names. Original EP0 classifier268248 bounded cases twice, no vendor-type route in primary grid; no generic CPU read found. Generic 59F7 indirect IRAM path exists; direct kind39 writers only01/FF, indirect/stack/unresolved unknown. No new hardware access or release; next actual CPU projections and management/ROM boundary review.
