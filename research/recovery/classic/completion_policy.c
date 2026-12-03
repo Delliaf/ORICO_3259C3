@@ -18,8 +18,9 @@ bool cp_init(cp_context *c, uint64_t epoch) {
 bool cp_begin(cp_context *c, uint8_t port, uint32_t tag, cp_token *out) {
     if (!valid(c,port) || out == NULL) return false;
     cp_slot *s = &c->slots[port];
-    if (s->state != CP_EMPTY || s->generation == UINT32_MAX) return false;
-    ++s->generation;
+    if (s->state != CP_EMPTY || s->generation > UINT32_MAX - 2u) return false;
+    /* Odd generations for A, even for B; no cross-port alias on misrouting. */
+    s->generation = s->generation == 0 ? (uint32_t)port + 1u : s->generation + 2u;
     s->tag = tag;
     s->state = CP_PENDING;
     *out = (cp_token){ .epoch=c->epoch, .generation=s->generation, .tag=tag, .port=port };
