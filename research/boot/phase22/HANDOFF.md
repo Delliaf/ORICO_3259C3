@@ -85,3 +85,7 @@ REPORT_23J3L.md, jm_w2_response_route23.c, w2_response_route23_test.py/.json, re
 ## Phase23J.3m
 
 REPORT_23J3M.md, jm_w2_response_complete23.c, w2_response_complete23_test.py/.json, reconstruction_registry23j3m.json. 2816 logical C comparisons,1664 reads/4864 writes/39360 steps, two identical results, timeout flag mutant rejected. BD50/BD81 poll separate busy bits and reset paths; DA1C clears state but preserves resume bit16 unlike DF45. Reuses J3k guard. Local only, no ATL/manual CI/new workflow/private upload; target/native/physical not run. Next 4C42/7868/AF77/666A and composed response chain. No hardware/patch/release.
+
+## Phase23J.3n
+
+REPORT_23J3N.md, jm_w2_context_publish23.c, w2_context_publish23_test.py/.json, reconstruction_registry23j3n.json. 3552 logical C comparisons,89912 reads/77896 writes/900992 steps, two identical results, widened source offset mutant rejected at98B4 index43. 4C42/7868/98B4/AF77/666A capacity publication and conditional engine copyback. No4C00..03 access in tested paths. Original 8-bit offset preserved. Local only, no ATL/manual CI/new workflow/private upload; target/native/physical not run. Next composed response chain, RPM writer and ABI integration. No hardware/patch/release.
