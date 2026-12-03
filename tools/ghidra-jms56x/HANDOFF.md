@@ -213,3 +213,7 @@ New source 3a4cb95507bfe92bc168540d4ddab0f0ef9f3cab and report e8839118a6595af4b
 ## Completed conditional review and eight new W2 C regions
 
 Technical checkpoint e231c469ec32aadf8199c85e81332bea4f9389a7. COMMAND_REGION_EXPANSION.md and command-region-expansion-results.json. Runner recovered; actual all13 historical conditional reviews complete, all32 refusal identities exact. New actual Ghidra8/8 C exports (430 unique,36240 bytes); one new conditional97 and three partial41 additional unique. All12 selected starts represented, unknown edges remain explicit. Total1198 ordinary regions,28954 ordinary unique,31366 ordinary+conditional,31407 including partial. No semantic/physical/release promotion; formal blockers unchanged. Prior runner blocker resolved. Continue new region coverage, not optional tool refinements.
+
+## Stock power/timer/reconnect expansion
+
+Technical checkpoint c1e20d570c57c123bb7185cb844cf073601b64d4. POWER_REGION_EXPANSION.md and power-region-expansion-results.json. Actual original W2 Ghidra22/22 new C outputs,45294 bytes,591 newly covered instructions. Two partial regions add59 distinct instructions, all32 selected starts represented (8 prior-covered). Global1220 ordinary regions,29545 ordinary unique,31957 ordinary+conditional,32057 incl partial of54544 classified instructions. Exact raw edges/P-code, CODE unchanged. No new semantic/physical/release qualification; formal blockers unchanged. Continue additional evidence-qualified scheduler/callback coverage without optional tooling polish.
