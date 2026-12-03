@@ -36,6 +36,10 @@ class ScsiState:
     sense:tuple
 
 
+class PhaseMismatch(ValueError):
+    """Explicit CDB/host transfer disagreement, before execution."""
+
+
 class ScsiReference:
     """One bounded CDB at a time; LUN mapping is explicit, never inferred."""
     def __init__(self,dma,lun_to_port=(0,1)):
@@ -108,7 +112,7 @@ class ScsiReference:
         def expect(d,n):
             # Zero-length commands have no data phase.
             if direction!=(d if n else 'none') or length!=n:
-                raise ValueError('host transfer does not match CDB')
+                raise PhaseMismatch('host transfer does not match CDB')
 
         op=cdb[0]
         sizes={0x00:6,0x03:6,0x12:6,0x25:10,0x28:10,0x2a:10,

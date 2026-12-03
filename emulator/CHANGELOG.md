@@ -166,3 +166,6 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 
 ## E2-SCSI-REFERENCE
 - Restricted SCSI CDB reference over explicit virtual DMA and two LUN routes, idle snapshots and error isolation. 6 new groups,43 affected tests PASS. See docs/E2_SCSI_REFERENCE.md.
+
+## E2-BOT-REFERENCE
+- Two checkpoints: bounded offline transport framing, recovery/replay and actual temporary file-backed abrupt process exit. Seven new BOT groups,50 affected tests PASS. See docs/E2_BOT_REFERENCE.md.

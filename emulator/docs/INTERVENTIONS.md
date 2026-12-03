@@ -135,3 +135,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E2-SCSI-REFERENCE amendment
 - Synthetic host-command oracle only, not original CPU ingress, USB transfer residue or physical LUN attribution; no I09/I13 reduction or F03/F05 closure.
+
+## E2-BOT-REFERENCE amendment
+- Standard-framing laboratory reference only, synchronous SCSI, abstract recovery, no actual USB or original ingress, no physical timing/cache mapping. In-memory transport replay and temporary file persistence test distinct. No F03/F05 closure.
