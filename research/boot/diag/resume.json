@@ -11,7 +11,7 @@
     17
   ],
   "verified_checkpoint": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
-  "observed_head": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+  "observed_head": "c2c7c68f655fb968cc5c8779e6fbf77573e91969",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -507,7 +507,7 @@
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
   "understanding": "Original 0565/105.1.0.7, W2 logical XDATA vs MMIO vs image view distinct. Published 021 exact Flash backup, 030 five new scoped observations. Owner-local inputs remain private. Current role DIAG; LEAD assigns tasks; INT/AUDIT independently review, INFRA owns lifecycle. W01 same branch separate paths, CAS fast-forward only.",
-  "current_state": "DIAG.8v: completed owner-requested EQ1 paper-only stock board/SPI/recovery register (no external programmer backup, full restore or isolated qualification). New original W2 D903 four genuine LCALL/RET/JC-JNC site matrix256/256, B89F conditional DD40 shadow cancel384/384, 6656 native original instructions, both repeated results byte-equal, 3 wrong-oracle traps. Natural event admission and physical XDATA2/7058 correlation unknown.",
+  "current_state": "DIAG.8w original stock IRQ vector43→ISR8721 x35B2 producer native ABI15 1536 cases/44672 steps with native real RETI; original third callback 7CDD→5AE6→7F5D→D903 384 cases/5024 steps; combined uninterrupted synthetic IRQ→native RETI→original scheduler→D903 512 cases/20800 steps (128 x35B2 producers,64 D903 entries), 3 byte-identical repeat outputs and5 negative false-oracle rejections. All hardware status/IRQ source synthetic; EQ1 paper-only not admitted.",
   "active_tasks": [
     "legacy #1 DIAG, PR14; no assigned new TASK ID"
   ],
@@ -540,7 +540,8 @@
     "DIAG8r: original shadow save/restore/cancel; 7CB0 original caller; 7C7B conditional gate; held-state cross-slice chain with strict bus and negative oracles",
     "DIAG8s: original x7058 RMW source and bit4 preservation, D903 flag07 polarity and synthetic transition, original reset-to-foreground bit audit",
     "DIAG8t: reconcile previously overlooked historical physical 7058=54 bit4-high with original gated chain and independent 8628 selector; strict literal-form inventory; 4 negative oracles",
-    "DIAG.8v: EQ1 stock-only evidence register, ADR-0004/AUDIT/LEAD paper alignment and missing physical recovery contracts; four D903 caller native site reproduction and B89F shadow cancel"
+    "DIAG.8v: EQ1 stock-only evidence register, ADR-0004/AUDIT/LEAD paper alignment and missing physical recovery contracts; four D903 caller native site reproduction and B89F shadow cancel",
+    "DIAG.8w: native original vector43/8721 ISR through RETI, original x35B2 producer, single-session ISR→7CDD→7F5D→D903 conditional causality, 2432 cases/70496 steps"
   ],
   "unfinished": [
     "Actual autonomous timer admission, clock producer, original setter/commit and reconnect execution chain",
@@ -567,7 +568,8 @@
     "Owner 0.2.1 corrected USB full image reads are not external SPI-programmer backup, physical chip voltage confirmation or stock restore proof.",
     "EQ1 stock-only NOT ADMITTED; isolated equipment, board electrical identity and independent external programmer full backup not evidenced.",
     "EQ2 stock-only restore and full readback NOT RUN, requires separate independent review/OWNER operation consent after EQ1.",
-    "ADR-0004/G0–G6, four formal F03/F05 blockers and candidate W08 export hold untouched; no production disk, candidate or physical action."
+    "ADR-0004/G0–G6, four formal F03/F05 blockers and candidate W08 export hold untouched; no production disk, candidate or physical action.",
+    "8w original native IRQ request is explicitly synthetic, IE bit2 map only a model, preempted PC7CDD and callback IRAM bytes selected as test conditions; no physical IRQ/USB event verified, and 7CE0 W1C/hardware register effects unmodeled."
   ],
   "open_questions": [
     "Which physical discovery event/selector maps to observed logical LUN? W01 J3w AEA8/first query unresolved.",
@@ -817,7 +819,7 @@
   "blockers": [
     "Operational waiting exit and inter-window exchange not established; physical qualification and formal gates unchanged."
   ],
-  "next_action": "Carry DIAG.8v EQ1 paper and exact pins to LEAD #6/#17 and AUDIT next manual checkpoint; continue original D903/B89F entry/IRQ upstream provenance, independent hardware x7058 event source. No physical operation.",
+  "next_action": "Investigate independently evidenced real IRQ source/IE map for vector43 and observed peripheral XDATA7CE0/7CD0/7CD4 semantics; correlate original reset/foreground admission and physical XDATA7058/XDATA0002 only with independently authorized evidence; EQ1 documentary stage remains not admitted.",
   "details": [
     {
       "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
