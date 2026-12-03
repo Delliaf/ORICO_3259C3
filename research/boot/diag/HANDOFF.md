@@ -259,3 +259,7 @@ REPORT_DIAG8D.md. Existing smart mode accepts saved031/050 selected report as se
 ## DIAG.8e — saved SMART history comparison
 
 REPORT_DIAG8E.md. Two ATA SMART reports; local reported identity/geometry/time gate, selected numeric deltas only, no identifiers exported, no physical power-loss/freshness/health proof. 5 new groups,103 collected/100 PASS/3 SKIP. Actual pair absent. No hardware/writes/firmware/private transfer.
+
+## DIAG.8f — SMART history / Windows event interval
+
+REPORT_DIAG8F.md. Four new groups,107 collected/104 PASS/3 SKIP. Comparable saved SMART pair and event window coverage; descriptive power-cycle/removal cooccurrence only. Actual050 independent timing nesting check all51 and zero UTC step overlaps; no actual SMART pair/event log. No physical proof/hardware/firmware/private transfer.

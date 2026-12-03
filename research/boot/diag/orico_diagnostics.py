@@ -23,10 +23,11 @@ import capture_events
 import media_evidence as media
 import smart_media_compare as smart_media
 import smart_history
+import smart_history_events
 
-MODES = ('session', 'response', 'timing', 'native', 'uart', 'bench', 'flash', 'power', 'incidents', 'standard', 'smart', 'batch', 'batch-partial', 'policy-evidence', 'batch-timing', 'power-stage', 'capture-events', 'media-evidence')
+MODES = ('session', 'response', 'timing', 'native', 'uart', 'bench', 'flash', 'power', 'incidents', 'standard', 'smart', 'batch', 'batch-partial', 'policy-evidence', 'batch-timing', 'power-stage', 'capture-events', 'media-evidence', 'smart-history-events')
 LIMITS = {'session': 8<<20, 'response': 65539, 'timing': 4<<20,
-          'native': 32<<20, 'uart': 65536, 'bench': 1<<20, 'flash': bench.FLASH_SIZE, 'power': 1<<20, 'incidents': 4<<20, 'standard': 4<<20, 'smart': 4<<20, 'batch': 1<<20, 'batch-partial': 1<<20, 'policy-evidence': 1<<20, 'batch-timing': 1<<20, 'power-stage': 1<<20, 'capture-events': 1<<20, 'media-evidence': 1<<20}
+          'native': 32<<20, 'uart': 65536, 'bench': 1<<20, 'flash': bench.FLASH_SIZE, 'power': 1<<20, 'incidents': 4<<20, 'standard': 4<<20, 'smart': 4<<20, 'batch': 1<<20, 'batch-partial': 1<<20, 'policy-evidence': 1<<20, 'batch-timing': 1<<20, 'power-stage': 1<<20, 'capture-events': 1<<20, 'media-evidence': 1<<20, 'smart-history-events': 4<<20}
 
 
 def local_path(name):
@@ -71,7 +72,12 @@ def analyze(mode, source, kind='vpd', catalog=None, spans=None):
     if mode not in MODES:
         raise ValueError('unknown analysis mode')
     raw = read_local(source, LIMITS[mode])
-    if mode == 'media-evidence':
+    if mode == 'smart-history-events':
+        if not catalog or not spans:
+            raise ValueError('two SMART reports and one Windows event report required')
+        result = smart_history_events.correlate(load_json(raw),load_json(read_local(catalog,LIMITS['smart'])),load_json(read_local(spans,LIMITS['incidents'])))
+        human = 'Saved SMART history and selected Windows event interval'
+    elif mode == 'media-evidence':
         if spans:
             raise ValueError('media evidence does not take timestamp spans')
         obj = load_json(raw)
@@ -238,7 +244,7 @@ def gui():
         p = filedialog.askopenfilename(parent=root)
         if p:
             var.set(p)
-    for i, (label, var) in enumerate(zip(('Input file', 'UART catalog / second bench, batch, policy, power, Flash, SCSI or event file', 'Timestamp spans (optional)'), paths), 3):
+    for i, (label, var) in enumerate(zip(('Input file', 'UART catalog / second bench, batch, policy, power, Flash, SCSI or event file', 'Timestamp spans / Windows events (optional)'), paths), 3):
         ttk.Label(frame, text=label).grid(row=i, column=0, sticky='w', pady=3)
         ttk.Entry(frame, textvariable=var).grid(row=i, column=1, sticky='ew')
         ttk.Button(frame, text='Browse', command=lambda v=var: pick(v)).grid(row=i, column=2)
@@ -278,7 +284,7 @@ def main():
     p.add_argument('mode', nargs='?', choices=MODES)
     p.add_argument('source', nargs='?')
     p.add_argument('--kind', choices=responses.KINDS, default='vpd')
-    p.add_argument('--catalog', '--second', dest='catalog'); p.add_argument('--spans')
+    p.add_argument('--catalog', '--second', dest='catalog'); p.add_argument('--spans', '--events', dest='spans')
     p.add_argument('--output'); p.add_argument('--format', choices=('json','text'), default='json')
     a = p.parse_args()
     if a.mode is None:

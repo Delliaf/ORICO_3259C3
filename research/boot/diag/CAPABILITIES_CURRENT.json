@@ -263,8 +263,8 @@
       "purpose": "Selected reports, response decoding, comparisons and actual backup verification",
       "address_space": "local files",
       "original_handler": "not a firmware handler",
-      "request_response": "smart saved SMART JSON / standard bundle or selected USB Bench031/050 media crosscheck; media-evidence, complete/stopped batch, power-stage, cross-stage policy, timing and capture-events, existing bench/flash/power/incidents/session/response/native/uart",
-      "physical_status": "persistent lab 98 collected/95 PASS/3 SKIP; actual031/050 media importer qualified in 8b; 8c actual030/031/050 RC16 decoded values match stock selected witness; SMART/USB comparison synthetic only",
+      "request_response": "smart saved ATA SMART history or standard/USB Bench media comparison; smart-history-events selected event interval; media-evidence, complete/stopped batch, power-stage, cross-stage policy, timing, capture-events, existing bench/flash/power/incidents/session/response/native/uart",
+      "physical_status": "persistent lab 107 collected/104 PASS/3 SKIP; actual050 independent timing nesting and UTC step intervals checked; new SMART history/event comparison synthetic only",
       "limitations": "No live transport; Windows collector/GUI/Tk and private UART catalog not run; imported power digests not authenticated; event log coverage, physical disk attribution and causality not established; no portable EXE qualification.",
       "consumers": [
         "W01",
@@ -292,7 +292,9 @@
         "REPORT_DIAG8A.md",
         "REPORT_DIAG8B.md",
         "REPORT_DIAG8C.md",
-        "REPORT_DIAG8D.md"
+        "REPORT_DIAG8D.md",
+        "REPORT_DIAG8E.md",
+        "REPORT_DIAG8F.md"
       ],
       "live_authorized": false
     },
