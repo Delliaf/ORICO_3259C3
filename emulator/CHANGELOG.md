@@ -139,3 +139,6 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 
 ## E4A-W2-IRQ-LOOP-REFERENCE
 - Original vector43 producer and foreground consumer composed on one synthetic B575-origin CPU, conditional IRQ admission with actual EA gate;1298 cases/20608 complete turns/40334 returns,98 actual exit from D53F via DE37,900 RETI completions,10 missing inputs. Two exact reports. No physical admission or native reset qualification. See docs/E4A_W2_IRQ_LOOP_REFERENCE.md.
+
+## E4A-W2-EVENT-PRIORITY-REFERENCE
+- Local synthetic callback 721D and vector43 producer with exact independent ordered oracle, 10776 cases,10752 callback returns,10634 RETI returns,384 EA denials,16 missing inputs,8 TI waits;4336 combined-pending priority witnesses;811450 steps, two exact reports. No physical loss or native reset proof. See docs/E4A_W2_EVENT_PRIORITY_REFERENCE.md.

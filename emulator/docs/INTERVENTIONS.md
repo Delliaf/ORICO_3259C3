@@ -108,3 +108,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-IRQ-LOOP-REFERENCE amendment
 - I08/I20: bounded explicit vector0043 delivery hypothesis only at loop boundary with EA enabled, original frame pushed and actual RETI; status7CE0/7CD0/7CFC observations and prior experimental7E27/7E10 event. 35B2 producer and IRAM10 clear executed by original code, not host injection. No claim physical delivery/enable/priority or reduction in native I09/I13; no arbitrary state or callback assignment.
+
+## E4A-W2-EVENT-PRIORITY-REFERENCE amendment
+- I08/I20: separate bounded synthetic 721D callback frame and explicit interrupt-delivery hypothesis with actual EA gate; initial pending and MMIO observations are fixtures. Original producer/consumer writes and return frames checked; no direct event injection into flags after entry, no claim of physical delivery/loss or reduction of native interventions.
