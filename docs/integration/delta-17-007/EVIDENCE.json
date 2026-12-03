@@ -736,6 +736,66 @@
       "parents": [
         "D007-16"
       ]
+    },
+    {
+      "id": "D007-19",
+      "role": "CLASSIC",
+      "category": "bounded_original_lift_and_host_tooling",
+      "status": "research_evidence_not_promoted",
+      "summary": "Earlier power roundtrip/reload/reconnect results show reported setting and runtime policy may diverge in explicit seeded original-lift tests. Observation/session reviewers and selected-file comparisons are host tooling only.",
+      "limitations": "Same lift, conditional seeded states, no actual nonvolatile commit, physical rail or media durability. DIAG050 selected data consumed, not independent observation. Read of selected files may wake disks. No routine duplicate test.",
+      "consumers": [
+        "DIAG",
+        "EMU",
+        "AUDIT"
+      ],
+      "source": [
+        {
+          "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+          "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-003.json",
+          "blob": "9da9c8f7a4536593736ccaca7373b896a4ef5ec6",
+          "inspection": "content_read"
+        },
+        {
+          "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+          "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-004.json",
+          "blob": "cda4fbbfae52008021101f9d91a35b3ad50c70ee",
+          "inspection": "content_read"
+        },
+        {
+          "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+          "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-005.json",
+          "blob": "6792626b8b16870431969de52497860a45e386bf",
+          "inspection": "content_read"
+        },
+        {
+          "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+          "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-006.json",
+          "blob": "27506a411797ffd4b37584ba9472ffe827a0aa8a",
+          "inspection": "content_read"
+        },
+        {
+          "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+          "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-007.json",
+          "blob": "94e2df77be21b2e3d40223e3f0ea3dccec42edf3",
+          "inspection": "content_read"
+        },
+        {
+          "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+          "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-008.json",
+          "blob": "1d3c6d2a75737c814fe28a38706d6469889cc3f7",
+          "inspection": "content_read"
+        },
+        {
+          "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+          "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-009.json",
+          "blob": "ebddaf36833e6ea28f36c4980468c8884e031d1a",
+          "inspection": "content_read"
+        }
+      ],
+      "parents": [
+        "D007-11"
+      ]
     }
   ],
   "stale_reconciliations": [
@@ -774,6 +834,10 @@
     {
       "old": "W01 isolated stale-length or compact mismatch proves delivery failure",
       "current": "D007-02/03 narrow conclusions; conditional discrepancy and internal error/status must not be equated to actual external delivery."
+    },
+    {
+      "old": "One CLASSIC handoff dependency has inconsistent blob in W01 J3X",
+      "current": "D007-PIN-01: actual exact Git blob verified; later J3Y/EMU references agree. Historical author input cannot be inferred. No repeat requested."
     }
   ],
   "audit_queue": [
@@ -784,7 +848,8 @@
       "evidence": [
         "D007-12",
         "D007-14",
-        "D007-17"
+        "D007-17",
+        "D007-19"
       ],
       "state": "ready_paper_review_already_reserved",
       "need": "Exact standalone offline scope and inherited risks; determine remaining prerequisites only. No physical admission, export, permission or duplication of .38B/.38C packing."
@@ -864,9 +929,39 @@
     }
   ],
   "limitations": [
-    "All 341 changed paths indexed from comparison and current trees; 51 RESULT paths metadata indexed. Content reviewed selectively through latest role resumes, key reports and selected envelopes; not exhaustive per-envelope or per-source semantic review.",
+    "All 341 changed paths and all 51 changed RESULT envelopes parsed/indexed; content review through every envelope, six role resumes and selected material reports. Nested source anchors are author-reported except verified exact result pins and conflict correction; no exhaustive per-source semantic inspection.",
     "No private inputs, raw reports, firmware execution, compile, CI or hardware by INT; author evidence not independent INT reproduction.",
     "Full standards validation of new delta/result/resume NOT RUN. Historical 52 validation consumed; no duplicate review.",
     "No new formal blockers or safety/permission changes. Role-owned state untouched."
-  ]
+  ],
+  "result_reconciliation": {
+    "commit": "ef2154892de991a56260ab229e5c23457980b26d",
+    "path": "docs/integration/delta-17-007/RESULT-RECONCILIATION.json",
+    "blob": "ca61268ea7aee8e1ef00a251bb03f78574e759f5",
+    "metrics": {
+      "result_envelopes": 51,
+      "unique_ids": 51,
+      "tests": 115,
+      "outcomes": {
+        "pass": 106,
+        "fail": 1,
+        "not_run": 8
+      },
+      "repeated_test_ids": 0,
+      "reported_dependency_and_test_pin_occurrences": 1196,
+      "unique_commit_path_pairs": 487,
+      "conflicting_reported_pin_pairs": 1
+    },
+    "changed_result_paths_match": "51/51",
+    "pin_correction": {
+      "id": "D007-PIN-01",
+      "status": "resolved_git_metadata_mismatch_author_record_unchanged",
+      "reported_in": "RESULT-W01-LEGACY1-23J3X-TARGET",
+      "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "reported_blob": "452462b1cf5d45f9a6b193a10948fd9049ec1b56",
+      "verified_blob": "1059c230006414c7474ebbe61f06cff31eaedbc5",
+      "scope": "Resolve exact Git pin only; not retroactive proof of which handoff author actually read. J3Y and three EMU envelopes use correct blob. Preserve historical result; use actual pin for new intake, author can amend next normal checkpoint. No repeated technical test requested."
+    }
+  }
 }

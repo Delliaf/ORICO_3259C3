@@ -1,7 +1,7 @@
 {
   "format": "INT intake and review routing, not authoritative task state",
   "date": "2026-12-03",
-  "governance": "TASK-17-001@3 delivery accepted; TASK-17-004@1 claimed #7380747894. Documentation-only reviewed contract adoption; LEAD owns lifecycle and merge.",
+  "governance": "TASK-17-001 and TASK-17-004/005 prior delivery accepted per LEAD reservation #7392677399; TASK-17-007@1 claimed #7392743312; TASK-17-008 independent review separate. Historical intake snapshot retained; current delta authoritative for new evidence only.",
   "scope": "All formal RESULT envelopes located at the sampled active refs, all role resume/handoff pointers, current issue/PR catalog and latest relevant open-issue comments. Historical full source and comment content not exhaustively examined.",
   "roles": [
     {
@@ -800,7 +800,8 @@
         "W08"
       ],
       "needed": "New exact independent original/candidate lifecycle evidence with separate oracle, immutable owner/generation, error retention and real completion/retirement; target layout/ABI/CODE/IRQ and authorized physical gates when appropriate.",
-      "review_trigger": "Material new evidence meeting specific blocker closure conditions; no re-review of unchanged lineage metadata."
+      "review_trigger": "Material new evidence meeting specific blocker closure conditions; no re-review of unchanged lineage metadata.",
+      "historical_snapshot": true
     },
     {
       "key": "F03-coherence",
@@ -819,7 +820,8 @@
         "EMU"
       ],
       "needed": "Authoritative current capacity/owner generation, actual producer/consumer and descriptor lifetime, independent validation of stable checked range through commit; not another explicit synthetic table swap.",
-      "review_trigger": "Material new evidence meeting AUD-TASK-17-001-03 closure condition; exact affected EXP05 variants only."
+      "review_trigger": "Material new evidence meeting AUD-TASK-17-001-03 closure condition; exact affected EXP05 variants only.",
+      "historical_snapshot": true
     },
     {
       "key": "carry-source-pilot",
@@ -839,7 +841,8 @@
         "GHIDRA"
       ],
       "needed": "Existing scoped review consumed; maintain exact adopted documentation pointers and separate module candidates. Before further source/target adoption obtain affected author/W08 review and relevant composition evidence.",
-      "review_trigger": "No duplicate unchanged source-contract review; affected author/W08 review and concrete composition evidence before source/target adoption."
+      "review_trigger": "No duplicate unchanged source-contract review; affected author/W08 review and concrete composition evidence before source/target adoption.",
+      "historical_snapshot": true
     },
     {
       "key": "identity-capacity",
@@ -858,7 +861,8 @@
         "W08"
       ],
       "needed": "Actual admission and current owner/generation, physical selector mapping, fresh identity; independently review host-only semantic and NAS policy separately when adoption is proposed.",
-      "review_trigger": "Specific host-only/source promotion or hardware mapping evidence. Do not review every reconstruction increment."
+      "review_trigger": "Specific host-only/source promotion or hardware mapping evidence. Do not review every reconstruction increment.",
+      "historical_snapshot": true
     },
     {
       "key": "CODE-ABI-composition",
@@ -875,7 +879,8 @@
         "W08"
       ],
       "needed": "Exact target affected CODE-data domains, entry/return, stack/bank/IRQ and placement constraints; actual qualified environment. Preserve unknown domains, do not repeat historical sweep.",
-      "review_trigger": "Defined target composition review, concrete material new contradiction or closure witness."
+      "review_trigger": "Defined target composition review, concrete material new contradiction or closure witness.",
+      "historical_snapshot": true
     },
     {
       "key": "standby-parking",
@@ -892,7 +897,8 @@
         "OWNER"
       ],
       "needed": "Read-only 040 controls if specifically approved; establish original setter acceptance/commit/persistence/rollback and preserve flush/explicit stop/parking; actual physical effect only via separately authorized isolated test.",
-      "review_trigger": "Specific proposed setting change or release qualification; no routine ARCH escalation."
+      "review_trigger": "Specific proposed setting change or release qualification; no routine ARCH escalation.",
+      "historical_snapshot": true
     }
   ],
   "role_needs": [
@@ -1360,5 +1366,80 @@
       "state": "open"
     }
   ],
-  "adoption_manifest": "docs/integration/adoption/CARRY-CONTRACT.json"
+  "adoption_manifest": "docs/integration/adoption/CARRY-CONTRACT.json",
+  "current_delta": {
+    "commit": "ef2154892de991a56260ab229e5c23457980b26d",
+    "path": "docs/integration/delta-17-007/EVIDENCE.json",
+    "note": "See branch current delta, including subsequent RESULT-RECONCILIATION and pin correction. No new promotion."
+  },
+  "audit_queue_current": [
+    {
+      "priority": "P0",
+      "key": "standalone-scope",
+      "task": "TASK-17-008",
+      "evidence": [
+        "D007-12",
+        "D007-14",
+        "D007-17",
+        "D007-19"
+      ],
+      "state": "ready_paper_review_already_reserved",
+      "need": "Exact standalone offline scope and inherited risks; determine remaining prerequisites only. No physical admission, export, permission or duplication of .38B/.38C packing."
+    },
+    {
+      "priority": "P0",
+      "key": "F03-F05-shared-integrity",
+      "evidence": [
+        "D007-02",
+        "D007-03",
+        "D007-04",
+        "D007-06",
+        "D007-07",
+        "D007-13",
+        "D007-18"
+      ],
+      "state": "material_delta_review_but_closure_evidence_incomplete",
+      "formal_blockers": [
+        "BLK-AUD-TASK-17-002-02-01",
+        "BLK-AUD-TASK-17-002-02-02",
+        "BLK-AUD-TASK-17-002-02-03",
+        "BLK-AUD-TASK-17-001-03-01"
+      ],
+      "need": "Review actual evidence versus prior closure conditions; retain owner/generation/capacity freshness, end-to-end truthful settlement and distinct independent oracle requirements. Use current native engine for bounded comparison, not another same-lift repeat or abstract-policy count."
+    },
+    {
+      "priority": "P1",
+      "key": "bounded-source-contract-delta",
+      "evidence": [
+        "D007-01",
+        "D007-03",
+        "D007-04",
+        "D007-09",
+        "D007-13"
+      ],
+      "state": "candidate_only_review_when_defined",
+      "need": "Review only concrete proposed contract adoption at exact source/fixture pins. No broad prototype or module promotion; compile/link scope and strict exclusions explicit."
+    },
+    {
+      "priority": "P1",
+      "key": "actual-builder-and-CODE",
+      "evidence": [
+        "D007-15",
+        "D007-16",
+        "D007-18"
+      ],
+      "state": "new_actual_execution_evidence_for_scope_review",
+      "need": "Recognize actual packing and historical Joint wrapper, retain per-profile applicability and all-path unknowns; no duplicate compilation or full historical replay absent changed pins or concrete question."
+    },
+    {
+      "priority": "P1",
+      "key": "diagnostic-observations",
+      "evidence": [
+        "D007-11",
+        "D007-12"
+      ],
+      "state": "wait_new_decisive_observation_or_concrete_adoption",
+      "need": "Use existing report data and timer boundary observation; actual paired evidence absent. Do not repeat unchanged reports or request new hardware activity."
+    }
+  ]
 }

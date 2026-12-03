@@ -84,3 +84,7 @@ Source inventory 147 current source paths/147 unique blobs; 201 occurrences acro
 
 ## Amendment — TASK-17-004
 The approved documentation contract is indexed in [CARRY-CONTRACT.md](adoption/CARRY-CONTRACT.md); [machine manifest](adoption/CARRY-CONTRACT.json) is authoritative for the narrow acceptance and exact pins. Original staged files/index remain unchanged for the full validator. TEST-INT-0001@2 corrects provenance-control terminology only, and the two carry digest entries distinguish 31 linked bytes from the padded 34-byte extent; no new compile. F03 is now formally blocked by AUDIT; no global research block. No other module or profile promoted.
+
+## Current delta — TASK-17-007
+
+The preceding inventory and routing are historical at TASK-17-004. For current material evidence, corrected stale statements, 51 result envelopes and the sole current independent-review queue see [TASK-17-007 HANDOFF](delta-17-007/HANDOFF.md) and [EVIDENCE](delta-17-007/EVIDENCE.json). Four formal blockers unchanged. No promotion or global wait.

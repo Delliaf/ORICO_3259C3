@@ -133,7 +133,13 @@ Consumers: CLASSIC, EMU, AUDIT, LEAD. Exact pins in index.
 - **P1 diagnostic-observations** (wait_new_decisive_observation_or_concrete_adoption): Use existing report data and timer boundary observation; actual paired evidence absent. Do not repeat unchanged reports or request new hardware activity. Evidence D007-11, D007-12.
 
 ## Limits
-- All 341 changed paths indexed from comparison and current trees; 51 RESULT paths metadata indexed. Content reviewed selectively through latest role resumes, key reports and selected envelopes; not exhaustive per-envelope or per-source semantic review.
+- All 341 changed paths indexed and all 51 changed RESULT envelopes parsed. Six resumes and key material reports inspected; nested source pins not exhaustively independently checked.
 - No private inputs, raw reports, firmware execution, compile, CI or hardware by INT; author evidence not independent INT reproduction.
 - Full standards validation of new delta/result/resume NOT RUN. Historical 52 validation consumed; no duplicate review.
 - No new formal blockers or safety/permission changes. Role-owned state untouched.
+
+## Result-envelope reconciliation and provenance correction
+
+All 51/51 changed result files match exact indexed Git pins, 51 distinct versioned IDs, 115 reported test records (106 pass, 1 fail, 8 not-run; not independent cases), no repeated test IDs within this delta. Shared engine/oracle or repeated fixtures remain non-independent despite distinct IDs. 1196 nested test/dependency pin occurrences across 487 distinct commit/path pairs; one conflicting pair. Actual Git file verified: D007-PIN-01, erroneous historical W01 J3X CLASSIC handoff reference; correct blob `1059c230006414c7474ebbe61f06cff31eaedbc5`. Do not infer prior actual author input. Preserve both records, no developer rerun. [Result registry](RESULT-RECONCILIATION.json).
+
+D007-19: CLASSIC earlier power roundtrip/reload/reconnect experiments and host review tooling retained as conditional lift/host results. Report/runtime mismatch not physical proof; selected-file reads may wake disk. Include only scope-relevant evidence in existing standalone paper review. No extra AUDIT queue item.
