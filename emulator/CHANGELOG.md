@@ -124,3 +124,6 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 
 ## E4A-W2-PUBLICATION
 - Original config propagation and B575 entry,6 cases/replays,4 actual entries,2 omitted traps. Power config4C6D..71 matches DIAG via actual CPU writes. One targeted group PASS. See docs/E4A_W2_PUBLICATION.md.
+
+## E4A-W2-B575-REFERENCE
+- ATL stopped after exploratory DCEF, native source unpublished. Local independent Phase16 C matrix8264 cases/315512 steps,8192 synthetic-frame returns,8 missing status,64 TI waits. Two reports exact. See docs/E4A_W2_B575_REFERENCE.md.

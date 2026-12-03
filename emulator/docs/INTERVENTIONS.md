@@ -93,3 +93,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-PUBLICATION amendment
 - I08/I20: actual original configuration publication, no additional external events, explicit prior readback hypothesis. B575 entry with original stack; no physical timer or transport semantics.
+
+## E4A-W2-B575-REFERENCE amendment
+- I08/I20: independent bounded synthetic caller reference only, explicit7CFF and UART TI. No native full reset return or physical semantics claim; source qualification pending.
