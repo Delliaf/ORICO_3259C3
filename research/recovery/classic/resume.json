@@ -11,8 +11,8 @@
     8,
     17
   ],
-  "verified_checkpoint": "f6c517a4745426b1c1d654f480badcafbebb883e",
-  "observed_head": "f6c517a4745426b1c1d654f480badcafbebb883e",
+  "verified_checkpoint": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+  "observed_head": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
   "owned_paths": [
     "research/recovery/classic/"
   ],
@@ -83,29 +83,29 @@
       "blob": "52a35bf73846473644faa80a148e091869845709"
     },
     {
-      "path": "tools/ghidra-jms56x/resume.json",
-      "commit": "84d5c0d0c979eda5b180cf8f3262b3acaad2a9ff",
-      "blob": "6a7fbba6e84e51a0e858665efd61afa9e099a0d8"
-    },
-    {
-      "path": "release/handoffs/resume.json",
-      "commit": "f6c50ad11434aaed4d3c19aa07167854bd828e05",
-      "blob": "e9c95870680e55a188c2942757d50b526984dbc8"
-    },
-    {
       "path": "research/boot/phase22/resume.json",
-      "commit": "5707a98b04b0c164772608b5ffd4f4a811885ac4",
-      "blob": "78c434206137374019596b6df2e6d59e10ee51c9"
+      "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+      "blob": "872db2cc2d83bfe1a824af847b86e7a9e87f7fc0"
     },
     {
       "path": "research/boot/diag/resume.json",
-      "commit": "5707a98b04b0c164772608b5ffd4f4a811885ac4",
-      "blob": "76640ed645d9e0d746faa1d1571e21a82df7ac20"
+      "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+      "blob": "433baeb9272aa13e491868dcde953feb44f99817"
     },
     {
       "path": "emulator/resume.json",
-      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
-      "blob": "1ea74354a5491716d34f13d43d76a2c3ab60a28b"
+      "commit": "0a47f898e03498d7b9441f8b1624534893aa1191",
+      "blob": "35f7f370c09fe66a40d445698b34b97dc6981e53"
+    },
+    {
+      "path": "tools/ghidra-jms56x/resume.json",
+      "commit": "e5a9a2c292a9600736dbceeb3b737fc18b5f70b2",
+      "blob": "19395d53b6ac09195507857efe079f1e9a07ab1c"
+    },
+    {
+      "path": "release/handoffs/resume.json",
+      "commit": "0f932277720918f679b5350272527df2c258e520",
+      "blob": "7f1ee4584f9acea44e867dd0ab2e031dc5538339"
     }
   ],
   "local_inputs": [
@@ -142,7 +142,7 @@
   ],
   "goal": "Smallest safe original-based NAS Edition Classic for owner JMS561U/project0565/105.1.0.7. Data integrity first. Preserve explicit STOP/FLUSH/parking/protection; truthful errors, correct identity, independent recovery, Always On and coherent cache/UNMAP. W08 packs; AUDIT reviews; OWNER release.",
   "understanding": "Original R1/R2 and E1/E2 remain research candidates. Volatile standby projection works in bounded fixtures; original reload produces disabled-report/runtime-enabled mismatch, and linked original reconnect rearms timer. Shared flag affects explicit conditional power requests, so no blanket clear or rail-control suppression. Electrical Always On distinct from spindle standby/head unload. Actual DIAG050 read-only report now available. F03/F05 and W08 export hold remain. New standalone portable completion policy is proposed source implementation, not target adoption; externally supplied event provenance and epoch required.",
-  "current_state": "F05 guarded quiesce/drain and monotonic epoch implemented; fixed standalone SDCC compile errors using pointer interface and explicit initialization. GCC O0/O2 UBSan PASS; negative drain control rejected; generic SDCC compile exit0. No target link/integration.",
+  "current_state": "F05 portable C separates outcome, backend settlement and acknowledgement. GCC O0/O2 UBSan PASS, two negative controls rejected; isolated generic SDCC/uCsim 26/26 twice exact. Corrected prior evidence pin typo; no original integration.",
   "active_tasks": [
     "Legacy issue #5/PR11 CLASSIC; owner prioritizes Always On; existing F05 ownership and other Classic safety dependencies retained. No new TASK ID."
   ],
@@ -154,7 +154,8 @@
     "Read-only selected-file hash/size helper; actual temporary file negative controls, repeat exact.",
     "Two-file read-only comparison and CLI integration: separate outcomes, alias and swap controls, 21 checks twice.",
     "Portable F05 C component and targeted lifecycle tests; disjoint generation correction and negative control.",
-    "Guarded session lifetime and compiler portability; initial compiler failure corrected, final host tests and standalone generic compile pass."
+    "Guarded session lifetime and compiler portability; initial compiler failure corrected, final host tests and standalone generic compile pass.",
+    "Token-bound settlement and failure precedence; isolated generic simulator execution."
   ],
   "unfinished": [
     "Actual cold boot and autonomous reset/reconnect event admission; independent original/candidate compatibility, CODE/ABI placement and W08 qualification.",
@@ -169,10 +170,10 @@
     "Synthetic counter mismatch/underflow and local GOOD staging do not establish actual physical conflict or cause of incident."
   ],
   "limitations": [
-    "Standalone portable C; generic SDCC compilation only, no target link, execution, original replay or memory placement.",
-    "Serialized caller and truthful event provenance/acknowledgement required; external epoch and cold-power-loss recovery unresolved.",
-    "Same-author host tests, no independent review or physical qualification.",
-    "Four formal audit blockers and modified export hold retained."
+    "Standalone proposed portable C and synthetic generic 8052 fixture; no actual device placement or original/candidate execution.",
+    "External truthful durability, backend settlement and acknowledgement, serialized caller and persistent fresh epoch required.",
+    "Observed generic stack is not worst-case; fixture includes harness and compiler support.",
+    "Same-author tests, no independent review; all formal audit blockers and modified export hold retained."
   ],
   "open_questions": [
     "Real host tag and queue-generation producers, actual IRQ admission, counter semantics and index stability; actual response delivery and durable media behavior.",
@@ -181,96 +182,97 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "CLASSIC-F05-RESET-PORTABLE-01",
+      "id": "CLASSIC-F05-SETTLEMENT-HOST-01",
       "source": [
         {
           "path": "research/recovery/classic/completion_policy.h",
-          "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
-          "blob": "5c3b0110d137a172e7d845073e0f015fbc1fe32f"
+          "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+          "blob": "3f22771f84f27fc95de5dd5f073ee03de715273b"
         },
         {
           "path": "research/recovery/classic/completion_policy.c",
-          "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
-          "blob": "453c5bd2ecc96d6f359eac78baac99d180de59a2"
+          "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+          "blob": "bd1f618f7010b4d699794491f8933ec35b2a10d9"
         },
         {
           "path": "research/recovery/classic/test_completion_policy.c",
-          "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
-          "blob": "6c71947d76aa8046bc6670193b3e72ff3b634ad4"
+          "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+          "blob": "cffcdee2d7b6a743f76e84d68fdf9b9c48b04642"
         },
         {
-          "path": "research/recovery/classic/COMPLETION-POLICY-RESET-RESULT.json",
-          "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
-          "blob": "a7ab102486d4c859f1e46a6cc12d8cd4b1303518"
+          "path": "research/recovery/classic/COMPLETION-POLICY-SETTLEMENT-RESULT.json",
+          "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+          "blob": "357c75ee9c4b954f96bd4fbec789aca513ff8545"
         }
       ],
       "inputs": [],
-      "command": "gcc -std=c11 -O0/-O2 -Wall -Wextra -Werror -pedantic -fsanitize=undefined -fno-sanitize-recover=all completion_policy.c test_completion_policy.c; run both host executables; drain guard negative control",
+      "command": "GCC C11 -O0/-O2 strict warnings and UBSan; compile/run temporary component and tests; two deliberate negative controls; standalone SDCC compile.",
       "tool_versions": {
-        "GCC": "13.3.0"
-      },
-      "outcome": "pass",
-      "exit_code": 0,
-      "expected": "Refuse live reinitialization, block admission during quiescing, retain failures, require terminal acknowledgement before rotating epoch.",
-      "actual": "Both final host builds and executions exit0; removal of drain guard rejected at expected assertion.",
-      "result_sha256": null,
-      "limitations": [
-        "Standalone portable C; generic SDCC compilation only, no target link, execution, original replay or memory placement.",
-        "Serialized caller and truthful event provenance/acknowledgement required; external epoch and cold-power-loss recovery unresolved.",
-        "Same-author host tests, no independent review or physical qualification.",
-        "Four formal audit blockers and modified export hold retained."
-      ],
-      "oracle": "Same-author targeted lifecycle and negative regression assertions.",
-      "engine": "Persistent lab GCC host, source-only CLASSIC light runner.",
-      "negative_controls": [
-        "Live reinitialization, premature rotation, stale event, same/lower epoch, null token; removed drain guard rejected."
-      ]
-    },
-    {
-      "id": "CLASSIC-F05-GENERIC-COMPILER-01",
-      "source": [
-        {
-          "path": "research/recovery/classic/completion_policy.h",
-          "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
-          "blob": "5c3b0110d137a172e7d845073e0f015fbc1fe32f"
-        },
-        {
-          "path": "research/recovery/classic/completion_policy.c",
-          "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
-          "blob": "453c5bd2ecc96d6f359eac78baac99d180de59a2"
-        },
-        {
-          "path": "research/recovery/classic/test_completion_policy.c",
-          "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
-          "blob": "6c71947d76aa8046bc6670193b3e72ff3b634ad4"
-        },
-        {
-          "path": "research/recovery/classic/COMPLETION-POLICY-RESET-RESULT.json",
-          "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
-          "blob": "a7ab102486d4c859f1e46a6cc12d8cd4b1303518"
-        }
-      ],
-      "inputs": [],
-      "command": "Standalone SDCC MCS51 source compile in temporary directory; no linking or retained output.",
-      "tool_versions": {
+        "GCC": "13.3.0",
         "SDCC": "4.2.0"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Compiler accepts revised portable interface.",
-      "actual": "First generic compilation exit1 on by-value structures and compound literals; revised pointer/explicit assignment source exit0.",
+      "expected": "Retire only after settlement and exact acknowledgement; preserve classified failure.",
+      "actual": "Both final host runs pass; settlement-guard and failure-precedence controls rejected. Standalone generic compiler exit0.",
       "result_sha256": null,
       "limitations": [
-        "Standalone portable C; generic SDCC compilation only, no target link, execution, original replay or memory placement.",
-        "Serialized caller and truthful event provenance/acknowledgement required; external epoch and cold-power-loss recovery unresolved.",
-        "Same-author host tests, no independent review or physical qualification.",
-        "Four formal audit blockers and modified export hold retained."
+        "Standalone proposed portable C and synthetic generic 8052 fixture; no actual device placement or original/candidate execution.",
+        "External truthful durability, backend settlement and acknowledgement, serialized caller and persistent fresh epoch required.",
+        "Observed generic stack is not worst-case; fixture includes harness and compiler support.",
+        "Same-author tests, no independent review; all formal audit blockers and modified export hold retained."
       ],
-      "oracle": "Compiler acceptance only, not behavioral equivalence.",
-      "engine": "SDCC generic source-only compile.",
+      "oracle": "Same-author targeted lifecycle assertions.",
+      "engine": "Persistent lab GCC and generic SDCC.",
       "negative_controls": [
-        "Initial incompatible implementation rejected by compiler."
+        "Removed settlement guard rejected.",
+        "Restricted failure precedence rejected."
       ]
+    },
+    {
+      "id": "CLASSIC-F05-GENERIC-SIM-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/completion_policy.h",
+          "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+          "blob": "3f22771f84f27fc95de5dd5f073ee03de715273b"
+        },
+        {
+          "path": "research/recovery/classic/completion_policy.c",
+          "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+          "blob": "bd1f618f7010b4d699794491f8933ec35b2a10d9"
+        },
+        {
+          "path": "research/recovery/classic/test_completion_policy_generic.c",
+          "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+          "blob": "b53a3a16f894c262560daad815521b0ecc2e707b"
+        },
+        {
+          "path": "research/recovery/classic/COMPLETION-POLICY-GENERIC-RESULT.json",
+          "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+          "blob": "ac9a631248d6429cea8534adecc03dff3f7d00cd"
+        }
+      ],
+      "inputs": [],
+      "command": "Compile and link standalone C and generic fixture with SDCC; bounded uCsim C52 execution twice.",
+      "tool_versions": {
+        "SDCC": "4.2.0",
+        "uCsim": "s51 0.6.4"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "26/26 assertions; identical selected metrics.",
+      "actual": "Two fresh builds/runs match: 26 checks each, context/token/slot31/17/11 bytes, observed stack growth63, whole fixture code5861 and external data82 plus result8.",
+      "result_sha256": null,
+      "limitations": [
+        "Standalone proposed portable C and synthetic generic 8052 fixture; no actual device placement or original/candidate execution.",
+        "External truthful durability, backend settlement and acknowledgement, serialized caller and persistent fresh epoch required.",
+        "Observed generic stack is not worst-case; fixture includes harness and compiler support.",
+        "Same-author tests, no independent review; all formal audit blockers and modified export hold retained."
+      ],
+      "oracle": "Same-author fixture assertions and selected compiler/simulator outputs.",
+      "engine": "Isolated generic 8052 simulator.",
+      "negative_controls": []
     }
   ],
   "blockers": [
@@ -281,37 +283,52 @@
     "BLK-AUD-TASK-17-001-03-01: F03 descriptor/capacity coherence; formal AUDIT closure required.",
     "W06 physical board mapping and isolated measurement not authorized/established; actual DIAG050 read-only evidence reconciled but not rail or nonvolatile proof."
   ],
-  "next_action": "Independent review of reset/acknowledgement semantics and real event provenance needed before adoption. Actual memory placement, target link, IRQ/serialization, persistent epoch and physical qualification unresolved; retain formal gates.",
+  "next_action": "Evaluate standalone generic resource costs and independent policy review. Actual event provenance, IRQ/ABI, persistent epoch and physical qualification remain unresolved.",
   "details": [
     {
       "path": "research/recovery/classic/completion_policy.h",
-      "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
-      "blob": "5c3b0110d137a172e7d845073e0f015fbc1fe32f"
+      "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+      "blob": "3f22771f84f27fc95de5dd5f073ee03de715273b"
     },
     {
       "path": "research/recovery/classic/completion_policy.c",
-      "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
-      "blob": "453c5bd2ecc96d6f359eac78baac99d180de59a2"
+      "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+      "blob": "bd1f618f7010b4d699794491f8933ec35b2a10d9"
     },
     {
       "path": "research/recovery/classic/test_completion_policy.c",
-      "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
-      "blob": "6c71947d76aa8046bc6670193b3e72ff3b634ad4"
+      "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+      "blob": "cffcdee2d7b6a743f76e84d68fdf9b9c48b04642"
     },
     {
-      "path": "research/recovery/classic/COMPLETION-POLICY-RESET-RESULT.json",
-      "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
-      "blob": "a7ab102486d4c859f1e46a6cc12d8cd4b1303518"
+      "path": "research/recovery/classic/COMPLETION-POLICY-SETTLEMENT-RESULT.json",
+      "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+      "blob": "357c75ee9c4b954f96bd4fbec789aca513ff8545"
+    },
+    {
+      "path": "research/recovery/classic/test_completion_policy_generic.c",
+      "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+      "blob": "b53a3a16f894c262560daad815521b0ecc2e707b"
+    },
+    {
+      "path": "research/recovery/classic/COMPLETION-POLICY-GENERIC-RESULT.json",
+      "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+      "blob": "ac9a631248d6429cea8534adecc03dff3f7d00cd"
+    },
+    {
+      "path": "research/recovery/classic/COMPLETION-POLICY-SETTLEMENT-HANDOFF.md",
+      "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+      "blob": "bf4625c990c6eb32716ac0068daaa78eaa3472cc"
+    },
+    {
+      "path": "research/recovery/classic/HANDOFF.md",
+      "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+      "blob": "764ac83ddd1ff5be223a9b2b66d19c80582585a6"
     },
     {
       "path": "research/recovery/classic/COMPLETION-POLICY-RESET-HANDOFF.md",
       "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
       "blob": "abd56cd1faca9526e72a0c1955b659804c5c5701"
-    },
-    {
-      "path": "research/recovery/classic/HANDOFF.md",
-      "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
-      "blob": "f05cf5d6224f47e07db48240b48993f3111c16b7"
     },
     {
       "path": "research/recovery/classic/COMPLETION-POLICY-HANDOFF.md",
