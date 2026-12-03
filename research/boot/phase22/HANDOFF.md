@@ -161,3 +161,7 @@ REPORT_24E.md, w2_inquiry_route24.py/.json, target_compile24d.json, reconstructi
 ## Phase24F/G
 
 REPORT_24FG.md; jm_w2_foreground24.c + test/result (17408 prior comparisons, source/result recovered and published), jm_w2_status24.c + test/result (2384 new differential comparisons,2127184 steps, exact ordered traces, two matching backups, inverted status control rejected). A58D gate waits or builds header/sense, stages status in both direction paths and updates bookkeeping before B974; sense slot and error flag independently controlled. Stable synthetic memory and immediate-ready post-start observation only; B974 not executed, no actual delivery. Both modules actual SDCC4.5 small compile exit0, REL text9437/15067. No joint link/ABI/physical/hardware/firmware/private transfer. Next B974 and 7FF5/CC0F, actual foreground composition. DIAG changes preserved.
+
+## Phase24H
+
+REPORT_24H.md, jm_w2_status_wait24.c + test/result. 512 same-CPU sessions A58D -> B974 withheld -> B974 ready, stop551C; 1024 new follow-up comparisons,1536 returns,418560 steps incl preparation, two exact backup outputs, inverted78E0 interpretation rejected. Finite explicit poll observations; no physical acknowledgement or final delivery proof. SDCC4.5 individual compile PASS,3698 textual REL bytes, no joint link. No hardware/firmware/private transfer. Next 551C, 7FF5/CC0F and actual settlement/ownership boundary. No formal gate closure.
