@@ -1,0 +1,21 @@
+/* Portable storage completion policy. Serialized caller required.
+ * No device, interrupt, transport or nonvolatile-state implementation.
+ * A fresh, non-reused session epoch is supplied by the embedding system.
+ */
+#ifndef CLASSIC_COMPLETION_POLICY_H
+#define CLASSIC_COMPLETION_POLICY_H
+#include <stdint.h>
+#include <stdbool.h>
+enum { CP_PORTS = 2 };
+typedef enum { CP_EMPTY, CP_PENDING, CP_DURABLE, CP_FAILED, CP_CANCELLED } cp_state;
+typedef enum { CP_UNKNOWN, CP_CONFIRMED_DURABLE, CP_ERROR, CP_TIMEOUT } cp_event;
+typedef struct { uint64_t epoch; uint32_t generation; uint32_t tag; uint8_t port; } cp_token;
+typedef struct { uint32_t generation; uint32_t tag; cp_state state; } cp_slot;
+typedef struct { uint64_t epoch; cp_slot slots[CP_PORTS]; } cp_context;
+bool cp_init(cp_context *c, uint64_t fresh_epoch);
+bool cp_begin(cp_context *c, uint8_t port, uint32_t tag, cp_token *out);
+bool cp_complete(cp_context *c, cp_token token, cp_event event);
+bool cp_cancel_port(cp_context *c, uint8_t port);
+bool cp_retire(cp_context *c, cp_token token, cp_state acknowledged);
+cp_state cp_query(const cp_context *c, cp_token token);
+#endif
