@@ -1,5 +1,7 @@
 # Offline experimental image builder — W08
 
+**Current entry point:** [registered builder W08.31](REGISTERED_BUILDER.md), `python3 patches/nas_build.py profiles`. Ten exact profiles, owner-local packing, separate qualification and explicit Native refusal. The following sections preserve historical low-level tools.
+
 **No approved image. Do not flash.** This is an offline file transformer, not a flasher. It is intentionally limited to the exact ORICO USB dump identified in firmware/baseline.json. An output with valid CRCs is not evidence that the hardware boots or that the change is semantically correct. Both-copy policy is a test policy, not validated boot selection.
 
 Python 3 standard library only. Keep original input outside Git. Dry runs (default) only construct bytes in memory and print a JSON report:
@@ -28,4 +30,4 @@ No new CI workflow in this branch; W07 can integrate firmware-free suite after r
 
 ## W08.2 unified builder and first native module
 
-Use [native/README.md](native/README.md) for all three modes via nas_build.py. Legacy v1/v2 entry points retained. Native is a bounded experimental equivalence build, not a functional fix or release.
+Use [native/README.md](native/README.md) for all three modes via nas_build.py. Legacy v1/v2 entry points retained. Hybrid is a bounded experimental equivalence build, not a functional fix or release. Standalone Native is blocked.
