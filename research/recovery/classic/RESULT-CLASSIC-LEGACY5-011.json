@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-CLASSIC-LEGACY5-011",
+  "revision": 1,
+  "task_id": "legacy-issue-5/CLASSIC F05 guarded reset portability (LEAD task ID pending)",
+  "role": "CLASSIC",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W05-incident-20261201",
+  "checkpoint": "f6c517a4745426b1c1d654f480badcafbebb883e",
+  "source": [
+    {
+      "path": "research/recovery/classic/completion_policy.h",
+      "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
+      "blob": "5c3b0110d137a172e7d845073e0f015fbc1fe32f"
+    },
+    {
+      "path": "research/recovery/classic/completion_policy.c",
+      "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
+      "blob": "453c5bd2ecc96d6f359eac78baac99d180de59a2"
+    },
+    {
+      "path": "research/recovery/classic/test_completion_policy.c",
+      "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
+      "blob": "6c71947d76aa8046bc6670193b3e72ff3b634ad4"
+    },
+    {
+      "path": "research/recovery/classic/COMPLETION-POLICY-RESET-RESULT.json",
+      "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
+      "blob": "a7ab102486d4c859f1e46a6cc12d8cd4b1303518"
+    },
+    {
+      "path": "research/recovery/classic/COMPLETION-POLICY-RESET-HANDOFF.md",
+      "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
+      "blob": "abd56cd1faca9526e72a0c1955b659804c5c5701"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/ROLES.md",
+      "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/roles.json",
+      "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/MEMORY.md",
+      "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-02.json",
+      "blob": "b5fd78c306c8b8fbbb53902300706fa481d9c665"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/FLUSH-GUARD-V2-HANDOFF.md",
+      "blob": "5419b5bd30e71a74a63846af05e10502d652ac21"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/decisions/ADR-0003.md",
+      "blob": "053033738a708133ee2726dfbc43a3a1c97a947e"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "path": "WORKSTREAMS.md",
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "blob": "87a39a91ec1b94c2727b8e35d051427306e352ab"
+    },
+    {
+      "path": "hardware/BOARD-20261203.md",
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "blob": "4dcf6cd7cd4fab251d975701991b0a0544618225"
+    },
+    {
+      "path": "research/boot/diag/REPORT_DIAG7P.md",
+      "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
+      "blob": "52a35bf73846473644faa80a148e091869845709"
+    },
+    {
+      "path": "tools/ghidra-jms56x/resume.json",
+      "commit": "84d5c0d0c979eda5b180cf8f3262b3acaad2a9ff",
+      "blob": "6a7fbba6e84e51a0e858665efd61afa9e099a0d8"
+    },
+    {
+      "path": "release/handoffs/resume.json",
+      "commit": "f6c50ad11434aaed4d3c19aa07167854bd828e05",
+      "blob": "e9c95870680e55a188c2942757d50b526984dbc8"
+    },
+    {
+      "path": "research/boot/phase22/resume.json",
+      "commit": "5707a98b04b0c164772608b5ffd4f4a811885ac4",
+      "blob": "78c434206137374019596b6df2e6d59e10ee51c9"
+    },
+    {
+      "path": "research/boot/diag/resume.json",
+      "commit": "5707a98b04b0c164772608b5ffd4f4a811885ac4",
+      "blob": "76640ed645d9e0d746faa1d1571e21a82df7ac20"
+    },
+    {
+      "path": "emulator/resume.json",
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "blob": "1ea74354a5491716d34f13d43d76a2c3ab60a28b"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "CLASSIC-F05-RESET-PORTABLE-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/completion_policy.h",
+          "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
+          "blob": "5c3b0110d137a172e7d845073e0f015fbc1fe32f"
+        },
+        {
+          "path": "research/recovery/classic/completion_policy.c",
+          "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
+          "blob": "453c5bd2ecc96d6f359eac78baac99d180de59a2"
+        },
+        {
+          "path": "research/recovery/classic/test_completion_policy.c",
+          "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
+          "blob": "6c71947d76aa8046bc6670193b3e72ff3b634ad4"
+        },
+        {
+          "path": "research/recovery/classic/COMPLETION-POLICY-RESET-RESULT.json",
+          "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
+          "blob": "a7ab102486d4c859f1e46a6cc12d8cd4b1303518"
+        }
+      ],
+      "inputs": [],
+      "command": "gcc -std=c11 -O0/-O2 -Wall -Wextra -Werror -pedantic -fsanitize=undefined -fno-sanitize-recover=all completion_policy.c test_completion_policy.c; run both host executables; drain guard negative control",
+      "tool_versions": {
+        "GCC": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Refuse live reinitialization, block admission during quiescing, retain failures, require terminal acknowledgement before rotating epoch.",
+      "actual": "Both final host builds and executions exit0; removal of drain guard rejected at expected assertion.",
+      "result_sha256": null,
+      "limitations": [
+        "Standalone portable C; generic SDCC compilation only, no target link, execution, original replay or memory placement.",
+        "Serialized caller and truthful event provenance/acknowledgement required; external epoch and cold-power-loss recovery unresolved.",
+        "Same-author host tests, no independent review or physical qualification.",
+        "Four formal audit blockers and modified export hold retained."
+      ],
+      "oracle": "Same-author targeted lifecycle and negative regression assertions.",
+      "engine": "Persistent lab GCC host, source-only CLASSIC light runner.",
+      "negative_controls": [
+        "Live reinitialization, premature rotation, stale event, same/lower epoch, null token; removed drain guard rejected."
+      ]
+    },
+    {
+      "id": "CLASSIC-F05-GENERIC-COMPILER-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/completion_policy.h",
+          "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
+          "blob": "5c3b0110d137a172e7d845073e0f015fbc1fe32f"
+        },
+        {
+          "path": "research/recovery/classic/completion_policy.c",
+          "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
+          "blob": "453c5bd2ecc96d6f359eac78baac99d180de59a2"
+        },
+        {
+          "path": "research/recovery/classic/test_completion_policy.c",
+          "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
+          "blob": "6c71947d76aa8046bc6670193b3e72ff3b634ad4"
+        },
+        {
+          "path": "research/recovery/classic/COMPLETION-POLICY-RESET-RESULT.json",
+          "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
+          "blob": "a7ab102486d4c859f1e46a6cc12d8cd4b1303518"
+        }
+      ],
+      "inputs": [],
+      "command": "Standalone SDCC MCS51 source compile in temporary directory; no linking or retained output.",
+      "tool_versions": {
+        "SDCC": "4.2.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Compiler accepts revised portable interface.",
+      "actual": "First generic compilation exit1 on by-value structures and compound literals; revised pointer/explicit assignment source exit0.",
+      "result_sha256": null,
+      "limitations": [
+        "Standalone portable C; generic SDCC compilation only, no target link, execution, original replay or memory placement.",
+        "Serialized caller and truthful event provenance/acknowledgement required; external epoch and cold-power-loss recovery unresolved.",
+        "Same-author host tests, no independent review or physical qualification.",
+        "Four formal audit blockers and modified export hold retained."
+      ],
+      "oracle": "Compiler acceptance only, not behavioral equivalence.",
+      "engine": "SDCC generic source-only compile.",
+      "negative_controls": [
+        "Initial incompatible implementation rejected by compiler."
+      ]
+    }
+  ],
+  "limitations": [
+    "Standalone portable C; generic SDCC compilation only, no target link, execution, original replay or memory placement.",
+    "Serialized caller and truthful event provenance/acknowledgement required; external epoch and cold-power-loss recovery unresolved.",
+    "Same-author host tests, no independent review or physical qualification.",
+    "Four formal audit blockers and modified export hold retained."
+  ],
+  "negative_results": [
+    "Old by-value interface and compound literals rejected by SDCC; corrected standalone compile passes.",
+    "Removed drain guard rejected; no actual device reset or durable completion proof."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "EMU",
+    "W08"
+  ],
+  "handoff": {
+    "path": "research/recovery/classic/HANDOFF.md",
+    "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
+    "blob": "f05cf5d6224f47e07db48240b48993f3111c16b7"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
