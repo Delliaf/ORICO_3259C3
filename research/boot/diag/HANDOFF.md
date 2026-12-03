@@ -267,3 +267,7 @@ REPORT_DIAG8F.md. Four new groups,107 collected/104 PASS/3 SKIP. Comparable save
 ## DIAG.8g — original retained-state standby timer
 
 REPORT_DIAG8G.md. Owner redirects to firmware behavior, SMART/Windows expansion paused. Original bounded instruction execution with retained state; 24182 timer calls+17 helpers per view, both exact backups agree. Held latch stalls counting, busy only defers on threshold, rearm preserves held latch. Synthetic input, expiry boundary only; no clock source/physical effect/actual reset or transport proof. No firmware or hardware changes. Continue timer-specific static evidence and continuous foreground coverage review.
+
+## DIAG.8h — original timer latch and continuous trace gap
+
+REPORT_DIAG8H.md. Both original W2 views: three fixed literal matches, two hold paths and one release in busy expiry; no complete indirect/ROM/hardware writer census. Both backup outputs match. EMU continuous foreground aggregate does not establish timer admission or tick source; request trace evidence, not invented events. CLASSIC trial remains unapproved; no physical action, firmware, private transfer or gate closure. Focus original internal behavior, not SMART/Windows.
