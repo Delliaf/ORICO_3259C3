@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-CLASSIC-LEGACY5-007",
+  "revision": 1,
+  "task_id": "legacy-issue-5/Always On session evidence (LEAD task ID pending)",
+  "role": "CLASSIC",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W05-incident-20261201",
+  "checkpoint": "012a34bf61fdaa02255a7b0526f777b886076cb2",
+  "source": [
+    {
+      "path": "research/recovery/classic/review_always_on_observations.py",
+      "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
+      "blob": "f3cab26428cfd806219939305002dd3b6cb89965"
+    },
+    {
+      "path": "research/recovery/classic/review_always_on_sessions.py",
+      "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
+      "blob": "d1403440b496093d970658cc8b82a1cfbc1a0b6e"
+    },
+    {
+      "path": "research/recovery/classic/ALWAYS-ON-DIAG050-SELECTED.json",
+      "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
+      "blob": "d69212401bd82349a4722cc6f642a75dbbe98d7f"
+    },
+    {
+      "path": "research/recovery/classic/ALWAYS-ON-SESSION-REVIEW-RESULT.json",
+      "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
+      "blob": "e25565bb4e9903350b084013b95ae1b93b99a17a"
+    },
+    {
+      "path": "research/recovery/classic/ALWAYS-ON-SESSION-REVIEW-HANDOFF.md",
+      "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
+      "blob": "14b5d4a6bc8ca813dc14800ac23804ab217d810c"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/ROLES.md",
+      "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/roles.json",
+      "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/MEMORY.md",
+      "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-02.json",
+      "blob": "b5fd78c306c8b8fbbb53902300706fa481d9c665"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/FLUSH-GUARD-V2-HANDOFF.md",
+      "blob": "5419b5bd30e71a74a63846af05e10502d652ac21"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/decisions/ADR-0003.md",
+      "blob": "053033738a708133ee2726dfbc43a3a1c97a947e"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "path": "WORKSTREAMS.md",
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "blob": "87a39a91ec1b94c2727b8e35d051427306e352ab"
+    },
+    {
+      "path": "hardware/BOARD-20261203.md",
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "blob": "4dcf6cd7cd4fab251d975701991b0a0544618225"
+    },
+    {
+      "path": "tools/ghidra-jms56x/resume.json",
+      "commit": "6e7fb2c796eb13d427042e6a982abc4562034378",
+      "blob": "65b496ce2efb058fb1200bce43e09bb6d3ad6b9e"
+    },
+    {
+      "path": "release/handoffs/resume.json",
+      "commit": "8efdf5feae57eec82fd4cbaedd70163259e40cd7",
+      "blob": "5426853f47d1c10ab1689b5dfa69a289b4217804"
+    },
+    {
+      "path": "research/boot/phase22/resume.json",
+      "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
+      "blob": "16cc6319c264d9cbd37df734c8d2eb94eb460b70"
+    },
+    {
+      "path": "research/boot/diag/resume.json",
+      "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
+      "blob": "7fd937738fe12abe27a4a08d002e8e405b9a609b"
+    },
+    {
+      "path": "research/boot/diag/REPORT_DIAG7P.md",
+      "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
+      "blob": "52a35bf73846473644faa80a148e091869845709"
+    },
+    {
+      "path": "emulator/resume.json",
+      "commit": "2cb917f3e5ebf025c4381315d995679f06cac422",
+      "blob": "1ea1b1c0d0ba298f5a67feff561a12e923ad1688"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "CLASSIC-ALWAYS-ON-SESSION-REVIEW-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/review_always_on_observations.py",
+          "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
+          "blob": "f3cab26428cfd806219939305002dd3b6cb89965"
+        },
+        {
+          "path": "research/recovery/classic/review_always_on_sessions.py",
+          "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
+          "blob": "d1403440b496093d970658cc8b82a1cfbc1a0b6e"
+        },
+        {
+          "path": "research/recovery/classic/ALWAYS-ON-DIAG050-SELECTED.json",
+          "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
+          "blob": "d69212401bd82349a4722cc6f642a75dbbe98d7f"
+        },
+        {
+          "path": "research/recovery/classic/ALWAYS-ON-SESSION-REVIEW-RESULT.json",
+          "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
+          "blob": "e25565bb4e9903350b084013b95ae1b93b99a17a"
+        }
+      ],
+      "inputs": [],
+      "command": "python3 research/recovery/classic/review_always_on_sessions.py research/recovery/classic/ALWAYS-ON-DIAG050-SELECTED.json --selftest (twice via classic light runner; temporary directory)",
+      "tool_versions": {
+        "Python": "Existing persistent lab Python 3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Reject inconsistent or incomplete session bindings; distinguish warm/cold restart; classify baseline-only observations without physical inference.",
+      "actual": "19 targeted checks passed twice; identical parsed JSON summaries; DIAG050 baseline yields 12 insufficient slots, no assigned physical identity or effective state.",
+      "result_sha256": null,
+      "limitations": [
+        "Source-only evidence consistency review, no new original execution or physical measurement.",
+        "Submitted image/identity/duration/continuity assertions are not authenticated; warm/cold event types are declared rather than independently proven.",
+        "DIAG050 selected summary transcribed from pinned report; raw owner report not accessed, no physical mapping or effective policy inferred.",
+        "Same-author targeted tests, not independent review or release qualification; existing formal blockers remain."
+      ],
+      "oracle": "Same-author targeted assertions for session and baseline consistency.",
+      "engine": "Persistent lab Python, source-only CLASSIC light runner.",
+      "negative_controls": [
+        "Wrong/unknown image and identity; short/unknown duration; noncontinuous observation; missing cold restart; absent mapping; duplicate records; aliased identity; invalid boolean duration; baseline-only evidence."
+      ]
+    }
+  ],
+  "limitations": [
+    "Source-only evidence consistency review, no new original execution or physical measurement.",
+    "Submitted image/identity/duration/continuity assertions are not authenticated; warm/cold event types are declared rather than independently proven.",
+    "DIAG050 selected summary transcribed from pinned report; raw owner report not accessed, no physical mapping or effective policy inferred.",
+    "Same-author targeted tests, not independent review or release qualification; existing formal blockers remain."
+  ],
+  "negative_results": [
+    "A DIAG050 baseline report does not establish a physical observation in any of 12 slots.",
+    "Mixed image, mismatched identity and insufficient observation duration do not count as consistent evidence."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "DIAG",
+    "W08"
+  ],
+  "handoff": {
+    "path": "research/recovery/classic/HANDOFF.md",
+    "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
+    "blob": "6f5348c1fe97af46ee39b2aa07e4ee557ca6cc97"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
