@@ -147,3 +147,7 @@ REPORT_W1_RING.md / W1_RING_RESULTS.json / audit_w1_ring.py. Six-byte BE callbac
 ## W1 continuous dispatch, selected handlers and actual modeled RET
 
 REPORT_W1_RETURN.md / W1_RETURN_RESULTS.json / audit_w1_return.py. 768 local sessions twice,4032 complete dispatch/handler/RET turns,152256 steps,8064 push/pop bytes each; IRAM-backed stack, no manual clear. Prepared actual node pairs, B0 guarded returns and B1 forced27B5; B1 sentinel2615 increments BE16 D259/5A once per visit. SP60/7D/7F/FD, upper IRAM assumed, IRQ/other handlers/physical mapping unknown. Ghidra1365e78 wider overlap tests separate. No ATL/CI, hardware or release. Next W2 dynamic dispatch and actual IRQ ownership, remaining CPU/ROM access boundaries.
+
+## W2 inline constant and 16-bit selector ABI
+
+REPORT_W2_INLINE.md / W2_INLINE_RESULTS.json / audit_w2_inline.py. 17 actual5A62 caller sites; LCALL consumes return, copies4 inline CODE bytes to XDATA through 5A79 nested calls, jumps caller+7. 2176 cases. Actual5AB9 two inline tables18F3/5CEF, all65536 B:A keys each, six matches,131066 defaults; all local targets, stop before target. 133248 cases twice,7133413 instructions,1320934 CODE reads,8704 writes,283904 pushes/pops each. Model DPTR0, upper IRAM synthetic, IRQ/physical access unproven. No ATL/CI, hardware or release. Next remaining indexed tables/5AE6 ownership, ROM mapping and event correlation.
