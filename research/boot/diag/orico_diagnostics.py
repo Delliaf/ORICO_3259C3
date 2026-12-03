@@ -11,10 +11,11 @@ import uart_timing as timing
 import trace_adapters as traces
 import bench_evidence as bench
 import power_report as power
+import storage_incidents as incidents
 
-MODES = ('session', 'response', 'timing', 'native', 'uart', 'bench', 'flash', 'power')
+MODES = ('session', 'response', 'timing', 'native', 'uart', 'bench', 'flash', 'power', 'incidents')
 LIMITS = {'session': 8<<20, 'response': 65539, 'timing': 4<<20,
-          'native': 32<<20, 'uart': 65536, 'bench': 1<<20, 'flash': bench.FLASH_SIZE, 'power': 1<<20}
+          'native': 32<<20, 'uart': 65536, 'bench': 1<<20, 'flash': bench.FLASH_SIZE, 'power': 1<<20, 'incidents': 4<<20}
 
 
 def local_path(name):
@@ -59,7 +60,12 @@ def analyze(mode, source, kind='vpd', catalog=None, spans=None):
     if mode not in MODES:
         raise ValueError('unknown analysis mode')
     raw = read_local(source, LIMITS[mode])
-    if mode == 'power':
+    if mode == 'incidents':
+        if catalog or spans:
+            raise ValueError('incident mode requires one event report')
+        result = incidents.analyze(load_json(raw))
+        human = f"Windows storage events: {result['event_count']}; time groups: {len(result['episodes'])}"
+    elif mode == 'power':
         if spans:
             raise ValueError('timestamp spans not supported in this mode')
         obj = load_json(raw)

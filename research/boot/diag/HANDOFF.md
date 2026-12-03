@@ -187,3 +187,7 @@ REPORT_DIAG7K.md and trial040 source. Actual031 Windows success: 46 responses an
 ## DIAG.7l — persistent lab and offline power workbench
 
 REPORT_DIAG7L.md. Termalin actual lowercase diag runner works; uppercase exit64, assigned checkout and unrelated paths preserved. New offline power mode imports and compares complete040 reports with strict internal consistency, no raw authenticity or physical inference; no write. Four new tests and actual decoder imports; 41 collected /38 pass/3 skip, standalone1197 decoder assertions, CLI positive and rejection PASS on Python3.12.3. GUI/Tk and private UART tests NOT RUN, actual040 owner report still missing. No hardware, firmware, private transfer or ATL. Await actual preflight; continue source-only tool work as useful.
+
+## DIAG.7m — Windows storage incident timeline
+
+REPORT_DIAG7M.md. New read-only optional Windows System event collector and offline incidents mode: ten provider allowlist, bounded UTC groups, explicit missing/truncated coverage, multiple reported removals and signed reset/retry-to-removal gap. No root cause or ORICO attribution; no raw messages or serials. Five new test groups PASS; 46 collected/43 pass/3 skip on persistent lab. Windows PowerShell collector NOT RUN, actual incident input absent. 040 still missing; no device/settings operation, firmware, private transfer or ATL.

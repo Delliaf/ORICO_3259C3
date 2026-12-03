@@ -263,9 +263,9 @@
       "purpose": "Selected reports, response decoding, comparisons and actual backup verification",
       "address_space": "local files",
       "original_handler": "not a firmware handler",
-      "request_response": "bench/flash/power modes, existing session/response/timing/native/uart modes; strict read-only 040 report import/comparison",
-      "physical_status": "persistent lab 41 collected / 38 PASS / 3 SKIP; standalone decoder1197 PASS; synthetic CLI",
-      "limitations": "No live transport; GUI/Tk and private UART catalog not run; 040 import digests reported not authenticated; actual Windows EXE not qualified.",
+      "request_response": "bench/flash/power/incidents plus session/response/timing/native/uart; read-only selected evidence import and storage-event correlation",
+      "physical_status": "persistent lab 46 collected /43 PASS /3 SKIP; prior standalone decoder1197 PASS; Windows event collector NOT RUN",
+      "limitations": "No live transport; Windows collector/GUI/Tk and private UART catalog not run; imported power digests not authenticated; event log coverage, physical disk attribution and causality not established; no portable EXE qualification.",
       "consumers": [
         "W01",
         "emulator",
@@ -276,7 +276,8 @@
       "evidence": [
         "REPORT_DIAG7E.md",
         "REPORT_DIAG7F.md",
-        "REPORT_DIAG7L.md"
+        "REPORT_DIAG7L.md",
+        "REPORT_DIAG7M.md"
       ],
       "live_authorized": false
     },
