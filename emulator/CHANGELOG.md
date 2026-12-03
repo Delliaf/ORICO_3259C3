@@ -160,3 +160,6 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 
 ## E2-NATIVE-DEVICE-MACHINE
 - Actual native CPU + synthetic mailbox/IRQ + dual-media DMA composed executor and snapshot. Six new groups,16 affected tests PASS; original boot and physical delivery not qualified. See docs/E2_NATIVE_DEVICE_MACHINE.md.
+
+## E2-DUAL-NATIVE-MACHINE
+- Two actual native contexts, explicit synthetic client request/ack channel and whole-machine replay. 7 new groups,23 affected groups PASS,220 per-boundary replays; original inter-window mapping not established. See docs/E2_DUAL_NATIVE_MACHINE.md.

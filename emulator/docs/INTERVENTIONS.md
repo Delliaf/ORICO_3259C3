@@ -129,3 +129,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E2-NATIVE-DEVICE-MACHINE amendment
 - Synthetic CPU/device completion mailbox and one-tick-per-retirement rule only; explicit host ingress, no physical mapping, original callback or IRQ producer inference. Actual native synthetic execution and composite replay. No I09/I13 intervention reduction or F03/F05 closure.
+
+## E2-DUAL-NATIVE-MACHINE amendment
+- Source-only dual native contexts with synthetic doorbell/response, alternating schedule, fixed abstract request plans. No original W1/W2 execution or physical bus, IRQ, ingress attribution. No I09/I13 intervention reduction or F03/F05 closure.
