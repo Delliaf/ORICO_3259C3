@@ -224,3 +224,31 @@ returning success, using its in-memory expected bytes.
 ### Native relocatable input requirements (W08.45)
 
 The saved-source verifier additionally reports exact unlinked SDCC area declarations from the eight pinned native objects: 7726 CODE bytes, 47 direct-data bytes, 3 bit-area bits and 8 register-bank bytes declared per object. These are not a linked footprint, physical free space or placement approval. HAL/runtime/startup/stack and target ownership remain unresolved. Unexpected nonempty allocation areas or address/flag drift are refused. The updated full source-build regression reproduced all 15 prior artifact hashes.
+
+## W08.46–47: Native source-set preparation
+
+Separate, exact source-only compiler inputs are available through the same
+front end. The previous 24LM default stays byte-identical; 24NOP adds three
+original-referenced semantic prefix modules with separately pinned W01
+source and independent compiled-object digests.
+
+```sh
+python3 -B patches/nas_build.py compile-native-inputs --source-set 24nop \
+  --sources PINNED_24NOP_SOURCES --package-cache PINNED_SDCC --report-dir NEW_24NOP_DIR
+python3 -B patches/nas_build.py inspect-native-inputs \
+  --base-dir SAVED_W08_43 --base-layout pipeline \
+  --base-sha256 bfdbba859173ce178a22028269fbb918c1e05132f67a96e437e94e6a23dfcd7a \
+  --extension-dir SAVED_24NOP \
+  --extension-sha256 1dad3b4d5d09be0a120cc867070234cc438f13ac05d523eedb92e5d425db9b6c \
+  --package-cache PINNED_SDCC
+```
+
+Use the published W08.43 and W08.46 manifest hashes, not hashes first
+generated from untrusted received output. Base layout components (default)
+also accepts an exact source-only 24LM artifact directory. Pipeline layout
+consumes only the declared native subset; use verify-source-build to verify
+the full historical pipeline. The inspection checks each archived object
+against its separately saved bytes and reports actual runtime-library symbol
+providers and unlinked area declarations. The 24NOP overlay declarations
+remain unqualified for final allocation/reentrancy. No new combined image
+profile, HAL/ROM binding, link map, modified firmware or release permission.

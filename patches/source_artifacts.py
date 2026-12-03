@@ -30,7 +30,7 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def relocatable_area_requirements(raw):
+def relocatable_area_requirements(raw, *, overlay=False):
     """Read actual ASxxxx area declarations, not inferred target addresses."""
     lines=raw.decode('ascii').splitlines()
     require(lines[0]=='XH3', 'unexpected SDCC relocatable format')
@@ -48,17 +48,23 @@ def relocatable_area_requirements(raw):
         areas[name]=(size,flags,address)
     require(len(areas)==int(header[1],16),'SDCC area count mismatch')
     known={'CSEG':0x20,'DSEG':0,'BSEG':0x80,'REG_BANK_0':4}
+    optional={'OSEG':4} if overlay else {}
     for name,(size,flags,address) in areas.items():
         if size:
-            require(name in known and flags==known[name] and address==0,
+            require(name in (known|optional) and flags==(known|optional)[name] and address==0,
                     'new nonempty SDCC allocation area requires review: '+name)
     require(all(name in areas and areas[name][1:]==(flags,0) for name,flags in known.items()),
             'SDCC allocation contract drift')
-    return {'code_area_bytes':areas['CSEG'][0],
+    result={'code_area_bytes':areas['CSEG'][0],
             'direct_data_area_bytes':areas['DSEG'][0],
             'bit_area_bits':areas['BSEG'][0],
             'register_bank_0_area_bytes':areas['REG_BANK_0'][0],
             'nonempty_areas':sorted(name for name,v in areas.items() if v[0])}
+    if overlay:
+        require('OSEG' not in areas or areas['OSEG'][1:]==(4,0),
+                'SDCC overlay area contract drift')
+        result['overlay_area_declared_bytes']=areas.get('OSEG',(0,4,0))[0]
+    return result
 
 
 def inspect(root, pipeline_pin, native_pin=None, standalone_pin=None):
