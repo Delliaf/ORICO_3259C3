@@ -11,8 +11,8 @@
     8,
     17
   ],
-  "verified_checkpoint": "f723c600aca91ee83bb5283803a9903a31d88922",
-  "observed_head": "f723c600aca91ee83bb5283803a9903a31d88922",
+  "verified_checkpoint": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+  "observed_head": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
   "owned_paths": [
     "research/recovery/classic/"
   ],
@@ -83,16 +83,6 @@
       "blob": "52a35bf73846473644faa80a148e091869845709"
     },
     {
-      "path": "research/boot/phase22/resume.json",
-      "commit": "7e9ef1f7ee71326e45f8838812490e10eb9936c4",
-      "blob": "78c434206137374019596b6df2e6d59e10ee51c9"
-    },
-    {
-      "path": "emulator/resume.json",
-      "commit": "ba01f9b61600d0cea0a5a3139abcbb214f375a4d",
-      "blob": "048aa0267d1c35a0f0496e07720d5f24ae5cc06e"
-    },
-    {
       "path": "tools/ghidra-jms56x/resume.json",
       "commit": "84d5c0d0c979eda5b180cf8f3262b3acaad2a9ff",
       "blob": "6a7fbba6e84e51a0e858665efd61afa9e099a0d8"
@@ -103,9 +93,19 @@
       "blob": "e9c95870680e55a188c2942757d50b526984dbc8"
     },
     {
+      "path": "research/boot/phase22/resume.json",
+      "commit": "5707a98b04b0c164772608b5ffd4f4a811885ac4",
+      "blob": "78c434206137374019596b6df2e6d59e10ee51c9"
+    },
+    {
       "path": "research/boot/diag/resume.json",
-      "commit": "d4a344330646af5c93410cd92bcee07fe2e45046",
-      "blob": "da55f91e71805741109ef6b0bcbeee8ed607bdb5"
+      "commit": "5707a98b04b0c164772608b5ffd4f4a811885ac4",
+      "blob": "76640ed645d9e0d746faa1d1571e21a82df7ac20"
+    },
+    {
+      "path": "emulator/resume.json",
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "blob": "1ea74354a5491716d34f13d43d76a2c3ab60a28b"
     }
   ],
   "local_inputs": [
@@ -141,8 +141,8 @@
     }
   ],
   "goal": "Smallest safe original-based NAS Edition Classic for owner JMS561U/project0565/105.1.0.7. Data integrity first. Preserve explicit STOP/FLUSH/parking/protection; truthful errors, correct identity, independent recovery, Always On and coherent cache/UNMAP. W08 packs; AUDIT reviews; OWNER release.",
-  "understanding": "Original R1/R2 and E1/E2 remain research candidates. Volatile standby projection works in bounded fixtures; original reload produces disabled-report/runtime-enabled mismatch, and linked original reconnect rearms timer. Shared flag affects explicit conditional power requests, so no blanket clear or rail-control suppression. Electrical Always On distinct from spindle standby/head unload. Actual DIAG050 read-only report now available. F03/F05 and W08 export hold remain.",
-  "current_state": "Two-file integrity helper and CLI integration complete, 13+8 checks each twice. DIAG7u/v/w reviewed; real Windows event evidence absent. No original execution, physical HDD or firmware changes.",
+  "understanding": "Original R1/R2 and E1/E2 remain research candidates. Volatile standby projection works in bounded fixtures; original reload produces disabled-report/runtime-enabled mismatch, and linked original reconnect rearms timer. Shared flag affects explicit conditional power requests, so no blanket clear or rail-control suppression. Electrical Always On distinct from spindle standby/head unload. Actual DIAG050 read-only report now available. F03/F05 and W08 export hold remain. New standalone portable completion policy is proposed source implementation, not target adoption; externally supplied event provenance and epoch required.",
+  "current_state": "F05 portable C completion-policy component implemented and corrected initial cross-port generation alias. GCC13.3.0 O0/O2 + UBSan pass; regression negative control rejected. No target integration or original execution.",
   "active_tasks": [
     "Legacy issue #5/PR11 CLASSIC; owner prioritizes Always On; existing F05 ownership and other Classic safety dependencies retained. No new TASK ID."
   ],
@@ -152,12 +152,14 @@
     "Observation review helper, exact source/result/report readback; two server selftests and negative input controls.",
     "New session reviewer; declared image/identity and warm/cold distinctions; actual DIAG050 baseline classified without physical inference.",
     "Read-only selected-file hash/size helper; actual temporary file negative controls, repeat exact.",
-    "Two-file read-only comparison and CLI integration: separate outcomes, alias and swap controls, 21 checks twice."
+    "Two-file read-only comparison and CLI integration: separate outcomes, alias and swap controls, 21 checks twice.",
+    "Portable F05 C component and targeted lifecycle tests; disjoint generation correction and negative control."
   ],
   "unfinished": [
     "Actual cold boot and autonomous reset/reconnect event admission; independent original/candidate compatibility, CODE/ABI placement and W08 qualification.",
     "Physical per-bay rails, polarity and protection, nonvolatile commit, safe actual rollback/parking/flush. Actual DIAG050 read-only report is now available but not physical rail or persistence proof.",
-    "F05 owner/generation and error retention; F03 coherency; RPM, cache, FUA, peer recovery."
+    "F05 owner/generation and error retention; F03 coherency; RPM, cache, FUA, peer recovery.",
+    "Independent review of portable completion policy, real event provenance and target ABI/capacity/integration."
   ],
   "discarded_hypotheses": [
     "Do not globally suppress D695, reset, STOP/FLUSH, or set mode0E; no guessed rail or fixed RPM/TRIM inference.",
@@ -166,10 +168,10 @@
     "Synthetic counter mismatch/underflow and local GOOD staging do not establish actual physical conflict or cause of incident."
   ],
   "limitations": [
-    "Two selected existing test files, not authenticated physical disk/bay identities or a physical durability experiment.",
-    "Read may wake disk; not passive idle observation. Stable files and independently trusted baseline required.",
-    "Temporary filesystem fixtures only; Windows, actual HDD and original firmware not executed.",
-    "No firmware changes, hardware authorization, independent qualification or release."
+    "Portable standalone C, not integrated original firmware or target compilation.",
+    "Serialized caller and truthful event provenance, externally fresh epoch and quiescent initialization required; actual IRQ, transport acknowledgement, persistence and physical ownership unresolved.",
+    "Fixed two logical slots; target ABI, stack, capacity, placement and UAS concurrency not qualified.",
+    "Same-author tests, not independent review; all formal audit blockers and modified export hold retained."
   ],
   "open_questions": [
     "Real host tag and queue-generation producers, actual IRQ admission, counter semantics and index stability; actual response delivery and durable media behavior.",
@@ -178,90 +180,49 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "CLASSIC-TWO-TEST-FILES-01",
+      "id": "CLASSIC-F05-PORTABLE-C-01",
       "source": [
         {
-          "path": "research/recovery/classic/verify_test_file_integrity.py",
-          "commit": "f723c600aca91ee83bb5283803a9903a31d88922",
-          "blob": "1f008fd1b26a39e949c073bc466f5fc7da7d5b8d"
+          "path": "research/recovery/classic/completion_policy.h",
+          "commit": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+          "blob": "a8f452e4002dc3d1bf4aa5613d22925487769b7c"
         },
         {
-          "path": "research/recovery/classic/verify_two_test_files.py",
-          "commit": "f723c600aca91ee83bb5283803a9903a31d88922",
-          "blob": "3702a7526802d4390c750ed043d28036d2e84309"
+          "path": "research/recovery/classic/completion_policy.c",
+          "commit": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+          "blob": "b2826b078ea6dae6252a204be19b76c168ca4248"
         },
         {
-          "path": "research/recovery/classic/TWO-TEST-FILES-RESULT.json",
-          "commit": "f723c600aca91ee83bb5283803a9903a31d88922",
-          "blob": "0179722abb83ddb15b9f7c1e14e253b6c7caf4e3"
+          "path": "research/recovery/classic/test_completion_policy.c",
+          "commit": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+          "blob": "b00b3b743d31ec272c1f8d7b4c5bdaf3f3ae1590"
+        },
+        {
+          "path": "research/recovery/classic/COMPLETION-POLICY-RESULT.json",
+          "commit": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+          "blob": "ee3ce9412431f863a1c23db41335c13645a549f6"
         }
       ],
       "inputs": [],
-      "command": "python3 research/recovery/classic/verify_two_test_files.py selftest (twice via classic light runner; temporary directory)",
+      "command": "gcc -std=c11 -O0/-O2 -Wall -Wextra -Werror -pedantic -fsanitize=undefined -fno-sanitize-recover=all completion_policy.c test_completion_policy.c (compile and execute both in temporary directory); negative control restores increment-by-one",
       "tool_versions": {
-        "Python": "Existing persistent lab Python 3"
+        "GCC": "13.3.0"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Retain separate outcomes and reject aliases, swapped content and malformed baseline.",
-      "actual": "13 targeted checks passed twice; identical parsed summaries.",
+      "expected": "Preserve identity/error/peer state, reject unknown and stale completion, cancel and retire correctly; prevent generation alias and wrap.",
+      "actual": "Both final builds and executions exit0; previous equal per-port generation scheme rejected at generation-separation assertion.",
       "result_sha256": null,
       "limitations": [
-        "Two selected existing test files, not authenticated physical disk/bay identities or a physical durability experiment.",
-        "Read may wake disk; not passive idle observation. Stable files and independently trusted baseline required.",
-        "Temporary filesystem fixtures only; Windows, actual HDD and original firmware not executed.",
-        "No firmware changes, hardware authorization, independent qualification or release."
+        "Portable standalone C, not integrated original firmware or target compilation.",
+        "Serialized caller and truthful event provenance, externally fresh epoch and quiescent initialization required; actual IRQ, transport acknowledgement, persistence and physical ownership unresolved.",
+        "Fixed two logical slots; target ABI, stack, capacity, placement and UAS concurrency not qualified.",
+        "Same-author tests, not independent review; all formal audit blockers and modified export hold retained."
       ],
-      "oracle": "Known generated bytes and expected per-file states.",
-      "engine": "Persistent lab Python; temporary filesystem fixtures.",
+      "oracle": "Same-author targeted lifecycle assertions and regression for initial generation alias.",
+      "engine": "Persistent lab GCC host executable, source-only CLASSIC light runner.",
       "negative_controls": [
-        "Swapped content, corruption, missing file, same path, hardlink alias, duplicate baseline content."
-      ]
-    },
-    {
-      "id": "CLASSIC-TWO-TEST-FILES-CLI-01",
-      "source": [
-        {
-          "path": "research/recovery/classic/verify_test_file_integrity.py",
-          "commit": "f723c600aca91ee83bb5283803a9903a31d88922",
-          "blob": "1f008fd1b26a39e949c073bc466f5fc7da7d5b8d"
-        },
-        {
-          "path": "research/recovery/classic/verify_two_test_files.py",
-          "commit": "f723c600aca91ee83bb5283803a9903a31d88922",
-          "blob": "3702a7526802d4390c750ed043d28036d2e84309"
-        },
-        {
-          "path": "research/recovery/classic/test_two_test_files_cli.py",
-          "commit": "f723c600aca91ee83bb5283803a9903a31d88922",
-          "blob": "557346933295e94f28eccb938f964cc7a402e0e0"
-        },
-        {
-          "path": "research/recovery/classic/TWO-TEST-FILES-CLI-RESULT.json",
-          "commit": "f723c600aca91ee83bb5283803a9903a31d88922",
-          "blob": "ffa3f54cc13a97976694843c956310eb5d4b342e"
-        }
-      ],
-      "inputs": [],
-      "command": "python3 research/recovery/classic/test_two_test_files_cli.py (twice via classic light runner; temporary directory)",
-      "tool_versions": {
-        "Python": "Existing persistent lab Python 3"
-      },
-      "outcome": "pass",
-      "exit_code": 0,
-      "expected": "Capture correct hashes, verify unchanged content and mtime, distinguish exit0/1/2.",
-      "actual": "8 subprocess integration checks passed twice; identical parsed summaries.",
-      "result_sha256": null,
-      "limitations": [
-        "Two selected existing test files, not authenticated physical disk/bay identities or a physical durability experiment.",
-        "Read may wake disk; not passive idle observation. Stable files and independently trusted baseline required.",
-        "Temporary filesystem fixtures only; Windows, actual HDD and original firmware not executed.",
-        "No firmware changes, hardware authorization, independent qualification or release."
-      ],
-      "oracle": "Known generated bytes, independent hash and expected CLI exit codes.",
-      "engine": "Persistent lab Python subprocesses; temporary filesystem fixtures.",
-      "negative_controls": [
-        "Swapped or corrupt exit1, missing file or malformed manifest exit2."
+        "Restored equal per-port generation numbering rejected; wrong epoch/tag/generation/port, duplicate retirement and exhaustion rejected in positive suite."
       ]
     }
   ],
@@ -273,42 +234,42 @@
     "BLK-AUD-TASK-17-001-03-01: F03 descriptor/capacity coherence; formal AUDIT closure required.",
     "W06 physical board mapping and isolated measurement not authorized/established; actual DIAG050 read-only evidence reconciled but not rail or nonvolatile proof."
   ],
-  "next_action": "Independent reviewed original boot/reconnect policy and physical rail/parking/persistence evidence remain missing. Bounded host utility extension complete. Await substantive new evidence before additional qualification; retain formal audit and export gates.",
+  "next_action": "Seek independent review of the portable F05 policy and reconcile with actual ownership/transport lifetime evidence before target adoption. Continue independent source-only work within CLASSIC lease; no firmware export or physical operation. Always On hardware/full boot gaps remain.",
   "details": [
     {
-      "path": "research/recovery/classic/verify_test_file_integrity.py",
-      "commit": "f723c600aca91ee83bb5283803a9903a31d88922",
-      "blob": "1f008fd1b26a39e949c073bc466f5fc7da7d5b8d"
+      "path": "research/recovery/classic/completion_policy.h",
+      "commit": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+      "blob": "a8f452e4002dc3d1bf4aa5613d22925487769b7c"
     },
     {
-      "path": "research/recovery/classic/verify_two_test_files.py",
-      "commit": "f723c600aca91ee83bb5283803a9903a31d88922",
-      "blob": "3702a7526802d4390c750ed043d28036d2e84309"
+      "path": "research/recovery/classic/completion_policy.c",
+      "commit": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+      "blob": "b2826b078ea6dae6252a204be19b76c168ca4248"
     },
     {
-      "path": "research/recovery/classic/TWO-TEST-FILES-RESULT.json",
-      "commit": "f723c600aca91ee83bb5283803a9903a31d88922",
-      "blob": "0179722abb83ddb15b9f7c1e14e253b6c7caf4e3"
+      "path": "research/recovery/classic/test_completion_policy.c",
+      "commit": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+      "blob": "b00b3b743d31ec272c1f8d7b4c5bdaf3f3ae1590"
     },
     {
-      "path": "research/recovery/classic/test_two_test_files_cli.py",
-      "commit": "f723c600aca91ee83bb5283803a9903a31d88922",
-      "blob": "557346933295e94f28eccb938f964cc7a402e0e0"
+      "path": "research/recovery/classic/COMPLETION-POLICY-RESULT.json",
+      "commit": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+      "blob": "ee3ce9412431f863a1c23db41335c13645a549f6"
     },
     {
-      "path": "research/recovery/classic/TWO-TEST-FILES-CLI-RESULT.json",
-      "commit": "f723c600aca91ee83bb5283803a9903a31d88922",
-      "blob": "ffa3f54cc13a97976694843c956310eb5d4b342e"
+      "path": "research/recovery/classic/COMPLETION-POLICY-HANDOFF.md",
+      "commit": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+      "blob": "0d15eb1d71f79bf90d246998d8b63159c9a8c9f7"
+    },
+    {
+      "path": "research/recovery/classic/HANDOFF.md",
+      "commit": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+      "blob": "95d7740d165a954cb061e48ccebf035a66a89fdb"
     },
     {
       "path": "research/recovery/classic/TWO-TEST-FILES-HANDOFF.md",
       "commit": "f723c600aca91ee83bb5283803a9903a31d88922",
       "blob": "5acd765ae0a4f0c7df633e37c27365563b216943"
-    },
-    {
-      "path": "research/recovery/classic/HANDOFF.md",
-      "commit": "f723c600aca91ee83bb5283803a9903a31d88922",
-      "blob": "b5d4b09e3d510d8d52cd2e7f4ee1bfe62cb8eff2"
     },
     {
       "path": "research/recovery/classic/TEST-FILE-INTEGRITY-HANDOFF.md",
