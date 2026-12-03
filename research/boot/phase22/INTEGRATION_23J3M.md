@@ -1,0 +1,2 @@
+# Parallel publication
+Test dependency e067a9032ba5e5a1a8f6c87128467cc2b5ffd160; new parent 051f5c2da88c739c59957ceb56926ce4228057a9 changes only research/boot/diag/HANDOFF.md, REPORT_W2_INLINE.md, W2_INLINE_RESULTS.json, audit_w2_inline.py. Reviewed DIAG handoff: original5A62 inline constants and5AB9 16-bit selector,133248 local scenarios; no IRQ or physical mapping proof. No overlap with tested W01 files. Preserved parallel commit, no force push.

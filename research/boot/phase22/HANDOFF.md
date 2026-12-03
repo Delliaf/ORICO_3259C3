@@ -81,3 +81,7 @@ REPORT_23J3K.md, jm_w2_response_poll23.c, w2_response_poll23_test.py/.json, reco
 ## Phase23J.3l
 
 REPORT_23J3L.md, jm_w2_response_route23.c, w2_response_route23_test.py/.json, reconstruction_registry23j3l.json. 5024 logical C comparisons,15408 reads/13520 writes/205928 steps, two exact runs, wrong70C0 status mutant rejected. 8E1F selector0..5 with paired callbacks; A0C2 bit0F bypass, two four-byte AB00 copies and70C0/bit02 rejection. No downstream callbacks, IRQ timing or physical descriptor proof. Local only, no ATL/manual CI/new workflow; target/native not run. Next paired continuations, BD50/BD81/DA1C,4C42/7868/AF77/666A and RPM provenance. No hardware/patch/release.
+
+## Phase23J.3m
+
+REPORT_23J3M.md, jm_w2_response_complete23.c, w2_response_complete23_test.py/.json, reconstruction_registry23j3m.json. 2816 logical C comparisons,1664 reads/4864 writes/39360 steps, two identical results, timeout flag mutant rejected. BD50/BD81 poll separate busy bits and reset paths; DA1C clears state but preserves resume bit16 unlike DF45. Reuses J3k guard. Local only, no ATL/manual CI/new workflow/private upload; target/native/physical not run. Next 4C42/7868/AF77/666A and composed response chain. No hardware/patch/release.
