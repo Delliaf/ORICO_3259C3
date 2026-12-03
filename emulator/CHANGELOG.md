@@ -118,3 +118,6 @@ Request fde5830c54a14808ab59c26922b92271 completed exit0. 54 reset-origin native
 - Parent full146 Python/598884 C PASS. DBE9/9270 independent128-byte image observation;14 native cases/replays, two reports exact, three targeted groups PASS;4 valid returns with nine fields,4 rejected checksums without writes,2 missing-data traps,4 waits. See docs/E4A_W2_FIFTH_CONFIG.md.
 
 Full latest build --test in restored assigned ATL: 149/149 Python tests and 598884 C step/trap checks across 18 groups PASS (exit0, 2026-12-03 10:28 UTC). No new sanitizer run; earlier mode5 C ASan/UBSan result remains separate.
+
+## E4A-W2-CONTEXTS
+- Original two DBD1/5EA0 contexts, separate fresh deliveries;12 native cases/replays,4 actual79B1,4 missing data,4 waits. Two targeted groups PASS. See docs/E4A_W2_CONTEXTS.md.

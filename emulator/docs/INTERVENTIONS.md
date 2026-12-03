@@ -87,3 +87,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-FIFTH-CONFIG amendment
 - I08/I20: fifth distinct exact128-byte image observation under DBE9 address/count hypothesis. Original D26D two-accumulator checksum and 9270 comparison/copy execute natively, both altered observations reject; no physical DMA/NOR assumption or implicit fresh RAM. No USB/callback intervention reduction.
+
+## E4A-W2-CONTEXTS amendment
+- I08/I20: two independent context-specific explicit image slice observations despite equal bytes; original feed/copy and conditional flags, no physical DMA/NOR or hardware readiness. Missing second delivery retains first context and denies second read.
