@@ -29,7 +29,7 @@ class UartBoot:
     No output byte contents retained in report. No PC/stack assignment.
     """
     def __init__(self,cpu,bus,completion_ticks):
-        if cpu.bus is not bus or cpu.startup_latches not in ('w2-uart','w2-copy') or cpu.irq is not None:
+        if cpu.bus is not bus or cpu.startup_latches not in ('w2-uart','w2-copy','w2-return') or cpu.irq is not None:
             raise ValueError('explicit W2 UART boot CPU required')
         if completion_ticks is not None and (type(completion_ticks) is not int or not 1<=completion_ticks<=1000):
             raise ValueError('explicit positive completion ticks or None required')
@@ -47,7 +47,7 @@ class UartBoot:
             if type(tick) is not int or not last<=tick<=s.cpu.bus.tick or type(pc) is not int or not 0<=pc<=65535:
                 raise ValueError('invalid event')
             last=tick
-            if kind=='tx' and pc==0xdce1 and tx==complete:tx+=1
+            if kind=='tx' and (pc==0xdce1 or (self.cpu.startup_latches=='w2-return' and pc==0xdcf7)) and tx==complete:tx+=1
             elif kind=='complete' and tx==complete+1:complete+=1
             else:raise ValueError('invalid UART event order')
         if s.pending is not None and (tx!=complete+1 or s.events[-1][1]+self.completion_ticks!=s.pending):
@@ -64,10 +64,10 @@ class UartBoot:
             c.restore(replace(s,sfr=bytes(v)))
             self.events.append(('complete',b.tick,c.pc));self.pending=None
         r=b.step(c)
-        if r['reason']=='ok' and r['pc']==0xdce1:
+        if r['reason']=='ok' and (r['pc']==0xdce1 or (c.startup_latches=='w2-return' and r['pc']==0xdcf7)):
             if r['opcode']!=0x8f or self.pending is not None or (self.events and self.events[-1][0]!='complete'):
                 raise RuntimeError('invalid/overlapping UART TX')
-            self.events.append(('tx',b.tick,0xdce1))
+            self.events.append(('tx',b.tick,r['pc']))
             if self.completion_ticks is not None:self.pending=b.tick+self.completion_ticks
         return r
     def run(self,budget):

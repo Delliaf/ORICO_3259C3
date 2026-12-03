@@ -127,3 +127,6 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 
 ## E4A-W2-B575-REFERENCE
 - ATL stopped after exploratory DCEF, native source unpublished. Local independent Phase16 C matrix8264 cases/315512 steps,8192 synthetic-frame returns,8 missing status,64 TI waits. Two reports exact. See docs/E4A_W2_B575_REFERENCE.md.
+
+## E4A-W2-B575-RETURN recovered source
+- Additive exact DCEF ABI15 mode6 recovered from previously compiled scope; new explicit status and native matrix/tests staged NOT RUN. Independent reference evidence separate. See docs/E4A_W2_B575_RETURN.md.

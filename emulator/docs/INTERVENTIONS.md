@@ -96,3 +96,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-B575-REFERENCE amendment
 - I08/I20: independent bounded synthetic caller reference only, explicit7CFF and UART TI. No native full reset return or physical semantics claim; source qualification pending.
+
+## E4A-W2-B575-RETURN staged amendment
+- I08/I20: optional exact DCEF UART second helper, explicit instruction-delay completion and7CFF observation. Native return adapter/tests staged, not qualified; old profile remains strict. No physical link/mode or transport inference.

@@ -76,9 +76,9 @@ class CpuSession:
         if type(service_event) is not bool or (service_event and not service_deferred):
             raise ValueError('event requires explicit deferred profile')
         self.service_event=service_event
-        if startup_latches not in (None,'w1b0','w1b1','w2','w2-uart','w2-copy') or (startup_latches is not None and (profile!='flat' or ie_map is None)):
+        if startup_latches not in (None,'w1b0','w1b1','w2','w2-uart','w2-copy','w2-return') or (startup_latches is not None and (profile!='flat' or ie_map is None)):
             raise ValueError('explicit flat IE startup latch profile required')
-        if startup_latches=='w2-copy' and irq is not None:
+        if startup_latches in ('w2-copy','w2-return') and irq is not None:
             raise ValueError('bounded W2 copy profile excludes IRQ controller')
         self.startup_latches=startup_latches
         self.handle = None
@@ -102,13 +102,13 @@ class CpuSession:
         lib.emu_session_abi.restype = C.c_uint
         if lib.emu_session_abi() != 15:
             raise ValueError('unsupported CPU library ABI')
-        if startup_latches in ('w2-uart','w2-copy'):
+        if startup_latches in ('w2-uart','w2-copy','w2-return'):
             capability=getattr(lib,'emu_session_startup_profiles',None)
             if capability is None:
                 raise ValueError('native ABI15 library lacks selected W2 startup profile')
             capability.argtypes=[]
             capability.restype=C.c_uint
-            if capability()<(5 if startup_latches=='w2-copy' else 4):
+            if capability()<(6 if startup_latches=='w2-return' else 5 if startup_latches=='w2-copy' else 4):
                 raise ValueError('native ABI15 library lacks selected W2 startup profile')
         lib.emu_session_create.argtypes = [C.POINTER(C.c_uint8), C.c_size_t, C.c_uint16, C.POINTER(C.c_uint8)]
         lib.emu_session_create.restype = C.c_void_p
@@ -165,7 +165,7 @@ class CpuSession:
         lib.emu_session_service_gate(self.handle, service_gate)
         lib.emu_session_service_deferred(self.handle, service_deferred)
         lib.emu_session_service_event(self.handle, service_event)
-        lib.emu_session_startup_latches(self.handle,(None,"w1b0","w1b1","w2","w2-uart","w2-copy").index(startup_latches))
+        lib.emu_session_startup_latches(self.handle,(None,"w1b0","w1b1","w2","w2-uart","w2-copy","w2-return").index(startup_latches))
         if bus is not None:
             def read(_, address, out):
                 try:
@@ -222,8 +222,8 @@ class CpuSession:
         if (type(snapshot.pc) is not int or not 0 <= snapshot.pc <= 65535 or
             type(snapshot.iram) is not bytes or len(snapshot.iram) != 256 or
             type(snapshot.sfr) is not bytes or len(snapshot.sfr) != 128 or
-            ((self.profile != 'flat' or self.startup_latches=='w2-copy') and snapshot.sfr[6] > 1) or
-            (self.startup_latches=='w2-copy' and snapshot.sfr[6]==1 and snapshot.pc not in (0xab11,0xab12,0xab13))):
+            ((self.profile != 'flat' or self.startup_latches in ('w2-copy','w2-return')) and snapshot.sfr[6] > 1) or
+            (self.startup_latches in ('w2-copy','w2-return') and snapshot.sfr[6]==1 and snapshot.pc not in (0xab11,0xab12,0xab13))):
             raise ValueError('invalid CPU snapshot')
         if snapshot.startup_latches!=self.startup_latches:
             raise ValueError('startup latch profile mismatch')
