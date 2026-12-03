@@ -81,3 +81,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-THIRD-CONFIG amendment
 - I08/I20: third independent exact image-slice readback candidate under DE13 address/count, 7160 conditional feed-only 7033=0, no hardware checksum result or physical DMA assumption. Prior data overwritten only at observed delivery, missing fresh data fails closed.
+
+## E4A-W2-FOURTH-CONFIG amendment
+- I08/I20: fourth independent exact image-slice readback candidate under DE1C address/count, 6B44 conditional feed-only7033=0; original power configuration values, no physical DMA/checksum/timer or inferred freshness. Omitted data/consumer and permanent busy traps retained.

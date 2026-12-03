@@ -110,3 +110,6 @@ Request fde5830c54a14808ab59c26922b92271 completed exit0. 54 reset-origin native
 
 ## E4A-W2-THIRD-CONFIG
 - DE13/7160 third independent explicit image readback, 12 native cases/replays,4 reach7991, three targeted groups PASS, two exact reports. Conditional7033=0 feed-only path, 73 copied bytes and34F5=0D match DIAG. See docs/E4A_W2_THIRD_CONFIG.md.
+
+## E4A-W2-FOURTH-CONFIG
+- DE1C/6B44 fourth independent explicit image readback,12 native cases/replays,4 reach7997,three targeted groups PASS, two exact reports. Original flag1/timer6000; value matches conditional DIAG power fields, no propagation/timer proof. See docs/E4A_W2_FOURTH_CONFIG.md.
