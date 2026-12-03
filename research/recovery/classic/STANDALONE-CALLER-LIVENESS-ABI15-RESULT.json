@@ -1,0 +1,25 @@
+{
+  "candidate_sha256": "03dc56137b38034441e782400dd397e8341d7fa7f3ac0fe050fec2119c717d39",
+  "counts": {
+    "bit10_callback_5ae6": 64,
+    "bit10_skip_to_5901": 64,
+    "first_helper_read0": 32,
+    "first_helper_read1": 32,
+    "liveness_converged": 128,
+    "pairs": 128,
+    "runtime0_equal_at_return": 64,
+    "runtime1_diff_at_return": 64
+  },
+  "frontier_callback_branch": "5AEB after 5AE6 MOV DPH,R2, MOV DPL,R1, CLR A",
+  "frontier_skip_branch": "5905 after 5901 MOV DPTR #3400, MOVX A, first site-value 3400 read",
+  "image_exported": false,
+  "matrix_sha256": "bf5383afc7d50adcbd84ade6e2dc73ca5e94eb08cb9a30e7e6c8e519be622c99",
+  "natural_irq_or_usb_admission_proven": false,
+  "negative_controls_rejected": 3,
+  "only_two_original_7CDD_branches": true,
+  "original_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "physical_qualification": false,
+  "registers_converge_before_next_use": true,
+  "release_approved": false,
+  "repeats": 2
+}
