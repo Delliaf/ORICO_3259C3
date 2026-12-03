@@ -192,3 +192,6 @@ All3 Ghidra original projects built and separately reopened/check PASS:54544 ins
 
 ## Internal CALL contexts
 Actual original Ghidra all three views:33 regions/106 high-P-code CALL memberships preserved;71 PIC warnings removed; affected warning records456->20. Temporary target symbols, no raw flow override or ABI claim. See INTERNAL_CALL_CONTEXT.md. Private original alternate C remains separate. Next bounded ABI/type recovery.
+
+## Persistent classified Carry ABI variant
+Actual original W2 separate project clone: two previously qualified PSW-byte return declarations, five CALLs and five dependent CBRANCH across two callers; apply and reopened check PASS, exact C repeat, all29363 instructions/322 bodies/123 labels preserved. See CLASSIFIED_CARRY_ABI.md. No universal ABI or firmware change.
