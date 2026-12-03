@@ -8,8 +8,8 @@
   "issues": [
     17
   ],
-  "verified_checkpoint": "a3987686d5490010898f46cef8d37b6578ba82e6",
-  "observed_head": "a3987686d5490010898f46cef8d37b6578ba82e6",
+  "verified_checkpoint": "672ba5523dec3cdef01d3e7d45d637637f9cc594",
+  "observed_head": "672ba5523dec3cdef01d3e7d45d637637f9cc594",
   "owned_paths": [
     "docs/infra/",
     "docs/management/state/INFRA.json",
@@ -126,7 +126,7 @@
   "local_inputs": [],
   "goal": "Maintain reproducible and economical infrastructure for existing workstreams, with safe CI, isolated compute, artifact provenance and deterministic automation.",
   "understanding": "ADR-0003 accepted; LEAD owns operations, INFRA tooling/CI/compute. TASK-17-006 selects owner-provided persistent source-only Termalin host over idle disposable ATL. Prior exact results and four AUDIT blockers preserved.",
-  "current_state": "Persistent Ubuntu24.04 host ready: 2vCPU/3.8GiB RAM/38GiB root, 2GiB swap, 30GiB free at sample. Six separate role worktrees plus main, common /srv/orico-lab, unprivileged orico-run wrapper with cooperative lock and timeout. Ghidra12.2/JDK25 eight profiles and new-host synthetic import PASS, EMU library build/load PASS, SDCC4.5 cache and Rust1.91.1 ready. ATL Stopped, $0.460318 remaining, no cost incurred there. Actual cross-chat attachment pending. Follow-up: actual source build/load on current EMU fa91e34 GCC13.3 PASS, new Ghidra synthetic API probe FAIL on rollback of existing comment despite actual import/exit0; wrong-identity second part NOT RUN. Preserve original-dependent gate. Canonical and second hash-verified toolchain 12 key files match; avoid duplicate provisioning.",
+  "current_state": "Persistent Ubuntu24.04 host ready: 2vCPU/3.8GiB RAM/38GiB root, 2GiB swap, 30GiB free at sample. Six separate role worktrees plus main, common /srv/orico-lab, unprivileged orico-run wrapper with cooperative lock and timeout. Ghidra12.2/JDK25 eight profiles and new-host synthetic import PASS, EMU library build/load PASS, SDCC4.5 cache and Rust1.91.1 ready. ATL Stopped, $0.460318 remaining, no cost incurred there. Actual cross-chat attachment pending. Follow-up: actual source build/load on current EMU fa91e34 GCC13.3 PASS, new Ghidra synthetic API probe FAIL on rollback of existing comment despite actual import/exit0; wrong-identity second part NOT RUN. Preserve original-dependent gate. Canonical and second hash-verified toolchain 12 key files match; avoid duplicate provisioning. Parallel follow-up supersedes old single compute lock policy: root Termalin orico-run launches nonroot transient systemd cgroups, two heavy slots, per-role exclusive lease, separate light jobs, queue wait180s, total parent CPU180%, RAM3200MiB, swap512MiB. Actual five-command overlap/queue/role-lock test PASS; no pending services. Exact old runner backup retained.",
   "active_tasks": [
     "Legacy #17 / PR34 infrastructure continuity",
     "TASK-17-006 submitted for LEAD acceptance"
@@ -135,7 +135,8 @@
     "TASK-17-003 exact fresh SDCC seven-module compilation and source-only checks (historical report)",
     "TASK-17-005 exact 52 records/46 pins/201 aliases validation, EMU native suite, Ghidra synthetic and PR39 review (historical report)",
     "TASK-17-006 persistent host setup, seven worktrees, shared tools, native library smoke, real headless import, cooperative lock test, resource decision",
-    "New-host actual EMU build/load PASS; GHIDRA new API rollback failure captured as technical evidence, no source changes."
+    "New-host actual EMU build/load PASS; GHIDRA new API rollback failure captured as technical evidence, no source changes.",
+    "Installed and qualified bounded parallel dispatcher: two concurrent heavy jobs, light overlap, queued third heavy, same-role serialized, resource limits and stdin/exit status PASS."
   ],
   "unfinished": [
     "Independent EMU/GHIDRA cross-chat access confirmation and host reboot persistence check (no reboot authorized)",
@@ -157,7 +158,8 @@
     "Ubuntu GCC13.3/Python3.12 differ from prior ATL; no automatic equivalence claim",
     "Provider uptime and independent cross-chat availability unverified; no private transfer authorized",
     "W01/DIAG 19 CRLF-only tracked differences each observed and left untouched; exact-byte users verify before commit.",
-    "Host compiler and package versions differ from historical ATL; no automatic equivalence."
+    "Host compiler and package versions differ from historical ATL; no automatic equivalence.",
+    "Actual simultaneous peak research load and reboot not tested. Direct nonroot wrapper invocation now exit77; submit via authorized root Connector, code runs as orico-lab. Queue timeout180s exit75; no FIFO guarantee."
   ],
   "open_questions": [
     "LEAD acceptance and actual role attachment to persistent host",
@@ -436,6 +438,45 @@
       "oracle": "Existing GHIDRA strict API marker and rollback assertions",
       "engine": "Actual Headless Analyzer and Java probe",
       "negative_controls": []
+    },
+    {
+      "id": "parallel-runner-scheduling",
+      "source": [
+        {
+          "commit": "672ba5523dec3cdef01d3e7d45d637637f9cc594",
+          "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+          "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+        },
+        {
+          "commit": "672ba5523dec3cdef01d3e7d45d637637f9cc594",
+          "path": "docs/infra/orico-run-parallel.sh",
+          "blob": "27d6b25f007cb6b0c8547c855449ea7f6e72e500"
+        },
+        {
+          "commit": "672ba5523dec3cdef01d3e7d45d637637f9cc594",
+          "path": "docs/infra/orico-run-worker.sh",
+          "blob": "ab6994491487912f42bf2f26e144d16981e79096"
+        }
+      ],
+      "inputs": [],
+      "command": "Five simultaneous synthetic Python sleep/monotonic command probes; actual systemd cgroup limits; intentional exit23 and stdin roundtrip",
+      "tool_versions": {
+        "systemd": "255",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Two heavy overlap, third queues, other-role light overlaps, same role serializes, limits and exit propagation",
+      "actual": "EMU .01-7.01s, GHIDRA 0-9s, W08 7.16-7.46s, DIAG .15-.45s, same-role EMU 7.06-7.36s; 5/5 PASS; nonroot and memory limits asserted; exit23 and stdin PASS",
+      "result_sha256": null,
+      "limitations": [
+        "Synthetic dispatcher test only, actual simultaneous peak memory/research workload and reboot not tested"
+      ],
+      "oracle": "Observed monotonic timestamps, cgroup files, process exit and stdin",
+      "engine": "systemd-run/cgroups v2 and flock",
+      "negative_controls": [
+        "Same-role contention waits, third heavy waits, intentional exit23 preserved"
+      ]
     }
   ],
   "blockers": [
@@ -443,7 +484,7 @@
     "Four existing AUDIT blockers unchanged; no firmware promotion",
     "New GHIDRA rollback failure on synthetic project, not environment unavailability; role-owned correction."
   ],
-  "next_action": "LEAD accepts scoped persistent route; users provide connector alias to roles, verify live pins, run orico-run nonroot with lock. GHIDRA owns synthetic rollback correction; EMU consumes current build and earlier regression. No idle ATL or duplicate full tests; originals owner-local; separately agreed CI only.",
+  "next_action": "LEAD and roles consume current parallel dispatcher instructions, use existing orico-run syntax, --light for genuinely small checks, default/heavy for compute, no independent system changes or ATL restart. GHIDRA rollback failure remains role-owned. Preserve exact checkpoints and original-input restrictions.",
   "details": [
     {
       "commit": "d5b7f33bb1767f717a793d81c4ccc604a91e0838",
@@ -469,6 +510,21 @@
       "commit": "76d6c45f2f853d8df6dac28bb7f63886a3684121",
       "path": "docs/infra/RESULT-INFRA-TASK-17-006-001.json",
       "blob": "a610d227dc89c5fd5844409c58837a4f507fb5bb"
+    },
+    {
+      "commit": "672ba5523dec3cdef01d3e7d45d637637f9cc594",
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "commit": "672ba5523dec3cdef01d3e7d45d637637f9cc594",
+      "path": "docs/infra/orico-run-parallel.sh",
+      "blob": "27d6b25f007cb6b0c8547c855449ea7f6e72e500"
+    },
+    {
+      "commit": "672ba5523dec3cdef01d3e7d45d637637f9cc594",
+      "path": "docs/infra/orico-run-worker.sh",
+      "blob": "ab6994491487912f42bf2f26e144d16981e79096"
     }
   ]
 }
