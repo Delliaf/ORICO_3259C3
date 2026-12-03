@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-INT-TASK-17-004-01",
+  "revision": 1,
+  "task_id": "TASK-17-004",
+  "role": "INT",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "docs/integration-f05-lineage-20261203",
+  "checkpoint": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
+  "source": [
+    {
+      "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
+      "path": "docs/integration/adoption/CARRY-CONTRACT.json",
+      "blob": "511dcf2cf969f69ccc6d33156bb9ee061f137ac7"
+    },
+    {
+      "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
+      "path": "docs/integration/adoption/CARRY-CONTRACT.md",
+      "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
+    },
+    {
+      "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
+      "path": "docs/integration/adoption/TEST-INT-0001-rev2.json",
+      "blob": "a91a08ca3ba83c7d708571a1c8db921e69822c5e"
+    },
+    {
+      "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
+      "path": "docs/integration/INTAKE-QUEUE.json",
+      "blob": "d4cc1d81b7e2c8592f6b1ca9f90b6b215612c3ec"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+      "path": "docs/audit/reviews/AUD-TASK-17-001-01.json",
+      "blob": "423d70bdd02898d1d67632decb17fac2399812f0"
+    },
+    {
+      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+      "path": "docs/audit/reviews/AUD-TASK-17-001-02.json",
+      "blob": "391e7d513989af3d86da4b8964094f73b0e38f9e"
+    },
+    {
+      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+      "path": "docs/audit/reviews/AUD-TASK-17-001-03.json",
+      "blob": "386597a71f3e66b7d45fc45d8312b480b6e31ea1"
+    },
+    {
+      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-02-rev2.json",
+      "blob": "6a9f991e3357cc4c8e136b946d06357e2ed9a4da"
+    },
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "patches/native/carry_zero.c",
+      "blob": "f495e6943f25fdcbad1c2749ce3f4989512edea6"
+    },
+    {
+      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
+      "path": "docs/integration/staging/function/FN-INT-0001.json",
+      "blob": "4e0e0a67f078d14e090928c512245bb0a2fdd7f3"
+    },
+    {
+      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
+      "path": "docs/integration/staging/function/FN-INT-0002.json",
+      "blob": "366c94bef2fa1dbd73fe41cb6241ed5d7cf78681"
+    },
+    {
+      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
+      "path": "docs/integration/staging/entry/EP-INT-0001.json",
+      "blob": "1b20a1917c0dc54bea78fc0d5202199f9a8351c5"
+    },
+    {
+      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
+      "path": "docs/integration/staging/entry/EP-INT-0002.json",
+      "blob": "d80b846fd74a126f6d2b5edf17fd7db2853e9ea4"
+    },
+    {
+      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
+      "path": "docs/integration/staging/abi/ABI-INT-0001.json",
+      "blob": "0c35ef22005d545d3790343811632cb3f4249e4b"
+    },
+    {
+      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
+      "path": "docs/integration/staging/abi/ABI-INT-0002.json",
+      "blob": "e6c462bdecb4c68f13bd574a91a439a34d2d6152"
+    },
+    {
+      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
+      "path": "docs/integration/staging/module/MOD-INT-0003.json",
+      "blob": "0af1bb97d28c392b0c8bd741ce91dfbff38ecd61"
+    },
+    {
+      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
+      "path": "docs/integration/staging/module/MOD-INT-0004.json",
+      "blob": "d90f25e8c5715ac171875d0e11ed22507f37c198"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "INT-TASK-17-004-doc-scope",
+      "source": [
+        {
+          "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
+          "path": "docs/integration/adoption/CARRY-CONTRACT.json",
+          "blob": "511dcf2cf969f69ccc6d33156bb9ee061f137ac7"
+        },
+        {
+          "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
+          "path": "docs/integration/adoption/CARRY-CONTRACT.md",
+          "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
+        },
+        {
+          "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
+          "path": "docs/integration/adoption/TEST-INT-0001-rev2.json",
+          "blob": "a91a08ca3ba83c7d708571a1c8db921e69822c5e"
+        },
+        {
+          "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
+          "path": "docs/integration/INTAKE-QUEUE.json",
+          "blob": "d4cc1d81b7e2c8592f6b1ca9f90b6b215612c3ec"
+        }
+      ],
+      "inputs": [],
+      "command": "Compare exact before/after Git tree staging blobs and pinned reviewed object paths; assert amendment and blocker queue consistency",
+      "tool_versions": {
+        "environment": "GitHub connector + JS"
+      },
+      "outcome": "pass",
+      "exit_code": null,
+      "expected": "52 records and index unchanged; eight reviewed object pins match; corrected terminology and four blockers",
+      "actual": "53/53 staging files including index identical; 8/8 reviewed object pins; revision 2 has zero negative controls, four blockers remain",
+      "result_sha256": null,
+      "limitations": [
+        "Metadata and scope check only; no full external schema validation, firmware execution or source migration"
+      ],
+      "oracle": "LEAD reservation, AUDIT reviewed pins and explicit invariants",
+      "engine": "GitHub connector + JS",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Documentation acceptance only on PR37, pending LEAD acceptance/merge; no shared canonical source migration, source code edits or qualified target.",
+    "Original staged records and v1 compatibility unchanged. Full Draft2020-12 delegated to TASK-17-005; no duplicate AUDIT or compile.",
+    "Affected author and W08 acknowledgement of new documentation not yet recorded; historical exact evidence retained. No target, physical or profile approval."
+  ],
+  "negative_results": [
+    "No source promotion or target placement qualification; four scoped formal F03/F05 blockers remain open."
+  ],
+  "consumers": [
+    "LEAD",
+    "W08",
+    "GHIDRA",
+    "INFRA"
+  ],
+  "handoff": {
+    "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
+    "path": "docs/integration/adoption/CARRY-CONTRACT.md",
+    "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

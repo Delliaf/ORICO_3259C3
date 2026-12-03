@@ -8,8 +8,8 @@
   "issues": [
     17
   ],
-  "verified_checkpoint": "69381862ff0578b8a40132e5c33ef1a7a23b5f1f",
-  "observed_head": "69381862ff0578b8a40132e5c33ef1a7a23b5f1f",
+  "verified_checkpoint": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
+  "observed_head": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
   "owned_paths": [
     "docs/integration/",
     "docs/management/state/INT.json"
@@ -174,6 +174,26 @@
       "commit": "26a00fb7e1c738403c8bc854ac674b5d18a7a23a",
       "path": "docs/integration/RESULT-INT-TASK-17-001-01.json",
       "blob": "87b414dc925dcc3ecab69f27a5d7f32e642529cc"
+    },
+    {
+      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+      "path": "docs/audit/reviews/AUD-TASK-17-001-01.json",
+      "blob": "423d70bdd02898d1d67632decb17fac2399812f0"
+    },
+    {
+      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+      "path": "docs/audit/reviews/AUD-TASK-17-001-02.json",
+      "blob": "391e7d513989af3d86da4b8964094f73b0e38f9e"
+    },
+    {
+      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+      "path": "docs/audit/reviews/AUD-TASK-17-001-03.json",
+      "blob": "386597a71f3e66b7d45fc45d8312b480b6e31ea1"
+    },
+    {
+      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-02-rev2.json",
+      "blob": "6a9f991e3357cc4c8e136b946d06357e2ed9a4da"
     }
   ],
   "local_inputs": [
@@ -190,11 +210,11 @@
       "scope": "No private input read or copied; identity reported by authors"
     }
   ],
-  "goal": "Unify exact technical knowledge and prepare canonical original/NAS source adoption; owner cross-stream intake under existing TASK-17-001 reviewing scope, no promotion.",
+  "goal": "Complete scoped documentation adoption under TASK-17-004, preserve provenance and candidate/qualification boundaries.",
   "understanding": "Original Reference, Classic, Hybrid, Native differ. Exact source-only compile, host-only candidates, bounded original observations, target composition and physical behavior are separate evidence levels. W08 builds; AUDIT reviews material closure/adoption; LEAD assigns scope. No duplicate unchanged tests.",
-  "current_state": "PR37 draft. TASK-17-001@2 reviewing per #7378814543; TASK-17-002 and TASK-17-003 delivery accepted per #7378815516/#7378816405, not blocker closures. LEAD #7378828324 allows continued non-promoting inventory. Cross-stream queue and 52 staging records checkpointed. No formal new task claimed. Checkpoint 03 metadata reconciliation; no new technical role heads at sample.",
+  "current_state": "TASK-17-001 delivery accepted by LEAD #7380273224; TASK-17-004@1 claimed #7380747894. PR37 draft: reviewed carry contract documentation adopted on branch, no source or target adoption. PR39 metadata COMMENT review 6171276374; 12/12 pins matched. TASK-17-005 remains separate.",
   "active_tasks": [
-    "TASK-17-001"
+    "TASK-17-004"
   ],
   "completed": [
     "Prior F05 lineage checkpoint and AUDIT metadata pass consumed; 3 formal blockers preserved",
@@ -205,13 +225,15 @@
     "12 legacy shared IDs accounted for; 10 new register/symbol candidates, 2 broad ABI pointers preserved; old shared untouched",
     "Consolidated six conditional AUDIT review groups and per-role missing deliverables; no duplicate review or ARCH escalation",
     "Read-only validator committed; identical local source selftest passed",
-    "Checkpoint 03: corrected stale 41-record narrative and reconciled all 52 index paths with Git tree; prior 41-record snapshot preserved."
+    "Checkpoint 03: corrected stale 41-record narrative and reconciled all 52 index paths with Git tree; prior 41-record snapshot preserved.",
+    "TASK-17-004: consumed AUD-TASK-17-001-01/02 scoped PASS; six contract descriptions accepted in documentation overlay, two module instances remain source-contract candidates (one exact source).",
+    "Corrected TEST-INT-0001 terminology in revision 2, distinguished padded extent digest from linked length; original 52 records and index unchanged.",
+    "Updated current routing: four formal scoped blockers; no duplicate audit. PR39 all seven docs reviewed, 12/12 pins match."
   ],
   "unfinished": [
-    "Full semantic classification of historical/active source where needed; exact dedup complete for sampled trees",
-    "Full Draft2020-12 validation of new staging delta on populated local checkout",
-    "LEAD reservation and narrow AUDIT adoption review of carry-source pilot; other candidates await evidence",
-    "Reconcile subsequent role-head deltas rather than rescan unchanged inputs"
+    "LEAD acceptance and merge of documentation PR37; affected author/W08 acknowledgement for further adoption.",
+    "TASK-17-005 full standards and Git validation of preserved staging and new metadata revision.",
+    "Existing technical evidence gates only; no new INT firmware task."
   ],
   "discarded_hypotheses": [
     "W05 v1 changed-selector bypass and inconsistent prior error states retained; v2 scope not arbitrary ownership proof",
@@ -228,7 +250,8 @@
     "147 active source blobs indexed with classification hints, not all independently semantically classified",
     "Author-reported results retain original engine/oracle and bounded scope; no new firmware execution, compile or physical test by INT",
     "Full Draft2020-12 run on actual staging not run; local GitHub DNS unavailable; synthetic validator selftest and JS structural/semantic checks are not equivalent to that run",
-    "Private original/lift not accessed or rehashed; no device operation, canonical promotion or profile export"
+    "Private original/lift not accessed or rehashed; no device operation, canonical promotion or profile export",
+    "TASK-17-004 documentation acceptance overlay; no actual source/target qualification, full standards validator not run by INT. Author/W08 acknowledgement pending."
   ],
   "open_questions": [
     "F05 actual immutable owner/generation, error lifetime and independent original/candidate oracle",
@@ -249,7 +272,9 @@
     "RESULT-INFRA-TASK-17-003-001@1",
     "RESULT-INFRA-TASK-17-003-002@1",
     "RESULT-AUDIT-TASK-17-002-01@1",
-    "RESULT-INT-TASK-17-001-01@1"
+    "RESULT-INT-TASK-17-001-01@1",
+    "RESULT-AUDIT-TASK-17-002-02@1",
+    "RESULT-INT-TASK-17-001-02@1"
   ],
   "tests": [
     {
@@ -406,17 +431,57 @@
       "oracle": "Pinned schema/catalog and explicit invariant assertions",
       "engine": "Not run",
       "negative_controls": []
+    },
+    {
+      "id": "INT-TASK-17-004-doc-scope",
+      "source": [
+        {
+          "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
+          "path": "docs/integration/adoption/CARRY-CONTRACT.json",
+          "blob": "511dcf2cf969f69ccc6d33156bb9ee061f137ac7"
+        },
+        {
+          "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
+          "path": "docs/integration/adoption/CARRY-CONTRACT.md",
+          "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
+        },
+        {
+          "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
+          "path": "docs/integration/adoption/TEST-INT-0001-rev2.json",
+          "blob": "a91a08ca3ba83c7d708571a1c8db921e69822c5e"
+        },
+        {
+          "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
+          "path": "docs/integration/INTAKE-QUEUE.json",
+          "blob": "d4cc1d81b7e2c8592f6b1ca9f90b6b215612c3ec"
+        }
+      ],
+      "inputs": [],
+      "command": "Compare exact before/after Git tree staging blobs and pinned reviewed object paths; assert amendment and blocker queue consistency",
+      "tool_versions": {
+        "environment": "GitHub connector + JS"
+      },
+      "outcome": "pass",
+      "exit_code": null,
+      "expected": "52 records and index unchanged; eight reviewed object pins match; corrected terminology and four blockers",
+      "actual": "53/53 staging files including index identical; 8/8 reviewed object pins; revision 2 has zero negative controls, four blockers remain",
+      "result_sha256": null,
+      "limitations": [
+        "Metadata and scope check only; no full external schema validation, firmware execution or source migration"
+      ],
+      "oracle": "LEAD reservation, AUDIT reviewed pins and explicit invariants",
+      "engine": "GitHub connector + JS",
+      "negative_controls": []
     }
   ],
   "blockers": [
-    "BLK-AUD-TASK-17-002-02-01: F05 truthful completion, affected Classic/Hybrid scope; open",
-    "BLK-AUD-TASK-17-002-02-02: owner/generation and target layout/ABI/CODE/IRQ; open",
-    "BLK-AUD-TASK-17-002-02-03: independent engine and separately specified oracle; open",
-    "F03 coherence: critical risk pending actual producer/consumer evidence; not a new formal AUDIT blocker",
-    "Canonical promotion requires LEAD scope and required AUDIT acceptance; none implied by staging",
-    "Actual full schema validation of 52 records and independent firmware/target/physical qualification not run in INT environment"
+    "BLK-AUD-TASK-17-002-02-01: F05 truthful completion, affected scope; open",
+    "BLK-AUD-TASK-17-002-02-02: F05 ownership/target qualification; open",
+    "BLK-AUD-TASK-17-002-02-03: F05 independent evidence; open",
+    "BLK-AUD-TASK-17-001-03-01: F03 exact affected EXP05 qualification; open",
+    "Target/source migration requires affected author and W08 review, exact composition and qualification; not a documentation hold."
   ],
-  "next_action": "Read #17 latest LEAD revisions and role HEAD deltas against INTAKE-QUEUE.json; use staging/INDEX.json as current 52-record manifest. Do not redo unchanged compiler or 16 historical Ghidra runs. Batch full validation through existing tooling when permitted. Await scoped carry adoption reservation or material new F05/F03 closure evidence; continue only non-promoting work otherwise.",
+  "next_action": "Await LEAD disposition of RESULT-INT-TASK-17-004-01, PR37 and TASK-17-005 validator result; consume only new material evidence. Keep historical stage snapshot immutable, no duplicate audit or compile.",
   "details": [
     {
       "commit": "e158c15c38f8d78036cc97acd967330414e2d201",
@@ -467,6 +532,26 @@
       "commit": "69381862ff0578b8a40132e5c33ef1a7a23b5f1f",
       "path": "docs/integration/INTAKE-QUEUE.md",
       "blob": "2a22a0de30903ab90ee32dcbb0efc27e6e207c6e"
+    },
+    {
+      "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
+      "path": "docs/integration/adoption/CARRY-CONTRACT.json",
+      "blob": "511dcf2cf969f69ccc6d33156bb9ee061f137ac7"
+    },
+    {
+      "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
+      "path": "docs/integration/adoption/CARRY-CONTRACT.md",
+      "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
+    },
+    {
+      "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
+      "path": "docs/integration/adoption/TEST-INT-0001-rev2.json",
+      "blob": "a91a08ca3ba83c7d708571a1c8db921e69822c5e"
+    },
+    {
+      "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
+      "path": "docs/integration/INTAKE-QUEUE.json",
+      "blob": "d4cc1d81b7e2c8592f6b1ca9f90b6b215612c3ec"
     }
   ]
 }
