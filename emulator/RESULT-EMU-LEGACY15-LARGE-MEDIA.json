@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-EMU-LEGACY15-LARGE-MEDIA",
+  "revision": 1,
+  "task_id": "legacy-issue-15/E4B-large-media (LEAD task ID pending)",
+  "role": "EMU",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/emulator",
+  "checkpoint": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+  "source": [
+    {
+      "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+      "path": "emulator/tools/booted_large_media.py",
+      "blob": "0e372fa9e3687008cde0fab51fcf5c1643c6d9ef"
+    },
+    {
+      "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+      "path": "emulator/tests/test_large_media.py",
+      "blob": "9c0accf45285978b2af37cae6addcadaae244324"
+    },
+    {
+      "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+      "path": "emulator/docs/results/E4B_LARGE_MEDIA.json",
+      "blob": "0770d45f9dde750aa2da184cde54c743e6c923e7"
+    },
+    {
+      "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+      "path": "emulator/docs/E4B_LARGE_MEDIA.md",
+      "blob": "331db10663aa8d51df6e3407745bdefe814a722c"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+      "path": "emulator/tools/booted_service.py",
+      "blob": "84c4e9258baa0165f5f7033fcdd0d67969e35232"
+    },
+    {
+      "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+      "path": "emulator/tools/main_loop_service.py",
+      "blob": "15ed1916d8be1982aa220d3686cc168ab78817a4"
+    },
+    {
+      "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+      "path": "emulator/storage/file_media.py",
+      "blob": "34a74e347fc4bc9fbc458e1db952978d178493aa"
+    },
+    {
+      "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+      "path": "emulator/storage/host_queue.py",
+      "blob": "adeb1c425470dd64321dd8ec5174db243ae656ba"
+    },
+    {
+      "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+      "path": "emulator/storage/scsi.py",
+      "blob": "8d085477c4eb5390302df3aa86c40e92aafa78aa"
+    },
+    {
+      "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+      "path": "emulator/storage/ata.py",
+      "blob": "b9144d26a56bd74db5fa3022201abf6aff004d75"
+    },
+    {
+      "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+      "path": "emulator/storage/dma.py",
+      "blob": "5f203649a6f0a109e5fc1c4499da9f1572b5861b"
+    },
+    {
+      "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+      "path": "emulator/storage/scheduler.py",
+      "blob": "616b2371af2a0841e94e7f2486608391b640c77c"
+    },
+    {
+      "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+      "path": "emulator/storage/media.py",
+      "blob": "2a4dacd3fe082ab541ff1f0c0c5d0b8a00693687"
+    },
+    {
+      "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+      "path": "emulator/tools/startup.py",
+      "blob": "8fe4954619a1406ef669734007e9cf7521227bf6"
+    },
+    {
+      "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+      "path": "emulator/tools/taskfile_probe.py",
+      "blob": "9ed30d227ffb4e735c13826b6de888dae32f49b0"
+    },
+    {
+      "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+      "path": "emulator/runner.py",
+      "blob": "6ce12614a48dcdd834648cd7a85fb5c94f32f377"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner backup ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+    },
+    {
+      "label": "Owner original raw pair",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "source": [
+        {
+          "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+          "path": "emulator/tools/booted_large_media.py",
+          "blob": "0e372fa9e3687008cde0fab51fcf5c1643c6d9ef"
+        },
+        {
+          "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+          "path": "emulator/tests/test_large_media.py",
+          "blob": "9c0accf45285978b2af37cae6addcadaae244324"
+        },
+        {
+          "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+          "path": "emulator/docs/results/E4B_LARGE_MEDIA.json",
+          "blob": "0770d45f9dde750aa2da184cde54c743e6c923e7"
+        },
+        {
+          "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+          "path": "emulator/docs/E4B_LARGE_MEDIA.md",
+          "blob": "331db10663aa8d51df6e3407745bdefe814a722c"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+        },
+        {
+          "label": "Owner original raw pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Existing original W1 logical boot with separate W2 IRQ fixture and explicit receive/ready/completion observations, no actual W2 handover, operational USB/SATA or hardware timing.",
+        "Sparse virtual 512-byte disk sectors. IDENTIFY response generated by model; separate SCSI capacity/rotation checks source-only, not original VPD/RC16 or F03 qualification.",
+        "Modeled power loss and clean SQLite reopen after command outcomes; actual lock failure before commit, no crash during COMMIT, physical persistence or production disk qualification.",
+        "Natural W2 waiting exit and autonomous timer admission unresolved; all four formal audit blockers and physical/release gates unchanged. Full unchanged CPU suite not repeated."
+      ],
+      "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+      "id": "EMU-original-booted-large-virtual-media",
+      "command": "orico-run --heavy emulator python3 -B -m emulator.tools.booted_large_media <verified-private-zip> --out <new-private-report>; repeat and cmp",
+      "expected": "8 original booted service sessions with two unequal 4TB-class model capacities, exact per-port low/high/last sectors, no alias or false out-of-range success; repeated exact reports",
+      "actual": "8 cases twice,272 successful commands (160 reads,80 writes,16 IDENTIFY,16 FLUSH),136 explicit waits,8 terminal bounds faults,96 reopened sector checks including16 alias controls per matrix. Two views agree, exit0 twice, cmp PASS.",
+      "result_sha256": "252da2024ea563807b928405789e2e47ad3207f7fbc13336314f7deb437eadc1",
+      "oracle": "Retained original W1 selected taskfile path compared against explicit modeled request and independently expected per-port sectors and capacity",
+      "negative_controls": [
+        "Write at capacity refused, no media change or fabricated response",
+        "Peer snapshot unchanged each command",
+        "Low-LBA sentinel and all persisted patterned sectors checked after reopen",
+        "Faulted session refuses new work"
+      ]
+    },
+    {
+      "source": [
+        {
+          "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+          "path": "emulator/tools/booted_large_media.py",
+          "blob": "0e372fa9e3687008cde0fab51fcf5c1643c6d9ef"
+        },
+        {
+          "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+          "path": "emulator/tests/test_large_media.py",
+          "blob": "9c0accf45285978b2af37cae6addcadaae244324"
+        },
+        {
+          "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+          "path": "emulator/docs/results/E4B_LARGE_MEDIA.json",
+          "blob": "0770d45f9dde750aa2da184cde54c743e6c923e7"
+        },
+        {
+          "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+          "path": "emulator/docs/E4B_LARGE_MEDIA.md",
+          "blob": "331db10663aa8d51df6e3407745bdefe814a722c"
+        }
+      ],
+      "inputs": [],
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Existing original W1 logical boot with separate W2 IRQ fixture and explicit receive/ready/completion observations, no actual W2 handover, operational USB/SATA or hardware timing.",
+        "Sparse virtual 512-byte disk sectors. IDENTIFY response generated by model; separate SCSI capacity/rotation checks source-only, not original VPD/RC16 or F03 qualification.",
+        "Modeled power loss and clean SQLite reopen after command outcomes; actual lock failure before commit, no crash during COMMIT, physical persistence or production disk qualification.",
+        "Natural W2 waiting exit and autonomous timer admission unresolved; all four formal audit blockers and physical/release gates unchanged. Full unchanged CPU suite not repeated."
+      ],
+      "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+      "id": "EMU-large-media-source-and-regression",
+      "command": "orico-run --light emulator python3 -B -m unittest -v emulator.tests.test_large_media emulator.tests.test_scsi emulator.tests.test_host_queue emulator.tests.test_file_media emulator.tests.test_taskfile",
+      "expected": "2 new test groups and selected regression pass; 4 geometry cases and 4 lock-failure cases",
+      "actual": "2 new groups independently PASS; all24 selected tests PASS in1.977s. 4 LUN geometry cases and4 real SQLite lock FLUSH failure cases. Model RC10/RC16 and ATA ID capacity/rotation coherence, full bounds refusal, peer FUA/read success and exact reopened committed data.",
+      "result_sha256": null,
+      "oracle": "Independent expected capacities, sector patterns and result states over synthetic ATA/SCSI/HostQueue; real SQLite lock",
+      "negative_controls": [
+        "Two-sector write straddling capacity and first invalid LBA refuse without mutation",
+        "Low alias unchanged",
+        "Failed FLUSH has no successful status; quarantined victim, peer persists",
+        "Reopened old committed data retained, failed cached overwrite absent"
+      ]
+    }
+  ],
+  "limitations": [
+    "Existing original W1 logical boot with separate W2 IRQ fixture and explicit receive/ready/completion observations, no actual W2 handover, operational USB/SATA or hardware timing.",
+    "Sparse virtual 512-byte disk sectors. IDENTIFY response generated by model; separate SCSI capacity/rotation checks source-only, not original VPD/RC16 or F03 qualification.",
+    "Modeled power loss and clean SQLite reopen after command outcomes; actual lock failure before commit, no crash during COMMIT, physical persistence or production disk qualification.",
+    "Natural W2 waiting exit and autonomous timer admission unresolved; all four formal audit blockers and physical/release gates unchanged. Full unchanged CPU suite not repeated."
+  ],
+  "negative_results": [
+    "Write at capacity refused, no media change or fabricated response",
+    "Peer snapshot unchanged each command",
+    "Low-LBA sentinel and all persisted patterned sectors checked after reopen",
+    "Faulted session refuses new work",
+    "Two-sector write straddling capacity and first invalid LBA refuse without mutation",
+    "Low alias unchanged",
+    "Failed FLUSH has no successful status; quarantined victim, peer persists",
+    "Reopened old committed data retained, failed cached overwrite absent"
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "CLASSIC",
+    "DIAG",
+    "W01",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "db39ce1a05494abeff2c6c32b6db7e8a5ea2b339",
+    "path": "emulator/HANDOFF.md",
+    "blob": "d3af989bee22b1b94d3592932634eb7cd27b8235"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
