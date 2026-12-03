@@ -9,45 +9,67 @@
     8,
     17
   ],
-  "verified_checkpoint": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
-  "observed_head": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
+  "verified_checkpoint": "99a47105e46b23950b4925d74e8bf19d3a24018a",
+  "observed_head": "99a47105e46b23950b4925d74e8bf19d3a24018a",
   "owned_paths": [
     "patches/",
     "release/"
   ],
   "dependencies": [
     {
-      "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
-      "path": "research/boot/phase22/jm_w2_foreground24.c",
-      "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
+      "commit": "cc7439a42cba5cd2f7f04cc0fcd36709aa1e4cf6",
+      "path": "patches/native/ci_compile.py",
+      "blob": "0e6dcc4dd6c91a81937b6187523357378cba6268"
     },
     {
-      "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
-      "path": "research/boot/phase22/jm_w2_status24.c",
-      "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
+      "commit": "cc7439a42cba5cd2f7f04cc0fcd36709aa1e4cf6",
+      "path": "patches/native/owner_pack.py",
+      "blob": "027528719dc8731ec72596a10ad380c326548c21"
     },
     {
-      "commit": "fdf238fb9dfb157f03be32967618db1969298927",
-      "path": "research/boot/phase22/jm_w2_status_wait24.c",
-      "blob": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
+      "commit": "cc7439a42cba5cd2f7f04cc0fcd36709aa1e4cf6",
+      "path": "patches/batch_build.py",
+      "blob": "f36d19eb78946ef0d1f579766db256e659a54e71"
     },
     {
-      "commit": "fdf238fb9dfb157f03be32967618db1969298927",
-      "path": "research/boot/phase22/REPORT_24H.md",
-      "blob": "0320c377c8e54b692cd84697b919701dea303873"
+      "commit": "cc7439a42cba5cd2f7f04cc0fcd36709aa1e4cf6",
+      "path": "patches/native/standby_scope_review.py",
+      "blob": "11e2d714e0a8495c52b7d50681aad8a131befcc0"
+    },
+    {
+      "commit": "9642daeea67dca785d0b2577632afda9beacbe4c",
+      "path": "research/recovery/classic/no-auto-standby.json",
+      "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+    },
+    {
+      "commit": "57690a25b7c37323f9ce8cd13b0b4083e0d2aeab",
+      "path": "release/handoffs/2026-12-04-W08.41-connected.json",
+      "blob": "7af007556cb419dd6b18b2897b6a10f4fb20e0ef"
     }
   ],
   "local_inputs": [
     {
-      "label": "binaries_only.zip",
+      "label": "owner-original-binaries_only.zip",
       "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
       "availability": "verified_local",
-      "scope": "Owner explicitly authorized W08 private-server processing. Exact existing archive, both raw copies/header verified; private W08 scratch mode0700, file0600; no new publication."
+      "scope": "Exact trusted owner lab input, 2 matching SPI banks/header; used actual compilation/packing, not committed."
+    },
+    {
+      "label": "pinned-SDCC-deb",
+      "sha256": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3",
+      "availability": "verified_local",
+      "scope": "Actual package cache read and compiled modules, not committed."
+    },
+    {
+      "label": "pinned-SDCC-libraries-deb",
+      "sha256": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+      "availability": "verified_local",
+      "scope": "Actual package cache used, not committed."
     }
   ],
-  "goal": "Deterministic owner-local Original, guarded Classic, incremental Hybrid, eventual independent Native; source-only target compile separated from original packing. Data integrity first.",
+  "goal": "Complete an actual source-driven offline NAS Edition firmware builder, not synthetic test fixture optimization; progressively adopt independently reviewed target modules into verified image construction and eventual release-gated output.",
   "understanding": "Original 105.1.0.7 project0565, physical JMS561U owner-reported; exact 524288-byte SPI, both banks/windows, 10 outer and 2 inner checksums, config preserved. A verified packed hash is not hardware qualification. No speculative CODE padding, physical mapping, or ownership semantics.",
-  "current_state": "W08.41 connected exact W01 24F/G/H semantic modules, source-only synthetic C52 fixture. GCC O0/O2 and Small/Large stack-auto, then Small/Large static all same exact 1920-event trace. Eight cases each, one negative expectation rejected. Static allocation smaller whole fixture code, internal RAM/XRAM tradeoff measured by link maps; no measured stack peak or target placement, original equivalence or final delivery proof. No source adoption or firmware output. All jobs finished.",
+  "current_state": "W08.42 owner priority adopted. New actual one-command build-source: pinned SDCC compiles 7 historical modules freshly (twice each), packs all 10 registered images from verified original, byte-identical across two fresh invocations; optional No Auto Standby separately reverified exact 38-byte candidate and report. Five essential negative controls pass, report/module artifacts in W08 own scratch. Full Native W1/W2 assembler still missing target ABI/Mask ROM and modules; modified image export held by formal audit.",
   "active_tasks": [
     "Legacy issue #8 / PR10 W08 builder and image qualification; current lease continues, no formal TASK ID supplied."
   ],
@@ -59,20 +81,22 @@
     "W08.38 actual authorized private batch and historical Joint qualification; concurrent local standalone review reconciled with server corroboration. Infrastructure original-input blocker resolved.",
     "W08.39 actual Classic and Hybrid historical runs on original, exact three-profile report inventory with eight negative controls; new standalone AUDIT disposition consumed.",
     "W08.40 pinned exact historical source identity and fresh isolated execution snapshot, shared explicit report contract, actual restore/CLI smoke, source-only and actual saved-report checks; two implementation commits.",
-    "W08.41 three linked W01 semantic modules, verified host/C52 composition and static allocation comparison; source and reports committed."
+    "W08.41 three linked W01 semantic modules, verified host/C52 composition and static allocation comparison; source and reports committed.",
+    "W08.42 operational source-to-registered-profile builder CLI with actual fresh SDCC compiler integration, ten real profiles, optional No Auto Standby exact candidate review; two independent fresh builds and five refusal controls."
   ],
   "unfinished": [
-    "F03 descriptor/capacity freshness and F05 ownership/truthful completion independent closure; actual boot/reconnect, IRQ/CODE/transport and placement evidence; Native complete code/ROM/ABI missing.",
-    "Actual G0 physical programmer/restore, G3–G6 open; full G2 not established. Standalone conditional static scope, not trial permission.",
-    "Full new historical execution from isolated snapshot NOT RUN; repeat only when materially necessary, not count inflation."
+    "Full independently buildable NAS Edition W1/W2 target firmware still blocked: missing complete W1/W2 logic, Mask ROM ABI, cross-window linker/placement, IRQ/HAL/context ownership and independent original equivalence.",
+    "Accept newly reconstructed W01 C modules only when INT provides reviewed target ABI/placement/module adoption contract. Build No Auto Standby and next actual user NAS features as appropriate exact profile, not fake Native.",
+    "Full G2/effective F03/F05 and G0/G3/G4/G5/G6 formal hardware/export/release gates remain open; no generated modified .bin file this session."
   ],
   "discarded_hypotheses": [
     "Zero finite intersection is not a global CODE-as-data exclusion; E1/E2 synthetic witness not actual host reachability.",
     "Historic full-suite PASS cannot lift audit/export hold; separate source-only successful compilation is not full target placement."
   ],
   "limitations": [
-    "No hardware, merge, release approval, modified image export, new private transfer, CI dispatch, ATL, other role access or shared config changes.",
-    "Synthetic same-source cross-compiler comparison only, explicit state bridge, stop before settlement, no IRQ or reentrancy qualification. No target placement or measured stack high-water."
+    "Actual 7 fixed historical modules (not newly reconstructed full Native), source-to-registered-profile packing verified. No complete NAS Edition independent image or target-link proof.",
+    "Two real fresh compilation/packing invocations using owner original; No Auto Standby bounded independent packing, not physical status or flash admission.",
+    "No source code size fixture optimization planned; direct feature/firmware builder work only."
   ],
   "open_questions": [
     "W1 nested exact targets owner-local reconciliation; new actual ownership/producer/IRQ evidence.",
@@ -85,106 +109,236 @@
   ],
   "tests": [
     {
-      "id": "W08.41-connected",
+      "id": "W08.42-manual-source-to-pack",
       "source": [
         {
-          "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
-          "path": "patches/native/w2_connected_fixture.c",
-          "blob": "222c0bdf1a3aa040d1cd534213a6a8b2afe3cb08"
+          "commit": "cc7439a42cba5cd2f7f04cc0fcd36709aa1e4cf6",
+          "path": "patches/native/ci_compile.py",
+          "blob": "0e6dcc4dd6c91a81937b6187523357378cba6268"
         },
         {
-          "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
-          "path": "patches/native/w2_connected_fixture.py",
-          "blob": "dec4315d77f20e973b6d7494434f60a8cc4e4522"
+          "commit": "cc7439a42cba5cd2f7f04cc0fcd36709aa1e4cf6",
+          "path": "patches/native/owner_pack.py",
+          "blob": "027528719dc8731ec72596a10ad380c326548c21"
         },
         {
-          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
-          "path": "research/boot/phase22/jm_w2_foreground24.c",
-          "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
-        },
-        {
-          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
-          "path": "research/boot/phase22/jm_w2_status24.c",
-          "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
-        },
-        {
-          "commit": "fdf238fb9dfb157f03be32967618db1969298927",
-          "path": "research/boot/phase22/jm_w2_status_wait24.c",
-          "blob": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
+          "commit": "cc7439a42cba5cd2f7f04cc0fcd36709aa1e4cf6",
+          "path": "patches/batch_build.py",
+          "blob": "f36d19eb78946ef0d1f579766db256e659a54e71"
         }
       ],
-      "inputs": [],
-      "command": "orico-run --heavy w08 python3 -B patches/native/w2_connected_fixture.py SOURCE_DIR TOOLROOT",
+      "inputs": [
+        {
+          "label": "owner-original-binaries_only.zip",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Exact trusted owner lab input, 2 matching SPI banks/header; used actual compilation/packing, not committed."
+        },
+        {
+          "label": "pinned-SDCC-deb",
+          "sha256": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3",
+          "availability": "verified_local",
+          "scope": "Actual package cache read and compiled modules, not committed."
+        },
+        {
+          "label": "pinned-SDCC-libraries-deb",
+          "sha256": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+          "availability": "verified_local",
+          "scope": "Actual package cache used, not committed."
+        }
+      ],
+      "command": "orico-run --heavy w08 sh -c 'python3 -I -B patches/native/ci_compile.py build --package-cache PINNED --output MODULES; nas_build.py pack-all ORIGINAL --bundle MODULES --manifest-dir MANIFESTS --report BATCH; verify-batch; inspect-batch'",
       "tool_versions": {
-        "gcc": "13.3.0",
         "sdcc": "4.5.0 #15242",
-        "ucsim": "0.8.15"
+        "python": "3.12.3"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Eight synthetic connected scenarios and ordered trace equality on GCC O0/O2 and standard C52 Small/Large stack-auto",
-      "actual": "All four executions matched 1920 ordered events (600 reads,1244 writes,12 synthetic CODE reads,64 markers). Wrong expectation failed at first case marker E5.",
-      "result_sha256": "8a98af2a283e531bc432eddf2d6b9512acd6c8dff40d4933683512e147569f61",
+      "expected": "Fresh compiler exact seven bodies, 10 exact registered packed profiles and independent saved report reconstruction",
+      "actual": "7 compiled modules, all 10 actual original-dependent profiles, exact_batch_match true; bundle SHA256 bc676de..., canonical batch SHA256 825f079...; no firmware output.",
+      "result_sha256": "825f079275dc9e65b474d7133483df3a32f9cfdc5069a4b86e98c96cba555d4c",
       "limitations": [
-        "Same semantic source in both engines, not independent original equivalence; synthetic memory, IRQ off, no actual caller/transport or placement."
+        "Existing seven registered historical modules only, not complete standalone W1/W2 native build or current runtime qualification.",
+        "No modified firmware binary file; audit export gates unchanged."
       ],
-      "oracle": "Explicit fixture assertions and GCC O0/O2 trace comparison",
-      "engine": "GCC UBSan and standard C52 uCsim",
-      "negative_controls": [
-        "Wrong expected status value stops at case0"
-      ]
+      "oracle": "Exact compiler/source/package/module pins and original baseline/registered profile hashes, CRCs and replay",
+      "engine": "Real SDCC pinned toolchain and in-memory registered packer",
+      "negative_controls": []
     },
     {
-      "id": "W08.41-static-allocation",
+      "id": "W08.42-one-command-build",
       "source": [
         {
-          "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
-          "path": "patches/native/w2_static_allocation.py",
-          "blob": "7fd105ef842b468219ad89023f4df9a77c9b8071"
+          "commit": "cc7439a42cba5cd2f7f04cc0fcd36709aa1e4cf6",
+          "path": "patches/source_pipeline.py",
+          "blob": "1a65cb431d8e67334cfcf45c8364471edf04192b"
         },
         {
-          "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
-          "path": "patches/native/w2_connected_fixture.c",
-          "blob": "222c0bdf1a3aa040d1cd534213a6a8b2afe3cb08"
+          "commit": "cc7439a42cba5cd2f7f04cc0fcd36709aa1e4cf6",
+          "path": "patches/nas_build.py",
+          "blob": "57767e3726a7f5d8da90f7bbec2729183c128c36"
         },
         {
-          "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
-          "path": "patches/native/w2_connected_fixture.py",
-          "blob": "dec4315d77f20e973b6d7494434f60a8cc4e4522"
+          "commit": "cc7439a42cba5cd2f7f04cc0fcd36709aa1e4cf6",
+          "path": "patches/native/ci_compile.py",
+          "blob": "0e6dcc4dd6c91a81937b6187523357378cba6268"
         },
         {
-          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
-          "path": "research/boot/phase22/jm_w2_foreground24.c",
-          "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
+          "commit": "cc7439a42cba5cd2f7f04cc0fcd36709aa1e4cf6",
+          "path": "patches/native/owner_pack.py",
+          "blob": "027528719dc8731ec72596a10ad380c326548c21"
         },
         {
-          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
-          "path": "research/boot/phase22/jm_w2_status24.c",
-          "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
+          "commit": "cc7439a42cba5cd2f7f04cc0fcd36709aa1e4cf6",
+          "path": "patches/batch_build.py",
+          "blob": "f36d19eb78946ef0d1f579766db256e659a54e71"
         },
         {
-          "commit": "fdf238fb9dfb157f03be32967618db1969298927",
-          "path": "research/boot/phase22/jm_w2_status_wait24.c",
-          "blob": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
+          "commit": "cc7439a42cba5cd2f7f04cc0fcd36709aa1e4cf6",
+          "path": "release/handoffs/2026-12-04-W08.42-source-pipeline.json",
+          "blob": "b2c179a2a074a31b8bc5e7341ede2b93ea041740"
         }
       ],
-      "inputs": [],
-      "command": "orico-run --heavy w08 python3 -B patches/native/w2_static_allocation.py SOURCE_DIR TOOLROOT",
+      "inputs": [
+        {
+          "label": "owner-original-binaries_only.zip",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Exact trusted owner lab input, 2 matching SPI banks/header; used actual compilation/packing, not committed."
+        },
+        {
+          "label": "pinned-SDCC-deb",
+          "sha256": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3",
+          "availability": "verified_local",
+          "scope": "Actual package cache read and compiled modules, not committed."
+        },
+        {
+          "label": "pinned-SDCC-libraries-deb",
+          "sha256": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+          "availability": "verified_local",
+          "scope": "Actual package cache used, not committed."
+        }
+      ],
+      "command": "orico-run --heavy w08 python3 -B patches/nas_build.py build-source OWNER_BACKUP --manifest-dir VERIFIED_W05 --package-cache PINNED_SDCC --report-dir NEW_DIR",
       "tool_versions": {
         "sdcc": "4.5.0 #15242",
-        "ucsim": "0.8.15"
+        "python": "3.12.3"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Compare static allocation, execute both linked fixtures, match prior host trace",
-      "actual": "Small/Large without stack-auto link and execute eight cases each, same 1920 ordered events. Code bytes 5066/5611 vs 6015/6262. Link stack capacities 197/223 vs 223/223; allocated XRAM 0/68 vs 0/6, excluding fixture arrays.",
-      "result_sha256": "3d9878cdc95f674f507b23a9f1f623a61df6a37dd8405e27376d8c58cf273ac5",
+      "expected": "Single invocation compiles 7 exact source bodies twice each, reconstructs all 10 and saves consistent checked reports",
+      "actual": "Exit0 actual user-facing command. Same compiled bundle/summary and ten-profile hashes as first independent compiler run; saves four exact artifact files. No export.",
+      "result_sha256": "825f079275dc9e65b474d7133483df3a32f9cfdc5069a4b86e98c96cba555d4c",
       "limitations": [
-        "Whole fixture footprint; no worst-case measured stack, target memory map, reentrancy, IRQ or physical qualification. No production model selected."
+        "Full Native not built; complete G2 and physical qualification open."
       ],
-      "oracle": "Exact prior host trace SHA256 and fixture assertions",
-      "engine": "SDCC and standard C52 uCsim",
+      "oracle": "Byte identical registered results from two fresh compilations and previous actual original-dependent batch",
+      "engine": "Real compiler and offline packer, second independent invocation",
       "negative_controls": []
+    },
+    {
+      "id": "W08.42-one-command-with-standalone",
+      "source": [
+        {
+          "commit": "cc7439a42cba5cd2f7f04cc0fcd36709aa1e4cf6",
+          "path": "patches/source_pipeline.py",
+          "blob": "1a65cb431d8e67334cfcf45c8364471edf04192b"
+        },
+        {
+          "commit": "cc7439a42cba5cd2f7f04cc0fcd36709aa1e4cf6",
+          "path": "patches/nas_build.py",
+          "blob": "57767e3726a7f5d8da90f7bbec2729183c128c36"
+        },
+        {
+          "commit": "cc7439a42cba5cd2f7f04cc0fcd36709aa1e4cf6",
+          "path": "patches/native/standby_scope_review.py",
+          "blob": "11e2d714e0a8495c52b7d50681aad8a131befcc0"
+        },
+        {
+          "commit": "9642daeea67dca785d0b2577632afda9beacbe4c",
+          "path": "research/recovery/classic/no-auto-standby.json",
+          "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+        },
+        {
+          "commit": "cc7439a42cba5cd2f7f04cc0fcd36709aa1e4cf6",
+          "path": "release/handoffs/2026-12-04-W08.42-source-pipeline.json",
+          "blob": "b2c179a2a074a31b8bc5e7341ede2b93ea041740"
+        },
+        {
+          "commit": "cc7439a42cba5cd2f7f04cc0fcd36709aa1e4cf6",
+          "path": "release/handoffs/2026-12-04-W08.42-standalone.json",
+          "blob": "57e50ad3cca769823ebcd746b342cdc05fc3640f"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-original-binaries_only.zip",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Exact trusted owner lab input, 2 matching SPI banks/header; used actual compilation/packing, not committed."
+        },
+        {
+          "label": "pinned-SDCC-deb",
+          "sha256": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3",
+          "availability": "verified_local",
+          "scope": "Actual package cache read and compiled modules, not committed."
+        },
+        {
+          "label": "pinned-SDCC-libraries-deb",
+          "sha256": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+          "availability": "verified_local",
+          "scope": "Actual package cache used, not committed."
+        }
+      ],
+      "command": "orico-run --heavy w08 python3 -B patches/nas_build.py build-source OWNER_BACKUP --manifest-dir VERIFIED_W05 --package-cache PINNED_SDCC --standalone-manifest PINNED_NO_AUTO_STANDBY --report-dir NEW_DIR",
+      "tool_versions": {
+        "sdcc": "4.5.0 #15242",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Same 10 exact registered profiles plus standalone exact No Auto Standby report-only feature candidate",
+      "actual": "Exit0; compiled files and batch byte-identical across two fresh one-shot runs. Standalone review SHA256 621469... byte-identical to prior W08.38C; candidate SPI SHA256 03dc56137b38034441e782400dd397e8341d7fa7f3ac0fe050fec2119c717d39,38 changed bytes, independent exact packing structural check. No candidate file exported.",
+      "result_sha256": "88668a312647a31c33222ca7f6c03b35444e56819e78d0e3579ebbc86116ed5d",
+      "limitations": [
+        "Standalone separate experimental manifest; not an approved eleventh registry entry, hardware trial, independent original runtime verification or release."
+      ],
+      "oracle": "Exact W05 manifest Git blob and independent W08 CRC/CODE screen, expected candidate digest, prior identical actual review",
+      "engine": "Actual source builder + historical standalone packer and independent bounded checker",
+      "negative_controls": []
+    },
+    {
+      "id": "W08.42-essential-refusals",
+      "source": [
+        {
+          "commit": "cc7439a42cba5cd2f7f04cc0fcd36709aa1e4cf6",
+          "path": "patches/source_pipeline.py",
+          "blob": "1a65cb431d8e67334cfcf45c8364471edf04192b"
+        },
+        {
+          "commit": "cc7439a42cba5cd2f7f04cc0fcd36709aa1e4cf6",
+          "path": "patches/nas_build.py",
+          "blob": "57767e3726a7f5d8da90f7bbec2729183c128c36"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --light w08 python3 -B -c 'five real CLI preflight refusal scenarios'",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Existing output preserved; missing manifest/packages, changed standalone, missing original refused before fresh compile and no partial output",
+      "actual": "5/5 actual CLI error scenarios refused with nonzero code, exact expected messages, no partial directory or overwrite.",
+      "result_sha256": null,
+      "limitations": [
+        "Refusal test only, actual positive compile/pack in separate rows."
+      ],
+      "oracle": "CLI exit codes, exact failure reasons and filesystem absence/unchanged sentinel",
+      "engine": "Actual subprocess invocations on persistent W08 lab",
+      "negative_controls": [
+        "Existing output, missing W05 manifest, missing compiler packages, altered standalone manifest, missing original"
+      ]
     }
   ],
   "blockers": [
@@ -194,22 +348,22 @@
     "BLK-AUD-TASK-17-002-02-03",
     "Full G2, actual physical restore/transport, global CODE/IRQ and Native placement/ROM/ABI unqualified; private input available now."
   ],
-  "next_action": "Consume new independently reviewed settlement/ownership contracts and target ABI evidence from W01/EMU/INT/AUDIT before extending integration. No repeated identical fixture matrices. Preserve four formal blockers and no modified output/hardware. W08 isolated source inputs in assigned scratch, all tasks finished, avoid parallel resume edits.",
+  "next_action": "Prioritize actual source-level target code adoption/linkage in the builder. Ask INT for exact W01 candidate targets, ABI, ROM symbols, CODE/data and size/layout admission; W01/EMU for independent state/command closure; CLASSIC for per-feature trusted manifests. Implement only material code into real build chain; do not extend fixture size optimizations or repeat unchanged historical suites. Keep modified image export/physical release gated. All server jobs finished.",
   "details": [
     {
-      "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
-      "path": "release/handoffs/2026-12-04-W08.41-connected-and-allocation.md",
-      "blob": "028ab02158b3191c6d9cbdff6f5dd85dcfba8ad2"
+      "commit": "99a47105e46b23950b4925d74e8bf19d3a24018a",
+      "path": "release/handoffs/2026-12-04-W08.42-actual-source-builder.md",
+      "blob": "c03a6e3b7e13e6fd41a45d79ba97890db208e7bd"
     },
     {
-      "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
-      "path": "release/handoffs/2026-12-04-W08.41-connected.json",
-      "blob": "7af007556cb419dd6b18b2897b6a10f4fb20e0ef"
+      "commit": "cc7439a42cba5cd2f7f04cc0fcd36709aa1e4cf6",
+      "path": "release/handoffs/2026-12-04-W08.42-source-pipeline.json",
+      "blob": "b2c179a2a074a31b8bc5e7341ede2b93ea041740"
     },
     {
-      "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
-      "path": "release/handoffs/2026-12-04-W08.41-static-allocation.json",
-      "blob": "cb575f448b4dbe1aec6a48966f28b34ca633a81b"
+      "commit": "cc7439a42cba5cd2f7f04cc0fcd36709aa1e4cf6",
+      "path": "release/handoffs/2026-12-04-W08.42-standalone.json",
+      "blob": "57e50ad3cca769823ebcd746b342cdc05fc3640f"
     }
   ]
 }
