@@ -17,3 +17,6 @@ Native original AB85 returns to7916, D746 writes7C20=00,7C0D=0D,7C0F=0C, B93E cl
 Whole new regression and second whole-matrix repeat not run; prior complete regression at 9eea8a4. Reproduce python3 -m unittest emulator.tests.test_w2_post_ab39 -v; python3 -m emulator.tools.w2_post_ab39 /owner-local/binaries_only.zip --out /owner-local/post-ab391.json.
 
 Next 7926/5084 OR08,792B/5085 OR04,7932/5089 OR11,7939/5087 OR40,793E/5088 OR80,7945/5082 OR08; CAE6 branches based on original RAM4C77 bit5, retains explicit readback hypotheses. Original DF54 and DF55 RET stubs, later clears several RAM regions through AAEC; no unmodeled function bypass. Actual B575 foreground and 7A57 paths, real ingress and W1/W2 cooperation still open. No physical SPI/DMA/ATA/USB claim or firmware release.
+
+
+Exact native JSON report subsequently recovered and Git blob verified 32fc0b8de99f5d099c1b34e382c5351b20e0e645; stored at docs/results/E4A_W2_POST_AB39_native.json. Retrieval uncertainty resolved; second whole-matrix repeat/full new regression remain NOT RUN.
