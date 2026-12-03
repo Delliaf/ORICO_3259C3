@@ -69,3 +69,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-DIAG-STARTUP amendment
 - I08/I20: explicit verified-image header readback under AB39 hypothesis, fixed DIAG ID, prior original cache/RAM/latch writes verified. Ordered RMW, no physical reset inference; only actual clear CAE6 branch. No legacy profile changes.
+
+## E4A-W2-REPEAT-INIT amendment
+- I08/I20: second DE01/CB08/C86E uses prior actual CPU writes under explicit repeat-readback hypothesis; no initial FF reseeding or physical readiness. CB6B actual inline CODE copy.

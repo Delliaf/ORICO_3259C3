@@ -98,3 +98,6 @@ Request fde5830c54a14808ab59c26922b92271 completed exit0. 54 reset-origin native
 
 ## E4A-W2-DIAG-STARTUP
 - Native reset-origin DIAG corresponding cached SPI/header, exact 508x/CAE6/clear loops;16 cases/replays,6 reach797F,10 omitted traps. See docs/E4A_W2_DIAG_STARTUP.md.
+
+## E4A-W2-REPEAT-INIT
+- 8 native cases/replays,6 actual returns to7985,2 strict omitted repeat-readback traps. See docs/E4A_W2_REPEAT_INIT.md.

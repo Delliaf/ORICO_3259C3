@@ -1,0 +1,88 @@
+{
+  "abi": 15,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": 8,
+  "hardware_validated": false,
+  "matrix_sha256": "3455b7689822332ed5b99b0e8b1fd08916c767633466dbe78678d0150880a61b",
+  "replays": 8,
+  "rows": [
+    {
+      "access_count": 16,
+      "additional_steps": 123,
+      "busy": [
+        0,
+        0
+      ],
+      "config": 0,
+      "fault": {
+        "address": 28756,
+        "detail": "W2 startup read outside observed CPU site/value",
+        "next_pc": 51313,
+        "opcode": 224,
+        "pc": 51313,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "pc": 51313,
+      "repeat_readback": false,
+      "steps": 28052,
+      "stop": "trap",
+      "trace_sha256": "b8832fce8dcf3034c9c5194c35744a96a73f52209d63ed2a6fbf413fbd48cdb6",
+      "x7033": 0,
+      "x70f5": 0
+    },
+    {
+      "access_count": 31,
+      "additional_steps": 155,
+      "busy": [
+        0,
+        0
+      ],
+      "config": 0,
+      "fault": null,
+      "pc": 31109,
+      "repeat_readback": true,
+      "steps": 28084,
+      "stop": "breakpoint",
+      "trace_sha256": "4882f3590a4d33b188b05e87b135f5a54c8a520aefd68b20db3a7942d4d8e1ca",
+      "x7033": 0,
+      "x70f5": 0
+    },
+    {
+      "access_count": 31,
+      "additional_steps": 155,
+      "busy": [
+        1,
+        3
+      ],
+      "config": 1,
+      "fault": null,
+      "pc": 31109,
+      "repeat_readback": true,
+      "steps": 28100,
+      "stop": "breakpoint",
+      "trace_sha256": "670f20111e95565188f9a394ad88d965bd7767851125f0cc71d3a878a90361b3",
+      "x7033": 2,
+      "x70f5": 255
+    },
+    {
+      "access_count": 31,
+      "additional_steps": 155,
+      "busy": [
+        7,
+        1
+      ],
+      "config": 255,
+      "fault": null,
+      "pc": 31109,
+      "repeat_readback": true,
+      "steps": 28111,
+      "stop": "breakpoint",
+      "trace_sha256": "7f65ede7e7627103556a3b944f92be9c75e3f85efb9246ca05742b8e08857cf7",
+      "x7033": 255,
+      "x70f5": 128
+    }
+  ],
+  "scope": "native reset through second CB6B/DE01/CB08/C86E/D58E, explicit repeat readback"
+}
