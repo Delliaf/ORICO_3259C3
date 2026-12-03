@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-DIAG-LEGACY1-7T",
+  "revision": 1,
+  "task_id": "legacy-1",
+  "role": "DIAG",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W01-mptool-deep",
+  "checkpoint": "ec56e83b39f45a380a2bde72cf8c773e160951a3",
+  "source": [
+    {
+      "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+      "path": "research/boot/diag/verify_report050.py",
+      "blob": "e19b3d280f0ea8f573125f38a2eee03f87c91baf"
+    },
+    {
+      "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+      "path": "research/boot/diag/test_partial_batch.py",
+      "blob": "cc7fbbf5de905c1e0f533b0b7246077887eaf7f9"
+    },
+    {
+      "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+      "path": "research/boot/diag/policy_observations.py",
+      "blob": "7cb36f7974beff659ad2cc96768f2c705d94f90c"
+    },
+    {
+      "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+      "path": "research/boot/diag/test_policy_observations.py",
+      "blob": "42b4b55c6e6c62370934e3a1b1240062f0fd812a"
+    },
+    {
+      "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+      "path": "research/boot/diag/report_timing.py",
+      "blob": "7f26d6fe908e1e8cac973bd1844c2030ea36885f"
+    },
+    {
+      "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+      "path": "research/boot/diag/test_report_timing.py",
+      "blob": "4df5a540355ffccd514823a998e5dc755f481107"
+    },
+    {
+      "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+      "path": "research/boot/diag/orico_diagnostics.py",
+      "blob": "1416a7e34b5d63c9c87f33cf8e9c9bd79efc98fe"
+    },
+    {
+      "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+      "path": "research/boot/diag/REPORT_DIAG7R.md",
+      "blob": "2938962ba481564eb6d8607c4b1936452f37f03e"
+    },
+    {
+      "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+      "path": "research/boot/diag/REPORT_DIAG7S.md",
+      "blob": "e1b20f3fb3291b7df236e4d339ce8e28c8bfd270"
+    },
+    {
+      "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+      "path": "research/boot/diag/REPORT_DIAG7T.md",
+      "blob": "14f0ac378ec7233b40a5ff5d296280694eebe444"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/ROLES.md",
+      "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/roles.json",
+      "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/MEMORY.md",
+      "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "d99e58b20a452b5434bd2f6a54d0fc5a3beaf4d9",
+      "path": "research/boot/phase22/resume.json",
+      "blob": "6f66c5e702397de5030348ba5ea4ba7eb8736b95"
+    },
+    {
+      "commit": "5eaa6fe97bb5aaeec0c92d71b713fa6ccca67a26",
+      "path": "emulator/docs/E4A_W2_UART_HISTORY.md",
+      "blob": "183bac39492a30f4eefa6a9f1d631a310d5fef3e"
+    },
+    {
+      "commit": "e505d86ba85b197606e73c9a4ef68ad0a4d35a93",
+      "path": "tools/ghidra-jms56x/resume.json",
+      "blob": "48b39cb82f2ae221b890a8b1e6bf41c889d57961"
+    },
+    {
+      "commit": "48133f332f21bd3b3776f57f64cf812733a2750d",
+      "path": "research/recovery/classic/EXP02-R2-HANDOFF.md",
+      "blob": "4a9a97d813de0d4552913883dc4b2ad9220dd708"
+    },
+    {
+      "commit": "48133f332f21bd3b3776f57f64cf812733a2750d",
+      "path": "research/recovery/classic/EXP02-PARKING-HANDOFF.md",
+      "blob": "913cb4e07762a43226b86bd27c232951279c605e"
+    },
+    {
+      "commit": "48133f332f21bd3b3776f57f64cf812733a2750d",
+      "path": "research/recovery/classic/CLASSIC-READINESS.md",
+      "blob": "e504a9739586789eef0b1319903425bc2c82b3b3"
+    },
+    {
+      "commit": "96537efa32236f4ca19a26aa77b659a65e9a9f90",
+      "path": "research/boot/phase2/REPORT_PHASE2_RU.md",
+      "blob": "c3d530776b6c6de3160adf4ace5ca69572f39221"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "5f082242397de9b2a932aa6ec6f6c6e67a196268",
+      "path": "research/boot/phase22/resume.json",
+      "blob": "09a1d18dcd99a755fa33f9fd735d2d35dd7a8cc8"
+    },
+    {
+      "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+      "path": "research/recovery/classic/resume.json",
+      "blob": "e9d7c5b9533847eb05d8161bea21e5de865f6120"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/resume.json",
+      "blob": "c01407c80f83982f32691e2dd8080f098e23589a"
+    },
+    {
+      "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+      "path": "tools/ghidra-jms56x/resume.json",
+      "blob": "669650da2ba1a2a1760090023ca32122031d8bd4"
+    },
+    {
+      "commit": "201d08d58867b6ef3420ace7279cce21aa3d8eb2",
+      "path": "research/recovery/classic/EXP02-R2-HANDOFF.md",
+      "blob": "4a9a97d813de0d4552913883dc4b2ad9220dd708"
+    },
+    {
+      "commit": "201d08d58867b6ef3420ace7279cce21aa3d8eb2",
+      "path": "research/recovery/classic/EXP02-PARKING-HANDOFF.md",
+      "blob": "913cb4e07762a43226b86bd27c232951279c605e"
+    },
+    {
+      "commit": "6d6e192e7609645414c230b0c514aaff434a1fc5",
+      "path": "research/recovery/classic/ALWAYS-ON-RELOAD-HANDOFF.md",
+      "blob": "bb962b302b12bef41fd81e665f6dded6d35ec3ca"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [
+    "DIAG.7r@1",
+    "DIAG.7s@1",
+    "DIAG.7t@1"
+  ],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "DIAG7RST-regression",
+      "source": [
+        {
+          "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+          "path": "research/boot/diag/verify_report050.py",
+          "blob": "e19b3d280f0ea8f573125f38a2eee03f87c91baf"
+        },
+        {
+          "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+          "path": "research/boot/diag/test_partial_batch.py",
+          "blob": "cc7fbbf5de905c1e0f533b0b7246077887eaf7f9"
+        },
+        {
+          "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+          "path": "research/boot/diag/policy_observations.py",
+          "blob": "7cb36f7974beff659ad2cc96768f2c705d94f90c"
+        },
+        {
+          "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+          "path": "research/boot/diag/test_policy_observations.py",
+          "blob": "42b4b55c6e6c62370934e3a1b1240062f0fd812a"
+        },
+        {
+          "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+          "path": "research/boot/diag/report_timing.py",
+          "blob": "7f26d6fe908e1e8cac973bd1844c2030ea36885f"
+        },
+        {
+          "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+          "path": "research/boot/diag/test_report_timing.py",
+          "blob": "4df5a540355ffccd514823a998e5dc755f481107"
+        },
+        {
+          "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+          "path": "research/boot/diag/orico_diagnostics.py",
+          "blob": "1416a7e34b5d63c9c87f33cf8e9c9bd79efc98fe"
+        },
+        {
+          "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+          "path": "research/boot/diag/REPORT_DIAG7R.md",
+          "blob": "2938962ba481564eb6d8607c4b1936452f37f03e"
+        },
+        {
+          "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+          "path": "research/boot/diag/REPORT_DIAG7S.md",
+          "blob": "e1b20f3fb3291b7df236e4d339ce8e28c8bfd270"
+        },
+        {
+          "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+          "path": "research/boot/diag/REPORT_DIAG7T.md",
+          "blob": "14f0ac378ec7233b40a5ff5d296280694eebe444"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy diag sh -c 'cd research/boot/diag && python3 -B -m unittest discover -q -s . -p \"test_*.py\"'",
+      "tool_versions": {
+        "python": "3.12.3",
+        "platform": "Ubuntu24.04"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "12 new test groups; preserve earlier regression",
+      "actual": "75 collected,72 PASS,3 SKIP in preceding session; 184 stop scenarios, policy comparisons, timing bounds",
+      "result_sha256": null,
+      "limitations": [
+        "Scoped stopped additional standard stage only; no actual stopped report supplied. New modules tested on synthetic fixtures, actual050 timing separately extracted in preceding session.",
+        "No physical state, runtime, NVRAM, same-device or driver/firmware attribution established. GUI and private UART tests skipped. No new hardware operation, settings, firmware or private transfer."
+      ],
+      "oracle": "Synthetic report contract and explicit fixtures",
+      "engine": "CPython unittest persistent lab",
+      "negative_controls": [
+        "missing and contradictory observations",
+        "wrong terminal/consent/address",
+        "invalid nested timing",
+        "redaction"
+      ]
+    }
+  ],
+  "limitations": [
+    "Scoped stopped additional standard stage only; no actual stopped report supplied. New modules tested on synthetic fixtures, actual050 timing separately extracted in preceding session.",
+    "No physical state, runtime, NVRAM, same-device or driver/firmware attribution established. GUI and private UART tests skipped. No new hardware operation, settings, firmware or private transfer."
+  ],
+  "negative_results": [
+    "Actual interrupted report absent; no physical attribution or write."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "W01",
+    "EMU",
+    "GHIDRA",
+    "CLASSIC",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+    "path": "research/boot/diag/HANDOFF.md",
+    "blob": "153c7310acc5fdfac242165a26f56e8b108deb33"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
