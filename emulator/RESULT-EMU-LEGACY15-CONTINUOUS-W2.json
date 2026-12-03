@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-EMU-LEGACY15-CONTINUOUS-W2",
+  "revision": 1,
+  "task_id": "legacy-issue-15/E4A-continuous (LEAD task ID pending)",
+  "role": "EMU",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/emulator",
+  "checkpoint": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+  "source": [
+    {
+      "commit": "3a21a26d00c5898c92f766d046b96aff72c28f19",
+      "path": "emulator/tools/w2_continuous.py",
+      "blob": "7d0f0ede2a27749c35acc951fe549431e7db8e07"
+    },
+    {
+      "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+      "path": "emulator/tools/w2_continuous_loop.py",
+      "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+    },
+    {
+      "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+      "path": "emulator/docs/results/E4A_W2_CONTINUOUS.json",
+      "blob": "4759c4183740388c0e8f033818642d02a7c357ae"
+    },
+    {
+      "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+      "path": "emulator/docs/E4A_W2_CONTINUOUS.md",
+      "blob": "92e0503ccf05822dcd5baeb716940450fedf97ca"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/tools/w2_caller_reference.py",
+      "blob": "67e755a366447e5ccc52de11b3c14f079a0865ca"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/tools/w2_b575_return.py",
+      "blob": "3b1cdfff2aa5801d8131b8d0a3ac04719708de03"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/tools/w2_boot_uart.py",
+      "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/runner.py",
+      "blob": "6ce12614a48dcdd834648cd7a85fb5c94f32f377"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/hardware/bus.py",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/docs/results/E4A_W2_CALLER_REFERENCE.json",
+      "blob": "d4150ec53bc2ebe8f1a6c7a61fd981961562d3e6"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/tests/test_w2_b575_return.py",
+      "blob": "4e29c8ab520910f5794865e48016f5c2056d47b3"
+    },
+    {
+      "commit": "0a47f898e03498d7b9441f8b1624534893aa1191",
+      "path": "emulator/tools/w2_loop_reference.py",
+      "blob": "c5104a319402e0f587f5091c281e55e424a85348"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner backup ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+    },
+    {
+      "label": "Owner original raw pair",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "source": [
+        {
+          "commit": "3a21a26d00c5898c92f766d046b96aff72c28f19",
+          "path": "emulator/tools/w2_continuous.py",
+          "blob": "7d0f0ede2a27749c35acc951fe549431e7db8e07"
+        },
+        {
+          "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+          "path": "emulator/tools/w2_continuous_loop.py",
+          "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+        },
+        {
+          "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+          "path": "emulator/docs/results/E4A_W2_CONTINUOUS.json",
+          "blob": "4759c4183740388c0e8f033818642d02a7c357ae"
+        },
+        {
+          "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+          "path": "emulator/docs/E4A_W2_CONTINUOUS.md",
+          "blob": "92e0503ccf05822dcd5baeb716940450fedf97ca"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+        },
+        {
+          "label": "Owner original raw pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Continuous original execution under explicit modeled startup observations and instruction-tick UART delivery; no physical timer/IRQ/USB/ATA/DMA, physical ownership or hardware qualification.",
+        "No additional read observations after first callback, bounded historical site set and modeled readback of actual prior writes. No universal register semantics or independent oracle; structural snapshot replay, not authentication.",
+        "Retained actual startup reaches C6AC/7F5D repeated foreground waiting, unlike historical synthetic-entry BECE/CDD5 path. Causal difference unresolved. No operational transport or release qualification; four formal blockers unchanged.",
+        "Full unchanged CPU regression and W01 Phase24B/C cross-engine comparison not repeated/run in this session."
+      ],
+      "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+      "id": "EMU-original-continuous-first-callback",
+      "command": "orico-run --heavy emulator python3 -B -m emulator.tools.w2_continuous <verified-private-zip> --out <new-private-report>; repeat and cmp",
+      "expected": "Continuous actual reset to first callback or explicit missing observation, no caller CPU reseeding, exact terminal replay and two identical standalone reports",
+      "actual": "14 cases and14 replays twice, exit0 twice, cmp PASS;10 callback arrivals and4 expected missing traps per matrix; pending UART epoch retained across actual B575 return. Both views agree.",
+      "result_sha256": "dca94634b164c98f003807a154050bee24861c252d097b8b44744e88fd4a4ccc",
+      "oracle": "Prior qualified startup and caller contracts; exact native callback frame and modeled observation assertions",
+      "negative_controls": [
+        "Missing same-byte readback",
+        "Missing explicit 0002 observation"
+      ]
+    },
+    {
+      "source": [
+        {
+          "commit": "3a21a26d00c5898c92f766d046b96aff72c28f19",
+          "path": "emulator/tools/w2_continuous.py",
+          "blob": "7d0f0ede2a27749c35acc951fe549431e7db8e07"
+        },
+        {
+          "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+          "path": "emulator/tools/w2_continuous_loop.py",
+          "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+        },
+        {
+          "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+          "path": "emulator/docs/results/E4A_W2_CONTINUOUS.json",
+          "blob": "4759c4183740388c0e8f033818642d02a7c357ae"
+        },
+        {
+          "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+          "path": "emulator/docs/E4A_W2_CONTINUOUS.md",
+          "blob": "92e0503ccf05822dcd5baeb716940450fedf97ca"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+        },
+        {
+          "label": "Owner original raw pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Continuous original execution under explicit modeled startup observations and instruction-tick UART delivery; no physical timer/IRQ/USB/ATA/DMA, physical ownership or hardware qualification.",
+        "No additional read observations after first callback, bounded historical site set and modeled readback of actual prior writes. No universal register semantics or independent oracle; structural snapshot replay, not authentication.",
+        "Retained actual startup reaches C6AC/7F5D repeated foreground waiting, unlike historical synthetic-entry BECE/CDD5 path. Causal difference unresolved. No operational transport or release qualification; four formal blockers unchanged.",
+        "Full unchanged CPU regression and W01 Phase24B/C cross-engine comparison not repeated/run in this session."
+      ],
+      "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+      "id": "EMU-original-continuous-foreground-64",
+      "command": "orico-run --heavy emulator python3 -B -m emulator.tools.w2_continuous_loop <verified-private-zip> --out <new-private-report>; repeat and cmp",
+      "expected": "8 complete64-turn sessions,4 omitted-read controls, exact stack frames, terminal replay and structural malformed snapshot rejection; two identical standalone reports",
+      "actual": "12 cases and12 replays twice, exit0 twice, cmp PASS;512 turns and1024 complete callback returns per matrix,4 expected omission traps,36 malformed snapshot rejections. No additional read observations after first callback. Final root pair C6AC/7F5D.",
+      "result_sha256": "049bec7523d8658f211b06d68974cb4642590d7248c7035939053c7b6aca673f",
+      "oracle": "Bounded historical Phase16 site set, inherited original startup modeled values and actual callback stack/return assertions",
+      "negative_controls": [
+        "Selected omitted read traps after one callback returns",
+        "Malformed loop site count, inactive loop marker, altered 0002 byte rejected atomically",
+        "No assumed automatic readiness"
+      ]
+    },
+    {
+      "source": [
+        {
+          "commit": "3a21a26d00c5898c92f766d046b96aff72c28f19",
+          "path": "emulator/tools/w2_continuous.py",
+          "blob": "7d0f0ede2a27749c35acc951fe549431e7db8e07"
+        },
+        {
+          "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+          "path": "emulator/tools/w2_continuous_loop.py",
+          "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+        },
+        {
+          "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+          "path": "emulator/docs/results/E4A_W2_CONTINUOUS.json",
+          "blob": "4759c4183740388c0e8f033818642d02a7c357ae"
+        },
+        {
+          "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+          "path": "emulator/docs/E4A_W2_CONTINUOUS.md",
+          "blob": "92e0503ccf05822dcd5baeb716940450fedf97ca"
+        }
+      ],
+      "inputs": [],
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Continuous original execution under explicit modeled startup observations and instruction-tick UART delivery; no physical timer/IRQ/USB/ATA/DMA, physical ownership or hardware qualification.",
+        "No additional read observations after first callback, bounded historical site set and modeled readback of actual prior writes. No universal register semantics or independent oracle; structural snapshot replay, not authentication.",
+        "Retained actual startup reaches C6AC/7F5D repeated foreground waiting, unlike historical synthetic-entry BECE/CDD5 path. Causal difference unresolved. No operational transport or release qualification; four formal blockers unchanged.",
+        "Full unchanged CPU regression and W01 Phase24B/C cross-engine comparison not repeated/run in this session."
+      ],
+      "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+      "id": "EMU-continuous-targeted-source-regression",
+      "command": "orico-run emulator python3 -B -m unittest -v emulator.tests.test_w2_b575_return emulator.tests.test_w2_caller_native emulator.tests.test_w2_publication emulator.tests.test_w2_contexts emulator.tests.test_w2_boot_uart",
+      "expected": "13 affected prior test groups pass",
+      "actual": "13/13 PASS in 1.577s, exit0.",
+      "result_sha256": null,
+      "oracle": "Existing source-only native and contract assertions",
+      "negative_controls": [
+        "Scope and profile-identity checks",
+        "Wrong site/value/direction and snapshot/differential rejection"
+      ]
+    }
+  ],
+  "limitations": [
+    "Continuous original execution under explicit modeled startup observations and instruction-tick UART delivery; no physical timer/IRQ/USB/ATA/DMA, physical ownership or hardware qualification.",
+    "No additional read observations after first callback, bounded historical site set and modeled readback of actual prior writes. No universal register semantics or independent oracle; structural snapshot replay, not authentication.",
+    "Retained actual startup reaches C6AC/7F5D repeated foreground waiting, unlike historical synthetic-entry BECE/CDD5 path. Causal difference unresolved. No operational transport or release qualification; four formal blockers unchanged.",
+    "Full unchanged CPU regression and W01 Phase24B/C cross-engine comparison not repeated/run in this session."
+  ],
+  "negative_results": [
+    "Exploratory first foreground run trapped at 863B/4FF8 due to earlier profile read-only selector; corrected only two documented foreground producer sites after transition. 64-turn zero-input exploration verified no supplemental zero seeds needed; removed them from final adapter.",
+    "Missing same-byte readback",
+    "Missing explicit 0002 observation",
+    "Selected omitted read traps after one callback returns",
+    "Malformed loop site count, inactive loop marker, altered 0002 byte rejected atomically",
+    "No assumed automatic readiness",
+    "Scope and profile-identity checks",
+    "Wrong site/value/direction and snapshot/differential rejection"
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "CLASSIC",
+    "DIAG",
+    "W01",
+    "GHIDRA"
+  ],
+  "handoff": {
+    "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+    "path": "emulator/HANDOFF.md",
+    "blob": "3d7b12f654a15f9b13d0a244976344d829becd3b"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
