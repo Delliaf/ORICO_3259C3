@@ -169,3 +169,7 @@ REPORT_24H.md, jm_w2_status_wait24.c + test/result. 512 same-CPU sessions A58D -
 ## Phase24I
 
 REPORT_24I.md; jm_w2_queue_admission24.c + test/result. Actual original551C normal valid admission reuses exact ingress24; idle/deferred C7B7 gates, record and associated slot state, cursor wrap and nonidentity logical mapping.616 exact comparisons (576 admissions/40 gates),296056 steps, two exact backup runs, ring mask mutant rejected. Excluded guards/alternate branches stop bounded model. Actual SDCC4.5 small compile PASS,7313 textual REL bytes. No linked run/physical/ownership/async/USB/IRQ proof or firmware. Next connected status-to-idle and target composition. DIAG changes preserved.
+
+## Phase24J
+
+REPORT_24J.md; w2_status_to_admission24_test.py/.json. 64 connected differential sessions (32 direct/32 queued), actual A58D->B974 wait/ready->551C idle->C7B7->551C->7710, explicit next event and mapping fixture. 448 turns,85696 steps,3712 new reads/3424 writes. Previous status header retained; normal next ingress clears error/length, distinct logical/mapped context and ring wrap verified. Both exact backups match, prior negative retained. No actual producer/ack/USB/IRQ/ownership proof or firmware. Next joint source-only target composition, then remaining original data paths. Formal gates unchanged.
