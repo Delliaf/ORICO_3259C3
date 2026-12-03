@@ -1,0 +1,385 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-DIAG-LEGACY1-8D",
+  "revision": 1,
+  "task_id": "legacy-1",
+  "role": "DIAG",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W01-mptool-deep",
+  "checkpoint": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+  "source": [
+    {
+      "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+      "path": "research/boot/diag/rc16_metadata_witness.py",
+      "blob": "c0ccb5ed5813fb0e026e5bcdaef2fc3a163cbd7d"
+    },
+    {
+      "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+      "path": "research/boot/diag/REPORT_DIAG8C.md",
+      "blob": "0ea6882e45868ec5ee3d6c03dc47521d0f4fb5e0"
+    },
+    {
+      "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+      "path": "research/boot/diag/smart_media_compare.py",
+      "blob": "d9dc0af4bd75d95fd8fed74d4a4634e637e66720"
+    },
+    {
+      "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+      "path": "research/boot/diag/test_smart_media_compare.py",
+      "blob": "e7c98fdecfeefa696170a461990c4d368bc93880"
+    },
+    {
+      "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+      "path": "research/boot/diag/orico_diagnostics.py",
+      "blob": "14a3fbd50cacd6bd08bf0cc62f94ad504aa91291"
+    },
+    {
+      "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+      "path": "research/boot/diag/REPORT_DIAG8D.md",
+      "blob": "52c34a7c4ae76fb9bf10279dc79a3e6436a99689"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/ROLES.md",
+      "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/roles.json",
+      "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/MEMORY.md",
+      "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "d99e58b20a452b5434bd2f6a54d0fc5a3beaf4d9",
+      "path": "research/boot/phase22/resume.json",
+      "blob": "6f66c5e702397de5030348ba5ea4ba7eb8736b95"
+    },
+    {
+      "commit": "5eaa6fe97bb5aaeec0c92d71b713fa6ccca67a26",
+      "path": "emulator/docs/E4A_W2_UART_HISTORY.md",
+      "blob": "183bac39492a30f4eefa6a9f1d631a310d5fef3e"
+    },
+    {
+      "commit": "e505d86ba85b197606e73c9a4ef68ad0a4d35a93",
+      "path": "tools/ghidra-jms56x/resume.json",
+      "blob": "48b39cb82f2ae221b890a8b1e6bf41c889d57961"
+    },
+    {
+      "commit": "48133f332f21bd3b3776f57f64cf812733a2750d",
+      "path": "research/recovery/classic/EXP02-R2-HANDOFF.md",
+      "blob": "4a9a97d813de0d4552913883dc4b2ad9220dd708"
+    },
+    {
+      "commit": "48133f332f21bd3b3776f57f64cf812733a2750d",
+      "path": "research/recovery/classic/EXP02-PARKING-HANDOFF.md",
+      "blob": "913cb4e07762a43226b86bd27c232951279c605e"
+    },
+    {
+      "commit": "48133f332f21bd3b3776f57f64cf812733a2750d",
+      "path": "research/recovery/classic/CLASSIC-READINESS.md",
+      "blob": "e504a9739586789eef0b1319903425bc2c82b3b3"
+    },
+    {
+      "commit": "96537efa32236f4ca19a26aa77b659a65e9a9f90",
+      "path": "research/boot/phase2/REPORT_PHASE2_RU.md",
+      "blob": "c3d530776b6c6de3160adf4ace5ca69572f39221"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "5f082242397de9b2a932aa6ec6f6c6e67a196268",
+      "path": "research/boot/phase22/resume.json",
+      "blob": "09a1d18dcd99a755fa33f9fd735d2d35dd7a8cc8"
+    },
+    {
+      "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+      "path": "research/recovery/classic/resume.json",
+      "blob": "e9d7c5b9533847eb05d8161bea21e5de865f6120"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/resume.json",
+      "blob": "c01407c80f83982f32691e2dd8080f098e23589a"
+    },
+    {
+      "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+      "path": "tools/ghidra-jms56x/resume.json",
+      "blob": "669650da2ba1a2a1760090023ca32122031d8bd4"
+    },
+    {
+      "commit": "201d08d58867b6ef3420ace7279cce21aa3d8eb2",
+      "path": "research/recovery/classic/EXP02-R2-HANDOFF.md",
+      "blob": "4a9a97d813de0d4552913883dc4b2ad9220dd708"
+    },
+    {
+      "commit": "201d08d58867b6ef3420ace7279cce21aa3d8eb2",
+      "path": "research/recovery/classic/EXP02-PARKING-HANDOFF.md",
+      "blob": "913cb4e07762a43226b86bd27c232951279c605e"
+    },
+    {
+      "commit": "6d6e192e7609645414c230b0c514aaff434a1fc5",
+      "path": "research/recovery/classic/ALWAYS-ON-RELOAD-HANDOFF.md",
+      "blob": "bb962b302b12bef41fd81e665f6dded6d35ec3ca"
+    },
+    {
+      "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+      "path": "research/boot/phase22/REPORT_24B.md",
+      "blob": "71f21c2b5795d7929ee848d5b0ca06239e17db61"
+    },
+    {
+      "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+      "path": "research/boot/phase22/REPORT_24C.md",
+      "blob": "6c83f550b42c9f956c09a852dc773a47bf21bafd"
+    },
+    {
+      "commit": "5707a98b04b0c164772608b5ffd4f4a811885ac4",
+      "path": "research/boot/phase22/jm_w2_identify23.c",
+      "blob": "f2b9970639f88902e7501e6bff5a0e206c6a7b9c"
+    },
+    {
+      "commit": "eb3da36ae5721facad1d2d8fd3f5b7b42272ef7a",
+      "path": "research/boot/phase22/jm_w2_capacity23.c",
+      "blob": "dd35ec482bf4467fe22a4b894bf1225a2e526b25"
+    },
+    {
+      "commit": "eb3da36ae5721facad1d2d8fd3f5b7b42272ef7a",
+      "path": "research/boot/phase22/w2_capacity23_test.py",
+      "blob": "867e58144d274ad92b9a285ef81814995bfed481"
+    },
+    {
+      "commit": "eb3da36ae5721facad1d2d8fd3f5b7b42272ef7a",
+      "path": "research/boot/phase22/w2_capacity23.json",
+      "blob": "bc14b0f0cd46b98953cc5bb5e13618b1db22f4a1"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner-local 030 report",
+      "sha256": "3765be4e64e6f0d3bf10cdc9424e6617bccf7dbc29dc2b221c3e57ec65148c72",
+      "availability": "verified_local",
+      "scope": "Decoded selected RC16 field and arithmetic extraction, not transferred"
+    },
+    {
+      "label": "Owner-local 031 report",
+      "sha256": "af3b64d82abdb5efb972197e8b34c54c2260471544ac8b9bb7c316dd1179fdf1",
+      "availability": "verified_local",
+      "scope": "Rehashed actual report, decoded selected RC16 metadata extracted locally"
+    },
+    {
+      "label": "Owner-local 050 report",
+      "sha256": "70361798da27754015e29ef161779f5937d7cc69a5375d283be7cbaa8ac0352f",
+      "availability": "verified_local",
+      "scope": "Rehashed actual report, decoded selected RC16 metadata extracted locally"
+    },
+    {
+      "label": "Owner-local identical stock physical backup copies",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Both exact stock physical backups, local selected RC16 static witness"
+    }
+  ],
+  "claims": [
+    "DIAG.8c@1",
+    "DIAG.8d@1"
+  ],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "DIAG8C-stock-rc16",
+      "source": [
+        {
+          "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+          "path": "research/boot/diag/rc16_metadata_witness.py",
+          "blob": "c0ccb5ed5813fb0e026e5bcdaef2fc3a163cbd7d"
+        },
+        {
+          "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+          "path": "research/boot/diag/REPORT_DIAG8C.md",
+          "blob": "0ea6882e45868ec5ee3d6c03dc47521d0f4fb5e0"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local identical stock physical backup copies",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Both exact stock physical backups, local selected RC16 static witness"
+        }
+      ],
+      "command": "python -B rc16_metadata_witness.py <owner-local baseline> (both backup copies); cmp; in-memory modified baseline rejection",
+      "tool_versions": {
+        "python": "local CPython"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "4 pinned span checks per image; selected zero initialization and explicit field stores",
+      "actual": "Both stock images identical selected witness summary; modified baseline refused",
+      "result_sha256": "f507e1ff8baf5ab19de8bf83c3ab738f3ab4eeff6d11a8ac7435ceb246bc9b2f",
+      "limitations": [
+        "Selected original RC16 static spans and call-side assumptions only; earlier W01 execution evidence consumed not repeated. No full command or asynchronous helper proof, raw capacity bytes unavailable in actual captures."
+      ],
+      "oracle": "Exact original spans and reviewed local response-layout contract, W01 prior bounded evidence",
+      "engine": "CPython static witness",
+      "negative_controls": [
+        "changed baseline rejected before inspection"
+      ]
+    },
+    {
+      "id": "DIAG8C-actual-rc16",
+      "source": [
+        {
+          "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+          "path": "research/boot/diag/REPORT_DIAG8C.md",
+          "blob": "0ea6882e45868ec5ee3d6c03dc47521d0f4fb5e0"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local 030 report",
+          "sha256": "3765be4e64e6f0d3bf10cdc9424e6617bccf7dbc29dc2b221c3e57ec65148c72",
+          "availability": "verified_local",
+          "scope": "Decoded selected RC16 field and arithmetic extraction, not transferred"
+        },
+        {
+          "label": "Owner-local 031 report",
+          "sha256": "af3b64d82abdb5efb972197e8b34c54c2260471544ac8b9bb7c316dd1179fdf1",
+          "availability": "verified_local",
+          "scope": "Rehashed actual report, decoded selected RC16 metadata extracted locally"
+        },
+        {
+          "label": "Owner-local 050 report",
+          "sha256": "70361798da27754015e29ef161779f5937d7cc69a5375d283be7cbaa8ac0352f",
+          "availability": "verified_local",
+          "scope": "Rehashed actual report, decoded selected RC16 metadata extracted locally"
+        }
+      ],
+      "command": "Owner-local independent Python extraction of GOOD RC16 decoded fields/length/capacity arithmetic from rehashed 030/031/050",
+      "tool_versions": {
+        "python": "local CPython"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Three selected RC16 metadata values match stock conditional witness in each",
+      "actual": "3/3 fields in each of 3 actual reports; capacity product4000787030016",
+      "result_sha256": null,
+      "limitations": [
+        "Selected original RC16 static spans and call-side assumptions only; earlier W01 execution evidence consumed not repeated. No full command or asynchronous helper proof, raw capacity bytes unavailable in actual captures."
+      ],
+      "oracle": "Reported decoded fields and arithmetic, not raw response",
+      "engine": "CPython local extraction",
+      "negative_controls": []
+    },
+    {
+      "id": "DIAG8D-regression",
+      "source": [
+        {
+          "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+          "path": "research/boot/diag/smart_media_compare.py",
+          "blob": "d9dc0af4bd75d95fd8fed74d4a4634e637e66720"
+        },
+        {
+          "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+          "path": "research/boot/diag/test_smart_media_compare.py",
+          "blob": "e7c98fdecfeefa696170a461990c4d368bc93880"
+        },
+        {
+          "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+          "path": "research/boot/diag/orico_diagnostics.py",
+          "blob": "14a3fbd50cacd6bd08bf0cc62f94ad504aa91291"
+        },
+        {
+          "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+          "path": "research/boot/diag/REPORT_DIAG8D.md",
+          "blob": "52c34a7c4ae76fb9bf10279dc79a3e6436a99689"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy diag sh -c 'cd research/boot/diag && python3 -B -m unittest -v test_smart_media_compare && python3 -B -m unittest discover -q -s . -p \"test_*.py\"'",
+      "tool_versions": {
+        "python": "3.12.3",
+        "platform": "Ubuntu24.04"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Five new groups and all available regression pass",
+      "actual": "5/5 targeted;98 collected/95 PASS/3 SKIP",
+      "result_sha256": null,
+      "limitations": [
+        "New SMART/USB Bench comparison tested on synthetic fixtures; actual SMART JSON for isolated HDD absent. Reported geometry and rotation are not physical ownership, actual sector size, capability or disk damage proof.",
+        "No hardware commands, setting writes, firmware changes, private transfer or formal gate closure. GUI and two private UART tests skipped."
+      ],
+      "oracle": "Selected reported geometry/rotation and synthetic consistency expectations",
+      "engine": "CPython unittest persistent lab",
+      "negative_controls": [
+        "SMART invocation error",
+        "missing/unknown fields",
+        "invalid geometry product",
+        "unstable historical candidate",
+        "bad USB profile",
+        "redaction"
+      ]
+    }
+  ],
+  "limitations": [
+    "Selected original RC16 static spans and call-side assumptions only; earlier W01 execution evidence consumed not repeated. No full command or asynchronous helper proof, raw capacity bytes unavailable in actual captures.",
+    "New SMART/USB Bench comparison tested on synthetic fixtures; actual SMART JSON for isolated HDD absent. Reported geometry and rotation are not physical ownership, actual sector size, capability or disk damage proof.",
+    "No hardware commands, setting writes, firmware changes, private transfer or formal gate closure. GUI and two private UART tests skipped."
+  ],
+  "negative_results": [
+    "Actual native geometry/SMART absent; comparison synthetic only.",
+    "No full RC16 asynchronous/transport or actual runtime path proof.",
+    "No disk damage, physical provisioning or setting effect conclusion."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "W01",
+    "EMU",
+    "GHIDRA",
+    "CLASSIC",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+    "path": "research/boot/diag/HANDOFF.md",
+    "blob": "57d0de1ace2f5ac7962629279f9d5ab815800212"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
