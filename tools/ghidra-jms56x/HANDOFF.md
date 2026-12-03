@@ -117,3 +117,6 @@ See [W1_CALLBACK_GUARDS.md](W1_CALLBACK_GUARDS.md). 21696 bounded original local
 
 ## 2026-12-03 — W1 linked-dispatch actual byte stack, local-only
 See [W1_SCHEDULER_FRAME.md](W1_SCHEDULER_FRAME.md). DIAG f66b487 scheduler evidence expanded to 110592 local original-opcode contexts, all 256 SP/four PSW banks, explicit wrapping IRAM/XDATA. 72864 jump boundaries/37728 unseeded-read stops,576 changed synthetic return frames under stack overlap; stops not passes, no real reachability. Node-link reads IE05, target reads IE85; original sets IE rather than preserving it. Two exact reports. No ATL/new workflow/private CI input. Next bounded nested direct-call frame analysis and remaining computed dispatch.
+
+## 2026-12-03 — W1 nested direct-call frame contracts
+See [W1_NESTED_FRAMES.md](W1_NESTED_FRAMES.md). 739 classified direct CALL targets, two tiers: strict266 accepted incl3 nested; isolated-XDATA508 incl28 nested (overlapping tiers), max additional stack4/depth2. 231 isolated-tier refused; all-path explicit CFG only, fixed intact upper-IRAM frame, no physical bus/IRQ or register ABI proof. 9 synthetic checks and two identical original local reports. No ATL/new workflow/private CI input. Next actual nested replay, computed dispatch and latest DIAG ring producers.
