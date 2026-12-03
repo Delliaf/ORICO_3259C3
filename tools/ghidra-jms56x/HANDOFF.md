@@ -209,3 +209,7 @@ Source checkpoint ab5938440a9a500949cce4e72b6360540f85beb1. Persistent server ch
 ## Conditional review — partial execution and runner blocker
 
 New source 3a4cb95507bfe92bc168540d4ddab0f0ef9f3cab and report e8839118a6595af4b2945ea18b6a462a5e554730, CONDITIONAL_REVIEW_PARTIAL.md. Actual private W1 outputs retained: one region/16 memberships/11 inline records, twelve exact ordinary refusals across both banks. W2 and final aggregate incomplete; no new semantic or executable C qualification. Repeated runner timeouts including light true; read-only SFTP responsive. INFRA diagnosis requested. Resume at 27003581d4c877a368c7115ae77974256915aa45; reconcile local untracked source safely, no lock bypass or system changes. Four formal AUDIT blockers unchanged.
+
+## Completed conditional review and eight new W2 C regions
+
+Technical checkpoint e231c469ec32aadf8199c85e81332bea4f9389a7. COMMAND_REGION_EXPANSION.md and command-region-expansion-results.json. Runner recovered; actual all13 historical conditional reviews complete, all32 refusal identities exact. New actual Ghidra8/8 C exports (430 unique,36240 bytes); one new conditional97 and three partial41 additional unique. All12 selected starts represented, unknown edges remain explicit. Total1198 ordinary regions,28954 ordinary unique,31366 ordinary+conditional,31407 including partial. No semantic/physical/release promotion; formal blockers unchanged. Prior runner blocker resolved. Continue new region coverage, not optional tool refinements.

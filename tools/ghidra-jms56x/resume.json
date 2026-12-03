@@ -9,8 +9,8 @@
     20,
     17
   ],
-  "verified_checkpoint": "ab5938440a9a500949cce4e72b6360540f85beb1",
-  "observed_head": "fb1ec9ad142bb9d96262727752614f6912c25be9",
+  "verified_checkpoint": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+  "observed_head": "e231c469ec32aadf8199c85e81332bea4f9389a7",
   "owned_paths": [
     "tools/ghidra-jms56x/"
   ],
@@ -82,7 +82,7 @@
   ],
   "goal": "Deterministic exact W1/W2 import and context-sensitive Ghidra decompilation/ABI/CODE-data provenance, opaque unknowns and independent cross-tool validation.",
   "understanding": "JMS561U owner-reported physical identity; logical W1b0/b1 and identical W2 views are not proven physical map. Separate archival machine lift, Ghidra P-code, native CPU and hardware evidence. ADR-0003 accepted; LEAD owns operations, INFRA CI/ATL, INT canonical knowledge, AUDIT independent reviews.",
-  "current_state": "New conditional_review.py staged; actual W1b0 and W1b1 review files retained, 1 region/16 memberships/11 inline records, 12 exact ordinary refusals. W2 and final aggregate NOT RUN to completion; runner timeouts including light true. Source published, server checkout not resynchronized due runner timeout. Owner priority is new region coverage; actual saved W2 plan comparison: 15 classified starts, 12 outside ordinary coverage (4 bounded model candidates, 5 observed callback entries, 3 pending continuations); ingress interval 39 starts, zero ordinary covered. See W2_COVERAGE_EXPANSION.md. No new C export.",
+  "current_state": "Actual original Ghidra export extended: all 13 prior conditional reviews completed; eight new ordinary W2 C outputs, one new conditional and three partial review regions. 1198 C regions, 28954 ordinary unique, 31366 ordinary+conditional unique, 31407 incl partial of54544 classified starts. All twelve selected command starts represented, not all semantically complete. Runner restored; exact source synchronized. Owner prioritizes new coverage over tooling polish.",
   "active_tasks": [
     "Legacy issue #20 / PR21, existing GHIDRA scope; no new LEAD task ID assigned."
   ],
@@ -98,12 +98,12 @@
     "Unified classified original plan and real synthetic C/CFG/P-code wrapper; 13 additional conditional graph regions from validated inline tables.",
     "Full actual original classified export f706790; private persistent projects and original annotation idempotence cde5db2; internal call quality classification.",
     "Original CALL preservation, persistent accepted Carry storage, full caller ABI evidence and finite cross-engine constant replay; four new W2 direct return dependencies.",
-    "New saved export verifier: 11/11 synthetic tests, 18/18 historical file pins, 3/3 CODE identity, 54544 P-code starts, 1190 C files, 32 refusal counts; second digest comparison 3/3. See SAVED_EXPORT_INTEGRITY.md."
+    "New saved export verifier: 11/11 synthetic tests, 18/18 historical file pins, 3/3 CODE identity, 54544 P-code starts, 1190 C files, 32 refusal counts; second digest comparison 3/3. See SAVED_EXPORT_INTEGRITY.md.",
+    "COMMAND_REGION_EXPANSION: actual all-view conditional review 13/13, 32 exact ordinary refusal identities, eight new original Ghidra W2 C regions (430 new unique), one conditional (97 new unique) and three partial (41 additional unique). All12 selected starts represented; raw P-code/edges exact and original CODE unchanged."
   ],
   "unfinished": [
-    "Priority: expand W2 command-handling coverage using bounded W01 24D/24E/F/24G/24H evidence; 12 uncovered starts identified, overlap with conditional regions unknown. Start with four bounded candidates; defer optional tooling improvements.",
-    "Finish partial conditional review: W2 output absent; reduce peak memory, streaming read/hash, synthetic negative controls and full exact aggregate verification. See CONDITIONAL_REVIEW_PARTIAL.md.",
-    "13 conditional inline semantic graph regions and32 ordinary refused entries: explicit copy/switch continuations, six cross-engine complete W1 sites outside ordinary C; do not force unknown flow or discard helper effects.",
+    "Resolve three partial command regions with two computed exits and one opaque call only on explicit context evidence; one new conditional region and prior13 require helper effects/ABI, no forced ordinary C.",
+    "Continue new firmware region coverage beyond completed command roots; prioritize timer/power and additional callbacks, six fully cross-engine W1 sites outside ordinary C, explicit evidence limits.",
     "Broaden verified context-specific types/ABI beyond current65 target-storage candidates; 64 native SFR exclusions in two W1 sites, unknown input/clobber and dynamic banks; no blanket prototypes.",
     "Global CODE-as-data provenance, dynamic target ownership, Mask ROM, physical IRQ/window mapping; formal physical/target/release blockers unchanged."
   ],
@@ -416,15 +416,87 @@
       "oracle": "Actual high P-code output storage, first consumer def-use and exact internal call target identity.",
       "engine": "Actual Ghidra12.2",
       "negative_controls": []
+    },
+    {
+      "id": "GHIDRA-COMMAND-REGION-EXPANSION",
+      "source": [
+        {
+          "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+          "path": "tools/ghidra-jms56x/conditional_review.py",
+          "blob": "2fd39f509f38f78f35e81be7744ad34a681eefc1"
+        },
+        {
+          "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+          "path": "tools/ghidra-jms56x/command_region_expansion.py",
+          "blob": "695760a4d8bd5e7567aa0b6c00ac88079d3240c7"
+        },
+        {
+          "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+          "path": "tools/ghidra-jms56x/command-region-expansion-results.json",
+          "blob": "b8cfa456400795c1484b0c93027b16691e38baf4"
+        },
+        {
+          "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+          "path": "tools/ghidra-jms56x/COMMAND_REGION_EXPANSION.md",
+          "blob": "c72209d16eac1a495248a1e5d5617a26e475cdf8"
+        },
+        {
+          "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+          "path": "tools/ghidra-jms56x/ClassifiedDecompile.java",
+          "blob": "48b3341623cadcf849e3cbcd5f1597dfd9285762"
+        },
+        {
+          "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+          "path": "tools/ghidra-jms56x/original-decompile-results.json",
+          "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+        }
+      ],
+      "inputs": [],
+      "command": "Actual persistent runner conditional_review.py PRIVATE_SCRATCH --out NEW_PRIVATE_CONDITIONAL; command_region_expansion.py PRIVATE_SCRATCH NEW_PRIVATE_CONDITIONAL/w2.json --out NEW_PRIVATE_COMMAND; isolated Ghidra ClassifiedDecompile.java on exact plan; compare original P-code/raw edges byte-for-byte.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "All historical conditional aggregates agree; eight newly ordinary candidates export C with unchanged CODE and exact raw edges/P-code; other starts explicitly represented without false semantics.",
+      "actual": "13 historical conditional reviews,32 exact refusals; eight new C outputs,480 memberships/430 unique,36240 bytes; 1 new conditional97 unique;3 partial regions,54 memberships/41 additional unique. All12 selected starts represented. Actual Ghidra exit0, original code unchanged. Exact plan reproduction.",
+      "result_sha256": "422cbc321b43331f74b96e2c14808da7e28a160a8a5ea9866eba540b84f4feb8",
+      "limitations": [
+        "Structural representation only; not semantic equivalence, ABI, hardware or release. Three partial regions remain incomplete. Historical archive per-row comparison not rerun. New wrapper synthetic tests not run."
+      ],
+      "oracle": "Historical pinned classified inventory and raw P-code/edges; actual Ghidra C export, exact plan reproduction.",
+      "engine": "Python and actual Ghidra12.2",
+      "negative_controls": []
     }
   ],
   "blockers": [
     "Technical special-flow/unknown ABI and physical/ROM constraints remain; no environment blocker. Strict SFR native excluded two W1 sites; not passed.",
-    "Formal AUDIT blockers unchanged.",
-    "Persistent runner timeout: first conditional review exceeded 60s, repeated calls including light true time out; SFTP responsive. INFRA diagnosis requested; no restart/lock bypass."
+    "Formal AUDIT blockers unchanged."
   ],
-  "next_action": "After INFRA restores existing runner, prioritize newly covered regions and actual analysis/decompilation of bounded W2 command handling, plus unfinished conditional W2 coverage. Fix tooling only when it prevents concrete coverage growth. No duplicate full ordinary export or optional polish.",
+  "next_action": "Continue substantive new firmware coverage from original artifacts, using evidence-qualified callback/timer/power regions and existing scoped contracts. Complete remaining computed/opaque context only with evidence. No repeated ordinary exports, optional tooling polish or unqualified C/release claims.",
   "details": [
+    {
+      "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+      "path": "tools/ghidra-jms56x/conditional_review.py",
+      "blob": "2fd39f509f38f78f35e81be7744ad34a681eefc1"
+    },
+    {
+      "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+      "path": "tools/ghidra-jms56x/command_region_expansion.py",
+      "blob": "695760a4d8bd5e7567aa0b6c00ac88079d3240c7"
+    },
+    {
+      "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+      "path": "tools/ghidra-jms56x/command-region-expansion-results.json",
+      "blob": "b8cfa456400795c1484b0c93027b16691e38baf4"
+    },
+    {
+      "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+      "path": "tools/ghidra-jms56x/COMMAND_REGION_EXPANSION.md",
+      "blob": "c72209d16eac1a495248a1e5d5617a26e475cdf8"
+    },
     {
       "commit": "fb1ec9ad142bb9d96262727752614f6912c25be9",
       "path": "tools/ghidra-jms56x/W2_COVERAGE_EXPANSION.md",
