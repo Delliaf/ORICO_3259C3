@@ -1,19 +1,22 @@
-# Operational brief — 2026-12-03, LEAD activation
+# Operational brief — 2026-12-03, backlog disposition
 
-Base: 264ea87d55708a80ae27e805af9732f2f440b2c8. ADR-0003 accepted; [ownership transfer](https://github.com/Delliaf/ORICO_3259C3/issues/17#issuecomment-7377505943). Live heads sampled; author results read, not independently reproduced. Root STATUS and WORKSTREAMS remain historical reviewed snapshots until coordinated update.
+LEAD owns operational coordination after #7377505943; ADR-0003 and reviewed PR36 merged. Base 8b14fbff2c18f6a0a738ad2eaafa80e5a4ce239b. Current [workstreams](../../WORKSTREAMS.md), [status](../../STATUS.md), [checkpoint index](../../coordination/current.json). Author and AUDIT results consumed, not rerun by LEAD.
 
-| Role | Sampled head | Handoff / scope |
-|---|---|---|
-| W01 | 003d1386f322f94898df982597512a9675756547 | [J3u](https://github.com/Delliaf/ORICO_3259C3/blob/003d1386f322f94898df982597512a9675756547/research/boot/phase22/HANDOFF.md) |
-| DIAG | 003d1386f322f94898df982597512a9675756547 | [7i](https://github.com/Delliaf/ORICO_3259C3/blob/003d1386f322f94898df982597512a9675756547/research/boot/diag/HANDOFF.md) |
-| GHIDRA | 502d3201f9bb08a4de5e0432493036f583b38acd | [local regression](https://github.com/Delliaf/ORICO_3259C3/blob/502d3201f9bb08a4de5e0432493036f583b38acd/tools/ghidra-jms56x/HANDOFF.md) |
-| EMU | 991ea2f0a464f8ee50b95cd734def4ec8795521e | [event priority; native qualification pending](https://github.com/Delliaf/ORICO_3259C3/blob/991ea2f0a464f8ee50b95cd734def4ec8795521e/emulator/HANDOFF.md) |
-| CLASSIC | a1f210c429a2e0e5293a9a357fea3be1a623874f | [guard v2, research only](https://github.com/Delliaf/ORICO_3259C3/blob/a1f210c429a2e0e5293a9a357fea3be1a623874f/research/recovery/classic/HANDOFF.md) |
-| W08 | f62edd880cbc55e852e3224b82326a917271af55 | [registered builder](https://github.com/Delliaf/ORICO_3259C3/blob/f62edd880cbc55e852e3224b82326a917271af55/release/handoffs/2026-12-03-W08.31-registered-builder.md) |
-| INFRA | 0ef047908895b2a5fda0a411792cc0e449f81a3f | [handoff accepted](https://github.com/Delliaf/ORICO_3259C3/blob/0ef047908895b2a5fda0a411792cc0e449f81a3f/docs/management/state/INFRA.json) |
+## Review disposition
+- INT [checkpoint](https://github.com/Delliaf/ORICO_3259C3/issues/17#issuecomment-7379791108), [queue](https://github.com/Delliaf/ORICO_3259C3/blob/642addcdf323c014aff90af040cdec148e1e8802/docs/integration/INTAKE-QUEUE.md): 29 branches, 38 Issues/PR, 151 unique source blobs, 52 staged records. Intake accepted [TASK-17-001@3](https://github.com/Delliaf/ORICO_3259C3/issues/17#issuecomment-7380273224), not canonical source adoption.
+- AUDIT [report](https://github.com/Delliaf/ORICO_3259C3/blob/d86e4365ce8b4a7714d7d32d870fe25380fc8e3c/docs/audit/reviews/CROSS-STREAM-20261203-02.md): 52/52 subset metadata checks, 46/46 exact pins, seven size checks; narrow source contract PASS, no actual target or physical replay. Delivery accepted [TASK-17-002@3](https://github.com/Delliaf/ORICO_3259C3/issues/17#issuecomment-7380274000).
+- INFRA [execution](https://github.com/Delliaf/ORICO_3259C3/blob/6f28a1244f525da1062fafe5ecd4341f71e0deb6/docs/infra/TASK-17-003-EXECUTION.md): exact seven source-only modules compiled twice; TASK-17-003@2 accepted. No recompile on unchanged pins.
 
-## Operational queue
-- [TASK-17-001 INT](https://github.com/Delliaf/ORICO_3259C3/issues/17#issuecomment-7377519757), P0 evidence inventory.
-- [TASK-17-002 AUDIT](https://github.com/Delliaf/ORICO_3259C3/issues/17#issuecomment-7377520552), P0 independent scoped review.
-- [TASK-17-003 INFRA](https://github.com/Delliaf/ORICO_3259C3/issues/17#issuecomment-7377521918), P1 source-only CI feasibility review.
-These are ready, not claimed; existing technical leases continue. No technical promotion, release, hardware approval or cost authorization. R-01/02/03/04 integrity first; F01 and power/parking preserved as Classic objectives, not gated on full Native. Shared evidence lineage and independent review remain essential. ATL reported stopped; no restart. Public metadata observed; no private materials in new records. No new strategic escalation. Remaining: exhaustive historical inventory, full schema validation and recovery drill, reviewed operational index refresh. See #17 checkpoint 7377392949 and task records; OWNER manually invokes roles.
+## Four open formal blockers (AUDIT owns closure)
+- BLK-AUD-TASK-17-002-02-01: F05 truthful completion, affected profiles.
+- BLK-AUD-TASK-17-002-02-02: F05 ownership/target qualification.
+- BLK-AUD-TASK-17-002-02-03: F05 independent evidence.
+- BLK-AUD-TASK-17-001-03-01: F03 capacity coherence, affected EXP05 qualification only.
+Consult exact AUDIT closure conditions, never infer closure. G0 offline only as scoped, G3–G6 not qualified; no hardware/release permission. No strategic escalation now.
+
+## Single remaining coordination queue
+- [TASK-17-004 INT](https://github.com/Delliaf/ORICO_3259C3/issues/17#issuecomment-7380274827): documentation-only narrow reviewed contract adoption; preserve exact review boundaries, no firmware edits/promotion; ready, not claimed.
+- [TASK-17-005 INFRA](https://github.com/Delliaf/ORICO_3259C3/issues/17#issuecomment-7380275683): one permitted environment route for EMU/GHIDRA and full 52-record staging validation; ready, not claimed. No new workflows/spending/private transfer or dispatch.
+- P0 integrity dependency: W01, CLASSIC, EMU, GHIDRA, W08 consume each other's pinned evidence under existing leases. W01 supplies missing original-semantics evidence; CLASSIC owns candidate integrity/recovery research; EMU/GHIDRA independent validation and tooling evidence; W08 maintains builder/profile qualification boundaries. DIAG supplies only new decisive observations and safe plans, no device operation without specific owner consent. No duplicate TASKs or global wait. Use INT/AUDIT reports for exact remaining acceptance scope. Independent work continues now; no automatic chat execution. AUDIT next review only on new material evidence or defined adoption; no routine ARCH involvement.
+
+PR34/37/38 remain draft in owners' branches: ready only after remaining validation, scope review and author readiness. PR36 merged documentation only. Full external schema validation of new 52, full semantic classification, independent machine/physical qualification and recovery drill remain outstanding. Prior pins retained in Git history.
