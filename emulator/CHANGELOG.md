@@ -142,3 +142,6 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 
 ## E4A-W2-EVENT-PRIORITY-REFERENCE
 - Local synthetic callback 721D and vector43 producer with exact independent ordered oracle, 10776 cases,10752 callback returns,10634 RETI returns,384 EA denials,16 missing inputs,8 TI waits;4336 combined-pending priority witnesses;811450 steps, two exact reports. No physical loss or native reset proof. See docs/E4A_W2_EVENT_PRIORITY_REFERENCE.md.
+
+## E4A-W2-UART-HISTORY
+- Strict deterministic UART history validation, recovered exact helper and tests, 4 isolated groups PASS; native qualification pending. See docs/E4A_W2_UART_HISTORY.md.

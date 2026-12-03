@@ -8,6 +8,7 @@ from emulator.tools.w2_bab8 import BASELINE,verify_baseline,digest
 from emulator.memory.spi import parse
 from emulator.memory.code_map import CodeMap
 from emulator.runner import CpuSession
+from emulator.tools.uart_events import validate_uart_history
 
 TARGETS={0x1c:0x2498,0x1f:0x24a5,0x20:0x24af,0x37:0x24c2,0x62:0x24cf,
          0x7f:0x24e2,0x8c:0x2500,0x9d:0x250d,0xa1:0x252b,0xbf:0x2538,
@@ -38,26 +39,14 @@ class UartBoot:
     def snapshot(self):
         return UartState(self.cpu.snapshot(),self.completion_ticks,self.pending,tuple(self.events))
     def restore(self,s):
-        if not isinstance(s,UartState) or s.completion_ticks!=self.completion_ticks or type(s.events) is not tuple:
+        if not isinstance(s,UartState) or type(s.completion_ticks) is not type(self.completion_ticks) or s.completion_ticks!=self.completion_ticks:
             raise ValueError('UART snapshot identity mismatch')
-        if s.pending is not None and (type(s.pending) is not int or self.completion_ticks is None or s.pending<s.cpu.bus.tick):
-            raise ValueError('invalid pending completion')
-        last=-1;tx=complete=0
-        for kind,tick,pc in s.events:
-            if type(tick) is not int or not last<=tick<=s.cpu.bus.tick or type(pc) is not int or not 0<=pc<=65535:
-                raise ValueError('invalid event')
-            last=tick
-            if kind=='tx' and (pc==0xdce1 or (self.cpu.startup_latches=='w2-return' and pc==0xdcf7)) and tx==complete:tx+=1
-            elif kind=='complete' and tx==complete+1:complete+=1
-            else:raise ValueError('invalid UART event order')
-        if s.pending is not None and (tx!=complete+1 or s.events[-1][1]+self.completion_ticks!=s.pending):
-            raise ValueError('pending completion mismatch')
-        if s.pending is None and self.completion_ticks is not None and tx!=complete:
-            raise ValueError('missing completion')
+        validate_uart_history(s.events,s.completion_ticks,s.pending,s.cpu.bus.tick,s.cpu.sfr[0x18],self.cpu.startup_latches)
         self.cpu.restore(s.cpu);self.pending=s.pending;self.events=list(s.events)
     def step(self):
         c,b=self.cpu,self.bus
         if self.pending is not None and b.tick>=self.pending:
+            if b.tick!=self.pending:raise RuntimeError('UART completion tick skipped')
             s=c.snapshot();v=bytearray(s.sfr)
             if v[0x18]!=0x50:raise RuntimeError('unexpected TI state')
             v[0x18]|=2

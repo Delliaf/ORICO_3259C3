@@ -111,3 +111,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-EVENT-PRIORITY-REFERENCE amendment
 - I08/I20: separate bounded synthetic 721D callback frame and explicit interrupt-delivery hypothesis with actual EA gate; initial pending and MMIO observations are fixtures. Original producer/consumer writes and return frames checked; no direct event injection into flags after entry, no claim of physical delivery/loss or reduction of native interventions.
+
+## E4A-W2-UART-HISTORY amendment
+- I08/I20: tighten existing explicit UART observation replay; reject malformed timing and inconsistent TI while outstanding, no new completion source, no physical UART timing or native intervention reduction claimed. Isolated mocked tests only.
