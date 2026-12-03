@@ -5,7 +5,7 @@
 #include <stddef.h>
 
 static void lifecycle(void) {
-    cp_context c, fresh;
+    cp_context c={0}, fresh={0};
     cp_token a,b,next,bad;
     assert(!cp_init(&c,0));
     assert(!cp_init(NULL,1));
@@ -69,7 +69,7 @@ static void lifecycle(void) {
     assert(cp_query(&fresh,next)==CP_PENDING);
 }
 static void error_before_durable(void) {
-    cp_context c;
+    cp_context c={0};
     cp_token a,b;
     assert(cp_init(&c,3));
     assert(cp_begin(&c,0,0,&a));
@@ -82,9 +82,45 @@ static void error_before_durable(void) {
     assert(cp_query(&c,a)==CP_FAILED);
     assert(cp_retire(&c,a,CP_FAILED));
 }
+static void reset_lifetime(void) {
+    cp_context c={0}, invalid={0};
+    cp_token a,b,next;
+    invalid.slots[0].state=CP_PENDING;
+    assert(!cp_init(&invalid,1));
+    assert(cp_init(&c,10));
+    assert(cp_begin(&c,0,9,&a) && cp_begin(&c,1,9,&b));
+    assert(cp_complete(&c,b,CP_ERROR));
+    assert(!cp_init(&c,11));
+    assert(!cp_rotate_epoch(&c,11));
+    assert(cp_query(&c,a)==CP_PENDING && cp_query(&c,b)==CP_FAILED);
+    assert(cp_quiesce(&c));
+    assert(cp_quiesce(&c));
+    assert(!cp_begin(&c,0,7,&next));
+    assert(cp_query(&c,a)==CP_CANCELLED && cp_query(&c,b)==CP_FAILED);
+    assert(!cp_complete(&c,a,CP_CONFIRMED_DURABLE));
+    assert(!cp_rotate_epoch(&c,11));
+    assert(cp_retire(&c,a,CP_CANCELLED));
+    assert(!cp_begin(&c,0,7,&next));
+    assert(!cp_rotate_epoch(&c,11));
+    assert(cp_retire(&c,b,CP_FAILED));
+    assert(!cp_rotate_epoch(&c,10) && !cp_rotate_epoch(&c,9));
+    assert(cp_rotate_epoch(&c,11));
+    assert(cp_begin(&c,0,9,&next));
+    assert(!cp_complete(&c,a,CP_CONFIRMED_DURABLE));
+    assert(cp_query(&c,next)==CP_PENDING);
+    assert(cp_complete(&c,next,CP_CONFIRMED_DURABLE));
+    assert(cp_quiesce(&c));
+    assert(cp_query(&c,next)==CP_CANCELLED);
+    assert(!cp_retire(&c,next,CP_DURABLE));
+    assert(cp_retire(&c,next,CP_CANCELLED));
+    assert(cp_rotate_epoch(&c,UINT64_MAX));
+    assert(cp_quiesce(&c));
+    assert(!cp_rotate_epoch(&c,1));
+}
 int main(void) {
     lifecycle();
     error_before_durable();
-    puts("PASS: admission, durability, error retention, cancellation, retirement, reuse, port separation, exhaustion, epoch, peer isolation");
+    reset_lifetime();
+    puts("PASS: admission, durability, error retention, cancellation, retirement, reuse, port separation, exhaustion, epoch, peer isolation, reset drain");
     return 0;
 }
