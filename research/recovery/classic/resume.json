@@ -2,7 +2,7 @@
   "schema_version": 1,
   "record_type": "resume",
   "role": "CLASSIC",
-  "instruction_version": "ADR-0003 / Governance v1.0; main e73035309c735eea787b1fc9749a9687d38c2a65",
+  "instruction_version": "ADR-0003 / Governance v1.0; ADR-0004 accepted main; LEAD #7395145952",
   "branch": "research/W05-incident-20261201",
   "pr": 11,
   "issues": [
@@ -11,8 +11,8 @@
     8,
     17
   ],
-  "verified_checkpoint": "fea5f85fc6ba9e9c06c8a8798ac4ba62fd614884",
-  "observed_head": "fea5f85fc6ba9e9c06c8a8798ac4ba62fd614884",
+  "verified_checkpoint": "a614ca5787a2328b7b8f56c574e6d05d4127abbc",
+  "observed_head": "a614ca5787a2328b7b8f56c574e6d05d4127abbc",
   "owned_paths": [
     "research/recovery/classic/"
   ],
@@ -171,6 +171,51 @@
       "path": "emulator/resume.json",
       "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
       "blob": "f57379a08c2389fec0a1eb296c5280f76ea7677f"
+    },
+    {
+      "path": "AGENTS.md",
+      "commit": "db5264c15f0b27717d10fb68461862c2f5b2a668",
+      "blob": "1319d1bcee3a6ceb19edcbfe859dc3dbba8cf4fb"
+    },
+    {
+      "path": "docs/decisions/ADR-0004.md",
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
+    },
+    {
+      "path": "docs/audit/reviews/TASK-17-010-EQ0-DELTA.md",
+      "commit": "858141f6f53be92231a44e0b5da2a483e7cc4c32",
+      "blob": "dd7e1279ebd4987c13046bba2c30a477d7ab3d0a"
+    },
+    {
+      "path": "research/boot/diag/EQ1-STOCK-IDENTITY-RECOVERY-PAPER-20261204.md",
+      "commit": "c2c7c68f655fb968cc5c8779e6fbf77573e91969",
+      "blob": "0315fb295dab8ecc7b227a7b012be58965a61ec6"
+    },
+    {
+      "path": "research/boot/phase22/resume.json",
+      "commit": "c2c7c68f655fb968cc5c8779e6fbf77573e91969",
+      "blob": "c9b3264aca07c3996b098f7c4cbf4ee027774588"
+    },
+    {
+      "path": "emulator/resume.json",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "ecc0b9428490a2bc32647520c7d68eb28306e2c6"
+    },
+    {
+      "path": "tools/ghidra-jms56x/resume.json",
+      "commit": "ad5fd4f54fa7e948b44c240141cb5cf7bd6a4634",
+      "blob": "71527c3686b9629f7bc1179eb74f9abc643a2abc"
+    },
+    {
+      "path": "release/handoffs/resume.json",
+      "commit": "19b46f34655f27b254577f09ea751b0537db6b8e",
+      "blob": "f665520c503911cc61ee0abc5b029cdce695eca4"
+    },
+    {
+      "path": "docs/integration/W08-43-DEPENDENCY.md",
+      "commit": "87c4e5f6529790046d0020a47a7b99f03401d56d",
+      "blob": "6656f458729158ee1519c7aae27467244580e02c"
     }
   ],
   "local_inputs": [
@@ -207,7 +252,7 @@
   ],
   "goal": "Smallest safe original-based NAS Edition Classic for owner JMS561U/project0565/105.1.0.7. Data integrity first. Preserve explicit STOP/FLUSH/parking/protection; truthful errors, correct identity, independent recovery, Always On and coherent cache/UNMAP. W08 packs; AUDIT reviews; OWNER release.",
   "understanding": "Original R1/R2 and E1/E2 remain research candidates. Volatile standby projection works in bounded fixtures; original reload produces disabled-report/runtime-enabled mismatch, and linked original reconnect rearms timer. Shared flag affects explicit conditional power requests, so no blanket clear or rail-control suppression. Electrical Always On distinct from spindle standby/head unload. Actual DIAG050 read-only report now available. F03/F05 and W08 export hold remain. New standalone portable completion policy is proposed source implementation, not target adoption; externally supplied event provenance and epoch required.",
-  "current_state": "Exact standalone No Auto Standby original/candidate ABI15 W2 reconnect and separately invoked timer prefix PASS, 1024 paired cases in each of two identical complete runs;512 alternate equal,256 runtime-disabled delta1,256 runtime-enabled delta8;4 negative controls rejected. Internal runtime controls timer, not reported mode-page. Owner SPI read/write capability assumed for offline work; physical EQ admission remains blocked.",
+  "current_state": "Prior exact 017 bounded reconnect differential retained. New 018 standalone declared-observation reviewer (not firmware): 38 logic +7 CLI checks, each twice identical. No stock transition -> insufficient; unchanged reported standby bit is not failure; candidate stop or anomaly -> stop_review. DIAG.8v EQ1 paper distinguishes USB copies from programmer recovery. EQ admission and four formal blockers unchanged.",
   "active_tasks": [
     "Legacy issue #5/PR11 CLASSIC; owner prioritizes Always On; existing F05 ownership and other Classic safety dependencies retained. No new TASK ID."
   ],
@@ -225,7 +270,8 @@
     "First-trial scope decision and exact standalone policy expectations under ADR-0004.",
     "Exact standalone bounded preservation execution and original private lab input restoration; no combined-profile evidence substitution.",
     "Connected selected W2 foreground-to-idle and full tail return native exact standalone differential (1024 pairs twice) with no-bypass negative control.",
-    "Pinned ABI15 exact original/candidate W2 reconnect + timer-prefix differential with 1024 pairs x2, 4 negative reported-state/candidate controls."
+    "Pinned ABI15 exact original/candidate W2 reconnect + timer-prefix differential with 1024 pairs x2, 4 negative reported-state/candidate controls.",
+    "018: separate narrow declared-observation reviewer and isolated subprocess regression, exact GitHub sources verified; no repeated firmware matrices."
   ],
   "unfinished": [
     "Actual cold boot and autonomous reset/reconnect event admission; independent original/candidate compatibility, CODE/ABI placement and W08 qualification.",
@@ -244,7 +290,11 @@
     "No continuous reset-to-USB reconnect, spontaneous scheduler/timer, IRQ/rail semantics, ATA completion or physical head parking/flush proven.",
     "All resulting returned fields except instruction-step counts agree in selected 1024 scenarios, not every internal CPU byte across all possible states.",
     "Two runs use the same ABI15 native CPU and same expectation oracle, not two independent engines. Historic preservation matrices must not be double-counted.",
-    "OWNER SPI read/write treated as an offline-development assumption, not completed physical programmer restore. Four formal audit blockers, W08 modified export hold, EQ/G0-G3 and hardware admission unchanged."
+    "OWNER SPI read/write treated as an offline-development assumption, not completed physical programmer restore. Four formal audit blockers, W08 modified export hold, EQ/G0-G3 and hardware admission unchanged.",
+    "Declared observation records and synthetic fixture tests only; no real records, hardware, firmware inputs or independent attestation accessed.",
+    "Does not authenticate identity, equivalent observation conditions, elapsed physical time, actual standby, rail, parking or data durability.",
+    "No new G2 firmware evidence; all four formal AUDIT blockers, EQ admission and W08 export hold unchanged.",
+    "Tests are same-author repeats on Python 3.12.3, not independent review; Windows not executed."
   ],
   "open_questions": [
     "Real host tag and queue-generation producers, actual IRQ admission, counter semantics and index stability; actual response delivery and durable media behavior.",
@@ -253,86 +303,71 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "CLASSIC-STANDALONE-RECONNECT-ABI15-01",
+      "id": "CLASSIC-STANDALONE-OBSERVATION-LOGIC-01",
       "source": [
         {
-          "path": "research/recovery/classic/qualify_standalone_reconnect.py",
-          "commit": "bdea20955b7b3cdb4e9ffbb628240d2175cf07dd",
-          "blob": "ee24ee345ff8953fea6b812bbfeb7aaa552383f8"
-        },
-        {
-          "path": "research/recovery/classic/STANDALONE-RECONNECT-ABI15-RESULT.json",
-          "commit": "95e98aa767313ec9816484639722557c8a6e6610",
-          "blob": "023024e50dce2badd765f57fa6c087ee2734c2db"
-        },
-        {
-          "path": "research/recovery/classic/STANDALONE-RECONNECT-ABI15-HANDOFF.md",
-          "commit": "2f128cf2fcda597ad96b81e9eef280c9296d9d9b",
-          "blob": "ae087ddb5d12cbbe334b76a27373e35ab40b6570"
-        },
-        {
-          "path": "research/recovery/classic/no-auto-standby.json",
-          "commit": "9642daeea67dca785d0b2577632afda9beacbe4c",
-          "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+          "path": "research/recovery/classic/review_standalone_observations.py",
+          "commit": "ff654b253ad6c84f836f5b01c9eb189bb810aca4",
+          "blob": "17d39c41ed296a8d03a362bd2bbaf10db2df16bb"
         }
       ],
-      "inputs": [
-        {
-          "label": "Owner-local original backup ZIP",
-          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
-          "availability": "unverified",
-          "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
-        },
-        {
-          "label": "Two matching raw original SPI images",
-          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
-          "availability": "unverified",
-          "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
-        },
-        {
-          "label": "Phase16 unified research archive",
-          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
-          "availability": "unverified",
-          "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
-        },
-        {
-          "label": "Archived W2 generated C lift",
-          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
-          "availability": "unverified",
-          "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
-        },
-        {
-          "label": "Archived fragment opcode VM",
-          "sha256": "814ff9bf97790a4d59a6b0d961480fb1e86f9b7c89acb8a20df93ce772f94c3e",
-          "availability": "unverified",
-          "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
-        }
-      ],
-      "command": "source-pinned isolated ABI15 build from twelve EMU source blobs, run qualify_standalone_reconnect.py --private-root <CLASSIC owner-private source> --emu-root <isolated exact EMU source>; two full original/candidate matrices and four negative controls",
+      "inputs": [],
+      "command": "python3 research/recovery/classic/review_standalone_observations.py --selftest",
       "tool_versions": {
-        "Python": "3.12.3",
-        "GCC": "13.3.0",
-        "CPU": "EMU native ABI15 w2-reconnect exact site-limited"
+        "Python": "3.12.3"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Exact alternate paths unchanged; full reconnect body/outcome unchanged with only runtime-derived early timer instruction-count difference; wrong reported-bit oracle rejected.",
-      "actual": "1024 pairs per pass, two identical passes;512 alternate equal,256 reconnect runtime-disabled delta1,256 reconnect runtime-enabled delta8,128 reported-disabled/runtime-enabled rearmed,0 other returned-field mismatches; four negative controls rejected. Matrix SHA256 77a7b751b1f85713fd668ed853dea392afa8ad624be4d62bfb52e1746a053aff; report JSON SHA256 f595741eb621c67bc1df749ee7bbb43e8595e0cb30069ae6baa3537030f09f79.",
-      "result_sha256": "f595741eb621c67bc1df749ee7bbb43e8595e0cb30069ae6baa3537030f09f79",
+      "expected": "Strictly classify supplied records; no physical, admission, durability or release claim.",
+      "actual": "38 final checks twice, byte-identical stdout; source SHA256 33bad8506a89218a716469002afd8704d5a2dec4483b98d0f8ab1ec62370024d.",
+      "result_sha256": "60f3956a0f25f9e14bd8aa9f55a611e8ccaf1590ba995024fd7a69299502952b",
       "limitations": [
-        "Actual original and exact standalone candidate W2 CPU under pinned ABI15 native emulator; independently selected startup/reconnect state and synthetic UART/XDATA/SFR byte-retention observations.",
-        "No continuous reset-to-USB reconnect, spontaneous scheduler/timer, IRQ/rail semantics, ATA completion or physical head parking/flush proven.",
-        "All resulting returned fields except instruction-step counts agree in selected 1024 scenarios, not every internal CPU byte across all possible states.",
-        "Two runs use the same ABI15 native CPU and same expectation oracle, not two independent engines. Historic preservation matrices must not be double-counted.",
-        "OWNER SPI read/write treated as an offline-development assumption, not completed physical programmer restore. Four formal audit blockers, W08 modified export hold, EQ/G0-G3 and hardware admission unchanged."
+        "Declared observation records and synthetic fixture tests only; no real records, hardware, firmware inputs or independent attestation accessed.",
+        "Does not authenticate identity, equivalent observation conditions, elapsed physical time, actual standby, rail, parking or data durability.",
+        "No new G2 firmware evidence; all four formal AUDIT blockers, EQ admission and W08 export hold unchanged.",
+        "Tests are same-author repeats on Python 3.12.3, not independent review; Windows not executed."
       ],
-      "oracle": "Exact original/candidate same-state path and originally published EMU ABI15 expected peripheral/IRAM/SFR assertions; explicit candidate-only timer delta based on internal runtime, with negative controls.",
-      "engine": "Freshly compiled pinned ABI15 EMU native C in isolated private CLASSIC temporary source directory.",
+      "oracle": "Explicit synthetic expected dispositions and unconditional nonqualification flags.",
+      "engine": "Persistent lab Python 3.12.3, role-local temporary files.",
       "negative_controls": [
-        "Unmodified stock as candidate rejected when runtime disabled.",
-        "Unmodified stock as candidate rejected when runtime enabled.",
-        "Wrong oracle using reported enabled rather than runtime state rejected.",
-        "Wrong oracle using reported disabled rather than runtime state rejected."
+        "No stock transition insufficient; actual candidate stop or anomaly stop_review.",
+        "Wrong identity, reused session/source, malformed duplicate keys, insufficient duration, discontinuous or perturbing observations refused."
+      ]
+    },
+    {
+      "id": "CLASSIC-STANDALONE-OBSERVATION-CLI-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/review_standalone_observations.py",
+          "commit": "ff654b253ad6c84f836f5b01c9eb189bb810aca4",
+          "blob": "17d39c41ed296a8d03a362bd2bbaf10db2df16bb"
+        },
+        {
+          "path": "research/recovery/classic/test_standalone_observations_cli.py",
+          "commit": "65beb56b4a830158c670b34eb9604b013b43fc5d",
+          "blob": "4ae2c28ce336a5a21fb6993f8260be822e62d821"
+        }
+      ],
+      "inputs": [],
+      "command": "python3 research/recovery/classic/test_standalone_observations_cli.py",
+      "tool_versions": {
+        "Python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Strictly classify supplied records; no physical, admission, durability or release claim.",
+      "actual": "7 subprocess checks twice, byte-identical stdout, input fixture bytes/mtime unchanged; CLI test source SHA256 85ef71c3048ac290330833836baacf7004989dc3ca1c9ff528f4c7c36b2c4383.",
+      "result_sha256": "39c063103f8faaa39b03e1d9e6f1cbdb23334546e1a3bb582d178f325a5b30db",
+      "limitations": [
+        "Declared observation records and synthetic fixture tests only; no real records, hardware, firmware inputs or independent attestation accessed.",
+        "Does not authenticate identity, equivalent observation conditions, elapsed physical time, actual standby, rail, parking or data durability.",
+        "No new G2 firmware evidence; all four formal AUDIT blockers, EQ admission and W08 export hold unchanged.",
+        "Tests are same-author repeats on Python 3.12.3, not independent review; Windows not executed."
+      ],
+      "oracle": "Explicit synthetic expected dispositions and unconditional nonqualification flags.",
+      "engine": "Persistent lab Python 3.12.3, role-local temporary files.",
+      "negative_controls": [
+        "Anomaly exit1; absent stock transition, malformed, duplicate-key or missing JSON exit2."
       ]
     }
   ],
@@ -344,8 +379,23 @@
     "BLK-AUD-TASK-17-001-03-01: F03 descriptor/capacity coherence; formal AUDIT closure required.",
     "W06 physical board mapping and isolated measurement not authorized/established; actual DIAG050 read-only evidence reconciled but not rail or nonvolatile proof."
   ],
-  "next_action": "Coordinate with EMU/W01/GHIDRA/DIAG to find verified ordinary producer/admission and actual original W2 W1 link; target standalone exact entry/IRQ proof rather than rerunning historical matrices. Continue release builder path independently. Physical EQ1/EQ2 restore must be evidenced before any candidate flash; retain existing gates, no modified image output.",
+  "next_action": "Prioritize exact EMU source-produced DADF callback and upstream status path applicability to historical standalone image; consume original native/GHIDRA/DIAG entry evidence and preserve explicit/protective paths. Do not expand host utility or rerun unchanged 015–017 matrices. Natural producer/IRQ/host admission and physical recovery still unproven; no modified output or admission.",
   "details": [
+    {
+      "path": "research/recovery/classic/review_standalone_observations.py",
+      "commit": "ff654b253ad6c84f836f5b01c9eb189bb810aca4",
+      "blob": "17d39c41ed296a8d03a362bd2bbaf10db2df16bb"
+    },
+    {
+      "path": "research/recovery/classic/test_standalone_observations_cli.py",
+      "commit": "65beb56b4a830158c670b34eb9604b013b43fc5d",
+      "blob": "4ae2c28ce336a5a21fb6993f8260be822e62d821"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-OBSERVATION-REVIEW-HANDOFF.md",
+      "commit": "e10d48e931d08c99b3e14c73a362612b35ac1921",
+      "blob": "1a5506d00e71e6176ebe696e6bcc0ca907f99d85"
+    },
     {
       "path": "research/recovery/classic/qualify_standalone_reconnect.py",
       "commit": "bdea20955b7b3cdb4e9ffbb628240d2175cf07dd",
