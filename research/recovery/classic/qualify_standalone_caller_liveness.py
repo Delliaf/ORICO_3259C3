@@ -125,6 +125,11 @@ def run(im,bank,rb,runtime,signal,initial,wrong=False,bit10=0,helper_byte=0,wron
   end_return=cpu.state()
   continuation=until(0x5aeb if bit10 else 0x5905,30) if returned[0]=="target" else ("not_admitted",(),(),None)
   end_continuation=cpu.state()
+  follow=None
+  if continuation[0]=="target":
+   f=bus.step(cpu)
+   if f["reason"]!="ok":raise AssertionError(("original next caller instruction failed",f))
+   follow=(f["pc"],f["opcode"],f["next_pc"],f["reason"])
   return {"kind":"stock" if edit[0]==0x20 else "candidate","prefix":prefix,
           "after":after,"iram":end["iram"],"sfr":end["sfr"],"pc":end["pc"],
           "bus_sites":tuple(bus.sites),"bus_values":tuple(sorted(bus.values.items())),
@@ -132,7 +137,7 @@ def run(im,bank,rb,runtime,signal,initial,wrong=False,bit10=0,helper_byte=0,wron
           "continuation":continuation,"continuation_iram":end_continuation["iram"],
           "continuation_sfr":end_continuation["sfr"],"continuation_pc":end_continuation["pc"],
           "continuation_bus_values":tuple(sorted(bus.values.items())),
-          "continuation_bus_sites":tuple(bus.sites),"continuation_uart":uart,
+          "continuation_bus_sites":tuple(bus.sites),"continuation_uart":uart,"follow":follow,
           "source_steps":len(producer[1]),
           "stage_steps":tuple(len(x[1]) for x in stages),"prefix_steps":len(pre[1])}
 def qualification(raw,verbose=False):
@@ -157,10 +162,14 @@ def qualification(raw,verbose=False):
   want=(0x7cdd,0x7ced,0x5901,0x5904) if not bit10 else (0x7cdd,0x7ce0,0x7ce3,0x7ce6,0x7ce8,0x7cea,0x5ae6,0x5ae8,0x5aea)
   assert a["continuation"][0]==b["continuation"][0]=="target",("frontier incomplete",key,a["continuation"],b["continuation"])
   assert a["continuation"][1]==b["continuation"][1]==want,("caller PC sequence changed",key,a["continuation"],b["continuation"])
+  assert a["follow"]==b["follow"],("next original CPU instruction diverged",key)
   if bit10:
+   assert a["follow"][:2]==(0x5aeb,0x73)
    assert a["continuation_pc"]==b["continuation_pc"]==0x5aeb
    counts["bit10_callback_5ae6"]+=1
   else:
+   assert a["follow"][:2]==(0x5905,0x70)
+   assert a["follow"][2]==(0x5946 if helper_byte else 0x5907)
    assert a["continuation_pc"]==b["continuation_pc"]==0x5905
    counts["bit10_skip_to_5901"]+=1
    counts["first_helper_read"+str(helper_byte)]+=1
@@ -180,7 +189,7 @@ def qualification(raw,verbose=False):
                a["continuation_pc"],
                a["continuation_sfr"][2:4].hex(),
                a["continuation_sfr"][0x50],
-               a["continuation_sfr"][0x60]))
+               a["continuation_sfr"][0x60],a["follow"]))
  assert counts=={"pairs":128,"runtime0_equal_at_return":64,"runtime1_diff_at_return":64,
    "liveness_converged":128,"bit10_skip_to_5901":64,"bit10_callback_5ae6":64,
    "first_helper_read0":32,"first_helper_read1":32},counts
@@ -201,6 +210,7 @@ def qualification(raw,verbose=False):
    "frontier_callback_branch":"5AEB after 5AE6 MOV DPH,R2, MOV DPL,R1, CLR A",
    "registers_converge_before_next_use":True,
    "only_two_original_7CDD_branches":True,
+   "actual_next_pc_equal_in_all_pairs":True,
    "natural_irq_or_usb_admission_proven":False,"physical_qualification":False,
    "image_exported":False,"release_approved":False}
 def main():
