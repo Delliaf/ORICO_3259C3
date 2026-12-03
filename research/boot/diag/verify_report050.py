@@ -41,9 +41,14 @@ def expect(name):
     return c.hex(),n
 
 
-def inspect(r):
+def inspect(r, *, partial=False):
+    # The complete verifier remains strict by default. Partial only accepts
+    # a finished stop in the additional standard stage, after full preflight.
+    stops={'stopped_standard_transport_error','stopped_standard_scsi_error','stopped_standard_invalid_response'}
+    require(type(partial) is bool,'invalid verifier scope')
+    terminal=None
     require(r.get('schema')=='orico.usb.trial.v1' and r.get('version')=='0.5.0' and r.get('profile_baseline_sha256')==BASE,'wrong profile')
-    require(r.get('state')=='complete' and r.get('trial_mode')=='standard_metadata_batch' and r.get('owner_confirmed_expendable_single_disk') is True and r.get('standard_batch_authorized') is True and r.get('bay_owner_label') is None,'completed isolated batch required')
+    require((r.get('state') in stops if partial else r.get('state')=='complete') and r.get('trial_mode')=='standard_metadata_batch' and r.get('owner_confirmed_expendable_single_disk') is True and r.get('standard_batch_authorized') is True and r.get('bay_owner_label') is None,'completed isolated batch required')
     target=r['target'];d=target['usb_device_descriptor']
     require((d['vid'],d['pid'],d['bcdDevice'],target['usb_service'])==('152D','0561','0007','UASPStor') and len(target['storage_interfaces'])==1,'wrong reported target')
     steps=r['steps'];require(isinstance(steps,list) and 4+len(PREFIX)<=len(steps)<=55,'step count')
@@ -52,16 +57,28 @@ def inspect(r):
     for s in steps:
         t=uint(s['host_start_ns'],(1<<64)-1);end=uint(s['host_end_ns'],(1<<64)-1)
         require(prior<=t<=end,'host step order');prior=end
-    queries=[s['result'] for s in steps[4:]]
-    require(tuple(q['operation'] for q in queries[:len(PREFIX)])==PREFIX,'prefix sequence')
-    advertised=queries[5]['response']['advertised_pages']
-    require(isinstance(advertised,list) and len(advertised)==len(set(advertised)) and all(isinstance(p,str) and re.fullmatch('[0-9A-F]{2}',p) for p in advertised),'VPD advertised list')
-    expected=[*PREFIX,*(f'vpd_{p.lower()}' for p in std.PAGES if p in advertised),*std.META,*std.NEW_OPS]
-    require([q['operation'] for q in queries]==expected,'wrong query order')
+    successful_steps=steps[4:-1] if partial else steps[4:]
+    queries=[s['result'] for s in successful_steps]
+    require(tuple(q['operation'] for q in queries[:5])==PREFIX[:5],'power prefix sequence')
+    advertised=None
+    expected=list(PREFIX)
+    if len(queries)>=6:
+        require(queries[5]['operation']=='vpd_00','VPD prefix sequence')
+        advertised=queries[5]['response']['advertised_pages']
+        require(isinstance(advertised,list) and all(isinstance(p,str) and re.fullmatch('[0-9A-F]{2}',p) for p in advertised) and len(advertised)==len(set(advertised)),'VPD advertised list')
+        expected.extend([*(f'vpd_{p.lower()}' for p in std.PAGES if p in advertised),*std.META,*std.NEW_OPS])
+    if partial:
+        require(5<=len(queries)<len(expected),'partial sequence length')
+        terminal=steps[-1]
+        next_name=expected[len(queries)]
+        require(terminal['name']=='lun1_'+next_name,'unexpected terminal operation')
+    else:
+        require(len(queries)==len(expected) and advertised is not None,'complete sequence length')
+    require([q['operation'] for q in queries]==expected[:len(queries)],'wrong query order')
     address=logical.checked(queries[0]['scsi_address']);device=logical.summary(address)
     require(exact(r['logical_device'],device),'logical record mismatch')
     response={};rows=[];good=[];bad=[];power_pages={};mode_rows={}
-    for i,(name,s,q) in enumerate(zip(expected,steps[4:],queries)):
+    for i,(name,s,q) in enumerate(zip(expected,successful_steps,queries)):
         logical.require_match(q['scsi_address'],address)
         cdb,n=expect(name)
         require(q['cdb_hex']==cdb and uint(q['requested'],n)==n,'request mismatch')
@@ -117,7 +134,54 @@ def inspect(r):
         response[name]=p
     pre=r['power_preflight'];proposal=power.proposal(power_pages)
     require(pre['schema']=='orico.diag.power_preflight.v1' and pre['complete'] is True and pre['write_performed'] is False and pre['physical_effects_proven'] is False and exact(pre['pages'],power_pages) and exact(pre['proposal'],proposal),'power summary mismatch')
-    batch=r['standard_batch'];require(batch['schema']=='orico.diag.standard_batch.v1' and batch['complete'] is True and batch['write_performed'] is False and exact(batch['rows'],rows) and batch['skipped_unadvertised']==[p for p in std.PAGES if p not in advertised],'batch summary mismatch')
+    batch=r['standard_batch'];require(batch['schema']=='orico.diag.standard_batch.v1' and batch['complete'] is (not partial) and batch['write_performed'] is False and exact(batch['rows'],rows) and batch['skipped_unadvertised']==([] if advertised is None else [p for p in std.PAGES if p not in advertised]),'batch summary mismatch')
+    if partial:
+        state=r['state']
+        q=terminal.get('result')
+        observed_status=None
+        if state=='stopped_standard_transport_error':
+            require(terminal['status']=='error','terminal transport status')
+            if q is not None:
+                require(isinstance(q,dict) and terminal.get('address_contract_failed') is True and q.get('operation')==next_name,'terminal address failure metadata')
+                # The failed address itself is not a trusted observation.
+                try:
+                    logical.require_match(q.get('scsi_address'),address)
+                except (ValueError,TypeError):
+                    pass
+                else:
+                    raise ValueError('address failure without disagreement')
+            else:
+                require(isinstance(terminal.get('error'),dict),'missing transport error')
+        else:
+            require(isinstance(q,dict) and q['operation']==next_name,'terminal operation mismatch')
+            logical.require_match(q['scsi_address'],address)
+            cdb,n=expect(next_name)
+            require(q['cdb_hex']==cdb and uint(q['requested'],n)==n,'terminal request mismatch')
+            cap=uint(q['captured_length'],n);transfer=uint(q['driver_transfer_length'],n)
+            observed_status=uint(q['scsi_status'],255)
+            if state=='stopped_standard_scsi_error':
+                require(terminal['status']=='scsi_status_nonzero' and observed_status!=0 and 'response' not in q
+                        and not (next_name in std.NEW_OPS and std.unsupported(q)),'terminal SCSI error mismatch')
+            else:
+                p=q.get('response',{})
+                require(terminal['status']=='scsi_good' and observed_status==0 and isinstance(p,dict),'terminal invalid response status')
+                invalid=(cap==0 or transfer!=cap or p.get('layout_ok') is not True or
+                         (next_name.startswith('vpd_') and p.get('complete') is not True))
+                if next_name=='vpd_00' and not invalid:
+                    pages=p.get('advertised_pages',[])
+                    invalid=not isinstance(pages,list) or not all(isinstance(x,str) for x in pages)
+                require(invalid,'terminal response not demonstrably invalid')
+        return {'schema':'orico.diag.standard_batch.partial.v1',
+                'provenance':'owner_report_consistency_only','state':state,
+                'successful_prefix_queries':len(queries),'good':len(good),'rejected':len(bad),
+                'terminal_operation':next_name,'terminal_reported_scsi_status':observed_status,
+                'logical_device':device,'advertised_pages':advertised,
+                'power_proposal':proposal,'validated_mode_rows':mode_rows,
+                'planned_query_count':len(expected) if advertised is not None else None,
+                'not_attempted_operations':expected[len(queries)+1:] if advertised is not None else None,
+                'complete':False,'mode_payload_hashes_recomputed':False,
+                'same_device_attested':False,'physical_mapping_proven':False,
+                'terminal_cause_established':False,'write_performed':False,'live_authorized':False}
     # Compare only selected fields; no raw mode payloads were retained.
     pairs=[]
     for page in std.PAGE_CODES:

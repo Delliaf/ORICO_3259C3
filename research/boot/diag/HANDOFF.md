@@ -203,3 +203,7 @@ REPORT_DIAG7P.md; 51 queries,35 GOOD,16 expected 05/24/00 rejects; 13 approximat
 ## DIAG.7q — original read builder initialization and complete050 policy mode
 
 REPORT_DIAG7Q.md. Original cache/control selected slices:17408+2048 cases, separate initialization512 fill+2048 combined, both owner-local backups identical. Changeable cache copies2 bytes and uses initial body; normal accepted DBD1 caller clears255 before builder, so zero-body assumptions now established in sequential scope, not stale-device or IRQ proof. New batch workbench mode verifies full050 and marks width disagreements unresolved; 5 new groups,63 collected/60 pass/3 skip, actual owner-local report analyzed. CLASSIC new reload C-lift demonstrates possible disabled readback/runtime mismatch; no NVRAM, physical effect or write approval. No raw uploads/hardware/firmware. All audit gates retained.
+
+## DIAG.7r — stopped standard batch import
+
+REPORT_DIAG7R.md; 184 synthetic terminal scenarios, 4 new groups, 64 PASS/3 SKIP of67. Complete default strict, partial prefix after full preflight and consent only; terminal cause unknown, no failed payload export; actual interrupted hardware report unavailable. Intermediate checkpoint; continue same iteration.
