@@ -1,0 +1,777 @@
+{
+  "schema": "int-w08-43-readiness-v1",
+  "task": "TASK-17-009@1",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "scope": "Documentation-only adoption of exact source evidence; not qualified component, binding, new firmware or live operation.",
+  "pinned_heads": {
+    "W01": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+    "W01new": "a03988a1ffd5399787e5fec006d058fcc8221525",
+    "W08": "8478508b1a934ec34f3ba98c230f5f8242515bbe",
+    "GHIDRA": "9abee0db5fe94f1a175dd459f3549ce1388f902c",
+    "EMU": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d"
+  },
+  "source_pin_validation": {
+    "checked": 8,
+    "matched": 8,
+    "method": "INT GitHub exact file blob SHA comparison at W01 dcf7823696"
+  },
+  "object_manifest": {
+    "commit": "8478508b1a934ec34f3ba98c230f5f8242515bbe",
+    "path": "release/handoffs/2026-12-04-W08.43-w01-target-objects.json",
+    "blob": "21c8c0e6edf1eb8a960d08fd52df5939c15acfd9"
+  },
+  "library": {
+    "name": "w01_semantic_w2.lib",
+    "bytes": 74744,
+    "sha256": "f3a2ed3401bd4a0018b0152dc57b98aaa10c008dde1e1bf7a05afa805660e85c",
+    "model": "small",
+    "compiler": "SDCC4.5.0 #15242",
+    "per_source_real_compilation": 2,
+    "author_reported_deterministic": true,
+    "definition_count": 15,
+    "external_imports": [
+      "__gptrget",
+      "__gptrput",
+      "__mulint",
+      "__mulint_PARM_2",
+      "_jm_cread",
+      "_jm_xread",
+      "_jm_xwrite",
+      "_jm_xwrite_PARM_2"
+    ],
+    "extern_hal": [
+      "_jm_cread",
+      "_jm_xread",
+      "_jm_xwrite",
+      "_jm_xwrite_PARM_2"
+    ],
+    "extern_runtime": [
+      "__gptrget",
+      "__gptrput",
+      "__mulint",
+      "__mulint_PARM_2"
+    ],
+    "final_link": false,
+    "target_image": false
+  },
+  "modules": [
+    {
+      "id": "jm_w2_buffer_followup24",
+      "stage": "research_semantic_source__deterministic_relocatable_object",
+      "acceptance": "bounded_original_reference_research_only",
+      "source_pin": {
+        "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+        "path": "research/boot/phase22/jm_w2_buffer_followup24.c",
+        "blob": "83e9b81bddcc98d8a90a501a7f6379550872e5cd"
+      },
+      "semantic_evidence": {
+        "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+        "path": "research/boot/phase22/REPORT_24LM.md",
+        "blob": "4576df069c3c852dc349bc46f0beb368356bf281"
+      },
+      "module_exports": [
+        "_jm_buffer_followup"
+      ],
+      "imports": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "internal_imports": [],
+      "external_imports": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "object_rel": {
+        "bytes": 4268,
+        "sha256": "27533f18b0b9e3d5a7bfd8629568cbb532965f1032c14e468b5dc5d5d8d2b281"
+      },
+      "double_compile_author_result": "pass_reported_by_W08",
+      "independent_original_equivalence": "not_qualified_for_this_module",
+      "target_rom_hal_abi": "unknown",
+      "target_code_bank_placement": "not_qualified",
+      "target_link": "not_run",
+      "firmware_embedded": false,
+      "component_qualified_for_release": false,
+      "needed_owner": [
+        "W01",
+        "GHIDRA",
+        "EMU",
+        "W08"
+      ]
+    },
+    {
+      "id": "jm_w2_data_prepare24",
+      "stage": "research_semantic_source__deterministic_relocatable_object",
+      "acceptance": "bounded_original_reference_research_only",
+      "source_pin": {
+        "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+        "path": "research/boot/phase22/jm_w2_data_prepare24.c",
+        "blob": "aa572fa279d7860bcdbaa71411983ba4e7743d17"
+      },
+      "semantic_evidence": {
+        "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+        "path": "research/boot/phase22/REPORT_24LM.md",
+        "blob": "4576df069c3c852dc349bc46f0beb368356bf281"
+      },
+      "module_exports": [
+        "_jm_data_prepare_turn"
+      ],
+      "imports": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "internal_imports": [],
+      "external_imports": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "object_rel": {
+        "bytes": 17523,
+        "sha256": "5bb014442b056ea0b258001dfe1dbc3845d853a852180052e51af55b47a37dbc"
+      },
+      "double_compile_author_result": "pass_reported_by_W08",
+      "independent_original_equivalence": "not_qualified_for_this_module",
+      "target_rom_hal_abi": "unknown",
+      "target_code_bank_placement": "not_qualified",
+      "target_link": "not_run",
+      "firmware_embedded": false,
+      "component_qualified_for_release": false,
+      "needed_owner": [
+        "W01",
+        "GHIDRA",
+        "EMU",
+        "W08"
+      ]
+    },
+    {
+      "id": "jm_w2_foreground24",
+      "stage": "research_semantic_source__deterministic_relocatable_object",
+      "acceptance": "bounded_original_reference_research_only",
+      "source_pin": {
+        "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+        "path": "research/boot/phase22/jm_w2_foreground24.c",
+        "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
+      },
+      "semantic_evidence": {
+        "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+        "path": "research/boot/phase22/REPORT_24FG.md",
+        "blob": "af1efab7f7b23de71e831a36c558a913e9939466"
+      },
+      "module_exports": [
+        "_jm_engine_busy",
+        "_jm_foreground_ready",
+        "_jm_foreground_select",
+        "_jm_status_ready"
+      ],
+      "imports": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "internal_imports": [],
+      "external_imports": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "object_rel": {
+        "bytes": 9437,
+        "sha256": "414898dae56a4739f91cc505d41484b704ec56af2f229df8fc1a3084953ef98b"
+      },
+      "double_compile_author_result": "pass_reported_by_W08",
+      "independent_original_equivalence": "not_qualified_for_this_module",
+      "target_rom_hal_abi": "unknown",
+      "target_code_bank_placement": "not_qualified",
+      "target_link": "not_run",
+      "firmware_embedded": false,
+      "component_qualified_for_release": false,
+      "needed_owner": [
+        "W01",
+        "GHIDRA",
+        "EMU",
+        "W08"
+      ]
+    },
+    {
+      "id": "jm_w2_ingress24",
+      "stage": "research_semantic_source__deterministic_relocatable_object",
+      "acceptance": "bounded_original_reference_research_only",
+      "source_pin": {
+        "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+        "path": "research/boot/phase22/jm_w2_ingress24.c",
+        "blob": "5cfa839835f9964ab95861321794587c60e2a96a"
+      },
+      "semantic_evidence": {
+        "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+        "path": "research/boot/phase22/REPORT_24D.md",
+        "blob": "0896248e04ee7dabc07617c76c0a5644be2890d9"
+      },
+      "module_exports": [
+        "_jm_ingress_select"
+      ],
+      "imports": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "internal_imports": [],
+      "external_imports": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "object_rel": {
+        "bytes": 6709,
+        "sha256": "768aa5c5eb5e0d1642e77b44715a937b762e3653581f8075cc87535d3aad9ae6"
+      },
+      "double_compile_author_result": "pass_reported_by_W08",
+      "independent_original_equivalence": "not_qualified_for_this_module",
+      "target_rom_hal_abi": "unknown",
+      "target_code_bank_placement": "not_qualified",
+      "target_link": "not_run",
+      "firmware_embedded": false,
+      "component_qualified_for_release": false,
+      "needed_owner": [
+        "W01",
+        "GHIDRA",
+        "EMU",
+        "W08"
+      ]
+    },
+    {
+      "id": "jm_w2_inquiry24",
+      "stage": "research_semantic_source__deterministic_relocatable_object",
+      "acceptance": "bounded_original_reference_research_only",
+      "source_pin": {
+        "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+        "path": "research/boot/phase22/jm_w2_inquiry24.c",
+        "blob": "d2a41800e9f2d35205c09471d22f3f1dbbf9fb6b"
+      },
+      "semantic_evidence": {
+        "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+        "path": "research/boot/phase22/REPORT_24D.md",
+        "blob": "0896248e04ee7dabc07617c76c0a5644be2890d9"
+      },
+      "module_exports": [
+        "_jm_cdb_control",
+        "_jm_cdb_control_PARM_2",
+        "_jm_inquiry_b1"
+      ],
+      "imports": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "internal_imports": [],
+      "external_imports": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "object_rel": {
+        "bytes": 9450,
+        "sha256": "8166baa15c52303e76107481fa467eedbcafb6a19459cc5fdc1fe3bea3d023f2"
+      },
+      "double_compile_author_result": "pass_reported_by_W08",
+      "independent_original_equivalence": "not_qualified_for_this_module",
+      "target_rom_hal_abi": "unknown",
+      "target_code_bank_placement": "not_qualified",
+      "target_link": "not_run",
+      "firmware_embedded": false,
+      "component_qualified_for_release": false,
+      "needed_owner": [
+        "W01",
+        "GHIDRA",
+        "EMU",
+        "W08"
+      ]
+    },
+    {
+      "id": "jm_w2_queue_admission24",
+      "stage": "research_semantic_source__deterministic_relocatable_object",
+      "acceptance": "bounded_original_reference_research_only",
+      "source_pin": {
+        "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+        "path": "research/boot/phase22/jm_w2_queue_admission24.c",
+        "blob": "c424d322814ab9c50aad877e2c275f90a42a2463"
+      },
+      "semantic_evidence": {
+        "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+        "path": "research/boot/phase22/REPORT_24I.md",
+        "blob": "72158b5ca80126388e2c877e7f4c9a160f8bc9b3"
+      },
+      "module_exports": [
+        "_jm_queue_admission",
+        "_jm_queue_admission_PARM_2",
+        "_jm_queue_deferred_gate"
+      ],
+      "imports": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_ingress_select",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "internal_imports": [
+        "_jm_ingress_select"
+      ],
+      "external_imports": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "object_rel": {
+        "bytes": 7313,
+        "sha256": "af1843b1c43c992b147c026c462dc2492b509108816de55cbd1483bb9d5e3cd7"
+      },
+      "double_compile_author_result": "pass_reported_by_W08",
+      "independent_original_equivalence": "not_qualified_for_this_module",
+      "target_rom_hal_abi": "unknown",
+      "target_code_bank_placement": "not_qualified",
+      "target_link": "not_run",
+      "firmware_embedded": false,
+      "component_qualified_for_release": false,
+      "needed_owner": [
+        "W01",
+        "GHIDRA",
+        "EMU",
+        "W08"
+      ]
+    },
+    {
+      "id": "jm_w2_status24",
+      "stage": "research_semantic_source__deterministic_relocatable_object",
+      "acceptance": "bounded_original_reference_research_only",
+      "source_pin": {
+        "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+        "path": "research/boot/phase22/jm_w2_status24.c",
+        "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
+      },
+      "semantic_evidence": {
+        "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+        "path": "research/boot/phase22/REPORT_24FG.md",
+        "blob": "af1efab7f7b23de71e831a36c558a913e9939466"
+      },
+      "module_exports": [
+        "_jm_status_prepare"
+      ],
+      "imports": [
+        "__gptrget",
+        "__gptrput",
+        "__mulint",
+        "__mulint_PARM_2",
+        "_jm_cread",
+        "_jm_engine_busy",
+        "_jm_foreground_ready",
+        "_jm_status_ready",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "internal_imports": [
+        "_jm_engine_busy",
+        "_jm_foreground_ready",
+        "_jm_status_ready"
+      ],
+      "external_imports": [
+        "__gptrget",
+        "__gptrput",
+        "__mulint",
+        "__mulint_PARM_2",
+        "_jm_cread",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "object_rel": {
+        "bytes": 15067,
+        "sha256": "c42adb7e71e39784d75883cebcab48dc7120070a2cd95a7541795607a7b0facf"
+      },
+      "double_compile_author_result": "pass_reported_by_W08",
+      "independent_original_equivalence": "not_qualified_for_this_module",
+      "target_rom_hal_abi": "unknown",
+      "target_code_bank_placement": "not_qualified",
+      "target_link": "not_run",
+      "firmware_embedded": false,
+      "component_qualified_for_release": false,
+      "needed_owner": [
+        "W01",
+        "GHIDRA",
+        "EMU",
+        "W08"
+      ]
+    },
+    {
+      "id": "jm_w2_status_wait24",
+      "stage": "research_semantic_source__deterministic_relocatable_object",
+      "acceptance": "bounded_original_reference_research_only",
+      "source_pin": {
+        "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+        "path": "research/boot/phase22/jm_w2_status_wait24.c",
+        "blob": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
+      },
+      "semantic_evidence": {
+        "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+        "path": "research/boot/phase22/REPORT_24H.md",
+        "blob": "0320c377c8e54b692cd84697b919701dea303873"
+      },
+      "module_exports": [
+        "_jm_status_followup"
+      ],
+      "imports": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_foreground_ready",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "internal_imports": [
+        "_jm_foreground_ready"
+      ],
+      "external_imports": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "object_rel": {
+        "bytes": 3698,
+        "sha256": "d380500b0b35fd280919af0242ac3929657657edcc52613a7a3485bfdf5f45ca"
+      },
+      "double_compile_author_result": "pass_reported_by_W08",
+      "independent_original_equivalence": "not_qualified_for_this_module",
+      "target_rom_hal_abi": "unknown",
+      "target_code_bank_placement": "not_qualified",
+      "target_link": "not_run",
+      "firmware_embedded": false,
+      "component_qualified_for_release": false,
+      "needed_owner": [
+        "W01",
+        "GHIDRA",
+        "EMU",
+        "W08"
+      ]
+    }
+  ],
+  "contracts": [
+    {
+      "id": "C01",
+      "topic": "HAL XDATA read/write",
+      "symbols": [
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "state": "unbound",
+      "owners": [
+        "W01",
+        "GHIDRA"
+      ],
+      "consumers": [
+        "W08",
+        "EMU"
+      ],
+      "needed": "Pin original semantic read/write address space, side effects, errors, bank/DPS and SDCC calling convention; verify whether parameter symbol represents compiler calling layout. No assumed MMIO mapping."
+    },
+    {
+      "id": "C02",
+      "topic": "CODE read and ROM interface",
+      "symbols": [
+        "_jm_cread"
+      ],
+      "state": "unbound",
+      "owners": [
+        "W01",
+        "GHIDRA"
+      ],
+      "consumers": [
+        "W08",
+        "EMU"
+      ],
+      "needed": "Pin original CODE reader and bank selection, ROM callback/dispatch entry, CODE-data and unknown special flow; distinguish proven software read from physical mapping."
+    },
+    {
+      "id": "C03",
+      "topic": "SDCC runtime and ABI",
+      "symbols": [
+        "__gptrget",
+        "__gptrput",
+        "__mulint",
+        "__mulint_PARM_2"
+      ],
+      "state": "expected_runtime_library_not_final_linked",
+      "owners": [
+        "W08"
+      ],
+      "consumers": [
+        "GHIDRA",
+        "W01"
+      ],
+      "needed": "Resolve from pinned actual SDCC libraries at intended link, inspect map/library member symbol ownership; preserve model-small and no silent ABI mixing."
+    },
+    {
+      "id": "C04",
+      "topic": "Target CODE placement/relocation",
+      "symbols": [],
+      "state": "not_qualified",
+      "owners": [
+        "GHIDRA",
+        "W08"
+      ],
+      "consumers": [
+        "INT",
+        "AUDIT"
+      ],
+      "needed": "Exact W2 bank/ROM/startup/entry map, placement, all affected CODE-as-data reads, direct/indirect jump and IRQ reachability, checksum/config and overlap proofs. No inferred free space from decompiler percentages."
+    },
+    {
+      "id": "C05",
+      "topic": "Stack/IRAM/ABI ownership",
+      "symbols": [],
+      "state": "not_qualified",
+      "owners": [
+        "W01",
+        "GHIDRA",
+        "W08"
+      ],
+      "consumers": [
+        "EMU",
+        "AUDIT"
+      ],
+      "needed": "Actual frame/bank/DPS, return/clobber conventions, callback/IRQ preemption, reentrancy, IRAM stack and XRAM bounds; distinguish six-module synthetic 24K from eight-module firmware integration."
+    },
+    {
+      "id": "C06",
+      "topic": "End-to-end original command/status lifetime",
+      "symbols": [],
+      "state": "incomplete_original_semantics",
+      "owners": [
+        "W01",
+        "EMU"
+      ],
+      "consumers": [
+        "CLASSIC",
+        "W08",
+        "AUDIT"
+      ],
+      "needed": "Continue latest 24N/O beyond 67D8/D4B3, identify live event/owner/generation/freshness, DMA completion, externally acknowledged status and independent full original/native lifecycle; no staged write as completed command."
+    },
+    {
+      "id": "C07",
+      "topic": "Independent W01 eight-module candidate validation",
+      "symbols": [],
+      "state": "not_run_as_integrated_candidate",
+      "owners": [
+        "EMU",
+        "W01",
+        "GHIDRA"
+      ],
+      "consumers": [
+        "W08",
+        "AUDIT"
+      ],
+      "needed": "Compare relevant actual original machine-code paths with independently compiled candidate under same bounded and separately specified oracle/fixtures; call/event provenance and negative controls; new mapping only after reviewed contract."
+    },
+    {
+      "id": "C08",
+      "topic": "Target link and image separation",
+      "symbols": [],
+      "state": "builder_operational__native_image_missing",
+      "owners": [
+        "W08"
+      ],
+      "consumers": [
+        "INT",
+        "AUDIT",
+        "LEAD"
+      ],
+      "needed": "After reviewed bindings, produce exact link map and component/dependency report in allowed scope, preserve registered profiles separate; no export/flash or physical admission without existing gates."
+    },
+    {
+      "id": "C09",
+      "topic": "F03/F05 and safety qualification",
+      "symbols": [],
+      "state": "four_formal_blockers_open",
+      "owners": [
+        "AUDIT",
+        "LEAD"
+      ],
+      "consumers": [
+        "W08",
+        "CLASSIC",
+        "INT"
+      ],
+      "needed": "Independent disposition only on exact new applicable evidence, preserve four formal blockers, G0–G6/EQ and physical/export approvals."
+    }
+  ],
+  "evidence": [
+    {
+      "key": "E-W08-43",
+      "status": "author_reported_verified_doc",
+      "pins": [
+        {
+          "commit": "8478508b1a934ec34f3ba98c230f5f8242515bbe",
+          "path": "release/handoffs/2026-12-04-W08.43-native-W2-builder.md",
+          "blob": "a243bd64e08a68c931abad6c88a951cf8de2aba3"
+        },
+        {
+          "commit": "8478508b1a934ec34f3ba98c230f5f8242515bbe",
+          "path": "release/handoffs/2026-12-04-W08.43-w01-target-objects.json",
+          "blob": "21c8c0e6edf1eb8a960d08fd52df5939c15acfd9"
+        },
+        {
+          "commit": "8478508b1a934ec34f3ba98c230f5f8242515bbe",
+          "path": "release/handoffs/2026-12-04-W08.43-combined-builder.json",
+          "blob": "7a91fade34555c4948226000ff2722799592172b"
+        },
+        {
+          "commit": "8478508b1a934ec34f3ba98c230f5f8242515bbe",
+          "path": "release/handoffs/RESULT-W08-LEGACY8-011.json",
+          "blob": "c35b2379e0350c0158de322d4a221ed5c51d2e03"
+        }
+      ],
+      "meaning": "Eight deterministic rel objects and sdar, real one-shot builder; old profile hashes unchanged; not embedded in SPI."
+    },
+    {
+      "key": "E-W08-42",
+      "status": "author_reported_verified_doc",
+      "pins": [
+        {
+          "commit": "8478508b1a934ec34f3ba98c230f5f8242515bbe",
+          "path": "release/handoffs/2026-12-04-W08.42-actual-source-builder.md",
+          "blob": "c03a6e3b7e13e6fd41a45d79ba97890db208e7bd"
+        },
+        {
+          "commit": "8478508b1a934ec34f3ba98c230f5f8242515bbe",
+          "path": "release/handoffs/RESULT-W08-LEGACY8-010.json",
+          "blob": "9b1b053c1a0962cda36af778bfad634fc19c02a8"
+        }
+      ],
+      "meaning": "Operational original-dependent seven-module registered-profile batch builder, not full Native target image."
+    },
+    {
+      "key": "E-W01-24K-LM",
+      "status": "bounded_original_reference_and_synthetic_joint",
+      "pins": [
+        {
+          "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+          "path": "research/boot/phase22/REPORT_24K.md",
+          "blob": "e332fd392f0a045de25ebffaf0ec7d9077ed4b3d"
+        },
+        {
+          "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+          "path": "research/boot/phase22/REPORT_24LM.md",
+          "blob": "4576df069c3c852dc349bc46f0beb368356bf281"
+        },
+        {
+          "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+          "path": "research/boot/phase22/RESULT-W01-LEGACY1-24K.json",
+          "blob": "1644123ce1e4387801ce1ca3d017353113caac9c"
+        },
+        {
+          "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+          "path": "research/boot/phase22/RESULT-W01-LEGACY1-24LM.json",
+          "blob": "ee4739dd89dd8c70295417ebeb6a392d170e9447"
+        }
+      ],
+      "meaning": "Six-module 24K synthetic source joint host/target fixture and two 24LM modules original-lift comparisons, not eight-body target original equivalence."
+    },
+    {
+      "key": "E-W01-24NO",
+      "status": "newer_bounded_original_reference",
+      "pins": [
+        {
+          "commit": "a03988a1ffd5399787e5fec006d058fcc8221525",
+          "path": "research/boot/phase22/REPORT_24N.md",
+          "blob": "9adc8d854ef4610c3f0111bd2b609d848e691687"
+        },
+        {
+          "commit": "a03988a1ffd5399787e5fec006d058fcc8221525",
+          "path": "research/boot/phase22/REPORT_24O.md",
+          "blob": "2d96487fbf1e224e5fddb84fa3a41c968b38988d"
+        },
+        {
+          "commit": "a03988a1ffd5399787e5fec006d058fcc8221525",
+          "path": "research/boot/phase22/RESULT-W01-LEGACY1-24NO.json",
+          "blob": "e447c6d612132fb767d1ce3ad00d05b0abfa2b67"
+        }
+      ],
+      "meaning": "Indirection/descriptor/command staging progressed beyond W08.43 input snapshot, stops before downstream acceptance; two new sources NOT included among eight."
+    },
+    {
+      "key": "E-GHIDRA",
+      "status": "bounded_independent_other_functions",
+      "pins": [
+        {
+          "commit": "9abee0db5fe94f1a175dd459f3549ce1388f902c",
+          "path": "tools/ghidra-jms56x/W2_MORE_SEMANTICS_QUALIFIED.md",
+          "blob": "06ec250d1b101b012ad727c744c39308a081ae1e"
+        },
+        {
+          "commit": "9abee0db5fe94f1a175dd459f3549ce1388f902c",
+          "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-016.json",
+          "blob": "570d66d76f4d879a6a74aaea30bf8dc32d98fce5"
+        }
+      ],
+      "meaning": "20 selected original W2 setter C bodies independently tested at bounded IRAM software effects; 53689/54544 structural starts not eight-module HAL or target ABI proof."
+    },
+    {
+      "key": "E-EMU",
+      "status": "bounded_original_native",
+      "pins": [
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/docs/E4A_W2_CALLBACK_CHAIN.md",
+          "blob": "4e7f9977519549b57ab24ef715e096f5618d4d85"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/RESULT-EMU-LEGACY15-W2-CALLBACK-CHAIN.json",
+          "blob": "b653a748b7ed316f099f45fa220582f92d752156"
+        }
+      ],
+      "meaning": "768-case nested original callback chain, selected 64-turn normal boot did not reach studied producers; no full eight-module compiled candidate, natural W1/W2 or transport."
+    }
+  ],
+  "formal_blockers": [
+    "BLK-AUD-TASK-17-001-03-01",
+    "BLK-AUD-TASK-17-002-02-01",
+    "BLK-AUD-TASK-17-002-02-02",
+    "BLK-AUD-TASK-17-002-02-03"
+  ],
+  "pr40": {
+    "head": "4c5909825b3c13cd27c7e6e70a879792c5d54bd2",
+    "review_id": 6180121432,
+    "disposition": "INT nonblocking COMMENT: scoped owner authorization documentation matches owner confirmations; no additional permissions granted by review."
+  },
+  "validation": "INT GitHub metadata/pin and symbol graph only; no new SDCC execution, original native execution, hardware or full external schema validation."
+}
