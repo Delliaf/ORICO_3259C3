@@ -195,3 +195,7 @@ REPORT_DIAG7M.md. New read-only optional Windows System event collector and offl
 ## DIAG.7n/7o — batch storage diagnostics and USB Bench 0.5.0
 
 REPORT_DIAG7N.md: 13 standard response types, SMART JSON, selected cross-report comparison, 157234+ synthetic matrix cases; 58 workbench groups collected /55 PASS/3 SKIP. REPORT_DIAG7O.md/trial050: maximum51 standard requests, 37 new forms, first five preserve040, explicit STANDARD consent; only precise current unsupported statuses allowed to continue, other anomalies stop. 80/80 host tests twice, selftest PASS, exact patch replay. Actual Windows050 NOT RUN, no settings changed, no vendor/ATA passthrough/Flash/MMIO in default. Await physical report; legacy 040 importer does not yet support full050. No private transfer or release.
+
+## DIAG.7p — physical 050 and original standard mode paths
+
+REPORT_DIAG7P.md; 51 queries,35 GOOD,16 expected 05/24/00 rejects; 13 approximately2s,3 approximately1ms. 20 selected width pairs agree. Standby bit1/timer6000 current/saved; default18000, changeable FFFFFFFF; WCE true current/default/saved and changeable bit true, RCD false, not actual ATA cache state. Original two local baseline copies verified six spans/two banks, bounded tested page selection20 cases/image and cache flag/setting staging anchors; no execution of setter/commit. New complete-only verify_report050.py actual report PASS,14 mutants rejected; mode_firmware_witness.py both baseline copies PASS, mutated baseline rejected. No raw uploads, writes or new hardware. All existing safety gates remain.
