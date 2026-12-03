@@ -1,0 +1,18 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": {
+    "bypass_original_equivalent": 4288,
+    "known_selector_mismatch_bypass": 16,
+    "scoped_latch": 112,
+    "scoped_prior_preserved": 96,
+    "scoped_success": 16
+  },
+  "hardware_validated": false,
+  "lift_steps": 177424,
+  "max_additional_stack_bytes": 7,
+  "reads": 8816,
+  "release_approved": false,
+  "scope": "local detached hooks, original tail comparison on bypass, opcode VM vs regenerated C lift, DPS0; no IRQ or placement proof",
+  "total_cases": 4512,
+  "writes": 208
+}
