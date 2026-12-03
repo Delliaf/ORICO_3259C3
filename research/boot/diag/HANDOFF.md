@@ -119,3 +119,7 @@ See USB_BENCH_CPU_TRACE.md, USB_BENCH_MMIO_021.json, verify_cpu_views.py. 589/58
 ## Whole-view access survey / EP0
 
 REPORT_ACCESS_SURVEY.md and ACCESS_SURVEY_RESULTS.json; 54544 verified candidate instructions incl410 W2 orphan, 72 fixed CPU->XDATA projections, 169 DLL export names. Original EP0 classifier268248 bounded cases twice, no vendor-type route in primary grid; no generic CPU read found. Generic 59F7 indirect IRAM path exists; direct kind39 writers only01/FF, indirect/stack/unresolved unknown. No new hardware access or release; next actual CPU projections and management/ROM boundary review.
+
+## CPU projection and generic pointer independent bounded execution
+
+REPORT_CPU_PROJECTION.md, CPU_PROJECTION_RESULTS.json, audit_cpu_projection.py; 297984 original local cases twice. 59F7 kind0 IRAM,1 XDATA,FE paged unknown trap, remaining CODE, not host-selectable proven. 4C42 copies3450->44,3510..12->4A..4C; A8C3 maps selected IRAM to351B, B18F maps to3513 with guards. Physical XDATA3450=01/3510..12=000000/3513..14=0000/3518..1B=00000000/34F5=0D; no simultaneous CPU state or causal proof. No new live command, ROM mapping or firmware modification. Need native/Ghidra comparison and remaining vendor-carrier boundaries.
