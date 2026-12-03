@@ -1,6 +1,6 @@
 # INT cross-stream intake and review routing
 
-Scope: non-promoting inventory. Exact sources, result IDs, role state pointers, all observed branch and issue/PR metadata and staged record blob pins are in INTAKE-QUEUE.json. TASK-17-001@2 remains reviewing; LEAD owns task revisions. No global waiting, no new task IDs. Prior F05 review and all three formal blockers retained.
+Scope: non-promoting inventory. Exact sources, result IDs, role state pointers, all observed branch and issue/PR metadata and staged record blob pins are in INTAKE-QUEUE.json. TASK-17-001@3 delivery accepted; TASK-17-004@1 claimed. LEAD owns task revisions. Four formal blockers retained; see [reviewed adoption manifest](adoption/CARRY-CONTRACT.json). Historical inventory below is pinned, not a fresh scan.
 
 ## Intake dispositions
 
@@ -38,14 +38,14 @@ New exact independent original/candidate lifecycle evidence with separate oracle
 Review trigger: Material new evidence meeting specific blocker closure conditions; no re-review of unchanged lineage metadata.
 Existing formal IDs: BLK-AUD-TASK-17-002-02-01, BLK-AUD-TASK-17-002-02-02, BLK-AUD-TASK-17-002-02-03
 
-### F03-coherence (P0) — critical_risk_pending_actual_producer_evidence
+### F03-coherence (P0) — formal scoped blocker open
 Authoritative current capacity/owner generation, actual producer/consumer and descriptor lifetime, independent validation of stable checked range through commit; not another explicit synthetic table swap.
-Review trigger: Concrete new coherence evidence or defined affected candidate promotion; not a new formal AUDIT blocker assigned by INT.
-No new formal blocker allocated by INT.
+Review trigger: Concrete new coherence evidence or defined affected candidate promotion; formal AUDIT blocker BLK-AUD-TASK-17-001-03-01 applies to affected EXP05 qualification only.
+Existing formal ID: BLK-AUD-TASK-17-001-03-01.
 
-### carry-source-pilot (P1) — ready_for_scoped_source_contract_review_when_LEAD_reserves_promotion
+### carry-source-pilot (P1) — reviewed documentation adopted on PR37, target pending
 Review pinned historic original ABI/caller and candidate differential lineage, exact source and link hashes; preserve two placements and one source identity. For target adoption require actual composition/CODE-as-data/IRQ and affected regressions.
-Review trigger: One defined narrow source/contract adoption review after LEAD reserves scope; do not repeat already executed identical compiler run.
+Review trigger: Existing AUD-TASK-17-001-02 PASS consumed under TASK-17-004; no repeat review or compile. Affected author/W08 review and actual composition needed before further promotion.
 No new formal blocker allocated by INT.
 
 ### identity-capacity (P1) — host_candidates_staged_mapping_pending
@@ -81,3 +81,6 @@ No new formal blocker allocated by INT.
 ## Integration actually prepared
 
 Source inventory 147 current source paths/147 unique blobs; 201 occurrences across seven trees/151 unique blobs, 50 redundant occurrences, four historical-only blobs. Staging includes 52 schema-shaped evidence/claim/test/function/entry/ABI/module/register/symbol records and one index; seven target-link instances (six distinct compiled hashes, four source files), two host-only candidates. No source file copied or modified. Two carry placements are separate original entries, not double counted as source blobs. Strongest narrow candidate for scoped source/contract adoption: MOD-INT-0003/0004 and ABI-INT-0001/0002, contingent on required review/LEAD scope; no target/profile promotion. Existing shared v1 remains untouched. Staged tree readback 52/52 record paths (current tree metadata and index correspondence). No firmware test by INT, private input use, hardware, ATL or workflow action. Historical semantic source classification remains incomplete, no percentage of reconstruction inferred.
+
+## Amendment — TASK-17-004
+The approved documentation contract is indexed in [CARRY-CONTRACT.md](adoption/CARRY-CONTRACT.md); [machine manifest](adoption/CARRY-CONTRACT.json) is authoritative for the narrow acceptance and exact pins. Original staged files/index remain unchanged for the full validator. TEST-INT-0001@2 corrects provenance-control terminology only, and the two carry digest entries distinguish 31 linked bytes from the padded 34-byte extent; no new compile. F03 is now formally blocked by AUDIT; no global research block. No other module or profile promoted.

@@ -1,7 +1,7 @@
 {
   "format": "INT intake and review routing, not authoritative task state",
   "date": "2026-12-03",
-  "governance": "TASK-17-001@2 reviewing; LEAD #7378814543 and #7378828324 permit continuing non-promoting inventory; broader OWNER direction, no new TASK ID or unauthorized promotion",
+  "governance": "TASK-17-001@3 delivery accepted; TASK-17-004@1 claimed #7380747894. Documentation-only reviewed contract adoption; LEAD owns lifecycle and merge.",
   "scope": "All formal RESULT envelopes located at the sampled active refs, all role resume/handoff pointers, current issue/PR catalog and latest relevant open-issue comments. Historical full source and comment content not exhaustively examined.",
   "roles": [
     {
@@ -293,7 +293,29 @@
       "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
       "path": "docs/audit/reviews/AUD-TASK-17-002-02.json",
       "blob": "b5fd78c306c8b8fbbb53902300706fa481d9c665"
-    }
+    },
+    "cross_stream": [
+      {
+        "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+        "path": "docs/audit/reviews/AUD-TASK-17-001-01.json",
+        "blob": "423d70bdd02898d1d67632decb17fac2399812f0"
+      },
+      {
+        "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+        "path": "docs/audit/reviews/AUD-TASK-17-001-02.json",
+        "blob": "391e7d513989af3d86da4b8964094f73b0e38f9e"
+      },
+      {
+        "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+        "path": "docs/audit/reviews/AUD-TASK-17-001-03.json",
+        "blob": "386597a71f3e66b7d45fc45d8312b480b6e31ea1"
+      },
+      {
+        "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+        "path": "docs/audit/reviews/AUD-TASK-17-002-02-rev2.json",
+        "blob": "6a9f991e3357cc4c8e136b946d06357e2ed9a4da"
+      }
+    ]
   },
   "branches": [
     {
@@ -783,8 +805,10 @@
     {
       "key": "F03-coherence",
       "priority": "P0",
-      "state": "critical_risk_pending_actual_producer_evidence",
-      "formal_blockers": [],
+      "state": "formal_scoped_blocker_open_waiting_actual_producer_evidence",
+      "formal_blockers": [
+        "BLK-AUD-TASK-17-001-03-01"
+      ],
       "evidence": [
         "CLAIM-INT-0004@1"
       ],
@@ -795,12 +819,12 @@
         "EMU"
       ],
       "needed": "Authoritative current capacity/owner generation, actual producer/consumer and descriptor lifetime, independent validation of stable checked range through commit; not another explicit synthetic table swap.",
-      "review_trigger": "Concrete new coherence evidence or defined affected candidate promotion; not a new formal AUDIT blocker assigned by INT."
+      "review_trigger": "Material new evidence meeting AUD-TASK-17-001-03 closure condition; exact affected EXP05 variants only."
     },
     {
       "key": "carry-source-pilot",
       "priority": "P1",
-      "state": "ready_for_scoped_source_contract_review_when_LEAD_reserves_promotion",
+      "state": "documentation_adopted_on_pr37_target_not_qualified",
       "formal_blockers": [],
       "evidence": [
         "ABI-INT-0001@1",
@@ -815,7 +839,7 @@
         "GHIDRA"
       ],
       "needed": "Review pinned historic original ABI/caller and candidate differential lineage, exact source and link hashes; preserve two placements and one source identity. For target adoption require actual composition/CODE-as-data/IRQ and affected regressions.",
-      "review_trigger": "One defined narrow source/contract adoption review after LEAD reserves scope; do not repeat already executed identical compiler run."
+      "review_trigger": "No duplicate unchanged source-contract review; affected author/W08 review and concrete composition evidence before source/target adoption."
     },
     {
       "key": "identity-capacity",
@@ -909,12 +933,12 @@
     },
     {
       "role": "AUDIT",
-      "needed": "Consume existing F05 metadata pass and three blocker conditions, review only new closure evidence or defined adoption review.",
+      "needed": "Four scoped formal blockers; review only material new closure evidence or new defined promotion, not unchanged carry contract.",
       "avoid": "No duplicate F05 metadata audit."
     },
     {
       "role": "LEAD",
-      "needed": "Register this intake/checkpoint and exact role pointers, acknowledge staged-only scope; reserve narrow adoption task if appropriate and consolidate environment dependencies.",
+      "needed": "Record TASK-17-004 result and review PR37 documentation; coordinate TASK-17-005 validation. No duplicate audit.",
       "avoid": "No need to interrupt ongoing research."
     },
     {
@@ -1317,5 +1341,24 @@
         "blob": "9ddce44070c164dd676d3314ea4cddd1665946d8"
       }
     ]
-  }
+  },
+  "formal_blockers": [
+    {
+      "id": "BLK-AUD-TASK-17-002-02-01",
+      "state": "open"
+    },
+    {
+      "id": "BLK-AUD-TASK-17-002-02-02",
+      "state": "open"
+    },
+    {
+      "id": "BLK-AUD-TASK-17-002-02-03",
+      "state": "open"
+    },
+    {
+      "id": "BLK-AUD-TASK-17-001-03-01",
+      "state": "open"
+    }
+  ],
+  "adoption_manifest": "docs/integration/adoption/CARRY-CONTRACT.json"
 }

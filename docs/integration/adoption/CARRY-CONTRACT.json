@@ -1,0 +1,164 @@
+{
+  "format": "INT-documentation-adoption-v1",
+  "task": "TASK-17-004@1",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "reviewed_checkpoint": "642addcdf323c014aff90af040cdec148e1e8802",
+  "authority": {
+    "reservation": "https://github.com/Delliaf/ORICO_3259C3/issues/17#issuecomment-7380274827",
+    "lead": "https://github.com/Delliaf/ORICO_3259C3/issues/17#issuecomment-7380355966",
+    "reviews": [
+      {
+        "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+        "path": "docs/audit/reviews/AUD-TASK-17-001-01.json",
+        "blob": "423d70bdd02898d1d67632decb17fac2399812f0"
+      },
+      {
+        "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+        "path": "docs/audit/reviews/AUD-TASK-17-001-02.json",
+        "blob": "391e7d513989af3d86da4b8964094f73b0e38f9e"
+      },
+      {
+        "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+        "path": "docs/audit/reviews/AUD-TASK-17-001-03.json",
+        "blob": "386597a71f3e66b7d45fc45d8312b480b6e31ea1"
+      },
+      {
+        "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+        "path": "docs/audit/reviews/AUD-TASK-17-002-02-rev2.json",
+        "blob": "6a9f991e3357cc4c8e136b946d06357e2ed9a4da"
+      }
+    ]
+  },
+  "status": "accepted_reviewed_contract_documentation_on_PR37_pending_merge",
+  "objects": [
+    {
+      "ref": "FN-INT-0001@1",
+      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
+      "path": "docs/integration/staging/function/FN-INT-0001.json",
+      "blob": "4e0e0a67f078d14e090928c512245bb0a2fdd7f3",
+      "disposition": "accepted_bounded_contract_documentation"
+    },
+    {
+      "ref": "FN-INT-0002@1",
+      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
+      "path": "docs/integration/staging/function/FN-INT-0002.json",
+      "blob": "366c94bef2fa1dbd73fe41cb6241ed5d7cf78681",
+      "disposition": "accepted_bounded_contract_documentation"
+    },
+    {
+      "ref": "EP-INT-0001@1",
+      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
+      "path": "docs/integration/staging/entry/EP-INT-0001.json",
+      "blob": "1b20a1917c0dc54bea78fc0d5202199f9a8351c5",
+      "disposition": "accepted_bounded_contract_documentation"
+    },
+    {
+      "ref": "EP-INT-0002@1",
+      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
+      "path": "docs/integration/staging/entry/EP-INT-0002.json",
+      "blob": "d80b846fd74a126f6d2b5edf17fd7db2853e9ea4",
+      "disposition": "accepted_bounded_contract_documentation"
+    },
+    {
+      "ref": "ABI-INT-0001@1",
+      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
+      "path": "docs/integration/staging/abi/ABI-INT-0001.json",
+      "blob": "0c35ef22005d545d3790343811632cb3f4249e4b",
+      "disposition": "accepted_bounded_contract_documentation"
+    },
+    {
+      "ref": "ABI-INT-0002@1",
+      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
+      "path": "docs/integration/staging/abi/ABI-INT-0002.json",
+      "blob": "e6c462bdecb4c68f13bd574a91a439a34d2d6152",
+      "disposition": "accepted_bounded_contract_documentation"
+    },
+    {
+      "ref": "MOD-INT-0003@1",
+      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
+      "path": "docs/integration/staging/module/MOD-INT-0003.json",
+      "blob": "0af1bb97d28c392b0c8bd741ce91dfbff38ecd61",
+      "disposition": "source_contract_reviewed_candidate_not_qualified"
+    },
+    {
+      "ref": "MOD-INT-0004@1",
+      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
+      "path": "docs/integration/staging/module/MOD-INT-0004.json",
+      "blob": "d90f25e8c5715ac171875d0e11ed22507f37c198",
+      "disposition": "source_contract_reviewed_candidate_not_qualified"
+    }
+  ],
+  "source_identity": {
+    "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+    "path": "patches/native/carry_zero.c",
+    "blob": "f495e6943f25fdcbad1c2749ce3f4989512edea6"
+  },
+  "placement_instances": [
+    {
+      "module": "MOD-INT-0003@1",
+      "source": {
+        "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+        "path": "patches/native/carry_zero.c",
+        "blob": "f495e6943f25fdcbad1c2749ce3f4989512edea6"
+      },
+      "linked_size_bytes": 31,
+      "reserved_size_bytes": 34,
+      "padding_size_bytes": 3,
+      "padded_extent_sha256": "0c9b6c767ff9eb9e67dec29a5dd9bdf8c61bb2a5d63cd850b2258c04004b292b",
+      "unPadded_link_sha256": null,
+      "scope": "source-only reproduction; not target layout/placement"
+    },
+    {
+      "module": "MOD-INT-0004@1",
+      "source": {
+        "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+        "path": "patches/native/carry_zero.c",
+        "blob": "f495e6943f25fdcbad1c2749ce3f4989512edea6"
+      },
+      "linked_size_bytes": 31,
+      "reserved_size_bytes": 34,
+      "padding_size_bytes": 3,
+      "padded_extent_sha256": "0c9b6c767ff9eb9e67dec29a5dd9bdf8c61bb2a5d63cd850b2258c04004b292b",
+      "unPadded_link_sha256": null,
+      "scope": "source-only reproduction; not target layout/placement"
+    }
+  ],
+  "scope": "Only normal-return source contract and original bounded entry identities within AUD-TASK-17-001-02. No placement, firmware source transfer, target qualification, physical semantics, denied-read behavior, complete PSW, stack or IRQ qualification.",
+  "test_amendment": {
+    "original": {
+      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
+      "path": "docs/integration/staging/test/TEST-INT-0001.json",
+      "blob": "8cf928ad626bd325b0d205329c33fe4b946eebbd"
+    },
+    "corrected_ref": "TEST-INT-0001@2",
+    "path": "docs/integration/adoption/TEST-INT-0001-rev2.json",
+    "reason": "Provenance controls are not negative tests; original staged @1 and review pins remain immutable."
+  },
+  "author_review": {
+    "GHIDRA": "Historical author contract and caller evidence consumed; no explicit review of this new documentation revision observed. No new tests requested.",
+    "W08": "Historical source and registered compilation evidence consumed; no explicit review of this new documentation revision observed. Target/source migration requires affected author and W08 review under PROCESS."
+  },
+  "remaining_target_prerequisites": [
+    "Defined target composition and affected entry/return, CODE-data and asynchronous/stack noninterference evidence",
+    "Relevant changed-path regression and independent review; applicable G0-G6 and separate owner physical authorization"
+  ],
+  "formal_blockers": [
+    {
+      "id": "BLK-AUD-TASK-17-002-02-01",
+      "state": "open"
+    },
+    {
+      "id": "BLK-AUD-TASK-17-002-02-02",
+      "state": "open"
+    },
+    {
+      "id": "BLK-AUD-TASK-17-002-02-03",
+      "state": "open"
+    },
+    {
+      "id": "BLK-AUD-TASK-17-001-03-01",
+      "state": "open"
+    }
+  ],
+  "other_records": "Remaining staged candidates/observations unchanged, no other adoption; v1 compatibility files unchanged. Original 52-record staging remains exact reviewed snapshot for TASK-17-005."
+}
