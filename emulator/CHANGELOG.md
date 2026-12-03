@@ -82,3 +82,6 @@
 
 ## Restored ATL qualification — 2026-12-03
 Coordinator restoration #17 comment7363106175; clean assigned worktree at 9610ebef7b4410d986a5e942f87f10ea8f09e67f. Reacquired owner-authorized pinned archive outside Git, SHA verified. Exact UART report recovered by new native execution:34 cases/34 replays, SHA256 972bc9d893a9d19903409997a5ebdb096b570da1998a11a94996d41278515b99, Git blob d90d07dbbe4ba87e00f14044f6a2e292c281a693, identical to previously observed original run. Full build --test exit0:130 Python tests,598884 C step/trap checks across18 groups. Prior repeat/full regression uncertainty resolved; sanitizer not rerun. No hardware or lifecycle actions. Current next AB39 continuous native transfer. W01/DIAG 41016b4 physical host-visible RAM capture is conditional, not reset default or DMA producer; W05 080d8ea scope; W08 f86adf2; W07 4dd9342 selector independent evidence.
+
+## E4A-W2-AB39 native transfer checkpoint
+- Strict optional transfer contract source and four targeted unit groups PASS; native full matrix pending, no qualification claim. See docs/E4A_W2_AB39_NATIVE.md.

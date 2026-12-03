@@ -57,3 +57,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-AB39 reference amendment
 - I08/I20: independent bounded fragment contract only. Explicit4FF8, prior3480, two transaction poll profiles and3601..4 data observations; no physical DMA or freshness assumption. 7F/9D matching adjacent bytes and C2 three special paths observed. Native continuation still open.
+
+## E4A-W2-AB39 native amendment
+- I08/I20: optional exact transfer setup and distinct external fresh eight-byte completion observation, no physical DMA implementation. Missing readback denies despite initialized RAM. Native matrix pending; actual exploratory AB85->7916 verified.
