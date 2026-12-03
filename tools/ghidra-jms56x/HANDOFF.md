@@ -180,3 +180,6 @@ See ANNOTATION_TRANSACTION_QUALIFICATION.md. Actual cross-chat access via lowerc
 
 ## Unified classified-view decompiler
 ClassifiedDecompile.java and classified_decompiler.py: actual complete synthetic wrapper PASS on all3 profiles,9/9 C with correct return values; original local plan54544 instructions/1190 candidates, original full Ghidra NOT RUN. See CLASSIFIED_DECOMPILER.md. No original transfer, hardware or firmware change. Next special-flow separation and original local qualification.
+
+## Classified semantic inline overlay
+22 copies,10 switches,188 switch records,210 conditional continuations,668 bytes data; 13 additional conditional graph regions,2315 new unique classified instructions vs1190 ordinary candidate bodies, combined30839. Two exact original-local outputs and 7 synthetic parser checks. Nine W2 special transfers opaque; no actual new original Ghidra C. See CLASSIFIED_SEMANTIC_FLOW.md. No original transfer, firmware or hardware change.
