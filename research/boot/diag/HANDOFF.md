@@ -95,3 +95,7 @@ See REPORT_DIAG6M.md, diag6m.py, RESULTS_DIAG6M.json, diagnostic_decode.py, test
 ## Owner USB bench observation 0.1.4
 
 See USB_BENCH_20261203.md. One expendable disk, 13/13 SCSI GOOD; 152D:0561 rev0007, SuperSpeed/UASPStor, config121, BOS22; advertised B1=1, B2 LBPU=1, RC16 LBPME=0/LBPRZ=0, capacity4000787030016, block512, physical exponent0, current power enabled/raw6000; C3 87 bytes matches USB IDs. Disk type and installed image hash not established. No UNMAP, sector I/O, E0, DF, Flash, writes or patch tested. Trial0.1.5 owner-local archive adds only fixed E0 with separate consent after C3 match, 27 synthetic tests twice; physical result pending. Existing offline workbench unchanged. W02/W03/W05/W08/coordination notified; no new finding ID or release gate closure.
+
+## Owner USB bench E0/DF and proposed monitor
+
+See USB_BENCH_E0_DF_MONITOR.md. Hardware 0.1.5 E0=0565 and 0.1.6 fixed DF XDATA34AC..34AF=152D0561 match C3/USB, 15/15 GOOD. No firmware hash or arbitrary read proof. 0.1.8 owner-local archive adds bounded ten-field W2 RAM monitor, 46 extra requests, 45 synthetic groups twice; new ranges physical NOT RUN. No MMIO/SFR/Flash/sector/write access. Host observer effect and non-atomic captures explicit. Request W01/W07/W05/W08 diagnostic field priorities through issues.
