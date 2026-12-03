@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-W08-LEGACY8-007",
+  "revision": 1,
+  "task_id": "LEGACY-8",
+  "role": "W08",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W08-offline-builder",
+  "checkpoint": "fbf6250adbb2fe127da4065277ae5ad96b1cff4c",
+  "source": [
+    {
+      "commit": "fbf6250adbb2fe127da4065277ae5ad96b1cff4c",
+      "path": "patches/qualification_inventory.py",
+      "blob": "adb9ea6cb353251b00f575a652eb505c6746d155"
+    },
+    {
+      "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+      "path": "patches/registered_build.py",
+      "blob": "d00fae005024e64e3cd1e85679e92bfe7a9f0698"
+    },
+    {
+      "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+      "path": "patches/qualification_guard.py",
+      "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
+    },
+    {
+      "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+      "path": "patches/experiments/qualify.py",
+      "blob": "83077d294c6f5c110969588981b7df5cbc0f241e"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+      "path": "patches/registered_build.py",
+      "blob": "d00fae005024e64e3cd1e85679e92bfe7a9f0698"
+    },
+    {
+      "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+      "path": "patches/qualification_guard.py",
+      "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
+    },
+    {
+      "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+      "path": "patches/experiments/qualify.py",
+      "blob": "83077d294c6f5c110969588981b7df5cbc0f241e"
+    },
+    {
+      "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+      "path": "patches/batch_build.py",
+      "blob": "f36d19eb78946ef0d1f579766db256e659a54e71"
+    },
+    {
+      "commit": "3d080ccf3ec4a5d41fa98ad2a4bf706b37c2d67d",
+      "path": "docs/audit/reviews/AUD-TASK-17-008-01.json",
+      "blob": "d6ec4edd661e26457dd78d8805b4e95eb60d4026"
+    },
+    {
+      "commit": "3d080ccf3ec4a5d41fa98ad2a4bf706b37c2d67d",
+      "path": "docs/audit/reviews/AUD-TASK-17-008-02.json",
+      "blob": "79bc445f0515cd99633e3310e22bf3eb4cdd2548"
+    },
+    {
+      "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+      "path": "release/handoffs/2026-12-04-W08.38C-joint-and-standby-server.md",
+      "blob": "a607f48b227852923fbb381ef3b876a2be9594a3"
+    },
+    {
+      "commit": "ec106aced661be0bab1c10c7bf435a8f0304a509",
+      "path": "release/handoffs/2026-12-04-W08.39A-classic-historical.md",
+      "blob": "4e0217a30cbc0fa203da5867f4dcccd39fc2d7b9"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "binaries_only.zip",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Owner explicitly authorized W08 private-server processing. Exact existing archive, both raw copies/header verified; private W08 scratch mode0700, file0600; no new publication."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "W08.39-actual-classic-exp05",
+      "source": [
+        {
+          "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+          "path": "patches/registered_build.py",
+          "blob": "d00fae005024e64e3cd1e85679e92bfe7a9f0698"
+        },
+        {
+          "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+          "path": "patches/qualification_guard.py",
+          "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
+        },
+        {
+          "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+          "path": "patches/experiments/qualify.py",
+          "blob": "83077d294c6f5c110969588981b7df5cbc0f241e"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "binaries_only.zip",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner explicitly authorized W08 private-server processing. Exact existing archive, both raw copies/header verified; private W08 scratch mode0700, file0600; no new publication."
+        }
+      ],
+      "command": "orico-run --heavy w08 python3 -B patches/nas_build.py qualify-registered classic-exp05 PRIVATE_BACKUP.zip --environment-root VERIFIED_CACHE --report-dir NEW_PRIVATE_REPORT_DIR",
+      "tool_versions": {
+        "python": "3.12.3",
+        "sdcc": "4.5.0 #15242",
+        "ucsim": "0.8.15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact registered image and completed historical wrapper, G2 blocked; no output image",
+      "actual": "Actual exact classic-exp05 (418 SPI changes, 0 modules), fresh environment restoration, W03 636408 cases/W04 67584 cases/parking 28816 pairs, ABI14 16 and ABI15 8 sessions, placement 1024 pairs; report 48038 bytes, exact digest readback. G2 blocked.",
+      "result_sha256": "dedd4e109b6e7973a3e5c5c0a4714bab89325c3cc9947e7fcf31f01b92941fa9",
+      "limitations": [
+        "Existing historical suite on distinct exact image, not new unique scenarios or independent F03/F05 closure.",
+        "No new compiler attestation, physical transport/durability, full IRQ/CODE/placement, release or export."
+      ],
+      "oracle": "Exact registered image and pinned historical test assertions",
+      "engine": "Actual restored historical suite on authorized persistent W08 lab",
+      "negative_controls": []
+    },
+    {
+      "id": "W08.39-actual-hybrid-exp05",
+      "source": [
+        {
+          "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+          "path": "patches/registered_build.py",
+          "blob": "d00fae005024e64e3cd1e85679e92bfe7a9f0698"
+        },
+        {
+          "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+          "path": "patches/qualification_guard.py",
+          "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
+        },
+        {
+          "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+          "path": "patches/experiments/qualify.py",
+          "blob": "83077d294c6f5c110969588981b7df5cbc0f241e"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "binaries_only.zip",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner explicitly authorized W08 private-server processing. Exact existing archive, both raw copies/header verified; private W08 scratch mode0700, file0600; no new publication."
+        }
+      ],
+      "command": "orico-run --heavy w08 python3 -B patches/nas_build.py qualify-registered hybrid-exp05 PRIVATE_BACKUP.zip --environment-root VERIFIED_CACHE --report-dir NEW_PRIVATE_REPORT_DIR",
+      "tool_versions": {
+        "python": "3.12.3",
+        "sdcc": "4.5.0 #15242",
+        "ucsim": "0.8.15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact registered image and completed historical wrapper, G2 blocked; no output image",
+      "actual": "Actual exact hybrid-exp05 (680 SPI changes, 4 modules), fresh environment restoration, W03 636408 cases/W04 67584 cases/parking 28816 pairs, ABI14 16 and ABI15 8 sessions, placement 1024 pairs; report 77829 bytes, exact digest readback. G2 blocked.",
+      "result_sha256": "328fe3dddde00a6c4e4d8ffbe522da921226644cee3bf6e3e0947b24b639b458",
+      "limitations": [
+        "Existing historical suite on distinct exact image, not new unique scenarios or independent F03/F05 closure.",
+        "No new compiler attestation, physical transport/durability, full IRQ/CODE/placement, release or export."
+      ],
+      "oracle": "Exact registered image and pinned historical test assertions",
+      "engine": "Actual restored historical suite on authorized persistent W08 lab",
+      "negative_controls": []
+    },
+    {
+      "id": "W08.39-report-inventory",
+      "source": [
+        {
+          "commit": "fbf6250adbb2fe127da4065277ae5ad96b1cff4c",
+          "path": "patches/qualification_inventory.py",
+          "blob": "adb9ea6cb353251b00f575a652eb505c6746d155"
+        },
+        {
+          "commit": "fbf6250adbb2fe127da4065277ae5ad96b1cff4c",
+          "path": "release/handoffs/2026-12-04-W08.39-exp05-inventory.json",
+          "blob": "92805f03429c55ece183d89ccb4db66c66908ffd"
+        },
+        {
+          "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+          "path": "patches/registered_build.py",
+          "blob": "d00fae005024e64e3cd1e85679e92bfe7a9f0698"
+        },
+        {
+          "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+          "path": "patches/batch_build.py",
+          "blob": "f36d19eb78946ef0d1f579766db256e659a54e71"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --light w08 python3 -B patches/qualification_inventory.py BATCH.json --classic-exp05 CLASSIC_DIR --hybrid-exp05 HYBRID_DIR --joint-exp05 JOINT_DIR",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "All three stored detailed hashes and summary/batch identity, required historical flags and scope; eight negative controls rejected",
+      "actual": "Actual 3/3 stored reports validated; exact batch digest; all eight mutated Classic metadata/detail cases rejected, including two with updated detail hash. Actual reports unchanged.",
+      "result_sha256": "64452bc5abacc893f06aa7756a68abca66879a7a6195c9a75f901d18d130ea1c",
+      "limitations": [
+        "Read-only saved report consistency, not independent execution/authenticity attestation; no original or new execution in verifier."
+      ],
+      "oracle": "Actual file digests, pinned registry, explicit required evidence/gate assertions",
+      "engine": "Python stdlib JSON and hash, actual saved report set",
+      "negative_controls": [
+        "Changed detail bytes, wrong profile/image, waiver flag, missing completion, false compile attestation, false ABI14 and placement despite matching updated digest"
+      ]
+    }
+  ],
+  "limitations": [
+    "Existing legacy #8 lease; historical scope only, no firmware bytes changed.",
+    "All three EXP05 wrappers actually completed, full G2 and physical qualification not established; four formal blockers open.",
+    "Standalone AUDIT conditional static scope only, no trial or release approval."
+  ],
+  "negative_results": [
+    "Actual report inventory rejected all eight changed inputs; no declaration elevates historical scope.",
+    "A light runner query timed out while heavy role lock held; both historical jobs subsequently completed normally."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "CLASSIC"
+  ],
+  "handoff": {
+    "commit": "fbf6250adbb2fe127da4065277ae5ad96b1cff4c",
+    "path": "release/handoffs/2026-12-04-W08.39-exp05-historical.md",
+    "blob": "66705a59e5d2b00e9d0588a059b06017e0325876"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

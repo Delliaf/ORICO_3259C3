@@ -9,47 +9,52 @@
     8,
     17
   ],
-  "verified_checkpoint": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
-  "observed_head": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+  "verified_checkpoint": "fbf6250adbb2fe127da4065277ae5ad96b1cff4c",
+  "observed_head": "fbf6250adbb2fe127da4065277ae5ad96b1cff4c",
   "owned_paths": [
     "patches/",
     "release/"
   ],
   "dependencies": [
     {
-      "commit": "0f932277720918f679b5350272527df2c258e520",
-      "path": "patches/native/packed_code_union.py",
-      "blob": "eb8dccdfdba09c6516dbe648a590a991cbaf2882"
+      "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+      "path": "patches/registered_build.py",
+      "blob": "d00fae005024e64e3cd1e85679e92bfe7a9f0698"
     },
     {
-      "commit": "ec6b4e205eb795174db6a33f14a978bf7c7ed5ac",
-      "path": "research/recovery/classic/no-auto-standby.json",
-      "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+      "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+      "path": "patches/qualification_guard.py",
+      "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
     },
     {
-      "commit": "ec6b4e205eb795174db6a33f14a978bf7c7ed5ac",
-      "path": "research/recovery/classic/FIRST-TRIAL-SCOPE-REVIEW.md",
-      "blob": "94074ab5391a214379387ba425aa08198ff76de1"
+      "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+      "path": "patches/experiments/qualify.py",
+      "blob": "83077d294c6f5c110969588981b7df5cbc0f241e"
     },
     {
-      "commit": "0f932277720918f679b5350272527df2c258e520",
-      "path": "release/handoffs/2026-12-02-W08.6-exp02-w03.md",
-      "blob": "a197025765cae5ba655658390e310944f2ef5398"
+      "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+      "path": "patches/batch_build.py",
+      "blob": "f36d19eb78946ef0d1f579766db256e659a54e71"
     },
     {
-      "commit": "180577c7829fa25e7e8b33f2dc6643418116b7ab",
-      "path": "release/handoffs/2026-12-04-W08.38A-actual-batch.md",
-      "blob": "61fe9db029a321866a92f2d8674885ce3c73474d"
+      "commit": "3d080ccf3ec4a5d41fa98ad2a4bf706b37c2d67d",
+      "path": "docs/audit/reviews/AUD-TASK-17-008-01.json",
+      "blob": "d6ec4edd661e26457dd78d8805b4e95eb60d4026"
     },
     {
-      "commit": "c6cf39af97c58457f6154df8fcb5028df4ee8229",
-      "path": "release/handoffs/2026-12-04-W08.38B-standby-review.md",
-      "blob": "b25eb9d09742100d7b605ac64f28b7d7cdd18466"
+      "commit": "3d080ccf3ec4a5d41fa98ad2a4bf706b37c2d67d",
+      "path": "docs/audit/reviews/AUD-TASK-17-008-02.json",
+      "blob": "79bc445f0515cd99633e3310e22bf3eb4cdd2548"
     },
     {
-      "commit": "c6cf39af97c58457f6154df8fcb5028df4ee8229",
-      "path": "patches/native/standby_review.py",
-      "blob": "6472044e70f525b1558bca3fda2a09ebad639c8b"
+      "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+      "path": "release/handoffs/2026-12-04-W08.38C-joint-and-standby-server.md",
+      "blob": "a607f48b227852923fbb381ef3b876a2be9594a3"
+    },
+    {
+      "commit": "ec106aced661be0bab1c10c7bf435a8f0304a509",
+      "path": "release/handoffs/2026-12-04-W08.39A-classic-historical.md",
+      "blob": "4e0217a30cbc0fa203da5867f4dcccd39fc2d7b9"
     }
   ],
   "local_inputs": [
@@ -62,7 +67,7 @@
   ],
   "goal": "Deterministic owner-local Original, guarded Classic, incremental Hybrid, eventual independent Native; source-only target compile separated from original packing. Data integrity first.",
   "understanding": "Original 105.1.0.7 project0565, physical JMS561U owner-reported; exact 524288-byte SPI, both banks/windows, 10 outer and 2 inner checksums, config preserved. A verified packed hash is not hardware qualification. No speculative CODE padding, physical mapping, or ownership semantics.",
-  "current_state": "W08.38 A/B/C reconciled. Owner authorized W08 private persistent lab; verified original in W08 scratch. Actual batch10/10 twice exact report; actual Joint historical full wrapper exit0,3 stage identities, fresh cache restore, G2 blocked. Concurrent W08.38B owner-local standalone static review and this session's server corroboration agree exact SHA38 changes/6 payload/32 metadata, finite2455 per W2 bank zero hits. Two negative controls on server. No all-path or full G2, no modified output. All jobs finished.",
+  "current_state": "W08.39 actual Classic and Hybrid historical EXP05 wrappers exit0 (prior Joint W08.38C retained). All three exact registered historical suites completed, G2 blocked; new stored report verifier 3/3 actual and 8/8 negative controls. AUDIT TASK-17-008 conditional standalone scope reviewed, all four formal blockers remain. No firmware changes/output. All jobs finished.",
   "active_tasks": [
     "Legacy issue #8 / PR10 W08 builder and image qualification; current lease continues, no formal TASK ID supplied."
   ],
@@ -71,21 +76,21 @@
     "W08.35 exact packed finite CODE screen, 10 profiles and 40 bank views per run, 2 byte-identical reports; six positive/refusal controls.",
     "W08.36 immutable snapshot parser and exact CODE evidence binding; source-only tests and actual original parser; final attestation bool correction; three implementation commits.",
     "W08.37 batch orchestration, real pinned dependency preflight and isolated reproducible batch-only source kit; three implementation commits.",
-    "W08.38 actual authorized private batch and historical Joint qualification; concurrent local standalone review reconciled with server corroboration. Infrastructure original-input blocker resolved."
+    "W08.38 actual authorized private batch and historical Joint qualification; concurrent local standalone review reconciled with server corroboration. Infrastructure original-input blocker resolved.",
+    "W08.39 actual Classic and Hybrid historical runs on original, exact three-profile report inventory with eight negative controls; new standalone AUDIT disposition consumed."
   ],
   "unfinished": [
-    "AUDIT TASK-17-008 profile-specific standalone disposition and INT TASK-17-007 cross-stream review, no new W08 task ID. Actual G0 physical programmer/restore, G3–G6 open; full G2 not established.",
     "F03 descriptor/capacity freshness and F05 ownership/truthful completion independent closure; actual boot/reconnect, IRQ/CODE/transport and placement evidence; Native complete code/ROM/ABI missing.",
-    "Other full registered profile qualifiers not run this stage. No further unchanged standalone/Joint test repeats without material new evidence."
+    "Actual G0 physical programmer/restore, G3–G6 open; full G2 not established. Standalone conditional static scope, not trial permission. INT TASK-17-007 cross-stream review when available.",
+    "No further unchanged EXP05 historical matrices justified without material new evidence."
   ],
   "discarded_hypotheses": [
     "Zero finite intersection is not a global CODE-as-data exclusion; E1/E2 synthetic witness not actual host reachability.",
     "Historic full-suite PASS cannot lift audit/export hold; separate source-only successful compilation is not full target placement."
   ],
   "limitations": [
-    "No hardware, merge, release approval, modified image export, CI dispatch, ATL, other role worktree or shared config changes. Original authorized for private W08 server use; no new Git upload.",
-    "Actual historical Joint suite PASS within pinned scope only; formal G2 blocked. Actual source-only work prior retained.",
-    "Concurrent W08.38B local test was not performed by this session; retained and corroborated with server static check; no new historical standby timer replay."
+    "No hardware, merge, release approval, modified image export, new private transfer, CI dispatch, ATL, other role access or shared config changes. All three EXP05 historical wrappers actual; not full G2 or current blocker closure.",
+    "Report verifier checks stored consistency, not independent execution/authenticity; exact original and detailed reports retained W08 role-local."
   ],
   "open_questions": [
     "W1 nested exact targets owner-local reconciliation; new actual ownership/producer/IRQ evidence.",
@@ -98,65 +103,22 @@
   ],
   "tests": [
     {
-      "id": "W08.38A-actual-batch",
+      "id": "W08.39-actual-classic-exp05",
       "source": [
         {
-          "commit": "0f932277720918f679b5350272527df2c258e520",
-          "path": "patches/batch_build.py",
-          "blob": "f36d19eb78946ef0d1f579766db256e659a54e71"
-        },
-        {
-          "commit": "0f932277720918f679b5350272527df2c258e520",
-          "path": "patches/batch_inputs.py",
-          "blob": "ee1d12463a3434789dfd839b5ab5d78194e9224a"
-        },
-        {
-          "commit": "0f932277720918f679b5350272527df2c258e520",
-          "path": "patches/nas_build.py",
-          "blob": "3bb1e84968e04e9b83ec27c28e2aad54ba7c603e"
-        },
-        {
-          "commit": "0f932277720918f679b5350272527df2c258e520",
-          "path": "patches/registered_build.py",
-          "blob": "d00fae005024e64e3cd1e85679e92bfe7a9f0698"
-        }
-      ],
-      "inputs": [
-        {
-          "label": "binaries_only.zip",
-          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
-          "availability": "verified_local",
-          "scope": "Owner explicitly authorized W08 private-server processing. Exact existing archive, both raw copies/header verified; private W08 scratch mode0700, file0600; no new publication."
-        }
-      ],
-      "command": "orico-run --heavy w08: nas_build.py pack-all PRIVATE_BACKUP.zip --manifest-dir VERIFIED_MANIFESTS --report NEW_REPORT.json; verify-batch; inspect-batch",
-      "tool_versions": {
-        "python": "3.12.3"
-      },
-      "outcome": "pass",
-      "exit_code": 0,
-      "expected": "All ten exact registered packed identities and diff counts; reconstructed canonical report identical; no image output",
-      "actual": "10/10 twice on actual original, report 38253 bytes byte-identical; exact output stdout/readback; all gates retained.",
-      "result_sha256": "bf301d1934dbb3f0b372757cd90c6f6c03341bef45df3c1f1395d614ee28c354",
-      "limitations": [
-        "Actual structural packing, not target qualification or hardware; inspect-batch separately only declaration check."
-      ],
-      "oracle": "Pinned profile hashes, independently counted raw differences, outer/inner checksums, preserved configuration and exact report comparison",
-      "engine": "Actual persistent W08 lab Python registered builder",
-      "negative_controls": []
-    },
-    {
-      "id": "W08.38C-actual-joint-historical",
-      "source": [
-        {
-          "commit": "0f932277720918f679b5350272527df2c258e520",
+          "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
           "path": "patches/registered_build.py",
           "blob": "d00fae005024e64e3cd1e85679e92bfe7a9f0698"
         },
         {
-          "commit": "0f932277720918f679b5350272527df2c258e520",
+          "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
           "path": "patches/qualification_guard.py",
           "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
+        },
+        {
+          "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+          "path": "patches/experiments/qualify.py",
+          "blob": "83077d294c6f5c110969588981b7df5cbc0f241e"
         }
       ],
       "inputs": [
@@ -167,7 +129,7 @@
           "scope": "Owner explicitly authorized W08 private-server processing. Exact existing archive, both raw copies/header verified; private W08 scratch mode0700, file0600; no new publication."
         }
       ],
-      "command": "orico-run --heavy w08 python3 -B patches/nas_build.py qualify-registered joint-exp05 PRIVATE_BACKUP.zip --environment-root VERIFIED_CACHE --report-dir NEW_PRIVATE_REPORT_DIR",
+      "command": "orico-run --heavy w08 python3 -B patches/nas_build.py qualify-registered classic-exp05 PRIVATE_BACKUP.zip --environment-root VERIFIED_CACHE --report-dir NEW_PRIVATE_REPORT_DIR",
       "tool_versions": {
         "python": "3.12.3",
         "sdcc": "4.5.0 #15242",
@@ -175,33 +137,34 @@
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Fresh pinned environment, all three historical stages exact joint SHA, historical_suite_completed true, G2 blocked and export false",
-      "actual": "Exit0; all cross_window/historical/current stage identities/checksums matched; startup8, C09B16, foreground24, ABI9/14 equal; uCsim768+768. Private report170268 bytes digest verified. G2 blocked.",
-      "result_sha256": "d7c8100c92010190459ba34e2d26f9a57cc82162e6fc783d3ff8318c3e6f73ff",
+      "expected": "Exact registered image and completed historical wrapper, G2 blocked; no output image",
+      "actual": "Actual exact classic-exp05 (418 SPI changes, 0 modules), fresh environment restoration, W03 636408 cases/W04 67584 cases/parking 28816 pairs, ABI14 16 and ABI15 8 sessions, placement 1024 pairs; report 48038 bytes, exact digest readback. G2 blocked.",
+      "result_sha256": "dedd4e109b6e7973a3e5c5c0a4714bab89325c3cc9947e7fcf31f01b92941fa9",
       "limitations": [
-        "Historical pinned suite only; no new compiler attestation or formal F03/F05 closure, actual transport/physical/release evidence absent. Other full qualifiers not rerun."
+        "Existing historical suite on distinct exact image, not new unique scenarios or independent F03/F05 closure.",
+        "No new compiler attestation, physical transport/durability, full IRQ/CODE/placement, release or export."
       ],
-      "oracle": "Exact registered packed SHA and historical stage assertions, actual pinned simulator and emulator tests",
-      "engine": "Actual restored historical suite on persistent private W08 lab",
+      "oracle": "Exact registered image and pinned historical test assertions",
+      "engine": "Actual restored historical suite on authorized persistent W08 lab",
       "negative_controls": []
     },
     {
-      "id": "W08.38C-standby-server",
+      "id": "W08.39-actual-hybrid-exp05",
       "source": [
         {
-          "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
-          "path": "patches/native/standby_scope_review.py",
-          "blob": "11e2d714e0a8495c52b7d50681aad8a131befcc0"
+          "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+          "path": "patches/registered_build.py",
+          "blob": "d00fae005024e64e3cd1e85679e92bfe7a9f0698"
         },
         {
-          "commit": "0f932277720918f679b5350272527df2c258e520",
-          "path": "patches/native/packed_code_union.py",
-          "blob": "eb8dccdfdba09c6516dbe648a590a991cbaf2882"
+          "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+          "path": "patches/qualification_guard.py",
+          "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
         },
         {
-          "commit": "ec6b4e205eb795174db6a33f14a978bf7c7ed5ac",
-          "path": "research/recovery/classic/no-auto-standby.json",
-          "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+          "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+          "path": "patches/experiments/qualify.py",
+          "blob": "83077d294c6f5c110969588981b7df5cbc0f241e"
         }
       ],
       "inputs": [
@@ -212,22 +175,66 @@
           "scope": "Owner explicitly authorized W08 private-server processing. Exact existing archive, both raw copies/header verified; private W08 scratch mode0700, file0600; no new publication."
         }
       ],
-      "command": "orico-run --heavy w08 python3 -B patches/native/standby_scope_review.py PRIVATE_BACKUP.zip EXACT_STANDALONE_MANIFEST.json",
+      "command": "orico-run --heavy w08 python3 -B patches/nas_build.py qualify-registered hybrid-exp05 PRIVATE_BACKUP.zip --environment-root VERIFIED_CACHE --report-dir NEW_PRIVATE_REPORT_DIR",
+      "tool_versions": {
+        "python": "3.12.3",
+        "sdcc": "4.5.0 #15242",
+        "ucsim": "0.8.15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact registered image and completed historical wrapper, G2 blocked; no output image",
+      "actual": "Actual exact hybrid-exp05 (680 SPI changes, 4 modules), fresh environment restoration, W03 636408 cases/W04 67584 cases/parking 28816 pairs, ABI14 16 and ABI15 8 sessions, placement 1024 pairs; report 77829 bytes, exact digest readback. G2 blocked.",
+      "result_sha256": "328fe3dddde00a6c4e4d8ffbe522da921226644cee3bf6e3e0947b24b639b458",
+      "limitations": [
+        "Existing historical suite on distinct exact image, not new unique scenarios or independent F03/F05 closure.",
+        "No new compiler attestation, physical transport/durability, full IRQ/CODE/placement, release or export."
+      ],
+      "oracle": "Exact registered image and pinned historical test assertions",
+      "engine": "Actual restored historical suite on authorized persistent W08 lab",
+      "negative_controls": []
+    },
+    {
+      "id": "W08.39-report-inventory",
+      "source": [
+        {
+          "commit": "fbf6250adbb2fe127da4065277ae5ad96b1cff4c",
+          "path": "patches/qualification_inventory.py",
+          "blob": "adb9ea6cb353251b00f575a652eb505c6746d155"
+        },
+        {
+          "commit": "fbf6250adbb2fe127da4065277ae5ad96b1cff4c",
+          "path": "release/handoffs/2026-12-04-W08.39-exp05-inventory.json",
+          "blob": "92805f03429c55ece183d89ccb4db66c66908ffd"
+        },
+        {
+          "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+          "path": "patches/registered_build.py",
+          "blob": "d00fae005024e64e3cd1e85679e92bfe7a9f0698"
+        },
+        {
+          "commit": "e8994c58cd17f832db3d6b0cd015f09f2e8031e4",
+          "path": "patches/batch_build.py",
+          "blob": "f36d19eb78946ef0d1f579766db256e659a54e71"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --light w08 python3 -B patches/qualification_inventory.py BATCH.json --classic-exp05 CLASSIC_DIR --hybrid-exp05 HYBRID_DIR --joint-exp05 JOINT_DIR",
       "tool_versions": {
         "python": "3.12.3"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Exact historical standalone SHA, 38 changes (6 payload/32 metadata), independent packed identity, zero finite/synthetic overlaps",
-      "actual": "PASS exact digest, both W2 views, W1/config preserved, finite2455/bank no overlaps, two controls refused. Concurrent local W08.38B agrees; no behavioral rerun.",
-      "result_sha256": "621469592ca13611a0b22f9cbb1e28c25e020c1bf43785450c542178fcf2ee77",
+      "expected": "All three stored detailed hashes and summary/batch identity, required historical flags and scope; eight negative controls rejected",
+      "actual": "Actual 3/3 stored reports validated; exact batch digest; all eight mutated Classic metadata/detail cases rejected, including two with updated detail hash. Actual reports unchanged.",
+      "result_sha256": "64452bc5abacc893f06aa7756a68abca66879a7a6195c9a75f901d18d130ea1c",
       "limitations": [
-        "Static bounded review, prior shared CRC algebra; concurrent local evidence separately sourced. No all-path, full G2, physical restore or trial approval. Not a new profile."
+        "Read-only saved report consistency, not independent execution/authenticity attestation; no original or new execution in verifier."
       ],
-      "oracle": "Exact manifest and original pin, registered packer and independent prior CRC packing, finite CODE domain",
-      "engine": "Actual persistent W08 lab Python",
+      "oracle": "Actual file digests, pinned registry, explicit required evidence/gate assertions",
+      "engine": "Python stdlib JSON and hash, actual saved report set",
       "negative_controls": [
-        "Changed manifest and wrong baseline refused"
+        "Changed detail bytes, wrong profile/image, waiver flag, missing completion, false compile attestation, false ABI14 and placement despite matching updated digest"
       ]
     }
   ],
@@ -238,27 +245,22 @@
     "BLK-AUD-TASK-17-002-02-03",
     "Full G2, actual physical restore/transport, global CODE/IRQ and Native placement/ROM/ABI unqualified; private input available now."
   ],
-  "next_action": "Consume TASK-17-008 profile-specific review and TASK-17-007 intake when available; scope new genuine remaining boot/ownership/IRQ/CODE/physical evidence under existing role. Actual private input in W08 dedicated w08-38-private; private batch/Joint detailed reports retained, exact hashes in handoff. No new private transfer or repeated unchanged matrices. Continue other permitted bounded qualification as material new evidence warrants; no modified output/hardware. Reconcile assigned detached W08 checkout without reset; avoid parallel W08 resume edits.",
+  "next_action": "Consume new INT/AUDIT and genuine connected owner/generation, status delivery, capacity/descriptor lifetime, IRQ/CODE evidence; only new bounded qualification against exact registered profile. All three EXP05 historical wrappers now completed; no rerun of unchanged matrices. W08 input/cache and detailed reports retained in assigned scratch. No modified output/hardware; continue existing lease. Reconcile assigned detached W08 checkout without reset; avoid parallel W08 resume edits.",
   "details": [
     {
-      "commit": "180577c7829fa25e7e8b33f2dc6643418116b7ab",
-      "path": "release/handoffs/2026-12-04-W08.38A-actual-batch.md",
-      "blob": "61fe9db029a321866a92f2d8674885ce3c73474d"
+      "commit": "fbf6250adbb2fe127da4065277ae5ad96b1cff4c",
+      "path": "release/handoffs/2026-12-04-W08.39-exp05-historical.md",
+      "blob": "66705a59e5d2b00e9d0588a059b06017e0325876"
     },
     {
-      "commit": "c6cf39af97c58457f6154df8fcb5028df4ee8229",
-      "path": "release/handoffs/2026-12-04-W08.38B-standby-review.md",
-      "blob": "b25eb9d09742100d7b605ac64f28b7d7cdd18466"
+      "commit": "fbf6250adbb2fe127da4065277ae5ad96b1cff4c",
+      "path": "release/handoffs/2026-12-04-W08.39-exp05-inventory.json",
+      "blob": "92805f03429c55ece183d89ccb4db66c66908ffd"
     },
     {
-      "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
-      "path": "release/handoffs/2026-12-04-W08.38C-joint-and-standby-server.md",
-      "blob": "a607f48b227852923fbb381ef3b876a2be9594a3"
-    },
-    {
-      "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
-      "path": "release/handoffs/2026-12-04-W08.38C-standby-server.json",
-      "blob": "57e50ad3cca769823ebcd746b342cdc05fc3640f"
+      "commit": "fbf6250adbb2fe127da4065277ae5ad96b1cff4c",
+      "path": "patches/REGISTERED_BUILDER.md",
+      "blob": "1a66be8de3c8e9304201ec5cc034ab991ea4ecb9"
     }
   ]
 }
