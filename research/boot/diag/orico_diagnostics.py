@@ -21,6 +21,7 @@ import report_timing as batch_timing
 import power_stage as stage
 import capture_events
 import media_evidence as media
+import smart_media_compare as smart_media
 
 MODES = ('session', 'response', 'timing', 'native', 'uart', 'bench', 'flash', 'power', 'incidents', 'standard', 'smart', 'batch', 'batch-partial', 'policy-evidence', 'batch-timing', 'power-stage', 'capture-events', 'media-evidence')
 LIMITS = {'session': 8<<20, 'response': 65539, 'timing': 4<<20,
@@ -120,8 +121,13 @@ def analyze(mode, source, kind='vpd', catalog=None, spans=None):
             raise ValueError('timestamp spans not supported in this mode')
         obj = load_json(raw)
         if catalog:
-            result = smart.compare(obj, load_json(read_local(catalog, LIMITS['standard'])))
-            human = 'SMART/SCSI cross-report comparison'
+            second = load_json(read_local(catalog, LIMITS['standard']))
+            if isinstance(second, dict) and second.get('schema') == 'orico.usb.trial.v1':
+                result = smart_media.compare(obj, second)
+                human = 'SMART/USB Bench selected media comparison'
+            else:
+                result = smart.compare(obj, second)
+                human = 'SMART/SCSI cross-report comparison'
         else:
             result = smart.selected(obj)
             human = 'Selected SMART report'

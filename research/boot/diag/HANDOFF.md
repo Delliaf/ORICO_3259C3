@@ -251,3 +251,7 @@ REPORT_DIAG8B.md. Historical conditional projection comparison and strict select
 ## DIAG.8c — selected stock RC16 response layout
 
 REPORT_DIAG8C.md. Exact stock local witness both backups, 4 span checks/image, selected zero fill32 and post-clear fields2..11; W01 earlier780 zero-tail cases consumed, not rerun. Actual030/031/050 decoded RC16 three zero metadata values each match; no physical geometry/provisioning or runtime claim. No new hardware/writes/firmware/private transfer. Continue cross-source geometry comparison.
+
+## DIAG.8d — direct SMART / USB Bench comparison
+
+REPORT_DIAG8D.md. Existing smart mode accepts saved031/050 selected report as second file; compares reported geometry/rotation, preserves missing/error/inconsistent SMART observations and historical candidate provenance. Five new groups,98 collected/95 PASS/3 SKIP. Actual SMART JSON absent; source-only fixtures. 8c stock RC16 static evidence and actual selected report matches retained. No hardware, firmware, private transfer or gates closed.
