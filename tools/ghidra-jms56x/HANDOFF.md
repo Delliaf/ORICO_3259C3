@@ -87,3 +87,6 @@ See [GENERIC_POINTER_CONTRACT.md](GENERIC_POINTER_CONTRACT.md). Live DIAG43d0507
 
 ## 2026-12-03 — generic pointer exact cross-engine result
 Actual Ghidra P-code2208 cases/17088 retired steps/588868 checks PASS; cmp matches native full emitted relevant-state and event trace exactly, SHA e020891b... . FE pre-instruction boundary in Ghidra, atomic page rejection in native. All kinds and both DPS; no hardware/IRQ or global CODE proof. Next actual caller-prefix matrix.
+
+## 2026-12-03 — original pointer-prefix native checkpoint
+See [POINTER_PREFIX_CROSS_ENGINE.md](POINTER_PREFIX_CROSS_ENGINE.md). 688 original caller-prefix cases/53232 native steps/4512 CODE reads/256 XDATA reads/4168 writes PASS. Exact plan and trace hashes; Ghidra comparison not yet complete. No all-path or hardware proof.
