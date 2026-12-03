@@ -1,6 +1,8 @@
 /* Portable storage completion policy. Serialized caller required.
  * No device, interrupt, transport or nonvolatile-state implementation.
  * A fresh, non-reused session epoch is supplied by the embedding system.
+ * Initialize only new or quiesced storage, never discard live obligations.
+ * Generations are disjoint between ports and never reused within an epoch.
  */
 #ifndef CLASSIC_COMPLETION_POLICY_H
 #define CLASSIC_COMPLETION_POLICY_H
