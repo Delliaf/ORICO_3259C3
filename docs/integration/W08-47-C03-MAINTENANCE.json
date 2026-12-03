@@ -1,0 +1,330 @@
+{
+  "schema": "int-w08-47-maintenance-v1",
+  "basis": "Accepted TASK-17-009@2; no new formal task ID or reassignment",
+  "acceptance": "https://github.com/Delliaf/ORICO_3259C3/issues/17#issuecomment-7395123589",
+  "historical_registry": {
+    "commit": "87c4e5f6529790046d0020a47a7b99f03401d56d",
+    "path": "docs/integration/W08-43-READINESS.json",
+    "blob": "14c8d988e395d7ff2307704f0ced2dcfa6780631"
+  },
+  "evidence_pins": [
+    {
+      "commit": "19b46f34655f27b254577f09ea751b0537db6b8e",
+      "path": "release/handoffs/2026-12-04-W08.47-native-input-inventory.json",
+      "blob": "9854131a3181329f4126f5c9ccd4b1aceaf6f5ec"
+    },
+    {
+      "commit": "19b46f34655f27b254577f09ea751b0537db6b8e",
+      "path": "release/handoffs/2026-12-04-W08.47-native-prelink-inputs.md",
+      "blob": "8b060cfdfb35607a3e635e19ac563a970f888d4e"
+    },
+    {
+      "commit": "19b46f34655f27b254577f09ea751b0537db6b8e",
+      "path": "release/handoffs/RESULT-W08-LEGACY8-013.json",
+      "blob": "3d70a8636b066abfddd7d588cbc6194e6e828eb1"
+    },
+    {
+      "commit": "c2c7c68f655fb968cc5c8779e6fbf77573e91969",
+      "path": "research/boot/diag/REPORT_DIAG8T.md",
+      "blob": "345311d7891d99f527b90d62cc71b8478a30f46d"
+    },
+    {
+      "commit": "c2c7c68f655fb968cc5c8779e6fbf77573e91969",
+      "path": "research/boot/diag/EQ1-EVIDENCE-REGISTER-20261204.json",
+      "blob": "dcec5b08c5b874775275a712cb6646e48e420813"
+    },
+    {
+      "commit": "ad5fd4f54fa7e948b44c240141cb5cf7bd6a4634",
+      "path": "tools/ghidra-jms56x/ORIGINAL_REMAINING_745.md",
+      "blob": "a93c189ea4263bc19f86b0a3895f165d23b3127f"
+    },
+    {
+      "commit": "40b385b140a534885175f20e633d969cbde63b11",
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-018.json",
+      "blob": "fb35dde4bd2eb8b755c6b56fe8646d163e7c04ff"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/jm_w2_d4b3_gate24.c",
+      "blob": "f032e23168214c4acd43b840fdfaba1c6b540194"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/jm_w2_long_submit24.c",
+      "blob": "144f8437758ef9e06df6f9565ab9238bd683f95f"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/jm_w2_nested_descriptor24.c",
+      "blob": "56d8145900d726cc84694996da03e7d99d6ba952"
+    }
+  ],
+  "status": "metadata_maintenance_research_only",
+  "source_set_24lm": {
+    "count": 8,
+    "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+    "archive_sha256": "f3a2ed3401bd4a0018b0152dc57b98aaa10c008dde1e1bf7a05afa805660e85c",
+    "manifest_sha256": "bfdbba859173ce178a22028269fbb918c1e05132f67a96e437e94e6a23dfcd7a",
+    "unchanged": true
+  },
+  "source_set_24nop": {
+    "count": 3,
+    "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+    "archive_sha256": "550f06ed68715bf2b46e69389c029c9c4619bbe7e00fb438e9dd4fb4e646ea2c",
+    "manifest_sha256": "1dad3b4d5d09be0a120cc867070234cc438f13ac05d523eedb92e5d425db9b6c",
+    "extension_modules": [
+      {
+        "name": "jm_w2_d4b3_gate24.c",
+        "source": {
+          "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+          "path": "research/boot/phase22/jm_w2_d4b3_gate24.c",
+          "blob": "f032e23168214c4acd43b840fdfaba1c6b540194"
+        },
+        "rel_sha256": "637c2b93c39544433fa379e9a27950d457ed2daaaab918b1bf7983da935df022",
+        "declared_areas": {
+          "bit_area_bits": 0,
+          "code_area_bytes": 138,
+          "direct_data_area_bytes": 0,
+          "nonempty_areas": [
+            "CSEG",
+            "OSEG",
+            "REG_BANK_0"
+          ],
+          "overlay_area_declared_bytes": 3,
+          "register_bank_0_area_bytes": 8
+        },
+        "defines": [
+          "_jm_d4b3_gate_prefix"
+        ],
+        "references": [
+          "__gptrget",
+          "__gptrput"
+        ],
+        "stage": "research_source__deterministic_relocatable_unlinked"
+      },
+      {
+        "name": "jm_w2_long_submit24.c",
+        "source": {
+          "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+          "path": "research/boot/phase22/jm_w2_long_submit24.c",
+          "blob": "144f8437758ef9e06df6f9565ab9238bd683f95f"
+        },
+        "rel_sha256": "d7de7f0a62fadc3c7aafd88a99a6937793176f1d6d197848347b9b9692f8c19c",
+        "declared_areas": {
+          "bit_area_bits": 0,
+          "code_area_bytes": 102,
+          "direct_data_area_bytes": 0,
+          "nonempty_areas": [
+            "CSEG",
+            "REG_BANK_0"
+          ],
+          "overlay_area_declared_bytes": 0,
+          "register_bank_0_area_bytes": 8
+        },
+        "defines": [
+          "_jm_long_submit"
+        ],
+        "references": [
+          "_jm_xwrite",
+          "_jm_xwrite_PARM_2"
+        ],
+        "stage": "research_source__deterministic_relocatable_unlinked"
+      },
+      {
+        "name": "jm_w2_nested_descriptor24.c",
+        "source": {
+          "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+          "path": "research/boot/phase22/jm_w2_nested_descriptor24.c",
+          "blob": "56d8145900d726cc84694996da03e7d99d6ba952"
+        },
+        "rel_sha256": "b0205167c9e6b03d097101578fd246d1e7ea0073e51bb55e722434086593ccac",
+        "declared_areas": {
+          "bit_area_bits": 0,
+          "code_area_bytes": 440,
+          "direct_data_area_bytes": 3,
+          "nonempty_areas": [
+            "CSEG",
+            "DSEG",
+            "OSEG",
+            "REG_BANK_0"
+          ],
+          "overlay_area_declared_bytes": 3,
+          "register_bank_0_area_bytes": 8
+        },
+        "defines": [
+          "_jm_long_descriptor_prefix",
+          "_jm_nested_response_finish"
+        ],
+        "references": [
+          "__gptrget",
+          "__gptrput",
+          "_jm_xread",
+          "_jm_xwrite",
+          "_jm_xwrite_PARM_2"
+        ],
+        "stage": "research_source__deterministic_relocatable_unlinked"
+      }
+    ]
+  },
+  "unlinked_combined_inputs": {
+    "objects": 11,
+    "declared_named_definitions": 19,
+    "all_archive_members_verified_by_author": true,
+    "area_declarations": {
+      "bit_area_bits_sum": 3,
+      "code_bytes_sum": 8406,
+      "direct_data_bytes_sum": 50,
+      "overlay_bytes_sum": 6,
+      "register_bank_area_per_object_bytes": [
+        8
+      ],
+      "scope": "unlinked declarations only; no overlay/reentrancy, address, stack or final footprint proof"
+    },
+    "unresolved_before_link": [
+      "__gptrget",
+      "__gptrput",
+      "__mulint",
+      "__mulint_PARM_2",
+      "_jm_cread",
+      "_jm_xread",
+      "_jm_xwrite",
+      "_jm_xwrite_PARM_2"
+    ],
+    "legacy_profiles_not_changed": true,
+    "target_link_attempted": false,
+    "firmware_created": false
+  },
+  "C03": {
+    "state": "direct_provider_members_pinned__final_link_and_ABI_not_run",
+    "runtime_provider_evidence": {
+      "direct_provider_symbols": {
+        "__gptrget": {
+          "library": "libsdcc.lib",
+          "member": "_gptrget.rel"
+        },
+        "__gptrput": {
+          "library": "libsdcc.lib",
+          "member": "_gptrput.rel"
+        },
+        "__mulint": {
+          "library": "libint.lib",
+          "member": "_mulint.rel"
+        },
+        "__mulint_PARM_2": {
+          "library": "libint.lib",
+          "member": "_mulint.rel"
+        }
+      },
+      "final_runtime_binding_verified": false,
+      "libraries": {
+        "libint.lib": {
+          "selected_members": {
+            "_mulint.rel": {
+              "defines": [
+                "__mulint",
+                "__mulint_PARM_2",
+                "__mulint_dummy"
+              ],
+              "references": [],
+              "sha256": "7bb56c5806efd10e1dfbff095afe052a69a3c8326ff6d0b8d403f1f978a535a7"
+            }
+          },
+          "sha256": "bbd501a000714980dc7e24ecf1ba33d28980589fdfb49b1b953183df803aa5e4"
+        },
+        "libsdcc.lib": {
+          "selected_members": {
+            "_gptrget.rel": {
+              "defines": [
+                "_B_5",
+                "_B_6",
+                "_B_7",
+                "__gptrget"
+              ],
+              "references": [],
+              "sha256": "d0c8665a8f855e3c935d45a86ada9d2b1dcb2a4b87f65399a1676d7061898ddf"
+            },
+            "_gptrput.rel": {
+              "defines": [
+                "_B_5",
+                "_B_6",
+                "_B_7",
+                "__gptrput",
+                "__gptrput_PARM_2"
+              ],
+              "references": [],
+              "sha256": "f6447cfd864e4944b70619573bbc858cc044b9a8b7db63558519369577521110"
+            }
+          },
+          "sha256": "13c7111c6f6e81c1d21a8a345bb3f15658c1dc5ac47e1be9f37509bb8b623f16"
+        }
+      },
+      "model": "small",
+      "package_sha256": {
+        "sdcc-libraries_4.5.0+dfsg-1_all.deb": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+        "sdcc_4.5.0+dfsg-1_amd64.deb": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3"
+      }
+    },
+    "owners": [
+      "W08"
+    ],
+    "open_conditions": [
+      "Actual link/map using the pinned SDCC model-small libraries on an independently reviewed target layout",
+      "Resolve overlay/absolute alias conflicts and confirm final calling ABI, register/stack/IRQ constraints"
+    ]
+  },
+  "other_contracts": {
+    "C01": "four HAL/API symbols still unbound, original semantic side effects and SDCC calling convention unknown",
+    "C02": "CODE reader/ROM and bank semantic binding unknown",
+    "C04": "8406 CSEG summed declarations are not final allocation/free code placement",
+    "C05": "50 DSEG+3 BSEG bits+6 OSEG declared are not final stack/IRAM/overlay/reentrancy proof",
+    "C06": "original command owner/status and physical producer remain unqualified",
+    "C07": "no independently validated integrated 11-object candidate",
+    "C08": "real target link/image not run",
+    "C09": "four AUDIT blockers and release/EQ permissions unchanged"
+  },
+  "evidence_corrections": {
+    "diag_7058": {
+      "observed_byte_hex": "54",
+      "source": "historical owner USB diagnostic 0.2.1, two non-atomic passes",
+      "meaning": "bit4 was observed high in real device report; specific 0x14 remains synthetic input, source/timing/live event correlation not established",
+      "pin": {
+        "commit": "c2c7c68f655fb968cc5c8779e6fbf77573e91969",
+        "path": "research/boot/diag/REPORT_DIAG8T.md",
+        "blob": "345311d7891d99f527b90d62cc71b8478a30f46d"
+      }
+    },
+    "ghidra": {
+      "classified": 53799,
+      "total": 54544,
+      "remaining": 745,
+      "meaning": "structural P-code/code provenance, not target placement or semantic ABI",
+      "pin": {
+        "commit": "ad5fd4f54fa7e948b44c240141cb5cf7bd6a4634",
+        "path": "tools/ghidra-jms56x/ORIGINAL_REMAINING_745.md",
+        "blob": "a93c189ea4263bc19f86b0a3895f165d23b3127f"
+      }
+    },
+    "eq1": {
+      "stage": "stock-only paper, not admitted",
+      "meaning": "existing USB stock image comparison not independent external-programmer recovery or restoration",
+      "pin": {
+        "commit": "c2c7c68f655fb968cc5c8779e6fbf77573e91969",
+        "path": "research/boot/diag/EQ1-EVIDENCE-REGISTER-20261204.json",
+        "blob": "dcec5b08c5b874775275a712cb6646e48e420813"
+      }
+    },
+    "classic": {
+      "stage": "EQ0 observation reviewer synthetic declarations, not physical evidence or candidate qualification",
+      "pin": {
+        "commit": "40b385b140a534885175f20e633d969cbde63b11",
+        "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-018.json",
+        "blob": "fb35dde4bd2eb8b755c6b56fe8646d163e7c04ff"
+      }
+    }
+  },
+  "limitations": [
+    "Only authored Git metadata and reports checked; no private original, REL/compiler rerun, target link, hardware, physical recovery or release action by INT.",
+    "External schema validation of the new maintenance record not run; prior TASK-17-009 accepted historical snapshot preserved.",
+    "W08 source lib direct provider detection is not independently qualified runtime operation; no acceptance of HAL, CODE map, IRQ/ROM/stack or image."
+  ]
+}

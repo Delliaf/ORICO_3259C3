@@ -528,7 +528,7 @@
         "__mulint",
         "__mulint_PARM_2"
       ],
-      "state": "expected_runtime_library_not_final_linked",
+      "state": "direct_runtime_providers_identified__final_link_not_run",
       "owners": [
         "W08"
       ],
@@ -536,7 +536,7 @@
         "GHIDRA",
         "W01"
       ],
-      "needed": "Resolve from pinned actual SDCC libraries at intended link, inspect map/library member symbol ownership; preserve model-small and no silent ABI mixing."
+      "needed": "Actual SDCC libsdcc.lib (_gptrget/_gptrput) and libint.lib (_mulint) provider members pinned in W08.47; still require actual on-target link and inspected map/library selection, absolute/parameter symbol conflict and calling ABI/stack/IRQ qualification; do not infer correct runtime operation."
     },
     {
       "id": "C04",
@@ -773,5 +773,21 @@
     "review_id": 6180121432,
     "disposition": "INT nonblocking COMMENT: scoped owner authorization documentation matches owner confirmations; no additional permissions granted by review."
   },
-  "validation": "INT GitHub metadata/pin and symbol graph only; no new SDCC execution, original native execution, hardware or full external schema validation."
+  "validation": "INT GitHub metadata/pin and symbol graph only; no new SDCC execution, original native execution, hardware or full external schema validation.",
+  "post_acceptance_maintenance": {
+    "file": "docs/integration/W08-47-C03-MAINTENANCE.json",
+    "base_snapshot": "87c4e5f6529790046d0020a47a7b99f03401d56d",
+    "stage": "research_metadata_only",
+    "w08_current_head": "19b46f34655f27b254577f09ea751b0537db6b8e",
+    "source_sets": {
+      "historical_24lm": 8,
+      "extension_24nop": 3,
+      "total": 11
+    },
+    "C03": "four direct SDCC providers pinned, final link/ABI unresolved",
+    "C04_C05": "unlinked area declarations available, not qualified",
+    "diag_correction": "owner USB XDATA7058=0x54 observed nonatomically; producer unknown",
+    "qualifications": "none",
+    "formal_blockers_unchanged": true
+  }
 }
