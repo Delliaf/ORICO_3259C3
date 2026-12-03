@@ -1,0 +1,45 @@
+{
+  "actual_identity_review": {
+    "files_sha256": {
+      "batch.json": "825f079275dc9e65b474d7133483df3a32f9cfdc5069a4b86e98c96cba555d4c",
+      "compiler.json": "6d7fb266d69a047ebbaff3db1f86e7f48d2dc385d91921d0a2cfd184e8da4e02",
+      "modules.json": "bc676de428b7e204e8079caf886d948e170c70a95d3b2e10644d580fe4ba0881",
+      "pipeline.json": "a24a3ecaac40a76e183b046852d44b9378e39e38c0c42aea8f037d8c92e1804b",
+      "standalone.json": "621469592ca13611a0b22f9cbb1e28c25e020c1bf43785450c542178fcf2ee77",
+      "w01_jm_w2_buffer_followup24.rel": "27533f18b0b9e3d5a7bfd8629568cbb532965f1032c14e468b5dc5d5d8d2b281",
+      "w01_jm_w2_data_prepare24.rel": "5bb014442b056ea0b258001dfe1dbc3845d853a852180052e51af55b47a37dbc",
+      "w01_jm_w2_foreground24.rel": "414898dae56a4739f91cc505d41484b704ec56af2f229df8fc1a3084953ef98b",
+      "w01_jm_w2_ingress24.rel": "768aa5c5eb5e0d1642e77b44715a937b762e3653581f8075cc87535d3aad9ae6",
+      "w01_jm_w2_inquiry24.rel": "8166baa15c52303e76107481fa467eedbcafb6a19459cc5fdc1fe3bea3d023f2",
+      "w01_jm_w2_queue_admission24.rel": "af1843b1c43c992b147c026c462dc2492b509108816de55cbd1483bb9d5e3cd7",
+      "w01_jm_w2_status24.rel": "c42adb7e71e39784d75883cebcab48dc7120070a2cd95a7541795607a7b0facf",
+      "w01_jm_w2_status_wait24.rel": "d380500b0b35fd280919af0242ac3929657657edcc52613a7a3485bfdf5f45ca",
+      "w01_objects.json": "bfdbba859173ce178a22028269fbb918c1e05132f67a96e437e94e6a23dfcd7a",
+      "w01_semantic_w2.lib": "f3a2ed3401bd4a0018b0152dc57b98aaa10c008dde1e1bf7a05afa805660e85c"
+    },
+    "fresh_compiler_executed": false,
+    "full_G2_qualification": false,
+    "hardware_validated": false,
+    "image_exported": false,
+    "kind": "saved-source-build-identity-review",
+    "native_component_count": 8,
+    "original_input_used": false,
+    "registered_profile_count": 10,
+    "release_approved": false,
+    "standalone_present": true,
+    "target_link_verified": false
+  },
+  "fresh_compile_or_pack_executed": false,
+  "refused": [
+    "w01_jm_w2_ingress24.rel",
+    "w01_semantic_w2.lib",
+    "w01_objects.json",
+    "standalone.json",
+    "batch.json",
+    "modules.json",
+    "wrong pipeline pin",
+    "missing native pin",
+    "extra output"
+  ],
+  "unchanged_copy_matches": true
+}

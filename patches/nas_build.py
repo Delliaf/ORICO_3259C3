@@ -16,6 +16,8 @@ REGISTERED=("profiles","doctor","check-input","pack","verify-image","qualify-reg
 def main():
     if len(sys.argv)>1:
         command=sys.argv[1]
+        if command == "verify-source-build":
+            return subprocess.run([sys.executable,"-B",str(HERE/"source_artifacts.py"),*sys.argv[2:]]).returncode
         if command == "build-source":
             return subprocess.run([sys.executable,"-B",str(HERE/"source_pipeline.py"),*sys.argv[2:]]).returncode
         if command in ("prepare-manifests","batch-preflight"):
@@ -32,7 +34,7 @@ def main():
             return subprocess.run([sys.executable,"-B",str(HERE/"prepare_cache.py"),*sys.argv[2:]]).returncode
         if command=="restore-environment":
             return subprocess.run([sys.executable,"-B",str(HERE/"experiments/restore_env.py"),*sys.argv[2:]]).returncode
-    p=argparse.ArgumentParser(description=__doc__,epilog="Registered commands: profiles, doctor, check-input, pack, pack-all, verify-batch, inspect-batch, prepare-manifests, batch-preflight, verify-image, qualify-registered, compile-modules, prepare-cache, cache-transport, restore-environment, verify-environment, verify-historical-sources, selftest. Run COMMAND --help for details.")
+    p=argparse.ArgumentParser(description=__doc__,epilog="Registered commands: build-source, verify-source-build, profiles, doctor, check-input, pack, pack-all, verify-batch, inspect-batch, prepare-manifests, batch-preflight, verify-image, qualify-registered, compile-modules, prepare-cache, cache-transport, restore-environment, verify-environment, verify-historical-sources, selftest. Run COMMAND --help for details.")
     p.add_argument("mode",choices=("original-reference","nas-classic","nas-hybrid","nas-native","evaluate-f01","evaluate-exp02"))
     p.add_argument("baseline",type=Path)
     p.add_argument("--manifest",type=Path)

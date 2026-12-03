@@ -168,6 +168,14 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
             require(batch.read_report(dest/'batch.json')==batch_bytes,'saved batch mismatch')
             require((dest/'pipeline.json').read_bytes()==batch.canonical(attestation),
                     'saved pipeline mismatch')
+            # Validate the complete persisted handoff against the independent
+            # in-memory digest inventory, including every native object.
+            import source_artifacts
+            verified=source_artifacts.inspect(dest,digest(payload['pipeline.json']),
+                digest(payload['w01_objects.json']) if native_manifest is not None else None,
+                digest(payload['standalone.json']) if standalone is not None else None)
+            require(verified['files_sha256']=={n:digest(v) for n,v in payload.items()},
+                    'saved build artifact inventory mismatch')
         except BaseException:
             for p in reversed(created):p.unlink(missing_ok=True)
             dest.rmdir()

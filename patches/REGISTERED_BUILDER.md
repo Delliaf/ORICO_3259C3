@@ -193,3 +193,30 @@ Actual compiled archive SHA256 `f3a2ed3401bd4a0018b0152dc57b98aaa10c008dde1e1bf7
 Unbound hardware-memory API: `_jm_cread`, `_jm_xread`, `_jm_xwrite`, and SDCC `_jm_xwrite_PARM_2` parameter location. Runtime imports: `__gptrget`, `__gptrput`, `__mulint`, `__mulint_PARM_2`. Unexpected imports, duplicate definitions, mismatched source pins, and missing source files fail closed. No ROM addresses or HAL bodies were invented.
 
 **No full W1/W2 independent target firmware has been linked or packed from these eight objects.** Reviewed physical CODE addresses, bank mapping, HAL/Mask ROM ABI, IRQ and stack/overlay lifetime, original native comparison and authoritative F03/F05 ownership are required to integrate the library into a genuine image. No modified `.bin` export, G2/G3–G6 gate waiver, hardware activity or release is claimed. See W08.43 handoff.
+
+## W08.44 — verify a persisted actual source-driven build
+
+`verify-source-build` is a read-only continuation of `build-source`. It accepts
+only an existing artifact directory and independently retained SHA-256 pins
+for its pipeline report and any declared standalone/native manifest. For
+example, the exact W08.43 result (private lab output, not a flash image):
+
+```sh
+python3 -B patches/nas_build.py verify-source-build SAVED_W08_43 \
+  --pipeline-sha256 a24a3ecaac40a76e183b046852d44b9378e39e38c0c42aea8f037d8c92e1804b \
+  --native-manifest-sha256 bfdbba859173ce178a22028269fbb918c1e05132f67a96e437e94e6a23dfcd7a \
+  --standalone-sha256 621469592ca13611a0b22f9cbb1e28c25e020c1bf43785450c542178fcf2ee77
+```
+
+The first two pins are the exact published W08.43 combined builder and native
+object reports; the third is the unchanged published W08.42 standalone report.
+For other builds retain their original CLI `files_sha256` independently of
+the result directory. Do not generate the expected digest from untrusted
+received artifacts and call that authentication. The report-only check
+validates each output, exact registered-profile catalog, compiled module
+identity, native source/object/symbol identity and scope flags. It is not a
+fresh compiler/packer invocation, independent execution or target placement
+proof. A successful verification does not permit target linking with unknown
+bindings, modified image export, hardware admission or release.
+`build-source` now performs this same complete persisted-artifact check before
+returning success, using its in-memory expected bytes.
