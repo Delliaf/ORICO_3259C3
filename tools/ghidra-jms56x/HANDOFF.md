@@ -198,3 +198,6 @@ Actual original W2 separate project clone: two previously qualified PSW-byte ret
 
 ## Caller-observed ABI and constant-consumer replay
 Actual full classified scan4829 direct calls,599 explicit consumers,146 candidate storage sites/65 target-storage pairs,13 constant candidates. Actual original CALL/RET and first consumer Ghidra544/544; native480 exact matched rows/2720 steps,64 strict SFR exclusions in W1 (2 sites). 11 sites cross-engine complete. Candidate storage not accepted global ABI, no hardware or firmware change. See CALLER_ABI_EVIDENCE.md. Next targeted entry-scoped signatures.
+
+## Constant return storage contexts
+Actual Ghidra original 5 covered caller regions/10 C variants, W1 one ACC def-use already valid, W2 4 new PSW CALL outputs and4 direct CBRANCH dependencies; five other internal CALL memberships preserved. Eleven cross-engine complete sites, six W1 outside ordinary C, two W1 strict SFR excluded. No global ABI or firmware change. See CONSTANT_RETURN_CONTEXT.md. Next special-flow conditional C and uncovered W1 callers.
