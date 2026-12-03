@@ -9,8 +9,8 @@
     20,
     17
   ],
-  "verified_checkpoint": "0289c718d42c1ef870625af2dcafc177aea76e3d",
-  "observed_head": "0289c718d42c1ef870625af2dcafc177aea76e3d",
+  "verified_checkpoint": "50df99e6f28d36024cb391d3552b77b5b50bec93",
+  "observed_head": "50df99e6f28d36024cb391d3552b77b5b50bec93",
   "owned_paths": [
     "tools/ghidra-jms56x/"
   ],
@@ -82,7 +82,7 @@
   ],
   "goal": "Deterministic exact W1/W2 import and context-sensitive Ghidra decompilation/ABI/CODE-data provenance, opaque unknowns and independent cross-tool validation.",
   "understanding": "JMS561U owner-reported physical identity; logical W1b0/b1 and identical W2 views are not proven physical map. Separate archival machine lift, Ghidra P-code, native CPU and hardware evidence. ADR-0003 accepted; LEAD owns operations, INFRA CI/ATL, INT canonical knowledge, AUDIT independent reviews.",
-  "current_state": "Original W2 arithmetic computed-jump tables reconstructed from exact original classified instruction bytes: 9 JMP @A+DPTR sites, 95 distinct previously unreviewed LJMP stub instruction starts; actual independent native CPU + Ghidra12.2 P-code original machine execution 760/760 synthetic DPS0 bounded-index cases, 5952 steps per engine, full CPU and 256-byte IRAM traces identical; two wrong target oracles rejected and native repeat identical. Four explicit original LCALL 5AE6 post-call continuation conditional reviews add15 P-code-grounded distinct W2 starts without assuming a real return. Combined structural review53799 of54544 classified starts (98.63% only, up from53689). Remaining745: W1b0=514, W1b1=137, W2=94; no originally classified direct incoming from already-reviewed graph for any remaining starts, 128 have zero classified direct incoming. 20 source-effect-qualified W2 C bodies unchanged; no hardware/runtime/ROM/release qualification.",
+  "current_state": "Original W2 7702/DADF producer/gateway independently verified via two native EMU versions (old core32d3483 and current ef74883), actual isolated Ghidra12.2 original P-code, and two actual original Ghidra emitted C entry bodies with strictly reversible XDATA/DPS fixture substitutions. 384 explicit cases x three paths, 2,560 original instructions per engine; exact native/current-EMU/Ghidra ACC/B/PSW/SP/both DPTRs/DPS/256B IRAM/6 XDATA trace SHA256 93d3dc0c2dad61d5d3595f2c8f6c9251c6a498b0146e2171bf38b5dba7e5b00f, compiled adapted C full IRAM/XDATA memory equality 384 cases, three wrong-state oracles rejected. Two original Ghidra C outputs 2/2 (7702, DADF), new code-source effects scoped, no full register/ABI equivalence for C. Structural coverage UNCHANGED 53799/54544 classified (98.63%), 745 residual; prior20 simple W2 C bodies source-effect tests unchanged. No real producer reachability, status source, IRQ, bus, physical storage/power or release qualification.",
   "active_tasks": [
     "Legacy issue #20 / PR21, existing GHIDRA scope; no new LEAD task ID assigned."
   ],
@@ -114,14 +114,15 @@
     "W2_MORE_SEMANTICS_QUALIFIED:13 additional W2 original ordinary-rooted C software state/flag/callback mutators,1664 fixture cases and6656 original instructions per native/Ghidra engine; original exact full-state traces and generated C compiled with private IRAM bindings match 256 bytes/case, native repeat deterministic and all3 negative controls rejected. Combined20 selected C bodies with source-level IRAM effect qualification; no physical/target link equivalence.",
     "W2_ORIGINAL_ARITHMETIC_TABLE_QUALIFIED: exact original9 indexed JMP arithmetic setup bytes,95 classified LJMP table-stub entries not previously reviewed, all95 final targets already structural; independent original native/Ghidra12.2 instruction replay760 cases5952 steps each, all CPU/IRAM traces byte-identical SHA256 0d2f8f27b40d4dc077ba9c853e517191de55e11b937fd297e0977cd16f906a0a, native deterministic repeat, two deliberately wrong jump targets rejected. No source C semantic promotion.",
     "W2_POST_5AE6_BOUNDARY: four exact original 12 5A E6 CALL sites and four after-call candidate continuations, +15 distinct P-code-grounded review-only classified starts, unknown helper computed return/stack/PSW explicitly preserved. Two independent review generations byte-identical; no new callable function.",
-    "ORIGINAL_REMAINING_745: reproducible pinned classification of remaining original W1b0 514/W1b1 137/W2 94 classified instruction starts; 128 have no direct classified incoming (W1b0 85, W1b1 27, W2 16); none has a direct predecessor in already-reviewed graph. All residual original addresses and incoming provenance remain private; prioritized bounded W1 call/ROM/stack and W2 B748/C922/D042 owners. No arbitrary roots or source C claims."
+    "ORIGINAL_REMAINING_745: reproducible pinned classification of remaining original W1b0 514/W1b1 137/W2 94 classified instruction starts; 128 have no direct classified incoming (W1b0 85, W1b1 27, W2 16); none has a direct predecessor in already-reviewed graph. All residual original addresses and incoming provenance remain private; prioritized bounded W1 call/ROM/stack and W2 B748/C922/D042 owners. No arbitrary roots or source C claims.",
+    "ORIGINAL_W2_GATEWAY_7702_DADF: 384 cases across three actual original code paths (direct DADF, 7702 bit72-set to DADF via LJMP, 7702 bit72-clear read/OR/write XDATA3401), four banks/two DPS/eight mask/two seeds. Actual original W2 native legacy and current EMU and Ghidra12.2 machine/P-code 2560 steps per engine with full 256-byte IRAM, CPU register and bounded XDATA trace byte-identical. Two original Ghidra C outputs from fresh original classified export, 8 exact reversible address/DPS host-fixture substitutions, GCC compiled memory effects identical. Three wrong-result controls rejected. Crucial ACC/DPTR/PSW source ABI gap recorded; no physical/live claim."
   ],
   "unfinished": [
-    "745 remaining original classified starts are not entered from any currently covered direct control-flow successor; 128 have no original classified direct predecessor. Indirect dispatch, Mask ROM, hardware vector delivery, stack-induced return and code-as-data mechanisms remain possible; do not claim unreachable.",
-    "W1b0 514 and W1b1 137 residual roots require W01/EMU/DIAG independent original direct/computed or ROM/stack provenance. W2 94 remaining include B748/C922/D042/BA4C; exact real producer evidence not yet available.",
-    "Four W2 post-LCALL5AE6 conditional continuations have unknown normal return/frame semantics; 95 indexed arithmetic stubs only tested in synthetic bounded DPS0 and target execution stopped. Do not equate any with full source C proof.",
-    "20 selected original W2 generated C software IRAM bodies have bounded source semantic proof, remaining 1449 rooted C candidates and439 diagnostic C fragments lack general ABI and end-to-end equivalence.",
-    "Formal AUDIT hardware/production/ROM/USB/SATA/data integrity and NAS Edition release blockers unchanged; no target image or physical flashing."
+    "C emitted for original W2 7702/DADF does not explicitly represent original ACC/DPTR/PSW parity/stack ABI. Address/DPS adapter is reversible, but verified only software IRAM and selected XDATA effects. W08 MUST NOT link or release emitted C as firmware replacement without register/stack/ABI contract.",
+    "Original 7702 entry is fixture-selected, and original DADF producer is not proven silicon-reset/IRQ/normal-scheduler reachable; EMU independent 7702-to-DADF source only; C746 dispatcher and XDATA000F status producer still separate and unverified physically.",
+    "745 original classified starts remain structurally unreviewed: W1b0=514, W1b1=137, W2=94. Missing classified direct predecessors do NOT establish unreachable status; source ROM/stack/indirect vector evidence still needed.",
+    "Original bounded independent generated-C memory effects proved for prior20 short W2 routines plus two new adapted source entry candidates. Other1,449 rooted ordinary C candidates and439 diagnostic branch C regions have not been independently source-equivalent.",
+    "All formal AUDIT F03/F05 and G0-G6/EQ physical/target/release blockers stay open: no physical disk/rail/USB/SATA, Mask ROM or durable storage qualification."
   ],
   "discarded_hypotheses": [
     "Do not infer Bank1 exclusively IRQ-owned: orphan C96A formatter.",
@@ -1172,14 +1173,128 @@
       "oracle": "Exact pinned owner-original classified CODE and Ghidra raw edges/P-code, independently executed original native CPU and Ghidra full state with negative controls when applicable.",
       "engine": "Python pinned original classified CFG/start metadata",
       "negative_controls": []
+    },
+    {
+      "id": "GHIDRA-W2-7702-DADF-ORIGINAL-TRIPLE-ENGINE-SCOPED",
+      "source": [
+        {
+          "commit": "50df99e6f28d36024cb391d3552b77b5b50bec93",
+          "path": "tools/ghidra-jms56x/original_w2_gateway_native.c",
+          "blob": "ea2a2a77fd0650b9c885f5dac92fef76dfc2d16c"
+        },
+        {
+          "commit": "50df99e6f28d36024cb391d3552b77b5b50bec93",
+          "path": "tools/ghidra-jms56x/OriginalW2GatewayReplay.java",
+          "blob": "9a5ae123216e6ef29aad94e322e9e6273b936210"
+        },
+        {
+          "commit": "50df99e6f28d36024cb391d3552b77b5b50bec93",
+          "path": "tools/ghidra-jms56x/original_w2_gateway_c_plan.py",
+          "blob": "50e573e46647925bba4880b6c9fec36dae6f93c1"
+        },
+        {
+          "commit": "50df99e6f28d36024cb391d3552b77b5b50bec93",
+          "path": "tools/ghidra-jms56x/adapt_original_w2_gateway_c.py",
+          "blob": "7641a33dc0154983d273564b19035c507d9bb5b7"
+        },
+        {
+          "commit": "50df99e6f28d36024cb391d3552b77b5b50bec93",
+          "path": "tools/ghidra-jms56x/compiled_original_w2_gateway_effects.c",
+          "blob": "eeed295f1210c6ae0cc61b6bcf0819d8dbe454c0"
+        },
+        {
+          "commit": "50df99e6f28d36024cb391d3552b77b5b50bec93",
+          "path": "tools/ghidra-jms56x/compare_original_w2_gateway_scoped_c.py",
+          "blob": "9a6f9812dcecb61808f06d3f92446425dd4d30cd"
+        },
+        {
+          "commit": "50df99e6f28d36024cb391d3552b77b5b50bec93",
+          "path": "tools/ghidra-jms56x/test_original_w2_gateway_semantics.sh",
+          "blob": "e2d2499e107a177bf147e2494a1f5b2cef33d9e4"
+        },
+        {
+          "commit": "50df99e6f28d36024cb391d3552b77b5b50bec93",
+          "path": "tools/ghidra-jms56x/w2-gateway-original-results.json",
+          "blob": "3fc4fa42e67685ee77a90147bb5457592dff8332"
+        },
+        {
+          "commit": "50df99e6f28d36024cb391d3552b77b5b50bec93",
+          "path": "tools/ghidra-jms56x/W2_GATEWAY_7702_DADF_QUALIFIED.md",
+          "blob": "472774cb58be8eef6e8287e8fe88be5036df0e83"
+        }
+      ],
+      "inputs": [],
+      "command": "Owner-isolated orico-run --heavy ghidra sh test_original_w2_gateway_semantics.sh GHIDRA_ROOT ORIGINAL_PRIVATE_GHIDRA_SCRATCH PINNED_OLDER_EMU_CORE PINNED_CURRENT_EMU_CORE FRESH_PRIVATE_OUTPUT; exact W2 CODE and two native CPU pins; fresh original Ghidra 2 function source export, original full P-code and CFG byte-diff, reversible C DPS/XDATA source adapter hash, original native/actual Ghidra/current EMU execute, strict compiled scoped C original RAM/XDATA equality, deterministic repeat and 3 deliberate wrong-result controls.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3",
+        "gcc": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Original W2 7702/DADF bounded gate/producer software effects, full independent original native/Ghidra CPU state and XDATA; fresh generated C memory effects only, precise register/ABI limitation. No runtime ingress or physical claims.",
+      "actual": "3 code paths, 4 PSW banks x2 DPSEL x8 bit mask x2 seed=384 original software sessions and 2560 machine steps per engine. Original native/Ghidra/current EMU full ACC/B/PSW/SP/DPTR0/DPTR1/DPS/256-byte IRAM/6 XDATA location trace byte-identical SHA256 93d3dc0c2dad61d5d3595f2c8f6c9251c6a498b0146e2171bf38b5dba7e5b00f. Actual fresh original Ghidra 2/2 diagnostic C roots, original full P-code/CFG byte-identical, reversible adapter 5+3 XDATA/DPS substitutions, compiled emitted C all 256 IRAM+6 XDATA cells equal for all 384 cases. Repeat exact, negative oracle corruptions rejected independently by native/Ghidra/compiled C. No change to classified structural coverage 53799/54544.",
+      "result_sha256": "10d6abd03eb9ad7c6ff06d909d67332c166d9527cd020c50e89601796219ad10",
+      "limitations": [
+        "Only finite synthetic fixtures with bounded XDATA addresses; selected original RET frame not natural ingress. Generated C was reversibly ADAPTED for literal host pointers and undefined incoming DPS. Full ACC/selected DPTR/PSW/SP not expressed by compiled C and NOT semantically qualified there. No silicon IRQ/status/ROM/bus/disk/power or release proof."
+      ],
+      "oracle": "Exact pinned owner-original W2 CODE 7702/DADF bytes, two pinned native CPU core revisions, independent actual original Ghidra P-code, byte-exact full original architectural trace, strict reversible original generated-C pointer/DPS binding and three negative controls.",
+      "engine": "Original W2 native 8051 instruction CPU legacy+latest EMU, actual Ghidra12.2 original P-code, original emitted C adapted/host-compiled GCC13.3",
+      "negative_controls": []
     }
   ],
   "blockers": [
     "Technical special-flow/unknown ABI and physical/ROM constraints remain; no environment blocker. Strict SFR native excluded two W1 sites; not passed.",
     "Formal AUDIT blockers unchanged."
   ],
-  "next_action": "Focus on independently evidenced live/computed ingress and caller/ROM/stack context for 745 remaining original classified starts; coordinate exact W1 roots with W01/EMU/DIAG and W2 B748/C922/D042 with CLASSIC/EMU. Expand real native/Ghidra/generated-C source equivalence of stateful scheduler/data-owner paths only when context is proved. Never force 100% by treating isolated RET/vector patterns as executable functions.",
+  "next_action": "Independent original Ghidra/native scoped C746 callback gateway and XDATA000F status transition, including strict site-address/value bus ledger; distinguish physical XDATA status-source and true scheduler IRQ ingress from synthetic fixture. Pursue W1 original ROM/stack/indirect predecessors for 745 residual; keep source ABI failure explicitly visible to W08 and LEAD.",
   "details": [
+    {
+      "commit": "50df99e6f28d36024cb391d3552b77b5b50bec93",
+      "path": "tools/ghidra-jms56x/original_w2_gateway_native.c",
+      "blob": "ea2a2a77fd0650b9c885f5dac92fef76dfc2d16c"
+    },
+    {
+      "commit": "50df99e6f28d36024cb391d3552b77b5b50bec93",
+      "path": "tools/ghidra-jms56x/OriginalW2GatewayReplay.java",
+      "blob": "9a5ae123216e6ef29aad94e322e9e6273b936210"
+    },
+    {
+      "commit": "50df99e6f28d36024cb391d3552b77b5b50bec93",
+      "path": "tools/ghidra-jms56x/original_w2_gateway_c_plan.py",
+      "blob": "50e573e46647925bba4880b6c9fec36dae6f93c1"
+    },
+    {
+      "commit": "50df99e6f28d36024cb391d3552b77b5b50bec93",
+      "path": "tools/ghidra-jms56x/adapt_original_w2_gateway_c.py",
+      "blob": "7641a33dc0154983d273564b19035c507d9bb5b7"
+    },
+    {
+      "commit": "50df99e6f28d36024cb391d3552b77b5b50bec93",
+      "path": "tools/ghidra-jms56x/compiled_original_w2_gateway_effects.c",
+      "blob": "eeed295f1210c6ae0cc61b6bcf0819d8dbe454c0"
+    },
+    {
+      "commit": "50df99e6f28d36024cb391d3552b77b5b50bec93",
+      "path": "tools/ghidra-jms56x/compare_original_w2_gateway_scoped_c.py",
+      "blob": "9a6f9812dcecb61808f06d3f92446425dd4d30cd"
+    },
+    {
+      "commit": "50df99e6f28d36024cb391d3552b77b5b50bec93",
+      "path": "tools/ghidra-jms56x/test_original_w2_gateway_semantics.sh",
+      "blob": "e2d2499e107a177bf147e2494a1f5b2cef33d9e4"
+    },
+    {
+      "commit": "50df99e6f28d36024cb391d3552b77b5b50bec93",
+      "path": "tools/ghidra-jms56x/w2-gateway-original-results.json",
+      "blob": "3fc4fa42e67685ee77a90147bb5457592dff8332"
+    },
+    {
+      "commit": "50df99e6f28d36024cb391d3552b77b5b50bec93",
+      "path": "tools/ghidra-jms56x/W2_GATEWAY_7702_DADF_QUALIFIED.md",
+      "blob": "472774cb58be8eef6e8287e8fe88be5036df0e83"
+    },
     {
       "commit": "d6edea2c8bfba43531a60462b19148a702c0ffc8",
       "path": "tools/ghidra-jms56x/original_w2_computed_table_inventory.py",
