@@ -72,3 +72,6 @@
 
 ## E4A-W2-240B-PIO (2026-12-03)
 - Actual 240B D847 and A234 SPI sequences, explicit idle/two busy counts/four-byte reply; 30 original reset cases/replays,18 reach strict DCD9/SFR98,8 wait,4 omitted traps;4 targeted groups PASS, repeat exact. See docs/E4A_W2_240B_PIO.md.
+
+## E4A-W2-240B-UART recovered source (2026-12-03)
+- Six exact previously tested source blobs recovered after ATL stopped; first native34 cases/replays and3 targeted groups PASS, repeat/full regression/sanitizer NOT CONFIRMED. Optional W2 UART TI profile and actual 5AAD selector; see docs/E4A_W2_240B_UART.md.

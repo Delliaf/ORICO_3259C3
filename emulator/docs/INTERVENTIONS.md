@@ -51,3 +51,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-240B-PIO amendment
 - I08/I20: actual original D847/A234 returns, two distinct one-byte FIFO transaction shapes, explicit initial control and per-transaction completion/readback model. Missing input and permanent busy retained; no physical NOR command or timing claim. Next DCD9/SFR98 UART; no new ingress/transport reduction.
+
+## E4A-W2-240B-UART amendment
+- I08/I20: separate optional startup mode4, exact SFR98/99 sites; explicit instruction-tick TI event after actual TX, not hardware time. Permanent wait and pending TX retained. Original computed 5AAD selector observed; next strict AB3C/4FF8 or extra SPI. No autonomous UART or physical transport claim.

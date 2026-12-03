@@ -57,7 +57,7 @@ enum emu_reason emu_step_mapped_deferred(w1_cpu *s,struct emu_fault *fault,enum 
 /* Explicit gate-tail write latches; exact PCs and values only. */
 enum emu_reason emu_step_mapped_event(w1_cpu *s,struct emu_fault *fault,enum emu_profile profile,
                                 unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback,unsigned service_queue,unsigned service_dispatch,unsigned service_integrity,unsigned service_gate,unsigned service_deferred,unsigned service_event);
-/* Explicit boot-only SFR latch observations: 0 strict, 1 W1b0, 2 W1b1, 3 W2.
+/* Explicit boot-only SFR latch observations: 0 strict, 1 W1b0, 2 W1b1, 3 W2, 4 W2 UART.
  * These are PC/opcode-scoped byte latches, not UART/IRQ/clock semantics. */
 enum emu_reason emu_step_mapped_startup(w1_cpu *s,struct emu_fault *fault,enum emu_profile profile,
                                 unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback,unsigned service_queue,unsigned service_dispatch,unsigned service_integrity,unsigned service_gate,unsigned service_deferred,unsigned service_event,unsigned startup_latches);
