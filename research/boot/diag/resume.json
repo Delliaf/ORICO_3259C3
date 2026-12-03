@@ -10,8 +10,8 @@
     6,
     17
   ],
-  "verified_checkpoint": "630dbdd0cd77f2c0505bc0e7f7bbf8203a580cc6",
-  "observed_head": "630dbdd0cd77f2c0505bc0e7f7bbf8203a580cc6",
+  "verified_checkpoint": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
+  "observed_head": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -95,6 +95,26 @@
       "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
       "path": "docs/management/schemas.json",
       "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "5f082242397de9b2a932aa6ec6f6c6e67a196268",
+      "path": "research/boot/phase22/resume.json",
+      "blob": "09a1d18dcd99a755fa33f9fd735d2d35dd7a8cc8"
+    },
+    {
+      "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+      "path": "research/recovery/classic/resume.json",
+      "blob": "e9d7c5b9533847eb05d8161bea21e5de865f6120"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/resume.json",
+      "blob": "c01407c80f83982f32691e2dd8080f098e23589a"
+    },
+    {
+      "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+      "path": "tools/ghidra-jms56x/resume.json",
+      "blob": "669650da2ba1a2a1760090023ca32122031d8bd4"
     }
   ],
   "local_inputs": [
@@ -137,32 +157,33 @@
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
   "understanding": "Original 0565/105.1.0.7, W2 logical XDATA vs MMIO vs image view distinct. Published 021 exact Flash backup, 030 five new scoped observations. Owner-local inputs remain private. Current role DIAG; LEAD assigns tasks; INT/AUDIT independently review, INFRA owns lifecycle. W01 same branch separate paths, CAS fast-forward only.",
-  "current_state": "DIAG.7l: permanent source-only lab verified via lowercase diag wrapper, original workbench decoder imports and all available tests pass. New offline power mode imports/compares completed040 reports; 41 groups collected,38 PASS,3 SKIP and1197 decoder checks. Actual040 owner report still absent; no write authorization.",
+  "current_state": "DIAG.7m: new offline incidents mode and optional bounded read-only Windows System log exporter. Persistent lab 5 new groups PASS,46 collected/43 pass/3 skip. Actual Windows collector, real incident report and 040 preflight still absent. No live change.",
   "active_tasks": [
     "legacy #1 DIAG, PR14; no assigned new TASK ID"
   ],
   "completed": [
     "031 source delta, offline report verifier, selected capability registry and 7j report",
     "Restored prior 021 archive and rehashed two baseline backups at 7h",
-    "Earlier offline bench/flash workbench at 7e–7g",
+    "Earlier offline bench/flash workbench at 7e\u20137g",
     "031 physical repeat and exact offline pair comparison; 040 read-only power preflight source and tests",
-    "Persistent lab source-only workbench qualification; new power report import/compare and CLI verification"
+    "Persistent lab source-only workbench qualification; new power report import/compare and CLI verification",
+    "Windows storage timeline importer, bounded grouping, multiple-removal and signed timeout gap, selected event collector source, regression"
   ],
   "unfinished": [
-    "Actual isolated 040 preflight report, then review setter/rollback and separate owner consent for any temporary change",
+    "Actual 040 isolated preflight; setter/rollback review and separate owner consent before any temporary write",
+    "Actual Windows collector execution and selected incident report analysis",
     "GUI/EXE and exact private UART catalog qualification",
-    "Physical connector mapping and persistent failure/context lifetime",
-    "USB UART logs/direct CPU/ROM not established"
+    "Physical connector mapping, persistent failure/context lifetime, USB UART logs/direct CPU/ROM not established"
   ],
   "discarded_hypotheses": [
     "020 equal Flash files were repeated first block, invalid; 021 corrected.",
-    "D000–EFFF image view is not proof W1 RAM or direct CODE.",
+    "D000\u2013EFFF image view is not proof W1 RAM or direct CODE.",
     "Manual A/B cannot be treated as physical slot; no LUN=connector assumption."
   ],
   "limitations": [
-    "Source-only persistent lab, Python3.12.3, actual hardware and Windows 040 not run.",
-    "Imported page digests not recomputed from raw data; same logical address is not proof of same physical device or causality.",
-    "No actual setting commit, persistence, physical standby, side-effect proof or authorization.",
+    "Source-only persistent lab; actual Windows collector/040 and real incident import NOT RUN.",
+    "Selected host events and numeric disk/port labels do not establish physical ORICO membership, same disk across reboots, controller root cause, or causality. Log retention and exhaustive provider coverage not established.",
+    "No change to live settings, hardware/firmware, or physical safety qualification; existing F05 blockers retained.",
     "GUI/Tk and two private UART-catalog tests skipped; no Windows portable EXE qualification. No private transfer."
   ],
   "open_questions": [
@@ -173,31 +194,36 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "DIAG7L-persistent-workbench",
+      "id": "DIAG7M-incidents",
       "source": [
         {
-          "commit": "630dbdd0cd77f2c0505bc0e7f7bbf8203a580cc6",
-          "path": "research/boot/diag/power_report.py",
-          "blob": "d0fc6ac3146e9c6221d8f0b79482739b3ab6224a"
+          "commit": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
+          "path": "research/boot/diag/storage_incidents.py",
+          "blob": "9e57086c97461eefd0556c0893c66be996a3e34b"
         },
         {
-          "commit": "630dbdd0cd77f2c0505bc0e7f7bbf8203a580cc6",
-          "path": "research/boot/diag/test_power_report.py",
-          "blob": "1f56ca1e3d90e1af79774ae7e1ca7fac1726de38"
+          "commit": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
+          "path": "research/boot/diag/test_storage_incidents.py",
+          "blob": "fd8c92be257e29ec2b0b37793d94dcc23030071b"
         },
         {
-          "commit": "630dbdd0cd77f2c0505bc0e7f7bbf8203a580cc6",
+          "commit": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
+          "path": "research/boot/diag/export_storage_events.ps1",
+          "blob": "4040ee68e83bedd481fb7cf0f710fc82fde7b136"
+        },
+        {
+          "commit": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
           "path": "research/boot/diag/orico_diagnostics.py",
-          "blob": "53808af4f34596d3feae64203b3f5738e9d299b0"
+          "blob": "83cfaa7c6168eb84ab7a083677747739c4bf3996"
         },
         {
-          "commit": "630dbdd0cd77f2c0505bc0e7f7bbf8203a580cc6",
-          "path": "research/boot/diag/REPORT_DIAG7L.md",
-          "blob": "4b14b9d6c2338de7ce9504d6e9ecd9431099060e"
+          "commit": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
+          "path": "research/boot/diag/REPORT_DIAG7M.md",
+          "blob": "6091c416b300a74bfb61385d261b4bd6377c0a48"
         }
       ],
       "inputs": [],
-      "command": "orico-run --heavy diag sh -c 'cd research/boot/diag && python3 -B -m unittest -v test_power_report && python3 -B -m unittest discover -v -s . -p \"test_*.py\"'",
+      "command": "orico-run --heavy diag sh -c 'cd research/boot/diag && python3 -B -m unittest -v test_storage_incidents && python3 -B -m unittest discover -v -s . -p \"test_*.py\"'",
       "tool_versions": {
         "python": "3.12.3",
         "platform": "Ubuntu 24.04",
@@ -205,88 +231,71 @@
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "4 new groups and all available source-only workbench groups pass",
-      "actual": "4/4 targeted; 41 collected,38 PASS,3 SKIP; 20 report mutations rejected; real decoder imports",
+      "expected": "5 new groups and all available source-only workbench groups pass",
+      "actual": "5/5 targeted; 46 collected,43 PASS,3 SKIP; 15 single-field mutants plus missing query, invalid gap, 501 row and incomplete coverage controls",
       "result_sha256": null,
       "limitations": [
-        "GUI and two UART catalog tests skipped; actual device and Windows not run"
+        "Synthetic JSON only; Windows collector, real incident, GUI and two UART catalog tests not run"
       ],
-      "oracle": "Strict report contract and comparison fixtures plus existing workbench tests",
+      "oracle": "Strict selected event contract and comparison fixtures plus existing workbench tests",
       "engine": "CPython unittest on persistent lab",
       "negative_controls": [
-        "malformed typed fields",
-        "inconsistent page/proposal copies",
-        "unexpected request or status",
-        "address drift",
-        "different saved/timer/other fields",
-        "private marker not exported"
+        "unknown provider/event",
+        "UTC and bounds invalid",
+        "duplicate/zero record IDs",
+        "inconsistent query counts",
+        "501 events",
+        "multiple labels without multiple removals",
+        "negative timing gap",
+        "private field redacted"
       ]
     },
     {
-      "id": "DIAG7L-decoder-cli",
+      "id": "DIAG7M-Windows-collector",
       "source": [
         {
-          "commit": "630dbdd0cd77f2c0505bc0e7f7bbf8203a580cc6",
-          "path": "research/boot/diag/power_report.py",
-          "blob": "d0fc6ac3146e9c6221d8f0b79482739b3ab6224a"
-        },
-        {
-          "commit": "630dbdd0cd77f2c0505bc0e7f7bbf8203a580cc6",
-          "path": "research/boot/diag/test_power_report.py",
-          "blob": "1f56ca1e3d90e1af79774ae7e1ca7fac1726de38"
-        },
-        {
-          "commit": "630dbdd0cd77f2c0505bc0e7f7bbf8203a580cc6",
-          "path": "research/boot/diag/orico_diagnostics.py",
-          "blob": "53808af4f34596d3feae64203b3f5738e9d299b0"
-        },
-        {
-          "commit": "630dbdd0cd77f2c0505bc0e7f7bbf8203a580cc6",
-          "path": "research/boot/diag/REPORT_DIAG7L.md",
-          "blob": "4b14b9d6c2338de7ce9504d6e9ecd9431099060e"
+          "commit": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
+          "path": "research/boot/diag/export_storage_events.ps1",
+          "blob": "4040ee68e83bedd481fb7cf0f710fc82fde7b136"
         }
       ],
       "inputs": [],
-      "command": "python3 -B test_diagnostic_decode.py; separate subprocess CLI power synthetic positive comparison and invalid-report rejection",
-      "tool_versions": {
-        "python": "3.12.3"
-      },
-      "outcome": "pass",
-      "exit_code": 0,
-      "expected": "1197 decoder assertions and both CLI outcomes",
-      "actual": "OFFLINE_DECODER_PASS 1197; POWER_CLI_COMPARISON_PASS; POWER_CLI_REJECTION_PASS",
+      "command": "Windows PowerShell export_storage_events.ps1 (owner-local System event read)",
+      "tool_versions": {},
+      "outcome": "not_run",
+      "exit_code": null,
+      "expected": "Bounded selected System event report, explicit unavailable/truncated coverage",
+      "actual": "NOT RUN; no PowerShell runtime in lab and no owner report",
       "result_sha256": null,
       "limitations": [
-        "Synthetic inputs only, no raw report authenticity or physical proof"
+        "Source inspection only; no OS provider field compatibility or real event retrieval claim"
       ],
-      "oracle": "Existing decoder test and independent CLI invocation",
-      "engine": "CPython Linux subprocess",
-      "negative_controls": [
-        "invalid report exit2/no stdout"
-      ]
+      "oracle": "Future owner-local Windows report and parser validation",
+      "engine": "Windows PowerShell",
+      "negative_controls": []
     }
   ],
   "blockers": [
-    "Actual040 report absent, setting commit/persistence/physical effect and separate write approval unresolved.",
-    "GUI/Tk and private UART tests skipped; no Windows EXE.",
+    "Actual040 and selected Windows incident report absent; physical effects, persistence and specific write authorization unresolved.",
+    "PowerShell/Tk unavailable on lab, private catalog not transferred; Windows collector/EXE and GUI not qualified.",
     "Existing CLASSIC F05 blockers retained."
   ],
-  "next_action": "Use persistent lab for permitted source-only tasks through orico-run --light diag / --heavy diag; no private transfer. Analyze actual040 report with new power mode if supplied. Do not write settings without separate review and explicit owner approval; avoid repeating unchanged checks. Continue independent diagnostics within role.",
+  "next_action": "Use actual owner-local selected event report to correlate December1 symptoms, without asserting ORICO attribution; inspect actual040 report with power mode. Continue permitted source-only/offline work and retain physical and F05 release gates.",
   "details": [
     {
-      "commit": "630dbdd0cd77f2c0505bc0e7f7bbf8203a580cc6",
+      "commit": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
       "path": "research/boot/diag/HANDOFF.md",
-      "blob": "ac1586dc880390de505fe8a849d0460a83e121db"
+      "blob": "449d22cfdad7c15da43d26189831b0216bb5b69c"
     },
     {
-      "commit": "630dbdd0cd77f2c0505bc0e7f7bbf8203a580cc6",
+      "commit": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
       "path": "research/boot/diag/CAPABILITIES_CURRENT.json",
-      "blob": "3d6b004789c0f9ab4ace69d16a5807baa61ba5a2"
+      "blob": "abc7fb4819e1b83d7b78a918819d04cf8e19ddd3"
     },
     {
-      "commit": "630dbdd0cd77f2c0505bc0e7f7bbf8203a580cc6",
-      "path": "research/boot/diag/REPORT_DIAG7L.md",
-      "blob": "4b14b9d6c2338de7ce9504d6e9ecd9431099060e"
+      "commit": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
+      "path": "research/boot/diag/REPORT_DIAG7M.md",
+      "blob": "6091c416b300a74bfb61385d261b4bd6377c0a48"
     }
   ]
 }

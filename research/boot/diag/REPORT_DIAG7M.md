@@ -6,7 +6,7 @@
 Physical 030/031 stable snapshots cannot reconstruct December 1 incident. Host log evidence can distinguish recorded timeouts/retries/surprise removals and filesystem warnings, not determine internal silicon state or cause. Microsoft Learn references:
 - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/troubleshoot-data-corruption-and-disk-errors (129 reset; 153 retry; 157 surprise removal; 55/98 filesystem issues).
 - https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/event-id-51-information (buffered I/O event, not necessarily paging file).
-- https://learn.microsoft.com/en-us/troubleshoot/windows-server/virtualization/windows-server-mpio-troubleshooting (controller error11, reset/retry examples).
+- https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/windows-server-mpio-troubleshooting (controller error11, reset/retry examples).
 The provider allowlist is a conservative collector design, not an exhaustive Windows event taxonomy. Event7 retained as numeric disk event only.
 
 ## Implementation
