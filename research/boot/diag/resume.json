@@ -11,7 +11,7 @@
     17
   ],
   "verified_checkpoint": "e9cdbabc30ecf0418ed6769bf130db1cda16c058",
-  "observed_head": "e9cdbabc30ecf0418ed6769bf130db1cda16c058",
+  "observed_head": "bc98886573d5558bbc305ff961ac7245cb0109a6",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -329,7 +329,8 @@
     "DIAG8l cross-role document-level timer/geometry coverage correlation; REPORT_DIAG8L.md",
     "DIAG8m/n retained stock link history and separate EMU virtual power reconnect observations",
     "DIAG8o native reconnect boundary classification; REPORT_DIAG8O.md",
-    "DIAG8p native two-site opaque SFR continuation coverage and guard negative controls"
+    "DIAG8p native two-site opaque SFR continuation coverage and guard negative controls",
+    "DIAG8p reproducibility amendment: all three native profiles verified with the same committed script, no scratch-only classifier dependency"
   ],
   "unfinished": [
     "Actual autonomous timer admission, clock producer, original setter/commit and reconnect execution chain",
@@ -596,7 +597,7 @@
   "blockers": [
     "Operational waiting exit and inter-window exchange not established; physical qualification and formal gates unchanged."
   ],
-  "next_action": "Obtain independent EMU/GHIDRA review of SFR 0x8D/0xE8 site-specific evidence and low-W2 0x002E provenance; then investigate normal original event admission and reset/reconnect reachability without silently assuming hardware semantics.",
+  "next_action": "EMU/GHIDRA independent assessment of exact SFR site evidence and low W2 002E mapping; pursue original ordinary entry producer and reset/reconnect occurrence without presuming physical semantics.",
   "details": [
     {
       "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",

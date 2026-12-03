@@ -299,3 +299,5 @@ REPORT_DIAG8O.md: 1024 first isolated continuation returns; 512 alternate route 
 ## DIAG.8p — bounded native reconnect control-flow coverage
 
 REPORT_DIAG8P.md: Strict native CPU 0/512 reconnect -> only SFR0x8D exact writes 256/512 -> 0x8D and 0xE8 exact writes 512/512. Full matrix yields 512 timer-prefix checks, all expected, 256 runtime-enabled rearm, 256 disabled preserve, 128 disabled-report rearm. No generic SFR widening: six negative controls refused, wrong-report oracle rejected. Raw low W2 BB52->002E->0031 and SFR0xE8 effect remain unqualified. Scripts/replay and pin recorded; no branch/hardware change.
+
+8p reproducibility amendment: REPORT_DIAG8P_REPRO.md now independently runs none/th1-only/two-site with the same committed native_reconnect_8p.py source; outcomes 0/512,256/512,512/512 reconnect respectively. No classifier source remains private dependency. No new firmware/hardware claims.
