@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "both_match",
+    "no_path_in_manifest",
+    "swapped_contents",
+    "A_corrupt_B_intact",
+    "A_missing_B_intact",
+    "mismatch_over_unknown",
+    "same_path_not_success",
+    "hardlink_not_distinct",
+    "same_path_capture_rejected",
+    "hardlink_capture_rejected",
+    "missing_label_rejected",
+    "identical_content_manifest_rejected",
+    "no_release_inference"
+  ],
+  "passed": 13,
+  "temporary_fixtures_only": true
+}
