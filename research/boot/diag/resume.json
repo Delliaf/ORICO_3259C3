@@ -10,8 +10,8 @@
     6,
     17
   ],
-  "verified_checkpoint": "324c565688ff1942c0de232339d71f2bf0da7165",
-  "observed_head": "324c565688ff1942c0de232339d71f2bf0da7165",
+  "verified_checkpoint": "b5ec6b9b4d69939a2f1c4e4c359c3cbfa3764c43",
+  "observed_head": "b5ec6b9b4d69939a2f1c4e4c359c3cbfa3764c43",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -60,50 +60,83 @@
       "commit": "e505d86ba85b197606e73c9a4ef68ad0a4d35a93",
       "path": "tools/ghidra-jms56x/resume.json",
       "blob": "48b39cb82f2ae221b890a8b1e6bf41c889d57961"
+    },
+    {
+      "commit": "48133f332f21bd3b3776f57f64cf812733a2750d",
+      "path": "research/recovery/classic/EXP02-R2-HANDOFF.md",
+      "blob": "4a9a97d813de0d4552913883dc4b2ad9220dd708"
+    },
+    {
+      "commit": "48133f332f21bd3b3776f57f64cf812733a2750d",
+      "path": "research/recovery/classic/EXP02-PARKING-HANDOFF.md",
+      "blob": "913cb4e07762a43226b86bd27c232951279c605e"
+    },
+    {
+      "commit": "48133f332f21bd3b3776f57f64cf812733a2750d",
+      "path": "research/recovery/classic/CLASSIC-READINESS.md",
+      "blob": "e504a9739586789eef0b1319903425bc2c82b3b3"
+    },
+    {
+      "commit": "96537efa32236f4ca19a26aa77b659a65e9a9f90",
+      "path": "research/boot/phase2/REPORT_PHASE2_RU.md",
+      "blob": "c3d530776b6c6de3160adf4ace5ca69572f39221"
     }
   ],
   "local_inputs": [
     {
-      "label": "Owner-local 0.3.0 source archive",
-      "sha256": "a74e4cb122abe57738c7fcf5e8d2ef9d45fae78bc9d7b842f6344f84a869a03a",
-      "availability": "verified_local",
-      "scope": "host regression, not uploaded"
-    },
-    {
-      "label": "Owner 0.3.0 report",
-      "sha256": "3765be4e64e6f0d3bf10cdc9424e6617bccf7dbc29dc2b221c3e57ec65148c72",
-      "availability": "verified_local",
-      "scope": "private offline correlation, not committed"
-    },
-    {
-      "label": "Owner 0.3.0 RAM JSONL",
-      "sha256": "5eb5c11338eba8457097ab00abcfbdfcbd2ea6ead33c1ec832f241b94e38678c",
-      "availability": "verified_local",
-      "scope": "private 24 blocks, not committed"
-    },
-    {
-      "label": "Generated 0.3.1 host source ZIP",
+      "label": "Owner-local 031 source ZIP",
       "sha256": "6ddf286df0053b55baa5b3abd88559a50d245b5d57620fe34259058ef4895069",
       "availability": "verified_local",
-      "scope": "CRC checked; owner-local delivery"
+      "scope": "host source regression"
+    },
+    {
+      "label": "Owner-local 030 report",
+      "sha256": "3765be4e64e6f0d3bf10cdc9424e6617bccf7dbc29dc2b221c3e57ec65148c72",
+      "availability": "verified_local",
+      "scope": "offline comparison only"
+    },
+    {
+      "label": "Owner-local 030 RAM",
+      "sha256": "5eb5c11338eba8457097ab00abcfbdfcbd2ea6ead33c1ec832f241b94e38678c",
+      "availability": "verified_local",
+      "scope": "private offline comparison only"
+    },
+    {
+      "label": "Owner-local 031 report",
+      "sha256": "af3b64d82abdb5efb972197e8b34c54c2260471544ac8b9bb7c316dd1179fdf1",
+      "availability": "verified_local",
+      "scope": "offline comparison only"
+    },
+    {
+      "label": "Owner-local 031 RAM",
+      "sha256": "8e8e6a4850ce7b5595fb75057426ac16d100b84020ff6525cd28c40218291b69",
+      "availability": "verified_local",
+      "scope": "private offline comparison only"
+    },
+    {
+      "label": "040 host source ZIP",
+      "sha256": "fb44fec60eaeaf9cbd8339341ca628b72be91afc98cad841c71196c1ddef4a8f",
+      "availability": "verified_local",
+      "scope": "CRC checked owner-local delivery"
     }
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
   "understanding": "Original 0565/105.1.0.7, W2 logical XDATA vs MMIO vs image view distinct. Published 021 exact Flash backup, 030 five new scoped observations. Owner-local inputs remain private. Current role DIAG; LEAD assigns tasks; INT/AUDIT independently review, INFRA owns lifecycle. W01 same branch separate paths, CAS fast-forward only.",
-  "current_state": "DIAG.7j: 030 actual 46/46 GOOD, 7054=FB and 7E10/7E08/7E27/5008=00, 24 RAM blocks equal across two passes. All SCSI address2:0:0:0, manual B uncertain. 031 default auto LUN and address continuity guard, 70 local tests PASS. No new hardware operation needed.",
+  "current_state": "DIAG.7k: 031 physical Windows 46/46 GOOD, same 46 responses and 1536 sampled RAM bytes as 030; auto logical LUN0. Current standby bit1/raw6000. 040 focused standard power preflight 75/75 local, exact patch replay; actual040 NOT RUN, no setting changed.",
   "active_tasks": [
     "legacy #1 DIAG, PR14; no assigned new TASK ID"
   ],
   "completed": [
     "031 source delta, offline report verifier, selected capability registry and 7j report",
     "Restored prior 021 archive and rehashed two baseline backups at 7h",
-    "Earlier offline bench/flash workbench at 7e–7g"
+    "Earlier offline bench/flash workbench at 7e–7g",
+    "031 physical repeat and exact offline pair comparison; 040 read-only power preflight source and tests"
   ],
   "unfinished": [
-    "Full offline decoder/GUI regression and portable EXE",
-    "Windows 031 runtime qualification (not required to repeat 030)",
-    "Actual physical connector-to-LUN/selector mapping and persistent failure/context evidence",
-    "USB UART logs, independent CPU/ROM access not established"
+    "040 actual four-page preflight; review original setter acceptance/commit/persistence, rollback and separately obtain OWNER approval for temporary standby bit-only experiment",
+    "Full offline decoder/GUI/EXE",
+    "Physical connector mapping and persistent failure/context lifetime",
+    "USB UART logs/direct CPU/ROM not established"
   ],
   "discarded_hypotheses": [
     "020 equal Flash files were repeated first block, invalid; 021 corrected.",
@@ -111,10 +144,10 @@
     "Manual A/B cannot be treated as physical slot; no LUN=connector assumption."
   ],
   "limitations": [
-    "Non-atomic observer effect; 0.3.0 single host session, not reset default or side-effect proof.",
-    "Logical SCSI address is not physical bay/ATA selector or immutable disk generation.",
-    "Cached Word217/169 not fresh IDENTIFY; zeros do not exclude transient errors.",
-    "No direct IRAM/SFR/Mask ROM or UART logs over USB; no actual Windows031 or full offline GUI/EXE qualification."
+    "Two non-atomic scoped host observations; no physical mapping, read-side-effect or reset-state proof.",
+    "031 actual Windows success; physical mismatch-stop path untested.",
+    "040 read-only default; no actual Windows run or write, persistence/rail/park safety not proven.",
+    "Changeable mask and PS are advertised capabilities, not authorization or proof of actual setter. No Flash, vendor command or persistent write proposed."
   ],
   "open_questions": [
     "Which physical discovery event/selector maps to observed logical LUN? W01 J3w AEA8/first query unresolved.",
@@ -124,164 +157,164 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "DIAG7J-host-regression",
+      "id": "DIAG7K-040-regression",
       "source": [
         {
-          "commit": "324c565688ff1942c0de232339d71f2bf0da7165",
-          "path": "research/boot/diag/trial031/logical_address.py",
-          "blob": "2c3de0226f745794d893cd746f621bbbc4bc08f7"
+          "commit": "b5ec6b9b4d69939a2f1c4e4c359c3cbfa3764c43",
+          "path": "research/boot/diag/trial040/power_preflight.py",
+          "blob": "c89e944246c05a6541ff3412cacbd99b20c77169"
         },
         {
-          "commit": "324c565688ff1942c0de232339d71f2bf0da7165",
-          "path": "research/boot/diag/trial031/test_logical_address.py",
-          "blob": "f6c16138feada1f02f6e6d8956fb90df2f330b43"
+          "commit": "b5ec6b9b4d69939a2f1c4e4c359c3cbfa3764c43",
+          "path": "research/boot/diag/trial040/test_power_preflight.py",
+          "blob": "b72b878b5dde8f630ff1eb8d000dbece2d10fb17"
         },
         {
-          "commit": "324c565688ff1942c0de232339d71f2bf0da7165",
-          "path": "research/boot/diag/trial031/verify_report030.py",
-          "blob": "a813f809ca480b38f6511024cf125c43de2695b1"
-        },
-        {
-          "commit": "324c565688ff1942c0de232339d71f2bf0da7165",
-          "path": "research/boot/diag/trial031/host_030_to_031.patch",
-          "blob": "1585c66263fe9b564eb537005031893be8b3b647"
+          "commit": "b5ec6b9b4d69939a2f1c4e4c359c3cbfa3764c43",
+          "path": "research/boot/diag/trial040/host_031_to_040_min.patch",
+          "blob": "1991e001cce0bc46b0937b9e1c133009becc0ea2"
         }
       ],
       "inputs": [
         {
-          "label": "Owner-local 0.3.0 source archive",
-          "sha256": "a74e4cb122abe57738c7fcf5e8d2ef9d45fae78bc9d7b842f6344f84a869a03a",
+          "label": "Owner-local 031 source ZIP",
+          "sha256": "6ddf286df0053b55baa5b3abd88559a50d245b5d57620fe34259058ef4895069",
           "availability": "verified_local",
-          "scope": "host regression, not uploaded"
+          "scope": "host source regression"
         }
       ],
-      "command": "python -m unittest discover -q; python orico_usb_trial.py --selftest (extracted 030 with exact 031 delta)",
+      "command": "python -m unittest discover -q; python orico_usb_trial.py --selftest; git apply --unidiff-zero host_031_to_040_min.patch in clean 031 source and cmp tested host",
       "tool_versions": {
         "python": "3.13.5",
         "os": "Linux"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "prior 67 plus three new groups and offline selftest",
-      "actual": "70/70, selftest PASS",
+      "expected": "75 groups, selftest and exact source replay",
+      "actual": "75/75 groups, selftest PASS, exact patch replay PASS",
       "result_sha256": null,
       "limitations": [
-        "Mocks, Linux only; actual Windows worker pre-dispatch path not exercised."
+        "Mock host transport; actual Windows 040 not run."
       ],
-      "oracle": "Existing host test contracts plus strict address validation",
-      "engine": "CPython unittest mocked worker",
+      "oracle": "Fixed standard page requests, strict decoder, no mutation and stop contracts",
+      "engine": "CPython unittest",
       "negative_controls": [
-        "missing first address",
-        "changed second address",
-        "malformed address components"
+        "short/invalid response",
+        "missing consent",
+        "identity/address drift",
+        "SCSI or transport error",
+        "unavailable changeability"
       ]
     },
     {
-      "id": "DIAG7J-owner-report",
+      "id": "DIAG7K-compare",
       "source": [
         {
-          "commit": "324c565688ff1942c0de232339d71f2bf0da7165",
-          "path": "research/boot/diag/trial031/verify_report030.py",
-          "blob": "a813f809ca480b38f6511024cf125c43de2695b1"
+          "commit": "b5ec6b9b4d69939a2f1c4e4c359c3cbfa3764c43",
+          "path": "research/boot/diag/trial040/compare_report031.py",
+          "blob": "ef73855d014db73d5f169b3f8b5830617c6225c4"
         }
       ],
       "inputs": [
         {
-          "label": "Owner 0.3.0 report",
+          "label": "Owner-local 030 report",
           "sha256": "3765be4e64e6f0d3bf10cdc9424e6617bccf7dbc29dc2b221c3e57ec65148c72",
           "availability": "verified_local",
-          "scope": "private offline correlation, not committed"
+          "scope": "offline comparison only"
         },
         {
-          "label": "Owner 0.3.0 RAM JSONL",
+          "label": "Owner-local 030 RAM",
           "sha256": "5eb5c11338eba8457097ab00abcfbdfcbd2ea6ead33c1ec832f241b94e38678c",
           "availability": "verified_local",
-          "scope": "private 24 blocks, not committed"
+          "scope": "private offline comparison only"
+        },
+        {
+          "label": "Owner-local 031 report",
+          "sha256": "af3b64d82abdb5efb972197e8b34c54c2260471544ac8b9bb7c316dd1179fdf1",
+          "availability": "verified_local",
+          "scope": "offline comparison only"
+        },
+        {
+          "label": "Owner-local 031 RAM",
+          "sha256": "8e8e6a4850ce7b5595fb75057426ac16d100b84020ff6525cd28c40218291b69",
+          "availability": "verified_local",
+          "scope": "private offline comparison only"
         }
       ],
-      "command": "python verify_report030.py <owner-report> <owner-private-RAM>",
+      "command": "python compare_report031.py <owner-report030> <owner-ram030> <owner-report031> <owner-ram031>",
       "tool_versions": {
         "python": "3.13.5",
         "os": "Linux"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "46 GOOD, 24 matched blocks, anchors, MMIO order, stable SCSI address",
-      "actual": "46/46 GOOD, two equal 768-byte passes, LUN0, five MMIO observations; five mutations rejected in local in-memory checks",
-      "result_sha256": "ff6074b93a6e4262b0c9adde5713e42845d90e829f1aa3f983fea017b6107113",
+      "expected": "exact matching scoped 030/031 response and RAM",
+      "actual": "46 responses,24 blocks,1536 bytes equal; auto logical metadata validated; five in-memory mutations rejected",
+      "result_sha256": "4d4c5a5b809d0e8c3ac7adc657d19fb5a79d8f8eec2b3fc5fae1e9bb3f3164b0",
       "limitations": [
-        "Owner-provided single session, consistency not independently measured silicon or side-effect proof."
+        "Two owner-provided sessions, not independent silicon measurements; no physical slot mapping or side-effect proof."
       ],
-      "oracle": "Report/selected fields/timestamps/private bytes cross-check",
+      "oracle": "Existing 030 report verifier plus 031 metadata and exact pair equality",
       "engine": "CPython offline file parser",
       "negative_controls": [
-        "changed last LUN",
-        "changed MMIO sample",
-        "missing RAM block",
-        "timestamp mismatch",
-        "changed selected field"
+        "changed logical record",
+        "manual bay label",
+        "changed response",
+        "changed RAM byte",
+        "version mismatch"
       ]
     },
     {
-      "id": "DIAG7J-Windows031",
+      "id": "DIAG7K-040-Windows",
       "source": [
         {
-          "commit": "324c565688ff1942c0de232339d71f2bf0da7165",
-          "path": "research/boot/diag/trial031/logical_address.py",
-          "blob": "2c3de0226f745794d893cd746f621bbbc4bc08f7"
+          "commit": "b5ec6b9b4d69939a2f1c4e4c359c3cbfa3764c43",
+          "path": "research/boot/diag/trial040/power_preflight.py",
+          "blob": "c89e944246c05a6541ff3412cacbd99b20c77169"
         },
         {
-          "commit": "324c565688ff1942c0de232339d71f2bf0da7165",
-          "path": "research/boot/diag/trial031/test_logical_address.py",
-          "blob": "f6c16138feada1f02f6e6d8956fb90df2f330b43"
-        },
-        {
-          "commit": "324c565688ff1942c0de232339d71f2bf0da7165",
-          "path": "research/boot/diag/trial031/verify_report030.py",
-          "blob": "a813f809ca480b38f6511024cf125c43de2695b1"
-        },
-        {
-          "commit": "324c565688ff1942c0de232339d71f2bf0da7165",
-          "path": "research/boot/diag/trial031/host_030_to_031.patch",
-          "blob": "1585c66263fe9b564eb537005031893be8b3b647"
+          "commit": "b5ec6b9b4d69939a2f1c4e4c359c3cbfa3764c43",
+          "path": "research/boot/diag/trial040/host_031_to_040_min.patch",
+          "blob": "1991e001cce0bc46b0937b9e1c133009becc0ea2"
         }
       ],
       "inputs": [],
-      "command": "Actual Windows 0.3.1 isolated hardware qualification",
+      "command": "Owner isolated 040 power-page read-only preflight",
       "tool_versions": {},
       "outcome": "not_run",
       "exit_code": null,
-      "expected": "Automatic LUN and stop on address drift with unchanged operation set",
-      "actual": "NOT RUN; no further trial requested",
+      "expected": "All four standard power page control responses or bounded explicit failure",
+      "actual": "NOT RUN",
       "result_sha256": null,
       "limitations": [
-        "No current hardware action; no new authorization."
+        "No actual setting change or write approval."
       ],
-      "oracle": "Future authorized isolated device session",
-      "engine": "Windows driver/physical controller",
+      "oracle": "Isolated owner report and unchanged fields",
+      "engine": "Windows/physical target",
       "negative_controls": []
     }
   ],
   "blockers": [
-    "Unresolved physical mapping, hardware side effects and true context lifetime; formal audit blocker IDs not allocated by DIAG.",
-    "Actual Windows031 and independent GUI/EXE regression NOT RUN."
+    "Unresolved setting commit and persistence/physical effect; no write authorization.",
+    "Actual040 Windows and full GUI/EXE NOT RUN.",
+    "All CLASSIC F05 audit blockers retained; no firmware release."
   ],
-  "next_action": "Recheck live heads and LEAD queue, rehash available private inputs. Consume W01 discovery and EMU state evidence; offline correlate the existing scoped 030 observations and propose specific persistent error/mapping fields only if justified. Do not repeat 030 or start new hardware actions without particular approval. Keep evidence and confidence distinct.",
+  "next_action": "Receive 040 isolated preflight report; verify exact four page controls and unchanged baseline. Coordinate CLASSIC/LEAD/AUDIT original setter/rollback review, then request specific OWNER consent for any temporary standard standby change. No persistent save, flash, arbitrary registers, or production disks. Do not repeat 030/031 unchanged.",
   "details": [
     {
-      "commit": "324c565688ff1942c0de232339d71f2bf0da7165",
+      "commit": "b5ec6b9b4d69939a2f1c4e4c359c3cbfa3764c43",
       "path": "research/boot/diag/HANDOFF.md",
-      "blob": "1612aebeec90af40ccbfd8dd86cd9524da773a14"
+      "blob": "231c3107813e7711bcaf25333f371299492625b3"
     },
     {
-      "commit": "324c565688ff1942c0de232339d71f2bf0da7165",
+      "commit": "b5ec6b9b4d69939a2f1c4e4c359c3cbfa3764c43",
       "path": "research/boot/diag/CAPABILITIES_CURRENT.json",
-      "blob": "0e6c64b0b8f20ccd33bdefca89b18816cdad3b7b"
+      "blob": "2d4a45342bce9585071488754d24de7faed2b7c3"
     },
     {
-      "commit": "324c565688ff1942c0de232339d71f2bf0da7165",
-      "path": "research/boot/diag/REPORT_DIAG7J.md",
-      "blob": "53c4ac257859677ad7662b877ee3d2ad395672e9"
+      "commit": "b5ec6b9b4d69939a2f1c4e4c359c3cbfa3764c43",
+      "path": "research/boot/diag/REPORT_DIAG7K.md",
+      "blob": "c3b6cfca07639d6213ae7d70cc76be6399911a25"
     }
   ]
 }
