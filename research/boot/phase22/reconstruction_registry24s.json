@@ -1,0 +1,40 @@
+{
+  "schema": "W01 incremental reconstruction registry",
+  "phase": "24S",
+  "prior": "reconstruction_registry24qr.json",
+  "scope": "Joint source-only target composition",
+  "modules": 5,
+  "assertions": 258,
+  "trace_bytes": 2688,
+  "trace_events": 672,
+  "trace_sha256": "847242dd361152028be36689560334d9eda648923c11927b026a54c1a0b91ef2",
+  "builds": [
+    {
+      "model": "small-static",
+      "code_bytes": 2834,
+      "linker_xram_bytes": 16,
+      "initial_sp_hex": "20",
+      "max_sp_hex": "37",
+      "observed_stack_delta": 23,
+      "checks": 258,
+      "outcome": "pass"
+    },
+    {
+      "model": "large-static",
+      "code_bytes": 3029,
+      "linker_xram_bytes": 57,
+      "initial_sp_hex": "20",
+      "max_sp_hex": "35",
+      "observed_stack_delta": 21,
+      "checks": 258,
+      "outcome": "pass"
+    }
+  ],
+  "negative": "small-static wrong DC55 E8 setting rejected with error5",
+  "physical": "NOT RUN",
+  "open": [
+    "original D4B3 IRQ provenance and caller ownership",
+    "dynamic D4C7 callers and actual transfer completion",
+    "full original ABI/ROM/IRQ, physical target placement, original independent engine"
+  ]
+}
