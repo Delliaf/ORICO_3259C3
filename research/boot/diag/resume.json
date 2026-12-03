@@ -11,7 +11,7 @@
     17
   ],
   "verified_checkpoint": "be1c395851568c2f071572b7a40831dc89d4c89e",
-  "observed_head": "be1c395851568c2f071572b7a40831dc89d4c89e",
+  "observed_head": "a7c4d3498d12183b541fdb93633c63aebffc48de",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -527,7 +527,7 @@
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
   "understanding": "Original 0565/105.1.0.7, W2 logical XDATA vs MMIO vs image view distinct. Published 021 exact Flash backup, 030 five new scoped observations. Owner-local inputs remain private. Current role DIAG; LEAD assigns tasks; INT/AUDIT independently review, INFRA owns lifecycle. W01 same branch separate paths, CAS fast-forward only.",
-  "current_state": "DIAG.8w original stock IRQ vector43→ISR8721 x35B2 producer native ABI15 1536 cases/44672 steps with native real RETI; original third callback 7CDD→5AE6→7F5D→D903 384 cases/5024 steps; combined uninterrupted synthetic IRQ→native RETI→original scheduler→D903 512 cases/20800 steps (128 x35B2 producers,64 D903 entries), 3 byte-identical repeat outputs and5 negative false-oracle rejections. All hardware status/IRQ source synthetic; EQ1 paper-only not admitted.",
+  "current_state": "DIAG.8x: native original reset 4 contexts/256 full foreground turns185600 instructions; original PC8663 SETB EA enables IE04->84, third callback pointer8618 first then7F5D/bit10=1 across next63. Separate exact native CPU state handoff at original PC7CDD to hypothetical IRQ controller:128 scenarios,64 requests denied with natural IE04,64 admitted after native IE84;16 original IRQ35B2 writers and16 real original D903 executions,164776 parent reset-capture steps+3176 fork steps, no IE/callback/PC/IRAM seed; no one-session reset IRQ or physical interrupt. Direct literal x7CE0/x7CD0/x7CD4 inventoried only within original ISR; indirect/hardware sources unknown. Three positive replays byte-identical and5 false oracles rejected.",
   "active_tasks": [
     "legacy #1 DIAG, PR14; no assigned new TASK ID"
   ],
@@ -561,7 +561,8 @@
     "DIAG8s: original x7058 RMW source and bit4 preservation, D903 flag07 polarity and synthetic transition, original reset-to-foreground bit audit",
     "DIAG8t: reconcile previously overlooked historical physical 7058=54 bit4-high with original gated chain and independent 8628 selector; strict literal-form inventory; 4 negative oracles",
     "DIAG.8v: EQ1 stock-only evidence register, ADR-0004/AUDIT/LEAD paper alignment and missing physical recovery contracts; four D903 caller native site reproduction and B89F shadow cancel",
-    "DIAG.8w: native original vector43/8721 ISR through RETI, original x35B2 producer, single-session ISR→7CDD→7F5D→D903 conditional causality, 2432 cases/70496 steps"
+    "DIAG.8w: native original vector43/8721 ISR through RETI, original x35B2 producer, single-session ISR→7CDD→7F5D→D903 conditional causality, 2432 cases/70496 steps",
+    "DIAG.8x original PC8663 SETB EA 04→84 and natural scheduler bit10/pointer runtime; native state-preserving fork simulated IRQ refusal/admission; direct 7CE0/7CD0/7CD4 literal status sources"
   ],
   "unfinished": [
     "Actual autonomous timer admission, clock producer, original setter/commit and reconnect execution chain",
@@ -593,7 +594,8 @@
     "Synthetic IRQ request and IE0x84 bit2 binding only; no physical IRQ admission, enable map, timing, priority, silicon W1C or USB/SATA event proven.",
     "MMIO/XDATA7CE0,7CD0,7CD4,7CFC,7CFF and XDATA0002 are independently explicit synthetic byte observations; no simultaneous measured physical status exists.",
     "Original scheduler PC7CDD and callback IRAM6C6D/bit10 are manually selected pre-interrupt test context; there is no complete natural reset→IRQ→scheduler entry proof.",
-    "Native ABI15 source/engine is separate from previously published EMU W2 C-lift, but both use same original machine bytes and bounded synthetic MMIO fixtures, so not an independent hardware oracle."
+    "Native ABI15 source/engine is separate from previously published EMU W2 C-lift, but both use same original machine bytes and bounded synthetic MMIO fixtures, so not an independent hardware oracle.",
+    "8x separate original-CPU handoff from natural reset to IRQ-capable instance does not preserve unmodeled startup latch internals; physical IRQ/vector binding and synthetic 7CE0/7CD0/7CD4 remain unknown. No CPU/physical device action."
   ],
   "open_questions": [
     "Which physical discovery event/selector maps to observed logical LUN? W01 J3w AEA8/first query unresolved.",
@@ -944,7 +946,7 @@
   "blockers": [
     "Operational waiting exit and inter-window exchange not established; physical qualification and formal gates unchanged."
   ],
-  "next_action": "Investigate independently evidenced real IRQ source/IE map for vector43 and observed peripheral XDATA7CE0/7CD0/7CD4 semantics; correlate original reset/foreground admission and physical XDATA7058/XDATA0002 only with independently authorized evidence; EQ1 documentary stage remains not admitted.",
+  "next_action": "Search true physical vector43/IE-bit2 source and XDATA7CE0/7CD0/7CD4 ownership/aliases and event timing; do not treat native state-fork IRQ and model-selected XDATA as real hardware. EQ1 still documentary NOT ADMITTED.",
   "details": [
     {
       "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
