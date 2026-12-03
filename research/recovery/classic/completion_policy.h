@@ -24,7 +24,7 @@ bool cp_begin(cp_context *c, uint8_t port, uint32_t tag, cp_token *out);
 bool cp_complete(cp_context *c, const cp_token *token, cp_event event);
 bool cp_cancel_port(cp_context *c, uint8_t port);
 /* Caller must attest backend quiescence, not merely a timeout or cancel request. */
-bool cp_confirm_settled(cp_context *c, const cp_token *token);
+bool cp_confirm_settled(cp_context *c, const cp_token *token, cp_state expected_outcome);
 bool cp_ready_to_ack(const cp_context *c, const cp_token *token);
 cp_event cp_failure_reason(const cp_context *c, const cp_token *token);
 bool cp_retire(cp_context *c, const cp_token *token, cp_state acknowledged);
