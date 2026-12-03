@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-GHIDRA-legacy20-015",
+  "revision": 1,
+  "task_id": "legacy-issue-20",
+  "role": "GHIDRA",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W07-ghidra-jms56x",
+  "checkpoint": "932ae7ec43ac7d41fb768b9b828c808348b34448",
+  "source": [
+    {
+      "commit": "827b86425f1a2e9370609cd204a36b472919cd77",
+      "path": "tools/ghidra-jms56x/direct_jump_island_expansion.py",
+      "blob": "78fe2fa4abce2b0450a4f25f15fcd2e18fe65079"
+    },
+    {
+      "commit": "827b86425f1a2e9370609cd204a36b472919cd77",
+      "path": "tools/ghidra-jms56x/direct-jump-island-results.json",
+      "blob": "cdc5840b802f86558e2a656d3b6844ee9eb8ac19"
+    },
+    {
+      "commit": "827b86425f1a2e9370609cd204a36b472919cd77",
+      "path": "tools/ghidra-jms56x/DIRECT_JUMP_ISLAND_EXPANSION.md",
+      "blob": "0463ec056d743dfefe722cb8a9af7b773238b84f"
+    },
+    {
+      "commit": "f85d163bc61cb859b07c7e4f6f0cd56725504398",
+      "path": "tools/ghidra-jms56x/direct_jump_partial_review.py",
+      "blob": "ac354adea547e3d8998df41da49a507b1675d84b"
+    },
+    {
+      "commit": "f85d163bc61cb859b07c7e4f6f0cd56725504398",
+      "path": "tools/ghidra-jms56x/direct-jump-partial-results.json",
+      "blob": "4a0b97ef76e34e1821ae3cd4add52d2a5b0989b2"
+    },
+    {
+      "commit": "f85d163bc61cb859b07c7e4f6f0cd56725504398",
+      "path": "tools/ghidra-jms56x/DIRECT_JUMP_PARTIAL_REVIEW.md",
+      "blob": "903e4ec36b178b2bae545c1c693a032ff843897f"
+    },
+    {
+      "commit": "932ae7ec43ac7d41fb768b9b828c808348b34448",
+      "path": "tools/ghidra-jms56x/refused_call_pcode_review.py",
+      "blob": "60c1fbcfe0cb0ae15140d365c39d0049e510eb4a"
+    },
+    {
+      "commit": "932ae7ec43ac7d41fb768b9b828c808348b34448",
+      "path": "tools/ghidra-jms56x/refused-call-pcode-results.json",
+      "blob": "c3774c596b9881d161ca86576da99c33b109a3af"
+    },
+    {
+      "commit": "932ae7ec43ac7d41fb768b9b828c808348b34448",
+      "path": "tools/ghidra-jms56x/REFUSED_CALL_PCODE_REVIEW.md",
+      "blob": "296b9333c4913b406263ab2ab5d8ad7f30a39d76"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "932ae7ec43ac7d41fb768b9b828c808348b34448",
+      "path": "tools/ghidra-jms56x/original-decompile-results.json",
+      "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+    },
+    {
+      "commit": "932ae7ec43ac7d41fb768b9b828c808348b34448",
+      "path": "tools/ghidra-jms56x/ClassifiedDecompile.java",
+      "blob": "48b3341623cadcf849e3cbcd5f1597dfd9285762"
+    },
+    {
+      "commit": "932ae7ec43ac7d41fb768b9b828c808348b34448",
+      "path": "tools/ghidra-jms56x/classified_decompiler.py",
+      "blob": "d5dce881b182e36d42059180a7aae4f3d8142365"
+    },
+    {
+      "commit": "932ae7ec43ac7d41fb768b9b828c808348b34448",
+      "path": "tools/ghidra-jms56x/callback-recovery-results.json",
+      "blob": "e3cfc89f00634cc506717e104daf607fe9c00bbe"
+    },
+    {
+      "commit": "932ae7ec43ac7d41fb768b9b828c808348b34448",
+      "path": "tools/ghidra-jms56x/w1-literal-results.json",
+      "blob": "f8fc34725efa9fe27df4dba54d6dd516effe921d"
+    },
+    {
+      "commit": "932ae7ec43ac7d41fb768b9b828c808348b34448",
+      "path": "tools/ghidra-jms56x/w2-literal-results.json",
+      "blob": "41181c91e50988205f1fe118b32a9b893b5291c0"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "GHIDRA-DIRECT-JUMP-DIAGNOSTIC-C-266",
+      "source": [
+        {
+          "commit": "827b86425f1a2e9370609cd204a36b472919cd77",
+          "path": "tools/ghidra-jms56x/direct_jump_island_expansion.py",
+          "blob": "78fe2fa4abce2b0450a4f25f15fcd2e18fe65079"
+        },
+        {
+          "commit": "827b86425f1a2e9370609cd204a36b472919cd77",
+          "path": "tools/ghidra-jms56x/direct-jump-island-results.json",
+          "blob": "cdc5840b802f86558e2a656d3b6844ee9eb8ac19"
+        },
+        {
+          "commit": "827b86425f1a2e9370609cd204a36b472919cd77",
+          "path": "tools/ghidra-jms56x/DIRECT_JUMP_ISLAND_EXPANSION.md",
+          "blob": "0463ec056d743dfefe722cb8a9af7b773238b84f"
+        }
+      ],
+      "inputs": [],
+      "command": "Assigned orico-run direct_jump_island_expansion.py GHIDRA_PRIVATE_SCRATCH --out FRESH; actual original Ghidra12.2 headless ClassifiedDecompile.java W1b0/W1b1/W2 and exact original export comparison; fresh Python regeneration.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "266/266 C diagnostic outputs from classified actual original direct jump targets, no callable ABI claim; original CODE and raw P-code/CFG unchanged.",
+      "actual": "W1b0 137/137, W1b1 13/13, W2 116/116 original isolated headless Ghidra PASS zero failures,589390 C bytes,+5561 unique classified structural instructions; verified CODE unchanged and raw original P-code/CFG byte-exact in all views; fresh source plans byte-identical.",
+      "result_sha256": "56c9007e45cb197d579974d0d2ada5bf013a4ae44aec2fa0df9bc9d7464a63b5",
+      "limitations": [
+        "Diagnostics are jump target basic-block/continuation fragments, not qualified callable functions or semantic equivalence."
+      ],
+      "oracle": "Pinned actual original classified CODE and Ghidra full raw P-code/CFG, repeated deterministic independent original source review",
+      "engine": "Original Ghidra12.2 and pinned Python classifier",
+      "negative_controls": []
+    },
+    {
+      "id": "GHIDRA-DIRECT-JUMP-REFUSED-PCODE-48",
+      "source": [
+        {
+          "commit": "f85d163bc61cb859b07c7e4f6f0cd56725504398",
+          "path": "tools/ghidra-jms56x/direct_jump_partial_review.py",
+          "blob": "ac354adea547e3d8998df41da49a507b1675d84b"
+        },
+        {
+          "commit": "f85d163bc61cb859b07c7e4f6f0cd56725504398",
+          "path": "tools/ghidra-jms56x/direct-jump-partial-results.json",
+          "blob": "4a0b97ef76e34e1821ae3cd4add52d2a5b0989b2"
+        },
+        {
+          "commit": "f85d163bc61cb859b07c7e4f6f0cd56725504398",
+          "path": "tools/ghidra-jms56x/DIRECT_JUMP_PARTIAL_REVIEW.md",
+          "blob": "903e4ec36b178b2bae545c1c693a032ff843897f"
+        }
+      ],
+      "inputs": [],
+      "command": "Assigned orico-run direct_jump_partial_review.py original role scratch, pinned private jump plans --out FRESH; exact original saved P-code indexed, repeated independent run.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "All48 initially refused direct-jump roots review-only, RET/RETI/computed/opaque preserved and no invented C.",
+      "actual": "48/48 refused roots P-code-reviewed with+861 newly distinct classified starts; 22 cycles without observable terminal explicitly marked; all three views double-run private review files byte-exact.",
+      "result_sha256": "4121724ac2eea70e2373c631c52705389c9084ead0876511babc5b564d701881",
+      "limitations": [
+        "Non-executable bounded graph review only; terminal/reachability, caller ABI and helper effects unproved."
+      ],
+      "oracle": "Pinned actual original classified CODE and Ghidra full raw P-code/CFG, repeated deterministic independent original source review",
+      "engine": "Python P-code/raw CFG original pinned audit",
+      "negative_controls": []
+    },
+    {
+      "id": "GHIDRA-REFUSED-CALL-PCODE-15",
+      "source": [
+        {
+          "commit": "932ae7ec43ac7d41fb768b9b828c808348b34448",
+          "path": "tools/ghidra-jms56x/refused_call_pcode_review.py",
+          "blob": "60c1fbcfe0cb0ae15140d365c39d0049e510eb4a"
+        },
+        {
+          "commit": "932ae7ec43ac7d41fb768b9b828c808348b34448",
+          "path": "tools/ghidra-jms56x/refused-call-pcode-results.json",
+          "blob": "c3774c596b9881d161ca86576da99c33b109a3af"
+        },
+        {
+          "commit": "932ae7ec43ac7d41fb768b9b828c808348b34448",
+          "path": "tools/ghidra-jms56x/REFUSED_CALL_PCODE_REVIEW.md",
+          "blob": "296b9333c4913b406263ab2ab5d8ad7f30a39d76"
+        }
+      ],
+      "inputs": [],
+      "command": "Assigned orico-run refused_call_pcode_review.py original scratch, pinned jump/partial output --out FRESH; exact original LCALL/ACALL source edges and original saved P-code with second independent byte compare.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "All15 original direct call target roots still refused by ordinary decompiler, only bounded P-code structural review.",
+      "actual": "15/15 original direct CALL target roots/56 original caller sites P-code reviewed, +401 newly distinct classified starts. Strict unresolved no-ret/no-ret-path, computed and inline helper semantics preserved; three-view private review repeat byte-identical.",
+      "result_sha256": "75a562a113070f523f323c03f8f1e4a0bf6ca71f809f88625c4dd5320b4d9683",
+      "limitations": [
+        "No callable function declaration, original runtime reachability, semantic equivalence or physical meaning inferred."
+      ],
+      "oracle": "Pinned actual original classified CODE and Ghidra full raw P-code/CFG, repeated deterministic independent original source review",
+      "engine": "Pinned original machine-code/P-code original flow classification",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "New direct-jump Ghidra C outputs are diagnostic branch-linked fragments, not proven callable C functions or semantic source equivalence. P-code partial reviews non-executable. No target firmware, ABI, physical device, IRQ, media or release qualification."
+  ],
+  "negative_results": [
+    "48 direct-jump and15 direct-call roots refused as ordinary C and preserved as original P-code review-only;22 cycles with no demonstrated exit, plus computed/RETI/opaque boundaries; formal AUDIT blockers unchanged."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "W01",
+    "EMU",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "932ae7ec43ac7d41fb768b9b828c808348b34448",
+    "path": "tools/ghidra-jms56x/REFUSED_CALL_PCODE_REVIEW.md",
+    "blob": "296b9333c4913b406263ab2ab5d8ad7f30a39d76"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
