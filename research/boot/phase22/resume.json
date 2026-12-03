@@ -9,36 +9,36 @@
     1,
     17
   ],
-  "verified_checkpoint": "48d038c5df3388548fa07d74e5c67503dfa2890e",
-  "observed_head": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+  "verified_checkpoint": "6d592eafe388f3672087ea07ebfb51b9a8cbfade",
+  "observed_head": "6d592eafe388f3672087ea07ebfb51b9a8cbfade",
   "owned_paths": [
     "research/boot/ except research/boot/diag/"
   ],
   "dependencies": [
     {
-      "commit": "fa24901d780eb66b23b65b3dc784c7716335c995",
+      "commit": "66c257e483afc7cf9022546efb241bc02b43134d",
       "path": "research/boot/diag/HANDOFF.md",
-      "blob": "b5d15c13bffb3d759e4e85e9182bdd5f5827b121"
+      "blob": "d064e546e1fc05e8c808f43b8ba88466d6a5c2e6"
     },
     {
-      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
       "path": "emulator/HANDOFF.md",
-      "blob": "7b6e93d1d17fe38dcd601cc1ee4fdc40da8d67f8"
+      "blob": "012de4696bbf5c715783edab777f0e8abedba6d6"
     },
     {
-      "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+      "commit": "c35c32d6d0b66fdddce3b3ef501e059d85afa6b1",
       "path": "tools/ghidra-jms56x/HANDOFF.md",
-      "blob": "2a073fbf560d2e17405ae29858155feb45ce1238"
+      "blob": "cd5f5161754e96a29aaeb9950f9a815604efacdf"
     },
     {
-      "commit": "75f7fdf67dba93ba1392ba2196b0bf4fed2e1e90",
+      "commit": "241d7a72edce66323466e526e4e5782616f52701",
       "path": "research/recovery/classic/HANDOFF.md",
-      "blob": "d1a34af94a254c460a64afb8ae27b3d47492a827"
+      "blob": "7d2a06c3396919cc0f664e776a3230ab19536043"
     },
     {
-      "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
+      "commit": "8efdf5feae57eec82fd4cbaedd70163259e40cd7",
       "path": "release/handoffs/resume.json",
-      "blob": "895cca4aadd944dfd1c4c1ba39b57bac2d24bc43"
+      "blob": "5426853f47d1c10ab1689b5dfa69a289b4217804"
     },
     {
       "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
@@ -73,17 +73,19 @@
   ],
   "goal": "Faithful reconstruction of original JMS561U/0565 105.1.0.7 W1/W2, including original faults, through semantic C/ASM, HAL, scheduler, ROM ABI and qualified target build. Correction experiments separate; W05/CLASSIC and W08 own placement and image changes.",
   "understanding": "Original W2 views match; machine lift is not independent semantic source. W1 codec/inner checksums previously verified. Context discovery selector and stored context differ; actual physical mapping not proven. J3q connected reset-clear->double IDENTIFY->capacity->B1 showed zero RPM writes after reset in tested chain; TRIM override explains conditional false SSD. J3r separate experimental corrected RPM policy, not patched firmware.",
-  "current_state": "Phase23J.3z: AEA8 70-byte prior gap/32 instructions classified and reencoded; 4096 same-CPU query1->AEA8->query2 sessions; unrecognized mode preserves old47. 7F5D 14208 cases exact event and timer branches; counter value3 special path, no terminal retry proof. Two exact backup runs each, both oracle mutants rejected.",
+  "current_state": "Phase24A: 1120 connected original-reference sessions from query1 through all three queries, BA16 discovery, 9BA3 registration and BC88/4B5D. 880 form first IDENTIFY descriptor, 240 empty stop before4B5D. Same CPU throughout, expected compacted context table and first context confirmed. 72640 returns,11152688 steps; two exact results, wrong expected-owner control rejected.",
   "active_tasks": [
     "Legacy issue #1 / PR14 reconstruction; formal TASK sequence reserved by LEAD, not assigned here."
   ],
   "completed": [
     "J3q connected init/B1; J3r separate experimental policy; J3s–J3v discovery lifecycle and admission; J3w semantic query dispatch and connected limit producer; J3x source-only target compile and synthetic joint execution.",
     "J3y small stack-auto link, actual peak SP, full trace equality.",
-    "J3z mode-query continuation and startup admission contracts."
+    "J3z mode-query continuation and startup admission contracts.",
+    "24A connected query1/2/3 and discovery registration to initial IDENTIFY descriptor."
   ],
   "unfinished": [
-    "Connect all three query stages, BA16/discovery->IDENTIFY/B1; actual event producer35B2 and same-CPU 7F5D->C177; physical mapping and freshness; paired response callbacks; compact target ABI/stack/ROM/IRQ/HAL."
+    "Extend actual first and second IDENTIFY and context publication/B1 without reset from 24A; include nonzero contexts and mode-dependent addressing.",
+    "Real startup event ingress, physical mapping/freshness, DMA/IRQ; paired response callbacks; compact target ABI/stack/ROM/HAL."
   ],
   "discarded_hypotheses": [
     "TRIM alone determines disk type (J3q/J3r).",
@@ -93,10 +95,9 @@
     "Discovery limit is always a fixed constant or cleared on unsuccessful query (J3w)."
   ],
   "limitations": [
-    "Owner-local generated reference and explicit synthetic status/timer/TI observations; not independent native execution or real peripheral delivery.",
-    "AEA8 literal-rooted local decode/reencode and actual stack continuation, not global reachability or exclusion of interior entries.",
-    "7F5D seeded event and counter; stops before C177/D883; no physical port mapping, IRQ/DMA/freshness, target layout, firmware or hardware proof.",
-    "No target stack optimization or compilation this phase; J3y evidence retained unchanged."
+    "Same original-reference CPU/XDATA from seeded query1, explicit synthetic status/signature/timer/TI observations, not independent engine or actual scheduler/IRQ delivery.",
+    "880 nonempty paths stop before first B70E completion; 240 empty paths stop before 4B5D body. No double IDENTIFY or B1 in this suite.",
+    "No physical mapping, DMA/freshness or actual media acceptance proof. No target build, hardware or firmware change. Prior stack and formal audit gates retained."
   ],
   "open_questions": [
     "Physical context/bay/LUN mapping and fresh IDENTIFY ownership.",
@@ -106,17 +107,17 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "W01-23J3Z-mode",
+      "id": "W01-24A-discovery",
       "source": [
         {
-          "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
-          "path": "research/boot/phase22/w2_discovery_mode23.py",
-          "blob": "d7a53744b3fe45ab322e5a7d79075545bdc24b57"
+          "commit": "6d592eafe388f3672087ea07ebfb51b9a8cbfade",
+          "path": "research/boot/phase22/w2_discovery_connected24.py",
+          "blob": "d476c03ebb3b617dba22d91aacb8647d633bce5c"
         },
         {
-          "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
-          "path": "research/boot/phase22/w2_discovery_mode23.json",
-          "blob": "67ae4d2a773d5a540eace4b0753d310b05064fcb"
+          "commit": "6d592eafe388f3672087ea07ebfb51b9a8cbfade",
+          "path": "research/boot/phase22/w2_discovery_connected24.json",
+          "blob": "a7dc1cf49ae3e5d05c7cc6a18a47d0e78cf9c67b"
         }
       ],
       "inputs": [
@@ -139,82 +140,25 @@
           "scope": "Private generated reference; not independent native execution; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
         }
       ],
-      "command": "python3 research/boot/phase22/w2_discovery_mode23.py /owner-local/phase16 /owner-local/verified_flash.bin (both matching backups)",
+      "command": "python3 research/boot/phase22/w2_discovery_connected24.py /owner-local/phase16 /owner-local/verified_flash.bin (both matching backups)",
       "tool_versions": {
         "GCC": "14.2.0",
         "Python": "3.13.5"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Reencode 32 newly classified instructions; exact actual continuation and mode selection for all returned byte values",
-      "actual": "4096 sessions,36864 turns,3710928 steps; two exact results; wrong mode oracle rejected",
-      "result_sha256": "770721ef0484b88cb28942869eb682becc4bcac3a52dbce200e82a6e8c308e03",
+      "expected": "All three query stages, exact registration table, first IDENTIFY descriptor matches registered context; same CPU across callbacks",
+      "actual": "1120 sessions,880 descriptor/240 empty boundary,72640 returns,11152688 translated steps; identical JSON for both backups",
+      "result_sha256": "245819b41bf7c0047275d03c2ac5db65f017ffec8ffe301a72720b63f01c831f",
       "limitations": [
-        "Owner-local generated reference and explicit synthetic status/timer/TI observations; not independent native execution or real peripheral delivery.",
-        "AEA8 literal-rooted local decode/reencode and actual stack continuation, not global reachability or exclusion of interior entries.",
-        "7F5D seeded event and counter; stops before C177/D883; no physical port mapping, IRQ/DMA/freshness, target layout, firmware or hardware proof.",
-        "No target stack optimization or compilation this phase; J3y evidence retained unchanged."
+        "Same original-reference CPU/XDATA from seeded query1, explicit synthetic status/signature/timer/TI observations, not independent engine or actual scheduler/IRQ delivery.",
+        "880 nonempty paths stop before first B70E completion; 240 empty paths stop before 4B5D body. No double IDENTIFY or B1 in this suite.",
+        "No physical mapping, DMA/freshness or actual media acceptance proof. No target build, hardware or firmware change. Prior stack and formal audit gates retained."
       ],
-      "oracle": "Independent expected mode mapping and selected descriptor/stack/state assertions",
-      "engine": "Owner-local Phase16 W2 generated C lift with locally generated AEA8 overlay",
+      "oracle": "Separate expected context list from synthetic presence mask; descriptor and continuation assertions",
+      "engine": "Owner-local Phase16 W2 generated C lift with AEA8 locally redecoded/reencoded",
       "negative_controls": [
-        "Input14 expected mode2 instead of14 rejected exit1."
-      ]
-    },
-    {
-      "id": "W01-23J3Z-admit",
-      "source": [
-        {
-          "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
-          "path": "research/boot/phase22/w2_startup_admit23.py",
-          "blob": "92e1f2853d56aca0b5fce9d884dd19080d035971"
-        },
-        {
-          "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
-          "path": "research/boot/phase22/w2_startup_admit23.json",
-          "blob": "b2b98b88988699badbd1f19286158120eea2917c"
-        }
-      ],
-      "inputs": [
-        {
-          "label": "Owner-local Phase16 unified research archive",
-          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
-          "availability": "verified_local",
-          "scope": "Private local only; extracted manifest rechecked; rehash on resume; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
-        },
-        {
-          "label": "Two matching owner-local raw Flash copies",
-          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
-          "availability": "verified_local",
-          "scope": "512 KiB each; never send to CI or development Git; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
-        },
-        {
-          "label": "Generated W2 reference lift",
-          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
-          "availability": "verified_local",
-          "scope": "Private generated reference; not independent native execution; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
-        }
-      ],
-      "command": "python3 research/boot/phase22/w2_startup_admit23.py /owner-local/phase16 /owner-local/verified_flash.bin (both matching backups)",
-      "tool_versions": {
-        "GCC": "14.2.0",
-        "Python": "3.13.5"
-      },
-      "outcome": "pass",
-      "exit_code": 0,
-      "expected": "Exact ordered trace and selected final flags/continuations for startup event and timer scenarios",
-      "actual": "14208 cases,584816 steps; two exact results; wrong counter oracle rejected",
-      "result_sha256": "9cca5ab7e4e2562e8b91d567cfe059070cbf248f8b434ab5a6be03c9f0d8852a",
-      "limitations": [
-        "Owner-local generated reference and explicit synthetic status/timer/TI observations; not independent native execution or real peripheral delivery.",
-        "AEA8 literal-rooted local decode/reencode and actual stack continuation, not global reachability or exclusion of interior entries.",
-        "7F5D seeded event and counter; stops before C177/D883; no physical port mapping, IRQ/DMA/freshness, target layout, firmware or hardware proof.",
-        "No target stack optimization or compilation this phase; J3y evidence retained unchanged."
-      ],
-      "oracle": "Separately written expected bus trace and state assertions",
-      "engine": "Owner-local Phase16 W2 generated C lift",
-      "negative_controls": [
-        "Special counter condition4 instead of3 rejected exit1."
+        "Expected first context+1 instead of actual first context rejected at IDENTIFY descriptor assertion (exit1)."
       ]
     }
   ],
@@ -224,42 +168,37 @@
     "Independent original native replay not performed; use authorized private route and exact hashes as needed.",
     "F03/F05 formal blockers and release gates unchanged."
   ],
-  "next_action": "Connect query1/2/3 using actual continuations and BA16 to discovery/IDENTIFY with same CPU, qualify 7F5D admission and event source with EMU evidence; independent native/Ghidra replay and compact ABI/stack separate. Use local verified archive for original and assigned role runner for necessary server tests.",
+  "next_action": "Extend 24A connected sessions beyond B70E through double IDENTIFY and actual context publication/B1; prioritize nonzero logical selectors and correct mode-dependent addressing. Use owner-local verified inputs, server only if necessary. No hardware/release or formal gate closure.",
   "details": [
     {
-      "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
-      "path": "research/boot/phase22/w2_discovery_mode23.py",
-      "blob": "d7a53744b3fe45ab322e5a7d79075545bdc24b57"
+      "commit": "6d592eafe388f3672087ea07ebfb51b9a8cbfade",
+      "path": "research/boot/phase22/w2_discovery_connected24.py",
+      "blob": "d476c03ebb3b617dba22d91aacb8647d633bce5c"
     },
     {
-      "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
-      "path": "research/boot/phase22/w2_discovery_mode23.json",
-      "blob": "67ae4d2a773d5a540eace4b0753d310b05064fcb"
+      "commit": "6d592eafe388f3672087ea07ebfb51b9a8cbfade",
+      "path": "research/boot/phase22/w2_discovery_connected24.json",
+      "blob": "a7dc1cf49ae3e5d05c7cc6a18a47d0e78cf9c67b"
     },
     {
-      "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
-      "path": "research/boot/phase22/w2_startup_admit23.py",
-      "blob": "92e1f2853d56aca0b5fce9d884dd19080d035971"
+      "commit": "6d592eafe388f3672087ea07ebfb51b9a8cbfade",
+      "path": "research/boot/phase22/REPORT_24A.md",
+      "blob": "8904d76e1c11d868f6b08f00dc2a8cae52130d9a"
     },
     {
-      "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
-      "path": "research/boot/phase22/w2_startup_admit23.json",
-      "blob": "b2b98b88988699badbd1f19286158120eea2917c"
+      "commit": "6d592eafe388f3672087ea07ebfb51b9a8cbfade",
+      "path": "research/boot/phase22/reconstruction_registry24a.json",
+      "blob": "10b4b3401dcd61911bd3a82c39d2e7686ccd01ce"
     },
     {
-      "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
-      "path": "research/boot/phase22/REPORT_23J3Z.md",
-      "blob": "9eb6c710871bcca63ef469e07ec0f6f1be51d387"
-    },
-    {
-      "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
-      "path": "research/boot/phase22/reconstruction_registry23j3z.json",
-      "blob": "f9e08801d9d813f5b1cb3b8599c95b62d3bef792"
-    },
-    {
-      "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+      "commit": "6d592eafe388f3672087ea07ebfb51b9a8cbfade",
       "path": "research/boot/phase22/HANDOFF.md",
-      "blob": "f1c0ef06c508f902a8a13bc683433a287647072d"
+      "blob": "113c47ca737295571d25cf3f1d17b780763fb580"
+    },
+    {
+      "commit": "6d592eafe388f3672087ea07ebfb51b9a8cbfade",
+      "path": "research/boot/phase22/INTEGRATION_24A.md",
+      "blob": "11bbc9ac564c3a442c2cd2440b516b90045e7817"
     }
   ]
 }
