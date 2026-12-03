@@ -84,3 +84,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-FOURTH-CONFIG amendment
 - I08/I20: fourth independent exact image-slice readback candidate under DE1C address/count, 6B44 conditional feed-only7033=0; original power configuration values, no physical DMA/checksum/timer or inferred freshness. Omitted data/consumer and permanent busy traps retained.
+
+## E4A-W2-FIFTH-CONFIG amendment
+- I08/I20: fifth distinct exact128-byte image observation under DBE9 address/count hypothesis. Original D26D two-accumulator checksum and 9270 comparison/copy execute natively, both altered observations reject; no physical DMA/NOR assumption or implicit fresh RAM. No USB/callback intervention reduction.

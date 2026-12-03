@@ -113,3 +113,6 @@ Request fde5830c54a14808ab59c26922b92271 completed exit0. 54 reset-origin native
 
 ## E4A-W2-FOURTH-CONFIG
 - DE1C/6B44 fourth independent explicit image readback,12 native cases/replays,4 reach7997,three targeted groups PASS, two exact reports. Original flag1/timer6000; value matches conditional DIAG power fields, no propagation/timer proof. See docs/E4A_W2_FOURTH_CONFIG.md.
+
+## E4A-W2-FIFTH-CONFIG
+- Parent full146 Python/598884 C PASS. DBE9/9270 independent128-byte image observation;14 native cases/replays, two reports exact, three targeted groups PASS;4 valid returns with nine fields,4 rejected checksums without writes,2 missing-data traps,4 waits. See docs/E4A_W2_FIFTH_CONFIG.md.
