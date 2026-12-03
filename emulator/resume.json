@@ -9,8 +9,8 @@
     15,
     17
   ],
-  "verified_checkpoint": "bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
-  "observed_head": "bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
+  "verified_checkpoint": "14c930d4513d2442855a1689e7b3cb3b7e649737",
+  "observed_head": "14c930d4513d2442855a1689e7b3cb3b7e649737",
   "owned_paths": [
     "emulator/"
   ],
@@ -61,61 +61,6 @@
       "blob": "72cbfb1123cac54be57bf425ed7a2df67ee044fc"
     },
     {
-      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
-      "path": "emulator/storage/file_media.py",
-      "blob": "34a74e347fc4bc9fbc458e1db952978d178493aa"
-    },
-    {
-      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
-      "path": "emulator/tests/test_dma.py",
-      "blob": "17d28056146ae18cd0b968e3528701414583ff3a"
-    },
-    {
-      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
-      "path": "emulator/tests/test_scheduler.py",
-      "blob": "7a9b59d5b5852ca2f585f68ac597341f6740c19f"
-    },
-    {
-      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
-      "path": "emulator/tests/test_ata.py",
-      "blob": "8b0d3af71a6feac706e3bc7da39416b422e54426"
-    },
-    {
-      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
-      "path": "emulator/tests/test_media.py",
-      "blob": "adc5ec218bd942cedf168514471788ccd0817abc"
-    },
-    {
-      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
-      "path": "emulator/tests/test_file_media.py",
-      "blob": "c9dc434a5a36df05bb54155a561b23d965708972"
-    },
-    {
-      "commit": "fa24901d780eb66b23b65b3dc784c7716335c995",
-      "path": "research/boot/diag/HANDOFF.md",
-      "blob": "b5d15c13bffb3d759e4e85e9182bdd5f5827b121"
-    },
-    {
-      "commit": "fa24901d780eb66b23b65b3dc784c7716335c995",
-      "path": "research/boot/phase22/HANDOFF.md",
-      "blob": "7e56d5ed43604579e6f2e3a01334cce973738caa"
-    },
-    {
-      "commit": "75f7fdf67dba93ba1392ba2196b0bf4fed2e1e90",
-      "path": "research/recovery/classic/HANDOFF.md",
-      "blob": "d1a34af94a254c460a64afb8ae27b3d47492a827"
-    },
-    {
-      "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
-      "path": "tools/ghidra-jms56x/HANDOFF.md",
-      "blob": "2a073fbf560d2e17405ae29858155feb45ce1238"
-    },
-    {
-      "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
-      "path": "release/handoffs/resume.json",
-      "blob": "895cca4aadd944dfd1c4c1ba39b57bac2d24bc43"
-    },
-    {
       "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
       "path": "emulator/hardware/device_machine.py",
       "blob": "4426b273bf909a21fd7015c8b7e8ef7aa9e37ccb"
@@ -142,33 +87,88 @@
     },
     {
       "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
-      "path": "emulator/storage/dma.py",
-      "blob": "5f203649a6f0a109e5fc1c4499da9f1572b5861b"
-    },
-    {
-      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
-      "path": "emulator/storage/scheduler.py",
-      "blob": "616b2371af2a0841e94e7f2486608391b640c77c"
-    },
-    {
-      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
-      "path": "emulator/storage/ata.py",
-      "blob": "b9144d26a56bd74db5fa3022201abf6aff004d75"
-    },
-    {
-      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
-      "path": "emulator/storage/media.py",
-      "blob": "2a4dacd3fe082ab541ff1f0c0c5d0b8a00693687"
-    },
-    {
-      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
       "path": "emulator/tests/test_irq.py",
       "blob": "94559ae8b60e0b11a744b55bd04633f2b9184fcc"
     },
     {
-      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "commit": "46e8b21b9895b5c5c67a77c140766b51306d1765",
+      "path": "research/boot/phase22/HANDOFF.md",
+      "blob": "f1c0ef06c508f902a8a13bc683433a287647072d"
+    },
+    {
+      "commit": "46e8b21b9895b5c5c67a77c140766b51306d1765",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "be9505f71118f635f72eb5fa7bc24a7b5465ba48"
+    },
+    {
+      "commit": "241d7a72edce66323466e526e4e5782616f52701",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "7d2a06c3396919cc0f664e776a3230ab19536043"
+    },
+    {
+      "commit": "c35c32d6d0b66fdddce3b3ef501e059d85afa6b1",
+      "path": "tools/ghidra-jms56x/HANDOFF.md",
+      "blob": "cd5f5161754e96a29aaeb9950f9a815604efacdf"
+    },
+    {
+      "commit": "8efdf5feae57eec82fd4cbaedd70163259e40cd7",
+      "path": "release/handoffs/resume.json",
+      "blob": "5426853f47d1c10ab1689b5dfa69a289b4217804"
+    },
+    {
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+      "path": "emulator/storage/dma.py",
+      "blob": "5f203649a6f0a109e5fc1c4499da9f1572b5861b"
+    },
+    {
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+      "path": "emulator/storage/scheduler.py",
+      "blob": "616b2371af2a0841e94e7f2486608391b640c77c"
+    },
+    {
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+      "path": "emulator/storage/ata.py",
+      "blob": "b9144d26a56bd74db5fa3022201abf6aff004d75"
+    },
+    {
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+      "path": "emulator/storage/media.py",
+      "blob": "2a4dacd3fe082ab541ff1f0c0c5d0b8a00693687"
+    },
+    {
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+      "path": "emulator/storage/file_media.py",
+      "blob": "34a74e347fc4bc9fbc458e1db952978d178493aa"
+    },
+    {
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
       "path": "emulator/tests/test_dma_replay.py",
       "blob": "06860afbc2ae36e0b55e68efe9ab0e168eb23453"
+    },
+    {
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+      "path": "emulator/tests/test_dma.py",
+      "blob": "17d28056146ae18cd0b968e3528701414583ff3a"
+    },
+    {
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+      "path": "emulator/tests/test_scheduler.py",
+      "blob": "7a9b59d5b5852ca2f585f68ac597341f6740c19f"
+    },
+    {
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+      "path": "emulator/tests/test_ata.py",
+      "blob": "8b0d3af71a6feac706e3bc7da39416b422e54426"
+    },
+    {
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+      "path": "emulator/tests/test_media.py",
+      "blob": "adc5ec218bd942cedf168514471788ccd0817abc"
+    },
+    {
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+      "path": "emulator/tests/test_file_media.py",
+      "blob": "c9dc434a5a36df05bb54155a561b23d965708972"
     }
   ],
   "local_inputs": [
@@ -193,7 +193,7 @@
   ],
   "goal": "Strict virtual laboratory executing original and candidate firmware from reset through autonomous W1/W2 cooperation, dual media and actual command lifecycle; deterministic fault/persistence replay, unknowns fail closed.",
   "understanding": "Original owner-authorized JMS561U ORICO 105.1.0.7. Data integrity first. Native machine execution, Phase16 lifted reference, virtual media oracle and physical confirmation are distinct. Explicit observation hypotheses do not establish silicon semantics; no ready/default values or fake successful completion.",
-  "current_state": "Persistent source-only VM verified; prior single-CPU DeviceMachine retained. New DualMachine composes two actual native CPU contexts, explicit synthetic request doorbell, device IRQ acknowledgement, client receipt/ack, exact per-context clocks and composite in-memory replay. Seven new/23 affected groups PASS; 220 boundary replays. Original W1/W2 ownership, mode6 reset-origin and physical transport not qualified. Four formal blockers unchanged.",
+  "current_state": "Persistent source-only VM verified; prior two-native-CPU synthetic command lifecycle retained. New bounded ScsiReference command oracle over virtual DMA/ATA with explicit two LUN routes, read/write/flush/capacity/inquiry/sense/TUR, actual modeled error preservation and idle composite replay. Six new/43 affected groups PASS. W01 J3z and DIAG7p read; reported mode pages not physical ATA cache. Original W1/W2 ownership, mode6 reset and physical transport not qualified. Four formal blockers unchanged.",
   "active_tasks": [
     "#15 existing E4A original W2 native mode6/caller qualification and W1/W2 integration"
   ],
@@ -206,12 +206,13 @@
     "Persistent source-only VM cross-chat access confirmed; exact new test 176 native synthetic fixtures, 3 groups PASS at 6de0e062d920c8e9016cbf32a9fd86519962a4c7",
     "Composite DMA ownership and two-media replay implemented and tested on persistent VM at f61c269088fcc535ab8af09e9b9237b40a8c4fdc",
     "Native synthetic CPU/device composition and whole-machine replay implemented and verified at 67a8fb89ed087a51b960f6249f93c99700267b17",
-    "Dual native synthetic request/response composition and whole-machine replay implemented and verified at bb5be4357f4f3555fea153c136d9a0a88d1b77cc"
+    "Dual native synthetic request/response composition and whole-machine replay implemented and verified at bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
+    "Bounded SCSI command reference and data integrity replay implemented and verified at 14c930d4513d2442855a1689e7b3cb3b7e649737"
   ],
   "unfinished": [
     "Original native mode6 reset-to-return and original caller/whole-loop integration; combine exact source with authorized private original inputs.",
-    "Actual W1/W2 ownership, 9644/917E/AA50 continuation, physical timer/IRQ producers, real USB/ATA/DMA and fault/persistence ownership.",
-    "Bounded host protocol reference and integration against accepted original ingress evidence; current DualMachine only fixed abstract plans."
+    "Actual W1/W2 ownership, 9644/917E/AA50 continuation, physical timer/IRQ producers, real USB/ATA/DMA and fault/persistence ownership; consume new W01 J3z within proven scope.",
+    "USB BOT/UASP framing and actual original firmware ingress; independent SCSI reference currently exclusive synchronous, not native integration."
   ],
   "discarded_hypotheses": [
     "Non-atomic DIAG register capture is not reset seed or physical ready proof.",
@@ -227,7 +228,8 @@
     "Existing formal F03/F05 ownership blockers unchanged.",
     "DMA composite snapshots are in-memory only; scheduler is exclusively owned by adapter. No cross-timeline external completion acceptance or physical generation claim.",
     "DeviceMachine has one CPU and synthetic mailbox/IRQ clock; no claim original W1/W2, physical IRQ mapping or host protocol. Exclusive in-memory replay only.",
-    "DualMachine source-only synthetic per-port fixed command plans, separate native CPU contexts, alternating schedule, no proof of original W1/W2 ABI or real transport."
+    "DualMachine source-only synthetic per-port fixed command plans, separate native CPU contexts, alternating schedule, no proof of original W1/W2 ABI or real transport.",
+    "ScsiReference is synthetic synchronous bounded CDB oracle over DMA, no original dispatch/physical LUN/USB/ATA cache mapping. Explicit conservative command-level residue, not BOT CSW residue."
   ],
   "open_questions": [
     "Physical timer/IRQ/DMA producer, inter-window ownership and real ingress.",
@@ -563,14 +565,78 @@
         "3 illegal native client doorbells trap without retirement",
         "Overlapping plans refused"
       ]
+    },
+    {
+      "id": "EMU-scsi-reference",
+      "source": [
+        {
+          "commit": "14c930d4513d2442855a1689e7b3cb3b7e649737",
+          "path": "emulator/storage/scsi.py",
+          "blob": "ead8c11f010d63fe95afcca778a1cbb9c50ce1b9"
+        },
+        {
+          "commit": "14c930d4513d2442855a1689e7b3cb3b7e649737",
+          "path": "emulator/tests/test_scsi.py",
+          "blob": "babef6c2d42858eec1f4ac21556dcb7fa7e5723e"
+        },
+        {
+          "commit": "14c930d4513d2442855a1689e7b3cb3b7e649737",
+          "path": "emulator/docs/E2_SCSI_REFERENCE.md",
+          "blob": "935e0b00b26cdd2a68442dd699c0255fc9316222"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy emulator python3 -B -m unittest emulator.tests.test_scsi emulator.tests.test_dma_replay emulator.tests.test_dma emulator.tests.test_scheduler emulator.tests.test_ata emulator.tests.test_media emulator.tests.test_file_media",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Bounded SCSI commands use explicit LUN routes and exact transfer shape, real modeled ATA outcomes, durable writes, error isolation and composite replay.",
+      "actual": "43/43 affected groups PASS in 0.213s (6 new). 24 read/write/flush matrix fixtures each both LUNs, 8 error/sense fixtures with 24 timeout controls, capacity and query residual checks, zero-count no submission, 2 composite replays, 12 malformed snapshots, admission failures preserve data and buffer.",
+      "result_sha256": null,
+      "limitations": [
+        "Independent synthetic command-level oracle, exclusive synchronous idle DMA; no full SPC/SBC, USB BOT/UASP or native original dispatcher.",
+        "Explicit LUN mapping is not physical mapping; no mode pages or physical cache inference. In-memory composite restore only.",
+        "Residual is conservative command-level undelivered length, not USB transferred bytes. Native CPU unchanged and full native regression not repeated."
+      ],
+      "oracle": "Exact expected data, ATA and sense outcomes, per-LUN state, DMA and durable media state, exact composite replay",
+      "engine": "CPython virtual SCSI/DMA/scheduler/ATA/media",
+      "negative_controls": [
+        "Malformed CDB and host phase errors cause no media write",
+        "24 timeout controls including tie and late readiness preserve media",
+        "UNC failed read does not scatter, IDNF preserved, offline LUN does not stop healthy LUN",
+        "12 malformed snapshots refused atomically",
+        "Suspended and serial-exhausted admission failures preserve whole state"
+      ]
     }
   ],
   "blockers": [
     "Source-only infrastructure access resolved; remaining original-dependent native execution needs authorized owner-local exact source environment, no private upload.",
     "Physical IRQ/timer/USB/ATA/DMA and immutable ownership unresolved; all four formal F03/F05 AUDIT blockers unchanged."
   ],
-  "next_action": "Prefer actual original-dependent native qualification in permitted owner-local environment and consume new original ownership evidence. Source-only host protocol oracle/adapter can be developed separately with explicit boundary; no fabricated physical mappings. Use orico-run emulator role; reconcile detached checkout with INFRA without reset; published source deltas exact. No repeated unchanged native suite, private transfer, hardware operations or shared configuration.",
+  "next_action": "Prefer actual original-dependent native qualification in permitted owner-local environment and consume new W01 J3z query/7F5D ownership evidence. Source-only bounded BOT framing and transport error oracle can be developed separately over ScsiReference, no fake physical mapping or wire qualification. Use orico-run emulator role; reconcile detached checkout with INFRA without reset; published source deltas exact. No repeated unchanged native suite, private transfer, hardware operations or shared configuration.",
   "details": [
+    {
+      "commit": "14c930d4513d2442855a1689e7b3cb3b7e649737",
+      "path": "emulator/HANDOFF.md",
+      "blob": "c93d2bba8694fc9026ca8ddaab679b4a31ac77d5"
+    },
+    {
+      "commit": "14c930d4513d2442855a1689e7b3cb3b7e649737",
+      "path": "emulator/storage/scsi.py",
+      "blob": "ead8c11f010d63fe95afcca778a1cbb9c50ce1b9"
+    },
+    {
+      "commit": "14c930d4513d2442855a1689e7b3cb3b7e649737",
+      "path": "emulator/tests/test_scsi.py",
+      "blob": "babef6c2d42858eec1f4ac21556dcb7fa7e5723e"
+    },
+    {
+      "commit": "14c930d4513d2442855a1689e7b3cb3b7e649737",
+      "path": "emulator/docs/E2_SCSI_REFERENCE.md",
+      "blob": "935e0b00b26cdd2a68442dd699c0255fc9316222"
+    },
     {
       "commit": "bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
       "path": "emulator/HANDOFF.md",

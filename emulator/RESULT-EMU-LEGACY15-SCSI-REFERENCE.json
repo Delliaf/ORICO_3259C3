@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-EMU-LEGACY15-SCSI-REFERENCE",
+  "revision": 1,
+  "task_id": "legacy-issue-15/E2-SCSI-REFERENCE (LEAD task ID pending)",
+  "role": "EMU",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/emulator",
+  "checkpoint": "14c930d4513d2442855a1689e7b3cb3b7e649737",
+  "source": [
+    {
+      "commit": "14c930d4513d2442855a1689e7b3cb3b7e649737",
+      "path": "emulator/storage/scsi.py",
+      "blob": "ead8c11f010d63fe95afcca778a1cbb9c50ce1b9"
+    },
+    {
+      "commit": "14c930d4513d2442855a1689e7b3cb3b7e649737",
+      "path": "emulator/tests/test_scsi.py",
+      "blob": "babef6c2d42858eec1f4ac21556dcb7fa7e5723e"
+    },
+    {
+      "commit": "14c930d4513d2442855a1689e7b3cb3b7e649737",
+      "path": "emulator/docs/E2_SCSI_REFERENCE.md",
+      "blob": "935e0b00b26cdd2a68442dd699c0255fc9316222"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/ROLES.md",
+      "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/roles.json",
+      "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/MEMORY.md",
+      "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "d5b7f33bb1767f717a793d81c4ccc604a91e0838",
+      "path": "docs/infra/TASK-17-005-ENVIRONMENT.md",
+      "blob": "14493396b8c30dcb3e801cd13963952cfc1dd865"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/TASK-17-006-PERSISTENT-ENVIRONMENT.md",
+      "blob": "72cbfb1123cac54be57bf425ed7a2df67ee044fc"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/hardware/device_machine.py",
+      "blob": "4426b273bf909a21fd7015c8b7e8ef7aa9e37ccb"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/tests/test_device_machine.py",
+      "blob": "a9f62fbc781550bc9c8a87368a5d0ffb78f3447a"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/runner.py",
+      "blob": "6ce12614a48dcdd834648cd7a85fb5c94f32f377"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/hardware/bus.py",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/hardware/irq.py",
+      "blob": "933ee82416b677d608897f1e1a3237ce1134a3ca"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/tests/test_irq.py",
+      "blob": "94559ae8b60e0b11a744b55bd04633f2b9184fcc"
+    },
+    {
+      "commit": "46e8b21b9895b5c5c67a77c140766b51306d1765",
+      "path": "research/boot/phase22/HANDOFF.md",
+      "blob": "f1c0ef06c508f902a8a13bc683433a287647072d"
+    },
+    {
+      "commit": "46e8b21b9895b5c5c67a77c140766b51306d1765",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "be9505f71118f635f72eb5fa7bc24a7b5465ba48"
+    },
+    {
+      "commit": "241d7a72edce66323466e526e4e5782616f52701",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "7d2a06c3396919cc0f664e776a3230ab19536043"
+    },
+    {
+      "commit": "c35c32d6d0b66fdddce3b3ef501e059d85afa6b1",
+      "path": "tools/ghidra-jms56x/HANDOFF.md",
+      "blob": "cd5f5161754e96a29aaeb9950f9a815604efacdf"
+    },
+    {
+      "commit": "8efdf5feae57eec82fd4cbaedd70163259e40cd7",
+      "path": "release/handoffs/resume.json",
+      "blob": "5426853f47d1c10ab1689b5dfa69a289b4217804"
+    },
+    {
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+      "path": "emulator/storage/dma.py",
+      "blob": "5f203649a6f0a109e5fc1c4499da9f1572b5861b"
+    },
+    {
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+      "path": "emulator/storage/scheduler.py",
+      "blob": "616b2371af2a0841e94e7f2486608391b640c77c"
+    },
+    {
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+      "path": "emulator/storage/ata.py",
+      "blob": "b9144d26a56bd74db5fa3022201abf6aff004d75"
+    },
+    {
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+      "path": "emulator/storage/media.py",
+      "blob": "2a4dacd3fe082ab541ff1f0c0c5d0b8a00693687"
+    },
+    {
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+      "path": "emulator/storage/file_media.py",
+      "blob": "34a74e347fc4bc9fbc458e1db952978d178493aa"
+    },
+    {
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+      "path": "emulator/tests/test_dma_replay.py",
+      "blob": "06860afbc2ae36e0b55e68efe9ab0e168eb23453"
+    },
+    {
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+      "path": "emulator/tests/test_dma.py",
+      "blob": "17d28056146ae18cd0b968e3528701414583ff3a"
+    },
+    {
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+      "path": "emulator/tests/test_scheduler.py",
+      "blob": "7a9b59d5b5852ca2f585f68ac597341f6740c19f"
+    },
+    {
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+      "path": "emulator/tests/test_ata.py",
+      "blob": "8b0d3af71a6feac706e3bc7da39416b422e54426"
+    },
+    {
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+      "path": "emulator/tests/test_media.py",
+      "blob": "adc5ec218bd942cedf168514471788ccd0817abc"
+    },
+    {
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+      "path": "emulator/tests/test_file_media.py",
+      "blob": "c9dc434a5a36df05bb54155a561b23d965708972"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "EMU-scsi-reference",
+      "source": [
+        {
+          "commit": "14c930d4513d2442855a1689e7b3cb3b7e649737",
+          "path": "emulator/storage/scsi.py",
+          "blob": "ead8c11f010d63fe95afcca778a1cbb9c50ce1b9"
+        },
+        {
+          "commit": "14c930d4513d2442855a1689e7b3cb3b7e649737",
+          "path": "emulator/tests/test_scsi.py",
+          "blob": "babef6c2d42858eec1f4ac21556dcb7fa7e5723e"
+        },
+        {
+          "commit": "14c930d4513d2442855a1689e7b3cb3b7e649737",
+          "path": "emulator/docs/E2_SCSI_REFERENCE.md",
+          "blob": "935e0b00b26cdd2a68442dd699c0255fc9316222"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy emulator python3 -B -m unittest emulator.tests.test_scsi emulator.tests.test_dma_replay emulator.tests.test_dma emulator.tests.test_scheduler emulator.tests.test_ata emulator.tests.test_media emulator.tests.test_file_media",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Bounded SCSI commands use explicit LUN routes and exact transfer shape, real modeled ATA outcomes, durable writes, error isolation and composite replay.",
+      "actual": "43/43 affected groups PASS in 0.213s (6 new). 24 read/write/flush matrix fixtures each both LUNs, 8 error/sense fixtures with 24 timeout controls, capacity and query residual checks, zero-count no submission, 2 composite replays, 12 malformed snapshots, admission failures preserve data and buffer.",
+      "result_sha256": null,
+      "limitations": [
+        "Independent synthetic command-level oracle, exclusive synchronous idle DMA; no full SPC/SBC, USB BOT/UASP or native original dispatcher.",
+        "Explicit LUN mapping is not physical mapping; no mode pages or physical cache inference. In-memory composite restore only.",
+        "Residual is conservative command-level undelivered length, not USB transferred bytes. Native CPU unchanged and full native regression not repeated."
+      ],
+      "oracle": "Exact expected data, ATA and sense outcomes, per-LUN state, DMA and durable media state, exact composite replay",
+      "engine": "CPython virtual SCSI/DMA/scheduler/ATA/media",
+      "negative_controls": [
+        "Malformed CDB and host phase errors cause no media write",
+        "24 timeout controls including tie and late readiness preserve media",
+        "UNC failed read does not scatter, IDNF preserved, offline LUN does not stop healthy LUN",
+        "12 malformed snapshots refused atomically",
+        "Suspended and serial-exhausted admission failures preserve whole state"
+      ]
+    }
+  ],
+  "limitations": [
+    "Independent synthetic command-level oracle, exclusive synchronous idle DMA; no full SPC/SBC, USB BOT/UASP or native original dispatcher.",
+    "Explicit LUN mapping is not physical mapping; no mode pages or physical cache inference. In-memory composite restore only.",
+    "Residual is conservative command-level undelivered length, not USB transferred bytes. Native CPU unchanged and full native regression not repeated."
+  ],
+  "negative_results": [
+    "Malformed CDB and host phase errors cause no media write",
+    "24 timeout controls including tie and late readiness preserve media",
+    "UNC failed read does not scatter, IDNF preserved, offline LUN does not stop healthy LUN",
+    "12 malformed snapshots refused atomically",
+    "Suspended and serial-exhausted admission failures preserve whole state"
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "CLASSIC",
+    "DIAG",
+    "INFRA"
+  ],
+  "handoff": {
+    "commit": "14c930d4513d2442855a1689e7b3cb3b7e649737",
+    "path": "emulator/HANDOFF.md",
+    "blob": "c93d2bba8694fc9026ca8ddaab679b4a31ac77d5"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
