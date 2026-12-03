@@ -1,0 +1,25 @@
+{
+  "schema": "W01 incremental reconstruction registry",
+  "phase": "24P",
+  "prior": "reconstruction_registry24o.json",
+  "blocks": [
+    {
+      "address": "W2 CODE 0x67D8 / 0xD4B3 / 0xD4C6 / 0xD4C3",
+      "contract": "state-save gate on synthetic IRAM21 bit3; stop DC55 entry on first admission, else return67DB",
+      "connected_cases": 256,
+      "first_entry": 128,
+      "already_latched": 128,
+      "original_steps": 29056,
+      "ordered_reads": 0,
+      "ordered_writes": 0
+    }
+  ],
+  "target": "individually compiled SDCC4.5 small/large; no joint link",
+  "physical": "NOT RUN",
+  "open": [
+    "DC55 body on actual first entry",
+    "real producer of IRAM21 bit3",
+    "separate D4C7 caller and XDATA632C/632F sequence",
+    "IRQ/DMA/ownership and original target ABI"
+  ]
+}
