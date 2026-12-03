@@ -12,101 +12,79 @@
     8,
     15
   ],
-  "verified_checkpoint": "f4175fd83b77078edcd9b100725218ced4c143e7",
-  "observed_head": "f4175fd83b77078edcd9b100725218ced4c143e7",
+  "verified_checkpoint": "33c5a5bf71821c0bc9f9c384262ae961760cf239",
+  "observed_head": "33c5a5bf71821c0bc9f9c384262ae961760cf239",
   "owned_paths": [
     "docs/audit/reviews/",
     "docs/management/state/AUDIT.json"
   ],
   "dependencies": [
     {
-      "commit": "c6cf39af97c58457f6154df8fcb5028df4ee8229",
-      "path": "release/handoffs/2026-12-04-W08.38B-standby-review.md",
-      "blob": "b25eb9d09742100d7b605ac64f28b7d7cdd18466"
-    },
-    {
-      "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
-      "path": "release/handoffs/2026-12-04-W08.38C-joint-and-standby-server.md",
-      "blob": "a607f48b227852923fbb381ef3b876a2be9594a3"
-    },
-    {
-      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
-      "path": "docs/audit/reviews/AUD-TASK-17-002-02-rev2.json",
-      "blob": "6a9f991e3357cc4c8e136b946d06357e2ed9a4da"
-    },
-    {
-      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
-      "path": "docs/audit/reviews/AUD-TASK-17-001-03.json",
-      "blob": "386597a71f3e66b7d45fc45d8312b480b6e31ea1"
-    },
-    {
-      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
-      "path": "emulator/resume.json",
-      "blob": "feca3fa5c7cdf59b6374308e83e1965081b3dc77"
-    },
-    {
-      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
-      "path": "research/boot/phase22/resume.json",
-      "blob": "383823e3f5370adeb7f9eeb0183e58a34107e544"
-    },
-    {
-      "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "commit": "cba61feca74ea59f284faf75b664e73d33d59dd6",
       "path": "research/recovery/classic/resume.json",
-      "blob": "4d6d5039e62e1d7941179fba10075ba3b7d15bd3"
+      "blob": "daf485850c530d4af323d8e51f3fdbd521fd4b63"
     },
     {
-      "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
-      "path": "tools/ghidra-jms56x/resume.json",
-      "blob": "eb3a3ac55daa1fe3d55e3ea9b6c696ec792e74aa"
+      "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
+      "path": "research/recovery/classic/EQ0-STANDBY-POLICY-EXPECTATIONS.md",
+      "blob": "985c57d49c05b8289f39c3ec5da29526886592b5"
     },
     {
-      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
-      "path": "research/boot/diag/resume.json",
-      "blob": "0f5ebe3f7f601a5a0b8250a290361ef5f6000ead"
+      "commit": "1411a89ed153d358072c39c924c39515efe7da15",
+      "path": "docs/decisions/ADR-0004.md",
+      "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
     },
     {
-      "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
-      "path": "docs/management/state/INT.json",
-      "blob": "a22598a137e4bc6872839dfbe7df58e85d6a7eb6"
+      "commit": "3d080ccf3ec4a5d41fa98ad2a4bf706b37c2d67d",
+      "path": "docs/audit/reviews/TASK-17-008-STANDALONE-DELTA.md",
+      "blob": "b0b5d7447605a93876c90361e35cbc99ab9b11bc"
+    },
+    {
+      "commit": "8478508b1a934ec34f3ba98c230f5f8242515bbe",
+      "path": "release/handoffs/resume.json",
+      "blob": "12d7e05d8e24f183f9b0fdcdcf3539734c8a26b0"
+    },
+    {
+      "commit": "25230d6c1f9ef09a31fb617580a506b749f471ee",
+      "path": "research/recovery/classic/resume.json",
+      "blob": "0c471f287472e55ba28f84db400798c9d8a4e481"
     }
   ],
   "local_inputs": [],
-  "goal": "Independent data integrity audit; TASK-17-008 documentary assessment of exact standalone No Auto Standby and materially new evidence against existing blocker criteria.",
-  "understanding": "Standalone F07 experimental candidate 03dc56137b38034441e782400dd397e8341d7fa7f3ac0fe050fec2119c717d39, 38 changes (6 payload/32 metadata), exact static identity corroborated. It is not combined EXP02 or registered ten-profile batch. Selected timer suppression is not full Always On, physical rail control or integrity qualification. F05-01/-03 inherited concerns remain; V2 and EXP05 specific restrictions are not directly applicable to absent code, but original risks and G0-G6 still apply. EMU now actually executes bounded original native startup/foreground with shared oracle; input access wait removed, no operational transport or full lifecycle proof.",
-  "current_state": "TASK-17-008@1 claimed #7392735480; submitted paper review in PR38. Standalone CONDITIONAL; 12 independent metadata assertions PASS. Four prior formal blockers remain OPEN, no new blocker or closure. No hardware authorization, export or release. TASK-17-002 accepted historical; INT delta not yet visible in sampled state.",
+  "goal": "Independent AUDIT review of exact standalone evidence and staged experimental qualification EQ, without physical authority or gate waiver.",
+  "understanding": "ADR-0004 separates EQ from release; recovery before candidate, no circular recovery gate for separately admitted stock-only stages. Exact standby candidate unchanged; CLASSIC 015 preservation 28816 pairs/pass, 016 foreground 1024, 017 reconnect 1024 under synthetic conditions. Duplicate preservation LAB report not additive. Final Always On reported-disabled oracle not applicable to standalone. G2 strengthened partial, not complete. Four prior formal blockers remain OPEN; absent EXP05/V2 not direct implementation blockers, inherited stock integrity remains.",
+  "current_state": "TASK-17-010@1 claimed #7394893386; paper review submitted in PR38. TASK-17-008@2 and INT TASK-17-007 accepted documentation only. AUD-010-01 CONDITIONAL evidence; AUD-010-02 PASS PR41 documentary alignment. EQ0 ready planning, EQ1/EQ2 not admitted, EQ3 blocked, EQ4 not admitted, EQ5 not run. No physical consent inferred.",
   "active_tasks": [
-    "TASK-17-008@1 submitted pending LEAD disposition"
+    "TASK-17-010@1 submitted pending LEAD disposition"
   ],
   "completed": [
-    "52 staged records checked structurally and graph; 46 exact pins in 13 trees; 12 legacy mappings checked.",
-    "17,104 independent carry source-level predicate cases, three rejected mutants; narrow source/contract review PASS.",
-    "Retain exact compiler reproduction, no repeated author matrices/compilation; all six intake groups disposed; per-role minimal deliverables documented.",
-    "Four formal review records, F05 revision 2 retains old IDs and original history; F03 block exact affected EXP05 qualification.",
     "TASK-17-008: exact standalone source/manifest and W08.38A/B/C documents reviewed; 12/12 independent consistency checks; 3 exact JSON blob pins matched.",
     "Material EMU/W01/CLASSIC/GHIDRA/DIAG/W08 delta reviewed against all four existing closure conditions; no closure.",
-    "Retire historical original-input wait for authorized EMU lab and exact Joint wrapper execution-pending statement; no duplicate tests requested."
+    "Retire historical original-input wait for authorized EMU lab and exact Joint wrapper execution-pending statement; no duplicate tests requested.",
+    "CLASSIC 014-017 and concurrent preservation LAB report assessed at 25230d6c1f9ef09a31fb617580a506b749f471ee; 14 independent document assertions, six assigned pins matched.",
+    "PR41 four docs reviewed at 1411a89ed153d358072c39c924c39515efe7da15; three governance blobs unchanged; nonblocking INT acceptance wording note.",
+    "EQ0 gap and stock-only EQ1/EQ2 entry/exit distinction recorded, no new blocker/closure or physical admission."
   ],
   "unfinished": [
-    "Relevant reachable CODE/dynamic entry/IRQ, autonomous reset/reconnect, mode-page consistency, full affected data-integrity offline evidence; G0 physical identity and G3 recovery, G4/G5 hardware/soak, G6 blocked.",
-    "Actual owner/tag/generation, authoritative capacity, end-to-end admission/settlement and independent F05/F03 oracle, linked target layout/ABI/IRQ. All four formal criteria unchanged.",
-    "Consume INT TASK-17-007 material delta when available; no duplicate review of unchanged evidence."
+    "LEAD/DIAG/W06 separate stock-only EQ1 scope/identity/electrical/recovery feasibility evidence and approval references, G0 exit proof; EQ2 separate recovery scope and G3 exit proof.",
+    "For later EQ3 relevant G1/G2 and inherited risk containment, exact W08 export hold disposition, independent review and separate owner consent. No candidate action yet.",
+    "F03/F05 original four closure criteria unchanged; actual connected producer/owner/capacity/completion and independent oracle, relevant target/IRQ/CODE and physical gates remain."
   ],
   "discarded_hypotheses": [
-    "Standalone hash match or finite CODE screen proves all-path safety.",
-    "W08.38A ten-profile batch includes standalone or proves its behavioral qualification.",
-    "Small patch, byte preservation or timer suppression implies safe physical parking/flush or full Always On.",
-    "EMU independent engine on bounded startup paths with shared oracle closes F05/F03.",
-    "Owner lab processing permission is hardware permission."
+    "Concurrent duplicate runs or same engine repeated matrices are independent physical proof.",
+    "Standalone must report disabled standby bit to pass its limited intended behavior.",
+    "Owner-reported SPI read/write capability proves G0/G3 recovery.",
+    "Full emulator, complete reconstruction, G5/G6 needed before planning stock-only EQ; conversely EQ success equals release."
   ],
   "limitations": [
-    "Document review only; no private original processed by AUDIT, no machine/target/hardware test or full schema validator.",
-    "Existing evidence from different roles is evaluated within documented scope, not presented as AUDIT reproduction.",
-    "INT state sampled before new delta publication; exact pins govern."
+    "Paper review only; no raw firmware or technical execution, physical action, export or release.",
+    "Independent metadata assertions and scoped review, limited schema checker not full external Draft2020-12 run.",
+    "PR41 reviewed pinned head, strategic readiness is dated not live integrated state."
   ],
   "open_questions": [
-    "Actual connected owner/generation/settlement and capacity producer, separate oracle and negative controls.",
-    "Relevant standalone reachable entry/IRQ, policy-report consistency and protective path behavior; physical recovery proof and separate admission.",
-    "INT new material delta and LEAD disposition."
+    "Separate stock-only EQ1/2 scope and evidence packet; actual G0/G3 recovery.",
+    "Ordinary autonomous producer-to-timer admission, relevant IRQ/CODE/transport and protection behavior for later EQ3.",
+    "LEAD acceptance and normal PR41 documentation incorporation."
   ],
   "consumed_results": [
     "RESULT-INT-TASK-17-001-02@1",
@@ -116,168 +94,87 @@
     "RESULT-W01-LEGACY1-23J3W@1",
     "RESULT-DIAG-LEGACY1-7K@1",
     "RESULT-GHIDRA-legacy20-002@1",
-    "RESULT-EMU-LEGACY15-UART-EPOCH@1"
+    "RESULT-EMU-LEGACY15-UART-EPOCH@1",
+    "RESULT-CLASSIC-LEGACY5-014@1",
+    "RESULT-CLASSIC-LEGACY5-015@1",
+    "RESULT-CLASSIC-LEGACY5-016@1",
+    "RESULT-CLASSIC-LEGACY5-017@1"
   ],
   "tests": [
     {
-      "id": "AUD-008-STANDALONE-CONSISTENCY",
+      "id": "AUD-010-DOCUMENT-CONSISTENCY",
       "source": [
         {
-          "commit": "ec6b4e205eb795174db6a33f14a978bf7c7ed5ac",
-          "path": "research/recovery/classic/no-auto-standby.json",
-          "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+          "commit": "25230d6c1f9ef09a31fb617580a506b749f471ee",
+          "path": "research/recovery/classic/STANDALONE-PRESERVATION-RESULT.json",
+          "blob": "45d011d003d03eeb0dfe03fff01109ae34ca2692"
         },
         {
-          "commit": "c6cf39af97c58457f6154df8fcb5028df4ee8229",
-          "path": "release/handoffs/2026-12-04-W08.38B-standby-review.json",
-          "blob": "cae590d8d9c4923acec01eaa9a57b9566822ca1c"
+          "commit": "25230d6c1f9ef09a31fb617580a506b749f471ee",
+          "path": "research/recovery/classic/STANDALONE-PRESERVATION-LAB-RESULT.json",
+          "blob": "423c32e65a6bc9a26fdd0c8024977fbf353da219"
         },
         {
-          "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
-          "path": "release/handoffs/2026-12-04-W08.38C-standby-server.json",
-          "blob": "57e50ad3cca769823ebcd746b342cdc05fc3640f"
+          "commit": "25230d6c1f9ef09a31fb617580a506b749f471ee",
+          "path": "research/recovery/classic/STANDALONE-FOREGROUND-RESULT.json",
+          "blob": "d2fea27879573134e429d7dda2d62dc2052364e8"
+        },
+        {
+          "commit": "25230d6c1f9ef09a31fb617580a506b749f471ee",
+          "path": "research/recovery/classic/STANDALONE-RECONNECT-ABI15-RESULT.json",
+          "blob": "023024e50dce2badd765f57fa6c087ee2734c2db"
         }
       ],
       "inputs": [],
-      "command": "Fetch three pinned Git JSON documents, verify returned blob identifiers, parse and compare twelve independently specified report consistency assertions.",
+      "command": "Parse four exact aggregate JSON documents and compare fourteen separately specified arithmetic, identity, subset, duplicate and limitation invariants; compare six task input Git blob pins and three unchanged PR41 base/head file blobs.",
       "tool_versions": {
         "github_connector": "current connected session",
         "javascript": "runtime version unavailable"
       },
       "outcome": "pass",
       "exit_code": null,
-      "expected": "Identical baseline, manifest, candidate and declared changes/checksums/finite scope; negative qualification/export flags preserved.",
-      "actual": "12/12 consistency assertions passed; three exact Git blob IDs matched. See report.",
+      "expected": "All 14 aggregate assertions, 6 assigned source pins and 3 unchanged governance blobs match.",
+      "actual": "14/14, 6/6, 3/3; no observed inconsistency. Four PR41 changed documentation paths inspected.",
       "result_sha256": null,
       "limitations": [
-        "No recomputation of firmware SHA/CRC from original bytes",
-        "No execution of author test or original firmware",
-        "Reported finite CODE checks and identical outputs are not physical proof"
+        "Independent documentary/metadata checks only; no raw firmware hash recomputation, author test replay or hardware"
       ],
-      "oracle": "Independently specified document equality, arithmetic and scope constraints",
+      "oracle": "Independently specified identity, count partition and scope invariants",
       "engine": "Independent JavaScript metadata comparisons",
       "negative_controls": []
     },
     {
-      "id": "AUD-008-NATIVE-REPLAY",
+      "id": "AUD-010-EQ-PHYSICAL",
       "source": [
         {
-          "commit": "6cbaaa1c11146f7541e19139d8c44f96484a7597",
-          "path": "research/recovery/classic/EXP02-HANDOFF.md",
-          "blob": "1abb0851f15cbde880c9544819317687eb40f715"
+          "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
+          "path": "research/recovery/classic/EQ0-STANDBY-POLICY-EXPECTATIONS.md",
+          "blob": "985c57d49c05b8289f39c3ec5da29526886592b5"
         },
         {
-          "commit": "0f932277720918f679b5350272527df2c258e520",
-          "path": "release/handoffs/2026-12-02-W08.6-exp02-w03.md",
-          "blob": "a197025765cae5ba655658390e310944f2ef5398"
+          "commit": "1411a89ed153d358072c39c924c39515efe7da15",
+          "path": "docs/decisions/ADR-0004.md",
+          "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
+        },
+        {
+          "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+          "path": "hardware/BOARD-20261203.md",
+          "blob": "4dcf6cd7cd4fab251d975701991b0a0544618225"
         }
       ],
       "inputs": [],
-      "command": "New independent exact candidate original comparison; NOT RUN in this audit.",
+      "command": "Physical recovery and candidate observation NOT RUN; document review only.",
       "tool_versions": {},
       "outcome": "not_run",
       "exit_code": null,
-      "expected": "New independent exact candidate original comparison",
-      "actual": "Task scope is paper review; existing bounded historical author execution retained, not repeated.",
+      "expected": "Separately reviewed and approved stage-specific actual evidence",
+      "actual": "No physical admission or operation authorized by TASK-17-010; G0/G3 physical evidence incomplete.",
       "result_sha256": null,
       "limitations": [
-        "Task scope is paper review; existing bounded historical author execution retained, not repeated."
+        "No hardware, export, target execution or procedure"
       ],
-      "oracle": "Qualified independent evidence required",
-      "engine": "Not exercised by AUDIT",
-      "negative_controls": []
-    },
-    {
-      "id": "AUD-008-PHYSICAL",
-      "source": [
-        {
-          "commit": "ec6b4e205eb795174db6a33f14a978bf7c7ed5ac",
-          "path": "research/recovery/classic/FIRST-TRIAL-SCOPE-REVIEW.md",
-          "blob": "94074ab5391a214379387ba425aa08198ff76de1"
-        },
-        {
-          "commit": "c6cf39af97c58457f6154df8fcb5028df4ee8229",
-          "path": "release/handoffs/2026-12-04-W08.38B-standby-review.md",
-          "blob": "b25eb9d09742100d7b605ac64f28b7d7cdd18466"
-        },
-        {
-          "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
-          "path": "release/handoffs/2026-12-04-W08.38C-joint-and-standby-server.md",
-          "blob": "a607f48b227852923fbb381ef3b876a2be9594a3"
-        }
-      ],
-      "inputs": [],
-      "command": "Physical recovery, behavioral qualification and soak; NOT RUN in this audit.",
-      "tool_versions": {},
-      "outcome": "not_run",
-      "exit_code": null,
-      "expected": "Physical recovery, behavioral qualification and soak",
-      "actual": "No device operations or physical admission authorized under this task.",
-      "result_sha256": null,
-      "limitations": [
-        "No device operations or physical admission authorized under this task."
-      ],
-      "oracle": "Qualified independent evidence required",
-      "engine": "Not exercised by AUDIT",
-      "negative_controls": []
-    },
-    {
-      "id": "AUD-008-F05-F03-CLOSURE",
-      "source": [
-        {
-          "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
-          "path": "docs/audit/reviews/AUD-TASK-17-002-02-rev2.json",
-          "blob": "6a9f991e3357cc4c8e136b946d06357e2ed9a4da"
-        },
-        {
-          "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
-          "path": "docs/audit/reviews/AUD-TASK-17-001-03.json",
-          "blob": "386597a71f3e66b7d45fc45d8312b480b6e31ea1"
-        },
-        {
-          "commit": "f1ff67b95177469848aab2f2cc683953c4cdb667",
-          "path": "emulator/docs/E4A_W2_NATIVE_ORIGINAL.md",
-          "blob": "df422603a85b98601bf17475c23e182eab7b80d3"
-        },
-        {
-          "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
-          "path": "emulator/docs/E4A_W2_CONTINUOUS.md",
-          "blob": "92e0503ccf05822dcd5baeb716940450fedf97ca"
-        },
-        {
-          "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
-          "path": "emulator/resume.json",
-          "blob": "feca3fa5c7cdf59b6374308e83e1965081b3dc77"
-        },
-        {
-          "commit": "fdf238fb9dfb157f03be32967618db1969298927",
-          "path": "research/boot/phase22/REPORT_24H.md",
-          "blob": "0320c377c8e54b692cd84697b919701dea303873"
-        },
-        {
-          "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
-          "path": "research/boot/phase22/resume.json",
-          "blob": "383823e3f5370adeb7f9eeb0183e58a34107e544"
-        },
-        {
-          "commit": "6cbaaa1c11146f7541e19139d8c44f96484a7597",
-          "path": "research/recovery/classic/COMPLETION-POLICY-RESOURCE-OUTCOME-HANDOFF.md",
-          "blob": "488f3e7da6e03af318943c29190ef20375a9e58e"
-        }
-      ],
-      "inputs": [],
-      "command": "Independent actual original/candidate connected lifecycle and coherence closure; NOT RUN in this audit.",
-      "tool_versions": {},
-      "outcome": "not_run",
-      "exit_code": null,
-      "expected": "Independent actual original/candidate connected lifecycle and coherence closure",
-      "actual": "Submitted evidence does not yet demonstrate authoritative owner/generation, full dispatch/settlement, separate F05/F03 oracle or target/physical qualification.",
-      "result_sha256": null,
-      "limitations": [
-        "Submitted evidence does not yet demonstrate authoritative owner/generation, full dispatch/settlement, separate F05/F03 oracle or target/physical qualification."
-      ],
-      "oracle": "Qualified independent evidence required",
-      "engine": "Not exercised by AUDIT",
+      "oracle": "Separate actual recovery and observation evidence",
+      "engine": "Not exercised",
       "negative_controls": []
     }
   ],
@@ -287,32 +184,32 @@
     "BLK-AUD-TASK-17-002-02-02",
     "BLK-AUD-TASK-17-002-02-03"
   ],
-  "next_action": "Read current LEAD/INT assignments and new material evidence only. Recover exact report and formal reviews; preserve four original blocker closure criteria. No repeat of standalone static reconstruction/historical timer, native unchanged runs or ten-profile batch. Prioritize actual connected ownership/capacity/completion and relevant standalone offline/recovery evidence. No physical operation, export or release without separate authorized qualification.",
+  "next_action": "Read current LEAD/INT assignments and new decisive evidence. Recover TASK-17-010 report and review pins. Prioritize review of separate stock-only EQ1/EQ2 planning evidence and actual exits under ADR-0004; do not treat document acceptance as physical admission. Preserve all four original blocker closure criteria. No duplicate historical matrices, no technical execution or export under paper-review scope.",
   "details": [
     {
-      "commit": "e25f092a6ff57d121d097bf239675c44370522f1",
-      "path": "docs/audit/reviews/TASK-17-008-STANDALONE-DELTA.md",
-      "blob": "b0b5d7447605a93876c90361e35cbc99ab9b11bc"
+      "commit": "e159a271b9d1f8f9a348c0aa40b53c81e37642f6",
+      "path": "docs/audit/reviews/TASK-17-010-EQ0-DELTA.md",
+      "blob": "dd7e1279ebd4987c13046bba2c30a477d7ab3d0a"
     },
     {
-      "commit": "e25f092a6ff57d121d097bf239675c44370522f1",
-      "path": "docs/audit/reviews/AUD-TASK-17-008-01.json",
-      "blob": "d6ec4edd661e26457dd78d8805b4e95eb60d4026"
+      "commit": "e159a271b9d1f8f9a348c0aa40b53c81e37642f6",
+      "path": "docs/audit/reviews/AUD-TASK-17-010-01.json",
+      "blob": "302e375e89389d77971904b029865520db96d961"
     },
     {
-      "commit": "e25f092a6ff57d121d097bf239675c44370522f1",
-      "path": "docs/audit/reviews/AUD-TASK-17-008-02.json",
-      "blob": "79bc445f0515cd99633e3310e22bf3eb4cdd2548"
+      "commit": "e159a271b9d1f8f9a348c0aa40b53c81e37642f6",
+      "path": "docs/audit/reviews/AUD-TASK-17-010-02.json",
+      "blob": "e72451d60fde12238312d9d780d006fa2aea6f1e"
     },
     {
-      "commit": "f4175fd83b77078edcd9b100725218ced4c143e7",
-      "path": "docs/audit/reviews/RESULT-AUDIT-TASK-17-008-01.json",
-      "blob": "1e81efe6962e7f4703ebc217142f1e4040b66726"
+      "commit": "33c5a5bf71821c0bc9f9c384262ae961760cf239",
+      "path": "docs/audit/reviews/RESULT-AUDIT-TASK-17-010-01.json",
+      "blob": "d859aa55310bbead5b9bd73b39253dca75ea7ec8"
     },
     {
-      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+      "commit": "3d080ccf3ec4a5d41fa98ad2a4bf706b37c2d67d",
       "path": "docs/management/state/AUDIT.json",
-      "blob": "a0a8fa081c4b2b930f1e89eadcc4e39b0410aaca"
+      "blob": "81f4a7ae27d5ed148e06c80fce8dee5cd0992f3d"
     }
   ]
 }
