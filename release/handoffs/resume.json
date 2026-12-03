@@ -9,47 +9,57 @@
     8,
     17
   ],
-  "verified_checkpoint": "a1898ddd3ebb4405f5fae87a471697b47c296754",
-  "observed_head": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+  "verified_checkpoint": "d8191b02415d583bf904d7f56bf1aade51041d04",
+  "observed_head": "d8191b02415d583bf904d7f56bf1aade51041d04",
   "owned_paths": [
     "patches/",
     "release/"
   ],
   "dependencies": [
     {
+      "commit": "f6c50ad11434aaed4d3c19aa07167854bd828e05",
+      "path": "patches/baseline_input.py",
+      "blob": "5ad3c563a495e8dc4632753420bbcfef5d62fc9d"
+    },
+    {
+      "commit": "f6c50ad11434aaed4d3c19aa07167854bd828e05",
+      "path": "patches/profile_evidence.py",
+      "blob": "8ad5533cde1c3b8ca894e0b04e0cdcce5e7cf745"
+    },
+    {
+      "commit": "f6c50ad11434aaed4d3c19aa07167854bd828e05",
+      "path": "patches/qualification_guard.py",
+      "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
+    },
+    {
+      "commit": "f6c50ad11434aaed4d3c19aa07167854bd828e05",
+      "path": "patches/native/owner_pack.py",
+      "blob": "027528719dc8731ec72596a10ad380c326548c21"
+    },
+    {
       "commit": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
       "path": "release/handoffs/2026-12-03-W08.35-packed-code-union.json",
       "blob": "43d8e5d31195fc802a147aacf8811b1d04571c7a"
     },
     {
-      "commit": "8efdf5feae57eec82fd4cbaedd70163259e40cd7",
-      "path": "patches/qualification_guard.py",
-      "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
-    },
-    {
-      "commit": "8efdf5feae57eec82fd4cbaedd70163259e40cd7",
-      "path": "patches/native/owner_pack.py",
-      "blob": "027528719dc8731ec72596a10ad380c326548c21"
-    },
-    {
-      "commit": "7a01ed1e5776fd7ef8d0fce6436997e28eb0b615",
+      "commit": "5bd651cf2106da9178ac39ab2eafde8345358499",
       "path": "research/recovery/classic/resume.json",
-      "blob": "fed779db1d02d1391005cf3ff2bbff1da4f1152b"
+      "blob": "607ba0964b0bf9e989be9803d956dcf2f54fbc71"
     },
     {
-      "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
+      "commit": "eb3da36ae5721facad1d2d8fd3f5b7b42272ef7a",
       "path": "research/boot/phase22/resume.json",
-      "blob": "16cc6319c264d9cbd37df734c8d2eb94eb460b70"
+      "blob": "872db2cc2d83bfe1a824af847b86e7a9e87f7fc0"
     },
     {
-      "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+      "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
       "path": "emulator/resume.json",
-      "blob": "1ea1b1c0d0ba298f5a67feff561a12e923ad1688"
+      "blob": "b1998c441685e25753a31f9b4c7c2e4d1f8f0a33"
     },
     {
-      "commit": "6e7fb2c796eb13d427042e6a982abc4562034378",
+      "commit": "b929d0284275e4afb6a40a02085cb2023509f291",
       "path": "tools/ghidra-jms56x/resume.json",
-      "blob": "65b496ce2efb058fb1200bce43e09bb6d3ad6b9e"
+      "blob": "6a7fbba6e84e51a0e858665efd61afa9e099a0d8"
     }
   ],
   "local_inputs": [
@@ -57,33 +67,40 @@
       "label": "binaries_only.zip",
       "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
       "availability": "verified_local",
-      "scope": "Owner-local only, actual parser test of dual SPI copies/header and raw snapshot; never transferred."
+      "scope": "Owner-local archive SHA rechecked; not read for new batch, never transferred."
+    },
+    {
+      "label": "ORICO_W01_Complete_Research_Phase16_UNIFIED.zip",
+      "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+      "availability": "verified_local",
+      "scope": "Owner-local archive SHA rechecked; not used this stage."
     }
   ],
   "goal": "Deterministic owner-local Original, guarded Classic, incremental Hybrid, eventual independent Native; source-only target compile separated from original packing. Data integrity first.",
   "understanding": "Original 105.1.0.7 project0565, physical JMS561U owner-reported; exact 524288-byte SPI, both banks/windows, 10 outer and 2 inner checksums, config preserved. A verified packed hash is not hardware qualification. No speculative CODE padding, physical mapping, or ownership semantics.",
-  "current_state": "W08.36 two linked code stages and final affected-test refinement per LEAD pacing amendment. Immutable bounded ZIP/raw snapshot and same verified bytes passed to qualifier, correct G2 formal hold. Exact W08.35 packed CODE evidence attached to 10 registered catalog/report identities, no fresh inference; E1/E2 synthetic hits separate. 16 source-only groups PASS/5 SKIP; final changed policy test PASS; real original parser tested separately. No full original-dependent qualifier.",
+  "current_state": "W08.37 three linked implementation stages, existing unfinished work completed. pack-all/verify-batch/inspect-batch, prepare-manifests/batch-preflight with exact dependency lock, deterministic batch-only source kit. 19 source-only PASS/5 intentional skips; actual five manifest/seven module preflight twice byte-identical; five actual preflight refusals. Two identical 31-file kits, isolated preflight and six kit refusals. New actual original batch NOT RUN. All formal holds unchanged.",
   "active_tasks": [
     "Legacy issue #8 / PR10 W08 builder and image qualification; current lease continues, no formal TASK ID supplied."
   ],
   "completed": [
     "W08.31/32 ten registered offline profiles and hardened dependency/owner-local CLI; W08.33 exact source-only toolchain restore, Carry C52 probe, audit hold; W08.34 portable source-only cache verified and W1 synthetic all-order probe.",
     "W08.35 exact packed finite CODE screen, 10 profiles and 40 bank views per run, 2 byte-identical reports; six positive/refusal controls.",
-    "W08.36 immutable snapshot parser and exact CODE evidence binding; source-only tests and actual original parser; final attestation bool correction; three implementation commits."
+    "W08.36 immutable snapshot parser and exact CODE evidence binding; source-only tests and actual original parser; final attestation bool correction; three implementation commits.",
+    "W08.37 batch orchestration, real pinned dependency preflight and isolated reproducible batch-only source kit; three implementation commits."
   ],
   "unfinished": [
-    "Full original-dependent qualification owner-local; portable dependency archive remains on persistent server; prior local DNS prevented transfer.",
+    "New actual pack-all/verify-batch and full original-dependent qualifier on authorized owner-local or specifically approved W08 private execution route. Local source download DNS/access failed; source kit retained on lab, no private upload.",
     "W1 latest nested CODE observer four exact addresses unavailable in aggregate, all-path CODE/IRQ/actual placement unresolved.",
-    "F05 owner/generation/truthful completion and F03 capacity/descriptor lifetime. All four formal audit blockers open. Native target complete code/ROM/ABI still missing; W01 J3y stack-auto synthetic link result not physical free-space proof."
+    "F05 owner/generation/truthful completion and F03 capacity/descriptor lifetime. All four formal audit blockers open. Native target complete code/ROM/ABI still missing."
   ],
   "discarded_hypotheses": [
     "Zero finite intersection is not a global CODE-as-data exclusion; E1/E2 synthetic witness not actual host reachability.",
     "Historic full-suite PASS cannot lift audit/export hold; separate source-only successful compilation is not full target placement."
   ],
   "limitations": [
-    "No hardware, merge, release approval, modified image export, full qualifier, CI dispatch, ATL or private transfer. G3-G6 open.",
-    "Current registered input ZIP exact payload inventory (no unrelated files); full checkout including W08.35 evidence required. Legacy standalone tools unchanged.",
-    "Actual owner-local parser only, no fresh full pack at new pin; source-only tests use synthetic inputs/mocked qualifier and pinned historical evidence."
+    "No hardware, merge, release approval, modified image export, full qualifier, CI dispatch, ATL, other role worktree or private transfer. G3-G6 open.",
+    "Current batch pack/verify tested with synthetic fixture packer; actual manifest/module preflight and isolated source kit verified. inspect-batch is declaration check, not execution evidence.",
+    "W08 source kit and W08.34 dependency ZIP separately retained in role scratch; source-only kit not full checkout or toolchain. Cross-host and Windows NOT RUN."
   ],
   "open_questions": [
     "W1 nested exact targets owner-local reconciliation; new actual ownership/producer/IRQ evidence.",
@@ -96,32 +113,32 @@
   ],
   "tests": [
     {
-      "id": "W08.36-source-only",
+      "id": "W08.37-batch-source-only",
       "source": [
         {
-          "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
-          "path": "patches/baseline_input.py",
-          "blob": "5ad3c563a495e8dc4632753420bbcfef5d62fc9d"
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "patches/batch_build.py",
+          "blob": "f36d19eb78946ef0d1f579766db256e659a54e71"
         },
         {
-          "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
-          "path": "patches/profile_evidence.py",
-          "blob": "8ad5533cde1c3b8ca894e0b04e0cdcce5e7cf745"
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "patches/batch_inputs.py",
+          "blob": "ee1d12463a3434789dfd839b5ab5d78194e9224a"
         },
         {
-          "commit": "74529f7f993d61fedb94a2e5dfb1cfbeaa65b6aa",
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "patches/nas_build.py",
+          "blob": "3bb1e84968e04e9b83ec27c28e2aad54ba7c603e"
+        },
+        {
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "patches/test_registered_batch.py",
+          "blob": "8e076671fbae8bdc5ce6bc1ab84284ddebb12182"
+        },
+        {
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
           "path": "patches/registered_build.py",
-          "blob": "2e26e0b76d95e49ce4fae7d5fd9088cd5d0874eb"
-        },
-        {
-          "commit": "74529f7f993d61fedb94a2e5dfb1cfbeaa65b6aa",
-          "path": "patches/test_registered_build.py",
-          "blob": "fd6f29d8f622b64193bd447b5fb5892b1715027e"
-        },
-        {
-          "commit": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
-          "path": "release/handoffs/2026-12-03-W08.35-packed-code-union.json",
-          "blob": "43d8e5d31195fc802a147aacf8811b1d04571c7a"
+          "blob": "d00fae005024e64e3cd1e85679e92bfe7a9f0698"
         }
       ],
       "inputs": [],
@@ -131,87 +148,102 @@
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "16 source-only groups pass, five private-input groups skipped",
-      "actual": "16 PASS, five intentional SKIP,21 total 4.867s; stage A 15 PASS/5 SKIP. Catalog verified ten profiles/seven modules, 9 report-only, E1/E2 synthetic count2 each, four blockers.",
+      "expected": "19 source-only tests PASS and 5 intentional private skips",
+      "actual": "Final 24 total 6.795s exit0,19 PASS/5 SKIP. Stage A 7.352s same counts; final new dependency lock included.",
       "result_sha256": null,
       "limitations": [
-        "Local simulated CI markers on persistent lab, not hosted workflow",
-        "Synthetic baseline fixture and mocked child qualifier; actual pinned historical CODE report consumed, not rerun",
-        "Final boolean field refinement tested separately"
+        "Synthetic packer and images, real pinned catalog declaration; no new original batch reconstruction or hosted CI."
       ],
-      "oracle": "Exact pinned report identities and scope, fixture snapshot and CLI assertions",
+      "oracle": "Exact fixture digests and byte counts, real registry schema and historical evidence, explicit negative controls",
       "engine": "Python unittest and actual CLI subprocesses",
       "negative_controls": [
-        "ZIP payload/path/type/size/identity errors, file replacement, evidence missing/tamper/profile mismatch, legacy modified export refusal"
+        "Tampered reports, incorrect identities, dependencies, gate/export declarations, duplicate keys, oversize, CI private-input refusal"
       ]
     },
     {
-      "id": "W08.36-actual-input-parser",
+      "id": "W08.37-actual-preflight",
       "source": [
         {
-          "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
-          "path": "patches/baseline_input.py",
-          "blob": "5ad3c563a495e8dc4632753420bbcfef5d62fc9d"
-        }
-      ],
-      "inputs": [
-        {
-          "label": "binaries_only.zip",
-          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
-          "availability": "verified_local",
-          "scope": "Owner-local only, actual parser test of dual SPI copies/header and raw snapshot; never transferred."
-        }
-      ],
-      "command": "Owner-local Python import baseline_input; load exact backup ZIP and decode identical raw; reject truncated raw, modified raw and truncated archive",
-      "tool_versions": {
-        "python": "local Python 3"
-      },
-      "outcome": "pass",
-      "exit_code": 0,
-      "expected": "Exact raw SHA256 and size, two independent files/header agree; three negatives rejected",
-      "actual": "ZIP232659 bytes and raw524288 exact registered hashes; both copies and header match, raw snapshot accepted, three negatives rejected. Git blob of tested module matched.",
-      "result_sha256": null,
-      "limitations": [
-        "Parser only, not a fresh full registered pack or target suite",
-        "No raw output or private transfer"
-      ],
-      "oracle": "Exact raw/archive SHA256 and independently read ZIP member equality",
-      "engine": "Local Python stdlib ZIP and hash",
-      "negative_controls": [
-        "Truncated raw, changed raw, truncated archive"
-      ]
-    },
-    {
-      "id": "W08.36-final-attestation-policy",
-      "source": [
-        {
-          "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
-          "path": "patches/registered_build.py",
-          "blob": "c50e34f559b05d8755108aa5703f8b44d6fafabd"
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "patches/batch_build.py",
+          "blob": "f36d19eb78946ef0d1f579766db256e659a54e71"
         },
         {
-          "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
-          "path": "patches/test_registered_build.py",
-          "blob": "a1cccd33f20f37bd2f679a3d7c21a3a63990ab77"
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "patches/batch_inputs.py",
+          "blob": "ee1d12463a3434789dfd839b5ab5d78194e9224a"
+        },
+        {
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "patches/nas_build.py",
+          "blob": "3bb1e84968e04e9b83ec27c28e2aad54ba7c603e"
+        },
+        {
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "release/handoffs/2026-12-03-W08.37-preflight.json",
+          "blob": "6b57fb0703348fb078b8ae3e685549c514e36195"
         }
       ],
       "inputs": [],
-      "command": "cd patches; python3 -B -m unittest -v test_registered_build.SourceOnly.test_historical_success_cannot_lift_audit",
+      "command": "orico-run --heavy w08 python3 -B patches/nas_build.py prepare-manifests NEW; batch-preflight --manifest-dir NEW; compare exact outputs",
       "tool_versions": {
         "python": "3.12.3"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Mock historical success remains blocked, compile attestation bool false",
-      "actual": "1/1 affected test PASS at final source pin; git diff --check PASS",
-      "result_sha256": null,
+      "expected": "5 exact Git manifests,7 exact historical module identities and matching deterministic report",
+      "actual": "Actual local Git object preparation and separate preflight byte-identical; external historical fixture bundle verified,5 actual refusal controls passed",
+      "result_sha256": "02353aab086a11109248c4b442f1688d52b10a12938781e6a0782a69bc7a0ae4",
       "limitations": [
-        "Mocked child, not actual qualifier; aggregate prior pin tested"
+        "No fresh module compile, original or target execution; external bundle is verified historical fixture."
       ],
-      "oracle": "Explicit bool/type and gate assertions",
-      "engine": "Python unittest",
+      "oracle": "Exact Git blobs, module SHA256, canonical dependency lock",
+      "engine": "Actual persistent Linux role runner with Python/Git",
       "negative_controls": [
-        "Historical PASS cannot authorize export or assert fresh compile"
+        "Changed manifest, refusal before baseline, missing manifest, changed bundle, existing destination"
+      ]
+    },
+    {
+      "id": "W08.37-source-kit",
+      "source": [
+        {
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "patches/batch_source_kit.py",
+          "blob": "216a87c3a1ce73d2fd05feba7b347d519b9a5745"
+        },
+        {
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "patches/batch_build.py",
+          "blob": "f36d19eb78946ef0d1f579766db256e659a54e71"
+        },
+        {
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "patches/batch_inputs.py",
+          "blob": "ee1d12463a3434789dfd839b5ab5d78194e9224a"
+        },
+        {
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "release/handoffs/2026-12-03-W08.37-preflight.json",
+          "blob": "6b57fb0703348fb078b8ae3e685549c514e36195"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy w08 python3 -B patches/batch_source_kit.py export NEW_KIT.tar.xz --manifest-dir VERIFIED_MANIFESTS; verify; compare; isolated directory preflight and profiles",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "31 exact source files; deterministic archive; isolated preflight; reject malformed and overwrite",
+      "actual": "Two byte-identical exports,49476 bytes; actual isolated directory without Git yielded exact preflight and 10/7 catalog,6/6 controls refused",
+      "result_sha256": "eea2aa5a0d75b5fb150cd94ba3656a2e0258f90b56422da290075d78dbaa423a",
+      "limitations": [
+        "Same-host deterministic compression; cross-host transfer and actual original batch NOT RUN; not toolchain or full checkout."
+      ],
+      "oracle": "Explicit member inventory and exact trusted source bytes, SHA256, separate isolated CLI check",
+      "engine": "Python tarfile/xz and actual persistent runner",
+      "negative_controls": [
+        "Changed, missing, extra, duplicate, symlink, existing output"
       ]
     }
   ],
@@ -222,22 +254,22 @@
     "BLK-AUD-TASK-17-002-02-03",
     "Full original-dependent qualification not run; current local transfer route previously unavailable; Native missing code/ROM/ABI."
   ],
-  "next_action": "Consume genuinely new connected publication/ownership and IRQ/CODE evidence, continue bounded qualification. Authorized owner-local portable cache for full original-dependent suite remains outstanding; no private transfer to source-only VM. Keep exact registered evidence and formal audit hold. Reconcile assigned detached W08 checkout without reset; published tested deltas retained.",
+  "next_action": "Run actual pack-all/verify-batch on exact original using trusted owner-local W08 source kit or specifically authorized W08 private VM route; then full historical original-dependent qualifier if permitted. W08.37 source kit 49476 bytes SHA256 eea2aa5a0d75b5fb150cd94ba3656a2e0258f90b56422da290075d78dbaa423a in W08 scratch; manifest dir and prior W08.34 dependency cache retained. Consume new W01/W05/EMU/GHIDRA evidence only after reading exact handoffs. No redundant unchanged tests, modified export, hardware or unauthorized private transfer. Reconcile assigned detached W08 checkout without reset; published tested deltas retained.",
   "details": [
     {
-      "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
-      "path": "release/handoffs/2026-12-03-W08.36-input-and-evidence.md",
-      "blob": "f96dac8f70117b2846b66a4cbbfbb4c5426ff9bb"
+      "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+      "path": "release/handoffs/2026-12-03-W08.37-batch-and-preflight.md",
+      "blob": "c403f50c315c279fdd0d962cc0c63650b6f299e5"
     },
     {
-      "commit": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
-      "path": "release/handoffs/2026-12-03-W08.35-packed-code-union.json",
-      "blob": "43d8e5d31195fc802a147aacf8811b1d04571c7a"
+      "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+      "path": "release/handoffs/2026-12-03-W08.37-preflight.json",
+      "blob": "6b57fb0703348fb078b8ae3e685549c514e36195"
     },
     {
-      "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+      "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
       "path": "patches/REGISTERED_BUILDER.md",
-      "blob": "7b37330bc061f9769015a5608aa587236901243a"
+      "blob": "e3d5d62345c0bd4d568ab75058a2e8c0b1318cd5"
     }
   ]
 }
