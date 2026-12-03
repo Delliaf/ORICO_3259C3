@@ -13,7 +13,7 @@ static bool matches(const cp_context *c, const cp_token *t) {
 bool cp_init(cp_context *c, uint64_t epoch) {
     if (c == NULL || epoch == 0 || c->epoch != 0 || c->quiescing) return false;
     for (uint8_t p=0; p<CP_PORTS; ++p) {
-        if (c->slots[p].state != CP_EMPTY || c->slots[p].generation != 0 || c->slots[p].tag != 0) return false;
+        if (c->slots[p].state != CP_EMPTY || c->slots[p].generation != 0 || c->slots[p].tag != 0 || c->slots[p].reason != CP_UNKNOWN || c->slots[p].settled) return false;
     }
     c->epoch = epoch;
     return true;
@@ -26,6 +26,8 @@ bool cp_begin(cp_context *c, uint8_t port, uint32_t tag, cp_token *out) {
     s->generation = s->generation == 0 ? (uint32_t)port + 1u : s->generation + 2u;
     s->tag = tag;
     s->state = CP_PENDING;
+    s->reason = CP_UNKNOWN;
+    s->settled = false;
     out->epoch=c->epoch;
     out->generation=s->generation;
     out->tag=tag;
@@ -33,17 +35,23 @@ bool cp_begin(cp_context *c, uint8_t port, uint32_t tag, cp_token *out) {
     return true;
 }
 cp_state cp_query(const cp_context *c, const cp_token *t) {
-    return matches(c,t) ? c->slots[t->port].state : CP_EMPTY;
+    return matches(c,t) ? (cp_state)c->slots[t->port].state : CP_EMPTY;
 }
 bool cp_complete(cp_context *c, const cp_token *t, cp_event e) {
     if (!matches(c,t)) return false;
     cp_slot *s = &c->slots[t->port];
-    if (s->state != CP_PENDING) return false;
-    switch(e) {
-    case CP_CONFIRMED_DURABLE: s->state=CP_DURABLE; return true;
-    case CP_ERROR: case CP_TIMEOUT: s->state=CP_FAILED; return true;
-    default: return false;
+    if (e == CP_ERROR || e == CP_TIMEOUT) {
+        if (s->state != CP_PENDING && s->state != CP_DURABLE && s->state != CP_CANCELLED) return false;
+        /* Before acknowledgement, contradictory failure takes precedence.
+         * Require a new settlement attestation after a changed outcome. */
+        s->state=CP_FAILED;
+        s->reason=(uint8_t)e;
+        s->settled=false;
+        return true;
     }
+    if (s->state != CP_PENDING || e != CP_CONFIRMED_DURABLE) return false;
+    s->state=CP_DURABLE;
+    return true;
 }
 bool cp_cancel_port(cp_context *c, uint8_t port) {
     if (!valid(c,port)) return false;
@@ -51,15 +59,37 @@ bool cp_cancel_port(cp_context *c, uint8_t port) {
     /* Do not deliver a staged success across a cancelled transport lifetime. */
     if (s->state != CP_PENDING && s->state != CP_DURABLE) return false;
     s->state=CP_CANCELLED;
+    s->settled=false;
     return true;
+}
+static bool terminal(uint8_t state) {
+    return state == CP_DURABLE || state == CP_FAILED || state == CP_CANCELLED;
+}
+bool cp_confirm_settled(cp_context *c, const cp_token *t) {
+    if (!matches(c,t)) return false;
+    cp_slot *s = &c->slots[t->port];
+    if (!terminal(s->state) || s->settled) return false;
+    s->settled=true;
+    return true;
+}
+bool cp_ready_to_ack(const cp_context *c, const cp_token *t) {
+    if (!matches(c,t)) return false;
+    const cp_slot *s = &c->slots[t->port];
+    return terminal(s->state) && s->settled;
+}
+cp_event cp_failure_reason(const cp_context *c, const cp_token *t) {
+    if (!matches(c,t) || c->slots[t->port].state != CP_FAILED) return CP_UNKNOWN;
+    return (cp_event)c->slots[t->port].reason;
 }
 bool cp_retire(cp_context *c, const cp_token *t, cp_state acknowledged) {
     if (!matches(c,t)) return false;
     cp_slot *s = &c->slots[t->port];
-    if (s->state != acknowledged) return false;
+    if (s->state != acknowledged || !s->settled) return false;
     if (acknowledged != CP_DURABLE && acknowledged != CP_FAILED && acknowledged != CP_CANCELLED) return false;
     s->state = CP_EMPTY;
     s->tag = 0;
+    s->reason = CP_UNKNOWN;
+    s->settled = false;
     /* Generation deliberately survives retirement. Never wrap. */
     return true;
 }
@@ -81,6 +111,8 @@ bool cp_rotate_epoch(cp_context *c, uint64_t epoch) {
         c->slots[p].generation=0;
         c->slots[p].tag=0;
         c->slots[p].state=CP_EMPTY;
+        c->slots[p].reason=CP_UNKNOWN;
+        c->slots[p].settled=false;
     }
     c->epoch=epoch;
     c->quiescing=false;
