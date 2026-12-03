@@ -273,9 +273,9 @@ def main(argv=None):
             result = {'python': sys.version.split()[0], 'tools': {x: shutil.which(x) is not None for x in ('gcc','sdcc','ucsim_51','dpkg-deb','gh')},
                       'offline_pack_requires_only_python': True, 'compiler_qualified': False, 'release_approved': False}
         else:
-            guard.owner_local()
             if getattr(a,'profile',None) == 'nas-native':
                 raise ValueError('standalone Native blocked: ' + '; '.join(NATIVE_BLOCKERS))
+            guard.owner_local()
             if a.command == 'qualify-registered':
                 full_command(a.profile, a.baseline, a.environment_root)
                 require(a.environment_root.is_dir(), 'restored environment directory missing')
