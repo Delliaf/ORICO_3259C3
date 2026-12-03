@@ -8,8 +8,8 @@
   "issues": [
     17
   ],
-  "verified_checkpoint": "e158c15c38f8d78036cc97acd967330414e2d201",
-  "observed_head": "e158c15c38f8d78036cc97acd967330414e2d201",
+  "verified_checkpoint": "69381862ff0578b8a40132e5c33ef1a7a23b5f1f",
+  "observed_head": "69381862ff0578b8a40132e5c33ef1a7a23b5f1f",
   "owned_paths": [
     "docs/integration/",
     "docs/management/state/INT.json"
@@ -192,7 +192,7 @@
   ],
   "goal": "Unify exact technical knowledge and prepare canonical original/NAS source adoption; owner cross-stream intake under existing TASK-17-001 reviewing scope, no promotion.",
   "understanding": "Original Reference, Classic, Hybrid, Native differ. Exact source-only compile, host-only candidates, bounded original observations, target composition and physical behavior are separate evidence levels. W08 builds; AUDIT reviews material closure/adoption; LEAD assigns scope. No duplicate unchanged tests.",
-  "current_state": "PR37 draft. TASK-17-001@2 reviewing per #7378814543; TASK-17-002 and TASK-17-003 delivery accepted per #7378815516/#7378816405, not blocker closures. LEAD #7378828324 allows continued non-promoting inventory. Cross-stream queue and 52 staging records checkpointed. No formal new task claimed.",
+  "current_state": "PR37 draft. TASK-17-001@2 reviewing per #7378814543; TASK-17-002 and TASK-17-003 delivery accepted per #7378815516/#7378816405, not blocker closures. LEAD #7378828324 allows continued non-promoting inventory. Cross-stream queue and 52 staging records checkpointed. No formal new task claimed. Checkpoint 03 metadata reconciliation; no new technical role heads at sample.",
   "active_tasks": [
     "TASK-17-001"
   ],
@@ -204,7 +204,8 @@
     "52 schema-shaped staging records; 7 target-link instances (4 source files, 6 distinct compiled hashes), 2 host-only candidates",
     "12 legacy shared IDs accounted for; 10 new register/symbol candidates, 2 broad ABI pointers preserved; old shared untouched",
     "Consolidated six conditional AUDIT review groups and per-role missing deliverables; no duplicate review or ARCH escalation",
-    "Read-only validator committed; identical local source selftest passed"
+    "Read-only validator committed; identical local source selftest passed",
+    "Checkpoint 03: corrected stale 41-record narrative and reconciled all 52 index paths with Git tree; prior 41-record snapshot preserved."
   ],
   "unfinished": [
     "Full semantic classification of historical/active source where needed; exact dedup complete for sampled trees",
@@ -456,6 +457,16 @@
       "commit": "260d2a139bd51fdb022e51f511a4bbb21ee28f44",
       "path": "docs/integration/F05-LINEAGE.json",
       "blob": "e0d5277cfe137ff0cebf32c8d8a47f9f66dc1116"
+    },
+    {
+      "commit": "69381862ff0578b8a40132e5c33ef1a7a23b5f1f",
+      "path": "docs/integration/CHECKPOINT-03.md",
+      "blob": "ddb8abc56bd931b8d898cf5886f359548f325ec7"
+    },
+    {
+      "commit": "69381862ff0578b8a40132e5c33ef1a7a23b5f1f",
+      "path": "docs/integration/INTAKE-QUEUE.md",
+      "blob": "2a22a0de30903ab90ee32dcbb0efc27e6e207c6e"
     }
   ]
 }
