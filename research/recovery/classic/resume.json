@@ -2,7 +2,7 @@
   "schema_version": 1,
   "record_type": "resume",
   "role": "CLASSIC",
-  "instruction_version": "ADR-0003 / Governance v1.0; ADR-0004 accepted main; LEAD #7395145952",
+  "instruction_version": "ADR-0003 / Governance v1.0; accepted ADR-0004 main; latest LEAD #7395145952",
   "branch": "research/W05-incident-20261201",
   "pr": 11,
   "issues": [
@@ -11,8 +11,8 @@
     8,
     17
   ],
-  "verified_checkpoint": "a614ca5787a2328b7b8f56c574e6d05d4127abbc",
-  "observed_head": "a614ca5787a2328b7b8f56c574e6d05d4127abbc",
+  "verified_checkpoint": "97167f3d8110e5166ab1ac18b00c65a387778fb6",
+  "observed_head": "97167f3d8110e5166ab1ac18b00c65a387778fb6",
   "owned_paths": [
     "research/recovery/classic/"
   ],
@@ -216,6 +216,71 @@
       "path": "docs/integration/W08-43-DEPENDENCY.md",
       "commit": "87c4e5f6529790046d0020a47a7b99f03401d56d",
       "blob": "6656f458729158ee1519c7aae27467244580e02c"
+    },
+    {
+      "path": "emulator/tools/w2_gateway_native.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "1eba3b839709be5b089740a47b0e237f4248bd9d"
+    },
+    {
+      "path": "emulator/tools/w2_callback_chain.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "85c3fb5d1a1e273b741cfcfcf39ecc92033ccfe9"
+    },
+    {
+      "path": "emulator/hardware/bus.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "path": "emulator/memory/spi.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "44d42f5355da1ef1f110e42a7f0b9c036d0921f7"
+    },
+    {
+      "path": "emulator/memory/code_map.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+    },
+    {
+      "path": "emulator/runner.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "path": "emulator/tools/w2_bab8.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "path": "emulator/core/cpu.c",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "path": "emulator/core/cpu.h",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "b6ef4ddde296a36a0ecaf445ec343754b61c198b"
+    },
+    {
+      "path": "emulator/core/session.c",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "path": "emulator/core/w1_cpu.h",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "6531553378c6b952ba20e4a86b016140fcd49eb8"
+    },
+    {
+      "path": "emulator/tools/build.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "f78025bf74fb290bd60e57eafdd868ac82ea5ffb"
+    },
+    {
+      "path": "research/recovery/classic/no-auto-standby.json",
+      "commit": "9642daeea67dca785d0b2577632afda9beacbe4c",
+      "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
     }
   ],
   "local_inputs": [
@@ -251,8 +316,8 @@
     }
   ],
   "goal": "Smallest safe original-based NAS Edition Classic for owner JMS561U/project0565/105.1.0.7. Data integrity first. Preserve explicit STOP/FLUSH/parking/protection; truthful errors, correct identity, independent recovery, Always On and coherent cache/UNMAP. W08 packs; AUDIT reviews; OWNER release.",
-  "understanding": "Original R1/R2 and E1/E2 remain research candidates. Volatile standby projection works in bounded fixtures; original reload produces disabled-report/runtime-enabled mismatch, and linked original reconnect rearms timer. Shared flag affects explicit conditional power requests, so no blanket clear or rail-control suppression. Electrical Always On distinct from spindle standby/head unload. Actual DIAG050 read-only report now available. F03/F05 and W08 export hold remain. New standalone portable completion policy is proposed source implementation, not target adoption; externally supplied event provenance and epoch required.",
-  "current_state": "Prior exact 017 bounded reconnect differential retained. New 018 standalone declared-observation reviewer (not firmware): 38 logic +7 CLI checks, each twice identical. No stock transition -> insufficient; unchanged reported standby bit is not failure; candidate stop or anomaly -> stop_review. DIAG.8v EQ1 paper distinguishes USB copies from programmer recovery. EQ admission and four formal blockers unchanged.",
+  "understanding": "Standalone F07 changes W2 CPU 6A99 20 1A 03 to 02 6B 37 in both banks (6 payload, 32 metadata). 019 proves source-produced native pre-edit chain equivalence but return register delta at 7CDD under runtime enabled (DPL/DPH/PSW P/ACC) rather than full caller ABI preservation. Need independently establish whether original caller reads these registers and if safety relevant. Original stock itself is not a physical oracle. SPI read/write assumed for offline work, not demonstrated programmer restore. F03/F05 and export/EQ gates remain.",
+  "current_state": "019 exact standalone F07 original-source-produced ABI15: 64 stock/candidate pairs per matrix, two internal and two external identical complete runs; 32 runtime0 one-instruction bypass and full SFR equality at dispatcher return, 32 runtime1 eight-instruction bypass and divergent DPL/DPH/PSW-parity/ACC at 7CDD. IRAM/modeled XDATA/UART equal; three negative controls. Original 7702/DADF/7E20/C746, 714E and manually selected D2DB/BB21/6A76/DF58 connected in one CPU to F07. Only synthetic XDATA/selected scheduler; no physical admission or release.",
   "active_tasks": [
     "Legacy issue #5/PR11 CLASSIC; owner prioritizes Always On; existing F05 ownership and other Classic safety dependencies retained. No new TASK ID."
   ],
@@ -271,19 +336,22 @@
     "Exact standalone bounded preservation execution and original private lab input restoration; no combined-profile evidence substitution.",
     "Connected selected W2 foreground-to-idle and full tail return native exact standalone differential (1024 pairs twice) with no-bypass negative control.",
     "Pinned ABI15 exact original/candidate W2 reconnect + timer-prefix differential with 1024 pairs x2, 4 negative reported-state/candidate controls.",
-    "018: separate narrow declared-observation reviewer and isolated subprocess regression, exact GitHub sources verified; no repeated firmware matrices."
+    "018: separate narrow declared-observation reviewer and isolated subprocess regression, exact GitHub sources verified; no repeated firmware matrices.",
+    "019 new exact original-generated W2 callback through candidate F07 and dispatcher return: 64 native stock/candidate pairs per pass, 4 matching complete passes (2 invocations x 2 internal), 3 negative controls, concrete four-register SFR divergence in runtime-enabled half; schema-valid result and owned source/report."
   ],
   "unfinished": [
     "Actual cold boot and autonomous reset/reconnect event admission; independent original/candidate compatibility, CODE/ABI placement and W08 qualification.",
     "Physical per-bay rails, polarity and protection, nonvolatile commit, safe actual rollback/parking/flush. Actual DIAG050 read-only report is now available but not physical rail or persistence proof.",
     "F05 owner/generation and error retention; F03 coherency; RPM, cache, FUA, peer recovery.",
-    "Independent review of portable completion policy, real event provenance and target ABI/capacity/integration."
+    "Independent review of portable completion policy, real event provenance and target ABI/capacity/integration.",
+    "Determine original consumer liveness and preservation requirement for SFR DPL/DPH/PSW-parity/ACC after 6B43 -> 7CDD, including stack/regbank, original dispatcher and caller contract; source-only finding, not an AUDIT blocker closure."
   ],
   "discarded_hypotheses": [
     "Do not globally suppress D695, reset, STOP/FLUSH, or set mode0E; no guessed rail or fixed RPM/TRIM inference.",
     "EF/82 alone does not ensure WCE coherence; E2 RW patch does not close F05.",
     "V2 virtual E000 is not free CODE; bounded sense index is not ownership; current/returned selector equality is not generation proof.",
-    "Synthetic counter mismatch/underflow and local GOOD staging do not establish actual physical conflict or cause of incident."
+    "Synthetic counter mismatch/underflow and local GOOD staging do not establish actual physical conflict or cause of incident.",
+    "Full caller/ABI noninterference cannot be inferred from equal IRAM, modeled XDATA or matching return PC; 019 demonstrates SFR divergence after runtime-enabled F07."
   ],
   "limitations": [
     "Actual original and exact standalone candidate W2 CPU under pinned ABI15 native emulator; independently selected startup/reconnect state and synthetic UART/XDATA/SFR byte-retention observations.",
@@ -294,13 +362,16 @@
     "Declared observation records and synthetic fixture tests only; no real records, hardware, firmware inputs or independent attestation accessed.",
     "Does not authenticate identity, equivalent observation conditions, elapsed physical time, actual standby, rail, parking or data durability.",
     "No new G2 firmware evidence; all four formal AUDIT blockers, EQ admission and W08 export hold unchanged.",
-    "Tests are same-author repeats on Python 3.12.3, not independent review; Windows not executed."
+    "Tests are same-author repeats on Python 3.12.3, not independent review; Windows not executed.",
+    "019 same native engine/oracle and manually selected 7702/7CCF turns; 64 cases do not prove autonomous producer, physical timer or safety of register divergence."
   ],
   "open_questions": [
     "Real host tag and queue-generation producers, actual IRQ admission, counter semantics and index stability; actual response delivery and durable media behavior.",
     "Verified physical bay mapping, fresh accepted IDENTIFY, GPIO rail semantics, complete CODE/ROM/ABI."
   ],
-  "consumed_results": [],
+  "consumed_results": [
+    "EMU ef74883 source-produced 7702/DADF/C746/714E native provenance; CLASSIC 019 covers same original path against exact unchanged historical F07 candidate, not independent engine."
+  ],
   "tests": [
     {
       "id": "CLASSIC-STANDALONE-OBSERVATION-LOGIC-01",
@@ -369,6 +440,64 @@
       "negative_controls": [
         "Anomaly exit1; absent stock transition, malformed, duplicate-key or missing JSON exit2."
       ]
+    },
+    {
+      "id": "CLASSIC-STANDALONE-SOURCE-CHAIN-ABI15-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/qualify_standalone_source_chain.py",
+          "commit": "69c65f408fbc4fbb68993ac211d87e8fb35f5430",
+          "blob": "d0ed2f290111af5f7adc5217e1db283cd919d5fc"
+        },
+        {
+          "path": "research/recovery/classic/STANDALONE-SOURCE-CHAIN-ABI15-RESULT.json",
+          "commit": "cdf1a85d9a035058b1ab0e375de6db45a3c29cfd",
+          "blob": "6168e502399abcce18b8acc7700fbe1ddf4e7f5c"
+        },
+        {
+          "path": "research/recovery/classic/STANDALONE-SOURCE-CHAIN-ABI15-HANDOFF.md",
+          "commit": "04dac3fdcbb6c10d5782c201f3563d456efb3e5d",
+          "blob": "a4152331546d74cb7b7f484429033a5eea76d099"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "orico-run --heavy classic python3 research/recovery/classic/qualify_standalone_source_chain.py --private-root <authorized CLASSIC owner-private source> --emu-root <pinned EMU ef74883 source checkout> (two invocations, two internal complete passes each)",
+      "tool_versions": {
+        "Python": "3.12.3",
+        "CPU": "EMU native ABI15 exact original W2 sources",
+        "emulator_head": "ef74883c9febd9d6a8fac320f840cd75593b11ab"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Before F07 full native CPU+allowed bus snapshots equal; runtime0 1-instruction delta and no returned SFR differences; runtime1 8-instruction delta with documented four-register returned difference; unknown bus site fails closed.",
+      "actual": "64 stock/candidate pairs per complete matrix, two matching internal passes and two separate byte-identical CLI invocations; 32 runtime0 with full returned SFR equality, 32 runtime1 with 0x82/0x83/0xD0/0xE0 return SFR divergence; returned IRAM and modeled XDATA values equal, both banks normalized equal, three negative oracles rejected. Matrix SHA256 48fb485fbb657d49cc6a0567451f4dac10ff3125149098228dc2f972cd9f1b6f; stdout SHA256 510bbb64f8dfbdc15065ef078a1d9a0f003541882506dec3735de349a3e0f7d4.",
+      "result_sha256": "510bbb64f8dfbdc15065ef078a1d9a0f003541882506dec3735de349a3e0f7d4",
+      "limitations": [
+        "Original machine code native ABI15 with explicitly selected 7702 entry and 7CCF dispatcher turns, synthetic status XDATA000F=1 and UART completion; no naturally delivered event or physical admission.",
+        "Only 64 selected cases across two W2 views and defined original bus sites; shared same CPU engine/oracle and repeated runs, no independent silicon or P-code review.",
+        "32 runtime-enabled cases show real modeled CPU SFR difference DPL/DPH/PSW-parity/ACC persisting at 7CDD; caller liveness and safety consequence not proved.",
+        "No physical SPI restore, no export/flash, no full G2/release; four formal AUDIT blockers and W08 export hold remain."
+      ],
+      "oracle": "Exact original source-produced 7702/DADF/7E20/C746/714E and manually selected 7CCF callback chain; differential checks at F07 and dispatcher return; explicit status/bit seeds, not external event provenance.",
+      "engine": "Native EMU ABI15 CPU in pinned ef74883 source, same engine for stock and candidate, Python3.12.3",
+      "negative_controls": [
+        "Stock image supplied as edited candidate cannot satisfy F07 eight-step bypass.",
+        "Wrong XDATA0002=0 is rejected at original CPU6AA2 access rather than inferred as known hardware state.",
+        "False oracle expecting full SFR equality is refuted at 7CDD for runtime-enabled cases."
+      ]
     }
   ],
   "blockers": [
@@ -377,10 +506,26 @@
     "BLK-AUD-TASK-17-002-02-03: material independent engine/oracle evidence; AUDIT closure required.",
     "Physical bay/rail polarity, actual power and durability, accepted fresh RPM mapping, UNMAP descriptor coherence, cache state and peer isolation remain unresolved; G2 partial/G3–G6 open.",
     "BLK-AUD-TASK-17-001-03-01: F03 descriptor/capacity coherence; formal AUDIT closure required.",
-    "W06 physical board mapping and isolated measurement not authorized/established; actual DIAG050 read-only evidence reconciled but not rail or nonvolatile proof."
+    "W06 physical board mapping and isolated measurement not authorized/established; actual DIAG050 read-only evidence reconciled but not rail or nonvolatile proof.",
+    "NEW scoped technical qualification gap (not new formal AUDIT blocker): 019 return SFR0x82/0x83/0xD0/0xE0 non-equivalence in 32 source-produced runtime-enabled cases; caller liveness unknown, physical consequences unproven."
   ],
-  "next_action": "Prioritize exact EMU source-produced DADF callback and upstream status path applicability to historical standalone image; consume original native/GHIDRA/DIAG entry evidence and preserve explicit/protective paths. Do not expand host utility or rerun unchanged 015–017 matrices. Natural producer/IRQ/host admission and physical recovery still unproven; no modified output or admission.",
+  "next_action": "Prioritize original exact CODE/stack consumer-liveness proof of DPL/DPH/PSW P/ACC after 6B43 -> 7CDD and any caller-dependent behavior; coordinate with GHIDRA/W01/EMU without duplicate 015–019 matrices. If live, design minimally sufficient candidate register-preserving remedy under new separately reviewed manifest, W08 provenance and AUDIT scope; do not modify/promote historical EQ candidate. Also find natural producer of XDATA000F status and 7702/7CCF admission. EQ1/EQ2 restore and G0/G3 remain physical gating, not offline blocker.",
   "details": [
+    {
+      "path": "research/recovery/classic/qualify_standalone_source_chain.py",
+      "commit": "69c65f408fbc4fbb68993ac211d87e8fb35f5430",
+      "blob": "d0ed2f290111af5f7adc5217e1db283cd919d5fc"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-SOURCE-CHAIN-ABI15-RESULT.json",
+      "commit": "cdf1a85d9a035058b1ab0e375de6db45a3c29cfd",
+      "blob": "6168e502399abcce18b8acc7700fbe1ddf4e7f5c"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-SOURCE-CHAIN-ABI15-HANDOFF.md",
+      "commit": "04dac3fdcbb6c10d5782c201f3563d456efb3e5d",
+      "blob": "a4152331546d74cb7b7f484429033a5eea76d099"
+    },
     {
       "path": "research/recovery/classic/review_standalone_observations.py",
       "commit": "ff654b253ad6c84f836f5b01c9eb189bb810aca4",
