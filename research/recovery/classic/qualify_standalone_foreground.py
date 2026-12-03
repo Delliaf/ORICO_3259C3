@@ -25,7 +25,7 @@ ROOT_PINS = {
     "emulator/core/cpu.h":"87929a58e9bbd87c2827284aa2f7998097512e91",
     "classic/no-auto-standby.json":"386350aab17bc977dacf5e2abd23368581cda1ca",
 }
-TEST_SOURCE_BLOB = "7b7c1616fc6f402cca23194181e1b852b878cc81"
+TEST_SOURCE_BLOB = "376ebe68806f18b82f2408458098ec2b9dd6bda6"
 
 def sha(blob):
     return hashlib.sha256(blob).hexdigest()
