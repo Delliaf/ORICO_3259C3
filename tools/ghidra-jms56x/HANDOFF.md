@@ -186,3 +186,6 @@ ClassifiedDecompile.java and classified_decompiler.py: actual complete synthetic
 
 ## Actual original classified Ghidra export (owner-authorized)
 All3 logical views exact original classification and roots vs archive; actual Ghidra12.2/JDK25 1190/1190 C completed,54544 P-code starts,621846 ops, exact CFG,0 failed/diagnostics. See ORIGINAL_CLASSIFIED_DECOMPILE.md and original-decompile-results.json. Private originals/output remain in role scratch, no binary Git upload. Ordinary structural candidates only, no full C semantic equivalence, 32 refused entries and special/ROM/physical unknowns. Next private project/semantic qualification.
+
+## Actual persistent original projects and C quality
+All3 Ghidra original projects built and separately reopened/check PASS:54544 instructions,867 nonoverlapping primary bodies,323 shared entry labels,1190 entries retained. W2 actual positive23 annotation import and idempotent23 unchanged PASS. C quality audit1190:40 regions with warnings,71 call-to-branch PIC warnings all actual internal calls;33 regions/106 internal-call memberships incl35 without PIC warning,709 undefined type regions. Raw CFG/P-code retained, no speculative override. See PERSISTENT_CLASSIFIED_PROJECTS.md. Original projects private, no firmware/release. Next context-sensitive call/inline ABI and independent native cross-check.
