@@ -175,3 +175,7 @@ See REPORT_DIAG7H.md and trial022/ source delta. Restored exact 021 archive; 59/
 ## DIAG.7i — foreground experimental USB reads 0.3.0
 
 REPORT_DIAG7I.md and trial030/ source delta. Five new fixed DF/FD one-byte MMIO candidates 7054/7E10/7E08/7E27/5008, nine original read PCs checked in both W2 banks on both previous physical backups. Separate MMIO consent after successful 39-query prelude, 46 queries with consent, strict stop/no retries, before/after identity. 67/67 local tests and 1280 decoder values, selftest PASS. No physical side-effect characterization, no Windows or 030 device test yet; user-local archive hash recorded. No production drives, arbitrary reads or firmware changes. Next inspect owner report and pass exact observations to emulator/W01/W05, not reset defaults. No direct IRAM/SFR/ROM or USB UART logs established.
+
+## DIAG.7j — 0.3.0 physical result and auto LUN
+
+REPORT_DIAG7J.md; trial031/. 46/46 GOOD, 7054=FB and four other new MMIO bytes zero; 768 bytes/pass, two identical passes; all address2:0:0:0, manual B uncertain. 0.3.1 auto logical address, 70/70 local tests, selftest PASS, five mutated report copies rejected. Actual Windows031 NOT RUN. No new operations, hardware repetition unnecessary. ADR-0003 role scope and LEAD adopted; preserve W01 branch changes, legacy #1. See compact resume and result record at next metadata checkpoint.

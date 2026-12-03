@@ -1,0 +1,55 @@
+--- a/orico_usb_trial.py
++++ b/orico_usb_trial.py
+@@ -2 +2 @@
+-"""ORICO JMS561U USB bench trial 0.3.0. Windows 11; standard library only.
++"""ORICO JMS561U USB bench trial 0.3.1. Windows 11; standard library only.
+@@ -18 +18 @@
+-VERSION = '0.3.0'
++VERSION = '0.3.1'
+@@ -24,0 +25 @@
++import logical_address as logical
+@@ -310 +311 @@
+-    def scsi(self,instance,usb_id,operation,target):
++    def scsi(self,instance,usb_id,operation,target,expected_scsi_address=None):
+@@ -322,0 +324 @@
++            logical.require_match(dict(port=port,path=path_id,target=target_id,lun=lun),expected_scsi_address)
+@@ -359 +361 @@
+-    if op=='scsi':return w.scsi(req['instance'],req['usb_id'],req['operation'],req['target'])
++    if op=='scsi':return w.scsi(req['instance'],req['usb_id'],req['operation'],req['target'],req.get('expected_scsi_address'))
+@@ -418 +420 @@
+-def run_trial(path, connected=True, enable_monitor=False, enable_extended=False, port_compare=False, foreground_test=False):
++def run_trial(path, connected=True, enable_monitor=False, enable_extended=False, port_compare=False, foreground_test=False, auto_logical=False):
+@@ -425,0 +428,3 @@
++    if auto_logical:
++        if not port_compare or not connected: raise ValueError('automatic LUN requires connected single-spare bay mode')
++        r['bay_owner_label']=None
+@@ -478 +483 @@
+-            if port_compare:
++            if port_compare and not auto_logical:
+@@ -542 +547,14 @@
+-            def scsi(name):return step(f'lun{i}_{name}',{'op':'scsi','instance':instance,'usb_id':usb_id,'operation':name,'target':target},25)
++            def scsi(name):
++                req={'op':'scsi','instance':instance,'usb_id':usb_id,'operation':name,'target':target}
++                prior=r.get('logical_device',{}).get('scsi_address')
++                if auto_logical and prior is not None:req['expected_scsi_address']=prior
++                res=step(f'lun{i}_{name}',req,25)
++                if auto_logical and res.get('ok'):
++                    try:a=logical.require_match(res['data'].get('scsi_address'),prior)
++                    except ValueError:
++                        r['steps'][-1]['status']='error';r['steps'][-1]['address_contract_failed']=True;save()
++                        return {'ok':False,'fatal':True,'error':'logical_address_contract_failed'}
++                    if prior is None:
++                        r['logical_device']=logical.summary(a);save()
++                        print(f'    Detected logical LUN {a["lun"]}; physical bay unknown',flush=True)
++                return res
+@@ -670 +688 @@
+-    path=Path.cwd()/('ORICO_USB_REPORT_'+dt.datetime.now().strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:6]+'.json');run_trial(path,port_compare=True,foreground_test=True)
++    path=Path.cwd()/('ORICO_USB_REPORT_'+dt.datetime.now().strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:6]+'.json');run_trial(path,port_compare=True,foreground_test=True,auto_logical=True)
+--- a/port_compare.py
++++ b/port_compare.py
+@@ -37,0 +38 @@
++        'logical_device': report.get('logical_device'),
+@@ -60 +61,2 @@
+-            output(f'    Bay {report["bay_owner_label"]}, pass {i+1}/2: {r["address"]}', flush=True)
++            label = f'LUN {report["logical_device"]["logical_lun"]}' if report.get("logical_device") else f'Bay {report["bay_owner_label"]}'
++            output(f'    {label}, pass {i+1}/2: {r["address"]}', flush=True)

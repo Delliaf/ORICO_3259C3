@@ -278,6 +278,44 @@
         "REPORT_DIAG7F.md"
       ],
       "live_authorized": false
+    },
+    {
+      "id": "foreground_mmio",
+      "purpose": "Scoped foreground register observations",
+      "address_space": "MMIO logical addresses",
+      "original_handler": "DIAG7i original read sites",
+      "request_response": "Fixed one-byte samples",
+      "physical_status": "0.3.0 isolated session 46/46 GOOD; 7054=FB, 7E10/7E08/7E27/5008=00",
+      "limitations": "Single non-atomic sample, side effects and hardware semantics unknown; not reset defaults",
+      "consumers": [
+        "W01",
+        "EMU",
+        "GHIDRA",
+        "CLASSIC",
+        "W08"
+      ],
+      "evidence": [
+        "REPORT_DIAG7J.md"
+      ],
+      "live_authorized": false
+    },
+    {
+      "id": "logical_lun",
+      "purpose": "Report host logical address",
+      "address_space": "Windows SCSI address",
+      "original_handler": "Existing host IOCTL_SCSI_GET_ADDRESS",
+      "request_response": "Automatic logical address; mismatch stop; no physical inference",
+      "physical_status": "0.3.0 all SCSI 2:0:0:0; 0.3.1 mocked only",
+      "limitations": "No physical bay, disk identity or immutable context generation proof",
+      "consumers": [
+        "W01",
+        "EMU",
+        "CLASSIC"
+      ],
+      "evidence": [
+        "REPORT_DIAG7J.md"
+      ],
+      "live_authorized": false
     }
   ],
   "unresolved_priority": [
