@@ -11,8 +11,8 @@
     8,
     17
   ],
-  "verified_checkpoint": "2519ab146ce5d5df81d45d99699a970fafbad490",
-  "observed_head": "2519ab146ce5d5df81d45d99699a970fafbad490",
+  "verified_checkpoint": "ce93e21f8889449c6480f25f43e999a340ebf684",
+  "observed_head": "ce93e21f8889449c6480f25f43e999a340ebf684",
   "owned_paths": [
     "research/recovery/classic/"
   ],
@@ -73,19 +73,29 @@
       "blob": "87a39a91ec1b94c2727b8e35d051427306e352ab"
     },
     {
+      "path": "hardware/BOARD-20261203.md",
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "blob": "4dcf6cd7cd4fab251d975701991b0a0544618225"
+    },
+    {
       "path": "research/boot/phase22/resume.json",
-      "commit": "fa24901d780eb66b23b65b3dc784c7716335c995",
-      "blob": "6b359be44c6f4688c82bf4e4a3f91481ad5d8611"
+      "commit": "46e8b21b9895b5c5c67a77c140766b51306d1765",
+      "blob": "74835fefa2ca712fd0d1b01a48e8cfc6694105ab"
     },
     {
       "path": "research/boot/diag/resume.json",
-      "commit": "fa24901d780eb66b23b65b3dc784c7716335c995",
-      "blob": "b08bff3ad14f685c0c04a17f4cb7a76e3ec80f7e"
+      "commit": "46e8b21b9895b5c5c67a77c140766b51306d1765",
+      "blob": "2f795a97330cac75e8603552ad3e2ee585e12026"
+    },
+    {
+      "path": "research/boot/diag/REPORT_DIAG7P.md",
+      "commit": "46e8b21b9895b5c5c67a77c140766b51306d1765",
+      "blob": "52a35bf73846473644faa80a148e091869845709"
     },
     {
       "path": "emulator/resume.json",
-      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
-      "blob": "a9cc83252dd941e35805e94096fe24b67c3ca080"
+      "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+      "blob": "fdd692782d176468e32eaf3836381957b080f072"
     },
     {
       "path": "tools/ghidra-jms56x/resume.json",
@@ -94,13 +104,8 @@
     },
     {
       "path": "release/handoffs/resume.json",
-      "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
-      "blob": "895cca4aadd944dfd1c4c1ba39b57bac2d24bc43"
-    },
-    {
-      "path": "hardware/BOARD-20261203.md",
-      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
-      "blob": "4dcf6cd7cd4fab251d975701991b0a0544618225"
+      "commit": "8efdf5feae57eec82fd4cbaedd70163259e40cd7",
+      "blob": "5426853f47d1c10ab1689b5dfa69a289b4217804"
     }
   ],
   "local_inputs": [
@@ -108,19 +113,19 @@
       "label": "Owner-local original backup ZIP",
       "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
       "availability": "verified_local",
-      "scope": "Rehashed owner-local archive/raw baseline; no private transfer."
+      "scope": "Rehashed local private archive/raw baseline; no private transfer."
     },
     {
       "label": "Two matching raw original SPI images",
       "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
       "availability": "verified_local",
-      "scope": "Rehashed owner-local archive/raw baseline; no private transfer."
+      "scope": "Rehashed local private archive/raw baseline; no private transfer."
     },
     {
       "label": "Phase16 unified research archive",
       "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
       "availability": "verified_local",
-      "scope": "Rehashed owner-local archive/raw baseline; no private transfer."
+      "scope": "Rehashed local private archive/raw baseline; no private transfer."
     },
     {
       "label": "Archived W2 generated C lift",
@@ -136,18 +141,18 @@
     }
   ],
   "goal": "Smallest safe original-based NAS Edition Classic for owner JMS561U/project0565/105.1.0.7. Data integrity first. Preserve explicit STOP/FLUSH/parking/protection; truthful errors, correct identity, independent recovery, Always On and coherent cache/UNMAP. W08 packs; AUDIT reviews; OWNER release.",
-  "understanding": "Original R1/R2 and E1/E2 remain research candidates. Volatile standby projection works in bounded fixtures; saved RAM shadow update and reload now separately verified. Reload can report disabled while internal enable is set. Shared flag affects explicit conditional power requests, so no blanket clear or rail-control suppression. Electrical Always On distinct from spindle standby/head unload. F05/F03 and W08 export hold remain.",
-  "current_state": "Three new original-only local Always On suites,5504 sessions/1610496 steps per pass, exact repeats, three wrong oracles rejected. No new firmware image, manifests, hardware or blocker closure.",
+  "understanding": "Original R1/R2 and E1/E2 remain research candidates. Volatile standby projection works in bounded fixtures; original reload produces disabled-report/runtime-enabled mismatch, and linked original reconnect rearms timer. Shared flag affects explicit conditional power requests, so no blanket clear or rail-control suppression. Electrical Always On distinct from spindle standby/head unload. Actual DIAG050 read-only report now available. F03/F05 and W08 export hold remain.",
+  "current_state": "Two new original-only local Always On suites,2816 sessions/533504 steps per pass, exact repeats, two wrong oracles rejected. DIAG050 completed and reconciled. No firmware image, manifests, hardware or blocker closure.",
   "active_tasks": [
     "Legacy issue #5/PR11 CLASSIC; owner prioritizes Always On; existing F05 ownership and other Classic safety dependencies retained. No new TASK ID."
   ],
   "completed": [
-    "Historical EXP02/R1/R2 timer and parking matrices preserved; volatile original roundtrip 75f7fdf.",
-    "Reload/readback/rearm1792, saved RAM shadow640 and explicit command scope3072; source/results/report verified."
+    "Historical EXP02/R1/R2 timer and parking matrices; volatile original roundtrip 75f7fdf; reload/shadow/explicit command scope6d6e192.",
+    "Reconnect 1024 and linked reload/page/reconnect/idle-prefix1792; four source/results and report verified."
   ],
   "unfinished": [
-    "Actual boot-to-loop, reset/reconnect and real command/IRQ ownership; independent original/candidate compatibility, CODE/ABI placement and W08 qualification.",
-    "Physical per-bay rails, polarity and protection, nonvolatile commit, safe actual rollback/parking/flush. DIAG050 real read-only report pending.",
+    "Actual cold boot and autonomous reset/reconnect event admission; independent original/candidate compatibility, CODE/ABI placement and W08 qualification.",
+    "Physical per-bay rails, polarity and protection, nonvolatile commit, safe actual rollback/parking/flush. Actual DIAG050 read-only report is now available but not physical rail or persistence proof.",
     "F05 owner/generation and error retention; F03 coherency; RPM, cache, FUA, peer recovery."
   ],
   "discarded_hypotheses": [
@@ -157,10 +162,10 @@
     "Synthetic counter mismatch/underflow and local GOOD staging do not establish actual physical conflict or cause of incident."
   ],
   "limitations": [
-    "Three bounded explicit-entry original C-lift experiments, not autonomous host dispatch, full boot/reset or actual device operation.",
-    "Synthetic link/selected state and UART readiness; not physical signal semantics, real IRQ/DMA, SATA completion, durability or bay identity.",
-    "No actual nonvolatile storage commit, cold reboot, electrical rail measurement, independent native/Ghidra replay, target or modified image qualification.",
-    "All four F03/F05 formal audit blockers and W08 modified export hold retained; no new candidate or hardware operation."
+    "Explicit original continuation and link fixtures, not autonomous event admission or cold boot.",
+    "Original-derived archived C lift and selected state assertions, not independent engine or physical proof.",
+    "Actual DIAG050 now complete; logical LUN0, current/saved enable1 timer6000, default18000. No physical bay/rail or running-code attestation, no actual NVRAM commit or setting change.",
+    "No target/modified image or hardware qualification. Four formal F03/F05 audit blockers and W08 modified export hold retained."
   ],
   "open_questions": [
     "Real host tag and queue-generation producers, actual IRQ admission, counter semantics and index stability; actual response delivery and durable media behavior.",
@@ -169,17 +174,17 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "CLASSIC-POWER-RELOAD-LOCAL-01",
+      "id": "CLASSIC-POWER-RECONNECT-LOCAL-01",
       "source": [
         {
-          "commit": "2519ab146ce5d5df81d45d99699a970fafbad490",
-          "path": "research/recovery/classic/test_power_reload_phase16.py",
-          "blob": "7b01d1daeb082736bd83bcc948f195458bd530ec"
+          "commit": "ce93e21f8889449c6480f25f43e999a340ebf684",
+          "path": "research/recovery/classic/test_power_reconnect_local.py",
+          "blob": "2000d8c8ac67ded9d5441a0d14a79a36fbdf3b2b"
         },
         {
-          "commit": "2519ab146ce5d5df81d45d99699a970fafbad490",
-          "path": "research/recovery/classic/POWER-RELOAD-PHASE16-RESULT.json",
-          "blob": "81ae52cf2d12ab57c1163e0bfd6a121844d9b2f3"
+          "commit": "ce93e21f8889449c6480f25f43e999a340ebf684",
+          "path": "research/recovery/classic/POWER-RECONNECT-LOCAL-RESULT.json",
+          "blob": "875e87af6dabb589e0d943426ae9609dd6d9d3b1"
         }
       ],
       "inputs": [
@@ -187,19 +192,19 @@
           "label": "Owner-local original backup ZIP",
           "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
           "availability": "verified_local",
-          "scope": "Rehashed owner-local archive/raw baseline; no private transfer."
+          "scope": "Rehashed local private archive/raw baseline; no private transfer."
         },
         {
           "label": "Two matching raw original SPI images",
           "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
           "availability": "verified_local",
-          "scope": "Rehashed owner-local archive/raw baseline; no private transfer."
+          "scope": "Rehashed local private archive/raw baseline; no private transfer."
         },
         {
           "label": "Phase16 unified research archive",
           "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
           "availability": "verified_local",
-          "scope": "Rehashed owner-local archive/raw baseline; no private transfer."
+          "scope": "Rehashed local private archive/raw baseline; no private transfer."
         },
         {
           "label": "Archived W2 generated C lift",
@@ -208,40 +213,39 @@
           "scope": "Archived W2 lift SHA256 checked and rebuilt for each run."
         }
       ],
-      "command": "python3 research/recovery/classic/test_power_reload_phase16.py PRIVATE/binaries_only.zip PRIVATE/phase16 (twice); --wrong-reload-oracle expects exit1",
+      "command": "python3 research/recovery/classic/test_power_reconnect_local.py PRIVATE/binaries_only.zip PRIVATE/phase16 (twice); --wrong-oracle expects exit1",
       "tool_versions": {
         "Python": "3.13.5",
         "GCC": "14.2.0",
-        "flags": "-std=c11 -O0 -Wall -Wextra -Werror -fPIC -shared",
-        "archived_cpu_wrapper_sha256": "728d10983f925b9c2837cb33913d16796aedf42ff96604da47a4b0c1bbddad8d"
+        "flags": "-std=c11 -O0 -Wall -Wextra -Werror -fPIC -shared"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Match original behavior assertions, including unchanged selected fields and classified outcomes; repeat exact and reject wrong oracle.",
-      "actual": "1792 sessions,426496 steps,57344 reads/48384 writes;896 reported disabled but runtime enabled,448 after explicit rearm reach idle-body boundary. Exact repeated report; wrong oracle exit1.",
-      "result_sha256": "d41547c3713dcb80a7580ce22a6250a9821f834aaffd02e502e87dbb6682d398",
+      "expected": "Match original reconnect/current policy and preserve selected fields; repeated output exact; reject wrong oracle.",
+      "actual": "1024 sessions,32640 steps,1280 reads/896 writes,1536 serial events;512 alternate,512 reconnect,256 rearmed/256 disabled-preserved,128 seeded report-disabled rearmed. Exact repeated report; wrong oracle exit1.",
+      "result_sha256": "3e23e17e5ea7793d7f31ac9d1fa57576bc7a311deed648345ff38249ef125bc4",
       "limitations": [
-        "Explicit saved/current reload, page and rearm entries, synthetic link observation, no full boot.",
+        "Explicit initial entry and independently seeded report/runtime flags; not real USB event.",
         "Same archived original-derived engine, not independent review or physical proof."
       ],
-      "oracle": "Explicit independent expected-state assertions authored for the bounded fixture, shared original lineage.",
+      "oracle": "Explicit expected-state assertions.",
       "engine": "Owner-local rebuilt archived W2 C lift, GCC host execution.",
       "negative_controls": [
-        "--wrong-reload-oracle rejected; intentionally wrong expectation, not modified firmware."
+        "--wrong-oracle rejected; intentionally wrong expectation, not modified firmware."
       ]
     },
     {
-      "id": "CLASSIC-POWER-SHADOW-LOCAL-01",
+      "id": "CLASSIC-POWER-RELOAD-RECONNECT-LOCAL-01",
       "source": [
         {
-          "commit": "2519ab146ce5d5df81d45d99699a970fafbad490",
-          "path": "research/recovery/classic/test_power_saved_shadow_phase16.py",
-          "blob": "7c820c52f0201135217aa5f4201ecb3f896ebdd5"
+          "commit": "ce93e21f8889449c6480f25f43e999a340ebf684",
+          "path": "research/recovery/classic/test_power_reload_reconnect_local.py",
+          "blob": "8cf173a2029fab72a148b799b75d69c5f13af4bf"
         },
         {
-          "commit": "2519ab146ce5d5df81d45d99699a970fafbad490",
-          "path": "research/recovery/classic/POWER-SAVED-SHADOW-PHASE16-RESULT.json",
-          "blob": "c87443dfb1f9ad871dfa9787bd8c2f21366ad494"
+          "commit": "ce93e21f8889449c6480f25f43e999a340ebf684",
+          "path": "research/recovery/classic/POWER-RELOAD-RECONNECT-LOCAL-RESULT.json",
+          "blob": "2b440aa71d5fdecc017f794cad84d03dddbdcc9a"
         }
       ],
       "inputs": [
@@ -249,19 +253,19 @@
           "label": "Owner-local original backup ZIP",
           "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
           "availability": "verified_local",
-          "scope": "Rehashed owner-local archive/raw baseline; no private transfer."
+          "scope": "Rehashed local private archive/raw baseline; no private transfer."
         },
         {
           "label": "Two matching raw original SPI images",
           "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
           "availability": "verified_local",
-          "scope": "Rehashed owner-local archive/raw baseline; no private transfer."
+          "scope": "Rehashed local private archive/raw baseline; no private transfer."
         },
         {
           "label": "Phase16 unified research archive",
           "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
           "availability": "verified_local",
-          "scope": "Rehashed owner-local archive/raw baseline; no private transfer."
+          "scope": "Rehashed local private archive/raw baseline; no private transfer."
         },
         {
           "label": "Archived W2 generated C lift",
@@ -270,103 +274,40 @@
           "scope": "Archived W2 lift SHA256 checked and rebuilt for each run."
         }
       ],
-      "command": "python3 research/recovery/classic/test_power_saved_shadow_phase16.py PRIVATE/binaries_only.zip PRIVATE/phase16 (twice); --wrong-save-oracle expects exit1",
+      "command": "python3 research/recovery/classic/test_power_reload_reconnect_local.py PRIVATE/binaries_only.zip PRIVATE/phase16 (twice); --wrong-reconnect-oracle expects exit1",
       "tool_versions": {
         "Python": "3.13.5",
         "GCC": "14.2.0",
-        "flags": "-std=c11 -O0 -Wall -Wextra -Werror -fPIC -shared",
-        "archived_cpu_wrapper_sha256": "728d10983f925b9c2837cb33913d16796aedf42ff96604da47a4b0c1bbddad8d"
+        "flags": "-std=c11 -O0 -Wall -Wextra -Werror -fPIC -shared"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Match original behavior assertions, including unchanged selected fields and classified outcomes; repeat exact and reject wrong oracle.",
-      "actual": "640 sessions,856320 steps,120960 reads/91840 writes;320 temporary shadow retained,320 save-intent updated,640 current projection correct;320 reload mismatches. Exact repeated report; wrong oracle exit1.",
-      "result_sha256": "2e530efaf15789b4b0d48197f07bab3252994322a57749ec32c548c86268dba8",
+      "expected": "Match original reconnect/current policy and preserve selected fields; repeated output exact; reject wrong oracle.",
+      "actual": "1792 sessions,500864 steps,59136 reads/52864 writes,3584 serial events;896 original reload mismatch and reconnect rearm,448 disabled-report reach idle-body boundary. Exact repeated report; wrong oracle exit1.",
+      "result_sha256": "5c61a4047c1e993967dd240dd235a89f8ab25106080de03ea4e828a396e06853",
       "limitations": [
-        "Explicit parser/application/current/saved RAM shadow projection, not actual nonvolatile commit or physical reboot.",
+        "Same CPU explicit entry sequence and synthetic link observations; no physical boot, automatic admission or timer expiry.",
         "Same archived original-derived engine, not independent review or physical proof."
       ],
-      "oracle": "Explicit independent expected-state assertions authored for the bounded fixture, shared original lineage.",
+      "oracle": "Explicit expected-state assertions.",
       "engine": "Owner-local rebuilt archived W2 C lift, GCC host execution.",
       "negative_controls": [
-        "--wrong-save-oracle rejected; intentionally wrong expectation, not modified firmware."
+        "--wrong-reconnect-oracle rejected; intentionally wrong expectation, not modified firmware."
       ]
     },
     {
-      "id": "CLASSIC-POWER-COMMAND-LOCAL-01",
-      "source": [
-        {
-          "commit": "2519ab146ce5d5df81d45d99699a970fafbad490",
-          "path": "research/recovery/classic/test_power_command_scope_phase16.py",
-          "blob": "84eb22b0086edf8cd44b1e7b8162b65effdcc6b5"
-        },
-        {
-          "commit": "2519ab146ce5d5df81d45d99699a970fafbad490",
-          "path": "research/recovery/classic/POWER-COMMAND-SCOPE-PHASE16-RESULT.json",
-          "blob": "df8199119c65bdcfc55d92df77c83a3fd3446124"
-        }
-      ],
-      "inputs": [
-        {
-          "label": "Owner-local original backup ZIP",
-          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
-          "availability": "verified_local",
-          "scope": "Rehashed owner-local archive/raw baseline; no private transfer."
-        },
-        {
-          "label": "Two matching raw original SPI images",
-          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
-          "availability": "verified_local",
-          "scope": "Rehashed owner-local archive/raw baseline; no private transfer."
-        },
-        {
-          "label": "Phase16 unified research archive",
-          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
-          "availability": "verified_local",
-          "scope": "Rehashed owner-local archive/raw baseline; no private transfer."
-        },
-        {
-          "label": "Archived W2 generated C lift",
-          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
-          "availability": "verified_local",
-          "scope": "Archived W2 lift SHA256 checked and rebuilt for each run."
-        }
-      ],
-      "command": "python3 research/recovery/classic/test_power_command_scope_phase16.py PRIVATE/binaries_only.zip PRIVATE/phase16 (twice); --wrong-rejection-oracle expects exit1",
-      "tool_versions": {
-        "Python": "3.13.5",
-        "GCC": "14.2.0",
-        "flags": "-std=c11 -O0 -Wall -Wextra -Werror -fPIC -shared",
-        "archived_cpu_wrapper_sha256": "728d10983f925b9c2837cb33913d16796aedf42ff96604da47a4b0c1bbddad8d"
-      },
-      "outcome": "pass",
-      "exit_code": 0,
-      "expected": "Match original behavior assertions, including unchanged selected fields and classified outcomes; repeat exact and reject wrong oracle.",
-      "actual": "3072 sessions,327680 steps,25664 reads/6272 writes,11136 UART bytes;256 basic stop and256 explicit-condition schedules,128 conditional schedules and896 rejects including128 ready-disabled. Exact repeated report; wrong oracle exit1.",
-      "result_sha256": "e54bd913fa290c233e7cfbd7bdd4ca9aaea367ce7c0f46afc996ace23214f626",
-      "limitations": [
-        "Seeded command/parser state and explicit synthetic UART readiness, software scheduling boundary only.",
-        "Same archived original-derived engine, not independent review or physical proof."
-      ],
-      "oracle": "Explicit independent expected-state assertions authored for the bounded fixture, shared original lineage.",
-      "engine": "Owner-local rebuilt archived W2 C lift, GCC host execution.",
-      "negative_controls": [
-        "--wrong-rejection-oracle rejected; intentionally wrong expectation, not modified firmware."
-      ]
-    },
-    {
-      "id": "CLASSIC-ALWAYS-ON-PHYSICAL-AND-NATIVE",
+      "id": "CLASSIC-ALWAYS-ON-BOOT-AND-PHYSICAL",
       "source": [],
       "inputs": [],
-      "command": "Independent original/candidate boot-to-event replay, NVRAM persistence and isolated physical rail/parking qualification not invoked.",
+      "command": "Independent original/candidate cold-boot/event replay, nonvolatile commit and authorized isolated electrical qualification not invoked.",
       "tool_versions": {},
       "outcome": "not_run",
       "exit_code": null,
-      "expected": "Confirmed physical rail/standby distinction and complete policy lifetime, preserve explicit STOP/FLUSH/protection.",
-      "actual": "No original-independent native replay or authorized electrical/device experiment.",
+      "expected": "Independent complete policy lifetime, physical rail behavior and preserved explicit STOP/FLUSH/protection.",
+      "actual": "No independent native original replay or authorized electrical/device experiment.",
       "result_sha256": null,
       "limitations": [
-        "Board wiring/polarity and actual bay mapping unresolved; W06 isolated evidence and specific owner consent required."
+        "Actual host DIAG050 is read-only and cannot establish physical rail, persistent setting or running-code identity."
       ],
       "oracle": "Independent engine and separately authorized isolated physical evidence.",
       "engine": "Not exercised",
@@ -379,54 +320,49 @@
     "BLK-AUD-TASK-17-002-02-03: material independent engine/oracle evidence; AUDIT closure required.",
     "Physical bay/rail polarity, actual power and durability, accepted fresh RPM mapping, UNMAP descriptor coherence, cache state and peer isolation remain unresolved; G2 partial/G3–G6 open.",
     "BLK-AUD-TASK-17-001-03-01: F03 descriptor/capacity coherence; formal AUDIT closure required.",
-    "Actual DIAG050 read-only report absent; W06 physical board mapping and isolated measurement not authorized/established."
+    "W06 physical board mapping and isolated measurement not authorized/established; actual DIAG050 read-only evidence reconciled but not rail or nonvolatile proof."
   ],
-  "next_action": "Retain Always On focus: confirm actual reload/reconnect lifecycle and independent original/candidate compatibility; coordinate W06/DIAG/LEAD physical rail/standby evidence and safe isolated test review. Do not equate reported bit, physical bay or runtime enable; no global suppression, new live operation or modified export. Keep remaining Classic safety blockers open.",
+  "next_action": "Retain Always On focus: independent original boot/reconnect policy compatibility, preserve explicit STOP/FLUSH and protections, coordinate W06 physical rail evidence with DIAG/LEAD. Do not equate reported bit, physical bay or runtime enable; no global suppression, new live operation or modified export. Keep remaining Classic safety blockers open.",
   "details": [
     {
-      "commit": "2519ab146ce5d5df81d45d99699a970fafbad490",
-      "path": "research/recovery/classic/test_power_reload_phase16.py",
-      "blob": "7b01d1daeb082736bd83bcc948f195458bd530ec"
+      "commit": "ce93e21f8889449c6480f25f43e999a340ebf684",
+      "path": "research/recovery/classic/test_power_reconnect_local.py",
+      "blob": "2000d8c8ac67ded9d5441a0d14a79a36fbdf3b2b"
     },
     {
-      "commit": "2519ab146ce5d5df81d45d99699a970fafbad490",
-      "path": "research/recovery/classic/POWER-RELOAD-PHASE16-RESULT.json",
-      "blob": "81ae52cf2d12ab57c1163e0bfd6a121844d9b2f3"
+      "commit": "ce93e21f8889449c6480f25f43e999a340ebf684",
+      "path": "research/recovery/classic/POWER-RECONNECT-LOCAL-RESULT.json",
+      "blob": "875e87af6dabb589e0d943426ae9609dd6d9d3b1"
     },
     {
-      "commit": "2519ab146ce5d5df81d45d99699a970fafbad490",
-      "path": "research/recovery/classic/test_power_saved_shadow_phase16.py",
-      "blob": "7c820c52f0201135217aa5f4201ecb3f896ebdd5"
+      "commit": "ce93e21f8889449c6480f25f43e999a340ebf684",
+      "path": "research/recovery/classic/test_power_reload_reconnect_local.py",
+      "blob": "8cf173a2029fab72a148b799b75d69c5f13af4bf"
     },
     {
-      "commit": "2519ab146ce5d5df81d45d99699a970fafbad490",
-      "path": "research/recovery/classic/POWER-SAVED-SHADOW-PHASE16-RESULT.json",
-      "blob": "c87443dfb1f9ad871dfa9787bd8c2f21366ad494"
+      "commit": "ce93e21f8889449c6480f25f43e999a340ebf684",
+      "path": "research/recovery/classic/POWER-RELOAD-RECONNECT-LOCAL-RESULT.json",
+      "blob": "2b440aa71d5fdecc017f794cad84d03dddbdcc9a"
     },
     {
-      "commit": "2519ab146ce5d5df81d45d99699a970fafbad490",
-      "path": "research/recovery/classic/test_power_command_scope_phase16.py",
-      "blob": "84eb22b0086edf8cd44b1e7b8162b65effdcc6b5"
+      "commit": "ce93e21f8889449c6480f25f43e999a340ebf684",
+      "path": "research/recovery/classic/ALWAYS-ON-RECONNECT-HANDOFF.md",
+      "blob": "4abfe77dde8ca825d782e687c20caabad988a8c8"
     },
     {
-      "commit": "2519ab146ce5d5df81d45d99699a970fafbad490",
-      "path": "research/recovery/classic/POWER-COMMAND-SCOPE-PHASE16-RESULT.json",
-      "blob": "df8199119c65bdcfc55d92df77c83a3fd3446124"
+      "commit": "ce93e21f8889449c6480f25f43e999a340ebf684",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "7ca1eb2fe696e67770b883bc1a594a8a3a6b2705"
+    },
+    {
+      "commit": "ce93e21f8889449c6480f25f43e999a340ebf684",
+      "path": "research/recovery/classic/CLASSIC-READINESS.md",
+      "blob": "37c0c98e39cb9af8f056456de5730f3f14e0693c"
     },
     {
       "commit": "2519ab146ce5d5df81d45d99699a970fafbad490",
       "path": "research/recovery/classic/ALWAYS-ON-RELOAD-HANDOFF.md",
       "blob": "bb962b302b12bef41fd81e665f6dded6d35ec3ca"
-    },
-    {
-      "commit": "2519ab146ce5d5df81d45d99699a970fafbad490",
-      "path": "research/recovery/classic/HANDOFF.md",
-      "blob": "7d2a06c3396919cc0f664e776a3230ab19536043"
-    },
-    {
-      "commit": "2519ab146ce5d5df81d45d99699a970fafbad490",
-      "path": "research/recovery/classic/CLASSIC-READINESS.md",
-      "blob": "815fc9e5033dedc06eb4cece66d1371db9c7279f"
     },
     {
       "commit": "97599167341939c4258453e9534853235894245a",
