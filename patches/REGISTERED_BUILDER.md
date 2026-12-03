@@ -1,4 +1,4 @@
-# Registered NAS Edition builder — W08.37
+# Registered NAS Edition builder — W08.39
 
 **Research only. Do not flash.** A successful build establishes exact file identity and structural validity, not hardware safety. Native remains blocked until complete target code, ROM, placement and ABI are known. This is a new front end to the existing tools, not a second packer.
 
@@ -146,3 +146,12 @@ python3 -B patches/batch_source_kit.py export NEW_KIT.tar.xz --manifest-dir NEW_
 python3 -B patches/batch_source_kit.py verify NEW_KIT.tar.xz --manifest-dir NEW_MANIFEST_DIRECTORY
 ```
 Verify against trusted source checkout and exact manifests, not a self-reported archive pin file alone. Actual same-host kit 49476 bytes, SHA256 eea2aa5a0d75b5fb150cd94ba3656a2e0258f90b56422da290075d78dbaa423a; 31 source/manifest/evidence files plus SOURCE_PINS.json. Two byte-identical exports, six negative controls, actual isolated directory without Git ran batch-preflight and profiles with same report. Only batch runtime/preflight and needed source pins; not complete checkout or full historical qualification/toolchain kit. For owner-local use transfer source-only kit by authorized route, validate exact archive hash and extract only known regular paths. In extracted directory use manifests/ for batch commands. Full toolchain/cache restoration still requires W08.34 dependency ZIP and full checkout; neither archive contains owner original. Both source kit files retained in W08 scratch, no archive uploaded to Git. Cross-host transfer to current local container unavailable, Windows not tested, four formal blockers remain open.
+
+## W08.39 — verify stored historical EXP05 report consistency
+
+All three registered EXP05 historical wrappers have now actually executed against the exact original on the authorized persistent W08 lab: Joint in W08.38C; Classic and Hybrid independently in W08.39. Their reports retain G2 blocked and all release/export/physical gates. Historical qualification is not complete G2 or current formal blocker closure. For read-only validation of the saved reports against the exact W08.38 batch, use:
+
+```sh
+python3 -B patches/qualification_inventory.py BATCH.json --classic-exp05 CLASSIC_REPORT_DIR --hybrid-exp05 HYBRID_REPORT_DIR --joint-exp05 JOINT_REPORT_DIR
+```
+The checker validates report file hashes, exact profile and input identities, historical fields and gate scope, with no original or new execution. Stored consistency is not an execution attestation; a report producer could fabricate a coherent declaration. Actual three-profile readback and eight negative in-memory controls passed. See W08.39 handoff. No new firmware bytes, modified image export, hardware or release.
