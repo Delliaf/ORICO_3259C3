@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-GHIDRA-legacy20-008",
+  "revision": 1,
+  "task_id": "legacy-issue-20",
+  "role": "GHIDRA",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W07-ghidra-jms56x",
+  "checkpoint": "ab5938440a9a500949cce4e72b6360540f85beb1",
+  "source": [
+    {
+      "commit": "ab5938440a9a500949cce4e72b6360540f85beb1",
+      "path": "tools/ghidra-jms56x/verify_saved_exports.py",
+      "blob": "57c59414b932f18f11145f4ab3e7d7322b124db6"
+    },
+    {
+      "commit": "ab5938440a9a500949cce4e72b6360540f85beb1",
+      "path": "tools/ghidra-jms56x/test_verify_saved_exports.py",
+      "blob": "f8a6b7a0436858884e9644a129d2fbeff950bb50"
+    },
+    {
+      "commit": "ab5938440a9a500949cce4e72b6360540f85beb1",
+      "path": "tools/ghidra-jms56x/saved-export-integrity-results.json",
+      "blob": "ede2d9476aec3cefc71edbfe6ca371caac499d6f"
+    },
+    {
+      "commit": "ab5938440a9a500949cce4e72b6360540f85beb1",
+      "path": "tools/ghidra-jms56x/SAVED_EXPORT_INTEGRITY.md",
+      "blob": "7b0dc3cbf719f0be03651f7fc645f34470120334"
+    },
+    {
+      "commit": "ab5938440a9a500949cce4e72b6360540f85beb1",
+      "path": "tools/ghidra-jms56x/original-decompile-results.json",
+      "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "13fee2b05c47bc8dec8170227c1bbbe05022e780",
+      "path": "research/boot/phase22/HANDOFF.md",
+      "blob": "b43a25db90a5c59f67a955dc3e5291aab1a733ac"
+    },
+    {
+      "commit": "13fee2b05c47bc8dec8170227c1bbbe05022e780",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "57d0de1ace2f5ac7962629279f9d5ab815800212"
+    },
+    {
+      "commit": "0a47f898e03498d7b9441f8b1624534893aa1191",
+      "path": "emulator/HANDOFF.md",
+      "blob": "3b27d989a071dc791d90a79f94778559cde74e26"
+    },
+    {
+      "commit": "ec6b4e205eb795174db6a33f14a978bf7c7ed5ac",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "8f1e9a695901fa1209d34d083aadf608eab7b30c"
+    },
+    {
+      "commit": "0f932277720918f679b5350272527df2c258e520",
+      "path": "release/handoffs/resume.json",
+      "blob": "7f1ee4584f9acea44e867dd0ab2e031dc5538339"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "GHIDRA-SAVED-EXPORT-INTEGRITY",
+      "source": [
+        {
+          "commit": "ab5938440a9a500949cce4e72b6360540f85beb1",
+          "path": "tools/ghidra-jms56x/verify_saved_exports.py",
+          "blob": "57c59414b932f18f11145f4ab3e7d7322b124db6"
+        },
+        {
+          "commit": "ab5938440a9a500949cce4e72b6360540f85beb1",
+          "path": "tools/ghidra-jms56x/test_verify_saved_exports.py",
+          "blob": "f8a6b7a0436858884e9644a129d2fbeff950bb50"
+        },
+        {
+          "commit": "ab5938440a9a500949cce4e72b6360540f85beb1",
+          "path": "tools/ghidra-jms56x/saved-export-integrity-results.json",
+          "blob": "ede2d9476aec3cefc71edbfe6ca371caac499d6f"
+        },
+        {
+          "commit": "ab5938440a9a500949cce4e72b6360540f85beb1",
+          "path": "tools/ghidra-jms56x/SAVED_EXPORT_INTEGRITY.md",
+          "blob": "7b0dc3cbf719f0be03651f7fc645f34470120334"
+        },
+        {
+          "commit": "ab5938440a9a500949cce4e72b6360540f85beb1",
+          "path": "tools/ghidra-jms56x/original-decompile-results.json",
+          "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+        }
+      ],
+      "inputs": [],
+      "command": "python3 -B -m unittest -v test_verify_saved_exports; python3 -B verify_saved_exports.py PRIVATE_PLAN_ROOT; repeat with --compare saved-export-integrity-results.json",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Historical exact file pins, CODE identity and inventory agree; reject malformed synthetic artifacts.",
+      "actual": "11/11 synthetic tests; 18/18 historical file hashes; 3/3 CODE identities; 54544 P-code instruction starts; 1190 C files; 32 refused candidates; 3/3 new C inventory digests matched on second run.",
+      "result_sha256": "0ab2693609606b2035c770ff75ae0a7d6c282e878763576c291ee77f7507cf72",
+      "limitations": [
+        "Read-only saved artifacts, not original rerun or current Ghidra API qualification.",
+        "New C inventory digest baseline only; refusal keys not historically pinned. No semantic, physical or target proof."
+      ],
+      "oracle": "Historical published hashes and structural inventory, synthetic mutation tests",
+      "engine": "Python standard library",
+      "negative_controls": [
+        "Changed CODE, pinned artifact, refusal overlap/duplicate/wrong reason, missing/extra C, same-size C mutation, symlink, invalid repinned membership."
+      ]
+    }
+  ],
+  "limitations": [
+    "Historical export inventory only; new C digest baseline, not prior C hash equivalence.",
+    "No new original replay, semantic, target, physical or release qualification."
+  ],
+  "negative_results": [
+    "32 refused ordinary candidates unchanged; 13 conditional regions and six uncovered W1 callers not qualified."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "W01",
+    "EMU",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "ab5938440a9a500949cce4e72b6360540f85beb1",
+    "path": "tools/ghidra-jms56x/SAVED_EXPORT_INTEGRITY.md",
+    "blob": "7b0dc3cbf719f0be03651f7fc645f34470120334"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

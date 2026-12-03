@@ -201,3 +201,7 @@ Actual full classified scan4829 direct calls,599 explicit consumers,146 candidat
 
 ## Constant return storage contexts
 Actual Ghidra original 5 covered caller regions/10 C variants, W1 one ACC def-use already valid, W2 4 new PSW CALL outputs and4 direct CBRANCH dependencies; five other internal CALL memberships preserved. Eleven cross-engine complete sites, six W1 outside ordinary C, two W1 strict SFR excluded. No global ABI or firmware change. See CONSTANT_RETURN_CONTEXT.md. Next special-flow conditional C and uncovered W1 callers.
+
+## GHIDRA transfer — saved export integrity
+
+Source checkpoint ab5938440a9a500949cce4e72b6360540f85beb1. Persistent server checkout advanced from clean ancestor 89c5fb6 to latest branch. Existing private artifacts retained. New verifier and 11/11 synthetic tests; 18/18 historical hashes, 3/3 CODE identity, 54544 instruction rows, 1190 C files, 32 excluded candidates; 3/3 new C inventory comparisons matched. See SAVED_EXPORT_INTEGRITY.md and saved-export-integrity-results.json. Historical C tree algorithm not compared; no new semantic or physical claims. Prior unfinished conditional coverage and formal audit blockers retained. Git server push unauthorized; source published through GitHub connector and exact tree compared.
