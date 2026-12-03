@@ -5,6 +5,7 @@ from pathlib import Path
 import policy_observations as p
 from test_batch_policy import fixture,response
 from test_partial_batch import stopped
+from test_power_stage import capture
 import orico_diagnostics as workbench
 
 def row(result,label,field):
@@ -47,6 +48,27 @@ class PolicyObservations(unittest.TestCase):
         next(r for r in a['standard_batch']['rows'] if r['operation']==name)['state']='unsupported_reported'
         x=p.compare(a,fixture(wce=False))
         self.assertEqual(row(x,'current','wce')['classification'],'single_width_difference')
+    def test_power_stage(self):
+        for version in ('0.4.0','0.5.0'):
+            for i in (0,1,2,3,None):
+                a=p.selected(capture(i,version=version))
+                self.assertEqual(a['capture_scope'],'power_stage')
+                self.assertFalse(a['complete'])
+                self.assertEqual(a['stage_complete'],i is None)
+                self.assertEqual(a['selected']['current']['standby_z']['state'],
+                                 'unobserved' if i==0 else 'single_width_reported')
+                self.assertEqual(a['selected']['saved']['standby_z']['state'],
+                                 'single_width_reported' if i is None else 'unobserved')
+                self.assertEqual(a['selected']['current']['wce']['state'],'unobserved')
+                self.assertIsNone(a['selected']['current']['standby_z']['agreed_value'])
+        x=p.compare(capture(1),fixture(enabled=0))
+        self.assertEqual(row(x,'current','standby_z')['classification'],'single_width_difference')
+        self.assertEqual(row(x,'saved','standby_z')['classification'],'unresolved_no_common_width')
+        self.assertEqual(row(x,'current','wce')['classification'],'unresolved_no_common_width')
+        self.assertFalse(x['runtime_policy_attested'])
+        self.assertFalse(x['persistence_proven'])
+        x=p.compare(capture(),capture())
+        self.assertEqual(row(x,'current','standby_timer_raw')['classification'],'single_width_equal')
     def test_workbench(self):
         with tempfile.TemporaryDirectory() as td:
             a=Path(td)/'a.json';b=Path(td)/'b.json';z=stopped(5)[0];z['private']='PRIVATE_SENTINEL';a.write_text(json.dumps(z));b.write_text(json.dumps(fixture(enabled=0)))

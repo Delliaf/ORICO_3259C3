@@ -219,3 +219,7 @@ REPORT_DIAG7T.md. Existing exact 050 report independently re-extracted owner-loc
 ## DIAG.7u — power-stage stop and explicit skip import
 
 REPORT_DIAG7U.md; four new groups,76 PASS/3 SKIP of79. Finalized power stage after inquiry only, unknown pages null, no incomplete proposal. Synthetic source-only tests; no actual stopped report or new hardware. 7r/s/t role memory restored.
+
+## DIAG.7v — cross-stage policy observations
+
+REPORT_DIAG7V.md. Early/skip power captures now compare to full or scoped stopped standard batch; explicit capture scope, stage completion and missing evidence. Lab80 collected/77 PASS/3 SKIP. Owner-local exact host mock confirms 20 early stop shapes +1 skip; not importer end-to-end or real interrupted capture. No hardware/settings/private upload.

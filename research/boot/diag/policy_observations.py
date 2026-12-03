@@ -2,6 +2,7 @@
 No physical identity, runtime state, persistence or causality inferred.
 """
 from verify_report050 import inspect, require
+import power_stage
 
 LABELS=('current','changeable','default','saved')
 FIELDS=('standby_z','standby_timer_raw','wce','rcd')
@@ -19,16 +20,27 @@ def observation(a,b):
 
 
 def selected(report):
-    partial=report.get('state') in STOP_STATES
-    out=inspect(report,partial=partial)
-    rows=out['validated_mode_rows'] if partial else out['mode_rows']
-    power=out['power_proposal']
-    p10=(
-        (bool(power['current_standby_z']),power['current_timer_raw']),
-        (bool(power['changeable_standby_z_mask']),power['changeable_timer_mask']),
-        (bool(power['default_standby_z']),power['default_timer_raw']),
-        (bool(power['saved_standby_z']),power['saved_timer_raw']),
-    )
+    if power_stage.matches_profile(report):
+        out=power_stage.inspect(report)
+        rows={}
+        p10=tuple((bool(page['standby_z_bit']),page['timer_raw_be32']) if page is not None else (None,None)
+                  for page in (out['pages'][label] for label in LABELS))
+        scope='power_stage'
+        stage_complete=out['complete']
+        batch_complete=False
+    else:
+        partial=report.get('state') in STOP_STATES
+        out=inspect(report,partial=partial)
+        rows=out['validated_mode_rows'] if partial else out['mode_rows']
+        power=out['power_proposal']
+        p10=(
+            (bool(power['current_standby_z']),power['current_timer_raw']),
+            (bool(power['changeable_standby_z_mask']),power['changeable_timer_mask']),
+            (bool(power['default_standby_z']),power['default_timer_raw']),
+            (bool(power['saved_standby_z']),power['saved_timer_raw']),
+        )
+        scope='standard_batch'
+        stage_complete=batch_complete=not partial
     def get(name,key):
         row=rows.get(name)
         return row.get(key) if row is not None and row['status']=='good' else None
@@ -43,7 +55,8 @@ def selected(report):
             'rcd':observation(get(c10,'rcd'),get(c6,'rcd')),
         }
     return {'schema':'orico.diag.policy_observations.v1',
-            'provenance':'validated_selected_report_fields_only','complete':not partial,
+            'provenance':'validated_selected_report_fields_only','complete':batch_complete,
+            'capture_scope':scope,'stage_complete':stage_complete,
             'logical_device':out['logical_device'],'selected':result,
             'good':out['good'],'rejected':out['rejected'],
             'terminal_operation':out.get('terminal_operation'),
