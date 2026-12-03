@@ -77,7 +77,8 @@ def compare(original,candidate):
     from emulator.tools.w2_bab8 import digest
     images=(parse(original,BASELINE),parse(candidate,CANDIDATE))
     counts={"cases":0,"alternate_equal":0,"reconnect_body_equal":0,
-            "reconnect_timer_early_bypass":0,"unexpected_delta":0,
+            "reconnect_timer_early_bypass":0,"reconnect_delta_1":0,
+            "reconnect_delta_8":0,"unexpected_delta":0,
             "reconnect_reported_disabled_rearmed":0}
     trace=[]
     for args in itertools.product(range(2),range(4),*(range(2) for _ in range(7))):
@@ -90,33 +91,56 @@ def compare(original,candidate):
             if steps_a!=steps_b: raise AssertionError(("alternate changed",args))
             counts["alternate_equal"]+=1
         else:
-            if steps_b!=steps_a-1: raise AssertionError(("early timer delta",args,steps_a,steps_b))
+            expected_delta=8 if bool(stock["runtime"]) else 1
+            if steps_b!=steps_a-expected_delta:
+                raise AssertionError(("early timer delta",args,steps_a,steps_b,expected_delta))
             if stock["timer"]!=1: raise AssertionError(("timer missing",args))
+            if expected_delta==8:counts["reconnect_delta_8"]+=1
+            else:counts["reconnect_delta_1"]+=1
             counts["reconnect_body_equal"]+=1
             counts["reconnect_timer_early_bypass"]+=1
             counts["reconnect_reported_disabled_rearmed"]+=int(bool(stock["runtime"]) and not bool(stock["reported"]))
         counts["cases"]+=1
         trace.append((args,stock,edited))
     if counts!={"cases":1024,"alternate_equal":512,"reconnect_body_equal":512,
-                "reconnect_timer_early_bypass":512,"unexpected_delta":0,
+                "reconnect_timer_early_bypass":512,"reconnect_delta_1":256,
+                "reconnect_delta_8":256,"unexpected_delta":0,
                 "reconnect_reported_disabled_rearmed":128}:
         raise AssertionError(("counts changed",counts))
     # A missing F07 modification cannot satisfy the candidate-only early bypass.
-    probe=(0,0,0,0,0,0,0,0,0)
-    fake=run_case(images[0],*probe)
-    positive=run_case(images[1],*probe)
-    def bypass_required(a,b):
-        if b["steps"]!=a["steps"]-1:
-            raise AssertionError("missing candidate timer bypass")
-    bypass_required(fake,positive)
-    try:
-        bypass_required(fake,fake)
-    except AssertionError:
-        negative_rejected=True
-    else:
-        raise AssertionError("unmodified candidate accepted")
+    def bypass_required(a,b,expected_delta):
+        if b["steps"]!=a["steps"]-expected_delta:
+            raise AssertionError("incorrect candidate timer bypass")
+    negative_rejected=0
+    for probe,expected_delta in (
+        ((0,0,0,0,0,0,0,0,0),1),
+        ((0,0,0,1,0,0,0,0,0),8),
+    ):
+        fake=run_case(images[0],*probe)
+        actual=run_case(images[1],*probe)
+        bypass_required(fake,actual,expected_delta)
+        # A stock image incorrectly supplied as candidate has no shortcut.
+        try:
+            bypass_required(fake,fake,expected_delta)
+        except AssertionError:
+            negative_rejected+=1
+        else:
+            raise AssertionError("unmodified candidate accepted")
+    # Using the reported (mode-page) bit instead of actual internal runtime
+    # state is a known wrong oracle after reload. Reject both directions.
+    for probe,wrong_delta in (
+        ((0,0,1,0,0,0,0,0,0),8),
+        ((0,0,0,1,0,0,0,0,0),1),
+    ):
+        old=run_case(images[0],*probe);new=run_case(images[1],*probe)
+        try:
+            bypass_required(old,new,wrong_delta)
+        except AssertionError:
+            negative_rejected+=1
+        else:
+            raise AssertionError("reported-state oracle accepted")
     return {"counts":counts,"matrix_sha256":digest(trace),
-            "negative_unmodified_candidate_rejected":negative_rejected}
+            "negative_controls_rejected":negative_rejected}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
