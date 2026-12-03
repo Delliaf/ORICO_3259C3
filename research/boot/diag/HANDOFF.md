@@ -183,3 +183,7 @@ REPORT_DIAG7J.md; trial031/. 46/46 GOOD, 7054=FB and four other new MMIO bytes z
 ## DIAG.7k — physical 031 and power preflight 040
 
 REPORT_DIAG7K.md and trial040 source. Actual031 Windows success: 46 responses and 1536 sampled RAM bytes exactly equal to030, automatic LUN0; physical slot still unknown. New focused040 default INQUIRY + four standard MODE SENSE power controls, no new vendor/read sweep or write. 75/75 local test groups PASS, selftest PASS, five offline comparison mutants rejected, exact host delta replay. Current enable1/timer6000; nominal 10min but actual standby/rail behavior unproven. Await one preflight JSON and separate scoped review/OWNER approval before any setting change. No persistent write or firmware, no ATL/CI, actual040 Windows NOT RUN.
+
+## DIAG.7l — persistent lab and offline power workbench
+
+REPORT_DIAG7L.md. Termalin actual lowercase diag runner works; uppercase exit64, assigned checkout and unrelated paths preserved. New offline power mode imports and compares complete040 reports with strict internal consistency, no raw authenticity or physical inference; no write. Four new tests and actual decoder imports; 41 collected /38 pass/3 skip, standalone1197 decoder assertions, CLI positive and rejection PASS on Python3.12.3. GUI/Tk and private UART tests NOT RUN, actual040 owner report still missing. No hardware, firmware, private transfer or ATL. Await actual preflight; continue source-only tool work as useful.

@@ -10,10 +10,11 @@ import diag_session as sessions
 import uart_timing as timing
 import trace_adapters as traces
 import bench_evidence as bench
+import power_report as power
 
-MODES = ('session', 'response', 'timing', 'native', 'uart', 'bench', 'flash')
+MODES = ('session', 'response', 'timing', 'native', 'uart', 'bench', 'flash', 'power')
 LIMITS = {'session': 8<<20, 'response': 65539, 'timing': 4<<20,
-          'native': 32<<20, 'uart': 65536, 'bench': 1<<20, 'flash': bench.FLASH_SIZE}
+          'native': 32<<20, 'uart': 65536, 'bench': 1<<20, 'flash': bench.FLASH_SIZE, 'power': 1<<20}
 
 
 def local_path(name):
@@ -58,7 +59,17 @@ def analyze(mode, source, kind='vpd', catalog=None, spans=None):
     if mode not in MODES:
         raise ValueError('unknown analysis mode')
     raw = read_local(source, LIMITS[mode])
-    if mode in ('bench', 'flash'):
+    if mode == 'power':
+        if spans:
+            raise ValueError('timestamp spans not supported in this mode')
+        obj = load_json(raw)
+        if catalog:
+            result = power.compare(obj, load_json(read_local(catalog, LIMITS[mode])))
+            human = 'Power preflight comparison (reported fields only)'
+        else:
+            result = power.inspect(obj)
+            human = 'Power preflight: ' + result['proposal']['state']
+    elif mode in ('bench', 'flash'):
         if spans:
             raise ValueError('timestamp spans not supported in this mode')
         if mode == 'flash':
@@ -141,7 +152,7 @@ def gui():
         p = filedialog.askopenfilename(parent=root)
         if p:
             var.set(p)
-    for i, (label, var) in enumerate(zip(('Input file', 'UART catalog / second bench or Flash file', 'Timestamp spans (optional)'), paths), 3):
+    for i, (label, var) in enumerate(zip(('Input file', 'UART catalog / second bench, power or Flash file', 'Timestamp spans (optional)'), paths), 3):
         ttk.Label(frame, text=label).grid(row=i, column=0, sticky='w', pady=3)
         ttk.Entry(frame, textvariable=var).grid(row=i, column=1, sticky='ew')
         ttk.Button(frame, text='Browse', command=lambda v=var: pick(v)).grid(row=i, column=2)
