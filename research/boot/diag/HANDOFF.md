@@ -279,3 +279,7 @@ REPORT_DIAG8I.md. Seven linked histories,51 transitions/1433 modeled instruction
 ## DIAG.8j — stock standby prefix transition contract
 
 REPORT_DIAG8J.md. Existing fixed original witness compared to independent arithmetic oracle;614 checks/16754 interpreted instructions per view, both exact backups agree. Zero threshold not disable sentinel in admitted prefix, max reachable, all nonzero held values pause, unsigned wrap and busy deferral preserved. No setter, real time, physical result or gate proof. No hardware/settings/firmware/private transfer. Intermediate checkpoint.
+
+## DIAG.8k — incorrect-model discriminators
+
+REPORT_DIAG8K.md. Seven minimal counterexamples distinguish incorrect zero/max/held/busy/signed/saturating models; both views/backups agree. Both new scripts reject altered baseline in memory. Same bounded interpreter, not independent engine or new physical evidence. No hardware/settings/firmware/private transfer or gate closure.
