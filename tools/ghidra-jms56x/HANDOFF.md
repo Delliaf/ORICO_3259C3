@@ -138,3 +138,6 @@ See [W2_CALLBACK_PREFIXES.md](W2_CALLBACK_PREFIXES.md). All9 actual caller prefi
 
 ## 2026-12-03 — W2 explicit SP/DPS ownership and reset/copy qualification
 See [W2_CPU_OWNERSHIP.md](W2_CPU_OWNERSHIP.md). Reverified29363 classified boundaries incl410 orphans: only explicit SP write CF52=6F, six DPS writes in AB00/AB1C,2829 implicit stack instructions. Reset128 contexts:16 handoff SP6F/8176 clears each,16 invalid DPS strict stops,96 synthetic nonzero-bank clear-loop cycles. Reset preserves initial DPS. Copy768 complete,98688 bytes,192 length-zero=256, EA guarded, IE restored, DPS0 on return regardless entry. Two exact local runs. No proof real SP/DPS/IRQ contexts, hardware or global safety; no ATL/private CI input. Next actual IRQ/callback provenance and nested register ABI.
+
+## 2026-12-03 — W2 selected IRQ vector frame contracts
+See [W2_IRQ_FRAMES.md](W2_IRQ_FRAMES.md). All8 classified vector entries,13 fixtures/1664 expected RETI boundaries/31744 instruction visits,2944 reads/1152 writes. Full modeled SFR and nonstack IRAM checked; max stack7 incl synthetic frame. 576 seeded DPS1 nonstub cases clobber DPTR1 while preserving DPTR0; stub paths preserve both. No actual delivery, priority, deeper event calls or real DPS1 reachability proved. Two exact local runs; no ATL/private CI input. Next event branches and independent engine qualification.
