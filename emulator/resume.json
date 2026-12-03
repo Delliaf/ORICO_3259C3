@@ -9,8 +9,8 @@
     15,
     17
   ],
-  "verified_checkpoint": "643e0a125685df993d443debf83a2f2358f94af0",
-  "observed_head": "643e0a125685df993d443debf83a2f2358f94af0",
+  "verified_checkpoint": "3c0820bb9a7176e969154acba02923333744edcf",
+  "observed_head": "3c0820bb9a7176e969154acba02923333744edcf",
   "owned_paths": [
     "emulator/"
   ],
@@ -174,6 +174,31 @@
       "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
       "path": "emulator/tests/test_file_media.py",
       "blob": "c9dc434a5a36df05bb54155a561b23d965708972"
+    },
+    {
+      "commit": "ce3ca870d40da30dcbdf8ddd33fe7ecc6541a749",
+      "path": "research/boot/phase22/resume.json",
+      "blob": "16cc6319c264d9cbd37df734c8d2eb94eb460b70"
+    },
+    {
+      "commit": "82696e704926a791026ee0d45847ccfe46f94820",
+      "path": "research/boot/diag/resume.json",
+      "blob": "da55f91e71805741109ef6b0bcbeee8ed607bdb5"
+    },
+    {
+      "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+      "path": "tools/ghidra-jms56x/resume.json",
+      "blob": "65b496ce2efb058fb1200bce43e09bb6d3ad6b9e"
+    },
+    {
+      "commit": "f723c600aca91ee83bb5283803a9903a31d88922",
+      "path": "research/recovery/classic/resume.json",
+      "blob": "675c0eb162a688e5d70854b86aa3a0bad0cb4f32"
+    },
+    {
+      "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+      "path": "release/handoffs/resume.json",
+      "blob": "5426853f47d1c10ab1689b5dfa69a289b4217804"
     }
   ],
   "local_inputs": [
@@ -198,7 +223,7 @@
   ],
   "goal": "Strict virtual laboratory executing original and candidate firmware from reset through autonomous W1/W2 cooperation, dual media and actual command lifecycle; deterministic fault/persistence replay, unknowns fail closed.",
   "understanding": "Original owner-authorized JMS561U ORICO 105.1.0.7. Data integrity first. Native machine execution, Phase16 lifted reference, virtual media oracle and physical confirmation are distinct. Explicit observation hypotheses do not establish silicon semantics; no ready/default values or fake successful completion.",
-  "current_state": "LEAD increased iteration scope applied: two linked BOT checkpoints 79c2231 and 643e0a1. Source-only persistent VM, final50 affected tests PASS. New offline bounded CBW/data/CSW model, transport recovery, exact composite in-memory snapshots, actual two-file-backed virtual disks subprocess abrupt-exit durability. Previous native dual-context and SCSI tests retained; original mode6, actual W1/W2 ownership and real USB/UAS not qualified. Latest W01 Phase24A and DIAG7q consumed within scope. Four formal blockers unchanged.",
+  "current_state": "Restored EMU role on same PR16/#15. Live parent ba01f9b; persistent VM detached fa91e34 retained, source/test blobs match. Two linked host queue checkpoints 04e6222/3c0820b: semantic asynchronous task ownership, peer/barrier/fault/replay and actual virtual file-process exit;56/56 affected groups PASS. GHIDRA original authorized route reported, EMU-specific permission/provision requested #17 comment7389851456. Original mode6 and W01 Phase24B/C native comparison NOT RUN; four formal blockers unchanged.",
   "active_tasks": [
     "#15 existing E4A original W2 native mode6/caller qualification and W1/W2 integration"
   ],
@@ -213,12 +238,14 @@
     "Native synthetic CPU/device composition and whole-machine replay implemented and verified at 67a8fb89ed087a51b960f6249f93c99700267b17",
     "Dual native synthetic request/response composition and whole-machine replay implemented and verified at bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
     "Bounded SCSI command reference and data integrity replay implemented and verified at 14c930d4513d2442855a1689e7b3cb3b7e649737",
-    "BOT framing at 79c2231, recovery/replay and file-backed durability at 643e0a125685df993d443debf83a2f2358f94af0; final50 affected groups PASS."
+    "BOT framing at 79c2231, recovery/replay and file-backed durability at 643e0a125685df993d443debf83a2f2358f94af0; final50 affected groups PASS.",
+    "Asynchronous semantic host queue + two-file abrupt exit at 04e6222/3c0820b; final56/56 affected groups PASS."
   ],
   "unfinished": [
     "Original native mode6 reset-to-return and original caller/whole-loop integration; combine exact source with authorized private original inputs.",
     "Actual W1/W2 ownership, 9644/917E/AA50 continuation, physical timer/IRQ producers, real USB/ATA/DMA and fault/persistence ownership; Phase24A only bounded original reference through IDENTIFY descriptor.",
-    "BOT full disagreement matrix/endpoint behavior and UAS, actual original firmware ingress; current BOT/SCSI reference is synchronous and separate from native contexts."
+    "BOT full disagreement matrix/endpoint behavior and UAS, actual original firmware ingress; current BOT/SCSI reference is synchronous and separate from native contexts.",
+    "Actual UAS IU/streams/management and original ingress not implemented; HostQueue semantic oracle only."
   ],
   "discarded_hypotheses": [
     "Non-atomic DIAG register capture is not reset seed or physical ready proof.",
@@ -236,7 +263,10 @@
     "DeviceMachine has one CPU and synthetic mailbox/IRQ clock; no claim original W1/W2, physical IRQ mapping or host protocol. Exclusive in-memory replay only.",
     "DualMachine source-only synthetic per-port fixed command plans, separate native CPU contexts, alternating schedule, no proof of original W1/W2 ABI or real transport.",
     "ScsiReference is synthetic synchronous bounded CDB oracle over DMA, no original dispatch/physical LUN/USB/ATA cache mapping. Explicit conservative command-level residue, not BOT CSW residue.",
-    "BOT is exact-phase offline subset, not full thirteen cases or wire USB; abrupt process exit on synthetic file-backed media not physical power loss; file rollback refused."
+    "BOT is exact-phase offline subset, not full thirteen cases or wire USB; abrupt process exit on synthetic file-backed media not physical power loss; file rollback refused.",
+    "Semantic host tasks only; no UAS wire, original firmware, physical mapping or hardware.",
+    "Shared DMA/ATA/media engine, not independent silicon oracle. Structural in-memory snapshots only; completed FUA provenance not independently authenticated. No cross-timeline generation proof.",
+    "Actual child os._exit(0) with temporary virtual media, not physical power loss. Native core unchanged; original mode6 NOT RUN."
   ],
   "open_questions": [
     "Physical timer/IRQ/DMA producer, inter-window ownership and real ingress.",
@@ -665,13 +695,58 @@
         "18 malformed snapshots refused atomically",
         "Unflushed and incomplete payloads not durable across actual child exit"
       ]
+    },
+    {
+      "id": "EMU-host-queue-fault-replay",
+      "source": [
+        {
+          "commit": "3c0820bb9a7176e969154acba02923333744edcf",
+          "path": "emulator/storage/host_queue.py",
+          "blob": "adeb1c425470dd64321dd8ec5174db243ae656ba"
+        },
+        {
+          "commit": "3c0820bb9a7176e969154acba02923333744edcf",
+          "path": "emulator/tests/test_host_queue.py",
+          "blob": "990494c55b03959f6ee0e54b7773d0ed1536f341"
+        },
+        {
+          "commit": "3c0820bb9a7176e969154acba02923333744edcf",
+          "path": "emulator/docs/E2_HOST_QUEUE.md",
+          "blob": "b66b9bf60f8c75e5711849fcd0b68ee19c209577"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run emulator python3 -B -m unittest emulator.tests.test_host_queue emulator.tests.test_bot emulator.tests.test_scsi emulator.tests.test_dma_replay emulator.tests.test_dma emulator.tests.test_scheduler emulator.tests.test_ata emulator.tests.test_media emulator.tests.test_file_media",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exclusive tag/serial ownership, peer isolation, honest results, ordered barriers, exact replay and durable virtual sectors across actual child exit.",
+      "actual": "04e6222 4/4 new groups PASS; 3c0820b 6/6 new groups PASS; final56/56 affected PASS (1.381s). Four mapping/barrier cases,16 fault replay combinations, seven malformed snapshot controls, four completed-owner reset and four real child-exit two-file cases. Exact source and test Git blobs verified.",
+      "result_sha256": null,
+      "limitations": [
+        "Semantic host tasks only; no UAS wire, original firmware, physical mapping or hardware.",
+        "Shared DMA/ATA/media engine, not independent silicon oracle. Structural in-memory snapshots only; completed FUA provenance not independently authenticated. No cross-timeline generation proof.",
+        "Actual child os._exit(0) with temporary virtual media, not physical power loss. Native core unchanged; original mode6 NOT RUN."
+      ],
+      "oracle": "Independent expected completion order, explicit errors/residual, snapshot equality and reopened virtual sector bytes",
+      "engine": "CPython HostQueue over existing DMA/scheduler/ATA; temporary SQLite media",
+      "negative_controls": [
+        "Duplicate live host tags and stale tickets refused",
+        "Invalid or offline submit leaves buffer and snapshot unchanged",
+        "Aborted, reset, disconnected and timed out pending write not successful",
+        "Seven malformed snapshots rejected without mutation",
+        "Read UNC and LBA range remain CHECK",
+        "Canceled and unflushed data not durable after child exit; peer FUA/flush preserved"
+      ]
     }
   ],
   "blockers": [
-    "Source-only infrastructure access resolved; remaining original-dependent native execution needs authorized owner-local exact source environment, no private upload.",
+    "EMU-specific authorized original-input/source route requested in #17 comment7389851456; do not read/copy GHIDRA private scratch. Persistent source-only VM works, detached checkout remains reconciled by exact blob matching only.",
     "Physical IRQ/timer/USB/ATA/DMA and immutable ownership unresolved; all four formal F03/F05 AUDIT blockers unchanged."
   ],
-  "next_action": "Prioritize exact owner-local native source checkout beside verified private original archives; checked this turn local archives present but exact native checkout not assembled there. Keep originals local; do not copy private data to source-only lab. Execute original mode6 two exact runs when route ready, then integrate actual original callback and W1/W2 ownership evidence. Separately bounded UAS queue oracle/host transport if original execution blocked; no invented physical mapping. Use orico-run emulator role, reconcile detached checkout via INFRA without reset; published source deltas exact. No duplicate unchanged regressions or hardware operations.",
+  "next_action": "Prioritize INFRA/LEAD disposition #17 comment7389851456. On explicitly authorized EMU original route, execute exact native mode6 reset-to-return twice, actual original caller/foreground integration and W01 Phase24B/C independent native replay. Do not copy GHIDRA private scratch or repeat unchanged source-only regressions. Current HostQueue is bounded semantic oracle, not UAS or original. Continue source-only useful work if actual route remains blocked.",
   "details": [
     {
       "commit": "643e0a125685df993d443debf83a2f2358f94af0",
@@ -802,6 +877,26 @@
       "commit": "c006a31fb72eef2a8ab6b50989aeea5d4b5ad6cd",
       "path": "emulator/docs/E4A_W2_RETRY_REFERENCE.md",
       "blob": "b600b0468ddb7a3e719a6f8b726346168301526c"
+    },
+    {
+      "commit": "3c0820bb9a7176e969154acba02923333744edcf",
+      "path": "emulator/HANDOFF.md",
+      "blob": "c6858fe0e6ec391063c6ade7d2efd5fe40099420"
+    },
+    {
+      "commit": "3c0820bb9a7176e969154acba02923333744edcf",
+      "path": "emulator/storage/host_queue.py",
+      "blob": "adeb1c425470dd64321dd8ec5174db243ae656ba"
+    },
+    {
+      "commit": "3c0820bb9a7176e969154acba02923333744edcf",
+      "path": "emulator/tests/test_host_queue.py",
+      "blob": "990494c55b03959f6ee0e54b7773d0ed1536f341"
+    },
+    {
+      "commit": "3c0820bb9a7176e969154acba02923333744edcf",
+      "path": "emulator/docs/E2_HOST_QUEUE.md",
+      "blob": "b66b9bf60f8c75e5711849fcd0b68ee19c209577"
     }
   ]
 }
