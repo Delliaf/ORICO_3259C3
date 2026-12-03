@@ -8,6 +8,7 @@ import sys
 import zipfile
 import registered_build as reg
 import qualification_guard as guard
+import batch_inputs as dependencies
 
 MAX_REPORT=2*1024*1024
 ROW_KEYS=('sha256','size','changed_bytes','configuration_preserved','reproducible_repack',
@@ -15,7 +16,7 @@ ROW_KEYS=('sha256','size','changed_bytes','configuration_preserved','reproducibl
           'code_data_evidence','bundle_origin')
 TOP_KEYS={'schema','kind','baseline_sha256','input','profile_count','profiles','audit_export_hold',
           'full_original_dependent_qualification','all_path_code_data_proven','image_exported',
-          'release_approved','hardware_validated'}
+          'release_approved','hardware_validated','inputs_lock'}
 INPUT_KEYS={'sha256','size','input_kind','input_file_sha256','input_file_size',
             'two_dump_and_header_match','physical_backup_confirmed','outer_checksums','inner_checksums'}
 
@@ -68,6 +69,7 @@ def validate_report(obj,registry=None):
         else:
             require(row['bundle_origin']=='none','batch unexpected bundle provenance')
     require(len(origins)==1,'batch inconsistent module provenance')
+    require(obj['inputs_lock']==dependencies.locks(next(iter(origins))),'batch dependency lock mismatch')
 
 def batch(raw,input_record,manifest_dir,bundle_path=None):
     """Build every profile in memory using the same raw bytes; release none."""
@@ -76,12 +78,8 @@ def batch(raw,input_record,manifest_dir,bundle_path=None):
     require(type(raw) is bytes and hashlib.sha256(raw).hexdigest()==guard.BASELINE,
             'batch baseline mismatch')
     registry=reg.catalog()
-    require(manifest_dir.is_dir(),'pinned W05 manifest directory missing')
-    # Preflight all five manifests before expensive packing; packer checks again.
-    for name in reg.W05:
-        reg.load_manifest(name,manifest_dir)
-    if bundle_path is not None:
-        reg.p.transfer.verify_bundle(reg.p.transfer.read_bundle(bundle_path))
+    inputs_lock=dependencies.preflight(manifest_dir,bundle_path)
+    # Packer rechecks each exact pinned manifest/bundle at time of use.
     rows={}
     for name,expected in sorted(registry['profiles'].items()):
         path=manifest_dir if name in reg.W05 else None
@@ -108,7 +106,7 @@ def batch(raw,input_record,manifest_dir,bundle_path=None):
     require(set(rows)==set(registry['profiles']) and len(rows)==10,'incomplete batch')
     result={'schema':1,'kind':'registered-offline-batch','baseline_sha256':guard.BASELINE,
             'input':input_record,'profile_count':len(rows),'profiles':rows,
-            'audit_export_hold':registry['audit_export_hold'],
+            'audit_export_hold':registry['audit_export_hold'],'inputs_lock':inputs_lock,
             'full_original_dependent_qualification':'not-run','all_path_code_data_proven':False,
             'image_exported':False,'release_approved':False,'hardware_validated':False}
     validate_report(result,registry)
@@ -165,6 +163,7 @@ def main(argv=None):
         if a.command=='pack-all' and a.report:
             require(not a.report.exists() and not a.report.resolve().is_relative_to(reg.ROOT)
                     and a.report.resolve().parent.is_dir(),'batch report must be a new file outside source tree')
+        dependencies.preflight(a.manifest_dir,a.bundle)
         raw,record=reg.load_input(a.baseline)
         result=batch(raw,record,a.manifest_dir,a.bundle)
         data=canonical(result)

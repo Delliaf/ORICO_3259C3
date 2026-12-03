@@ -16,6 +16,8 @@ REGISTERED=("profiles","doctor","check-input","pack","verify-image","qualify-reg
 def main():
     if len(sys.argv)>1:
         command=sys.argv[1]
+        if command in ("prepare-manifests","batch-preflight"):
+            return subprocess.run([sys.executable,"-B",str(HERE/"batch_inputs.py"),*sys.argv[1:]]).returncode
         if command in ("pack-all","verify-batch","inspect-batch"):
             return subprocess.run([sys.executable,"-B",str(HERE/"batch_build.py"),*sys.argv[1:]]).returncode
         if command in REGISTERED:
@@ -28,7 +30,7 @@ def main():
             return subprocess.run([sys.executable,"-B",str(HERE/"prepare_cache.py"),*sys.argv[2:]]).returncode
         if command=="restore-environment":
             return subprocess.run([sys.executable,"-B",str(HERE/"experiments/restore_env.py"),*sys.argv[2:]]).returncode
-    p=argparse.ArgumentParser(description=__doc__,epilog="Registered commands: profiles, doctor, check-input, pack, pack-all, verify-batch, inspect-batch, verify-image, qualify-registered, compile-modules, prepare-cache, cache-transport, restore-environment, verify-environment, selftest. Run COMMAND --help for details.")
+    p=argparse.ArgumentParser(description=__doc__,epilog="Registered commands: profiles, doctor, check-input, pack, pack-all, verify-batch, inspect-batch, prepare-manifests, batch-preflight, verify-image, qualify-registered, compile-modules, prepare-cache, cache-transport, restore-environment, verify-environment, selftest. Run COMMAND --help for details.")
     p.add_argument("mode",choices=("original-reference","nas-classic","nas-hybrid","nas-native","evaluate-f01","evaluate-exp02"))
     p.add_argument("baseline",type=Path)
     p.add_argument("--manifest",type=Path)

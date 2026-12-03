@@ -29,6 +29,7 @@ def declared(catalog,digest):
                     'bundle_origin':'historical-digest-recovery' if e['modules'] else 'none'}
     return {'schema':1,'kind':'registered-offline-batch','baseline_sha256':digest,'input':input_record(digest),
             'profile_count':len(rows),'profiles':rows,'audit_export_hold':catalog['audit_export_hold'],
+            'inputs_lock':b.dependencies.locks('historical-digest-recovery'),
             'full_original_dependent_qualification':'not-run','all_path_code_data_proven':False,
             'image_exported':False,'release_approved':False,'hardware_validated':False}
 
@@ -88,7 +89,8 @@ class BatchSourceOnly(unittest.TestCase):
             lambda x:x['profiles']['classic-e2'].update(formal_blockers=[]),
             lambda x:x['profiles']['classic-e2']['code_data_evidence'].update(synthetic_changed_overlap=0),
             lambda x:x['profiles']['joint-exp05'].update(bundle_origin='external-verified-bytes'),
-            lambda x:x['profiles']['original-reference'].update(unexpected='fixture')]
+            lambda x:x['profiles']['original-reference'].update(unexpected='fixture'),
+            lambda x:x['inputs_lock']['classic_manifests']['classic-e2'].update(git_blob='0'*40)]
         for mutate in mutations:
             bad=copy.deepcopy(report);mutate(bad)
             with self.assertRaises(ValueError):b.validate_report(bad)
@@ -113,6 +115,7 @@ class BatchSourceOnly(unittest.TestCase):
             root=Path(d);out=root/'result.json'
             with patch.dict(os.environ,{'GITHUB_ACTIONS':'false','GITHUB_RUN_ID':''}),\
                  patch.object(b.reg,'load_input',return_value=(raw,report['input'])) as load,\
+                 patch.object(b.dependencies,'preflight',return_value=report['inputs_lock']),\
                  patch.object(b,'batch',return_value=report) as build,\
                  patch('sys.stdout',new_callable=__import__('io').StringIO),patch('sys.stderr',new_callable=__import__('io').StringIO):
                 args=['--manifest-dir',str(root)]
