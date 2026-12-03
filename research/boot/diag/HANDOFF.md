@@ -231,3 +231,7 @@ REPORT_DIAG7W.md. New capture-events mode, 120s surrounding window, explicit pro
 ## DIAG.7x — media consistency evidence
 
 REPORT_DIAG7X.md. Actual 031/050 13 selected fields equal; 031 private passes reverified with prior verifier, cached candidate5400 vs B1=1 and zero rotation words; no physical attribution. New selected-only media-evidence mode,5 groups,90 collected/87 PASS/3 SKIP. W01 24B/C consumed as conditional distinction; no repeated firmware tests or changes.
+
+## DIAG.7y — shared standard VPD policy witness
+
+REPORT_DIAG7Y.md. Three selected original B0/B1/B2 slices per bank, both backups exact and matching. Shared nonzero predicate explains selected literal B0 limits/B1 nonrotating/B2 LBPU; zero B1 uses rotation lookup. Actual031/050 selected signature matches and prior 031 provisioning candidate first byte1; no actual path/owner/physical TRIM proof, no RC16 inference. Exact source hash, negative modified-image rejection. No hardware/patch/private transfer.
