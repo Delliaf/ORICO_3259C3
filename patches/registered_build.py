@@ -10,6 +10,7 @@ import subprocess
 import sys
 import zipfile
 import qualification_guard as guard
+import baseline_input as inputs
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -83,12 +84,11 @@ def catalog():
 
 
 def load_input(path):
-    raw = p.legacy.load(path)
+    guard.owner_local()
+    raw, record = inputs.load(path, p.legacy.SHA)
     outer, _ = p.packer.verify(raw)
     p.recovery.verify(raw)
-    return raw, {'sha256': p.legacy.SHA, 'size': len(raw), 'two_dump_and_header_match': zipfile.is_zipfile(path),
-                 'outer_checksums': len(outer['outer']), 'inner_checksums': len(outer['inner']),
-                 'physical_backup_confirmed': False}
+    return raw, {**record, 'outer_checksums': len(outer['outer']), 'inner_checksums': len(outer['inner'])}
 
 
 def load_manifest(name, directory):
@@ -135,6 +135,8 @@ def build(raw, name, directory=None, bundle_path=None):
     report['formal_blockers'] = guard.formal_blockers(name)
     report['qualification_disposition'] = 'blocked-open-audit' if report['formal_blockers'] else 'not-qualified'
     report['export_gate_passed'] = name == 'original-reference'
+    if report['formal_blockers']:
+        report['gates']['G2'] = 'blocked'
     report['rollback'] = {'sha256': p.legacy.SHA, 'file_level_only': True, 'physical_restore_proven': False}
     return image, report
 
@@ -227,14 +229,14 @@ def validate_full(name, result, digest):
                 row['release_approved'] is False and row['hardware_validated'] is False, 'qualifier identity/checksums')
 
 
-def qualify(name, baseline, env, image, report):
+def qualify(name, raw, env, image, report):
     # The existing full wrapper owns all mandatory tests. Never accept a saved JSON as evidence.
-    run = guard.run_full(full_command, name, p.legacy.load(baseline), env)
+    run = guard.run_full(full_command, name, raw, env)
     require(run.returncode == 0, 'full qualifier failed: ' + run.stderr.strip()[-1500:])
     result = json.loads(run.stdout)
     validate_full(name, result, p.legacy.sha(image))
     # Do not echo original expected bytes from the legacy full report in this summary.
-    report.update(packed_image_full_qualification='blocked-open-audit', historical_suite_completed=True, qualification_fresh_compile=True,
+    report.update(packed_image_full_qualification='blocked-open-audit', historical_suite_completed=True, qualification_fresh_compile='not-attested-by-wrapper',
                   full_qualifier_report_sha256=p.legacy.sha(run.stdout.encode('utf-8')),
                   export_gate_passed=False, dependency_snapshot_rebuilt=True, qualification_scope='historical pinned EXP05 suite only; formal F03/F05 blockers remain open')
     report['gates']['G2'] = 'blocked'
@@ -308,10 +310,10 @@ def main(argv=None):
                 if getattr(a,'phase16',None):
                     require(a.profile == 'joint-exp05', 'Phase16 replay requires joint-exp05')
                     result['joint_diag'] = p.joint_diag(raw, image, a.phase16)
-                    result['gates']['G2'] = 'partial'
+                    result['gates']['G2'] = 'blocked' if result['formal_blockers'] else 'partial'
                 private = None
                 if a.command == 'qualify-registered':
-                    result, private = qualify(a.profile, a.baseline, a.environment_root, image, result)
+                    result, private = qualify(a.profile, raw, a.environment_root, image, result)
                 if binary or report_dir: result = output(binary or report_dir, image, result, binary=bool(binary), qualification=private)
         print(json.dumps(result, sort_keys=True, indent=2)); return 0
     except (OSError, ValueError, TypeError, KeyError, RuntimeError, zipfile.BadZipFile, subprocess.SubprocessError) as exc:

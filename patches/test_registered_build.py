@@ -91,8 +91,8 @@ class SourceOnly(unittest.TestCase):
         self.assertIn('cross_complete.py',b.full_command('joint-exp05',Path('input'),Path('env'))[2])
         with self.assertRaises(ValueError):b.full_command('classic-e2',Path('input'),Path('env'))
         # Failure cannot be turned into a successful qualification by stdout.
-        with patch.object(b.p.legacy,'load',return_value=b'fixture'), patch.object(b.guard,'run_full',return_value=subprocess.CompletedProcess([],1,json.dumps(r),'injected failure')):
-            with self.assertRaisesRegex(ValueError,'injected failure'):b.qualify('classic-exp05',Path('input'),Path('env'),b'not-an-image',{})
+        with patch.object(b.guard,'run_full',return_value=subprocess.CompletedProcess([],1,json.dumps(r),'injected failure')):
+            with self.assertRaisesRegex(ValueError,'injected failure'):b.qualify('classic-exp05',b'fixture',Path('env'),b'not-an-image',{})
 
     def test_cli_dispatch(self):
         cli=[sys.executable,'-B',str(b.HERE/'nas_build.py')]
@@ -207,13 +207,63 @@ class SourceOnly(unittest.TestCase):
              'structural':{'output_sha256':digest,'configuration_preserved':True,'crc_after':{'outer':[0]*10,'inner':[0]*2}}}
         row.update({k:{'synthetic_fixture':True} for k in ('qualification','historical_abi14','current_emulator','placement_regression')})
         result={'profiles':{'nas-classic':row},'release_approved':False,'hardware_validated':False}
-        with patch.object(b.p.legacy,'load',return_value=b'fixture'),patch.object(b.guard,'run_full',return_value=subprocess.CompletedProcess([],0,json.dumps(result),'')):
-            report,private=b.qualify('classic-exp05',Path('input'),Path('env'),image,{'gates':{'G2':'not-run'}})
+        with patch.object(b.guard,'run_full',return_value=subprocess.CompletedProcess([],0,json.dumps(result),'')):
+            report,private=b.qualify('classic-exp05',b'fixture',Path('env'),image,{'gates':{'G2':'not-run'}})
         self.assertTrue(report['historical_suite_completed'])
         self.assertEqual(report['packed_image_full_qualification'],'blocked-open-audit')
         self.assertEqual(report['gates']['G2'],'blocked')
         self.assertFalse(report['export_gate_passed'])
         self.assertEqual(b.p.legacy.sha(private),report['full_qualifier_report_sha256'])
+
+    def test_baseline_snapshot(self):
+        import hashlib,io,stat,warnings,zipfile
+        raw=bytes((i%251 for i in range(0x80000)));digest=hashlib.sha256(raw).hexdigest()
+        members={'backup/orico_spi_1.bin':raw,'backup/orico_spi_2.bin':raw,'orico_header.bin':raw[:512]}
+        def archive(rows,extra=None):
+            buf=io.BytesIO()
+            with zipfile.ZipFile(buf,'w',compression=zipfile.ZIP_DEFLATED) as z:
+                z.writestr('backup/',b'')
+                for k,v in rows.items():z.writestr(k,v)
+                if extra:
+                    with warnings.catch_warnings():
+                        warnings.simplefilter('ignore',UserWarning);z.writestr(*extra)
+            return buf.getvalue()
+        good=archive(members)
+        for data,kind,matched in ((raw,'raw',False),(good,'zip',True)):
+            got,record=b.inputs.decode_snapshot(data,digest)
+            self.assertEqual(got,raw);self.assertEqual(record['input_kind'],kind)
+            self.assertEqual(record['two_dump_and_header_match'],matched)
+            self.assertEqual(record['input_file_sha256'],hashlib.sha256(data).hexdigest())
+            self.assertFalse(record['physical_backup_confirmed'])
+        badrows=[]
+        for key in members:
+            badrows.append({k:v for k,v in members.items() if k!=key})
+        badrows += [{**members,'backup/orico_spi_2.bin':bytes(0x80000)},
+                    {**members,'orico_header.bin':bytes(512)},
+                    {**members,'unrelated.txt':b'no'},
+                    {**members,'other/orico_spi_1.bin':raw},
+                    {'../'+k if k.startswith('backup/') else k:v for k,v in members.items()}]
+        symlink=zipfile.ZipInfo('link/orico_spi_1.bin');symlink.create_system=3;symlink.external_attr=(stat.S_IFLNK|0o777)<<16
+        variants=[archive(rows) for rows in badrows]+[archive(members,('orico_header.bin',raw[:512])),
+                   archive({k:v for k,v in members.items() if not k.endswith('spi_1.bin')},(symlink,raw)),
+                   raw[:-1],bytes(0x80000),bytes(b.inputs.MAX_ARCHIVE+1)]
+        for data in variants:
+            with self.assertRaises((ValueError,zipfile.BadZipFile)):b.inputs.decode_snapshot(data,digest)
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'input.zip';path.write_bytes(good)
+            saved=b.inputs.read_snapshot(path);path.write_bytes(raw)
+            got,record=b.inputs.decode_snapshot(saved,digest)
+            self.assertTrue(record['two_dump_and_header_match']);self.assertEqual(got,raw)
+            self.assertFalse(b.inputs.load(path,digest)[1]['two_dump_and_header_match'])
+            path.write_bytes(bytes(b.inputs.MAX_ARCHIVE+1))
+            with self.assertRaises(ValueError):b.inputs.read_snapshot(path)
+
+    def test_qualifier_receives_immutable_snapshot(self):
+        raw=bytes(0x80000);image=b'fixture';report={'gates':{'G2':'blocked'}}
+        with patch.object(b.guard,'run_full',return_value=subprocess.CompletedProcess([],1,'','fixture failure')) as child:
+            with self.assertRaisesRegex(ValueError,'fixture failure'):
+                b.qualify('classic-exp05',raw,Path('cache'),image,report)
+        self.assertIs(child.call_args.args[2],raw)
 
 
 @unittest.skipUnless(BASELINE,'owner-local original unavailable')
@@ -227,7 +277,7 @@ class RealProfiles(unittest.TestCase):
             with self.subTest(name=name):
                 image,r=b.build(self.raw,name)
                 self.assertEqual(b.p.legacy.sha(image),digest);self.assertEqual(r['changed_bytes'],count)
-                self.assertEqual(r['gates']['G1'],'pass-offline');self.assertEqual(r['gates']['G2'],'not-run')
+                self.assertEqual(r['gates']['G1'],'pass-offline');self.assertEqual(r['gates']['G2'],'blocked' if r['formal_blockers'] else 'not-run')
                 self.assertFalse(r['release_approved']);self.assertFalse(r['fresh_compilation_proven'])
                 if not count:self.assertEqual(image,self.raw)
 
