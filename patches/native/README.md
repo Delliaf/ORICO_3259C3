@@ -37,3 +37,14 @@ Unified Hybrid builds now automatically compare original and packed W2 behavior 
 ## W03 preservation gate (W08.6)
 
 Unified Hybrid, checked Classic and final functional evaluations now require an additional 1,664-pair original/packed parser and capability regression plus three rejected controls. It explicitly reports retained F03 high-LBA truncation and F02 logical-index capability ambiguity, and does not prove capacity validation, physical port isolation or UNMAP safety. See [W08.6 handoff](../../release/handoffs/2026-12-02-W08.6-exp02-w03.md).
+
+## W08.48 actual provisional Native link (research-only)
+
+nas_build.py probe-native-link is the primary builder's explicit real SDCC
+link-diagnostic stage for the separate 24LM + 24NOP input sets. See
+[W08.48](../../release/handoffs/2026-12-04-W08.48-target-link-probe.md) for
+the reproducible command and exact manifest pins. The linker resolves four
+actual SDCC runtime definitions from three selected pinned members, then
+deliberately fails on the four unknown HAL/API symbols. No fake HAL, CODE
+placement or generated image leaves the temporary directory. A successful
+diagnostic command is **not** a successfully linked firmware.

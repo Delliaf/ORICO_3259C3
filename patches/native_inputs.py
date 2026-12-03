@@ -5,6 +5,7 @@ No target link, address assignment, ABI adoption, firmware packing or export.
 """
 import argparse
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -157,7 +158,77 @@ def runtime_providers(toolroot,stage):
             'final_runtime_binding_verified':False}
 
 
-def prepare(base,base_pin,extension,extension_pin,package_cache,base_layout='components'):
+
+def probe_target_link(groups, toolroot, stage, runtime):
+    """Run the real SDCC linker on verified REL inputs, without a HAL shim.
+
+    This is deliberately a failing linker diagnostic; only a reviewed HAL,
+    startup/ROM ABI and layout can make a Native firmware link admissible.
+    All intermediate .ihx/.map files stay in the temporary directory.
+    """
+    work=stage/'provisional-native-link'
+    work.mkdir()
+    contents={}
+    for group in groups:
+        for member,data in group['members'].items():
+            require(member not in contents, 'duplicate native object name')
+            contents[member]=data
+    sdar=toolroot/'bin/sdar'
+    for library,selected in sorted(RUNTIME.items()):
+        archive=toolroot/'share/sdcc/lib/small'/library
+        for member in sorted(selected):
+            require(member not in contents, 'runtime/native object collision')
+            data=ar_read(sdar,archive,member,stage)
+            require(sha(data)==runtime['libraries'][library]['selected_members'][member]['sha256'],
+                    'runtime member drift during linking')
+            contents[member]=data
+    require(len(contents)==14,'unexpected native linker input count')
+    for member,data in sorted(contents.items()):
+        (work/member).write_bytes(data)
+    command=[str(toolroot/'bin/sdcc'),'-mmcs51','--model-small',
+             '--nostdlib','-o','native.ihx',*sorted(contents)]
+    environment={**os.environ,'SDCC_HOME':str(toolroot),'LC_ALL':'C'}
+    run=subprocess.run(command,cwd=work,env=environment,
+                       capture_output=True,text=True,timeout=120)
+    diagnostics=run.stdout+'\n'+run.stderr
+    # ASlink treats the missing optional .lst listings as an error. Neither
+    # these listings nor a generated .ihx are fabricated or exported.
+    undefined=re.findall(r"\?ASlink-Warning-Undefined Global '([^']+)' referenced by module '([^']+)'",
+                         diagnostics)
+    missing=re.findall(r'\?ASlink-Error-<cannot open> : "([^"]+\.lst)"',diagnostics)
+    other=[line for line in diagnostics.splitlines()
+           if line.strip() and not re.fullmatch(
+               r"\?ASlink-Warning-Undefined Global '[^']+' referenced by module '[^']+'",line)
+           and not re.fullmatch(r'\?ASlink-Error-<cannot open> : "[^"]+\.lst"',line)]
+    require(run.returncode==1,'unexpected provisional linker exit code')
+    require(set(s for s,_ in undefined)==set(native.EXPECTED_HAL),
+            'provisional linker did not expose exactly the known HAL imports')
+    require(set(missing)=={Path(n).with_suffix('.lst').name for n in contents},
+            'provisional linker listing diagnostics changed')
+    require(not other,'additional linker diagnostics: '+repr(other[:5]))
+    raw=native.read_regular(work/'native.map',256*1024)
+    lines=raw.decode('ascii').splitlines()
+    providers={}
+    for sym,row in sorted(runtime['direct_provider_symbols'].items()):
+        module=Path(row['member']).stem
+        matches=[line for line in lines if re.search(
+            r'\b'+re.escape(sym)+r'\s+'+re.escape(module)+r'\s*$',line)]
+        require(len(matches)==1,'runtime symbol not uniquely bound by linker: '+sym)
+        providers[sym]={'library':row['library'],'member':row['member'],
+                        'map_definition_seen':True}
+    return {'kind':'native-target-link-probe','actual_sdcc_link_executed':True,
+            'link_exit_code':run.returncode,'link_completed':False,
+            'qualified_target_layout':False,'qualified_hal_binding':False,
+            'intermediate_images_retained':False,'firmware_image_exported':False,
+            'runtime_definitions_resolved_by_linker':providers,
+            'unresolved_hardware_symbols':sorted({s for s,_ in undefined}),
+            'unresolved_hardware_reference_count':len(undefined),
+            'listing_files_absent':len(missing),
+            'provisional_map_sha256':sha(raw),
+            'scope':'Temporary default linker layout only; no physical W2 map, ROM ABI, startup, stack, IRQ, complete image, physical or release qualification'}
+
+
+def prepare(base,base_pin,extension,extension_pin,package_cache,base_layout='components',probe_link=False):
     guard.owner_local()
     require(base_layout in ('components','pipeline'),'unknown baseline layout')
     groups=[read_group(base,base_pin,'24lm','w01_' if base_layout=='pipeline' else ''),
@@ -174,8 +245,9 @@ def prepare(base,base_pin,extension,extension_pin,package_cache,base_layout='com
         for group in groups:
             check_group_archive(group,toolroot/'bin/sdar',stage)
         runtime=runtime_providers(toolroot,stage)
+        link_evidence=probe_target_link(groups,toolroot,stage,runtime) if probe_link else None
     a=[row['areas'] for row in rows.values()]
-    return {'schema':1,'kind':'native-prelink-input-inventory',
+    result={'schema':1,'kind':'native-prelink-input-inventory',
             'groups':[{k:v for k,v in g.items() if k not in ('archive','members')}
                       for g in groups],
             'source_module_count':len(rows),
@@ -191,10 +263,13 @@ def prepare(base,base_pin,extension,extension_pin,package_cache,base_layout='com
             'unresolved_before_link':unresolved,
             'unbound_hal_symbols':list(native.EXPECTED_HAL),
             'runtime_provider_evidence':runtime,
-            'original_input_used':False,'target_link_attempted':False,
+            'original_input_used':False,'target_link_attempted':bool(probe_link),
             'target_placement_verified':False,'hal_binding_verified':False,
             'full_target_firmware_built':False,'full_G2_qualification':False,
             'hardware_validated':False,'image_exported':False,'release_approved':False}
+    if link_evidence is not None:
+        result['provisional_link_diagnostic']=link_evidence
+    return result
 
 
 def main(argv=None):
@@ -205,10 +280,11 @@ def main(argv=None):
     p.add_argument('--extension-dir',type=Path,required=True)
     p.add_argument('--extension-sha256',required=True)
     p.add_argument('--package-cache',type=Path,required=True)
+    p.add_argument('--probe-link',action='store_true',help='real SDCC diagnostic linker run, no output image')
     a=p.parse_args(argv)
     try:
         r=prepare(a.base_dir,a.base_sha256,a.extension_dir,a.extension_sha256,
-                  a.package_cache,a.base_layout)
+                  a.package_cache,a.base_layout,a.probe_link)
         print(json.dumps(r,sort_keys=True,indent=2))
     except (OSError,ValueError,TypeError,KeyError,AttributeError,RuntimeError,subprocess.SubprocessError) as e:
         print('FAIL: '+str(e),file=sys.stderr)
