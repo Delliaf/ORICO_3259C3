@@ -255,3 +255,7 @@ REPORT_DIAG8C.md. Exact stock local witness both backups, 4 span checks/image, s
 ## DIAG.8d — direct SMART / USB Bench comparison
 
 REPORT_DIAG8D.md. Existing smart mode accepts saved031/050 selected report as second file; compares reported geometry/rotation, preserves missing/error/inconsistent SMART observations and historical candidate provenance. Five new groups,98 collected/95 PASS/3 SKIP. Actual SMART JSON absent; source-only fixtures. 8c stock RC16 static evidence and actual selected report matches retained. No hardware, firmware, private transfer or gates closed.
+
+## DIAG.8e — saved SMART history comparison
+
+REPORT_DIAG8E.md. Two ATA SMART reports; local reported identity/geometry/time gate, selected numeric deltas only, no identifiers exported, no physical power-loss/freshness/health proof. 5 new groups,103 collected/100 PASS/3 SKIP. Actual pair absent. No hardware/writes/firmware/private transfer.

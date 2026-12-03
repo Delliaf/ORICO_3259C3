@@ -22,6 +22,7 @@ import power_stage as stage
 import capture_events
 import media_evidence as media
 import smart_media_compare as smart_media
+import smart_history
 
 MODES = ('session', 'response', 'timing', 'native', 'uart', 'bench', 'flash', 'power', 'incidents', 'standard', 'smart', 'batch', 'batch-partial', 'policy-evidence', 'batch-timing', 'power-stage', 'capture-events', 'media-evidence')
 LIMITS = {'session': 8<<20, 'response': 65539, 'timing': 4<<20,
@@ -125,6 +126,9 @@ def analyze(mode, source, kind='vpd', catalog=None, spans=None):
             if isinstance(second, dict) and second.get('schema') == 'orico.usb.trial.v1':
                 result = smart_media.compare(obj, second)
                 human = 'SMART/USB Bench selected media comparison'
+            elif isinstance(second, dict) and 'json_format_version' in second:
+                result = smart_history.compare(obj, second)
+                human = 'Saved ATA SMART observation comparison'
             else:
                 result = smart.compare(obj, second)
                 human = 'SMART/SCSI cross-report comparison'
