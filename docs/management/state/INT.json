@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "record_type": "resume",
+  "role": "INT",
+  "instruction_version": "1.0",
+  "branch": "docs/integration-f05-lineage-20261203",
+  "pr": 37,
+  "issues": [
+    17
+  ],
+  "verified_checkpoint": "260d2a139bd51fdb022e51f511a4bbb21ee28f44",
+  "observed_head": "260d2a139bd51fdb022e51f511a4bbb21ee28f44",
+  "owned_paths": [
+    "docs/integration/",
+    "docs/management/state/INT.json"
+  ],
+  "dependencies": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "452462b1cf5d45f9a6b193a10948fd9049ec1b56"
+    },
+    {
+      "commit": "f62edd880cbc55e852e3224b82326a917271af55",
+      "path": "release/handoffs/2026-12-03-W08.31-registered-builder.md",
+      "blob": "bcc826b601dae448b2a8aab6ec91ac88727477c6"
+    },
+    {
+      "commit": "cb653ea59233c19a43e9bf1862c21ef8d4356573",
+      "path": "research/recovery/classic/test_flush_lifecycle_iu_phase16.py",
+      "blob": "f09decf67b262da591b5a5fecbed38b6d511f831"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/test_flush_lifecycle_iu_phase16.py",
+      "blob": "f09decf67b262da591b5a5fecbed38b6d511f831"
+    },
+    {
+      "commit": "f62edd880cbc55e852e3224b82326a917271af55",
+      "path": "patches/native/flush_packed_gate.py",
+      "blob": "faf3592c786174ca1c4d038d7d32ed80517cff02"
+    },
+    {
+      "commit": "f62edd880cbc55e852e3224b82326a917271af55",
+      "path": "patches/native/flush_latch_probe.py",
+      "blob": "a2179b1840b4e560ad7b0cb5dcdca184b2944029"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner-local original SPI baseline",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "unverified",
+      "scope": "INT did not access or rehash owner original; author reports only"
+    },
+    {
+      "label": "Generated Phase16 W2 lift",
+      "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+      "availability": "unverified",
+      "scope": "No private input read or copied; identity reported by authors"
+    }
+  ],
+  "goal": "Unify technical knowledge with traceable provenance and canonical original/NAS source; TASK-17-001 F05 inventory only, no promotion.",
+  "understanding": "Original Reference, Classic, Hybrid, Native differ. W04 wait gate and W05 error-lifetime counterexample are compatible. Classic v2 and W08.29/30 share Phase16 lift and W05 fixture ancestry; local staging is not physical delivery. W08 owns building; AUDIT owns review; LEAD owns task queue.",
+  "current_state": "F05 scoped inventory checkpoint submitted for AUDIT; PR37 draft. Initial broader tree inventory preserved in #17 comment 7377252323; previous source HEAD delta not yet fully reconciled. PR36 reviewed at b0455e395eac9fad212d57fd93871831bb8e0db6, 8/8 pins matched.",
+  "active_tasks": [
+    "TASK-17-001"
+  ],
+  "completed": [
+    "Task claim #7377604000",
+    "34 scoped paths enumerated with exact Git pins, 6 local propositions, common fixture verified across history",
+    "PR36 scoped review #6169444698"
+  ],
+  "unfinished": [
+    "Inspect W04 historical probe and W05/W08 result JSON semantics",
+    "Reconcile independent engine/oracle and negative tests with AUDIT TASK-17-002",
+    "Broader per-file semantic inventory and cross-branch dedup; W01/DIAG, GHIDRA, EMU changed heads since prior inventory",
+    "Propose canonical knowledge only after review"
+  ],
+  "discarded_hypotheses": [
+    "W05 v1 changed-selector bypass and inconsistent prior error states retained; v2 scope not arbitrary ownership proof",
+    "W08.29 packed profiles still have scoped local failure; W08.30 intervention is not target repair",
+    "Do not count shared W05 fixture/lift and repeats as independent engines or physical confirmation"
+  ],
+  "limitations": [
+    "Proposed lineage and claim labels only; no canonical promotion",
+    "Source inspections selective; result JSON content and broader semantic inventory unfinished",
+    "Original and Phase16 private inputs not verified by INT",
+    "Firmware, target compilation, physical behavior and recovery drill NOT RUN",
+    "Formal AUDIT conclusion pending"
+  ],
+  "open_questions": [
+    "Immutable command ownership/generation, physical mapping, stale response and retirement",
+    "IRQ/ABI/placement and true physical delivery",
+    "Prior sense ownership and policy"
+  ],
+  "consumed_results": [],
+  "tests": [
+    {
+      "id": "INT-TASK-17-001-metadata-01",
+      "source": [
+        {
+          "commit": "260d2a139bd51fdb022e51f511a4bbb21ee28f44",
+          "path": "docs/integration/F05-LINEAGE.json",
+          "blob": "e0d5277cfe137ff0cebf32c8d8a47f9f66dc1116"
+        },
+        {
+          "commit": "cb653ea59233c19a43e9bf1862c21ef8d4356573",
+          "path": "research/recovery/classic/test_flush_lifecycle_iu_phase16.py",
+          "blob": "f09decf67b262da591b5a5fecbed38b6d511f831"
+        },
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/test_flush_lifecycle_iu_phase16.py",
+          "blob": "f09decf67b262da591b5a5fecbed38b6d511f831"
+        }
+      ],
+      "inputs": [],
+      "command": "Read GitHub commit/path/blob and parse ledger JSON; count scoped paths and compare historical/current fixture blob.",
+      "tool_versions": {
+        "environment": "GitHub connector + JS"
+      },
+      "outcome": "pass",
+      "exit_code": null,
+      "expected": "34 unique commit/path pairs with valid blob format, historical/current fixture SHA equal",
+      "actual": "34 distinct pinned paths, all blob formats valid; same fixture blob verified at both commits",
+      "result_sha256": null,
+      "limitations": [
+        "Metadata check only; not all result JSON contents or source semantics independently checked"
+      ],
+      "oracle": "GitHub Git object metadata",
+      "engine": "Connector + JS assertions",
+      "negative_controls": []
+    },
+    {
+      "id": "INT-TASK-17-001-firmware-reproduction-01",
+      "source": [
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/HANDOFF.md",
+          "blob": "452462b1cf5d45f9a6b193a10948fd9049ec1b56"
+        },
+        {
+          "commit": "f62edd880cbc55e852e3224b82326a917271af55",
+          "path": "release/handoffs/2026-12-03-W08.31-registered-builder.md",
+          "blob": "bcc826b601dae448b2a8aab6ec91ac88727477c6"
+        },
+        {
+          "commit": "f62edd880cbc55e852e3224b82326a917271af55",
+          "path": "patches/native/flush_packed_gate.py",
+          "blob": "faf3592c786174ca1c4d038d7d32ed80517cff02"
+        },
+        {
+          "commit": "f62edd880cbc55e852e3224b82326a917271af55",
+          "path": "patches/native/flush_latch_probe.py",
+          "blob": "a2179b1840b4e560ad7b0cb5dcdca184b2944029"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original SPI baseline",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "unverified",
+          "scope": "INT did not access or rehash owner original; author reports only"
+        },
+        {
+          "label": "Generated Phase16 W2 lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "unverified",
+          "scope": "No private input read or copied; identity reported by authors"
+        }
+      ],
+      "command": "Author reproduction recipes linked in F05 handoffs; no independent execution in this checkpoint",
+      "tool_versions": {},
+      "outcome": "not_run",
+      "exit_code": null,
+      "expected": "Independent scoped replay of author results and negative controls",
+      "actual": "NOT RUN; private inputs not verified by INT, AUDIT review pending",
+      "result_sha256": null,
+      "limitations": [
+        "No physical USB/SATA or target qualification",
+        "No independent engine/oracle claim"
+      ],
+      "oracle": "Not established by INT",
+      "engine": "Not run",
+      "negative_controls": []
+    }
+  ],
+  "blockers": [
+    "No AUDIT acceptance or formal blocker closure; no knowledge promotion",
+    "Private inputs unverified in INT session"
+  ],
+  "next_action": "Read main AGENTS/roles/MEMORY, live INT PR37 and #17 queue, AUDIT TASK-17-002 status; reconcile against checkpoint. Inspect pinned result JSON and W04 probe before proposing accepted records. Do not redo tree counts or change firmware.",
+  "details": [
+    {
+      "commit": "260d2a139bd51fdb022e51f511a4bbb21ee28f44",
+      "path": "docs/integration/F05-LINEAGE.md",
+      "blob": "c2e1ce5c4041866445aa9623e45dc9b823007f22"
+    },
+    {
+      "commit": "260d2a139bd51fdb022e51f511a4bbb21ee28f44",
+      "path": "docs/integration/F05-LINEAGE.json",
+      "blob": "e0d5277cfe137ff0cebf32c8d8a47f9f66dc1116"
+    }
+  ]
+}
