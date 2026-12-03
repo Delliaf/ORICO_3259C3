@@ -120,3 +120,6 @@ See [W1_SCHEDULER_FRAME.md](W1_SCHEDULER_FRAME.md). DIAG f66b487 scheduler evide
 
 ## 2026-12-03 — W1 nested direct-call frame contracts
 See [W1_NESTED_FRAMES.md](W1_NESTED_FRAMES.md). 739 classified direct CALL targets, two tiers: strict266 accepted incl3 nested; isolated-XDATA508 incl28 nested (overlapping tiers), max additional stack4/depth2. 231 isolated-tier refused; all-path explicit CFG only, fixed intact upper-IRAM frame, no physical bus/IRQ or register ABI proof. 9 synthetic checks and two identical original local reports. No ATL/new workflow/private CI input. Next actual nested replay, computed dispatch and latest DIAG ring producers.
+
+## 2026-12-03 — W1 inline special continuations
+See [W1_INLINE_DISPATCH.md](W1_INLINE_DISPATCH.md). Original6 tables/24576 byte-selector cases and5 four-byte copy sites/320 cases, explicit IRAM stack, exact catalog/bytes, two identical reports, negative range check rejected. Both helpers consume original return frame and end at computed JMP, not ordinary RET; nested copy helper RET verified. All25 archived W1 computed JMP mechanisms classified with DIAG callbacks/scheduler, actual dynamic targets remain unresolved. No ATL/new workflow/private CI input or physical/IRQ proof. Next fresh ring producer evidence, nested ABI and independent Ghidra/native qualification.
