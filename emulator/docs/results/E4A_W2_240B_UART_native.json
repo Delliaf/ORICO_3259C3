@@ -1,0 +1,408 @@
+{
+  "abi": 15,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": 34,
+  "hardware_validated": false,
+  "matrix_sha256": "5294bd06ba8d4cf6c411772aa71cd817df9fc3995ea64c66771e1d829c87c592",
+  "replays": 34,
+  "rows": [
+    {
+      "completion_ticks": 2,
+      "completions": 31,
+      "event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e",
+      "fault": {
+        "address": 20472,
+        "detail": "XDATA read not modeled/permitted",
+        "next_pc": 43836,
+        "opcode": 224,
+        "pc": 43836,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "jumps": [
+        9368
+      ],
+      "pc": 43836,
+      "pending_completion": null,
+      "selector": 28,
+      "steps": 26732,
+      "stop": "trap",
+      "tx": 31
+    },
+    {
+      "completion_ticks": 2,
+      "completions": 33,
+      "event_sha256": "a305c5c57717049b4ae58955db1ba6ebcaeeba2c3a1166856eca05438065265c",
+      "fault": {
+        "address": 20472,
+        "detail": "XDATA read not modeled/permitted",
+        "next_pc": 43836,
+        "opcode": 224,
+        "pc": 43836,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "jumps": [
+        9381
+      ],
+      "pc": 43836,
+      "pending_completion": null,
+      "selector": 31,
+      "steps": 26780,
+      "stop": "trap",
+      "tx": 33
+    },
+    {
+      "completion_ticks": 2,
+      "completions": 30,
+      "event_sha256": "4dec6b19edf911d6dc0edb7efa9ea1c0b4f4051b24de4fbd8c7f0f720aab364b",
+      "fault": {
+        "address": 20472,
+        "detail": "XDATA read not modeled/permitted",
+        "next_pc": 43836,
+        "opcode": 224,
+        "pc": 43836,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "jumps": [
+        9391
+      ],
+      "pc": 43836,
+      "pending_completion": null,
+      "selector": 32,
+      "steps": 26745,
+      "stop": "trap",
+      "tx": 30
+    },
+    {
+      "completion_ticks": 2,
+      "completions": 32,
+      "event_sha256": "a1ca62bd0384be683dbd5ea246266534a039060eb3c76db07c172d6b9b95d6e1",
+      "fault": {
+        "address": 20472,
+        "detail": "XDATA read not modeled/permitted",
+        "next_pc": 43836,
+        "opcode": 224,
+        "pc": 43836,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "jumps": [
+        9410
+      ],
+      "pc": 43836,
+      "pending_completion": null,
+      "selector": 55,
+      "steps": 26777,
+      "stop": "trap",
+      "tx": 32
+    },
+    {
+      "completion_ticks": 2,
+      "completions": 33,
+      "event_sha256": "bd49f2dffa7ff2d0d992fe0d9b8f7de6cd375ff790f876c1fa32ff49fcfc59f4",
+      "fault": {
+        "address": 20472,
+        "detail": "XDATA read not modeled/permitted",
+        "next_pc": 43836,
+        "opcode": 224,
+        "pc": 43836,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "jumps": [
+        9423
+      ],
+      "pc": 43836,
+      "pending_completion": null,
+      "selector": 98,
+      "steps": 26803,
+      "stop": "trap",
+      "tx": 33
+    },
+    {
+      "completion_ticks": 2,
+      "completions": 26,
+      "event_sha256": "68637866c761bfeea68af1a5520f582529604bca7525fcfc101111c892f817ca",
+      "fault": {
+        "address": 28992,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 41531,
+        "opcode": 240,
+        "pc": 41531,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "jumps": [
+        9442
+      ],
+      "pc": 41531,
+      "pending_completion": null,
+      "selector": 127,
+      "steps": 26735,
+      "stop": "trap",
+      "tx": 26
+    },
+    {
+      "completion_ticks": 2,
+      "completions": 32,
+      "event_sha256": "457007516eb2a6dd139017bfeed25eeaa5270ed3a6d6ae1a5dec2fd970ca5f86",
+      "fault": {
+        "address": 20472,
+        "detail": "XDATA read not modeled/permitted",
+        "next_pc": 43836,
+        "opcode": 224,
+        "pc": 43836,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "jumps": [
+        9472
+      ],
+      "pc": 43836,
+      "pending_completion": null,
+      "selector": 140,
+      "steps": 26810,
+      "stop": "trap",
+      "tx": 32
+    },
+    {
+      "completion_ticks": 2,
+      "completions": 26,
+      "event_sha256": "68637866c761bfeea68af1a5520f582529604bca7525fcfc101111c892f817ca",
+      "fault": {
+        "address": 28992,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 41531,
+        "opcode": 240,
+        "pc": 41531,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "jumps": [
+        9485
+      ],
+      "pc": 41531,
+      "pending_completion": null,
+      "selector": 157,
+      "steps": 26757,
+      "stop": "trap",
+      "tx": 26
+    },
+    {
+      "completion_ticks": 2,
+      "completions": 38,
+      "event_sha256": "2d4de6608924441c131178ff95340ae6cf1b01439dba57fb7c954718c5d954fc",
+      "fault": {
+        "address": 20472,
+        "detail": "XDATA read not modeled/permitted",
+        "next_pc": 43836,
+        "opcode": 224,
+        "pc": 43836,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "jumps": [
+        9515
+      ],
+      "pc": 43836,
+      "pending_completion": null,
+      "selector": 161,
+      "steps": 26904,
+      "stop": "trap",
+      "tx": 38
+    },
+    {
+      "completion_ticks": 2,
+      "completions": 31,
+      "event_sha256": "a70971501a7c7bf77f17c41222a72d7cc604bc6f6add3df6079ade5cc35c0d90",
+      "fault": {
+        "address": 20472,
+        "detail": "XDATA read not modeled/permitted",
+        "next_pc": 43836,
+        "opcode": 224,
+        "pc": 43836,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "jumps": [
+        9528
+      ],
+      "pc": 43836,
+      "pending_completion": null,
+      "selector": 191,
+      "steps": 26842,
+      "stop": "trap",
+      "tx": 31
+    },
+    {
+      "completion_ticks": 2,
+      "completions": 32,
+      "event_sha256": "abbbf56c20c45f232c98ab7a70472458c61622af148d1d452122d81c145f1aec",
+      "fault": {
+        "address": 20472,
+        "detail": "XDATA read not modeled/permitted",
+        "next_pc": 43836,
+        "opcode": 224,
+        "pc": 43836,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "jumps": [
+        9544
+      ],
+      "pc": 43836,
+      "pending_completion": null,
+      "selector": 194,
+      "steps": 26857,
+      "stop": "trap",
+      "tx": 32
+    },
+    {
+      "completion_ticks": 2,
+      "completions": 38,
+      "event_sha256": "3250b2e3d1e2551663e79cd47c969499d660ac15ff966aac8c08f9cd610aebf4",
+      "fault": {
+        "address": 20472,
+        "detail": "XDATA read not modeled/permitted",
+        "next_pc": 43836,
+        "opcode": 224,
+        "pc": 43836,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "jumps": [
+        9595
+      ],
+      "pc": 43836,
+      "pending_completion": null,
+      "selector": 200,
+      "steps": 26937,
+      "stop": "trap",
+      "tx": 38
+    },
+    {
+      "completion_ticks": 2,
+      "completions": 35,
+      "event_sha256": "e27208ca692bfba91007d202ffd803707dc76ca778eb73783d9edeabd1c4abaf",
+      "fault": {
+        "address": 20472,
+        "detail": "XDATA read not modeled/permitted",
+        "next_pc": 43836,
+        "opcode": 224,
+        "pc": 43836,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "jumps": [
+        9608
+      ],
+      "pc": 43836,
+      "pending_completion": null,
+      "selector": 239,
+      "steps": 26912,
+      "stop": "trap",
+      "tx": 35
+    },
+    {
+      "completion_ticks": 2,
+      "completions": 26,
+      "event_sha256": "68637866c761bfeea68af1a5520f582529604bca7525fcfc101111c892f817ca",
+      "fault": {
+        "address": 28992,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 41531,
+        "opcode": 240,
+        "pc": 41531,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "jumps": [
+        9621
+      ],
+      "pc": 41531,
+      "pending_completion": null,
+      "selector": 0,
+      "steps": 26819,
+      "stop": "trap",
+      "tx": 26
+    },
+    {
+      "completion_ticks": 2,
+      "completions": 26,
+      "event_sha256": "68637866c761bfeea68af1a5520f582529604bca7525fcfc101111c892f817ca",
+      "fault": {
+        "address": 28992,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 41531,
+        "opcode": 240,
+        "pc": 41531,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "jumps": [
+        9621
+      ],
+      "pc": 41531,
+      "pending_completion": null,
+      "selector": 255,
+      "steps": 26819,
+      "stop": "trap",
+      "tx": 26
+    },
+    {
+      "completion_ticks": null,
+      "completions": 0,
+      "event_sha256": "fed5b89de3df5f5b202e0bfb9e635cac7e8bbc21eec6e51a39109296fdaf9745",
+      "fault": null,
+      "jumps": [],
+      "pc": 56539,
+      "pending_completion": null,
+      "selector": 28,
+      "steps": 26855,
+      "stop": "budget",
+      "tx": 1
+    },
+    {
+      "completion_ticks": 64,
+      "completions": 30,
+      "event_sha256": "bfb916fade2a67d8bbd29742c6ade921073188d0fb9a6ead9aa9ae9f23993b54",
+      "fault": {
+        "address": 20472,
+        "detail": "XDATA read not modeled/permitted",
+        "next_pc": 43836,
+        "opcode": 224,
+        "pc": 43836,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "jumps": [
+        9368
+      ],
+      "pc": 43836,
+      "pending_completion": 28462,
+      "selector": 28,
+      "steps": 28402,
+      "stop": "trap",
+      "tx": 31
+    }
+  ],
+  "scope": "original reset through UART and computed selector; explicit TI completion"
+}
