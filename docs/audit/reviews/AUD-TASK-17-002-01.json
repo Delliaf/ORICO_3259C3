@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "record_type": "review",
+  "revision": 1,
+  "supersedes": null,
+  "reviewer": "AUDIT-20261203",
+  "reviewer_role": "AUDIT",
+  "date": "2026-12-03",
+  "task_id": "TASK-17-002",
+  "source": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "452462b1cf5d45f9a6b193a10948fd9049ec1b56"
+    },
+    {
+      "commit": "f62edd880cbc55e852e3224b82326a917271af55",
+      "path": "release/handoffs/2026-12-03-W08.31-registered-builder.md",
+      "blob": "bcc826b601dae448b2a8aab6ec91ac88727477c6"
+    },
+    {
+      "commit": "7054865681ff33fa59e364786c3957a1742c7557",
+      "path": "research/write/probe.py",
+      "blob": "303afdcac330794681bf944cd8633397daf9a54e"
+    },
+    {
+      "commit": "7054865681ff33fa59e364786c3957a1742c7557",
+      "path": "research/write/next_probe.py",
+      "blob": "32328d01eecff2d6d63e9d837815a4c96b2f53c2"
+    },
+    {
+      "commit": "cb653ea59233c19a43e9bf1862c21ef8d4356573",
+      "path": "research/recovery/classic/test_flush_lifecycle_iu_phase16.py",
+      "blob": "f09decf67b262da591b5a5fecbed38b6d511f831"
+    },
+    {
+      "commit": "cb653ea59233c19a43e9bf1862c21ef8d4356573",
+      "path": "research/recovery/classic/FLUSH-LIFECYCLE-IU-PHASE16-RESULT.json",
+      "blob": "a8e89b02d9e84528f15d0f3e4db69c76fe3f2d88"
+    },
+    {
+      "commit": "469e5a9f6fd52543cf04aaca67ea2619e2d37d5d",
+      "path": "patches/native/flush_packed_gate.py",
+      "blob": "faf3592c786174ca1c4d038d7d32ed80517cff02"
+    },
+    {
+      "commit": "469e5a9f6fd52543cf04aaca67ea2619e2d37d5d",
+      "path": "release/handoffs/2026-12-03-W08.29-flush-packed.json",
+      "blob": "ed6b47778c9377c2f3818a0586d432b934d32845"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/test_flush_guard_v2_lifecycle.py",
+      "blob": "15d12a1e6d599309151947752a76a2a678d9854e"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/FLUSH-GUARD-V2-HANDOFF.md",
+      "blob": "5419b5bd30e71a74a63846af05e10502d652ac21"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/FLUSH-GUARD-V2-RESULT.json",
+      "blob": "f9fc558aa31e86d3c25a1b4ed85acb4625fbf15e"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/FLUSH-GUARD-V2-SCOPE-RESULT.json",
+      "blob": "700b928ccd217adef4ee01f2d3e4712687ff58ec"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/FLUSH-GUARD-V2-LIFECYCLE-RESULT.json",
+      "blob": "703d8570997ddf441369fecd9d5bfbdd36f7df5d"
+    },
+    {
+      "commit": "f62edd880cbc55e852e3224b82326a917271af55",
+      "path": "release/handoffs/2026-12-03-W08.30-flush-latch.md",
+      "blob": "4cf7c1b7287a1a6a2ef131cd972a53a8a77918c8"
+    }
+  ],
+  "evidence": [
+    "EVID-AUD17-002-01@1",
+    "EVID-AUD17-002-02@1",
+    "EVID-AUD17-002-03@1",
+    "EVID-AUD17-002-04@1",
+    "EVID-AUD17-002-05@1",
+    "EVID-AUD17-002-06@1",
+    "EVID-AUD17-002-07@1",
+    "EVID-AUD17-002-08@1",
+    "EVID-AUD17-002-09@1",
+    "EVID-AUD17-002-10@1",
+    "EVID-AUD17-002-11@1",
+    "EVID-AUD17-002-12@1",
+    "EVID-AUD17-002-13@1",
+    "EVID-AUD17-002-14@1",
+    "EVID-AUD17-002-15@1"
+  ],
+  "id": "AUD-TASK-17-002-01",
+  "objects": [
+    "OBJ-AUD17-002-LINEAGE@1"
+  ],
+  "scope": "Independent source-lineage and archived-result consistency check only; not a new machine test.",
+  "status": "pass",
+  "reproduced_tests": [
+    {
+      "id": "AUD17-002-METADATA-01",
+      "source": [
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/PROCESS.md",
+          "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+        },
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/HANDOFF.md",
+          "blob": "452462b1cf5d45f9a6b193a10948fd9049ec1b56"
+        },
+        {
+          "commit": "f62edd880cbc55e852e3224b82326a917271af55",
+          "path": "release/handoffs/2026-12-03-W08.31-registered-builder.md",
+          "blob": "bcc826b601dae448b2a8aab6ec91ac88727477c6"
+        },
+        {
+          "commit": "7054865681ff33fa59e364786c3957a1742c7557",
+          "path": "research/write/probe.py",
+          "blob": "303afdcac330794681bf944cd8633397daf9a54e"
+        },
+        {
+          "commit": "7054865681ff33fa59e364786c3957a1742c7557",
+          "path": "research/write/next_probe.py",
+          "blob": "32328d01eecff2d6d63e9d837815a4c96b2f53c2"
+        },
+        {
+          "commit": "cb653ea59233c19a43e9bf1862c21ef8d4356573",
+          "path": "research/recovery/classic/test_flush_lifecycle_iu_phase16.py",
+          "blob": "f09decf67b262da591b5a5fecbed38b6d511f831"
+        },
+        {
+          "commit": "cb653ea59233c19a43e9bf1862c21ef8d4356573",
+          "path": "research/recovery/classic/FLUSH-LIFECYCLE-IU-PHASE16-RESULT.json",
+          "blob": "a8e89b02d9e84528f15d0f3e4db69c76fe3f2d88"
+        },
+        {
+          "commit": "469e5a9f6fd52543cf04aaca67ea2619e2d37d5d",
+          "path": "patches/native/flush_packed_gate.py",
+          "blob": "faf3592c786174ca1c4d038d7d32ed80517cff02"
+        },
+        {
+          "commit": "469e5a9f6fd52543cf04aaca67ea2619e2d37d5d",
+          "path": "release/handoffs/2026-12-03-W08.29-flush-packed.json",
+          "blob": "ed6b47778c9377c2f3818a0586d432b934d32845"
+        },
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/test_flush_guard_v2_lifecycle.py",
+          "blob": "15d12a1e6d599309151947752a76a2a678d9854e"
+        },
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/FLUSH-GUARD-V2-HANDOFF.md",
+          "blob": "5419b5bd30e71a74a63846af05e10502d652ac21"
+        },
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/FLUSH-GUARD-V2-RESULT.json",
+          "blob": "f9fc558aa31e86d3c25a1b4ed85acb4625fbf15e"
+        },
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/FLUSH-GUARD-V2-SCOPE-RESULT.json",
+          "blob": "700b928ccd217adef4ee01f2d3e4712687ff58ec"
+        },
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/FLUSH-GUARD-V2-LIFECYCLE-RESULT.json",
+          "blob": "703d8570997ddf441369fecd9d5bfbdd36f7df5d"
+        },
+        {
+          "commit": "f62edd880cbc55e852e3224b82326a917271af55",
+          "path": "release/handoffs/2026-12-03-W08.30-flush-latch.md",
+          "blob": "4cf7c1b7287a1a6a2ef131cd972a53a8a77918c8"
+        }
+      ],
+      "inputs": [],
+      "command": "Fetch 15 exact commit/path pairs with GitHub fetch_file; compare returned blob SHAs, parse the five archived JSON result files, compare fixture references and scenario maps, sum totals, inspect the three harness source files; see TASK-17-002-F05.md.",
+      "tool_versions": {
+        "github_connector": "current connected session",
+        "javascript": "tool runtime; version unavailable"
+      },
+      "outcome": "pass",
+      "exit_code": null,
+      "expected": "All ten source/metadata consistency assertions true.",
+      "actual": "10/10 assertions true; 15 GitHub-reported blob SHAs equal expected pins.",
+      "result_sha256": null,
+      "limitations": [
+        "No local recomputation of Git blob hash from raw bytes",
+        "No execution of firmware or author tests",
+        "No independent hardware or semantic oracle"
+      ],
+      "oracle": "Independently specified provenance and arithmetic comparisons; no firmware oracle",
+      "engine": "GitHub connector and JavaScript metadata comparisons",
+      "negative_controls": []
+    }
+  ],
+  "missing_inputs": [],
+  "independence": {
+    "engine": "independent",
+    "oracle": "independent",
+    "shared_ancestors": [],
+    "reason": "Independent metadata/arithmetic review; not independent original-firmware execution."
+  },
+  "findings": [
+    "15/15 pinned blob metadata matched; 10/10 consistency assertions passed.",
+    "Confirmed shared source, fixture and C-lift ancestry; packed comparisons do not constitute independent firmware evidence.",
+    "Guard matrices total 6432 cases; counts and subsets must not be added as independent tests."
+  ],
+  "blockers": [],
+  "limitations": [
+    "Review pass covers metadata only; no firmware qualification.",
+    "Local evidence aliases defined in companion F05 report, not promoted registry IDs."
+  ]
+}

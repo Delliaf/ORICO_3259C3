@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "record_type": "review",
+  "revision": 1,
+  "supersedes": null,
+  "reviewer": "AUDIT-20261204",
+  "reviewer_role": "AUDIT",
+  "date": "2026-12-04",
+  "task_id": "TASK-17-008",
+  "id": "AUD-TASK-17-008-01",
+  "objects": [
+    "OBJ-AUD17-008-STANDALONE@1"
+  ],
+  "source": [
+    {
+      "commit": "ec6b4e205eb795174db6a33f14a978bf7c7ed5ac",
+      "path": "research/recovery/classic/FIRST-TRIAL-SCOPE-REVIEW.md",
+      "blob": "94074ab5391a214379387ba425aa08198ff76de1"
+    },
+    {
+      "commit": "ec6b4e205eb795174db6a33f14a978bf7c7ed5ac",
+      "path": "research/recovery/classic/no-auto-standby.json",
+      "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+    },
+    {
+      "commit": "6cbaaa1c11146f7541e19139d8c44f96484a7597",
+      "path": "research/recovery/classic/EXP02-HANDOFF.md",
+      "blob": "1abb0851f15cbde880c9544819317687eb40f715"
+    },
+    {
+      "commit": "0f932277720918f679b5350272527df2c258e520",
+      "path": "release/handoffs/2026-12-02-W08.6-exp02-w03.md",
+      "blob": "a197025765cae5ba655658390e310944f2ef5398"
+    },
+    {
+      "commit": "c6cf39af97c58457f6154df8fcb5028df4ee8229",
+      "path": "release/handoffs/2026-12-04-W08.38B-standby-review.md",
+      "blob": "b25eb9d09742100d7b605ac64f28b7d7cdd18466"
+    },
+    {
+      "commit": "c6cf39af97c58457f6154df8fcb5028df4ee8229",
+      "path": "release/handoffs/2026-12-04-W08.38B-standby-review.json",
+      "blob": "cae590d8d9c4923acec01eaa9a57b9566822ca1c"
+    },
+    {
+      "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+      "path": "release/handoffs/2026-12-04-W08.38C-joint-and-standby-server.md",
+      "blob": "a607f48b227852923fbb381ef3b876a2be9594a3"
+    },
+    {
+      "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+      "path": "release/handoffs/2026-12-04-W08.38C-standby-server.json",
+      "blob": "57e50ad3cca769823ebcd746b342cdc05fc3640f"
+    },
+    {
+      "commit": "180577c7829fa25e7e8b33f2dc6643418116b7ab",
+      "path": "release/handoffs/2026-12-04-W08.38A-actual-batch.md",
+      "blob": "61fe9db029a321866a92f2d8674885ce3c73474d"
+    },
+    {
+      "commit": "455c8ab04cb55be8402c5512b6a88cef4a2b4c1e",
+      "path": "docs/audit/reviews/TASK-17-008-STANDALONE-DELTA.md",
+      "blob": "b0b5d7447605a93876c90361e35cbc99ab9b11bc"
+    }
+  ],
+  "scope": "Exact standalone historical No Auto Standby candidate SHA256 03dc56137b38034441e782400dd397e8341d7fa7f3ac0fe050fec2119c717d39; independent documentary review only.",
+  "status": "conditional",
+  "evidence": [],
+  "reproduced_tests": [
+    {
+      "id": "AUD-008-STANDALONE-CONSISTENCY",
+      "source": [
+        {
+          "commit": "ec6b4e205eb795174db6a33f14a978bf7c7ed5ac",
+          "path": "research/recovery/classic/no-auto-standby.json",
+          "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+        },
+        {
+          "commit": "c6cf39af97c58457f6154df8fcb5028df4ee8229",
+          "path": "release/handoffs/2026-12-04-W08.38B-standby-review.json",
+          "blob": "cae590d8d9c4923acec01eaa9a57b9566822ca1c"
+        },
+        {
+          "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+          "path": "release/handoffs/2026-12-04-W08.38C-standby-server.json",
+          "blob": "57e50ad3cca769823ebcd746b342cdc05fc3640f"
+        }
+      ],
+      "inputs": [],
+      "command": "Fetch three pinned Git JSON documents, verify returned blob identifiers, parse and compare twelve independently specified report consistency assertions.",
+      "tool_versions": {
+        "github_connector": "current connected session",
+        "javascript": "runtime version unavailable"
+      },
+      "outcome": "pass",
+      "exit_code": null,
+      "expected": "Identical baseline, manifest, candidate and declared changes/checksums/finite scope; negative qualification/export flags preserved.",
+      "actual": "12/12 consistency assertions passed; three exact Git blob IDs matched. See report.",
+      "result_sha256": null,
+      "limitations": [
+        "No recomputation of firmware SHA/CRC from original bytes",
+        "No execution of author test or original firmware",
+        "Reported finite CODE checks and identical outputs are not physical proof"
+      ],
+      "oracle": "Independently specified document equality, arithmetic and scope constraints",
+      "engine": "Independent JavaScript metadata comparisons",
+      "negative_controls": []
+    },
+    {
+      "id": "AUD-008-NATIVE-REPLAY",
+      "source": [
+        {
+          "commit": "6cbaaa1c11146f7541e19139d8c44f96484a7597",
+          "path": "research/recovery/classic/EXP02-HANDOFF.md",
+          "blob": "1abb0851f15cbde880c9544819317687eb40f715"
+        },
+        {
+          "commit": "0f932277720918f679b5350272527df2c258e520",
+          "path": "release/handoffs/2026-12-02-W08.6-exp02-w03.md",
+          "blob": "a197025765cae5ba655658390e310944f2ef5398"
+        }
+      ],
+      "inputs": [],
+      "command": "New independent exact candidate original comparison; NOT RUN in this audit.",
+      "tool_versions": {},
+      "outcome": "not_run",
+      "exit_code": null,
+      "expected": "New independent exact candidate original comparison",
+      "actual": "Task scope is paper review; existing bounded historical author execution retained, not repeated.",
+      "result_sha256": null,
+      "limitations": [
+        "Task scope is paper review; existing bounded historical author execution retained, not repeated."
+      ],
+      "oracle": "Qualified independent evidence required",
+      "engine": "Not exercised by AUDIT",
+      "negative_controls": []
+    },
+    {
+      "id": "AUD-008-PHYSICAL",
+      "source": [
+        {
+          "commit": "ec6b4e205eb795174db6a33f14a978bf7c7ed5ac",
+          "path": "research/recovery/classic/FIRST-TRIAL-SCOPE-REVIEW.md",
+          "blob": "94074ab5391a214379387ba425aa08198ff76de1"
+        },
+        {
+          "commit": "c6cf39af97c58457f6154df8fcb5028df4ee8229",
+          "path": "release/handoffs/2026-12-04-W08.38B-standby-review.md",
+          "blob": "b25eb9d09742100d7b605ac64f28b7d7cdd18466"
+        },
+        {
+          "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+          "path": "release/handoffs/2026-12-04-W08.38C-joint-and-standby-server.md",
+          "blob": "a607f48b227852923fbb381ef3b876a2be9594a3"
+        }
+      ],
+      "inputs": [],
+      "command": "Physical recovery, behavioral qualification and soak; NOT RUN in this audit.",
+      "tool_versions": {},
+      "outcome": "not_run",
+      "exit_code": null,
+      "expected": "Physical recovery, behavioral qualification and soak",
+      "actual": "No device operations or physical admission authorized under this task.",
+      "result_sha256": null,
+      "limitations": [
+        "No device operations or physical admission authorized under this task."
+      ],
+      "oracle": "Qualified independent evidence required",
+      "engine": "Not exercised by AUDIT",
+      "negative_controls": []
+    }
+  ],
+  "missing_inputs": [
+    "Complete relevant reachable CODE/IRQ and autonomous reset/reconnect behavior evidence",
+    "Actual recovery and physical transport/durability evidence"
+  ],
+  "independence": {
+    "engine": "unknown",
+    "oracle": "shared",
+    "shared_ancestors": [],
+    "reason": "Independent metadata review; historical W08 reran CLASSIC oracle and static reports share manifest/finite domain source; not an independent full firmware behavioral qualification."
+  },
+  "findings": [
+    "Static evidence coherent, exact candidate identity and scoped byte preservation corroborated; G0 partial, G1 bounded static PASS, G2 partial, G3/G4/G5 NOT RUN, G6 BLOCKED.",
+    "Exact F07-only experiment, not combined EXP02 or registered ten-profile batch. No F05 V2 or EXP05 code included.",
+    "F03 exact EXP05 and F05 V2-specific blockers do not directly apply to absent implementations. Inherited stock integrity and F05 affected behavior risk remain; no waiver.",
+    "No full Always On, rail, parking/durability, mode-page consistency, recovery or physical permission."
+  ],
+  "blockers": [],
+  "limitations": [
+    "Local object alias defined by exact candidate hash and manifest; not an INT canonical record.",
+    "No new formal blocker allocated; existing four blocker definitions retained and gate prerequisites outstanding.",
+    "No physical trial, export or release approval."
+  ]
+}
