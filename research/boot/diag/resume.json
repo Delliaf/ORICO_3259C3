@@ -11,7 +11,7 @@
     17
   ],
   "verified_checkpoint": "8896d3bcf01325c87616ba01aac6a8372231dae7",
-  "observed_head": "8896d3bcf01325c87616ba01aac6a8372231dae7",
+  "observed_head": "11e5a42aa58fe8745ffabd7fcb506e243c739a3c",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -267,7 +267,7 @@
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
   "understanding": "Original 0565/105.1.0.7, W2 logical XDATA vs MMIO vs image view distinct. Published 021 exact Flash backup, 030 five new scoped observations. Owner-local inputs remain private. Current role DIAG; LEAD assigns tasks; INT/AUDIT independently review, INFRA owns lifecycle. W01 same branch separate paths, CAS fast-forward only.",
-  "current_state": "DIAG8o: actual independent native reconnect continuation coverage; 1024 first calls pass,512 alternate routes verified,512 reconnect attempts refused at unmodeled SFR 0x8D, no reconnect completion. Verified original archive; exact report replay. Prior 8m/n retained.",
+  "current_state": "DIAG8p: from strict native original control-flow refusal (0/512 reconnect) through exact-site SFR byte-retention probes (256/512 then 512/512), with 512 successful same-CPU timer-prefix checks; 6 strict negative SFR controls and report-source wrong-oracle rejected. Nonphysical site-limited experimental CPU in DIAG private scratch; no EMU branch changes.",
   "active_tasks": [
     "legacy #1 DIAG, PR14; no assigned new TASK ID"
   ],
@@ -293,7 +293,8 @@
     "Stock selected timer transition oracle and minimal incorrect-model controls; exact local backup agreement",
     "DIAG8l cross-role document-level timer/geometry coverage correlation; REPORT_DIAG8L.md",
     "DIAG8m/n retained stock link history and separate EMU virtual power reconnect observations",
-    "DIAG8o native reconnect boundary classification; REPORT_DIAG8O.md"
+    "DIAG8o native reconnect boundary classification; REPORT_DIAG8O.md",
+    "DIAG8p native two-site opaque SFR continuation coverage and guard negative controls"
   ],
   "unfinished": [
     "Actual autonomous timer admission, clock producer, original setter/commit and reconnect execution chain",
@@ -311,7 +312,8 @@
     "No hardware operations, settings, firmware changes, private transfer or formal gate closure. No SMART/Windows expansion.",
     "DIAG8l: 13 document assertions only; original execution and raw 050 NOT RUN, local private input availability not verified in this session. Prior technical checkpoint unchanged.",
     "8m explicit synthetic link/policy observations and bounded original timer prefix, not actual handler or physical transition; 8n model only.",
-    "DIAG8o fixed explicitly invoked continuation, 512 reconnect paths refused; no post-reconnect timer checks or actual physical event."
+    "DIAG8o fixed explicitly invoked continuation, 512 reconnect paths refused; no post-reconnect timer checks or actual physical event.",
+    "DIAG8p site-scoped opaque byte retention does not model TH1 timing or 0xE8 peripheral effects, physical reconnect, or actual event producer."
   ],
   "open_questions": [
     "Which physical discovery event/selector maps to observed logical LUN? W01 J3w AEA8/first query unresolved.",
@@ -413,7 +415,7 @@
   "blockers": [
     "Operational waiting exit and inter-window exchange not established; physical qualification and formal gates unchanged."
   ],
-  "next_action": "Coordinate exact native coverage gap with EMU and GHIDRA; do not assume unknown register semantics. Re-run only after independently justified model update, then compare actual reconnect completion against CLASSIC reference. Natural ordinary admission remains unproven.",
+  "next_action": "Obtain independent EMU/GHIDRA review of SFR 0x8D/0xE8 site-specific evidence and low-W2 0x002E provenance; then investigate normal original event admission and reset/reconnect reachability without silently assuming hardware semantics.",
   "details": [
     {
       "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",

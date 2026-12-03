@@ -295,3 +295,7 @@ REPORT_DIAG8M_N.md. Actual stock prefix 10 histories/40 transitions/1280 instruc
 ## DIAG.8o — native reconnect boundary
 
 REPORT_DIAG8O.md: 1024 first isolated continuation returns; 512 alternate route selections verified; 512 reconnect entries refuse unmodeled SFR 0x8D write at two sites, 256 each. Native attempts 18560, no reconnect completion or timer follow-up. Exact replay, no speculative support or physical qualification. Notify EMU/GHIDRA for evidence-driven modeling.
+
+## DIAG.8p — bounded native reconnect control-flow coverage
+
+REPORT_DIAG8P.md: Strict native CPU 0/512 reconnect -> only SFR0x8D exact writes 256/512 -> 0x8D and 0xE8 exact writes 512/512. Full matrix yields 512 timer-prefix checks, all expected, 256 runtime-enabled rearm, 256 disabled preserve, 128 disabled-report rearm. No generic SFR widening: six negative controls refused, wrong-report oracle rejected. Raw low W2 BB52->002E->0031 and SFR0xE8 effect remain unqualified. Scripts/replay and pin recorded; no branch/hardware change.
