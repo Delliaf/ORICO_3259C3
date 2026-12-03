@@ -12,10 +12,12 @@ import trace_adapters as traces
 import bench_evidence as bench
 import power_report as power
 import storage_incidents as incidents
+import standard_storage as standard
+import smart_report as smart
 
-MODES = ('session', 'response', 'timing', 'native', 'uart', 'bench', 'flash', 'power', 'incidents')
+MODES = ('session', 'response', 'timing', 'native', 'uart', 'bench', 'flash', 'power', 'incidents', 'standard', 'smart')
 LIMITS = {'session': 8<<20, 'response': 65539, 'timing': 4<<20,
-          'native': 32<<20, 'uart': 65536, 'bench': 1<<20, 'flash': bench.FLASH_SIZE, 'power': 1<<20, 'incidents': 4<<20}
+          'native': 32<<20, 'uart': 65536, 'bench': 1<<20, 'flash': bench.FLASH_SIZE, 'power': 1<<20, 'incidents': 4<<20, 'standard': 4<<20, 'smart': 4<<20}
 
 
 def local_path(name):
@@ -60,7 +62,22 @@ def analyze(mode, source, kind='vpd', catalog=None, spans=None):
     if mode not in MODES:
         raise ValueError('unknown analysis mode')
     raw = read_local(source, LIMITS[mode])
-    if mode == 'incidents':
+    if mode == 'smart':
+        if spans:
+            raise ValueError('timestamp spans not supported in this mode')
+        obj = load_json(raw)
+        if catalog:
+            result = smart.compare(obj, load_json(read_local(catalog, LIMITS['standard'])))
+            human = 'SMART/SCSI cross-report comparison'
+        else:
+            result = smart.selected(obj)
+            human = 'Selected SMART report'
+    elif mode == 'standard':
+        if catalog or spans:
+            raise ValueError('standard mode requires one response bundle')
+        result = standard.bundle(load_json(raw))
+        human = f"Standard storage responses: {len(result['responses'])}; observed disagreements: {len(result['observed_disagreements'])}"
+    elif mode == 'incidents':
         if catalog or spans:
             raise ValueError('incident mode requires one event report')
         result = incidents.analyze(load_json(raw))
@@ -158,7 +175,7 @@ def gui():
         p = filedialog.askopenfilename(parent=root)
         if p:
             var.set(p)
-    for i, (label, var) in enumerate(zip(('Input file', 'UART catalog / second bench, power or Flash file', 'Timestamp spans (optional)'), paths), 3):
+    for i, (label, var) in enumerate(zip(('Input file', 'UART catalog / second bench, power, Flash or SCSI file', 'Timestamp spans (optional)'), paths), 3):
         ttk.Label(frame, text=label).grid(row=i, column=0, sticky='w', pady=3)
         ttk.Entry(frame, textvariable=var).grid(row=i, column=1, sticky='ew')
         ttk.Button(frame, text='Browse', command=lambda v=var: pick(v)).grid(row=i, column=2)
