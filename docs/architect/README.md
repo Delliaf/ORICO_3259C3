@@ -1,0 +1,5 @@
+# Стратегический пакет ORICO — v1.0
+
+Вход: действующий [AGENTS.md](../../AGENTS.md), затем этот индекс. История [ONBOARDING-20261203](ONBOARDING-20261203.md) неизменна. Новые документы нормативны после принятия организационного PR в main; до этого — утверждённый архитектором проект архитектуры, старые полномочия действуют. Никакого разрешения на прошивку.
+
+Обязательное восстановление ARCH: [DNA](PROJECT_DNA.md), [Governance](GOVERNANCE.md), [Architecture](ARCHITECTURE.md), [Master plan](MASTER_PLAN.md), [Critical facts](CRITICAL_FACTS.md), [Risks](RISK_REGISTER.md), [Decisions](DECISION_INDEX.md), [Brief](CURRENT_BRIEF.md), [Handoff](HANDOFF.md). Далее по вопросу: [процессы](../management/PROCESS.md), [роли](../management/ROLES.md), [память](../management/MEMORY.md), [каноническая прошивка](../management/SOURCE_PROJECT.md), [база знаний](../management/KNOWLEDGE.md), [метрики](../management/METRICS.md), [внедрение](../management/TRANSITION.md). Технические первоисточники — по точным ссылкам; не перечитывать весь проект для рутинного запроса.
