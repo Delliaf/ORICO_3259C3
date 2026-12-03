@@ -263,3 +263,7 @@ REPORT_DIAG8E.md. Two ATA SMART reports; local reported identity/geometry/time g
 ## DIAG.8f — SMART history / Windows event interval
 
 REPORT_DIAG8F.md. Four new groups,107 collected/104 PASS/3 SKIP. Comparable saved SMART pair and event window coverage; descriptive power-cycle/removal cooccurrence only. Actual050 independent timing nesting check all51 and zero UTC step overlaps; no actual SMART pair/event log. No physical proof/hardware/firmware/private transfer.
+
+## DIAG.8g — original retained-state standby timer
+
+REPORT_DIAG8G.md. Owner redirects to firmware behavior, SMART/Windows expansion paused. Original bounded instruction execution with retained state; 24182 timer calls+17 helpers per view, both exact backups agree. Held latch stalls counting, busy only defers on threshold, rearm preserves held latch. Synthetic input, expiry boundary only; no clock source/physical effect/actual reset or transport proof. No firmware or hardware changes. Continue timer-specific static evidence and continuous foreground coverage review.
