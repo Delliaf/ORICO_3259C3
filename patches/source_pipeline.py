@@ -48,7 +48,7 @@ def compile_from_pinned_packages(packages,work):
             name:digest(body) for name,body in codes.items()},'compiled module identity mismatch')
     return output,summary
 
-def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None):
+def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None,w01_sources=None):
     guard.owner_local()
     dest=reg.destination(report_dir)
     require(manifests.is_dir() and packages.is_dir(),'missing manifests or pinned compiler packages')
@@ -69,6 +69,11 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
         sys.path.insert(0,str(HERE/'native'))
         import standby_scope_review as standby_tool
         manifest=standby_tool.pinned_manifest(standalone_manifest)
+    native_build=None
+    if w01_sources is not None:
+        sys.path.insert(0,str(HERE/'native'))
+        import w01_object_build as native_build
+        native_build.source_bytes(w01_sources)
     raw,original=reg.load_input(baseline)
     if standalone_manifest is not None:
         standalone=standby_tool.review(raw,manifest)
@@ -92,6 +97,15 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
         require(first['profile_count']==10 and
                 all(x['bundle_origin'] in ('external-verified-bytes','none')
                     for x in first['profiles'].values()),'compiler bundle not applied')
+        native_files={}
+        native_manifest=None
+        if native_build is not None:
+            native_files,native_manifest=native_build.build(w01_sources,packages)
+            require(native_manifest['module_count']==8 and
+                    native_manifest['standalone_firmware_built'] is False and
+                    native_manifest['target_placement_verified'] is False and
+                    native_manifest['hal_and_rom_abi_binding_verified'] is False,
+                    'unqualified W01 component manifest')
         compiler_bytes=batch.canonical(compiler)
         attestation={'schema':1,'kind':'compiled-registered-batch','baseline_sha256':guard.BASELINE,
                      'input_sha256':original['input_file_sha256'],
@@ -118,12 +132,24 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
                 'spi_changed_bytes':standalone['spi_changed_bytes'],
                 'included_in_registered_profiles':False,
                 'image_exported':False,'release_approved':False}
+        if native_manifest is not None:
+            attestation['w01_w2_relocatable_components']={
+                'source_commit':native_manifest['w01_source_commit'],
+                'module_count':native_manifest['module_count'],
+                'archive_sha256':native_manifest['archive_sha256'],
+                'unresolved_symbols':native_manifest['unresolved_symbols'],
+                'linked_into_original_firmware':False,
+                'real_hal_binding_proven':False,
+                'target_placement_proven':False}
         payload={'modules.json':compiled_bytes,
                  'compiler.json':compiler_bytes,
                  'batch.json':batch_bytes,
                  'pipeline.json':batch.canonical(attestation)}
         if standalone is not None:
             payload['standalone.json']=batch.canonical(standalone)
+        if native_manifest is not None:
+            payload['w01_objects.json']=batch.canonical(native_manifest)
+            payload.update({'w01_'+name:data for name,data in native_files.items()})
         dest.mkdir(mode=0o700,exist_ok=False)
         created=[]
         try:
@@ -153,9 +179,10 @@ def main(argv=None):
     p.add_argument('--package-cache',type=Path,required=True)
     p.add_argument('--report-dir',type=Path,required=True)
     p.add_argument('--standalone-manifest',type=Path,help='pinned W05 No Auto Standby report-only feature candidate')
+    p.add_argument('--w01-sources-dir',type=Path,help='eight exact W01 semantic C modules compiled to linkable .rel/.lib (not yet firmware)')
     a=p.parse_args(argv)
     try:
-        result=run_pipeline(a.baseline,a.manifest_dir,a.package_cache,a.report_dir,a.standalone_manifest)
+        result=run_pipeline(a.baseline,a.manifest_dir,a.package_cache,a.report_dir,a.standalone_manifest,a.w01_sources_dir)
         print(json.dumps(result,sort_keys=True,indent=2))
     except (OSError,ValueError,TypeError,KeyError,RuntimeError,subprocess.SubprocessError,json.JSONDecodeError) as e:
         print('FAIL: '+str(e),file=sys.stderr)

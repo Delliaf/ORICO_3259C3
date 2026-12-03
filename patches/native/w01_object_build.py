@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+"""Build exact W01 W2 semantic sources into real relocatable SDCC objects.
+
+This is a compiler/linker input stage. No firmware placement, HAL binding,
+real bus wiring, hardware access, or modified image output is implied.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
+import ci_compile as pinned
+
+W01_COMMIT='dcf78236961cbf23ae5e1b35f211e98ca766fcb3'
+SOURCES={
+ 'jm_w2_ingress24.c':'5cfa839835f9964ab95861321794587c60e2a96a',
+ 'jm_w2_inquiry24.c':'d2a41800e9f2d35205c09471d22f3f1dbbf9fb6b',
+ 'jm_w2_foreground24.c':'09b62c06a119bda9b7c3682829680be9ea329016',
+ 'jm_w2_status24.c':'67da625465dc6a0dc9e539abe9a8b4d6479dde99',
+ 'jm_w2_status_wait24.c':'2d55b1cae3e5213444875fbfd4375f56089e1dad',
+ 'jm_w2_queue_admission24.c':'c424d322814ab9c50aad877e2c275f90a42a2463',
+ 'jm_w2_data_prepare24.c':'aa572fa279d7860bcdbaa71411983ba4e7743d17',
+ 'jm_w2_buffer_followup24.c':'83e9b81bddcc98d8a90a501a7f6379550872e5cd',
+}
+SOURCE_PREFIX='research/boot/phase22/'
+LIB_NAME='w01_semantic_w2.lib'
+MAX_SOURCE=65536
+MAX_OBJECT=262144
+MAX_LIB=2*1024*1024
+EXPECTED_HAL=('_jm_cread','_jm_xread','_jm_xwrite','_jm_xwrite_PARM_2')
+EXPECTED_SDCC_RUNTIME=('__gptrget','__gptrput','__mulint','__mulint_PARM_2')
+
+def validate_symbol_contract(rows):
+    definitions={}
+    referenced=set()
+    for name,row in rows.items():
+        for symbol in row['defines']:
+            if symbol=='.__.ABS.':continue
+            require(symbol not in definitions,'duplicate target symbol '+symbol+' in '+name+' and '+definitions.get(symbol,''))
+            definitions[symbol]=name
+        referenced.update(row['references'])
+    unresolved=sorted(referenced-set(definitions)-{'.__.ABS.'})
+    require(set(unresolved)==set(EXPECTED_HAL)|set(EXPECTED_SDCC_RUNTIME),
+            'new/unexpected linker imports or missing HAL contract: '+repr(unresolved))
+    return unresolved
+
+def require(test,reason):
+    if not test:raise ValueError(reason)
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+def blob(data):
+    return hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+def read_regular(path,limit):
+    require(path.is_file() and not path.is_symlink() and path.resolve()==path and path.stat().st_size<=limit,
+            'missing/redirected/oversized input: '+path.name)
+    with path.open('rb') as f:raw=f.read(limit+1)
+    require(0<len(raw)<=limit,'invalid source/object size: '+path.name)
+    return raw
+
+def source_bytes(root):
+    root=root.resolve(strict=True)
+    require(root.is_dir(),'missing W01 source directory')
+    rows={}
+    for name,digest in SOURCES.items():
+        data=read_regular(root/name,MAX_SOURCE)
+        require(blob(data)==digest,'W01 original-source Git blob mismatch: '+name)
+        rows[name]=data
+    return rows
+
+def symbols(raw,name):
+    text=raw.decode('ascii')
+    defs=set()
+    refs=set()
+    for line in text.splitlines():
+        m=re.fullmatch(r'S (\S+) (Def|Ref)[0-9a-fA-F]+',line.strip())
+        if m:
+            (defs if m[2]=='Def' else refs).add(m[1])
+    require(defs and any(s.startswith('_jm_') for s in defs),'no target symbol definitions: '+name)
+    return defs,refs
+
+def invoke(args,cwd,env,timeout=120):
+    p=subprocess.run([str(x) for x in args],cwd=cwd,env=env,capture_output=True,text=True,timeout=timeout)
+    require(p.returncode==0,'target compilation/archive failed: '+p.stderr[-1200:]+p.stdout[-700:])
+    require('warning' not in (p.stderr+p.stdout).lower(),'compiler warning: '+p.stderr[-800:]+p.stdout[-800:])
+    return p
+
+def build(source_root,package_cache,work=None):
+    """Return exact compiled artifacts and source/link manifest. No target image."""
+    original=source_bytes(source_root)
+    pinned.verify_sources()
+    package_cache=package_cache.resolve(strict=True)
+    def inner(stage):
+        toolroot=pinned.restore_toolchain(stage,package_cache)
+        toolbin=toolroot/'bin'
+        sdcc=toolbin/'sdcc'
+        sdar=toolbin/'sdar'
+        lib=toolroot/'share/sdcc'
+        environment={k:v for k,v in os.environ.items() if not k.startswith(('ORICO_','PYTHON'))}
+        environment.update(PATH=str(toolbin)+os.pathsep+os.environ.get('PATH',os.defpath),
+                           SDCC_HOME=str(toolroot),PYTHONDONTWRITEBYTECODE='1',
+                           LC_ALL='C')
+        ver=invoke([sdcc,'--version'],stage,environment).stdout
+        require('4.5.0 #15242' in ver,'wrong SDCC compiler')
+        outputs=[]
+        for iteration in (1,2):
+            wd=stage/('compile-'+str(iteration))
+            wd.mkdir()
+            rows={}
+            defs_all=set()
+            refs_all=set()
+            for source_name in sorted(original):
+                module=wd/Path(source_name).stem
+                module.mkdir()
+                (module/source_name).write_bytes(original[source_name])
+                # Distinct module cwd prevents SDCC -o basename collisions.
+                cmd=[sdcc,'-mmcs51','--model-small','--std-c11',
+                     '--opt-code-size','--nostdinc',
+                     '-I'+str(lib/'include/mcs51'),'-I'+str(lib/'include'),
+                     '-c',source_name]
+                invoke(cmd,module,environment)
+                rel=read_regular(module/Path(source_name).with_suffix('.rel').name,MAX_OBJECT)
+                defs,refs=symbols(rel,source_name)
+                rows[source_name]={'data':rel,'digest':sha(rel),'defines':sorted(defs),
+                                   'references':sorted(refs)}
+                defs_all|=defs;refs_all|=refs
+            # SDCC deterministic archive is linkable without invented HAL stubs.
+            archive=wd/LIB_NAME
+            copied=[]
+            for filename in sorted(rows):
+                path=wd/Path(filename).with_suffix('.rel').name
+                with path.open('xb') as f:f.write(rows[filename]['data'])
+                copied.append(path)
+            invoke([sdar,'-rcsD',archive,*copied],wd,environment)
+            libdata=read_regular(archive,MAX_LIB)
+            members=invoke([sdar,'-t',archive],wd,environment).stdout.splitlines()
+            expected=[Path(n).with_suffix('.rel').name for n in sorted(rows)]
+            require(members==expected,'unexpected library member order/content')
+            unresolved=validate_symbol_contract(rows)
+            outputs.append((rows,libdata,unresolved,members))
+        first,second=outputs
+        require(first[1]==second[1],'nonreproducible target library')
+        require(first[2:]==second[2:],'nonreproducible target symbol table')
+        for name in sorted(original):
+            require(first[0][name]['data']==second[0][name]['data'],
+                    'nonreproducible target object: '+name)
+        manifest={
+          'schema':1,'kind':'w01-w2-target-relocatable-components',
+          'w01_source_commit':W01_COMMIT,
+          'source_git_blobs':{SOURCE_PREFIX+n:d for n,d in sorted(SOURCES.items())},
+          'compiler_source_commit':pinned.PIN,
+          'toolchain_package_sha256':pinned.PACKAGES,
+          'compiler_version':ver.strip(),
+          'target':'mcs51','model':'small','stack_auto':False,
+          'real_sdcc_compilation_per_source':2,
+          'module_count':len(first[0]),
+          'objects':{n:{'source_blob':SOURCES[n],
+                        'rel_sha256':first[0][n]['digest'],
+                        'rel_bytes':len(first[0][n]['data']),
+                        'defined_symbols':first[0][n]['defines'],
+                        'referenced_symbols':first[0][n]['references']}
+                     for n in sorted(first[0])},
+          'archive_name':LIB_NAME,
+          'archive_sha256':sha(first[1]),
+          'archive_bytes':len(first[1]),
+          'archive_members':first[3],
+          'unresolved_symbols':first[2],
+          'required_unbound_hardware_api':list(EXPECTED_HAL),
+          'required_sdcc_runtime_symbols':list(EXPECTED_SDCC_RUNTIME),
+          'hal_and_rom_abi_binding_verified':False,
+          'target_placement_verified':False,
+          'standalone_firmware_built':False,
+          'runtime_complete':False,
+          'original_input_used':False,
+          'hardware_validated':False,'release_approved':False,'image_exported':False,
+        }
+        files={LIB_NAME:first[1]}
+        files.update({Path(n).with_suffix('.rel').name:first[0][n]['data']
+                      for n in sorted(first[0])})
+        return files,manifest
+    if work is not None:
+        work=Path(work).resolve()
+        require(work.is_dir(),'missing isolated compiler work directory')
+        return inner(work)
+    with tempfile.TemporaryDirectory(prefix='w08-native-objects-') as name:
+        return inner(Path(name))
+
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--sources',type=Path,required=True)
+    p.add_argument('--package-cache',type=Path,required=True)
+    p.add_argument('--report-dir',type=Path,required=True)
+    a=p.parse_args(argv)
+    try:
+        # External use reports compiled artifacts, not target flash images.
+        output=a.report_dir.resolve()
+        require(not output.exists() and output.parent.is_dir(),'native output must be new')
+        files,manifest=build(a.sources,a.package_cache)
+        payload={**files,'w01_objects.json':(json.dumps(manifest,sort_keys=True,indent=2)+'\n').encode()}
+        output.mkdir(mode=0o700,exist_ok=False)
+        made=[]
+        try:
+            for n,data in payload.items():
+                target=output/n
+                with target.open('xb') as f:f.write(data)
+                target.chmod(0o600)
+                require(target.read_bytes()==data,'object output readback mismatch')
+                made.append(target)
+        except BaseException:
+            for p in made:p.unlink(missing_ok=True)
+            output.rmdir()
+            raise
+        print(json.dumps({'module_count':manifest['module_count'],
+                          'archive_sha256':manifest['archive_sha256'],
+                          'unresolved_symbols':manifest['unresolved_symbols'],
+                          'standalone_firmware_built':False,
+                          'output_dir':str(output)},sort_keys=True,indent=2))
+    except (OSError,ValueError,TypeError,KeyError,RuntimeError,subprocess.SubprocessError) as e:
+        print('FAIL: '+str(e),file=sys.stderr)
+        return 1
+    return 0
+if __name__=='__main__':sys.exit(main())
