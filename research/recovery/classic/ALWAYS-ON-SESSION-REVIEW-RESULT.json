@@ -1,0 +1,107 @@
+{
+  "baseline_review": {
+    "all_slots_consistent": false,
+    "baseline_reports": [
+      {
+        "current_timer": 6000,
+        "default_timer": 18000,
+        "effective_state": null,
+        "logical_unit": 0,
+        "physical_slot": null,
+        "reported_current_disabled": false,
+        "reported_saved_disabled": false,
+        "saved_timer": 6000
+      }
+    ],
+    "coverage": [
+      {
+        "event": "idle",
+        "port": "A",
+        "state": "insufficient"
+      },
+      {
+        "event": "idle",
+        "port": "B",
+        "state": "insufficient"
+      },
+      {
+        "event": "warm_restart",
+        "port": "A",
+        "state": "insufficient"
+      },
+      {
+        "event": "warm_restart",
+        "port": "B",
+        "state": "insufficient"
+      },
+      {
+        "event": "cold_restart",
+        "port": "A",
+        "state": "insufficient"
+      },
+      {
+        "event": "cold_restart",
+        "port": "B",
+        "state": "insufficient"
+      },
+      {
+        "event": "reconnect",
+        "port": "A",
+        "state": "insufficient"
+      },
+      {
+        "event": "reconnect",
+        "port": "B",
+        "state": "insufficient"
+      },
+      {
+        "event": "manual_stop",
+        "port": "A",
+        "state": "insufficient"
+      },
+      {
+        "event": "manual_stop",
+        "port": "B",
+        "state": "insufficient"
+      },
+      {
+        "event": "protective_stop",
+        "port": "A",
+        "state": "insufficient"
+      },
+      {
+        "event": "protective_stop",
+        "port": "B",
+        "state": "insufficient"
+      }
+    ],
+    "kind": "observed_summary",
+    "physical_qualification_established": false,
+    "records": [],
+    "release_approved": false,
+    "scope": "consistency of submitted evidence only; claims and hashes not authenticated",
+    "session_id": "DIAG050-selected-summary"
+  },
+  "checks": [
+    "complete_synthetic",
+    "no_release_or_physical_claim",
+    "wrong_image",
+    "unknown_image",
+    "wrong_identity",
+    "unknown_identity",
+    "short_idle",
+    "unknown_duration",
+    "noncontinuous",
+    "warm_is_not_cold",
+    "unattested_session",
+    "unmapped_peer",
+    "contradiction_visible",
+    "duplicate",
+    "identity_alias",
+    "boolean_duration",
+    "baseline_no_slot_inferred",
+    "baseline_no_effect_inferred",
+    "baseline_not_qualification"
+  ],
+  "passed": 19
+}
