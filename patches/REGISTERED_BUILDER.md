@@ -1,4 +1,4 @@
-# Registered NAS Edition builder — W08.34
+# Registered NAS Edition builder — W08.35
 
 **Research only. Do not flash.** A successful build establishes exact file identity and structural validity, not hardware safety. Native remains blocked until complete target code, ROM, placement and ABI are known. This is a new front end to the existing tools, not a second packer.
 
@@ -105,3 +105,10 @@ python3 -B patches/nas_build.py verify-environment /path/to/new-env
 Run export on the authorized source-only lab using its role runner and scratch directory. Transfer only the exported dependency ZIP by an owner-authorized file route to an owner-local Linux amd64 environment. Keep the original and private qualification output outside Git and off the source-only lab. The ZIP does not contain the W08 checkout itself: obtain the exact W08 branch separately. All destinations must be new and outside source tree. No flash, no release, no modified image output. Actual server archive size 7549051 bytes and SHA256 cb34a6ed2e4ef83e0029d54de596339207b4170a23059ff1d53339eaa03d376f; two same-host exports byte-identical; exact content pins are authoritative across different ZIP/zlib versions. Actual import, restore, version probes and postverify succeeded. Ten negative controls rejected. Run `python3 -B patches/test_cache_transport_actual.py VERIFIED_CACHE SCRATCH` for actual cache regression. Source-only dependency archive remains in W08 scratch w08-34-dependency-cache.zip; not a firmware binary or a GitHub attachment. Transfer into current local container was unavailable (DNS), so no full original-dependent qualifier run. Windows/WSL execution still not tested.
 
 New W1 target-byte composition smoke: `python3 -B patches/native/ucsim_w1_composition.py ENV/toolchain/root/usr`. Three registered W1 bodies, six permutations, four standard C52 register banks, two flag seeds, 256 byte seeds, 36864 calls per complete run; exact prior module digests, no new module compile. Tests re-seed caller registers per invocation; XRAM and cursor state persist within each three-call sequence. Three mutants rejected, first complete run and replay after clean imported-cache restoration matched. This is a candidate-only normal-return synthetic test, not original equivalence, actual caller or IRQ/dual-DPTR/MMIO proof, no profile promotion. All formal audit holds retained.
+
+## W08.35 — independent packed CODE overlap screen (owner-local only)
+
+```sh
+python3 -B patches/native/packed_code_union.py PRIVATE_BACKUP.zip PRIVATE_PHASE16.zip
+```
+The checker independently reconstructs all ten exact registered SPI identities in memory using pinned historical edit projections and archived codec, then compares actual logical byte changes (including inner checksum separately) and reserved extents against W1 conditional sets and combined W2 conditional/local sets. W1 finite domains 2231/1358, W2 2455 per bank; no intersection in these sets. E1/E2 each intersect a separate synthetic W2 witness in both banks. W1 latest nested target addresses not included, all-path unknown, not global placement clearance. Report only; no modified export or full qualification. Never transfer private inputs to source-only CI/lab. Details in W08.35 handoff.
