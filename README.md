@@ -31,3 +31,9 @@
 - [Current inventory](coordination/current.json) — five active PRs, accepted historical research and remaining issues.
 - [Physical board](hardware/BOARD-20261203.md) — W06 identification; wiring and physical validation deferred.
 - Historical integration snapshot and resource archive are not release branches. No approved firmware image.
+
+## Governance and recovery package (ADR-0003)
+- [Architect strategic index](docs/architect/README.md) — project DNA, technical model, strategy, risks and handoff.
+- [Governance](docs/architect/GOVERNANCE.md), [role bootstrap](docs/management/roles.json), [permanent roles](docs/management/ROLES.md), [memory and chat recovery](docs/management/MEMORY.md).
+- [Process](docs/management/PROCESS.md), [knowledge architecture](docs/management/KNOWLEDGE.md), [canonical source plan](docs/management/SOURCE_PROJECT.md), [metrics](docs/management/METRICS.md), [transition](docs/management/TRANSITION.md).
+Design activated by acceptance in main and explicit ownership handoff; existing work continues. No firmware or hardware authorization.
