@@ -10,8 +10,8 @@
     6,
     17
   ],
-  "verified_checkpoint": "8056a8a1718570b5f2a255c614d53940f7ea2672",
-  "observed_head": "66a54e6bad1ad623b62ab264c529edde983882f5",
+  "verified_checkpoint": "261a2a9661eaa75a1b88082fddb549fc5ccc7818",
+  "observed_head": "261a2a9661eaa75a1b88082fddb549fc5ccc7818",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -195,14 +195,29 @@
       "commit": "82c9648fa6311872a0f26d1a08bc43778aa9cc41",
       "path": "emulator/docs/results/E4A_W2_JOINT_BOOT.json",
       "blob": "1daa1a8bd00dba008a637d0a1c92227a38a538ca"
+    },
+    {
+      "commit": "f660cab30df64c6f1ee2ca098427a97609d337bb",
+      "path": "research/boot/diag/standby_sequence_witness.py",
+      "blob": "32219dd523b5e7ae7372eaa4b9c6b4d17909454d"
+    },
+    {
+      "commit": "caa6617291ef7f66acf5151dfbb0b836b7ffc252",
+      "path": "emulator/storage/power_queue.py",
+      "blob": "26ff1defa0ddb344f581a1e02cc3ab66fbb8d117"
+    },
+    {
+      "commit": "caa6617291ef7f66acf5151dfbb0b836b7ffc252",
+      "path": "emulator/tests/test_power_queue.py",
+      "blob": "e9d4eac7c9e1f4401ec5e7ba1f369876ed220376"
     }
   ],
   "local_inputs": [
     {
-      "label": "Owner-local identical stock physical backup files",
-      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "label": "Owner archive, exact existing retained stock input",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
       "availability": "verified_local",
-      "scope": "Both exact owner-local backup copies rehashed and used locally in both fixed witnesses; no transfer"
+      "scope": "CRC checked; both 524288-byte images match baseline; private DIAG scratch only."
     }
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
@@ -259,107 +274,81 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "DIAG8J-transition-contract",
+      "id": "DIAG8M-link-history",
       "source": [
         {
-          "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
-          "path": "research/boot/diag/standby_transition_contract.py",
-          "blob": "a98cd501a1fc7d7e16d8a699389e4fa877e67a5b"
+          "commit": "261a2a9661eaa75a1b88082fddb549fc5ccc7818",
+          "path": "research/boot/diag/standby_link_history.py",
+          "blob": "8e90bd0e4330649bfc11b190d7c3b51e9571f934"
         },
         {
-          "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
-          "path": "research/boot/diag/REPORT_DIAG8J.md",
-          "blob": "b24e262b4b52b4257bbce4cf0967fe5e8be1299b"
-        },
-        {
-          "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
+          "commit": "f660cab30df64c6f1ee2ca098427a97609d337bb",
           "path": "research/boot/diag/standby_sequence_witness.py",
           "blob": "32219dd523b5e7ae7372eaa4b9c6b4d17909454d"
         }
       ],
       "inputs": [
         {
-          "label": "Owner-local identical stock physical backup files",
-          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "label": "Owner archive, exact existing retained stock input",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
           "availability": "verified_local",
-          "scope": "Both exact owner-local backup copies rehashed and used locally in both fixed witnesses; no transfer"
+          "scope": "CRC checked; both 524288-byte images match baseline; private DIAG scratch only."
         }
       ],
-      "command": "python -B standby_transition_contract.py <owner-local exact baseline> (both backup copies); cmp summaries",
+      "command": "python3 -B standby_link_history.py ORIGINAL_ARCHIVE; repeat and cmp",
       "tool_versions": {
-        "python": "local CPython"
+        "python": "3.12.3"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Arithmetic oracle agrees with reviewed original prefix for admission, held values and unsigned boundaries",
-      "actual": "614 checks per view including six illustrative repeats; 16754 interpreted instructions/view; both views and backups agree",
-      "result_sha256": "8ee3bffe52ae5e26f183805d5ed49d7c94e77545c23f75f499b909be37ff98dd",
+      "expected": "Five retained link histories at two thresholds match explicit transition expectations in both views and copies",
+      "actual": "10 histories/40 transitions/1280 instructions per view per image; identical reports on replay",
+      "result_sha256": "26746527dcefc9cc53b2179bd383476ad3df034337040921bbfd9e8bdeaa039d",
       "limitations": [
-        "Closed original timer prefix, explicit synthetic state, stop at expiry boundary. No actual configuration setter, autonomous event admission, clock rate, device state or physical completion proof.",
-        "Arithmetic oracle independently expressed but same existing interpreter; backup/view agreement and minimal counterexamples are not independent engine qualification."
+        "Stock timer prefix only with explicit synthetic logical link and policy observations; not actual reset/reconnect handler, autonomous clock, transport, wake or physical effect."
       ],
-      "oracle": "Separate arithmetic expression for selected timer transitions",
-      "engine": "CPython existing DIAG8g closed instruction witness",
+      "oracle": "Explicit per-transition expected tuples",
+      "engine": "Existing closed stock timer instruction witness",
       "negative_controls": [
-        "Changed original hash refused"
+        "Changed baseline rejected"
       ]
     },
     {
-      "id": "DIAG8K-model-controls",
+      "id": "DIAG8N-power-model",
       "source": [
         {
-          "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
-          "path": "research/boot/diag/standby_transition_contract.py",
-          "blob": "a98cd501a1fc7d7e16d8a699389e4fa877e67a5b"
+          "commit": "261a2a9661eaa75a1b88082fddb549fc5ccc7818",
+          "path": "research/boot/diag/power_reconnect_observations.py",
+          "blob": "a04a086487d87264ba2b9cbbc7ce22ef4fbc0d05"
         },
         {
-          "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
-          "path": "research/boot/diag/standby_contract_counterexamples.py",
-          "blob": "5f3ecb2c734cbfdcc2848e26426fa6bf69eb0ce1"
+          "commit": "caa6617291ef7f66acf5151dfbb0b836b7ffc252",
+          "path": "emulator/storage/power_queue.py",
+          "blob": "26ff1defa0ddb344f581a1e02cc3ab66fbb8d117"
         },
         {
-          "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
-          "path": "research/boot/diag/REPORT_DIAG8K.md",
-          "blob": "f2a01b8d410acffd45763d59912f0b32d8b59106"
-        },
-        {
-          "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
-          "path": "research/boot/diag/standby_sequence_witness.py",
-          "blob": "32219dd523b5e7ae7372eaa4b9c6b4d17909454d"
+          "commit": "caa6617291ef7f66acf5151dfbb0b836b7ffc252",
+          "path": "emulator/tests/test_power_queue.py",
+          "blob": "e9d4eac7c9e1f4401ec5e7ba1f369876ed220376"
         }
       ],
-      "inputs": [
-        {
-          "label": "Owner-local identical stock physical backup files",
-          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
-          "availability": "verified_local",
-          "scope": "Both exact owner-local backup copies rehashed and used locally in both fixed witnesses; no transfer"
-        }
-      ],
-      "command": "python -B standby_contract_counterexamples.py <owner-local exact baseline> (both backup copies); cmp; in-memory altered input rejection in both scripts",
+      "inputs": [],
+      "command": "From isolated EMU source root: python3 -B power_reconnect_observations.py; repeat and cmp",
       "tool_versions": {
-        "python": "local CPython"
+        "python": "3.12.3"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "All seven deliberately incorrect predictions differ from actual reviewed original transition",
-      "actual": "7/7 per view; both exact backups agree, both hash negative controls PASS",
-      "result_sha256": "3da987d043433481302b8e8415046de34590a2cfa9b76c8eeb1ea63adeca2e53",
+      "expected": "16 completed-write detach/reconnect and 8 interrupted-wake cases preserve scoped ownership, expected durability and peer isolation",
+      "actual": "24/24; 4 cached completed writes lost volatile data after modeled power loss while prior GOOD retained; 8 interrupted wake cases reconnected active",
+      "result_sha256": "d5a3fe239d227441d1cf1b8f5ff40ebaefb187f5f0fbc42515b0721af2f99082",
       "limitations": [
-        "Closed original timer prefix, explicit synthetic state, stop at expiry boundary. No actual configuration setter, autonomous event admission, clock rate, device state or physical completion proof.",
-        "Arithmetic oracle independently expressed but same existing interpreter; backup/view agreement and minimal counterexamples are not independent engine qualification."
+        "Model-only PowerQueue observations not original firmware; prior cached completion is not a durability guarantee."
       ],
-      "oracle": "Explicit incorrect alternative predictions contrasted with original and arithmetic contract",
-      "engine": "CPython existing DIAG8g closed instruction witness",
+      "oracle": "Independent expected state and data comparisons",
+      "engine": "EMU PowerQueue source-only model",
       "negative_controls": [
-        "zero disabled",
-        "max infinite",
-        "only one held",
-        "busy always pauses",
-        "busy expiry consumes tick",
-        "signed comparison",
-        "saturating increment",
-        "changed image hash"
+        "Old tag reuse refused without state change"
       ]
     }
   ],
@@ -382,6 +371,21 @@
       "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
       "path": "research/boot/diag/REPORT_DIAG8K.md",
       "blob": "f2a01b8d410acffd45763d59912f0b32d8b59106"
+    },
+    {
+      "commit": "261a2a9661eaa75a1b88082fddb549fc5ccc7818",
+      "path": "research/boot/diag/standby_link_history.py",
+      "blob": "8e90bd0e4330649bfc11b190d7c3b51e9571f934"
+    },
+    {
+      "commit": "261a2a9661eaa75a1b88082fddb549fc5ccc7818",
+      "path": "research/boot/diag/power_reconnect_observations.py",
+      "blob": "a04a086487d87264ba2b9cbbc7ce22ef4fbc0d05"
+    },
+    {
+      "commit": "261a2a9661eaa75a1b88082fddb549fc5ccc7818",
+      "path": "research/boot/diag/REPORT_DIAG8M_N.md",
+      "blob": "e6a9c98ecf55619b21d81d75eb9d06080f7f0231"
     }
   ]
 }
