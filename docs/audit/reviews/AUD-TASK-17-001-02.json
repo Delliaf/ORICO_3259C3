@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "record_type": "review",
+  "revision": 1,
+  "supersedes": null,
+  "reviewer": "AUDIT-20261203",
+  "reviewer_role": "AUDIT",
+  "date": "2026-12-03",
+  "task_id": "TASK-17-001",
+  "id": "AUD-TASK-17-001-02",
+  "objects": [
+    "MOD-INT-0003@1",
+    "MOD-INT-0004@1",
+    "ABI-INT-0001@1",
+    "ABI-INT-0002@1",
+    "FN-INT-0001@1",
+    "FN-INT-0002@1",
+    "EP-INT-0001@1",
+    "EP-INT-0002@1"
+  ],
+  "source": [
+    {
+      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
+      "path": "docs/integration/staging/INDEX.json",
+      "blob": "c58401818238b226157a984f33c797dec7a98250"
+    },
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "patches/native/carry_zero.c",
+      "blob": "f495e6943f25fdcbad1c2749ce3f4989512edea6"
+    },
+    {
+      "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+      "path": "tools/ghidra-jms56x/ABI_CONTRACTS.md",
+      "blob": "75fb91a7c3e724cdfcaec8d6a2b8842eb96a7b9d"
+    },
+    {
+      "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+      "path": "docs/infra/TASK-17-003-EXECUTION.md",
+      "blob": "bf4451846dddafdc0f99408e1e1831e03b4497b3"
+    },
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "release/handoffs/2026-12-02-W08.13-qualification.md",
+      "blob": "895466987a1f55099ccab6a5431a7a01cb1fbe72"
+    },
+    {
+      "commit": "8ef55afce1954fed377cbc46b9312aba75af12f8",
+      "path": "docs/audit/reviews/CROSS-STREAM-20261203-02.md",
+      "blob": "f40db2898a049f6297144ea37361b996d69611f6"
+    }
+  ],
+  "scope": "Narrow original carry-helper normal-return source contract, two placement identities; no physical or target adoption.",
+  "status": "pass",
+  "evidence": [
+    "EVID-INT-0011@1",
+    "EVID-INT-0013@1",
+    "TEST-INT-0001@1"
+  ],
+  "reproduced_tests": [
+    {
+      "id": "AUD-CARRY-SOURCE-17104",
+      "source": [
+        {
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/native/carry_zero.c",
+          "blob": "f495e6943f25fdcbad1c2749ce3f4989512edea6"
+        },
+        {
+          "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+          "path": "tools/ghidra-jms56x/ABI_CONTRACTS.md",
+          "blob": "75fb91a7c3e724cdfcaec8d6a2b8842eb96a7b9d"
+        },
+        {
+          "commit": "8ef55afce1954fed377cbc46b9312aba75af12f8",
+          "path": "docs/audit/reviews/CROSS-STREAM-20261203-02.md",
+          "blob": "f40db2898a049f6297144ea37361b996d69611f6"
+        }
+      ],
+      "inputs": [],
+      "command": "Interpret fetched inline ASM with restricted source interpreter; independent first-nonzero predicate oracle across all-zero, 4x255 single-nonzero and 16x3 mask patterns, 4 PSW banks, 2 DPTR selectors, 2 initial accumulator states; compare read prefix, CY, ACC, pointers and initialized Rn.",
+      "tool_versions": {
+        "javascript": "runtime version unavailable"
+      },
+      "outcome": "pass",
+      "exit_code": null,
+      "expected": "All 17104 source-level cases equal predicate oracle; three incorrect source variants rejected.",
+      "actual": "17104/17104, 3/3 mutants rejected.",
+      "result_sha256": null,
+      "limitations": [
+        "Source-level interpretation only; no target opcode, original, full PSW, stack, IRQ, denied-read or hardware replay",
+        "Fixture overlap deliberately retained"
+      ],
+      "oracle": "Independent first-nonzero/all-zero contract, not derived from branch sequence",
+      "engine": "Restricted independently written JS source-instruction interpreter",
+      "negative_controls": [
+        "omit carry inversion",
+        "nonzero branch returns zero predicate",
+        "first conditional wrong target"
+      ]
+    },
+    {
+      "id": "AUD-CARRY-TARGET-PENDING",
+      "source": [
+        {
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/native/carry_zero.c",
+          "blob": "f495e6943f25fdcbad1c2749ce3f4989512edea6"
+        }
+      ],
+      "inputs": [],
+      "command": "Actual composed target CODE/ABI/IRQ regression; NOT RUN.",
+      "tool_versions": {},
+      "outcome": "not_run",
+      "exit_code": null,
+      "expected": "Actual composed target CODE/ABI/IRQ regression",
+      "actual": "No original input and qualified target environment in current local session; no specified composition yet",
+      "result_sha256": null,
+      "limitations": [
+        "No original input and qualified target environment in current local session; no specified composition yet"
+      ],
+      "oracle": "Independent contract and exact evidence required",
+      "engine": "Not exercised",
+      "negative_controls": []
+    }
+  ],
+  "missing_inputs": [
+    "Original owner-local input and exact composition/target qualification not available"
+  ],
+  "independence": {
+    "engine": "independent",
+    "oracle": "independent",
+    "shared_ancestors": [
+      "EVID-INT-0013@1"
+    ],
+    "reason": "New source-only interpreter and independently stated predicate; original contract and prior compiled results remain historical evidence, not newly executed."
+  },
+  "findings": [
+    "Source predicate passes 17104 source-level checks with 3 negative controls.",
+    "Recommend bounded source/contract adoption after LEAD reserves scope; no need to redo this review on unchanged exact pins.",
+    "Two distinct original entries, one source; 31-byte link plus three padding bytes each, exact INFRA reproduction retained."
+  ],
+  "blockers": [],
+  "limitations": [
+    "PASS only normal-return abstract source contract; not target layout, composed firmware, full PSW, denied-read, asynchronous IRQ or hardware.",
+    "Do not promote other five modules based on carry review."
+  ]
+}
