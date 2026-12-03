@@ -156,3 +156,6 @@ See [W2_UART_CONTRACT.md](W2_UART_CONTRACT.md). All29363 classified boundaries: 
 
 ## 2026-12-03 — W2 UART/IRQ interleaving witness
 See [W2_UART_IRQ.md](W2_UART_IRQ.md). 720 explicit synthetic sessions,624 complete/48 FG waits/48 IRQ waits,120 stale-sample TX incl96 two TX within same readiness epoch,30 changed Bank1 bytes. Two exact local runs. EA-only injection, not physical IRQ/serial timing, no proven hardware loss or real reachability. No ATL/private CI input. Next ABI annotation and actual admission/ownership.
+
+## 2026-12-03 — W2 Ghidra conditional evidence plan
+See [W2_EVIDENCE_ANNOTATION.md](W2_EVIDENCE_ANNOTATION.md). 23 original classified anchors MODEL_ONLY, private baseline verifier twice PASS, four negative controls. W2EvidenceAnnotate.java staged NOT compiled/run in Ghidra (unavailable locally); exact hash gate and intended comment-only transaction/readback. Next actual Ghidra import/idempotency/rejection qualification, IRQ admission and independent native cross-check. No ATL/private CI upload or firmware change.
