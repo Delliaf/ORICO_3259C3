@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "record_type": "resume",
+  "role": "EMU",
+  "instruction_version": "ADR-0003 / role v1.0; main 264ea87d55708a80ae27e805af9732f2f440b2c8",
+  "branch": "research/emulator",
+  "pr": 16,
+  "issues": [
+    15,
+    17
+  ],
+  "verified_checkpoint": "1c92fa283275854ec9dbf404c6a8d8a06a62aaef",
+  "observed_head": "1c92fa283275854ec9dbf404c6a8d8a06a62aaef",
+  "owned_paths": [
+    "emulator/"
+  ],
+  "dependencies": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/ROLES.md",
+      "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/roles.json",
+      "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/MEMORY.md",
+      "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "ca94f5b553adaf668ec1c02b9c9960d2ad02045b",
+      "path": "research/boot/phase22/RESULT-W01-LEGACY1-23J3V.json",
+      "blob": "5dfba141ff19f32c92f707221bcbd506103db823"
+    },
+    {
+      "commit": "7c1435a3b4c1159467b82639a93b12a9bcfbe893",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "573567c4ad70cf78ab84e3376c8896503a94c3f6"
+    },
+    {
+      "commit": "502d3201f9bb08a4de5e0432493036f583b38acd",
+      "path": "tools/ghidra-jms56x/HANDOFF.md",
+      "blob": "b517c2d01b7b549a7fedf0a6543c6c1cfb427cd4"
+    },
+    {
+      "commit": "e505d86ba85b197606e73c9a4ef68ad0a4d35a93",
+      "path": "tools/ghidra-jms56x/resume.json",
+      "blob": "48b39cb82f2ae221b890a8b1e6bf41c889d57961"
+    },
+    {
+      "commit": "fba51024b96416870573389ea64b86b037761077",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "452462b1cf5d45f9a6b193a10948fd9049ec1b56"
+    },
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "release/handoffs/resume.json",
+      "blob": "a919162d88993168a51d8f4d55f361cd12aaeae3"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner original raw pair",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Both 524288-byte images rehashed identical, owner-local; not used in unit tests."
+    },
+    {
+      "label": "Owner backup ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Archive rehashed, private input for native replay."
+    },
+    {
+      "label": "Phase16 archive",
+      "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+      "availability": "verified_local",
+      "scope": "Rehashed locally; historical shared lifted-C dependency; not used in new unit tests."
+    }
+  ],
+  "goal": "Strict virtual laboratory executing original and candidate firmware from reset through autonomous W1/W2 cooperation, dual media and actual command lifecycle; deterministic fault/persistence replay, unknowns fail closed.",
+  "understanding": "Original owner-authorized JMS561U ORICO 105.1.0.7. Data integrity first. Native machine execution, Phase16 lifted reference, virtual media oracle and physical confirmation are distinct. Explicit observation hypotheses do not establish silicon semantics; no ready/default values or fake successful completion.",
+  "current_state": "Existing EMU lease unchanged. Last full native regression 39abdf7:149 Python/598884 C. Qualified W2 B575 publication2fcdf51 with original return frame, exploratory mode6 reached B582, staged native B575 return not run. Independent synthetic-entry loop and conditional IRQ/event matrices documented in HANDOFF. Current UART history and epoch validator only isolated local tests passed; not native boot qualification. ATL stopped; private baseline and reference archive verified locally. LEAD task revision and AUDIT independent acceptance pending.",
+  "active_tasks": [
+    "legacy-issue-15/E4A-W2-UART-EPOCH (LEAD task ID pending)",
+    "#15 existing E4A original W2 native mode6/caller qualification and W1/W2 integration"
+  ],
+  "completed": [
+    "Prior native W1 foreground and bounded W2 reset/configuration through B575; exact qualification scope in HANDOFF.",
+    "Independent Phase16 loop/IRQ/event priority results: original callback frames, conditional event producer/consumer, not physical delivery.",
+    "UART exact completion history and start-tick boundary, isolated six groups twice PASS at 1c92fa283275854ec9dbf404c6a8d8a06a62aaef"
+  ],
+  "unfinished": [
+    "Native mode6 full regression and two exact original reset-to-return matrix runs; no native caller/whole-loop integration yet.",
+    "Actual IRQ admission/priority and W1/W2, USB/ATA/DMA two-disk and failure/persistence ownership.",
+    "Use W01 J3v/DIAG.7i/GHIDRA latest evidence only within scope; no new sibling code imported."
+  ],
+  "discarded_hypotheses": [
+    "Non-atomic DIAG register capture is not reset seed or physical ready proof.",
+    "Elapsed UART completion cannot be delivered late silently; pending events and prior-epoch observations rejected.",
+    "EA alone is not proof of vector43 delivery; no direct internal event/callback assignment.",
+    "Prior synthetic shared fixtures are not independent oracle or physical success."
+  ],
+  "limitations": [
+    "Current verified_checkpoint means host-only isolated test scope, not whole native tree.",
+    "Start tick guard is not unique session identity if starts equal; IRQ excluded from current UART adapter.",
+    "GHIDRA conditional shared-UART conflict remains separate; no physical source/clock or firmware approval.",
+    "No new CI, ATL lifecycle, hardware or private transfer."
+  ],
+  "open_questions": [
+    "Physical timer/IRQ/DMA producer, inter-window ownership and real ingress.",
+    "Native mode6 exact replay and full CPU regression after new adapter.",
+    "Immutable F05 request generation, physical bay/RPM and accepted real data provenance."
+  ],
+  "consumed_results": [],
+  "tests": [
+    {
+      "id": "EMU-UART-EPOCH-isolated",
+      "source": [
+        {
+          "commit": "1c92fa283275854ec9dbf404c6a8d8a06a62aaef",
+          "path": "emulator/tools/uart_events.py",
+          "blob": "6653c710a91079a5b7d309b2f03b83bf6ffb436e"
+        },
+        {
+          "commit": "1c92fa283275854ec9dbf404c6a8d8a06a62aaef",
+          "path": "emulator/tools/w2_boot_uart.py",
+          "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+        },
+        {
+          "commit": "1c92fa283275854ec9dbf404c6a8d8a06a62aaef",
+          "path": "emulator/tests/test_uart_events.py",
+          "blob": "0ed5cbab8af31745094c2629106fb928e9800fde"
+        }
+      ],
+      "inputs": [],
+      "command": "python3 -m unittest emulator.tests.test_uart_events -v (isolated local package, extracted class and test doubles)",
+      "tool_versions": {
+        "python": "3.13.5"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Retain four timing tests; reject pre-epoch and cross-epoch snapshots atomically; accept legal boundary replay.",
+      "actual": "6/6 groups twice; new162 valid and324 invalid epoch histories,5 invalid snapshot objects rejected before CPU.restore, same-epoch restore accepted.",
+      "result_sha256": null,
+      "limitations": [
+        "Integrated adapter class extraction blob a87be1e13cb9a851d2d98270bd80bb0938ac22f6 equals locally tested class; entire module import and native runner not exercised.",
+        "No physical UART/IRQ, unique same-start identity or snapshot authenticity claim."
+      ],
+      "oracle": "Explicit timing and epoch assertions, mock snapshot/restore counter",
+      "engine": "CPython isolated adapter with CPU/bus doubles",
+      "negative_controls": [
+        "Early/late completion and pending mismatch",
+        "Pre-epoch TX and snapshot tick",
+        "Wrong origin including boolean",
+        "Cross-epoch restore atomic rejection",
+        "Missed completion tick"
+      ]
+    },
+    {
+      "id": "EMU-native-regression-pending",
+      "source": [
+        {
+          "commit": "1c92fa283275854ec9dbf404c6a8d8a06a62aaef",
+          "path": "emulator/tools/uart_events.py",
+          "blob": "6653c710a91079a5b7d309b2f03b83bf6ffb436e"
+        },
+        {
+          "commit": "1c92fa283275854ec9dbf404c6a8d8a06a62aaef",
+          "path": "emulator/tools/w2_boot_uart.py",
+          "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+        },
+        {
+          "commit": "1c92fa283275854ec9dbf404c6a8d8a06a62aaef",
+          "path": "emulator/tests/test_uart_events.py",
+          "blob": "0ed5cbab8af31745094c2629106fb928e9800fde"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner original raw pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Both 524288-byte images rehashed identical, owner-local; not used in unit tests."
+        },
+        {
+          "label": "Owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Archive rehashed, private input for native replay."
+        },
+        {
+          "label": "Phase16 archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Rehashed locally; historical shared lifted-C dependency; not used in new unit tests."
+        }
+      ],
+      "command": "python3 -m emulator.tools.build --test; python3 -m emulator.tools.w2_b575_return <owner-local-backup> --out <private-report> (two runs)",
+      "tool_versions": {},
+      "outcome": "not_run",
+      "exit_code": null,
+      "expected": "Full native regression and exact original reset-to-B575-return reports, then actual caller loop.",
+      "actual": "ATL stopped; full native checkout unavailable locally. Last full native149 Python/598884 C at earlier 39abdf7, current adapter changes not qualified.",
+      "result_sha256": null,
+      "limitations": [
+        "No current full native regression or mode6 matrix.",
+        "No new hardware, firmware or deployment."
+      ],
+      "oracle": "Prior native assertions and independent Phase16 reference, not yet compared on current pin",
+      "engine": "Existing native CPU/bus runner (not run)",
+      "negative_controls": [
+        "Staged old-mode strict SFR trap, missing status/TI wait and snapshot replay remain to be executed"
+      ]
+    }
+  ],
+  "blockers": [
+    "INFRA environment: orico-infra-lab Stopped; need approved usable native environment or source checkout, no self restart/spend.",
+    "Native boot/whole-loop/transport qualification NOT RUN; independent review pending. No formal AUDIT blocker ID assigned to this host-only repair."
+  ],
+  "next_action": "LEAD/INFRA coordinate reproducible permitted native environment. Recheck exact live PR pins, verify originals locally, first run existing native build/tests and staged mode6 B575 return twice; resolve any failure before porting caller/loop/IRQ contract using actual reset state. Keep no new workflows/private uploads. Publish bounded evidence and request independent review.",
+  "details": [
+    {
+      "commit": "1c92fa283275854ec9dbf404c6a8d8a06a62aaef",
+      "path": "emulator/HANDOFF.md",
+      "blob": "ccc62dff32bfbf320194df358e3038703713f55e"
+    },
+    {
+      "commit": "1c92fa283275854ec9dbf404c6a8d8a06a62aaef",
+      "path": "emulator/docs/E4A_W2_UART_EPOCH.md",
+      "blob": "192cdaf78fe4bac3617bcfb1663d34bc23dd05c4"
+    }
+  ]
+}
