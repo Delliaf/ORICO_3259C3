@@ -19,8 +19,8 @@ bool cp_init(cp_context *c, uint64_t fresh_epoch);
 bool cp_quiesce(cp_context *c);
 bool cp_rotate_epoch(cp_context *c, uint64_t fresh_epoch);
 bool cp_begin(cp_context *c, uint8_t port, uint32_t tag, cp_token *out);
-bool cp_complete(cp_context *c, cp_token token, cp_event event);
+bool cp_complete(cp_context *c, const cp_token *token, cp_event event);
 bool cp_cancel_port(cp_context *c, uint8_t port);
-bool cp_retire(cp_context *c, cp_token token, cp_state acknowledged);
-cp_state cp_query(const cp_context *c, cp_token token);
+bool cp_retire(cp_context *c, const cp_token *token, cp_state acknowledged);
+cp_state cp_query(const cp_context *c, const cp_token *token);
 #endif
