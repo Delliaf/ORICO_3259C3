@@ -11,7 +11,7 @@
     17
   ],
   "verified_checkpoint": "e9cdbabc30ecf0418ed6769bf130db1cda16c058",
-  "observed_head": "bc98886573d5558bbc305ff961ac7245cb0109a6",
+  "observed_head": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -302,7 +302,7 @@
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
   "understanding": "Original 0565/105.1.0.7, W2 logical XDATA vs MMIO vs image view distinct. Published 021 exact Flash backup, 030 five new scoped observations. Owner-local inputs remain private. Current role DIAG; LEAD assigns tasks; INT/AUDIT independently review, INFRA owns lifecycle. W01 same branch separate paths, CAS fast-forward only.",
-  "current_state": "DIAG8p: from strict native original control-flow refusal (0/512 reconnect) through exact-site SFR byte-retention probes (256/512 then 512/512), with 512 successful same-CPU timer-prefix checks; 6 strict negative SFR controls and report-source wrong-oracle rejected. Nonphysical site-limited experimental CPU in DIAG private scratch; no EMU branch changes.",
+  "current_state": "DIAG8q original indirect scheduler callback proof: six original D2DB setter entries and one BB21 setter; actual original W2 7C7B -> 7CD0 -> 5AE6 reaches selected pointer, 56/56; D2DB 48/48 returns and stores BB21, explicit next scheduler invocation 48/48 dispatches BB21; eight strict negative branch refusals at 7C85/7054. 2096 positive instructions. No reset-to-entry or hardware provenance.",
   "active_tasks": [
     "legacy #1 DIAG, PR14; no assigned new TASK ID"
   ],
@@ -330,7 +330,8 @@
     "DIAG8m/n retained stock link history and separate EMU virtual power reconnect observations",
     "DIAG8o native reconnect boundary classification; REPORT_DIAG8O.md",
     "DIAG8p native two-site opaque SFR continuation coverage and guard negative controls",
-    "DIAG8p reproducibility amendment: all three native profiles verified with the same committed script, no scratch-only classifier dependency"
+    "DIAG8p reproducibility amendment: all three native profiles verified with the same committed script, no scratch-only classifier dependency",
+    "DIAG8q: inventory, original 7C7B foreground suffix and pointer dispatch, callback return and next selection; strict negative controls"
   ],
   "unfinished": [
     "Actual autonomous timer admission, clock producer, original setter/commit and reconnect execution chain",
@@ -349,7 +350,8 @@
     "DIAG8l: 13 document assertions only; original execution and raw 050 NOT RUN, local private input availability not verified in this session. Prior technical checkpoint unchanged.",
     "8m explicit synthetic link/policy observations and bounded original timer prefix, not actual handler or physical transition; 8n model only.",
     "DIAG8o fixed explicitly invoked continuation, 512 reconnect paths refused; no post-reconnect timer checks or actual physical event.",
-    "DIAG8p site-scoped opaque byte retention does not model TH1 timing or 0xE8 peripheral effects, physical reconnect, or actual event producer."
+    "DIAG8p site-scoped opaque byte retention does not model TH1 timing or 0xE8 peripheral effects, physical reconnect, or actual event producer.",
+    "8q manually enters original setter, then separately enters 7C7B suffix and second foreground turn; explicit XDATA2 bit4 and UART TI observations are synthetic. Does not establish reset-to-event or physical reconnect."
   ],
   "open_questions": [
     "Which physical discovery event/selector maps to observed logical LUN? W01 J3w AEA8/first query unresolved.",
@@ -597,7 +599,7 @@
   "blockers": [
     "Operational waiting exit and inter-window exchange not established; physical qualification and formal gates unchanged."
   ],
-  "next_action": "EMU/GHIDRA independent assessment of exact SFR site evidence and low W2 002E mapping; pursue original ordinary entry producer and reset/reconnect occurrence without presuming physical semantics.",
+  "next_action": "Investigate original reset/IRQ/normal event reachability into selected setter entries; establish provenance of bit0x13, XDATA0x0002 bit4 and bit0x15 without guessing hardware semantics; coordinate W01/EMU/GHIDRA.",
   "details": [
     {
       "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
