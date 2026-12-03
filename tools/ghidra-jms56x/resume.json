@@ -9,8 +9,8 @@
     20,
     17
   ],
-  "verified_checkpoint": "16d4ed515ebeb30eff49b1b79c569ff4d3b7eff4",
-  "observed_head": "16d4ed515ebeb30eff49b1b79c569ff4d3b7eff4",
+  "verified_checkpoint": "357317dbedf3c0b56364e506acbb76ada476c5f1",
+  "observed_head": "357317dbedf3c0b56364e506acbb76ada476c5f1",
   "owned_paths": [
     "tools/ghidra-jms56x/"
   ],
@@ -21,29 +21,34 @@
       "blob": "4367015dd9678f36f414a94432548b7c863ea400"
     },
     {
-      "commit": "003d1386f322f94898df982597512a9675756547",
+      "commit": "ca94f5b553adaf668ec1c02b9c9960d2ad02045b",
       "path": "research/boot/phase22/HANDOFF.md",
-      "blob": "6eeb132653cc2cb93417536a125570740760fb4a"
+      "blob": "ecfa0afd327ec612d2da45e91d6fb9e96351dc2e"
     },
     {
-      "commit": "003d1386f322f94898df982597512a9675756547",
+      "commit": "ca94f5b553adaf668ec1c02b9c9960d2ad02045b",
       "path": "research/boot/diag/HANDOFF.md",
       "blob": "573567c4ad70cf78ab84e3376c8896503a94c3f6"
     },
     {
-      "commit": "991ea2f0a464f8ee50b95cd734def4ec8795521e",
+      "commit": "1c92fa283275854ec9dbf404c6a8d8a06a62aaef",
       "path": "emulator/HANDOFF.md",
-      "blob": "7d11b62ccf8ccde48843e6a667283a8c9b3db32e"
+      "blob": "ccc62dff32bfbf320194df358e3038703713f55e"
     },
     {
-      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
-      "path": "research/recovery/classic/HANDOFF.md",
-      "blob": "452462b1cf5d45f9a6b193a10948fd9049ec1b56"
+      "commit": "fba51024b96416870573389ea64b86b037761077",
+      "path": "research/recovery/classic/FLUSH-OWNER-CAPTURE-RESULT.json",
+      "blob": "5a8772a17c72a7675a262fd61f704c10385d2837"
     },
     {
-      "commit": "f62edd880cbc55e852e3224b82326a917271af55",
-      "path": "release/handoffs/2026-12-03-W08.31-registered-builder.md",
-      "blob": "bcc826b601dae448b2a8aab6ec91ac88727477c6"
+      "commit": "fba51024b96416870573389ea64b86b037761077",
+      "path": "research/recovery/classic/FLUSH-RETIREMENT-RESULT.json",
+      "blob": "75000fe8f61fa07bae6ec3e87a6550fcde034626"
+    },
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "release/handoffs/2026-12-03-W08.32-qualification-env.md",
+      "blob": "446ae0905409c730e722e0e3179b38770c4576e9"
     }
   ],
   "local_inputs": [
@@ -62,7 +67,7 @@
   ],
   "goal": "Deterministic exact W1/W2 import and context-sensitive Ghidra decompilation/ABI/CODE-data provenance, opaque unknowns and independent cross-tool validation.",
   "understanding": "JMS561U owner-reported physical identity; logical W1b0/b1 and identical W2 views are not proven physical map. Separate archival machine lift, Ghidra P-code, native CPU and hardware evidence. ADR-0003 accepted; LEAD owns operations, INFRA CI/ATL, INT canonical knowledge, AUDIT independent reviews.",
-  "current_state": "Full registered 16-series local exact-report replay PASS at verified checkpoint. All source unchanged from 502d320. W2 annotation importer Java test-double qualified only; actual Ghidra absent, JDK21 available. Source-only CI proposal pending INFRA. Previous technical handoffs retained.",
+  "current_state": "All16 previous local registered series reproduced at 16d4ed5. New W1 nested CODE read/value/range observer at 357317dbedf3c0b56364e506acbb76ada476c5f1 passed twice with historical nested result identity. Governance and LEAD checkpoint reread. Actual Ghidra/JDK25 absent, latest native replay pending; no new lease. Updated dependency handoffs reviewed; no implementation imported.",
   "active_tasks": [
     "Legacy issue #20 / PR21, existing GHIDRA scope; no new LEAD task ID assigned."
   ],
@@ -71,7 +76,8 @@
     "38 classified computed transfer mechanisms, dynamic targets not globally solved.",
     "W2 four main direct IRQ closure: 379 instructions,82 conditional edges,7 nested helpers; bounded IRQ only.",
     "Conditional UART and copy ABI; 23 W2 model-only evidence anchors; Java test double 19 cases at 386c1eb.",
-    "Pinned local runner 36 files/16 series; full current exact replay 16/16."
+    "Pinned local runner 36 files/16 series; full current exact replay 16/16.",
+    "W1 nested CODE read observer: 56 exact values, 8 explicit out-of-decoded-extent exclusions, 4 distinct read bytes including 3 candidate-code. Same engine and historical fixtures."
   ],
   "unfinished": [
     "Actual W2EvidenceAnnotate.java Ghidra12.2/JDK25 import/idempotency/rejection/rollback.",
@@ -96,17 +102,17 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "GHIDRA-LOCAL-SWEEP-20261203",
+      "id": "GHIDRA-W1-NESTED-CODE-READS-20261203",
       "source": [
         {
-          "commit": "502d3201f9bb08a4de5e0432493036f583b38acd",
-          "path": "tools/ghidra-jms56x/qualify_local.py",
-          "blob": "0f25e5ab59d0800175378b5b69d768ccefabf13f"
+          "commit": "357317dbedf3c0b56364e506acbb76ada476c5f1",
+          "path": "tools/ghidra-jms56x/w1_nested_code_reads.py",
+          "blob": "f99cdae3988c87c45540bc65de0bae5b72bcd443"
         },
         {
-          "commit": "16d4ed515ebeb30eff49b1b79c569ff4d3b7eff4",
-          "path": "tools/ghidra-jms56x/local-regression-sweep-results.json",
-          "blob": "bff33bbd8f479beb77ea5a3d43bf2aa9a62cee51"
+          "commit": "357317dbedf3c0b56364e506acbb76ada476c5f1",
+          "path": "tools/ghidra-jms56x/w1-nested-code-reads-results.json",
+          "blob": "4bd093b68d8ab2464ed9db06c5bd37f9e67bbc5a"
         }
       ],
       "inputs": [
@@ -123,26 +129,24 @@
           "scope": "Private local read-only original; no CI transfer."
         }
       ],
-      "command": "From tools/ghidra-jms56x, run python3 -B qualify_local.py --case CASE --archive PRIVATE_PHASE16.zip --backup PRIVATE_BACKUP.zip for each of the 16 registered cases separately. Final W2 computed replay used --timeout 36.",
+      "command": "From tools/ghidra-jms56x: python3 -B w1_nested_code_reads.py --selftest; python3 -B w1_nested_code_reads.py PRIVATE_PHASE16.zip PRIVATE_BACKUP.zip (twice); compare aggregate bytes.",
       "tool_versions": {
         "python": "3.13.5",
-        "gcc": "14.2.0",
-        "java_available": "21.0.12.1"
+        "gcc": "14.2.0"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "All sixteen individual invocations return exit 0 and exact committed aggregate stdout, empty stderr.",
-      "actual": "16/16 exact matches, 7 W1 and 9 W2. Earlier grouped timeout was resolved by isolated replay; no new claim from interrupted attempt.",
-      "result_sha256": "7945d6b5a7dc8d76c5bf302d9bf51b62c8c2a5d981588e1b3364ef5771780eda",
+      "expected": "Independent effective address/value/range checks agree with archived C-lift execution; prior nested report identities retained.",
+      "actual": "16256 historical fixture contexts; 64 W1b0 attempted MOVC,56 exact values,8 expected strict out-of-view stops,4 distinct in-view bytes (3 candidate-code/1 lookup candidate), no actual executed-byte overlap in this matrix. W1b1 no MOVC in these contexts. Two identical aggregate runs; 8 synthetic controls pass.",
+      "result_sha256": "d2739a9d1c1dd5b7f92722391328aa0dad7d881418ce775207c9739a54833e19",
       "limitations": [
-        "Same historical engines and reference reports, not independent engine or oracle.",
-        "No fresh actual Ghidra/latest native/hardware or target execution.",
-        "Not all historical W07 tests are registered."
+        "Same archived C lift and original historical fixtures, independent read-value/range oracle only.",
+        "No global data-reachability, physical mapping, native/Ghidra or placement approval."
       ],
-      "oracle": "Exact committed aggregate report bytes for each case; per-case original historical assertions reused.",
-      "engine": "Python local models and archived machine-code C lifts compiled locally; no new native/Ghidra engine.",
+      "oracle": "Pre-instruction address arithmetic and exact baseline CODE byte lookup; archived lossless classification; prior serialized nested result compared.",
+      "engine": "Existing original-derived archived Phase14 C lift plus Python observer.",
       "negative_controls": [
-        "Historical negative controls run where included by registered scripts; separate runner-negative and Java test-double groups were not rerun in this sweep."
+        "Four wrong byte or inappropriate success/fault combinations refused; PC and DPTR wrap and first/last logical boundaries checked. Initial report comparison required JSON normalization of integer histogram keys."
       ]
     }
   ],
@@ -150,12 +154,27 @@
     "Local Ghidra12.2/JDK25 unavailable; INFRA-controlled route needed, no invented formal AUDIT blocker ID.",
     "No proof physical delivery or current owner/state generation; affected claims remain conditional."
   ],
-  "next_action": "Confirm with INFRA permitted isolated toolchain route; qualify actual W2 annotation first/repeat/bad-hash/rollback with synthetic inputs or owner-local verified originals as appropriate, then independent native comparisons. If unavailable, work on source-only validation and provenance without rerunning identical full sweep unnecessarily.",
+  "next_action": "Coordinate with INFRA/LEAD for actual isolated Ghidra12.2/JDK25 and native qualification; reconcile finite CODE-data witness sets locally without claiming global reachability; avoid repeating unchanged full historical matrices.",
   "details": [
     {
-      "commit": "16d4ed515ebeb30eff49b1b79c569ff4d3b7eff4",
+      "commit": "357317dbedf3c0b56364e506acbb76ada476c5f1",
       "path": "tools/ghidra-jms56x/HANDOFF.md",
-      "blob": "eb609ce6b781b2308bd074a6ba3ddb1e939bd164"
+      "blob": "a10eb48c42bf941168fdd8c3bc5f5fa7df10170d"
+    },
+    {
+      "commit": "357317dbedf3c0b56364e506acbb76ada476c5f1",
+      "path": "tools/ghidra-jms56x/W1_NESTED_CODE_READS.md",
+      "blob": "fb0e6195dcd3a85165e63ee3509213f7fd2b49a0"
+    },
+    {
+      "commit": "357317dbedf3c0b56364e506acbb76ada476c5f1",
+      "path": "tools/ghidra-jms56x/w1_nested_code_reads.py",
+      "blob": "f99cdae3988c87c45540bc65de0bae5b72bcd443"
+    },
+    {
+      "commit": "357317dbedf3c0b56364e506acbb76ada476c5f1",
+      "path": "tools/ghidra-jms56x/w1-nested-code-reads-results.json",
+      "blob": "4bd093b68d8ab2464ed9db06c5bd37f9e67bbc5a"
     },
     {
       "commit": "16d4ed515ebeb30eff49b1b79c569ff4d3b7eff4",
