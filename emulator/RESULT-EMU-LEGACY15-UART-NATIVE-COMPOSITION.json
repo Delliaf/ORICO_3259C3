@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-EMU-LEGACY15-UART-NATIVE-COMPOSITION",
+  "revision": 1,
+  "task_id": "legacy-issue-15/E4A-W2-UART-NATIVE-COMPOSITION (LEAD task ID pending)",
+  "role": "EMU",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/emulator",
+  "checkpoint": "6de0e062d920c8e9016cbf32a9fd86519962a4c7",
+  "source": [
+    {
+      "commit": "6de0e062d920c8e9016cbf32a9fd86519962a4c7",
+      "path": "emulator/tests/test_uart_native_composition.py",
+      "blob": "776d7b01e80c86fe44a20a625bf2dd53f2045cbf"
+    },
+    {
+      "commit": "6de0e062d920c8e9016cbf32a9fd86519962a4c7",
+      "path": "emulator/docs/E4A_W2_UART_NATIVE_COMPOSITION.md",
+      "blob": "1481752711deb7746a9a01707b89be0e67f87ef9"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/ROLES.md",
+      "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/roles.json",
+      "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/MEMORY.md",
+      "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "d5b7f33bb1767f717a793d81c4ccc604a91e0838",
+      "path": "docs/infra/TASK-17-005-ENVIRONMENT.md",
+      "blob": "14493396b8c30dcb3e801cd13963952cfc1dd865"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/phase22/HANDOFF.md",
+      "blob": "78456d91d55420e3592dc376c9f16b5b69fa8942"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "231c3107813e7711bcaf25333f371299492625b3"
+    },
+    {
+      "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "1059c230006414c7474ebbe61f06cff31eaedbc5"
+    },
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "release/handoffs/resume.json",
+      "blob": "a919162d88993168a51d8f4d55f361cd12aaeae3"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/TASK-17-006-PERSISTENT-ENVIRONMENT.md",
+      "blob": "72cbfb1123cac54be57bf425ed7a2df67ee044fc"
+    },
+    {
+      "commit": "89c5fb6f2e01e77ae4843e5ecdb3c517fc4d6a15",
+      "path": "tools/ghidra-jms56x/HANDOFF.md",
+      "blob": "a0e5763ebb18d718783d24a59540419a142077b6"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "EMU-UART-native-composition",
+      "source": [
+        {
+          "commit": "6de0e062d920c8e9016cbf32a9fd86519962a4c7",
+          "path": "emulator/tests/test_uart_native_composition.py",
+          "blob": "776d7b01e80c86fe44a20a625bf2dd53f2045cbf"
+        },
+        {
+          "commit": "6de0e062d920c8e9016cbf32a9fd86519962a4c7",
+          "path": "emulator/docs/E4A_W2_UART_NATIVE_COMPOSITION.md",
+          "blob": "1481752711deb7746a9a01707b89be0e67f87ef9"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy emulator python3 -B -m unittest emulator.tests.test_uart_native_composition -v",
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Three real native calls and exact returns, finite TI scheduling and snapshots, missing TI wait and old profile strict denial.",
+      "actual": "3 groups PASS in 16.972s, 176 fixtures (144 finite,24 withheld,8 old-mode denied). 432 finite callback returns per pass,144 whole-run replays,432 due-boundary resumes,432 malformed snapshots atomically rejected,24 wait replays.",
+      "result_sha256": null,
+      "limitations": [
+        "Synthetic program and initialization only; no original bytes, original reset-mode6 or physical test.",
+        "Existing host-built library f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597 reused; full prior suite unchanged and not repeated.",
+        "No IRQ or shared UART arbitration; no original B575/caller-loop claim."
+      ],
+      "oracle": "Native actual SFR values, stack, event times, exact snapshot equality and negative assertions",
+      "engine": "Native ABI15 CPU + actual W2StartupBus + integrated UartBoot on persistent source-only VM",
+      "negative_controls": [
+        "432 wrong epoch/incomplete history/early completion snapshot mutations",
+        "24 withheld TI or initial readiness wait cases",
+        "8 second-helper strict traps in old profiles"
+      ]
+    }
+  ],
+  "limitations": [
+    "Synthetic program and initialization only; no original bytes, original reset-mode6 or physical test.",
+    "Existing host-built library f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597 reused; full prior suite unchanged and not repeated.",
+    "No IRQ or shared UART arbitration; no original B575/caller-loop claim."
+  ],
+  "negative_results": [
+    "432 wrong epoch/incomplete history/early completion snapshot mutations",
+    "24 withheld TI or initial readiness wait cases",
+    "8 second-helper strict traps in old profiles"
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "INFRA",
+    "GHIDRA"
+  ],
+  "handoff": {
+    "commit": "6de0e062d920c8e9016cbf32a9fd86519962a4c7",
+    "path": "emulator/HANDOFF.md",
+    "blob": "299ee5e92cd3dba2b9e74a6ec93bfcd887fe18d2"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

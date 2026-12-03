@@ -9,8 +9,8 @@
     15,
     17
   ],
-  "verified_checkpoint": "c006a31fb72eef2a8ab6b50989aeea5d4b5ad6cd",
-  "observed_head": "c006a31fb72eef2a8ab6b50989aeea5d4b5ad6cd",
+  "verified_checkpoint": "6de0e062d920c8e9016cbf32a9fd86519962a4c7",
+  "observed_head": "6de0e062d920c8e9016cbf32a9fd86519962a4c7",
   "owned_paths": [
     "emulator/"
   ],
@@ -61,11 +61,6 @@
       "blob": "231c3107813e7711bcaf25333f371299492625b3"
     },
     {
-      "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
-      "path": "tools/ghidra-jms56x/HANDOFF.md",
-      "blob": "a10eb48c42bf941168fdd8c3bc5f5fa7df10170d"
-    },
-    {
       "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
       "path": "research/recovery/classic/HANDOFF.md",
       "blob": "1059c230006414c7474ebbe61f06cff31eaedbc5"
@@ -74,6 +69,21 @@
       "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
       "path": "release/handoffs/resume.json",
       "blob": "a919162d88993168a51d8f4d55f361cd12aaeae3"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/TASK-17-006-PERSISTENT-ENVIRONMENT.md",
+      "blob": "72cbfb1123cac54be57bf425ed7a2df67ee044fc"
+    },
+    {
+      "commit": "89c5fb6f2e01e77ae4843e5ecdb3c517fc4d6a15",
+      "path": "tools/ghidra-jms56x/HANDOFF.md",
+      "blob": "a0e5763ebb18d718783d24a59540419a142077b6"
     }
   ],
   "local_inputs": [
@@ -98,21 +108,21 @@
   ],
   "goal": "Strict virtual laboratory executing original and candidate firmware from reset through autonomous W1/W2 cooperation, dual media and actual command lifecycle; deterministic fault/persistence replay, unknowns fail closed.",
   "understanding": "Original owner-authorized JMS561U ORICO 105.1.0.7. Data integrity first. Native machine execution, Phase16 lifted reference, virtual media oracle and physical confirmation are distinct. Explicit observation hypotheses do not establish silicon semantics; no ready/default values or fake successful completion.",
-  "current_state": "INFRA exact parent source-only native suite 161 Python/598884 C PASS; consumed, do not repeat unchanged. Original mode6 reset-to-return still unrun. New local reference 721D->AA01/9616->9644 threshold, 3098 cases/two exact runs. ATL currently Stopped, private input transfer forbidden. Existing EMU lease, no new TASK ID; LEAD disposition 7382362601. Prior technical results and blockers remain scoped.",
+  "current_state": "Persistent lab is accessible from EMU, clean fa91e34 checkout before test, role runner token emulator, uid997. INFRA 161 Python/598884 C at 4a51d5c retained; native library on VM built by INFRA at fa91e34. New integrated source-only native UART test 176 fixtures/3 groups PASS; prior local retry reference remains qualified only as shared Phase16 synthetic entry. Original-mode6 reset-to-return still unrun because original-dependent test must remain owner-local. No new formal task ID or blocker closure.",
   "active_tasks": [
-    "#15 existing E4A original W2 native mode6/caller qualification and W1/W2 integration",
-    "legacy-issue-15/E4A-W2-RETRY-REFERENCE (LEAD task ID pending)"
+    "#15 existing E4A original W2 native mode6/caller qualification and W1/W2 integration"
   ],
   "completed": [
     "Prior native W1 foreground and bounded W2 reset/configuration through B575; exact qualification scope in HANDOFF.",
     "Independent Phase16 loop/IRQ/event priority results: original callback frames, conditional event producer/consumer, not physical delivery.",
     "UART exact completion history and start-tick boundary, isolated six groups twice PASS at 1c92fa283275854ec9dbf404c6a8d8a06a62aaef",
     "INFRA full current source-only native regression 4a51d5c:161 Python/598884 C PASS; no repeat.",
-    "New 3098 local retry reference cases, original threshold and retained wait behavior, two identical reports at c006a31fb72eef2a8ab6b50989aeea5d4b5ad6cd"
+    "New 3098 local retry reference cases, original threshold and retained wait behavior, two identical reports at c006a31fb72eef2a8ab6b50989aeea5d4b5ad6cd",
+    "Persistent source-only VM cross-chat access confirmed; exact new test 176 native synthetic fixtures, 3 groups PASS at 6de0e062d920c8e9016cbf32a9fd86519962a4c7"
   ],
   "unfinished": [
-    "Original native mode6 reset-to-return, actual caller/whole-loop integration; no full native source checkout locally.",
-    "Original 9644 continuation and 917E/AA50, actual timer/IRQ admission and W1/W2, dual media/USB/ATA/DMA/failure persistence."
+    "Original native mode6 reset-to-return and actual caller/whole-loop integration; original private inputs and exact checkout must be combined in authorized owner-local environment.",
+    "9644/917E/AA50 continuation, actual timer/IRQ producers, W1/W2 cooperation, dual media/USB/ATA/DMA/failure persistence."
   ],
   "discarded_hypotheses": [
     "Non-atomic DIAG register capture is not reset seed or physical ready proof.",
@@ -122,9 +132,9 @@
     "Initial oracle inverted unsigned 34A0 limit branch; corrected after rejected run. No physical timer event attribution."
   ],
   "limitations": [
-    "Source-only native regression qualified by INFRA at parent; current reference-only code separately tested locally on shared Phase16 C engine.",
-    "Synthetic root and pending state; timer expiration external hypothesis, actual 9644 body not executed.",
-    "No original mode6, native whole-loop, physical or firmware qualification; no new CI, lifecycle, hardware or private transfer."
+    "Persistent VM source-only, no permission to transfer owner private originals/decoded code/raw logs. New native tests synthetic only.",
+    "No original mode6, native whole-loop, physical or firmware qualification; no new CI, lifecycle, hardware or private transfer.",
+    "Existing formal F03/F05 ownership blockers unchanged."
   ],
   "open_questions": [
     "Physical timer/IRQ/DMA producer, inter-window ownership and real ingress.",
@@ -275,7 +285,7 @@
       "outcome": "not_run",
       "exit_code": null,
       "expected": "Exact original reset-to-B575-return reports and original caller-loop integration",
-      "actual": "Original-dependent mode6 not run by INFRA. ATL stopped and no private transfer permitted; full native checkout unavailable locally.",
+      "actual": "Original-dependent mode6 not run; persistent VM works but source-only, private original remains owner-local. Need authorized exact source checkout in private local environment.",
       "result_sha256": null,
       "limitations": [
         "No current original-mode6 or reset-to-loop run.",
@@ -286,23 +296,66 @@
       "negative_controls": [
         "Staged old-mode strict SFR trap, missing status/TI wait and snapshot replay remain to be executed"
       ]
+    },
+    {
+      "id": "EMU-UART-native-composition",
+      "source": [
+        {
+          "commit": "6de0e062d920c8e9016cbf32a9fd86519962a4c7",
+          "path": "emulator/tests/test_uart_native_composition.py",
+          "blob": "776d7b01e80c86fe44a20a625bf2dd53f2045cbf"
+        },
+        {
+          "commit": "6de0e062d920c8e9016cbf32a9fd86519962a4c7",
+          "path": "emulator/docs/E4A_W2_UART_NATIVE_COMPOSITION.md",
+          "blob": "1481752711deb7746a9a01707b89be0e67f87ef9"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy emulator python3 -B -m unittest emulator.tests.test_uart_native_composition -v",
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Three real native calls and exact returns, finite TI scheduling and snapshots, missing TI wait and old profile strict denial.",
+      "actual": "3 groups PASS in 16.972s, 176 fixtures (144 finite,24 withheld,8 old-mode denied). 432 finite callback returns per pass,144 whole-run replays,432 due-boundary resumes,432 malformed snapshots atomically rejected,24 wait replays.",
+      "result_sha256": null,
+      "limitations": [
+        "Synthetic program and initialization only; no original bytes, original reset-mode6 or physical test.",
+        "Existing host-built library f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597 reused; full prior suite unchanged and not repeated.",
+        "No IRQ or shared UART arbitration; no original B575/caller-loop claim."
+      ],
+      "oracle": "Native actual SFR values, stack, event times, exact snapshot equality and negative assertions",
+      "engine": "Native ABI15 CPU + actual W2StartupBus + integrated UartBoot on persistent source-only VM",
+      "negative_controls": [
+        "432 wrong epoch/incomplete history/early completion snapshot mutations",
+        "24 withheld TI or initial readiness wait cases",
+        "8 second-helper strict traps in old profiles"
+      ]
     }
   ],
   "blockers": [
-    "Original-dependent native execution needs authorized owner-local exact source environment; ATL Stopped, no private upload or self restart.",
+    "Source-only infrastructure access resolved; remaining original-dependent native execution needs authorized owner-local exact source environment, no private upload.",
     "Physical IRQ/timer/USB/ATA/DMA and immutable ownership unresolved; all four formal F03/F05 AUDIT blockers unchanged."
   ],
-  "next_action": "Continue actual 9644 and 917E/AA50 under strict local contract; original mode6 and native caller-loop integration in permitted owner-local source environment when available. Do not repeat unchanged INFRA source-only suite. Notify INFRA only concrete environment issue; GHIDRA sequential heavy use if restored, no restart/private transfer.",
+  "next_action": "Use orico-run --heavy emulator for changed source-only tests on assigned worktree, light token for small checks; two heavy slots, no bypass. Reconcile new exact HEAD with INFRA role-worktree policy before next write; tested new file remains in old detached checkout and matches Git blob. Original mode6 on permitted owner-local source environment, continue local reference 9644/917E/AA50 and source-only component differential work. Do not repeat unchanged prior native suite. No routine approval wait or private transfer.",
   "details": [
     {
-      "commit": "c006a31fb72eef2a8ab6b50989aeea5d4b5ad6cd",
+      "commit": "6de0e062d920c8e9016cbf32a9fd86519962a4c7",
       "path": "emulator/HANDOFF.md",
-      "blob": "25448e6a2aef904638a7d7e8700b49b214a2a111"
+      "blob": "299ee5e92cd3dba2b9e74a6ec93bfcd887fe18d2"
     },
     {
-      "commit": "c006a31fb72eef2a8ab6b50989aeea5d4b5ad6cd",
-      "path": "emulator/tools/w2_retry_reference.py",
-      "blob": "9eb0bee360abc3bed6cdf51609f36141e944d102"
+      "commit": "6de0e062d920c8e9016cbf32a9fd86519962a4c7",
+      "path": "emulator/tests/test_uart_native_composition.py",
+      "blob": "776d7b01e80c86fe44a20a625bf2dd53f2045cbf"
+    },
+    {
+      "commit": "6de0e062d920c8e9016cbf32a9fd86519962a4c7",
+      "path": "emulator/docs/E4A_W2_UART_NATIVE_COMPOSITION.md",
+      "blob": "1481752711deb7746a9a01707b89be0e67f87ef9"
     },
     {
       "commit": "c006a31fb72eef2a8ab6b50989aeea5d4b5ad6cd",
