@@ -107,3 +107,6 @@ Request fde5830c54a14808ab59c26922b92271 completed exit0. 54 reset-origin native
 
 ## E4A-W2-CONFIG-COPY
 - Additive ABI15 mode5 exact AB00 dual DPTR. 8 native cases/replays,4 mid-copy replays,136 original copied bytes/config0, both config paths798B. Full140 Python/598884 C PASS; see docs/E4A_W2_CONFIG_COPY.md.
+
+## E4A-W2-THIRD-CONFIG
+- DE13/7160 third independent explicit image readback, 12 native cases/replays,4 reach7991, three targeted groups PASS, two exact reports. Conditional7033=0 feed-only path, 73 copied bytes and34F5=0D match DIAG. See docs/E4A_W2_THIRD_CONFIG.md.

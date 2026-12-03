@@ -78,3 +78,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-CONFIG-COPY amendment
 - I08/I20: optional exact AB00 second-pointer selection, original config consumer reads freshly delivered block, no synthetic copy; no broad SFR, IRQ, physical DMA or silicon semantics. Legacy mode4 and missing-copy traps retained.
+
+## E4A-W2-THIRD-CONFIG amendment
+- I08/I20: third independent exact image-slice readback candidate under DE13 address/count, 7160 conditional feed-only 7033=0, no hardware checksum result or physical DMA assumption. Prior data overwritten only at observed delivery, missing fresh data fails closed.

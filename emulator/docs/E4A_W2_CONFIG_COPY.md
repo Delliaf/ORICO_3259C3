@@ -17,3 +17,7 @@ Native first matrix:8 reset-origin cases/8 exact terminal replays/4 mid-copy rep
     python3 -m emulator.tools.w2_config_copy /owner-local/binaries_only.zip --out /owner-local/config-copy1.json
 
 Next DE13/D65F/D1E3/C720 candidate further Flash transfer, exact count/destination and independent completion/freshness before consuming, 7160 subsequent setup, actual B575 still open. No native USB/SATA producer proof or physical qualification. No firmware, hardware, lifecycle, sibling or merge changes.
+
+
+## Requalification
+Second whole matrix byte-identical to first report, existing native C18 groups/598884 checks PASS with ASAN/UBSAN. No sanitizer run of Python native matrix or physical IRQ test.
