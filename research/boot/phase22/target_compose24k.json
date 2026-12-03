@@ -1,0 +1,90 @@
+{
+  "phase": "24K",
+  "source_checkpoint": "e7840dada2e868280cd4f378c91e51970565ecc8",
+  "modules": {
+    "jm_w2_ingress24.c": "5cfa839835f9964ab95861321794587c60e2a96a",
+    "jm_w2_inquiry24.c": "d2a41800e9f2d35205c09471d22f3f1dbbf9fb6b",
+    "jm_w2_foreground24.c": "09b62c06a119bda9b7c3682829680be9ea329016",
+    "jm_w2_status24.c": "67da625465dc6a0dc9e539abe9a8b4d6479dde99",
+    "jm_w2_status_wait24.c": "2d55b1cae3e5213444875fbfd4375f56089e1dad",
+    "jm_w2_queue_admission24.c": "c424d322814ab9c50aad877e2c275f90a42a2463"
+  },
+  "harness": "c5149c7d2e0e01312c7fdda9c12bf33246155943",
+  "comparison": "e073153dc28572d35e74dde87a6a7a2c7689f1e6",
+  "toolchain": "SDCC4.5.0 #15242; s51 0.6.4; GCC13.3.0",
+  "cases": 8,
+  "assertions": 172,
+  "trace_bytes": 19384,
+  "trace_events": 4846,
+  "trace_sha256": "ac9e57262c773218eee295ff8dfeb8045cf45d5d496803f12ffd711162e0a25b",
+  "trace_buffer_reserved": 24576,
+  "marker": "57 00 00 ac 4b b8 00",
+  "models": [
+    {
+      "model": "small",
+      "stack_auto": false,
+      "code_bytes": 8996,
+      "xram_bytes": 48,
+      "initial_sp": 55,
+      "max_sp": 84,
+      "observed_stack_delta": 29,
+      "instructions": 7020108,
+      "ticks": 149617128,
+      "ihx_sha256": "66c52a3063505c27848337cba1133ca0512ae85357f62181e90c0d11882f72f9",
+      "outcome": "pass"
+    },
+    {
+      "model": "large",
+      "stack_auto": false,
+      "code_bytes": 9790,
+      "xram_bytes": 129,
+      "initial_sp": 32,
+      "max_sp": 59,
+      "observed_stack_delta": 27,
+      "instructions": 14202492,
+      "ticks": 301363296,
+      "ihx_sha256": "3e5f5c70210128dfabd6b28e2cc4fbbc60b3b1b6033c08c0596707f80712ecf0",
+      "outcome": "pass"
+    },
+    {
+      "model": "small",
+      "stack_auto": true,
+      "code_bytes": 10159,
+      "xram_bytes": 48,
+      "initial_sp": 32,
+      "max_sp": 85,
+      "observed_stack_delta": 53,
+      "instructions": 9447462,
+      "ticks": 186225564,
+      "ihx_sha256": "a74f84c0b91a2081ad9bce5275e55b72185722b68d577fa101a0761e483d810f",
+      "outcome": "pass"
+    },
+    {
+      "model": "large",
+      "stack_auto": true,
+      "code_bytes": 10288,
+      "xram_bytes": 48,
+      "initial_sp": 32,
+      "max_sp": 85,
+      "observed_stack_delta": 53,
+      "instructions": 9448212,
+      "ticks": 186240708,
+      "ihx_sha256": "d66e5ad1e9b02634950077b2658b3a21fbe41a3f0da5e446a63ba1850221d80b",
+      "outcome": "pass"
+    }
+  ],
+  "negative": {
+    "scope": "scratch-only changed logical/mapped selection in semantic C",
+    "marker": "57 03 00 ac 4b b8 00",
+    "error_id": 3,
+    "ihx_sha256": "b5f6d7027ee23ddd84b5537b5ae812fa886b10ab55ef2481ea58c32e967f0016",
+    "outcome": "expected failure"
+  },
+  "limitations": [
+    "Same six C modules compiled by two toolchains, not independent original equivalence.",
+    "Synthetic memory array and CODE reader; explicit ready/busy/next-command observations.",
+    "Nonzero data transfer paths stop at route boundary; no physical USB/ack/ownership proof.",
+    "Trace storage 24 KiB and synthetic memory not included in linker XRAM totals. Timing includes clearing synthetic memory.",
+    "No worst-case stack, actual target memory map, IRQ/ROM/ABI or firmware qualification."
+  ]
+}
