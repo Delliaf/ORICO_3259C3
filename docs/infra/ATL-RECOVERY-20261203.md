@@ -49,3 +49,17 @@ ATL returned Stopped despite $0.719959 remaining credit. Free plan max run 1 h; 
 | w08 | 00d9a694b8d74f00317a625eef90fac10de2bd32 | #10 |
 
 Restored apt tools and ran W07 bootstrap-isolated.sh at pinned head into toolchains/w07. JDK/Ghidra SHA256 verification and all three SLEIGH profile installations PASS. Ghidra test_code_data_audit.py: 10 PASS / 5 SKIP (pinned evidence absent). Emulator python3 -m emulator.tools.build --test: 130 PASS, exit 0. No new independent original-firmware Ghidra/native comparison, no hardware test. For Ghidra set JAVA_HOME=/workspace/orico-lab/toolchains/w07/jdk and use /workspace/orico-lab/toolchains/w07/ghidra_12.2_PUBLIC. Keep individual outputs separate. Recheck live heads before editing. Save bounded checkpoints before 1h stop; do not assume persistence. Current storage disposable; default EBS Pending, plan entitlement zero. Do not autonomously restart from workstream chats or transfer private inputs to public CI.
+
+## Restart at 2026-12-03 09:38 UTC
+
+Reported W07 dispatch failure in #17 comment 7364286164 at 01:23 UTC. Coordinator observed Stopped, ready=false, probe did not dispatch; credit $0.639919 remaining, not exhausted. Existing sandbox restarted, workspace empty; restored six detached trees at live PR heads:
+
+| Directory | Commit | PR |
+|---|---|---|
+| w01 / diag | 8143e99d8f24aa8393cf6cc555e3cb2ed6267caa | #14 |
+| emulator | fdb452a5a13a5bee858aa762e7b03b9e79056524 | #16 |
+| w05 | c76d02a11a166d14575cc8366a5d54496fb364bc | #11 |
+| w07 | 57226abaca4d5c072ca00249768681d853cfad78 | #21 |
+| w08 | b216c487bacf16ff210628dc8c9d330964755ab9 | #10 |
+
+Same paths and bootstrap as previous recovery. Ghidra/JDK SHA256 PASS, all three SLEIGH profiles installed, apt tools restored. New Ghidra smoke 10 PASS / 5 SKIP (no pinned evidence); emulator 136 PASS, 23.257s; verified 09:41:38 UTC. No replay of old request 569c41ceed804cbca77b97d72540ffc6. No original-firmware comparison or hardware test. Prior ephemeral data not recovered. Remote PR heads canonical. Free-plan lifetime 1h; expect expiration around 10:38 UTC if not stopped earlier, not a guaranteed uptime. Save checkpoints promptly; no paid resources, lifecycle changes by workstreams, or automatic cycling to defeat limits.
