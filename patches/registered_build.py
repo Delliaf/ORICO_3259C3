@@ -245,6 +245,7 @@ def qualify(name, raw, env, image, report):
                   full_qualifier_report_sha256=p.legacy.sha(run.stdout.encode('utf-8')),
                   export_gate_passed=False, dependency_snapshot_rebuilt=True, qualification_scope='historical pinned EXP05 suite only; formal F03/F05 blockers remain open')
     report['gates']['G2'] = 'blocked'
+    report['qualification_source_snapshot'] = getattr(run,'historical_source_snapshot',None)
     return report, run.stdout.encode('utf-8')
 
 
@@ -264,6 +265,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest='command', required=True)
     sub.add_parser('profiles', help='machine-readable profile and module catalog')
     sub.add_parser('doctor', help='local tool availability (not qualification)')
+    sub.add_parser('verify-historical-sources',help='verify exact historical source files without executing them')
     test = sub.add_parser('selftest', help='source-only tests unless explicit owner-local inputs are supplied')
     test.add_argument('--baseline', type=Path); test.add_argument('--manifest-dir', type=Path); test.add_argument('--phase16', type=Path)
     preflight = sub.add_parser('verify-environment', help='verify all pinned source/package cache files without executing them')
@@ -290,6 +292,9 @@ def main(argv=None):
     try:
         if a.command == 'selftest': return selftest(a)
         if a.command == 'profiles': result = catalog()
+        elif a.command == 'verify-historical-sources':
+            import historical_snapshot as historical
+            historical.capture(); result = historical.summary()
         elif a.command == 'verify-environment': result = guard.preflight(a.environment)
         elif a.command == 'doctor':
             result = {'python': sys.version.split()[0], 'tools': {x: shutil.which(x) is not None for x in ('gcc','sdcc','ucsim_51','dpkg-deb','gh')},

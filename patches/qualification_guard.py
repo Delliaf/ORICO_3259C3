@@ -102,15 +102,18 @@ def run_full(command_factory, name, baseline, cache):
     """
     owner_local()
     require(hashlib.sha256(baseline).hexdigest()==BASELINE and len(baseline)==0x80000, 'qualification baseline mismatch')
+    import historical_snapshot as historical
     preflight(cache)
+    source_files = historical.capture()
     env = child_env()
     with tempfile.TemporaryDirectory(prefix='w08-qualify-') as td:
         root = Path(td).resolve()
         require(not root.is_relative_to(ROOT), 'qualification temp directory must be outside source tree')
+        sources = historical.stage(root/'sources',source_files)
         restored = root/'environment'
         # Existing restore helper rechecks every source/package hash before extraction.
-        restore = subprocess.run([sys.executable,'-B',str(HERE/'experiments/restore_env.py'),str(restored),
-                                  '--cache',str(cache.resolve())],env=env,capture_output=True,text=True)
+        restore = subprocess.run([sys.executable,'-B',str(sources/'patches/experiments/restore_env.py'),str(restored),
+                                  '--cache',str(cache.resolve())],env=env,cwd=sources,capture_output=True,text=True)
         require(restore.returncode==0, 'pinned environment restore failed: '+restore.stderr.strip()[-1000:])
         result = json.loads(restore.stdout)
         require(result['verified_sources']==250 and result['verified_packages']==3 and result['original_downloaded'] is False,
@@ -120,4 +123,7 @@ def run_full(command_factory, name, baseline, cache):
             f.write(baseline)
         raw.chmod(0o600)
         require(raw.read_bytes()==baseline, 'qualification input readback mismatch')
-        return subprocess.run(command_factory(name,raw,restored),env=env,capture_output=True,text=True)
+        command = historical.command_path(command_factory(name,raw,restored),sources)
+        run = subprocess.run(command,env=env,cwd=sources,capture_output=True,text=True)
+        run.historical_source_snapshot = historical.verify(sources,source_files)
+        return run

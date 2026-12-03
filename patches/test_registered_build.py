@@ -168,10 +168,14 @@ class SourceOnly(unittest.TestCase):
             cache=Path(d);(cache/'environment.json').write_text('untrusted metadata')
             def factory(name,raw,restored):
                 self.assertEqual(raw.read_bytes(),data);self.assertTrue(restored.is_dir())
-                self.assertNotEqual(restored,cache);paths.extend((raw,restored));return ['qualifier-fixture',str(raw),str(restored)]
+                self.assertNotEqual(restored,cache);paths.extend((raw,restored));return [sys.executable,'-B',str(b.HERE/'experiments/qualify.py'),str(raw),str(restored)]
             def child(args,**kw):
                 self.assertNotIn('PYTHONPATH',kw['env']);self.assertNotIn('ORICO_BASELINE',kw['env'])
                 calls.append(args)
+                self.assertEqual(Path(args[2]).parents[2],kw['cwd'])
+                self.assertNotEqual(Path(args[2]).parents[2],b.ROOT)
+                self.assertTrue(Path(args[2]).is_file())
+                paths.append(kw['cwd'])
                 if len(calls)==1:
                     self.assertEqual(args[-2:],["--cache",str(cache.resolve())]);Path(args[-3]).mkdir()
                     return subprocess.CompletedProcess(args,0,json.dumps({'verified_sources':250,'verified_packages':3,'original_downloaded':False}),'')
@@ -180,6 +184,8 @@ class SourceOnly(unittest.TestCase):
             with patch.object(b.guard,'BASELINE',hashlib.sha256(data).hexdigest()), patch.object(b.guard,'preflight',return_value={}), patch.object(b.guard.subprocess,'run',side_effect=child), patch.dict(os.environ,{'PYTHONPATH':'untrusted','ORICO_BASELINE':'untrusted','GITHUB_ACTIONS':'false','GITHUB_RUN_ID':''}):
                 result=b.guard.run_full(factory,'fixture',data,cache)
             self.assertEqual(result.stdout,'fixture result');self.assertEqual(len(calls),2)
+            self.assertEqual(result.historical_source_snapshot['verified_source_files'],86)
+            self.assertFalse(result.historical_source_snapshot['execution_attested'])
             self.assertTrue(all(not path.exists() for path in paths))
             # Restore failure must prevent invoking the qualifier or returning a success report.
             with patch.object(b.guard,'BASELINE',hashlib.sha256(data).hexdigest()), patch.object(b.guard,'preflight',return_value={}), patch.object(b.guard.subprocess,'run',return_value=subprocess.CompletedProcess([],1,'','fixture failure')) as run, patch.dict(os.environ,{'GITHUB_ACTIONS':'false','GITHUB_RUN_ID':''}):
