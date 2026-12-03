@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-CLASSIC-LEGACY5-019",
+  "revision": 1,
+  "task_id": "legacy-issue-5/CLASSIC original-produced source-to-F07 ABI15 differential",
+  "role": "CLASSIC",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W05-incident-20261201",
+  "checkpoint": "4850b416cf245059c9934f5820cfbe5877402819",
+  "source": [
+    {
+      "path": "research/recovery/classic/qualify_standalone_source_chain.py",
+      "commit": "69c65f408fbc4fbb68993ac211d87e8fb35f5430",
+      "blob": "d0ed2f290111af5f7adc5217e1db283cd919d5fc"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-SOURCE-CHAIN-ABI15-RESULT.json",
+      "commit": "cdf1a85d9a035058b1ab0e375de6db45a3c29cfd",
+      "blob": "6168e502399abcce18b8acc7700fbe1ddf4e7f5c"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-SOURCE-CHAIN-ABI15-HANDOFF.md",
+      "commit": "04dac3fdcbb6c10d5782c201f3563d456efb3e5d",
+      "blob": "a4152331546d74cb7b7f484429033a5eea76d099"
+    },
+    {
+      "path": "research/recovery/classic/HANDOFF.md",
+      "commit": "4850b416cf245059c9934f5820cfbe5877402819",
+      "blob": "8d381fc144e1a3cef7f23039dd40a12a278ac833"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "path": "emulator/tools/w2_gateway_native.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "1eba3b839709be5b089740a47b0e237f4248bd9d"
+    },
+    {
+      "path": "emulator/tools/w2_callback_chain.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "85c3fb5d1a1e273b741cfcfcf39ecc92033ccfe9"
+    },
+    {
+      "path": "emulator/hardware/bus.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "path": "emulator/memory/spi.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "44d42f5355da1ef1f110e42a7f0b9c036d0921f7"
+    },
+    {
+      "path": "emulator/memory/code_map.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+    },
+    {
+      "path": "emulator/runner.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "path": "emulator/tools/w2_bab8.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "path": "emulator/core/cpu.c",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "path": "emulator/core/cpu.h",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "b6ef4ddde296a36a0ecaf445ec343754b61c198b"
+    },
+    {
+      "path": "emulator/core/session.c",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "path": "emulator/core/w1_cpu.h",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "6531553378c6b952ba20e4a86b016140fcd49eb8"
+    },
+    {
+      "path": "emulator/tools/build.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "f78025bf74fb290bd60e57eafdd868ac82ea5ffb"
+    },
+    {
+      "path": "research/recovery/classic/no-auto-standby.json",
+      "commit": "9642daeea67dca785d0b2577632afda9beacbe4c",
+      "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+    },
+    {
+      "label": "Owner original SPI baseline, memory from pinned archive",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "CLASSIC-STANDALONE-SOURCE-CHAIN-ABI15-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/qualify_standalone_source_chain.py",
+          "commit": "69c65f408fbc4fbb68993ac211d87e8fb35f5430",
+          "blob": "d0ed2f290111af5f7adc5217e1db283cd919d5fc"
+        },
+        {
+          "path": "research/recovery/classic/STANDALONE-SOURCE-CHAIN-ABI15-RESULT.json",
+          "commit": "cdf1a85d9a035058b1ab0e375de6db45a3c29cfd",
+          "blob": "6168e502399abcce18b8acc7700fbe1ddf4e7f5c"
+        },
+        {
+          "path": "research/recovery/classic/STANDALONE-SOURCE-CHAIN-ABI15-HANDOFF.md",
+          "commit": "04dac3fdcbb6c10d5782c201f3563d456efb3e5d",
+          "blob": "a4152331546d74cb7b7f484429033a5eea76d099"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "orico-run --heavy classic python3 research/recovery/classic/qualify_standalone_source_chain.py --private-root <authorized CLASSIC owner-private source> --emu-root <pinned EMU ef74883 source checkout> (two invocations, two internal complete passes each)",
+      "tool_versions": {
+        "Python": "3.12.3",
+        "CPU": "EMU native ABI15 exact original W2 sources",
+        "emulator_head": "ef74883c9febd9d6a8fac320f840cd75593b11ab"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Before F07 full native CPU+allowed bus snapshots equal; runtime0 1-instruction delta and no returned SFR differences; runtime1 8-instruction delta with documented four-register returned difference; unknown bus site fails closed.",
+      "actual": "64 stock/candidate pairs per complete matrix, two matching internal passes and two separate byte-identical CLI invocations; 32 runtime0 with full returned SFR equality, 32 runtime1 with 0x82/0x83/0xD0/0xE0 return SFR divergence; returned IRAM and modeled XDATA values equal, both banks normalized equal, three negative oracles rejected. Matrix SHA256 48fb485fbb657d49cc6a0567451f4dac10ff3125149098228dc2f972cd9f1b6f; stdout SHA256 510bbb64f8dfbdc15065ef078a1d9a0f003541882506dec3735de349a3e0f7d4.",
+      "result_sha256": "510bbb64f8dfbdc15065ef078a1d9a0f003541882506dec3735de349a3e0f7d4",
+      "limitations": [
+        "Original machine code native ABI15 with explicitly selected 7702 entry and 7CCF dispatcher turns, synthetic status XDATA000F=1 and UART completion; no naturally delivered event or physical admission.",
+        "Only 64 selected cases across two W2 views and defined original bus sites; shared same CPU engine/oracle and repeated runs, no independent silicon or P-code review.",
+        "32 runtime-enabled cases show real modeled CPU SFR difference DPL/DPH/PSW-parity/ACC persisting at 7CDD; caller liveness and safety consequence not proved.",
+        "No physical SPI restore, no export/flash, no full G2/release; four formal AUDIT blockers and W08 export hold remain."
+      ],
+      "oracle": "Exact original source-produced 7702/DADF/7E20/C746/714E and manually selected 7CCF callback chain; differential checks at F07 and dispatcher return; explicit status/bit seeds, not external event provenance.",
+      "engine": "Native EMU ABI15 CPU in pinned ef74883 source, same engine for stock and candidate, Python3.12.3",
+      "negative_controls": [
+        "Stock image supplied as edited candidate cannot satisfy F07 eight-step bypass.",
+        "Wrong XDATA0002=0 is rejected at original CPU6AA2 access rather than inferred as known hardware state.",
+        "False oracle expecting full SFR equality is refuted at 7CDD for runtime-enabled cases."
+      ]
+    }
+  ],
+  "limitations": [
+    "Original machine code native ABI15 with explicitly selected 7702 entry and 7CCF dispatcher turns, synthetic status XDATA000F=1 and UART completion; no naturally delivered event or physical admission.",
+    "Only 64 selected cases across two W2 views and defined original bus sites; shared same CPU engine/oracle and repeated runs, no independent silicon or P-code review.",
+    "32 runtime-enabled cases show real modeled CPU SFR difference DPL/DPH/PSW-parity/ACC persisting at 7CDD; caller liveness and safety consequence not proved.",
+    "No physical SPI restore, no export/flash, no full G2/release; four formal AUDIT blockers and W08 export hold remain."
+  ],
+  "negative_results": [
+    "Return register mismatch in 32 runtime-enabled cases is not closed; 017's returned field equality did not include full SFR/consumer liveness.",
+    "XDATA000F event provenance, original 7702/7CCF autonomous admission and physical effect not established."
+  ],
+  "consumers": [
+    "LEAD",
+    "AUDIT",
+    "INT",
+    "EMU",
+    "GHIDRA",
+    "W01",
+    "W08"
+  ],
+  "handoff": {
+    "path": "research/recovery/classic/HANDOFF.md",
+    "commit": "4850b416cf245059c9934f5820cfbe5877402819",
+    "blob": "8d381fc144e1a3cef7f23039dd40a12a278ac833"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
