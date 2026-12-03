@@ -123,3 +123,6 @@ See [W1_NESTED_FRAMES.md](W1_NESTED_FRAMES.md). 739 classified direct CALL targe
 
 ## 2026-12-03 — W1 inline special continuations
 See [W1_INLINE_DISPATCH.md](W1_INLINE_DISPATCH.md). Original6 tables/24576 byte-selector cases and5 four-byte copy sites/320 cases, explicit IRAM stack, exact catalog/bytes, two identical reports, negative range check rejected. Both helpers consume original return frame and end at computed JMP, not ordinary RET; nested copy helper RET verified. All25 archived W1 computed JMP mechanisms classified with DIAG callbacks/scheduler, actual dynamic targets remain unresolved. No ATL/new workflow/private CI input or physical/IRQ proof. Next fresh ring producer evidence, nested ABI and independent Ghidra/native qualification.
+
+## 2026-12-03 — W1 ring mutation and complete callback return, archived C lift
+See [W1_RING_CONTINUOUS.md](W1_RING_CONTINUOUS.md). Original-derived sentinel/literal producers, insert/remove and actual selected callback JMP/RET on same CPU/XDATA, independent list oracle. 448 sessions,704 insert/704 remove,2560 complete turns,213376 steps,10048 RETs, max added stack4, two identical local runs. DIAG e067a90 ring/return witnesses consumed. No manual stack clear, no IRQ/physical/autonomous scheduler proof. No ATL or private CI input. Next actual nested frame replay and unresolved contexts.
