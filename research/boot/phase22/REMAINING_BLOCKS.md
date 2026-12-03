@@ -48,3 +48,7 @@ RC10/16 response construction reconstructed; table producers, physical LUN, arit
 ## Phase23J.1 update
 
 Capacity table propagation and composed local RC16 proven with explicit readbacks; primary/derived/7A copies and mode-sensitive select. Need actual source producers3E08/3F98/3F10/4C13, hardware compare/freshness, IDENTIFY/physical port and data transfer. Target object compile PASS, link/native pending.
+
+## Phase23J.2 update
+
+Original staged IDENTIFY geometry and provisioning source reconstructed, actual primary export and local RC16 composed. Real ATA fetch/3600 producer, actual context/port, full caller, other 1BB4 branches, arithmetic and data transmit remain open. No target link/native proof.
