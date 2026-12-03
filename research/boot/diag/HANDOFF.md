@@ -271,3 +271,7 @@ REPORT_DIAG8G.md. Owner redirects to firmware behavior, SMART/Windows expansion 
 ## DIAG.8h — original timer latch and continuous trace gap
 
 REPORT_DIAG8H.md. Both original W2 views: three fixed literal matches, two hold paths and one release in busy expiry; no complete indirect/ROM/hardware writer census. Both backup outputs match. EMU continuous foreground aggregate does not establish timer admission or tick source; request trace evidence, not invented events. CLASSIC trial remains unapproved; no physical action, firmware, private transfer or gate closure. Focus original internal behavior, not SMART/Windows.
+
+## DIAG.8i — retained original timer policy histories
+
+REPORT_DIAG8I.md. Seven linked histories,51 transitions/1433 modeled instructions per view, both exact original backups agree; changed baseline rejected. Threshold changes retain elapsed count; enable pause differs from explicit rearm/disarm; busy deferral and disabled helper behavior separated. Synthetic observations, not actual setter or scheduling, stop before expiry continuation. CLASSIC reload/reconnect and EMU aggregate dependencies consumed, not rerun/spliced. No hardware/settings/firmware/private transfer or formal gate closure.
