@@ -102,3 +102,6 @@ See [W1_SHARED_REGIONS.md](W1_SHARED_REGIONS.md). Actual Ghidra both W1 banks:16
 
 ## 2026-12-03 — W1 individual conditional ABI masks
 See [W1_ABI_CONTRACTS.md](W1_ABI_CONTRACTS.md). 243/13 entries,921/46 qualified contexts,51/6 refused,11973/598 rows, deterministic twice,13 synthetic checks. New vector builder, bank0 native3000 pass/684 strict SFR traps. Ghidra bank0 and both bank1 replays pending. No C parameter/physical ABI proof; next replays and annotations.
+
+## 2026-12-03 — W1 individual ABI mask replay complete
+Ghidra both W1 views3868 cases/1021164 mask comparisons PASS; strict native3164 completed/825804 comparisons,704 SFR faults excluded. Bank1 184 cases,164 native completed,20 SFR96 faults. Corrected positive/negative SP mask control at146F passed/rejected as expected. Partial masks only, no full-state or physical ABI proof. Exact hashes in W1_ABI_CONTRACTS.md. Next annotated entry-specific ABI and DIAG projection/callback checks.

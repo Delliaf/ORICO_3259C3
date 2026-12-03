@@ -15,3 +15,20 @@ New w1_abi_vectors.py combines proven free-bit preservation and exit masks for f
     python3 w1_abi_vectors.py PRIVATE_W1.bin PRIVATE_ABI/contracts.tsv PRIVATE_VECTORS.tsv --bank BANK
 
 Next finish both Ghidra and native mask replays and negative controls; integrate qualified entry-specific annotations without treating read-before-write as function arguments. No hardware, firmware, sibling, lifecycle or release changes.
+
+## Concrete mask qualification in both W1 views
+
+Actual restored Ghidra12.2 ALU profile/JDK25.0.5.1 and original W1 code; existing W1ReturnReplay.java and strict native_w1_return_replay.c with current identical pinned native core blobs. Bank1 vector SHA256 da8585a3ffff5a77fe9b06602f299277c7d3ecfb41c48f7bb1044fca67d89ba7,184 cases. Bank0 plan3684 as above. Ghidra processes exit0/import succeeded, every modeled exit/preservation mask passed. Native strict SFR faults are exclusions, not passes or real hardware faults.
+
+| bank | Ghidra cases | Ghidra checks | Ghidra retired steps | native completed | native targets | native checks | native retired steps | strict SFR faults |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|0|3684|972582|23644|3000|198|783000|19096|684|
+|1|184|48582|1092|164|11|42804|924|20|
+
+Bank1 strict fault only SFR96 (20). Total3868 Ghidra cases/1021164 checks; native3164 completed/825804 checks/704 faults. Four synthetic seeds per qualified context; checks include unmasked bytes (zero mask), not all are independent assertions of known values. No full-state exact engine comparison here; each validates predicted partial masks. Unknown hardware/SFR semantics remain unknown. Initial negative control picked a native-trapping first bank0 vector, rejected by no-completed-case assertion, not a meaningful mask test. Corrected negative control: actual bank1 entry146F, seed00 PSW bank0, one-vector native run passed (7 steps,261 comparisons), then expected SP A0->A1 mutated only in fixture, native returned failure with explicit register mismatch got00A0 expectedA1. No original bytes modified.
+
+    gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic -I PRIVATE_CORE PRIVATE_CORE/cpu.c native_w1_return_replay.c -o PRIVATE_NATIVE_RUN
+    PRIVATE_NATIVE_RUN PRIVATE_W1.bin PRIVATE_VECTORS.tsv
+    analyzeHeadless PRIVATE_PROJECTS w1-abi-BANK -import PRIVATE_W1.bin -loader BinaryLoader -processor 8051:BE:16:JMS56x-W1-alu-experimental -cspec default -noanalysis -max-cpu 1 -scriptPath W07_TOOL_DIR -postScript W1ReturnReplay.java PRIVATE_VECTORS.tsv -deleteProject
+
+Next entry-specific annotations and DIAG CPU projection/callback checks; no full ABI/semantic or release proof. No original/generated contract/vector/trace data committed.
