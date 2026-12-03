@@ -173,3 +173,5 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 - 2026-12-03 E2 host-task queue: bounded async semantic oracle and virtual two-file crash persistence; 56 affected groups PASS. No UAS wire/original/physical qualification. See docs/E2_HOST_QUEUE.md.
 
 - 2026-12-03 E4A staged native W2 caller and pinned Phase16 differential: 7/7 targeted source-only tests; original matrix NOT RUN. See docs/E4A_W2_CALLER_NATIVE.md.
+
+- 2026-12-03 E4A original native B575 mode6 30/30 twice; isolated caller184/184 twice; full8248/8248 differential exact Phase16 match. Owner-approved private server input; continuous integration and hardware remain unqualified.
