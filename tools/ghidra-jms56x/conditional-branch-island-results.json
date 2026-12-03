@@ -1,0 +1,111 @@
+{
+  "global": {
+    "classified_starts": 54544,
+    "combined_structural_unique": 53413,
+    "new_diagnostic_c_fragments": 173,
+    "new_qualified_callable_functions": 0,
+    "new_structural_unique": 1334,
+    "previous_jump_diagnostic_C_fragments": 266,
+    "previous_rooted_C_candidates": 1449,
+    "previous_structural_unique": 52079,
+    "refused_roots": 25
+  },
+  "scope": "new original conditional branch destinations, diagnostic C ONLY; no call or ABI claim",
+  "verification": {
+    "actual_original_ghidra_views": [
+      "w1b0",
+      "w1b1",
+      "w2"
+    ],
+    "actual_runtime_entry_reachability": "not tested",
+    "all_173_diagnostic_fragments_exported": true,
+    "c_artifacts_bytes": 308601,
+    "independent_source_semantic_equivalence": "not tested",
+    "original_code_unchanged": true,
+    "private_output_location": "GHIDRA role scratch only",
+    "raw_pcode_and_cfg_exact_for_all_views": true,
+    "source_reexecution_same_plan_code_cfg_and_aggregates": true
+  },
+  "views": {
+    "w1b0": {
+      "actual_ghidra": {
+        "c_bytes": 290434,
+        "c_completed": 135,
+        "c_failed": 0,
+        "c_inventory_sha256": "c9c59d3d85d9dda5fa394277c718928dac5c504fb4d36121e2082a3f6659e1e4",
+        "manifest_sha256": "9a023b8be9c447fb441929501e79ae5eeeb02cfa925d928408c16a4d91aa7afe",
+        "raw_edges_and_pcode_exact": true
+      },
+      "classification": "original conditional-control direct destination diagnostic C; NOT callable function",
+      "combined_structural_covered_unique": 20139,
+      "diagnostic_c_distinct_in_view": 4572,
+      "diagnostic_c_fragment_roots": 135,
+      "diagnostic_c_memberships": 13082,
+      "diagnostic_c_unique_additional": 1046,
+      "incoming_direct_conditional_edges": 186,
+      "no_new_qualifed_callable_functions": true,
+      "original_CODE_sha256": "1e29ef5e40ed9fb3a5573454978fed3a0f27862c315c8320b6b75d8a765f1dac",
+      "original_refused_destinations": 20,
+      "plan_sha256": "7369ad696116e7cf940343cf483dbc6a22972f9e999b9eb31c86e7053aad0abd",
+      "previous_covered_unique": 19093,
+      "refused_reasons": {
+        "no-ret-path": 1,
+        "nonordinary-exit": 3,
+        "special-or-unknown-call": 16
+      },
+      "unreviewed_original_conditional_destinations": 155
+    },
+    "w1b1": {
+      "actual_ghidra": {
+        "c_bytes": 9955,
+        "c_completed": 33,
+        "c_failed": 0,
+        "c_inventory_sha256": "0686dd997c6f065bf9c4f201eb3b7c23ebd7f076cecf407a0c3000f5a6be2837",
+        "manifest_sha256": "2d96e660d11f14141ed6c5e185eefd0f05606e47a1771d2737f980fe2754c8d5",
+        "raw_edges_and_pcode_exact": true
+      },
+      "classification": "original conditional-control direct destination diagnostic C; NOT callable function",
+      "combined_structural_covered_unique": 4127,
+      "diagnostic_c_distinct_in_view": 298,
+      "diagnostic_c_fragment_roots": 33,
+      "diagnostic_c_memberships": 537,
+      "diagnostic_c_unique_additional": 265,
+      "incoming_direct_conditional_edges": 43,
+      "no_new_qualifed_callable_functions": true,
+      "original_CODE_sha256": "dcbb5c96115da314c6f8b9cc217b667b3a3bc40b630dfef61c953a703bf52fac",
+      "original_refused_destinations": 2,
+      "plan_sha256": "924c78d52459c59cd7dae16245074499d6159524b82709e6cdcfee83768eda1c",
+      "previous_covered_unique": 3862,
+      "refused_reasons": {
+        "nonordinary-exit": 2
+      },
+      "unreviewed_original_conditional_destinations": 35
+    },
+    "w2": {
+      "actual_ghidra": {
+        "c_bytes": 8212,
+        "c_completed": 5,
+        "c_failed": 0,
+        "c_inventory_sha256": "a5f6143862aeef4c89229799520fb47ca753b7d94e1fe97cb94a82d1010f96a7",
+        "manifest_sha256": "fd0a74511002e135a2d060eab37fd27481b21ce08ba37f90b3c9873baac28d74",
+        "raw_edges_and_pcode_exact": true
+      },
+      "classification": "original conditional-control direct destination diagnostic C; NOT callable function",
+      "combined_structural_covered_unique": 29147,
+      "diagnostic_c_distinct_in_view": 116,
+      "diagnostic_c_fragment_roots": 5,
+      "diagnostic_c_memberships": 116,
+      "diagnostic_c_unique_additional": 23,
+      "incoming_direct_conditional_edges": 9,
+      "no_new_qualifed_callable_functions": true,
+      "original_CODE_sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+      "original_refused_destinations": 3,
+      "plan_sha256": "4ced67569b6ccdf8380a9e133396319f3d2130045e36efce8fcda7466e5934ac",
+      "previous_covered_unique": 29124,
+      "refused_reasons": {
+        "nonordinary-exit": 3
+      },
+      "unreviewed_original_conditional_destinations": 8
+    }
+  }
+}
