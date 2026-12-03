@@ -17,3 +17,19 @@ Bank0 plan SHA256 b50aed7884c433ea83427f5cd4a40c01f2bde07fa6ebbbc0bb029b362ea47a
     python3 w1_shared_regions.py PRIVATE_W1.bin PRIVATE_GRAPH.tsv PRIVATE_ORDINARY/functions.tsv PRIVATE_SHARED --bank BANK
 
 Next actual entry-scoped decompilation in both W1 banks, structural verifier, then individual ABI and DIAG projection. No firmware, hardware, lifecycle, sibling, merge or release actions.
+
+## Actual W1 decompilation and independent structural verification
+
+Generalized existing SharedRegionDecompile.java and verify_shared_regions.py to explicit W1 bank hashes and original W2 behavior (default window2, bank0). Actual Ghidra12.2 ALU profile/JDK25.0.5.1, 30-second per-region timeout, exact plan SHA. Both process exit0, import succeeded, CODE unchanged. Independent structural verifier exit0 each.
+
+| bank | regions | C completed | failures | instruction memberships | call edges | memory rows | CFG rows |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|0|161|161|0|4777|652|2870|5431|
+|1|34|34|0|358|56|266|391|
+
+All 195 shared-entry C variants now exported locally, no C or original bytes committed. Combined with historical ordinary C export 533 entries =728 W1 candidate entries (not disjoint functions); 10126 unique body instructions across separate logical views. Six candidates remain rejected. Every exported CFG edge, raw LOAD/STORE multiset and call record verified against actual pinned raw graph. No global ABI, pseudocode semantic equivalence, termination, physical mapping or hardware qualification. No fresh W2 run after generalized exporter change, default W2 path retained; previous W2 structural results remain historical only.
+
+    analyzeHeadless PRIVATE_PROJECTS w1-shared-BANK -import PRIVATE_W1.bin -loader BinaryLoader -processor 8051:BE:16:JMS56x-W1-alu-experimental -cspec default -noanalysis -max-cpu 1 -scriptPath W07_TOOL_DIR -postScript SharedRegionDecompile.java PRIVATE_SHARED/plan.tsv PLAN_SHA256 PRIVATE_EXPORT 30 -deleteProject
+    python3 verify_shared_regions.py PRIVATE_W1.bin PRIVATE_GRAPH.tsv PRIVATE_SHARED/plan.tsv PRIVATE_EXPORT --window 1 --bank BANK
+
+Source SHA256 SharedRegionDecompile.java ad130ea23340dde8ee06ef77e0c9f2be0bde1bdbd5d299a096c2b63451ee6a2e; verify_shared_regions.py 73c8f71cd19d3de038f758d0483a08a7a94f2fb167dd45903753a35e46d1e0a2. Next per-entry ABI and independent DIAG CPU projection/callback checks; no changes to firmware or release gate.

@@ -9,6 +9,7 @@ import hashlib
 from pathlib import Path
 import pcode_flow as p
 from w2_function_plan import SHA
+from w1_flow_plan import CODE
 
 def require(b,msg):
     if not b:raise ValueError(msg)
@@ -18,9 +19,9 @@ def rows(path):
 def main():
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument("code",type=Path);a.add_argument("pcode",type=Path);a.add_argument("plan",type=Path);a.add_argument("export",type=Path)
-    a.add_argument("--bank",type=int,choices=(0,1),required=True);o=a.parse_args()
+    a.add_argument("--bank",type=int,choices=(0,1),required=True);a.add_argument("--window",type=int,choices=(1,2),default=2);o=a.parse_args()
     code=o.code.read_bytes();digest=hashlib.sha256(code).hexdigest()
-    require(len(code)==0xdf65 and digest==SHA and o.bank==0,"CODE identity")
+    require((len(code),digest)==CODE[o.bank] if o.window==1 else (len(code)==0xdf65 and digest==SHA and o.bank==0),"CODE identity")
     g=p.load(o.pcode,code);spaces,regs,roots,ops,edges,issues=g
     lines=o.plan.read_text().splitlines()
     require(lines[0].split("\t")==["H",str(o.bank),digest,hashlib.sha256(o.pcode.read_bytes()).hexdigest()],"plan identity")

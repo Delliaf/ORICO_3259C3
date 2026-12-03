@@ -1,4 +1,4 @@
-// W2 local batch decompilation of entry-scoped candidate bodies with shared tails.
+// W1/W2 local batch decompilation of entry-scoped candidate bodies with shared tails.
 // No inferred ABI promoted to verified. Preserve original bytes and report failures.
 import ghidra.app.script.GhidraScript;
 import ghidra.app.cmd.disassemble.DisassembleCommand;
@@ -29,7 +29,9 @@ public class SharedRegionDecompile extends GhidraScript {
         need(i!=null&&i.getLength()==length,"instruction mismatch "+pc);
     }
     public void run()throws Exception{
-        need(currentProgram.getLanguageID().toString().equals("8051:BE:16:JMS56x-W2-alu-experimental"),"W2 profile required");
+        String lang=currentProgram.getLanguageID().toString();
+        boolean w1=lang.equals("8051:BE:16:JMS56x-W1-alu-experimental");
+        need(w1||lang.equals("8051:BE:16:JMS56x-W2-alu-experimental"),"ALU profile required");
         String[] args=getScriptArgs();need(args.length==3||args.length==4,"plan, expected SHA256, new output, optional timeout seconds");
         int timeout=args.length==4?Integer.parseInt(args[3]):15;
         need(timeout>=15&&timeout<=120,"timeout range");
@@ -37,9 +39,12 @@ public class SharedRegionDecompile extends GhidraScript {
         List<String> rows=Files.readAllLines(plan);String[] h=rows.get(0).split("\t");
         need(h.length==4&&h[0].equals("H")&&h[3].matches("[0-9a-f]{64}"),"header");
         int bank=Integer.parseInt(h[1]);need(bank==0||bank==1,"bank");
-        need(bank==0,"logical W2 view index");int size=0xdf65;byte[] code=new byte[size];
+        need(w1||bank==0,"logical W2 view index");
+        int size=w1?(bank==0?44540:10236):0xdf65;
+        String expected=w1?(bank==0?"1e29ef5e40ed9fb3a5573454978fed3a0f27862c315c8320b6b75d8a765f1dac":"dcbb5c96115da314c6f8b9cc217b667b3a3bc40b630dfef61c953a703bf52fac"):"2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54";
+        byte[] code=new byte[size];
         need(currentProgram.getMemory().getBytes(a(0),code)==size,"CODE read");
-        need(sha(code).equals(h[2])&&h[2].equals("2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54"),"baseline mismatch");
+        need(sha(code).equals(h[2])&&h[2].equals(expected),"baseline mismatch");
         TreeMap<Integer,Body> bodies=new TreeMap<>();TreeMap<Integer,Label> labels=new TreeMap<>();
         Set<String> names=new HashSet<>();
         for(String row:rows.subList(1,rows.size())){
@@ -110,7 +115,7 @@ public class SharedRegionDecompile extends GhidraScript {
                 if(d.decompileCompleted()&&d.getDecompiledFunction()!=null){
                     String c=d.getDecompiledFunction().getC();
                     need(!c.isBlank(),"empty C");
-                    String prefix="/* W07 ANALYSIS ONLY. Default ABI unverified. Entry-specific overlapping W2 region, not global function ownership or physical mapping. See memory.tsv for distinct address spaces. Not compilable replacement firmware. */\n";
+                    String prefix="/* W07 ANALYSIS ONLY. Default ABI unverified. Entry-specific overlapping "+(w1?"W1":"W2")+" region, not global function ownership or physical mapping. See memory.tsv for distinct address spaces. Not compilable replacement firmware. */\n";
                     Files.writeString(cdir.resolve(String.format("%04X_%s.c",b.entry,b.name)),prefix+c);
                     manifest.write(String.format("%04X\t%s\t%d\tcompleted\t%d\ttrue\t%s\n",b.entry,b.name,b.instructions.size(),c.length(),clean(d.getErrorMessage())));completed++;
                 }else{

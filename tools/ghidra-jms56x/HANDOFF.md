@@ -96,3 +96,6 @@ Ghidra688 cases/53232 steps/4512 CODE/256 XDATA reads/4168 writes/132117 checks 
 
 ## 2026-12-03 — W1 shared-tail planning
 See [W1_SHARED_REGIONS.md](W1_SHARED_REGIONS.md). Actual Ghidra W1 graph regenerated both banks,0 conflicts; deterministic entry-scoped plans add161/34 cross-entry candidates, preserve447/86 ordinary entries; combined unique8210/1916, multiple-owner944/144, six remaining rejected. No reachability/ABI proof. Two plans per bank identical. Decompiler verification not yet complete. Live DIAG fff76e8, W05 47068e0, W08 b216c48, emulator e37b0c5 reviewed. No firmware/hardware/lifecycle or release.
+
+## 2026-12-03 — W1 shared-tail structural export complete
+See [W1_SHARED_REGIONS.md](W1_SHARED_REGIONS.md). Actual Ghidra both W1 banks:161/34 completed C regions,0 failures; independent structural verifier exact call/memory/CFG rows, CODE unchanged. 728 total W1 candidate C entries incl historical ordinary exports,10126 unique body instructions across views, six rejected. No semantic ABI or physical proof, no fresh W2 exporter regression. Next per-entry ABI and DIAG CPU projection. No hardware/firmware, lifecycle or release.
