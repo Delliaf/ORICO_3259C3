@@ -8,8 +8,8 @@
   "issues": [
     17
   ],
-  "verified_checkpoint": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
-  "observed_head": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
+  "verified_checkpoint": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+  "observed_head": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
   "owned_paths": [
     "docs/integration/",
     "docs/management/state/INT.json"
@@ -21,179 +21,54 @@
       "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
     },
     {
-      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
-      "path": "research/recovery/classic/HANDOFF.md",
-      "blob": "452462b1cf5d45f9a6b193a10948fd9049ec1b56"
-    },
-    {
-      "commit": "f62edd880cbc55e852e3224b82326a917271af55",
-      "path": "release/handoffs/2026-12-03-W08.31-registered-builder.md",
-      "blob": "bcc826b601dae448b2a8aab6ec91ac88727477c6"
-    },
-    {
-      "commit": "cb653ea59233c19a43e9bf1862c21ef8d4356573",
-      "path": "research/recovery/classic/test_flush_lifecycle_iu_phase16.py",
-      "blob": "f09decf67b262da591b5a5fecbed38b6d511f831"
-    },
-    {
-      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
-      "path": "research/recovery/classic/test_flush_lifecycle_iu_phase16.py",
-      "blob": "f09decf67b262da591b5a5fecbed38b6d511f831"
-    },
-    {
-      "commit": "f62edd880cbc55e852e3224b82326a917271af55",
-      "path": "patches/native/flush_packed_gate.py",
-      "blob": "faf3592c786174ca1c4d038d7d32ed80517cff02"
-    },
-    {
-      "commit": "f62edd880cbc55e852e3224b82326a917271af55",
-      "path": "patches/native/flush_latch_probe.py",
-      "blob": "a2179b1840b4e560ad7b0cb5dcdca184b2944029"
-    },
-    {
       "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
       "path": "docs/management/schemas.json",
       "blob": "4367015dd9678f36f414a94432548b7c863ea400"
     },
     {
-      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+      "path": "docs/integration/delta-17-007/EVIDENCE.json",
+      "blob": "c0c1f4c67beb6ce81486ad7a89f67bdae89c5b72"
+    },
+    {
+      "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+      "path": "docs/integration/delta-17-007/RESULT-RECONCILIATION.json",
+      "blob": "ca61268ea7aee8e1ef00a251bb03f78574e759f5"
+    },
+    {
+      "commit": "d5b7f33bb1767f717a793d81c4ccc604a91e0838",
+      "path": "docs/infra/TASK-17-005-ENVIRONMENT.md",
+      "blob": "14493396b8c30dcb3e801cd13963952cfc1dd865"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
       "path": "research/boot/phase22/resume.json",
-      "blob": "6f66c5e702397de5030348ba5ea4ba7eb8736b95"
+      "blob": "383823e3f5370adeb7f9eeb0183e58a34107e544"
     },
     {
-      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
       "path": "research/boot/diag/resume.json",
-      "blob": "53f97301833425b40e9c93d1d4fbbf44d6bb90fd"
+      "blob": "0f5ebe3f7f601a5a0b8250a290361ef5f6000ead"
     },
     {
-      "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
-      "path": "research/recovery/classic/resume.json",
-      "blob": "e9d7c5b9533847eb05d8161bea21e5de865f6120"
-    },
-    {
-      "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
-      "path": "tools/ghidra-jms56x/resume.json",
-      "blob": "493cacc439ec0dfea08c7269340f4ccfb85fbdac"
-    },
-    {
-      "commit": "4a51d5c241f683bfeff8e4289d0fa41a94910ad2",
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
       "path": "emulator/resume.json",
-      "blob": "11f7c8e86d0bd227233847af50c782187c39aff8"
+      "blob": "feca3fa5c7cdf59b6374308e83e1965081b3dc77"
     },
     {
-      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+      "path": "tools/ghidra-jms56x/resume.json",
+      "blob": "eb3a3ac55daa1fe3d55e3ea9b6c696ec792e74aa"
+    },
+    {
+      "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "path": "research/recovery/classic/resume.json",
+      "blob": "4d6d5039e62e1d7941179fba10075ba3b7d15bd3"
+    },
+    {
+      "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
       "path": "release/handoffs/resume.json",
-      "blob": "a919162d88993168a51d8f4d55f361cd12aaeae3"
-    },
-    {
-      "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
-      "path": "docs/management/state/AUDIT.json",
-      "blob": "b17bd20061867ab5c2989dbb15f1186979e89132"
-    },
-    {
-      "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
-      "path": "docs/management/state/INFRA.json",
-      "blob": "1be8a643777933c7229e9a03c92272a08c952073"
-    },
-    {
-      "commit": "b0455e395eac9fad212d57fd93871831bb8e0db6",
-      "path": "docs/management/state/LEAD.json",
-      "blob": "a44438aa39d1242e593820ab6b123bd379e8c051"
-    },
-    {
-      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
-      "path": "docs/architect/HANDOFF.md",
-      "blob": "7b98a3aa41052633df6d14c0acd09fc30394526a"
-    },
-    {
-      "commit": "26a00fb7e1c738403c8bc854ac674b5d18a7a23a",
-      "path": "docs/management/state/INT.json",
-      "blob": "bc4ac7993b69cdcfeaa5cd742d6f876859228f6c"
-    },
-    {
-      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
-      "path": "research/boot/phase22/RESULT-W01-LEGACY1-23J3V.json",
-      "blob": "5dfba141ff19f32c92f707221bcbd506103db823"
-    },
-    {
-      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
-      "path": "research/boot/phase22/RESULT-W01-LEGACY1-23J3W.json",
-      "blob": "2255141758fd5c315f89fa8f32a55dabf8f0ee65"
-    },
-    {
-      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
-      "path": "research/boot/diag/RESULT-DIAG-LEGACY1-7J.json",
-      "blob": "a877c659ee39b807aaf38a112d8a1faa3521e536"
-    },
-    {
-      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
-      "path": "research/boot/diag/RESULT-DIAG-LEGACY1-7K.json",
-      "blob": "492ab201afaf67f12daa4f8795ef790a96e09364"
-    },
-    {
-      "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
-      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-001.json",
-      "blob": "ecc17a5cd5d91e5e81a67efbe8a2c702f04c10fc"
-    },
-    {
-      "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
-      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-002.json",
-      "blob": "0833befb31e7dd9137e6a1ee178ade44ae920362"
-    },
-    {
-      "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
-      "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-001.json",
-      "blob": "5b7802f2a0e099b38ace9b30798a285f6bbb0a60"
-    },
-    {
-      "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
-      "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-002.json",
-      "blob": "d71ecd2990907b12328f71be83adb2be949870a6"
-    },
-    {
-      "commit": "4a51d5c241f683bfeff8e4289d0fa41a94910ad2",
-      "path": "emulator/RESULT-EMU-LEGACY15-UART-EPOCH.json",
-      "blob": "06b448f62bcf73af9fe513c3fb41b597b0e701d3"
-    },
-    {
-      "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
-      "path": "docs/infra/RESULT-INFRA-TASK-17-003-001.json",
-      "blob": "a3fb5a96c243c39e1a1cb5de58f4934e510754a3"
-    },
-    {
-      "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
-      "path": "docs/infra/RESULT-INFRA-TASK-17-003-002.json",
-      "blob": "aa27fc23bc346e45c4fe2297e93224f844e3ade7"
-    },
-    {
-      "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
-      "path": "docs/audit/reviews/RESULT-AUDIT-TASK-17-002-01.json",
-      "blob": "32520f48229b860606a5dfb5cbb7e374314c8e07"
-    },
-    {
-      "commit": "26a00fb7e1c738403c8bc854ac674b5d18a7a23a",
-      "path": "docs/integration/RESULT-INT-TASK-17-001-01.json",
-      "blob": "87b414dc925dcc3ecab69f27a5d7f32e642529cc"
-    },
-    {
-      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
-      "path": "docs/audit/reviews/AUD-TASK-17-001-01.json",
-      "blob": "423d70bdd02898d1d67632decb17fac2399812f0"
-    },
-    {
-      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
-      "path": "docs/audit/reviews/AUD-TASK-17-001-02.json",
-      "blob": "391e7d513989af3d86da4b8964094f73b0e38f9e"
-    },
-    {
-      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
-      "path": "docs/audit/reviews/AUD-TASK-17-001-03.json",
-      "blob": "386597a71f3e66b7d45fc45d8312b480b6e31ea1"
-    },
-    {
-      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
-      "path": "docs/audit/reviews/AUD-TASK-17-002-02-rev2.json",
-      "blob": "6a9f991e3357cc4c8e136b946d06357e2ed9a4da"
+      "blob": "7f1ee4584f9acea44e867dd0ab2e031dc5538339"
     }
   ],
   "local_inputs": [
@@ -210,53 +85,45 @@
       "scope": "No private input read or copied; identity reported by authors"
     }
   ],
-  "goal": "Complete scoped documentation adoption under TASK-17-004, preserve provenance and candidate/qualification boundaries.",
+  "goal": "Maintain exact cross-stream knowledge and bounded review routing; process material deltas only.",
   "understanding": "Original Reference, Classic, Hybrid, Native differ. Exact source-only compile, host-only candidates, bounded original observations, target composition and physical behavior are separate evidence levels. W08 builds; AUDIT reviews material closure/adoption; LEAD assigns scope. No duplicate unchanged tests.",
-  "current_state": "TASK-17-001 delivery accepted by LEAD #7380273224; TASK-17-004@1 claimed #7380747894. PR37 draft: reviewed carry contract documentation adopted on branch, no source or target adoption. PR39 metadata COMMENT review 6171276374; 12/12 pins matched. TASK-17-005 remains separate. Current queue wording reconciled; historical records retained.",
+  "current_state": "TASK-17-007@1 claimed #7392743312; TASK-17-004/005 prior accepted per reservation. All 51 changed RESULT envelopes parsed; 19 evidence groups and five audit routes submitted; no canonical promotion. TASK-17-008 proceeds independently.",
   "active_tasks": [
-    "TASK-17-004"
+    "TASK-17-007"
   ],
   "completed": [
-    "Prior F05 lineage checkpoint and AUDIT metadata pass consumed; 3 formal blockers preserved",
-    "All 29 branch names, 38 Issues/PR and 9 open PR catalogued; sampled active heads unchanged at intake readback",
-    "12 incoming RESULT plus prior INT and W08 legacy handoff reconciled; 11 role pointers; nine apparent contradictions bounded",
-    "201/151 exact source catalog; 50 repeated occurrences indexed without deleting historical source",
-    "52 schema-shaped staging records; 7 target-link instances (4 source files, 6 distinct compiled hashes), 2 host-only candidates",
-    "12 legacy shared IDs accounted for; 10 new register/symbol candidates, 2 broad ABI pointers preserved; old shared untouched",
-    "Consolidated six conditional AUDIT review groups and per-role missing deliverables; no duplicate review or ARCH escalation",
-    "Read-only validator committed; identical local source selftest passed",
-    "Checkpoint 03: corrected stale 41-record narrative and reconciled all 52 index paths with Git tree; prior 41-record snapshot preserved.",
-    "TASK-17-004: consumed AUD-TASK-17-001-01/02 scoped PASS; six contract descriptions accepted in documentation overlay, two module instances remain source-contract candidates (one exact source).",
-    "Corrected TEST-INT-0001 terminology in revision 2, distinguished padded extent digest from linked length; original 52 records and index unchanged.",
-    "Updated current routing: four formal scoped blockers; no duplicate audit. PR39 all seven docs reviewed, 12/12 pins match."
+    "TASK-17-001 historical intake, TASK-17-004 scoped Carry documentation, TASK-17-005 full 52-record validator consumed; original staging/adoption untouched.",
+    "TASK-17-007 five exact branch ranges 210 commits/341 paths, all 51 RESULT envelopes parsed and indexed; 115 reported test records, 487 distinct nested commit/path pairs, 1 corrected conflict.",
+    "19 evidence groups and five audit routes; nine prior stale states and one pin correction; W08 .38A/B/C and DIAG8g reconciled without editing author state.",
+    "No new hardware, firmware, CI, source migration, or permissions. Protected paths exact before/after."
   ],
   "unfinished": [
-    "LEAD acceptance and merge of documentation PR37; affected author/W08 acknowledgement for further adoption.",
-    "TASK-17-005 full standards and Git validation of preserved staging and new metadata revision.",
-    "Existing technical evidence gates only; no new INT firmware task."
+    "LEAD disposition and AUDIT TASK-17-008 scoped review; no duplicate old audit.",
+    "Independent nested source-pin verification beyond exact result file pins and identified conflicting path; full external validator on new delta not run.",
+    "Material technical evidence for four formal blockers; no qualification inferred. Consume later heads only when new checkpoint sampled."
   ],
   "discarded_hypotheses": [
-    "W05 v1 changed-selector bypass and inconsistent prior error states retained; v2 scope not arbitrary ownership proof",
-    "W08.29 packed profiles still have scoped local failure; W08.30 intervention is not target repair",
-    "Do not count shared W05 fixture/lift and repeats as independent engines or physical confirmation",
-    "Same fixture/lift and repeated execution are not independent oracle evidence",
-    "Source-only linked bytes are not target placement/composition or profile qualification",
-    "Finite CODE reads are not global unused-space proof; cache observation is not physical identity mapping",
-    "Abstract CLASSIC lifecycle and isolated UART mocks are not actual target behavior",
-    "No new F03 formal AUDIT blocker created by INT; no physical operation or settings change authorized"
+    "Equal backup/repeated test reports imply independent engine/oracle",
+    "Structural C export implies semantic C equivalence",
+    "Synthetic model ownership/durability implies physical behavior",
+    "Compact capacity mismatch proves RC16 failure",
+    "Packing or historical qualifier success lifts export/physical gates",
+    "Static resource tradeoff proves real target fit",
+    "Stale resume implies work not performed"
   ],
   "limitations": [
-    "All current RESULT/resume/handoff pointers at sampled role heads reconciled; historical full source/comment semantic examination incomplete",
-    "147 active source blobs indexed with classification hints, not all independently semantically classified",
-    "Author-reported results retain original engine/oracle and bounded scope; no new firmware execution, compile or physical test by INT",
-    "Full Draft2020-12 run on actual staging not run; local GitHub DNS unavailable; synthetic validator selftest and JS structural/semantic checks are not equivalent to that run",
-    "Private original/lift not accessed or rehashed; no device operation, canonical promotion or profile export",
-    "TASK-17-004 documentation acceptance overlay; no actual source/target qualification, full standards validator not run by INT. Author/W08 acknowledgement pending."
+    "All 341 changed paths and all 51 changed RESULT envelopes parsed/indexed; content review through every envelope, six role resumes and selected material reports. Nested source anchors are author-reported except verified exact result pins and conflict correction; no exhaustive per-source semantic inspection.",
+    "No private inputs, raw reports, firmware execution, compile, CI or hardware by INT; author evidence not independent INT reproduction.",
+    "Full standards validation of new delta/result/resume NOT RUN. Historical 52 validation consumed; no duplicate review.",
+    "No new formal blockers or safety/permission changes. Role-owned state untouched.",
+    "D007 local intake IDs only, no schema knowledge promotion; contextual group links are not asserted derivation proof.",
+    "Latest heads resampled after pinned work: [{\"branch\":\"research/W01-mptool-deep\",\"sampled\":\"6e20e2016c17ead1d07b3efc24f773429bc22bf1\",\"observed\":\"be6238c167e4d91f014ee7b915a115bf49e164ba\"},{\"branch\":\"research/emulator\",\"sampled\":\"dcc005f4479a70a750bd5f08e5b9a39967dc39ef\",\"observed\":\"82c9648fa6311872a0f26d1a08bc43778aa9cc41\"},{\"branch\":\"research/W07-ghidra-jms56x\",\"sampled\":\"245243c8a217656cb8c5cf159f33d46cd3f0f7de\",\"observed\":\"169cc0ffdf574d5861c3263d43b8ab475f180f46\"},{\"branch\":\"research/W08-offline-builder\",\"sampled\":\"76cf58fccd6dc28eaa415a79d7c213f2db230f63\",\"observed\":\"ec106aced661be0bab1c10c7bf435a8f0304a509\"}]"
   ],
   "open_questions": [
-    "Four formal scoped blockers: material new closure evidence only",
-    "Affected author/W08 acknowledgement for further adoption; no duplicate tests",
-    "Full validator TASK-17-005 and LEAD PR37 disposition"
+    "Actual immutable ownership/generation, capacity freshness and truthful completion",
+    "Target composition/CODE/ABI/IRQ and physical evidence only on separately authorized scope",
+    "W08 exact standby scope remains independent review, no trial approval",
+    "Later role-head deltas not yet consumed"
   ],
   "consumed_results": [
     "RESULT-W01-LEGACY1-23J3V@1",
@@ -273,284 +140,188 @@
     "RESULT-AUDIT-TASK-17-002-01@1",
     "RESULT-INT-TASK-17-001-01@1",
     "RESULT-AUDIT-TASK-17-002-02@1",
-    "RESULT-INT-TASK-17-001-02@1"
+    "RESULT-INT-TASK-17-001-02@1",
+    "RESULT-INT-TASK-17-004-01@1",
+    "RESULT-INFRA-TASK-17-005-001@1",
+    "RESULT-W01-LEGACY1-23J3X-TARGET@1",
+    "RESULT-W01-LEGACY1-23J3Y-TARGET@1",
+    "RESULT-W01-LEGACY1-23J3Z@1",
+    "RESULT-W01-LEGACY1-24A@1",
+    "RESULT-W01-LEGACY1-24BC@1",
+    "RESULT-W01-LEGACY1-24DE@1",
+    "RESULT-W01-LEGACY1-24FGH@1",
+    "RESULT-DIAG-LEGACY1-7L@1",
+    "RESULT-DIAG-LEGACY1-7M@1",
+    "RESULT-DIAG-LEGACY1-7O@1",
+    "RESULT-DIAG-LEGACY1-7P@1",
+    "RESULT-DIAG-LEGACY1-7Q@1",
+    "RESULT-DIAG-LEGACY1-7T@1",
+    "RESULT-DIAG-LEGACY1-7W@1",
+    "RESULT-DIAG-LEGACY1-7Z@1",
+    "RESULT-DIAG-LEGACY1-8B@1",
+    "RESULT-DIAG-LEGACY1-8D@1",
+    "RESULT-DIAG-LEGACY1-8F@1",
+    "RESULT-EMU-LEGACY15-UART-NATIVE-COMPOSITION@1",
+    "RESULT-EMU-LEGACY15-W2-RETRY@1",
+    "RESULT-EMU-LEGACY15-DMA-COMPOSITE-REPLAY@1",
+    "RESULT-EMU-LEGACY15-NATIVE-DEVICE-MACHINE@1",
+    "RESULT-EMU-LEGACY15-DUAL-NATIVE-MACHINE@1",
+    "RESULT-EMU-LEGACY15-SCSI-REFERENCE@1",
+    "RESULT-EMU-LEGACY15-BOT-REFERENCE@1",
+    "RESULT-EMU-LEGACY15-HOST-QUEUE@1",
+    "RESULT-EMU-LEGACY15-NATIVE-CALLER-STAGED@1",
+    "RESULT-EMU-LEGACY15-NATIVE-ORIGINAL@1",
+    "RESULT-EMU-LEGACY15-CONTINUOUS-W2@1",
+    "RESULT-CLASSIC-LEGACY5-003@1",
+    "RESULT-CLASSIC-LEGACY5-004@1",
+    "RESULT-CLASSIC-LEGACY5-005@1",
+    "RESULT-CLASSIC-LEGACY5-006@1",
+    "RESULT-CLASSIC-LEGACY5-007@1",
+    "RESULT-CLASSIC-LEGACY5-008@1",
+    "RESULT-CLASSIC-LEGACY5-009@1",
+    "RESULT-CLASSIC-LEGACY5-010@1",
+    "RESULT-CLASSIC-LEGACY5-011@1",
+    "RESULT-CLASSIC-LEGACY5-012@1",
+    "RESULT-CLASSIC-LEGACY5-013@1",
+    "RESULT-GHIDRA-legacy20-003@1",
+    "RESULT-GHIDRA-legacy20-004@1",
+    "RESULT-GHIDRA-legacy20-005@1",
+    "RESULT-GHIDRA-legacy20-006@1",
+    "RESULT-GHIDRA-legacy20-007@1",
+    "RESULT-GHIDRA-legacy20-008@1",
+    "RESULT-W08-LEGACY8-001@1",
+    "RESULT-W08-LEGACY8-002@1",
+    "RESULT-W08-LEGACY8-003@1",
+    "RESULT-W08-LEGACY8-004@1",
+    "RESULT-W08-LEGACY8-005@1"
   ],
   "tests": [
     {
-      "id": "INT-TASK-17-001-catalog-02",
+      "id": "INT-TASK-17-007-delta-reconciliation",
       "source": [
         {
-          "commit": "e158c15c38f8d78036cc97acd967330414e2d201",
-          "path": "docs/integration/SOURCE-BLOB-INDEX.json",
-          "blob": "d65676415bb96cb5484cf02cfd8c47605c5eea5f"
+          "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+          "path": "docs/integration/delta-17-007/EVIDENCE.json",
+          "blob": "c0c1f4c67beb6ce81486ad7a89f67bdae89c5b72"
         },
         {
-          "commit": "e158c15c38f8d78036cc97acd967330414e2d201",
-          "path": "docs/integration/INTAKE-QUEUE.json",
-          "blob": "63d7cf5e477599c02fc922dfa55d0def632a285c"
+          "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+          "path": "docs/integration/delta-17-007/HANDOFF.md",
+          "blob": "a850c6960634fd17756c8890dbfae64a260d4552"
+        },
+        {
+          "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+          "path": "docs/integration/delta-17-007/RESULT-RECONCILIATION.json",
+          "blob": "ca61268ea7aee8e1ef00a251bb03f78574e759f5"
+        },
+        {
+          "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+          "path": "docs/integration/delta-17-007/PATHS-W01-DIAG-EMU.json",
+          "blob": "29ce364f7c9d14e42d0699c86bfd5ad6c0d95721"
+        },
+        {
+          "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+          "path": "docs/integration/delta-17-007/PATHS-GHIDRA-CLASSIC-W08.json",
+          "blob": "ab941daf16bc93b8d49097e6d7114a9175b4baa7"
         }
       ],
       "inputs": [],
-      "command": "Enumerate seven complete Git trees; group by exact blob; reconcile pinned role RESULT and resume pointers",
+      "command": "Compare five pinned prior/live branch ranges; match changed paths to exact Git trees; parse and reconcile 51 RESULT envelopes; compare duplicate IDs and nested pin claims; verify conflicting commit/path directly; verify protected historical knowledge/source paths unchanged.",
       "tool_versions": {
         "environment": "GitHub connector + JS"
       },
       "outcome": "pass",
       "exit_code": null,
-      "expected": "Exact count/unique blob groups and result dispositions",
-      "actual": "201 source occurrences, 151 unique blobs, 50 repeat occurrences; 147 active unique and 4 historical-only; 13 RESULT including prior INT, 11 role pointers",
+      "expected": "Complete bounded changed-path and RESULT catalog with explicit scope, conflicts retained and resolved only where exact Git metadata supports it; no promotion.",
+      "actual": "210 commits / 341 changed paths; 51/51 result envelopes match delta paths, 51 unique versioned IDs, 115 reported test records (106 pass,1 fail,8 not_run), 1 conflicting nested commit/path resolved by exact Git read. 62 protected paths unchanged; 19 evidence groups, five review routes, four open blockers.",
       "result_sha256": null,
       "limitations": [
-        "No full semantic equivalence claim"
+        "No independent validation of all 487 nested source pairs; no firmware execution or full external schema validation.",
+        "Test outcomes are author reports, not INT test execution. Changed heads after sampling are not consumed automatically."
       ],
-      "oracle": "Pinned schema/catalog and explicit invariant assertions",
+      "oracle": "LEAD reservation, exact Git tree/path metadata and explicit uniqueness/identity invariants",
       "engine": "GitHub connector + JS",
       "negative_controls": []
     },
     {
-      "id": "INT-TASK-17-001-staging-02",
+      "id": "INT-TASK-17-007-qualification",
       "source": [
         {
-          "commit": "e158c15c38f8d78036cc97acd967330414e2d201",
-          "path": "docs/integration/staging/INDEX.json",
-          "blob": "c58401818238b226157a984f33c797dec7a98250"
+          "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+          "path": "docs/integration/delta-17-007/EVIDENCE.json",
+          "blob": "c0c1f4c67beb6ce81486ad7a89f67bdae89c5b72"
         },
         {
-          "commit": "e158c15c38f8d78036cc97acd967330414e2d201",
-          "path": "docs/integration/LEGACY-MIGRATION.json",
-          "blob": "092b90b3dd5e6e73b8ce8306dd9f854a1071249c"
+          "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+          "path": "docs/integration/delta-17-007/HANDOFF.md",
+          "blob": "a850c6960634fd17756c8890dbfae64a260d4552"
+        },
+        {
+          "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+          "path": "docs/integration/delta-17-007/RESULT-RECONCILIATION.json",
+          "blob": "ca61268ea7aee8e1ef00a251bb03f78574e759f5"
+        },
+        {
+          "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+          "path": "docs/integration/delta-17-007/PATHS-W01-DIAG-EMU.json",
+          "blob": "29ce364f7c9d14e42d0699c86bfd5ad6c0d95721"
+        },
+        {
+          "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+          "path": "docs/integration/delta-17-007/PATHS-GHIDRA-CLASSIC-W08.json",
+          "blob": "ab941daf16bc93b8d49097e6d7114a9175b4baa7"
         }
       ],
       "inputs": [],
-      "command": "Check structural schema subset, IDs, dependency DAG, reference resolution, ranges, status, legacy mapping; read back staged tree",
+      "command": "Independent firmware/target/physical qualification and full Draft2020-12 validation of new records",
       "tool_versions": {
         "environment": "GitHub connector + JS"
-      },
-      "outcome": "pass",
-      "exit_code": null,
-      "expected": "No dangling refs/cycles/promotion and all 12 legacy IDs retained",
-      "actual": "52 staged records; 12 legacy IDs mapped, 10 new register/symbol candidates and two historical ABI pointers; 5 initial negative controls rejected",
-      "result_sha256": null,
-      "limitations": [
-        "Full external Draft2020-12 not executed on actual records"
-      ],
-      "oracle": "Pinned schema/catalog and explicit invariant assertions",
-      "engine": "GitHub connector + JS",
-      "negative_controls": [
-        "Duplicate ID",
-        "Dangling reference",
-        "Derivation cycle",
-        "Invalid locus",
-        "Unauthorized promotion"
-      ]
-    },
-    {
-      "id": "INT-TASK-17-001-validator-selftest-02",
-      "source": [
-        {
-          "commit": "e158c15c38f8d78036cc97acd967330414e2d201",
-          "path": "docs/integration/validate_staging.py",
-          "blob": "2adeae4959251f44ce3228097a1735bcfe337cd2"
-        }
-      ],
-      "inputs": [],
-      "command": "python -B docs/integration/validate_staging.py --selftest (identical local source blob); py_compile",
-      "tool_versions": {
-        "environment": "Local Python"
-      },
-      "outcome": "pass",
-      "exit_code": 0,
-      "expected": "Two synthetic positives and eight rejected negatives",
-      "actual": "Two positive fixtures accepted, eight negative controls rejected; syntax compile passed; committed source blob matches tested local blob",
-      "result_sha256": null,
-      "limitations": [
-        "Synthetic metadata only"
-      ],
-      "oracle": "Pinned schema/catalog and explicit invariant assertions",
-      "engine": "Local Python",
-      "negative_controls": [
-        "Seven graph mutations",
-        "One catalog-count mutation"
-      ]
-    },
-    {
-      "id": "INT-TASK-17-001-full-validation-02",
-      "source": [
-        {
-          "commit": "e158c15c38f8d78036cc97acd967330414e2d201",
-          "path": "docs/integration/staging/INDEX.json",
-          "blob": "c58401818238b226157a984f33c797dec7a98250"
-        },
-        {
-          "commit": "e158c15c38f8d78036cc97acd967330414e2d201",
-          "path": "docs/integration/validate_staging.py",
-          "blob": "2adeae4959251f44ce3228097a1735bcfe337cd2"
-        }
-      ],
-      "inputs": [],
-      "command": "python -B docs/integration/validate_staging.py --verify-git",
-      "tool_versions": {
-        "environment": "Python jsonschema 4.26.0"
       },
       "outcome": "not_run",
       "exit_code": null,
-      "expected": "Full Draft2020-12 and local Git object verification",
-      "actual": "NOT RUN on actual 52 records; local DNS failed, no populated local checkout",
+      "expected": "New independent qualification evidence only on separately authorized scope",
+      "actual": "NOT RUN by INT; metadata-only task, prior full 52-record validation consumed; no private original or physical action.",
       "result_sha256": null,
       "limitations": [
-        "INFRA previously validated separate samples, not this delta"
+        "No original access, target or device authorization in this task"
       ],
-      "oracle": "Pinned schema/catalog and explicit invariant assertions",
-      "engine": "Python jsonschema 4.26.0",
-      "negative_controls": []
-    },
-    {
-      "id": "INT-TASK-17-001-firmware-02",
-      "source": [
-        {
-          "commit": "e158c15c38f8d78036cc97acd967330414e2d201",
-          "path": "docs/integration/INTAKE-QUEUE.json",
-          "blob": "63d7cf5e477599c02fc922dfa55d0def632a285c"
-        }
-      ],
-      "inputs": [],
-      "command": "Independent firmware/target/physical qualification",
-      "tool_versions": {
-        "environment": "Not run"
-      },
-      "outcome": "not_run",
-      "exit_code": null,
-      "expected": "New closure evidence within authorized scope",
-      "actual": "NOT RUN; existing exact INFRA 7x2 source-only compile consumed without repeating; target and physical remain separate",
-      "result_sha256": null,
-      "limitations": [
-        "Private originals not accessed",
-        "No hardware permission or firmware modification"
-      ],
-      "oracle": "Pinned schema/catalog and explicit invariant assertions",
-      "engine": "Not run",
-      "negative_controls": []
-    },
-    {
-      "id": "INT-TASK-17-004-doc-scope",
-      "source": [
-        {
-          "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
-          "path": "docs/integration/adoption/CARRY-CONTRACT.json",
-          "blob": "511dcf2cf969f69ccc6d33156bb9ee061f137ac7"
-        },
-        {
-          "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
-          "path": "docs/integration/adoption/CARRY-CONTRACT.md",
-          "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
-        },
-        {
-          "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
-          "path": "docs/integration/adoption/TEST-INT-0001-rev2.json",
-          "blob": "a91a08ca3ba83c7d708571a1c8db921e69822c5e"
-        },
-        {
-          "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
-          "path": "docs/integration/INTAKE-QUEUE.json",
-          "blob": "d4cc1d81b7e2c8592f6b1ca9f90b6b215612c3ec"
-        }
-      ],
-      "inputs": [],
-      "command": "Compare exact before/after Git tree staging blobs and pinned reviewed object paths; assert amendment and blocker queue consistency",
-      "tool_versions": {
-        "environment": "GitHub connector + JS"
-      },
-      "outcome": "pass",
-      "exit_code": null,
-      "expected": "52 records and index unchanged; eight reviewed object pins match; corrected terminology and four blockers",
-      "actual": "53/53 staging files including index identical; 8/8 reviewed object pins; revision 2 has zero negative controls, four blockers remain",
-      "result_sha256": null,
-      "limitations": [
-        "Metadata and scope check only; no full external schema validation, firmware execution or source migration"
-      ],
-      "oracle": "LEAD reservation, AUDIT reviewed pins and explicit invariants",
-      "engine": "GitHub connector + JS",
+      "oracle": "Applicable AUDIT closure conditions and schema",
+      "engine": "Not exercised",
       "negative_controls": []
     }
   ],
   "blockers": [
-    "BLK-AUD-TASK-17-002-02-01: F05 truthful completion, affected scope; open",
-    "BLK-AUD-TASK-17-002-02-02: F05 ownership/target qualification; open",
-    "BLK-AUD-TASK-17-002-02-03: F05 independent evidence; open",
-    "BLK-AUD-TASK-17-001-03-01: F03 exact affected EXP05 qualification; open",
-    "Target/source migration requires affected author and W08 review, exact composition and qualification; not a documentation hold."
+    "BLK-AUD-TASK-17-002-02-01 OPEN",
+    "BLK-AUD-TASK-17-002-02-02 OPEN",
+    "BLK-AUD-TASK-17-002-02-03 OPEN",
+    "BLK-AUD-TASK-17-001-03-01 OPEN"
   ],
-  "next_action": "Await LEAD disposition of RESULT-INT-TASK-17-004-01, PR37 and TASK-17-005 validator result; consume only new material evidence. Keep historical stage snapshot immutable, no duplicate audit or compile.",
+  "next_action": "Read #17 latest LEAD/AUDIT disposition and exact role delta pointers; do not repeat 51 envelopes or accepted historical 52 validation. Consume only material changes. No global waiting.",
   "details": [
     {
-      "commit": "e158c15c38f8d78036cc97acd967330414e2d201",
-      "path": "docs/integration/INTAKE-QUEUE.json",
-      "blob": "63d7cf5e477599c02fc922dfa55d0def632a285c"
+      "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+      "path": "docs/integration/delta-17-007/EVIDENCE.json",
+      "blob": "c0c1f4c67beb6ce81486ad7a89f67bdae89c5b72"
     },
     {
-      "commit": "e158c15c38f8d78036cc97acd967330414e2d201",
-      "path": "docs/integration/INTAKE-QUEUE.md",
-      "blob": "15368cd5846946a7cc50d0389f9dc9c5ba5c71d7"
+      "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+      "path": "docs/integration/delta-17-007/HANDOFF.md",
+      "blob": "a850c6960634fd17756c8890dbfae64a260d4552"
     },
     {
-      "commit": "e158c15c38f8d78036cc97acd967330414e2d201",
-      "path": "docs/integration/SOURCE-BLOB-INDEX.json",
-      "blob": "d65676415bb96cb5484cf02cfd8c47605c5eea5f"
+      "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+      "path": "docs/integration/delta-17-007/RESULT-RECONCILIATION.json",
+      "blob": "ca61268ea7aee8e1ef00a251bb03f78574e759f5"
     },
     {
-      "commit": "e158c15c38f8d78036cc97acd967330414e2d201",
-      "path": "docs/integration/staging/INDEX.json",
-      "blob": "c58401818238b226157a984f33c797dec7a98250"
+      "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+      "path": "docs/integration/delta-17-007/PATHS-W01-DIAG-EMU.json",
+      "blob": "29ce364f7c9d14e42d0699c86bfd5ad6c0d95721"
     },
     {
-      "commit": "e158c15c38f8d78036cc97acd967330414e2d201",
-      "path": "docs/integration/LEGACY-MIGRATION.json",
-      "blob": "092b90b3dd5e6e73b8ce8306dd9f854a1071249c"
-    },
-    {
-      "commit": "e158c15c38f8d78036cc97acd967330414e2d201",
-      "path": "docs/integration/validate_staging.py",
-      "blob": "2adeae4959251f44ce3228097a1735bcfe337cd2"
-    },
-    {
-      "commit": "260d2a139bd51fdb022e51f511a4bbb21ee28f44",
-      "path": "docs/integration/F05-LINEAGE.md",
-      "blob": "c2e1ce5c4041866445aa9623e45dc9b823007f22"
-    },
-    {
-      "commit": "260d2a139bd51fdb022e51f511a4bbb21ee28f44",
-      "path": "docs/integration/F05-LINEAGE.json",
-      "blob": "e0d5277cfe137ff0cebf32c8d8a47f9f66dc1116"
-    },
-    {
-      "commit": "69381862ff0578b8a40132e5c33ef1a7a23b5f1f",
-      "path": "docs/integration/CHECKPOINT-03.md",
-      "blob": "ddb8abc56bd931b8d898cf5886f359548f325ec7"
-    },
-    {
-      "commit": "69381862ff0578b8a40132e5c33ef1a7a23b5f1f",
-      "path": "docs/integration/INTAKE-QUEUE.md",
-      "blob": "2a22a0de30903ab90ee32dcbb0efc27e6e207c6e"
-    },
-    {
-      "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
-      "path": "docs/integration/adoption/CARRY-CONTRACT.json",
-      "blob": "511dcf2cf969f69ccc6d33156bb9ee061f137ac7"
-    },
-    {
-      "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
-      "path": "docs/integration/adoption/CARRY-CONTRACT.md",
-      "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
-    },
-    {
-      "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
-      "path": "docs/integration/adoption/TEST-INT-0001-rev2.json",
-      "blob": "a91a08ca3ba83c7d708571a1c8db921e69822c5e"
-    },
-    {
-      "commit": "3ba257eafee17069a4ff67e80f10f1d7ea5d3c99",
-      "path": "docs/integration/INTAKE-QUEUE.json",
-      "blob": "d4cc1d81b7e2c8592f6b1ca9f90b6b215612c3ec"
+      "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+      "path": "docs/integration/delta-17-007/PATHS-GHIDRA-CLASSIC-W08.json",
+      "blob": "ab941daf16bc93b8d49097e6d7114a9175b4baa7"
     }
   ]
 }

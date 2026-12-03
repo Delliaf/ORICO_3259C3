@@ -1,0 +1,553 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-INT-TASK-17-007-01",
+  "revision": 1,
+  "task_id": "TASK-17-007",
+  "role": "INT",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "docs/integration-f05-lineage-20261203",
+  "checkpoint": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+  "source": [
+    {
+      "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+      "path": "docs/integration/delta-17-007/EVIDENCE.json",
+      "blob": "c0c1f4c67beb6ce81486ad7a89f67bdae89c5b72"
+    },
+    {
+      "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+      "path": "docs/integration/delta-17-007/HANDOFF.md",
+      "blob": "a850c6960634fd17756c8890dbfae64a260d4552"
+    },
+    {
+      "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+      "path": "docs/integration/delta-17-007/RESULT-RECONCILIATION.json",
+      "blob": "ca61268ea7aee8e1ef00a251bb03f78574e759f5"
+    },
+    {
+      "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+      "path": "docs/integration/delta-17-007/PATHS-W01-DIAG-EMU.json",
+      "blob": "29ce364f7c9d14e42d0699c86bfd5ad6c0d95721"
+    },
+    {
+      "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+      "path": "docs/integration/delta-17-007/PATHS-GHIDRA-CLASSIC-W08.json",
+      "blob": "ab941daf16bc93b8d49097e6d7114a9175b4baa7"
+    },
+    {
+      "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+      "path": "docs/integration/delta-17-007/RESULT-INDEX-W01.json",
+      "blob": "ccd7f5c08b0b5260edae4a9632f8c0fa15386eb5"
+    },
+    {
+      "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+      "path": "docs/integration/delta-17-007/RESULT-INDEX-DIAG-A.json",
+      "blob": "9714c8957dcada7052345e0c7c068d09ba5f9d25"
+    },
+    {
+      "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+      "path": "docs/integration/delta-17-007/RESULT-INDEX-DIAG-B.json",
+      "blob": "25963c80a741bffc92b6e2ecd11799e4e94bd7a7"
+    },
+    {
+      "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+      "path": "docs/integration/delta-17-007/RESULT-INDEX-EMU-A.json",
+      "blob": "3700ed7c266cb6e4c8f5c016779b767474852375"
+    },
+    {
+      "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+      "path": "docs/integration/delta-17-007/RESULT-INDEX-EMU-B.json",
+      "blob": "52840a59e29b427a4e984aab51912ad8c3d9ab4d"
+    },
+    {
+      "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+      "path": "docs/integration/delta-17-007/RESULT-INDEX-CLASSIC-A.json",
+      "blob": "e649f833014bbc063c71f6cee549e0d90244c7c8"
+    },
+    {
+      "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+      "path": "docs/integration/delta-17-007/RESULT-INDEX-CLASSIC-B.json",
+      "blob": "f577f78c2aded37eaae368279ddc375ffee18903"
+    },
+    {
+      "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+      "path": "docs/integration/delta-17-007/RESULT-INDEX-GHIDRA.json",
+      "blob": "0900e4e06a10e749d1de06441301456f8d7049d4"
+    },
+    {
+      "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+      "path": "docs/integration/delta-17-007/RESULT-INDEX-W08.json",
+      "blob": "2218e6d5da8340ea503dbf84958f4b0425a89a54"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "d5b7f33bb1767f717a793d81c4ccc604a91e0838",
+      "path": "docs/infra/TASK-17-005-ENVIRONMENT.md",
+      "blob": "14493396b8c30dcb3e801cd13963952cfc1dd865"
+    },
+    {
+      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+      "path": "docs/audit/reviews/CROSS-STREAM-20261203-02.md",
+      "blob": "f40db2898a049f6297144ea37361b996d69611f6"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/phase22/REPORT_23J3Y_TARGET.md",
+      "blob": "af5c76914566179526adb841d13d47f1e1b42292"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/phase22/RESULT-W01-LEGACY1-23J3X-TARGET.json",
+      "blob": "ccd804ec919e33f04a7ef365dbb37b6e4658588e"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/phase22/RESULT-W01-LEGACY1-23J3Y-TARGET.json",
+      "blob": "d47c6847c12a50a78cc3b5680abe6a1439933983"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/phase22/RESULT-W01-LEGACY1-24A.json",
+      "blob": "38d1d6db927901e3ed8b0087f0af5bbba53a4e38"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/phase22/RESULT-W01-LEGACY1-24BC.json",
+      "blob": "9f25efb593d786b48103f91dbb34b5cdb40cc1cc"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/phase22/REPORT_24B.md",
+      "blob": "71f21c2b5795d7929ee848d5b0ca06239e17db61"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/phase22/REPORT_24C.md",
+      "blob": "6c83f550b42c9f956c09a852dc773a47bf21bafd"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/phase22/REPORT_24D.md",
+      "blob": "0896248e04ee7dabc07617c76c0a5644be2890d9"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/phase22/REPORT_24E.md",
+      "blob": "27969dd828c1a599162e4afbf417e04994978074"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/phase22/RESULT-W01-LEGACY1-24DE.json",
+      "blob": "d5f27656d4c97c643cb4a4246abeaa1b1a35a969"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/phase22/jm_w2_inquiry24.c",
+      "blob": "d2a41800e9f2d35205c09471d22f3f1dbbf9fb6b"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/phase22/jm_w2_ingress24.c",
+      "blob": "5cfa839835f9964ab95861321794587c60e2a96a"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/phase22/REPORT_24FG.md",
+      "blob": "af1efab7f7b23de71e831a36c558a913e9939466"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/phase22/REPORT_24H.md",
+      "blob": "0320c377c8e54b692cd84697b919701dea303873"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/phase22/RESULT-W01-LEGACY1-24FGH.json",
+      "blob": "ae97d3b549069b9981b13892f11e80b5c2530d95"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/phase22/jm_w2_foreground24.c",
+      "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/phase22/jm_w2_status24.c",
+      "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/phase22/jm_w2_status_wait24.c",
+      "blob": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/resume.json",
+      "blob": "feca3fa5c7cdf59b6374308e83e1965081b3dc77"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/RESULT-EMU-LEGACY15-DMA-COMPOSITE-REPLAY.json",
+      "blob": "1f2dea27bfd929a78b75b1ed4450ee1ebad916a9"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/RESULT-EMU-LEGACY15-DUAL-NATIVE-MACHINE.json",
+      "blob": "83585e8915722f809b8abeec27271de31308cff3"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/RESULT-EMU-LEGACY15-NATIVE-DEVICE-MACHINE.json",
+      "blob": "2f0d506830a541021ce89d9d6e66ab89b2424796"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/RESULT-EMU-LEGACY15-SCSI-REFERENCE.json",
+      "blob": "b8f7b7fc326f21341f86fa9669d263b3ca2320d7"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/RESULT-EMU-LEGACY15-BOT-REFERENCE.json",
+      "blob": "8b464f75a1ca9ca2daf6e173d1a3a83f88959668"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/RESULT-EMU-LEGACY15-HOST-QUEUE.json",
+      "blob": "7f8b271e4c0fd6829999f6ce8159e0d40f9c4f57"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/docs/E4A_W2_NATIVE_ORIGINAL.md",
+      "blob": "df422603a85b98601bf17475c23e182eab7b80d3"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/RESULT-EMU-LEGACY15-NATIVE-ORIGINAL.json",
+      "blob": "70f92ec07f98eb05e746c57f7e41afa7318f9df6"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/docs/results/E4A_W2_NATIVE_ORIGINAL.json",
+      "blob": "8f6bba0c6264ddb606e72aa70c7ee10499aeffff"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/docs/E4A_W2_CONTINUOUS.md",
+      "blob": "92e0503ccf05822dcd5baeb716940450fedf97ca"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/RESULT-EMU-LEGACY15-CONTINUOUS-W2.json",
+      "blob": "3da0b915375cf3afde1229ad9daa438cc1faef80"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/docs/results/E4A_W2_CONTINUOUS.json",
+      "blob": "4759c4183740388c0e8f033818642d02a7c357ae"
+    },
+    {
+      "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+      "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-004.json",
+      "blob": "1f202c7ff4d241180827da85d94a9da3e49c9e41"
+    },
+    {
+      "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+      "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-005.json",
+      "blob": "6fcf4d90ce956a8ba830f5b2138e2b3fae0fb560"
+    },
+    {
+      "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+      "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-006.json",
+      "blob": "3f1b6a50f6af5202973dd3ab772a264732308df8"
+    },
+    {
+      "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+      "path": "tools/ghidra-jms56x/ORIGINAL_CLASSIFIED_DECOMPILE.md",
+      "blob": "16da9045ac25400502ab872edc788f16c82293f7"
+    },
+    {
+      "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+      "path": "tools/ghidra-jms56x/PERSISTENT_CLASSIFIED_PROJECTS.md",
+      "blob": "47301110ebcee19fa9fd1afc80f5bdbc9d8d993f"
+    },
+    {
+      "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+      "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-003.json",
+      "blob": "7f2df5dd2cfeb3a6913b98375eff2ac57f468d48"
+    },
+    {
+      "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+      "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-007.json",
+      "blob": "38bd83cb956a0732fdece50e673389df7473d072"
+    },
+    {
+      "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+      "path": "tools/ghidra-jms56x/CALLER_ABI_EVIDENCE.md",
+      "blob": "9cae72a33380ce99242bc83ff8708b8e2fac9dee"
+    },
+    {
+      "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+      "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-008.json",
+      "blob": "48a2abb12625924ec3b8c0b72c44e0d0a7409084"
+    },
+    {
+      "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+      "path": "tools/ghidra-jms56x/SAVED_EXPORT_INTEGRITY.md",
+      "blob": "7b0dc3cbf719f0be03651f7fc645f34470120334"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/diag/resume.json",
+      "blob": "0f5ebe3f7f601a5a0b8250a290361ef5f6000ead"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/diag/REPORT_DIAG8D.md",
+      "blob": "52c34a7c4ae76fb9bf10279dc79a3e6436a99689"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/diag/REPORT_DIAG8F.md",
+      "blob": "5dc7b7da8c7ad15988f53af3331ca69143d55b35"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/diag/REPORT_DIAG8G.md",
+      "blob": "8332709781de75d39a8892354ab23f4bef025f1d"
+    },
+    {
+      "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "path": "research/recovery/classic/resume.json",
+      "blob": "4d6d5039e62e1d7941179fba10075ba3b7d15bd3"
+    },
+    {
+      "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "path": "research/recovery/classic/COMPLETION-POLICY-RESOURCE-OUTCOME-HANDOFF.md",
+      "blob": "488f3e7da6e03af318943c29190ef20375a9e58e"
+    },
+    {
+      "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "path": "research/recovery/classic/completion_policy.c",
+      "blob": "ad7138523c5618fd8c5f83fd1a72f2e2ff04401b"
+    },
+    {
+      "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "path": "research/recovery/classic/COMPLETION-POLICY-OUTCOME-RESULT.json",
+      "blob": "382d837096bb98769c0d0a47ac5d8561b494b441"
+    },
+    {
+      "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "path": "research/recovery/classic/FIRST-TRIAL-SCOPE-REVIEW.md",
+      "blob": "6bc8f6a2004bf0810402a598a4ad9fad3b3c783c"
+    },
+    {
+      "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+      "path": "release/handoffs/RESULT-W08-LEGACY8-001.json",
+      "blob": "69f0f799a274d00f2caecf06bf883baafc2ac291"
+    },
+    {
+      "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+      "path": "release/handoffs/RESULT-W08-LEGACY8-002.json",
+      "blob": "aee27f88eb4028f24a8fc0b5db8b3a5a8c9689eb"
+    },
+    {
+      "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+      "path": "release/handoffs/RESULT-W08-LEGACY8-003.json",
+      "blob": "13ae443b174d9c1ee347a69b5f6c5feef9f2b87d"
+    },
+    {
+      "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+      "path": "release/handoffs/RESULT-W08-LEGACY8-004.json",
+      "blob": "c022918d9778254e6d1e57abd618f721b5d6c072"
+    },
+    {
+      "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+      "path": "release/handoffs/RESULT-W08-LEGACY8-005.json",
+      "blob": "8b0780cdb4edc24480d76e9289d4d63477df4476"
+    },
+    {
+      "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+      "path": "release/handoffs/2026-12-04-W08.38A-actual-batch.md",
+      "blob": "61fe9db029a321866a92f2d8674885ce3c73474d"
+    },
+    {
+      "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+      "path": "release/handoffs/2026-12-04-W08.38B-standby-review.md",
+      "blob": "b25eb9d09742100d7b605ac64f28b7d7cdd18466"
+    },
+    {
+      "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+      "path": "release/handoffs/2026-12-04-W08.38C-joint-and-standby-server.md",
+      "blob": "a607f48b227852923fbb381ef3b876a2be9594a3"
+    },
+    {
+      "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-003.json",
+      "blob": "9da9c8f7a4536593736ccaca7373b896a4ef5ec6"
+    },
+    {
+      "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-004.json",
+      "blob": "cda4fbbfae52008021101f9d91a35b3ad50c70ee"
+    },
+    {
+      "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-005.json",
+      "blob": "6792626b8b16870431969de52497860a45e386bf"
+    },
+    {
+      "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-006.json",
+      "blob": "27506a411797ffd4b37584ba9472ffe827a0aa8a"
+    },
+    {
+      "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-007.json",
+      "blob": "94e2df77be21b2e3d40223e3f0ea3dccec42edf3"
+    },
+    {
+      "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-008.json",
+      "blob": "1d3c6d2a75737c814fe28a38706d6469889cc3f7"
+    },
+    {
+      "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-009.json",
+      "blob": "ebddaf36833e6ea28f36c4980468c8884e031d1a"
+    },
+    {
+      "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "1059c230006414c7474ebbe61f06cff31eaedbc5"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "INT-TASK-17-007-delta-reconciliation",
+      "source": [
+        {
+          "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+          "path": "docs/integration/delta-17-007/EVIDENCE.json",
+          "blob": "c0c1f4c67beb6ce81486ad7a89f67bdae89c5b72"
+        },
+        {
+          "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+          "path": "docs/integration/delta-17-007/HANDOFF.md",
+          "blob": "a850c6960634fd17756c8890dbfae64a260d4552"
+        },
+        {
+          "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+          "path": "docs/integration/delta-17-007/RESULT-RECONCILIATION.json",
+          "blob": "ca61268ea7aee8e1ef00a251bb03f78574e759f5"
+        },
+        {
+          "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+          "path": "docs/integration/delta-17-007/PATHS-W01-DIAG-EMU.json",
+          "blob": "29ce364f7c9d14e42d0699c86bfd5ad6c0d95721"
+        },
+        {
+          "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+          "path": "docs/integration/delta-17-007/PATHS-GHIDRA-CLASSIC-W08.json",
+          "blob": "ab941daf16bc93b8d49097e6d7114a9175b4baa7"
+        }
+      ],
+      "inputs": [],
+      "command": "Compare five pinned prior/live branch ranges; match changed paths to exact Git trees; parse and reconcile 51 RESULT envelopes; compare duplicate IDs and nested pin claims; verify conflicting commit/path directly; verify protected historical knowledge/source paths unchanged.",
+      "tool_versions": {
+        "environment": "GitHub connector + JS"
+      },
+      "outcome": "pass",
+      "exit_code": null,
+      "expected": "Complete bounded changed-path and RESULT catalog with explicit scope, conflicts retained and resolved only where exact Git metadata supports it; no promotion.",
+      "actual": "210 commits / 341 changed paths; 51/51 result envelopes match delta paths, 51 unique versioned IDs, 115 reported test records (106 pass,1 fail,8 not_run), 1 conflicting nested commit/path resolved by exact Git read. 62 protected paths unchanged; 19 evidence groups, five review routes, four open blockers.",
+      "result_sha256": null,
+      "limitations": [
+        "No independent validation of all 487 nested source pairs; no firmware execution or full external schema validation.",
+        "Test outcomes are author reports, not INT test execution. Changed heads after sampling are not consumed automatically."
+      ],
+      "oracle": "LEAD reservation, exact Git tree/path metadata and explicit uniqueness/identity invariants",
+      "engine": "GitHub connector + JS",
+      "negative_controls": []
+    },
+    {
+      "id": "INT-TASK-17-007-qualification",
+      "source": [
+        {
+          "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+          "path": "docs/integration/delta-17-007/EVIDENCE.json",
+          "blob": "c0c1f4c67beb6ce81486ad7a89f67bdae89c5b72"
+        },
+        {
+          "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+          "path": "docs/integration/delta-17-007/HANDOFF.md",
+          "blob": "a850c6960634fd17756c8890dbfae64a260d4552"
+        },
+        {
+          "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+          "path": "docs/integration/delta-17-007/RESULT-RECONCILIATION.json",
+          "blob": "ca61268ea7aee8e1ef00a251bb03f78574e759f5"
+        },
+        {
+          "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+          "path": "docs/integration/delta-17-007/PATHS-W01-DIAG-EMU.json",
+          "blob": "29ce364f7c9d14e42d0699c86bfd5ad6c0d95721"
+        },
+        {
+          "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+          "path": "docs/integration/delta-17-007/PATHS-GHIDRA-CLASSIC-W08.json",
+          "blob": "ab941daf16bc93b8d49097e6d7114a9175b4baa7"
+        }
+      ],
+      "inputs": [],
+      "command": "Independent firmware/target/physical qualification and full Draft2020-12 validation of new records",
+      "tool_versions": {
+        "environment": "GitHub connector + JS"
+      },
+      "outcome": "not_run",
+      "exit_code": null,
+      "expected": "New independent qualification evidence only on separately authorized scope",
+      "actual": "NOT RUN by INT; metadata-only task, prior full 52-record validation consumed; no private original or physical action.",
+      "result_sha256": null,
+      "limitations": [
+        "No original access, target or device authorization in this task"
+      ],
+      "oracle": "Applicable AUDIT closure conditions and schema",
+      "engine": "Not exercised",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "All 341 changed paths and all 51 changed RESULT envelopes parsed/indexed; content review through every envelope, six role resumes and selected material reports. Nested source anchors are author-reported except verified exact result pins and conflict correction; no exhaustive per-source semantic inspection.",
+    "No private inputs, raw reports, firmware execution, compile, CI or hardware by INT; author evidence not independent INT reproduction.",
+    "Full standards validation of new delta/result/resume NOT RUN. Historical 52 validation consumed; no duplicate review.",
+    "No new formal blockers or safety/permission changes. Role-owned state untouched.",
+    "D007 local intake IDs only, no schema knowledge promotion; contextual group links are not asserted derivation proof.",
+    "Latest heads resampled after pinned work: [{\"branch\":\"research/W01-mptool-deep\",\"sampled\":\"6e20e2016c17ead1d07b3efc24f773429bc22bf1\",\"observed\":\"be6238c167e4d91f014ee7b915a115bf49e164ba\"},{\"branch\":\"research/emulator\",\"sampled\":\"dcc005f4479a70a750bd5f08e5b9a39967dc39ef\",\"observed\":\"82c9648fa6311872a0f26d1a08bc43778aa9cc41\"},{\"branch\":\"research/W07-ghidra-jms56x\",\"sampled\":\"245243c8a217656cb8c5cf159f33d46cd3f0f7de\",\"observed\":\"169cc0ffdf574d5861c3263d43b8ab475f180f46\"},{\"branch\":\"research/W08-offline-builder\",\"sampled\":\"76cf58fccd6dc28eaa415a79d7c213f2db230f63\",\"observed\":\"ec106aced661be0bab1c10c7bf435a8f0304a509\"}]"
+  ],
+  "negative_results": [
+    "One erroneous historical W01 J3X CLASSIC handoff blob; actual Git blob corrected in overlay, earlier author input unverified.",
+    "W01 small-static link failure remains historical; eight not-run records retained, later execution supersedes only exact scoped waits.",
+    "No formal blocker closure; no target or physical promotion."
+  ],
+  "consumers": [
+    "LEAD",
+    "AUDIT",
+    "W01",
+    "DIAG",
+    "EMU",
+    "GHIDRA",
+    "CLASSIC",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "cc0a979eae0053a4af9f46ebe01f47da59853c00",
+    "path": "docs/integration/delta-17-007/HANDOFF.md",
+    "blob": "a850c6960634fd17756c8890dbfae64a260d4552"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
