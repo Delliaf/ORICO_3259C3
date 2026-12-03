@@ -184,3 +184,7 @@ Report updated1d0c80895726c22ad77c0a8201298565edeb5917. Independent second320-se
 ## CLASSIC F05 — portable completion policy
 
 [COMPLETION-POLICY-HANDOFF.md](COMPLETION-POLICY-HANDOFF.md). Implemented standalone C two-slot completion policy: immutable token, confirmed durable/failed outcome, cancellation, matching acknowledgement retirement, nonreused per-port generation. Corrected initial component cross-port generation alias; strict GCC13.3.0 O0/O2 + UBSan pass and old scheme negative control rejected. Exact final source/test/result blobs read back. Host only, serialized caller and externally unique epoch required; no actual device event origin, target ABI/placement, delivery or physical durability proof. No original/candidate execution or firmware changes. Four formal blockers/export hold unchanged. Independent review needed before any adoption.
+
+## CLASSIC F05 — guarded reset and generic compiler portability
+
+[COMPLETION-POLICY-RESET-HANDOFF.md](COMPLETION-POLICY-RESET-HANDOFF.md). Two linked code stages: quiesce/drain and monotonic epoch guard prevent live-context reinitialization; pointer API/explicit initialization correct initial SDCC compiler rejection. GCC13.3.0 O0/O2 UBSan pass, drain-guard negative control rejected; standalone SDCC4.2.0 compile exit0. No target link, execution, memory placement, original firmware or hardware proof. Source-only exact temporary builds; existing four formal blockers/export hold retained. Host sizes stage1 only, not device layout. External true event/ack origin and persistent epoch unresolved.
