@@ -83,7 +83,7 @@ class UartHistoryTests(unittest.TestCase):
             sfr: bytes
 
         class Bus:
-            tick = 10
+            tick = 8
             def step(self, cpu):
                 self.tick += 1
                 return {'reason': 'ok', 'pc': 0x1000, 'opcode': 0, 'next_pc': 0x1001}
@@ -106,6 +106,7 @@ class UartHistoryTests(unittest.TestCase):
         b = Bus()
         c = CPU(b)
         u = UartBoot(c, b, 2)
+        b.tick = 10
         u.events = [('tx', 9, 0xdcf7)]
         u.pending = 11
         before = u.snapshot()
@@ -132,3 +133,73 @@ class UartHistoryTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             u.step()
         self.assertEqual(u.pending, 11)
+
+    def test_epoch_history_matrix(self):
+        for mode, delay, start in itertools.product(MODES, DELAYS, (0, 5, 40000)):
+            tx = start + 1
+            due = tx + delay
+            valid = (('tx', tx, 0xdce1), ('complete', due, 0xdcd9))
+            validate(valid, delay, None, due, 0x52, mode, start_tick=start)
+            validate((), delay, None, start, 0x52, mode, start_tick=start)
+            validate((valid[0],), delay, due, due, 0x50, mode, start_tick=start)
+            for events, pending, tick, origin in (
+                (valid, None, due, tx),
+                ((valid[0],), due, due, tx),
+                ((), None, start, start + 1),
+                ((), None, start, -1),
+                ((), None, start, False),
+                ((), None, start, '0'),
+            ):
+                with self.assertRaises(ValueError):
+                    validate(events, delay, pending, tick, 0x50, mode, start_tick=origin)
+
+    def test_cross_epoch_restore_is_atomic(self):
+        from dataclasses import dataclass, replace
+        from emulator.tools.w2_boot_uart import UartBoot
+
+        @dataclass(frozen=True)
+        class Tick:
+            tick: int
+
+        @dataclass(frozen=True)
+        class State:
+            bus: Tick
+            sfr: bytes
+
+        class Bus:
+            tick = 20
+
+        class CPU:
+            startup_latches = 'w2-return'
+            irq = None
+            def __init__(self, bus):
+                self.bus = bus
+                self.restores = 0
+            def snapshot(self):
+                return State(Tick(self.bus.tick), bytes(24)+bytes((0x52,))+bytes(103))
+            def restore(self, s):
+                self.restores += 1
+                self.bus.tick = s.bus.tick
+
+        b = Bus()
+        c = CPU(b)
+        first = UartBoot(c, b, 2)
+        b.tick = 30
+        old = first.snapshot()
+        second = UartBoot(c, b, 2)
+        b.tick = 40
+        before = second.snapshot()
+        for bad in (
+            old,
+            replace(before, start_tick=True),
+            replace(before, cpu=replace(before.cpu, bus=Tick(29))),
+            replace(before, events=(('tx', 29, 0xdce1), ('complete', 31, 0xdcd9))),
+            replace(before, events=(('tx', 30, 0xdce1), ('complete', 32, 0xdcd9))),
+        ):
+            with self.assertRaises(ValueError):
+                second.restore(bad)
+            self.assertEqual(second.snapshot(), before)
+            self.assertEqual(c.restores, 0)
+        second.restore(before)
+        self.assertEqual(second.snapshot(), before)
+        self.assertEqual(c.restores, 1)

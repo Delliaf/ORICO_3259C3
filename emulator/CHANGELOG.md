@@ -145,3 +145,6 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 
 ## E4A-W2-UART-HISTORY
 - Strict deterministic UART history validation, recovered exact helper and tests, 4 isolated groups PASS; native qualification pending. See docs/E4A_W2_UART_HISTORY.md.
+
+## E4A-W2-UART-EPOCH
+- Bind UART snapshots to observation start tick; six isolated groups twice PASS, native not run. See docs/E4A_W2_UART_EPOCH.md.

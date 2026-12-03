@@ -22,6 +22,7 @@ class UartState:
     completion_ticks:int|None
     pending:int|None
     events:tuple
+    start_tick:int
 
 class UartBoot:
     """Explicit UART completion observations; native original TI clear/TX.
@@ -35,13 +36,17 @@ class UartBoot:
         if completion_ticks is not None and (type(completion_ticks) is not int or not 1<=completion_ticks<=1000):
             raise ValueError('explicit positive completion ticks or None required')
         self.cpu=cpu;self.bus=bus;self.completion_ticks=completion_ticks
+        if type(bus.tick) is not int or bus.tick<0:raise ValueError('invalid UART observation epoch')
+        self.start_tick=bus.tick
         self.pending=None;self.events=[]
     def snapshot(self):
-        return UartState(self.cpu.snapshot(),self.completion_ticks,self.pending,tuple(self.events))
+        return UartState(self.cpu.snapshot(),self.completion_ticks,self.pending,tuple(self.events),self.start_tick)
     def restore(self,s):
         if not isinstance(s,UartState) or type(s.completion_ticks) is not type(self.completion_ticks) or s.completion_ticks!=self.completion_ticks:
             raise ValueError('UART snapshot identity mismatch')
-        validate_uart_history(s.events,s.completion_ticks,s.pending,s.cpu.bus.tick,s.cpu.sfr[0x18],self.cpu.startup_latches)
+        if type(s.start_tick) is not int or s.start_tick!=self.start_tick:
+            raise ValueError('UART snapshot epoch mismatch')
+        validate_uart_history(s.events,s.completion_ticks,s.pending,s.cpu.bus.tick,s.cpu.sfr[0x18],self.cpu.startup_latches,start_tick=self.start_tick)
         self.cpu.restore(s.cpu);self.pending=s.pending;self.events=list(s.events)
     def step(self):
         c,b=self.cpu,self.bus

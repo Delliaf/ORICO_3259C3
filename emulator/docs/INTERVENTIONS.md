@@ -114,3 +114,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-UART-HISTORY amendment
 - I08/I20: tighten existing explicit UART observation replay; reject malformed timing and inconsistent TI while outstanding, no new completion source, no physical UART timing or native intervention reduction claimed. Isolated mocked tests only.
+
+## E4A-W2-UART-EPOCH amendment
+- I08/I20: observation epoch identity and temporal boundary checks only; IRQ excluded, no new completion source, physical or native qualification claim.

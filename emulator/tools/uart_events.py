@@ -5,7 +5,7 @@ This is a deterministic replay contract, not a physical UART timing model.
 """
 
 
-def validate_uart_history(events, delay, pending, tick, scon, mode):
+def validate_uart_history(events, delay, pending, tick, scon, mode, *, start_tick=0):
     if mode not in ('w2-uart', 'w2-copy', 'w2-return'):
         raise ValueError('invalid UART profile')
     if delay is not None and (type(delay) is not int or not 1 <= delay <= 1000):
@@ -17,7 +17,10 @@ def validate_uart_history(events, delay, pending, tick, scon, mode):
     if pending is not None and (type(pending) is not int or pending < tick):
         raise ValueError('invalid pending completion')
 
-    last = -1
+    if type(start_tick) is not int or not 0 <= start_tick <= tick:
+        raise ValueError('invalid UART observation epoch')
+
+    last = start_tick
     outstanding = None
     for event in events:
         if type(event) is not tuple or len(event) != 3:
