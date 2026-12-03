@@ -3,13 +3,13 @@
   "record_type": "resume",
   "role": "LEAD",
   "instruction_version": "1.0",
-  "branch": "docs/lead-activation-20261203",
-  "pr": null,
+  "branch": "docs/lead-backlog-20261203",
+  "pr": 39,
   "issues": [
     17
   ],
-  "verified_checkpoint": "92a799aa87a4d628eb3bfdb2624edc43b52bf556",
-  "observed_head": "92a799aa87a4d628eb3bfdb2624edc43b52bf556",
+  "verified_checkpoint": "e4df63983312ce40f30ffe8a4218ab607f95da0a",
+  "observed_head": "e4df63983312ce40f30ffe8a4218ab607f95da0a",
   "owned_paths": [
     "STATUS.md",
     "WORKSTREAMS.md",
@@ -21,87 +21,116 @@
   ],
   "dependencies": [
     {
-      "commit": "003d1386f322f94898df982597512a9675756547",
-      "path": "research/boot/phase22/HANDOFF.md",
-      "blob": "6eeb132653cc2cb93417536a125570740760fb4a"
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/phase22/resume.json",
+      "blob": "6f66c5e702397de5030348ba5ea4ba7eb8736b95"
     },
     {
-      "commit": "003d1386f322f94898df982597512a9675756547",
-      "path": "research/boot/diag/HANDOFF.md",
-      "blob": "573567c4ad70cf78ab84e3376c8896503a94c3f6"
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/diag/resume.json",
+      "blob": "53f97301833425b40e9c93d1d4fbbf44d6bb90fd"
     },
     {
-      "commit": "502d3201f9bb08a4de5e0432493036f583b38acd",
-      "path": "tools/ghidra-jms56x/HANDOFF.md",
-      "blob": "b517c2d01b7b549a7fedf0a6543c6c1cfb427cd4"
+      "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+      "path": "tools/ghidra-jms56x/resume.json",
+      "blob": "493cacc439ec0dfea08c7269340f4ccfb85fbdac"
     },
     {
-      "commit": "991ea2f0a464f8ee50b95cd734def4ec8795521e",
-      "path": "emulator/HANDOFF.md",
-      "blob": "7d11b62ccf8ccde48843e6a667283a8c9b3db32e"
+      "commit": "4a51d5c241f683bfeff8e4289d0fa41a94910ad2",
+      "path": "emulator/resume.json",
+      "blob": "11f7c8e86d0bd227233847af50c782187c39aff8"
     },
     {
-      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
-      "path": "research/recovery/classic/HANDOFF.md",
-      "blob": "452462b1cf5d45f9a6b193a10948fd9049ec1b56"
+      "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+      "path": "research/recovery/classic/resume.json",
+      "blob": "e9d7c5b9533847eb05d8161bea21e5de865f6120"
     },
     {
-      "commit": "f62edd880cbc55e852e3224b82326a917271af55",
-      "path": "release/handoffs/2026-12-03-W08.31-registered-builder.md",
-      "blob": "bcc826b601dae448b2a8aab6ec91ac88727477c6"
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "release/handoffs/resume.json",
+      "blob": "a919162d88993168a51d8f4d55f361cd12aaeae3"
     },
     {
-      "commit": "0ef047908895b2a5fda0a411792cc0e449f81a3f",
+      "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
       "path": "docs/management/state/INFRA.json",
-      "blob": "e34041a7173ce443ca25680675756c310a1335fa"
+      "blob": "1be8a643777933c7229e9a03c92272a08c952073"
+    },
+    {
+      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
+      "path": "docs/management/state/INT.json",
+      "blob": "00c7cf6314a15204e8f96fdafe587c3dfd449fc6"
+    },
+    {
+      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+      "path": "docs/management/state/AUDIT.json",
+      "blob": "a0a8fa081c4b2b930f1e89eadcc4e39b0410aaca"
     }
   ],
   "local_inputs": [],
   "goal": "Manage development and maintain traceable task and role recovery state; no technical approval or release.",
   "understanding": "Original Reference, Classic, Hybrid, Native are distinct profiles. Data integrity precedes performance; Classic does not require full Native. INT owns evidence integration, AUDIT independent reviews, INFRA resources, ARCH strategy, OWNER hardware/release/cost.",
-  "current_state": "T0 accepted and LEAD handoff recorded in #17 comment 7377505943. Three ready tasks reserved; no automatic chat execution. Existing technical work continues.",
+  "current_state": "PR35/36 merged, INT and AUDIT backlog delivery accepted; four formal scoped blockers remain; TASK-17-004/005 ready. Technical research leases unchanged; no global wait.",
   "active_tasks": [
-    "TASK-17-001",
-    "TASK-17-002",
-    "TASK-17-003"
+    "TASK-17-004",
+    "TASK-17-005"
   ],
   "completed": [
     "Live PR and handoff reconciliation",
     "Governance merge and explicit handoff acceptance",
-    "Scoped task reservations and updated brief"
+    "Scoped task reservations and updated brief",
+    "PR36 reviewed by INT/INFRA and merged",
+    "INT intake and AUDIT follow-up accepted at scoped evidence level",
+    "Operational indexes refreshed; no duplicate historical work requested",
+    "Two narrow follow-up reservations in #17"
   ],
   "unfinished": [
-    "Confirm role claims on invocation",
-    "Reconcile root indexes without erasing historical pins",
-    "Complete historical inventory with INT; validate schemas and recovery drill"
+    "INT documentation-only adoption and staging terminology corrections",
+    "INFRA full 52-record validator and shared reproducible tooling route",
+    "Scoped evidence needed for four AUDIT blockers",
+    "Full semantic source classification, recovery drill and combined qualification"
   ],
   "discarded_hypotheses": [
     "Green CI or high test count alone qualifies firmware",
     "Shared lift/fixtures imply independent reproduction"
   ],
   "limitations": [
-    "No independent firmware tests run",
-    "No private inputs or hardware used",
-    "Full schema and semantic validator NOT RUN",
-    "Public repository metadata; retain private inputs outside new records"
+    "LEAD did not execute independent firmware or target tests",
+    "AUDIT subset schema review is not full Draft2020-12 validation",
+    "Recovery drill NOT RUN; independent actual machine/physical qualification NOT RUN",
+    "No private input, new workflow, hardware operation or release permission"
   ],
   "open_questions": [
-    "Independent review closure",
-    "Exact role lease acknowledgements",
-    "Source-only CI feasibility"
+    "Exact environment availability and full staging validation",
+    "New scoped evidence for AUDIT blockers",
+    "PR39 INT/INFRA operational-doc review; PR34/37/38 owner readiness"
   ],
-  "consumed_results": [],
+  "consumed_results": [
+    "RESULT-INT-TASK-17-001-02@1",
+    "RESULT-AUDIT-TASK-17-002-02@1",
+    "RESULT-INFRA-TASK-17-003-002@1"
+  ],
   "tests": [],
   "blockers": [
-    "Unclaimed INT/AUDIT/INFRA tasks; owner must invoke chats",
+    "Four formal AUDIT blockers remain open: BLK-AUD-TASK-17-002-02-01/-02/-03 and BLK-AUD-TASK-17-001-03-01",
+    "Full 52-record standards validation and environment dependency pending; no global research block",
     "No G3-G6 release qualification"
   ],
-  "next_action": "Read #17 latest comments, current main and live PR heads; reconcile claims and prioritize integrity; preserve all active work and do not release firmware.",
+  "next_action": "Read #17 latest revisions, PR39 review and live role deltas; coordinate TASK-17-004/005, keep existing research tasks progressing. Escalate only material critical issues; never override AUDIT.",
   "details": [
     {
       "commit": "92a799aa87a4d628eb3bfdb2624edc43b52bf556",
       "path": "docs/architect/CURRENT_BRIEF.md",
       "blob": "da1f3b1adb027aab11bb2dbe53dadb702ea3a6fa"
+    },
+    {
+      "commit": "e4df63983312ce40f30ffe8a4218ab607f95da0a",
+      "path": "docs/architect/CURRENT_BRIEF.md",
+      "blob": "e201a4a9513f68a92cca8fc4f43af5bd81526d1e"
+    },
+    {
+      "commit": "e4df63983312ce40f30ffe8a4218ab607f95da0a",
+      "path": "coordination/current.json",
+      "blob": "bb449239a8e8ee01078a189bde55240e17d5a131"
     }
   ]
 }
