@@ -99,3 +99,7 @@ See USB_BENCH_20261203.md. One expendable disk, 13/13 SCSI GOOD; 152D:0561 rev00
 ## Owner USB bench E0/DF and proposed monitor
 
 See USB_BENCH_E0_DF_MONITOR.md. Hardware 0.1.5 E0=0565 and 0.1.6 fixed DF XDATA34AC..34AF=152D0561 match C3/USB, 15/15 GOOD. No firmware hash or arbitrary read proof. 0.1.8 owner-local archive adds bounded ten-field W2 RAM monitor, 46 extra requests, 45 synthetic groups twice; new ranges physical NOT RUN. No MMIO/SFR/Flash/sector/write access. Host observer effect and non-atomic captures explicit. Request W01/W07/W05/W08 diagnostic field priorities through issues.
+
+## Owner USB bench 0.1.8 and proposed RAM capture
+
+See USB_BENCH_RAM_MONITOR.md. 61/61 SCSI GOOD, all ten monitor rounds. 4C00..07 zero, 3FA9..AC=01000000, 3F10..13 zero, 4C6D..71=0100001770, 34F4..F7=000D0001, 3459=0. Error slots/cursor/queue summary zero and saved context mask1 across ten active samples. Not passive or atomic. Proposed 0.1.9 7152-byte two-pass bounded startup-clear candidate capture excluding response staging; 51 mock tests twice, hardware pending. Raw private payload local only. No arbitrary read qualification, firmware or release.
