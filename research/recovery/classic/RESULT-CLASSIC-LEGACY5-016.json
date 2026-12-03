@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-CLASSIC-LEGACY5-016",
+  "revision": 1,
+  "task_id": "legacy-issue-5/CLASSIC exact standalone foreground-to-timer native replay (LEAD task ID pending)",
+  "role": "CLASSIC",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W05-incident-20261201",
+  "checkpoint": "6ba387878e857dbc6fe7baa3a555a234c0e83e85",
+  "source": [
+    {
+      "path": "research/recovery/classic/test_standalone_foreground_native.c",
+      "commit": "cf955a6bbdb28b839f7df1d9b16489b3bf5c90a2",
+      "blob": "376ebe68806f18b82f2408458098ec2b9dd6bda6"
+    },
+    {
+      "path": "research/recovery/classic/qualify_standalone_foreground.py",
+      "commit": "09ac65347561bb753fabfacfd15d113aa8855bc7",
+      "blob": "0a6d05f03845526d67d0f8aae7d683f746ae27af"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-FOREGROUND-RESULT.json",
+      "commit": "aa9833661de59bacabc4afa4d51b6226b5de06ba",
+      "blob": "d2fea27879573134e429d7dda2d62dc2052364e8"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-FOREGROUND-HANDOFF.md",
+      "commit": "659dabef57fc186d760893b9d1f475742382bf9b",
+      "blob": "e9fba8abd446028b87aedd2f5a5c30fb1d85d3d1"
+    },
+    {
+      "path": "research/recovery/classic/no-auto-standby.json",
+      "commit": "9642daeea67dca785d0b2577632afda9beacbe4c",
+      "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/ROLES.md",
+      "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/roles.json",
+      "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/MEMORY.md",
+      "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-02.json",
+      "blob": "b5fd78c306c8b8fbbb53902300706fa481d9c665"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/FLUSH-GUARD-V2-HANDOFF.md",
+      "blob": "5419b5bd30e71a74a63846af05e10502d652ac21"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/decisions/ADR-0003.md",
+      "blob": "053033738a708133ee2726dfbc43a3a1c97a947e"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "path": "WORKSTREAMS.md",
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "blob": "87a39a91ec1b94c2727b8e35d051427306e352ab"
+    },
+    {
+      "path": "hardware/BOARD-20261203.md",
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "blob": "4dcf6cd7cd4fab251d975701991b0a0544618225"
+    },
+    {
+      "path": "research/boot/diag/REPORT_DIAG7P.md",
+      "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
+      "blob": "52a35bf73846473644faa80a148e091869845709"
+    },
+    {
+      "path": "research/boot/phase22/resume.json",
+      "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+      "blob": "872db2cc2d83bfe1a824af847b86e7a9e87f7fc0"
+    },
+    {
+      "path": "docs/decisions/ADR-0004.md",
+      "commit": "1411a89ed153d358072c39c924c39515efe7da15",
+      "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
+    },
+    {
+      "path": "docs/audit/reviews/TASK-17-008-STANDALONE-DELTA.md",
+      "commit": "3d080ccf3ec4a5d41fa98ad2a4bf706b37c2d67d",
+      "blob": "b0b5d7447605a93876c90361e35cbc99ab9b11bc"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.38B-standby-review.md",
+      "commit": "c6cf39af97c58457f6154df8fcb5028df4ee8229",
+      "blob": "b25eb9d09742100d7b605ac64f28b7d7cdd18466"
+    },
+    {
+      "path": "tools/ghidra-jms56x/resume.json",
+      "commit": "69c49b165c27cd6efb736fe0b6630ffdc9807caf",
+      "blob": "1d0716b9c5f98ce31cac6d2bb31290e46fdac576"
+    },
+    {
+      "path": "emulator/core/cpu.c",
+      "commit": "917e974a935a9f75fccd585964f6d9bc52c4983c",
+      "blob": "a25aa914142c4da71fb78d648089355cdfa74a55"
+    },
+    {
+      "path": "emulator/core/cpu.h",
+      "commit": "917e974a935a9f75fccd585964f6d9bc52c4983c",
+      "blob": "87929a58e9bbd87c2827284aa2f7998097512e91"
+    },
+    {
+      "path": "emulator/core/w1_cpu.h",
+      "commit": "917e974a935a9f75fccd585964f6d9bc52c4983c",
+      "blob": "6531553378c6b952ba20e4a86b016140fcd49eb8"
+    },
+    {
+      "path": "patches/builder.py",
+      "commit": "7805e305a3bab3e14348d3484688572f5a25137f",
+      "blob": "59f5ece201417b64e4ed181304eb1e9fff249def"
+    },
+    {
+      "path": "patches/builder_v2.py",
+      "commit": "7805e305a3bab3e14348d3484688572f5a25137f",
+      "blob": "abb340ea567dbd5ed0c45f7fca2dd67ed900d729"
+    },
+    {
+      "path": "patches/window1_codec.py",
+      "commit": "7805e305a3bab3e14348d3484688572f5a25137f",
+      "blob": "b5acec43035105cb99af4f02c80df14c85ee09f3"
+    },
+    {
+      "path": "emulator/resume.json",
+      "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+      "blob": "5be3ebdf82b22d6c430477339fb840b96d599330"
+    },
+    {
+      "path": "research/boot/diag/resume.json",
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "blob": "fb7fdc4f242514dc9cc019ceee75c83c324791e3"
+    },
+    {
+      "path": "release/handoffs/resume.json",
+      "commit": "0eae301defc79d50f57723d628821fd868dfa166",
+      "blob": "4cbc0944887722718ff1c3ff4d957c8537c48929"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner-local original backup ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "unverified",
+      "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+    },
+    {
+      "label": "Two matching raw original SPI images",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "unverified",
+      "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+    },
+    {
+      "label": "Phase16 unified research archive",
+      "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+      "availability": "unverified",
+      "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+    },
+    {
+      "label": "Archived W2 generated C lift",
+      "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+      "availability": "unverified",
+      "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+    },
+    {
+      "label": "Archived fragment opcode VM",
+      "sha256": "814ff9bf97790a4d59a6b0d961480fb1e86f9b7c89acb8a20df93ce772f94c3e",
+      "availability": "unverified",
+      "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "CLASSIC-STANDALONE-FOREGROUND-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/test_standalone_foreground_native.c",
+          "commit": "cf955a6bbdb28b839f7df1d9b16489b3bf5c90a2",
+          "blob": "376ebe68806f18b82f2408458098ec2b9dd6bda6"
+        },
+        {
+          "path": "research/recovery/classic/qualify_standalone_foreground.py",
+          "commit": "09ac65347561bb753fabfacfd15d113aa8855bc7",
+          "blob": "0a6d05f03845526d67d0f8aae7d683f746ae27af"
+        },
+        {
+          "path": "research/recovery/classic/STANDALONE-FOREGROUND-RESULT.json",
+          "commit": "aa9833661de59bacabc4afa4d51b6226b5de06ba",
+          "blob": "d2fea27879573134e429d7dda2d62dc2052364e8"
+        },
+        {
+          "path": "research/recovery/classic/STANDALONE-FOREGROUND-HANDOFF.md",
+          "commit": "659dabef57fc186d760893b9d1f475742382bf9b",
+          "blob": "e9fba8abd446028b87aedd2f5a5c30fb1d85d3d1"
+        },
+        {
+          "path": "research/recovery/classic/no-auto-standby.json",
+          "commit": "9642daeea67dca785d0b2577632afda9beacbe4c",
+          "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "unverified",
+          "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+        },
+        {
+          "label": "Two matching raw original SPI images",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "unverified",
+          "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+        },
+        {
+          "label": "Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "unverified",
+          "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+        },
+        {
+          "label": "Archived W2 generated C lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "unverified",
+          "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+        },
+        {
+          "label": "Archived fragment opcode VM",
+          "sha256": "814ff9bf97790a4d59a6b0d961480fb1e86f9b7c89acb8a20df93ce772f94c3e",
+          "availability": "unverified",
+          "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+        }
+      ],
+      "command": "python3 qualify_standalone_foreground.py --root <owner-authorized private CLASSIC source+ZIP directory>; exact pinned builder packs temporary candidate, strict GCC native C, original/candidate whole callback->gate->common tail return twice; negative original-as-candidate control.",
+      "tool_versions": {
+        "Python": "3.12.3",
+        "GCC": "13.3.0",
+        "core": "historical ABI11 native CPU pinned exact Git blobs"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Stock-only selected counter/latch update during active early timer path; candidate bypass, preserved dispatcher/optional secondary callback and full tail return.",
+      "actual": "1024 pairs per run ×2 identical reports; 512 secondary callback cases and 64 active stock-only counter/latch changes per pass; 28032 stock vs22016 candidate steps per pass. Missing bypass negative control rejected. Original ZIP/raw/hash validated; only ephemeral modified image.",
+      "result_sha256": null,
+      "limitations": [
+        "Manually seeded original W2 callback pointer(s), selected bus/timer and zero tail conditions; not autonomous scheduler ingress or actual device timing.",
+        "Entry at original W2 6A76 via native callback JMP/RET, selected timer early gate and 6B37..6B43 to synthetic caller EFF0; hardware/IRQ, full boot, standby expiration and ATA completion not represented.",
+        "Same historical native emulator family as prior CLASSIC fixture; two identical runs and first bounded prefix are not independent engines or additive sample counts.",
+        "Physical SPI readability is OWNER capability assumption for offline work; independent recovery/restore not observed. EQ3, W08 modified export and all four formal AUDIT blockers unchanged."
+      ],
+      "oracle": "Same-author exact selected original code control-flow invariants; original/candidate differential and no-bypass negative.",
+      "engine": "Pinned original W2 machine CPU in temporary CLASSIC owner-private lab.",
+      "negative_controls": [
+        "Unmodified original used as candidate fails active timer bypass assertion."
+      ]
+    }
+  ],
+  "limitations": [
+    "Manually seeded original W2 callback pointer(s), selected bus/timer and zero tail conditions; not autonomous scheduler ingress or actual device timing.",
+    "Entry at original W2 6A76 via native callback JMP/RET, selected timer early gate and 6B37..6B43 to synthetic caller EFF0; hardware/IRQ, full boot, standby expiration and ATA completion not represented.",
+    "Same historical native emulator family as prior CLASSIC fixture; two identical runs and first bounded prefix are not independent engines or additive sample counts.",
+    "Physical SPI readability is OWNER capability assumption for offline work; independent recovery/restore not observed. EQ3, W08 modified export and all four formal AUDIT blockers unchanged."
+  ],
+  "negative_results": [
+    "Natural W2 foreground admission, hardware timer/IRQ and autonomous disconnect not proven.",
+    "Physical recovery not witnessed; ability to read/write SPI accepted only as owner-provided development assumption.",
+    "No modified firmware export or physical EQ3 admission; all existing formal audit holds retained."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "EMU",
+    "DIAG",
+    "W08"
+  ],
+  "handoff": {
+    "path": "research/recovery/classic/HANDOFF.md",
+    "commit": "6ba387878e857dbc6fe7baa3a555a234c0e83e85",
+    "blob": "b41e2938ea1f72c308b9a95d494977efc1df3cff"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
