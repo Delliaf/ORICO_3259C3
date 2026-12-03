@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-GHIDRA-legacy20-014",
+  "revision": 1,
+  "task_id": "legacy-issue-20",
+  "role": "GHIDRA",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W07-ghidra-jms56x",
+  "checkpoint": "0b59a6185a96429a19949ae179509635044ff1d0",
+  "source": [
+    {
+      "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+      "path": "tools/ghidra-jms56x/native_w2_callback_setters.c",
+      "blob": "132fc4d23c7d0a2f03158791f17c7903da55206d"
+    },
+    {
+      "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+      "path": "tools/ghidra-jms56x/W2CallbackSetterReplay.java",
+      "blob": "125970ef39343c60c77a663afa00456a66dfcc5d"
+    },
+    {
+      "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+      "path": "tools/ghidra-jms56x/generated_w2_callback_setters.c",
+      "blob": "0d5441b85c0c8fd0ce07aca79496088657ff6677"
+    },
+    {
+      "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+      "path": "tools/ghidra-jms56x/compare_w2_callback_setters.py",
+      "blob": "c8f1205c62bf00f8a067f216d537519e9fbe6044"
+    },
+    {
+      "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+      "path": "tools/ghidra-jms56x/test_w2_callback_semantics.sh",
+      "blob": "c4f0cc98c96c737858cec62b5d972cec3c967912"
+    },
+    {
+      "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+      "path": "tools/ghidra-jms56x/w2-callback-semantics-results.json",
+      "blob": "ea224da5b5dfdf6f633a06f781d2324fa119d857"
+    },
+    {
+      "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+      "path": "tools/ghidra-jms56x/W2_CALLBACK_SEMANTICS_QUALIFIED.md",
+      "blob": "f6311c2fbe599e4519031e9919fef6c270ff4302"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/core/cpu.c",
+      "blob": "9d415598e8aec1af21f6a8b890dcf1ed4c6e3820"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/core/cpu.h",
+      "blob": "b6ef4ddde296a36a0ecaf445ec343754b61c198b"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/core/w1_cpu.h",
+      "blob": "6531553378c6b952ba20e4a86b016140fcd49eb8"
+    },
+    {
+      "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+      "path": "tools/ghidra-jms56x/W2_LITERAL_CALLBACK_EXPANSION.md",
+      "blob": "d5db09ea43e6945bd02ac99db80698323924486d"
+    },
+    {
+      "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+      "path": "tools/ghidra-jms56x/w2-literal-results.json",
+      "blob": "41181c91e50988205f1fe118b32a9b893b5291c0"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "GHIDRA-W2-CALLBACK-SETTER-SEVEN-SOURCE-EFFECTS",
+      "source": [
+        {
+          "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+          "path": "tools/ghidra-jms56x/native_w2_callback_setters.c",
+          "blob": "132fc4d23c7d0a2f03158791f17c7903da55206d"
+        },
+        {
+          "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+          "path": "tools/ghidra-jms56x/W2CallbackSetterReplay.java",
+          "blob": "125970ef39343c60c77a663afa00456a66dfcc5d"
+        },
+        {
+          "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+          "path": "tools/ghidra-jms56x/generated_w2_callback_setters.c",
+          "blob": "0d5441b85c0c8fd0ce07aca79496088657ff6677"
+        },
+        {
+          "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+          "path": "tools/ghidra-jms56x/compare_w2_callback_setters.py",
+          "blob": "c8f1205c62bf00f8a067f216d537519e9fbe6044"
+        },
+        {
+          "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+          "path": "tools/ghidra-jms56x/test_w2_callback_semantics.sh",
+          "blob": "c4f0cc98c96c737858cec62b5d972cec3c967912"
+        },
+        {
+          "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+          "path": "tools/ghidra-jms56x/w2-callback-semantics-results.json",
+          "blob": "ea224da5b5dfdf6f633a06f781d2324fa119d857"
+        },
+        {
+          "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+          "path": "tools/ghidra-jms56x/W2_CALLBACK_SEMANTICS_QUALIFIED.md",
+          "blob": "f6311c2fbe599e4519031e9919fef6c270ff4302"
+        }
+      ],
+      "inputs": [],
+      "command": "Assigned orico-run --heavy ghidra sh test_w2_callback_semantics.sh GHIDRA_ROOT ORIGINAL_W2_CODE PINNED_EMULATOR_CORE PRIVATE_GHIDRA_C_DIR FRESH_PRIVATE_OUTPUT; full positive/negative, exact CODE/native/C source pins, original native/Ghidra architectural trace cmp and generated-C all-IRAM comparison.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3",
+        "gcc": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Seven previously extracted Ghidra C callback setter bodies match original W2 instruction semantics in explicit IRAM fixture; native and Ghidra exact architectural outcomes, generated C exact full IRAM outcomes, three mutations rejected.",
+      "actual": "Seven selected C bodies, 896 cases and3136 original native/Ghidra steps each. Exact full256-byte IRAM, ACC/B/PSW/SP/both DPTRs/DPS, trace SHA256 f76cbdb99420044cb4baa8aa2e4806edd4effb472984202c13fc1738d3023add. Compiled original Ghidra C all IRAM bytes match every case, generated trace SHA256 114b66399d416ced9ec41eb65423f3e9b17f801ebd5d6d79186ce4fb50eccea1. Repeat native identical; native/Ghidra/generated-C wrong-oracle controls each rejected. No structural coverage increment.",
+      "result_sha256": "22f88a916d692e4626c57d47cabbb057a3ee6f005189188465a0b8cef565bfaa",
+      "limitations": [
+        "Only seven explicit short software callback setter bodies, not all decompiled functions. Ghidra emitted C compiled with manually bound IRAM globals; no firmware-target compile, host peripherals or physical device/IRQ/timing/ownership proof."
+      ],
+      "oracle": "Independent byte-effects oracle and full original machine-code native/Ghidra architectural traces; exact emitted C IRAM compare; strict source/code/digest pins and negative controls.",
+      "engine": "Original W2 native CPU + Ghidra12.2 P-code + exact emitted Ghidra C in GCC13.3.0",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Bounded seven-body emitted C software IRAM effect qualification only, no whole firmware semantic, target ABI, actual IRQ, hardware power/parking or release qualification."
+  ],
+  "negative_results": [
+    "Three wrong-state oracles rejected as expected; no counterexample under bounded fixtures. Actual callback producer/dispatch reachability and all formal AUDIT blockers remain open."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "W01",
+    "EMU",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+    "path": "tools/ghidra-jms56x/W2_CALLBACK_SEMANTICS_QUALIFIED.md",
+    "blob": "f6311c2fbe599e4519031e9919fef6c270ff4302"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

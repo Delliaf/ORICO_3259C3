@@ -9,8 +9,8 @@
     20,
     17
   ],
-  "verified_checkpoint": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
-  "observed_head": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
+  "verified_checkpoint": "0b59a6185a96429a19949ae179509635044ff1d0",
+  "observed_head": "0b59a6185a96429a19949ae179509635044ff1d0",
   "owned_paths": [
     "tools/ghidra-jms56x/"
   ],
@@ -82,7 +82,7 @@
   ],
   "goal": "Deterministic exact W1/W2 import and context-sensitive Ghidra decompilation/ABI/CODE-data provenance, opaque unknowns and independent cross-tool validation.",
   "understanding": "JMS561U owner-reported physical identity; logical W1b0/b1 and identical W2 views are not proven physical map. Separate archival machine lift, Ghidra P-code, native CPU and hardware evidence. ADR-0003 accepted; LEAD owns operations, INFRA CI/ATL, INT canonical knowledge, AUDIT independent reviews.",
-  "current_state": "Original read-only W2 callback source-pair literal expansion complete: 374 historically primary+14 separately orphan-involved writer sites,182 distinct literal roots; 108/108 actual original Ghidra C outputs (300038 bytes),2929 new ordinary unique and229 new partial review instructions. All raw original P-code/CFG byte-identical and CODE unchanged. Combined same-session original C:195 new outputs/475297 bytes. Project now1449 ordinary C regions,39284 ordinary unique,44481 ordinary+conditional unique,45256 including partial of54544 classified starts (82.97% structural only). No semantic ABI/hardware/release closure.",
+  "current_state": "Actual original W2 machine-code/Ghidra P-code/native-independent source-effect qualification: seven short callback pointer/bit setter C bodies,896 exact full CPU/256-byte IRAM original native vs Ghidra cases,3136 original instructions per engine; exact saved emitted Ghidra C compiled GCC13.3.0 matches all256 IRAM bytes for every case; native repeated exactly; three wrong-oracle controls rejected. Results and fully reproducible owner-private toolchain wrapper pinned. Structural coverage UNCHANGED:1449 C candidate regions,39284 ordinary unique,44481 ordinary+conditional,45256 including partial /54544 classified starts (82.97%). Real ABI/producer/physical paths not qualified.",
   "active_tasks": [
     "Legacy issue #20 / PR21, existing GHIDRA scope; no new LEAD task ID assigned."
   ],
@@ -104,13 +104,14 @@
     "SCHEDULER_REGION_EXPANSION: actual original Ghidra34/34 new C outputs,116144 bytes; 1315 memberships/1273 unique/1268 additional. Startup9,discovery16,IDENTIFY8,next admission1. Two unclassified starts deferred. No firmware or hardware changes.",
     "CALLBACK_RECOVERY_EXPANSION: actual original W1b0 Ghidra11/11 C and W2 5/5 C,23701 bytes; 3-view bounded IRQ/computed private review. Global34517 classified starts structurally covered.",
     "W1_LITERAL_CALLBACK_EXPANSION: exact 81 W1b0+31 W1b1 original immediate high/low writer sites,58+20 same-view classified literal target roots; 52/52 W1b0 and19/19 W1b1 actual original Ghidra C outputs,151558 bytes; +4848 unique ordinary, +2687 conditional review, +46 partial review. Total42098 structural distinct.",
-    "W2_LITERAL_CALLBACK_EXPANSION: exact verified historical primary374 and separate orphan14 adjacent high/low sites, nine actual 5AE6 caller prefixes and six source pairs; 182 unique literal candidates, 68 previously covered. Original Ghidra108/108 C exports,300038 bytes,2929 additional distinct ordinary instructions. Six partial reviews add229 distinct; source regenerated exactly twice."
+    "W2_LITERAL_CALLBACK_EXPANSION: exact verified historical primary374 and separate orphan14 adjacent high/low sites, nine actual 5AE6 caller prefixes and six source pairs; 182 unique literal candidates, 68 previously covered. Original Ghidra108/108 C exports,300038 bytes,2929 additional distinct ordinary instructions. Six partial reviews add229 distinct; source regenerated exactly twice.",
+    "W2_CALLBACK_SEMANTICS_QUALIFIED: seven actual original W2 callback setter bodies DEEC/DEF3/DD7C/DDA4/DE40/DE49/D6B9; 896 tests across four PSW banks, two DPS, eight bit-mask and two seed configurations; original native/Ghidra 3136 steps identical in ACC/B/PSW/SP/DPTR0/DPTR1/DPS/full256 IRAM, exact trace hash f76cbdb9; original emitted C host-compiled without rewriting C bodies, all256 IRAM byte equality; three deliberately wrong-oracle controls rejected. No target build/physical equivalence."
   ],
   "unfinished": [
-    "9288 classified instruction starts remain outside structural coverage; any further expansion requires evidence for nonliteral/dynamic writers, unresolved computed targets, ROM/runtime ownership rather than guessing entries.",
-    "High structural C percentage is NOT tested semantic equivalence, correct ABI/stack/PSW, read/write lifecycle or physical reachability. Candidate immediate pointer targets may not be executed.",
-    "Original W1/W2 native/peripheral ownership, ISR event routing, actual callback admission, CODE-as-data provenance, ROM, host transport, media persistence and safety proof remain open.",
-    "Formal AUDIT physical/target/release blockers unchanged; no firmware image, flash or production testing."
+    "Extend actual C semantic qualification beyond seven simple W2 callback setters, toward original native/Ghidra/GCC bus-aware callback installation, scheduler admission, status/queue/transport and timer/power paths.",
+    "Potential W1/W2 literal callback entries do not prove producer reachability, actual IRQ delivery or safe concurrency; unknown indirect writers, computed targets and stack aliasing still require bounded original evidence.",
+    "High structural coverage is NOT source semantic correctness, final ABI or target-link qualification; generated source has general unsupported hardware/register dependencies and physical behavior unverified.",
+    "No physical disk/rail/parking/data-integrity or firmware release qualification; formal AUDIT blockers unchanged."
   ],
   "discarded_hypotheses": [
     "Do not infer Bank1 exclusively IRQ-owned: orphan C96A formatter.",
@@ -719,14 +720,108 @@
       "oracle": "Historical pinned original classified CODE/P-code/CFG, previously published six-pair callback site catalog and exact Ghidra original C inventory.",
       "engine": "Python and actual original Ghidra12.2",
       "negative_controls": []
+    },
+    {
+      "id": "GHIDRA-W2-CALLBACK-SETTER-SEVEN-SOURCE-EFFECTS",
+      "source": [
+        {
+          "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+          "path": "tools/ghidra-jms56x/native_w2_callback_setters.c",
+          "blob": "132fc4d23c7d0a2f03158791f17c7903da55206d"
+        },
+        {
+          "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+          "path": "tools/ghidra-jms56x/W2CallbackSetterReplay.java",
+          "blob": "125970ef39343c60c77a663afa00456a66dfcc5d"
+        },
+        {
+          "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+          "path": "tools/ghidra-jms56x/generated_w2_callback_setters.c",
+          "blob": "0d5441b85c0c8fd0ce07aca79496088657ff6677"
+        },
+        {
+          "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+          "path": "tools/ghidra-jms56x/compare_w2_callback_setters.py",
+          "blob": "c8f1205c62bf00f8a067f216d537519e9fbe6044"
+        },
+        {
+          "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+          "path": "tools/ghidra-jms56x/test_w2_callback_semantics.sh",
+          "blob": "c4f0cc98c96c737858cec62b5d972cec3c967912"
+        },
+        {
+          "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+          "path": "tools/ghidra-jms56x/w2-callback-semantics-results.json",
+          "blob": "ea224da5b5dfdf6f633a06f781d2324fa119d857"
+        },
+        {
+          "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+          "path": "tools/ghidra-jms56x/W2_CALLBACK_SEMANTICS_QUALIFIED.md",
+          "blob": "f6311c2fbe599e4519031e9919fef6c270ff4302"
+        }
+      ],
+      "inputs": [],
+      "command": "Assigned orico-run --heavy ghidra sh test_w2_callback_semantics.sh GHIDRA_ROOT ORIGINAL_W2_CODE PINNED_EMULATOR_CORE PRIVATE_GHIDRA_C_DIR FRESH_PRIVATE_OUTPUT; full positive/negative, exact CODE/native/C source pins, original native/Ghidra architectural trace cmp and generated-C all-IRAM comparison.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3",
+        "gcc": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Seven previously extracted Ghidra C callback setter bodies match original W2 instruction semantics in explicit IRAM fixture; native and Ghidra exact architectural outcomes, generated C exact full IRAM outcomes, three mutations rejected.",
+      "actual": "Seven selected C bodies, 896 cases and3136 original native/Ghidra steps each. Exact full256-byte IRAM, ACC/B/PSW/SP/both DPTRs/DPS, trace SHA256 f76cbdb99420044cb4baa8aa2e4806edd4effb472984202c13fc1738d3023add. Compiled original Ghidra C all IRAM bytes match every case, generated trace SHA256 114b66399d416ced9ec41eb65423f3e9b17f801ebd5d6d79186ce4fb50eccea1. Repeat native identical; native/Ghidra/generated-C wrong-oracle controls each rejected. No structural coverage increment.",
+      "result_sha256": "22f88a916d692e4626c57d47cabbb057a3ee6f005189188465a0b8cef565bfaa",
+      "limitations": [
+        "Only seven explicit short software callback setter bodies, not all decompiled functions. Ghidra emitted C compiled with manually bound IRAM globals; no firmware-target compile, host peripherals or physical device/IRQ/timing/ownership proof."
+      ],
+      "oracle": "Independent byte-effects oracle and full original machine-code native/Ghidra architectural traces; exact emitted C IRAM compare; strict source/code/digest pins and negative controls.",
+      "engine": "Original W2 native CPU + Ghidra12.2 P-code + exact emitted Ghidra C in GCC13.3.0",
+      "negative_controls": []
     }
   ],
   "blockers": [
     "Technical special-flow/unknown ABI and physical/ROM constraints remain; no environment blocker. Strict SFR native excluded two W1 sites; not passed.",
     "Formal AUDIT blockers unchanged."
   ],
-  "next_action": "Prioritize independently qualified semantic reconstruction of the new structurally exported W1/W2 callback families and remaining computed/IRQ paths. Require original-native/ABI and caller provenance before promoting any source-to-firmware equivalence; continue evidence-based remaining region coverage without invented target roots or optional polish.",
+  "next_action": "Prioritize further originally evidenced callback producer -> setter -> dispatch and data status/timer pathways, adding strict original native/Ghidra/GCC semantic and ABI fixtures only where original bytes and observed effects support them. Preserve unknown hardware effects, no speculative firmware or physical claims.",
   "details": [
+    {
+      "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+      "path": "tools/ghidra-jms56x/native_w2_callback_setters.c",
+      "blob": "132fc4d23c7d0a2f03158791f17c7903da55206d"
+    },
+    {
+      "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+      "path": "tools/ghidra-jms56x/W2CallbackSetterReplay.java",
+      "blob": "125970ef39343c60c77a663afa00456a66dfcc5d"
+    },
+    {
+      "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+      "path": "tools/ghidra-jms56x/generated_w2_callback_setters.c",
+      "blob": "0d5441b85c0c8fd0ce07aca79496088657ff6677"
+    },
+    {
+      "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+      "path": "tools/ghidra-jms56x/compare_w2_callback_setters.py",
+      "blob": "c8f1205c62bf00f8a067f216d537519e9fbe6044"
+    },
+    {
+      "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+      "path": "tools/ghidra-jms56x/test_w2_callback_semantics.sh",
+      "blob": "c4f0cc98c96c737858cec62b5d972cec3c967912"
+    },
+    {
+      "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+      "path": "tools/ghidra-jms56x/w2-callback-semantics-results.json",
+      "blob": "ea224da5b5dfdf6f633a06f781d2324fa119d857"
+    },
+    {
+      "commit": "0b59a6185a96429a19949ae179509635044ff1d0",
+      "path": "tools/ghidra-jms56x/W2_CALLBACK_SEMANTICS_QUALIFIED.md",
+      "blob": "f6311c2fbe599e4519031e9919fef6c270ff4302"
+    },
     {
       "commit": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
       "path": "tools/ghidra-jms56x/w2_literal_callback_expansion.py",
