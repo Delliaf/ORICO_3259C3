@@ -1,0 +1,1107 @@
+{
+  "format": "INT-delta-path-provenance-v1",
+  "task": "TASK-17-007@1",
+  "scope": "Only changed paths, not a semantic inventory. Read markers denote direct report/resume content inspected; other rows are exact Git metadata, not independently tested.",
+  "streams": [
+    {
+      "roles": [
+        "GHIDRA"
+      ],
+      "prior": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+      "head": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+      "ahead": 17,
+      "changed_paths": 53,
+      "owned_paths": 53,
+      "records": [
+        {
+          "path": "tools/ghidra-jms56x/ANNOTATION_TRANSACTION_QUALIFICATION.md",
+          "change": "added",
+          "blob": "d7b0aeab3a6b4d76b9617a8639d1f143c7fd33ca",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "tools/ghidra-jms56x/CALLER_ABI_EVIDENCE.md",
+          "change": "added",
+          "blob": "9cae72a33380ce99242bc83ff8708b8e2fac9dee",
+          "inspection": "content_read",
+          "category": "report"
+        },
+        {
+          "path": "tools/ghidra-jms56x/CARRY_REVIEW_AND_API_PROBE.md",
+          "change": "added",
+          "blob": "a989ffb8cbb625b054924ce2484671100bcff3aa",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "tools/ghidra-jms56x/CLASSIFIED_CARRY_ABI.md",
+          "change": "added",
+          "blob": "19055fc1bdf6f72940a497972ed1dc129dcbad18",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "tools/ghidra-jms56x/CLASSIFIED_DECOMPILER.md",
+          "change": "added",
+          "blob": "15a34e9d60618e90cb4c316a711665f1f48db535",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "tools/ghidra-jms56x/CLASSIFIED_SEMANTIC_FLOW.md",
+          "change": "added",
+          "blob": "f5af3ce09c5fce47c63ddda1f2fa0a02a476d4a9",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "tools/ghidra-jms56x/CONSTANT_RETURN_CONTEXT.md",
+          "change": "added",
+          "blob": "6daf9bc7498ad2ca55423621476494a6fc14853a",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "tools/ghidra-jms56x/ClassifiedCarryABI.java",
+          "change": "added",
+          "blob": "2e0b1bcf9eb7d8c02e91574e173d7a0f7233c5a0",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/ClassifiedDecompile.java",
+          "change": "added",
+          "blob": "48b3341623cadcf849e3cbcd5f1597dfd9285762",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/ClassifiedProject.java",
+          "change": "added",
+          "blob": "e56f7cc44dd10829c69b6159e7c4c1d3c572c8d0",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/ConstantCallerReplay.java",
+          "change": "added",
+          "blob": "99750c8322447a27be248dfeaedbf4ddd0be0432",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/ConstantReturnContext.java",
+          "change": "added",
+          "blob": "dfbb598e6454b26328f0c03e83f34bd0b605a933",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/HANDOFF.md",
+          "change": "modified",
+          "blob": "45c020c49f83b00e4189ded1e4d54311058ef397",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "tools/ghidra-jms56x/INTERNAL_CALL_CONTEXT.md",
+          "change": "added",
+          "blob": "06c24d2f31bf06729fcd79219abd2c3048084be9",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "tools/ghidra-jms56x/InternalCallContext.java",
+          "change": "added",
+          "blob": "eb616c98900f364ed418c1ce9f6ccb3da7d46231",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/ORIGINAL_CLASSIFIED_DECOMPILE.md",
+          "change": "added",
+          "blob": "16da9045ac25400502ab872edc788f16c82293f7",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "tools/ghidra-jms56x/PERSISTENT_CLASSIFIED_PROJECTS.md",
+          "change": "added",
+          "blob": "47301110ebcee19fa9fd1afc80f5bdbc9d8d993f",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-003.json",
+          "change": "added",
+          "blob": "7f2df5dd2cfeb3a6913b98375eff2ac57f468d48",
+          "inspection": "content_read",
+          "category": "result_envelope"
+        },
+        {
+          "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-004.json",
+          "change": "added",
+          "blob": "1f202c7ff4d241180827da85d94a9da3e49c9e41",
+          "inspection": "content_read",
+          "category": "result_envelope"
+        },
+        {
+          "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-005.json",
+          "change": "added",
+          "blob": "6fcf4d90ce956a8ba830f5b2138e2b3fae0fb560",
+          "inspection": "content_read",
+          "category": "result_envelope"
+        },
+        {
+          "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-006.json",
+          "change": "added",
+          "blob": "3f1b6a50f6af5202973dd3ab772a264732308df8",
+          "inspection": "content_read",
+          "category": "result_envelope"
+        },
+        {
+          "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-007.json",
+          "change": "added",
+          "blob": "38bd83cb956a0732fdece50e673389df7473d072",
+          "inspection": "content_read",
+          "category": "result_envelope"
+        },
+        {
+          "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-008.json",
+          "change": "added",
+          "blob": "48a2abb12625924ec3b8c0b72c44e0d0a7409084",
+          "inspection": "content_read",
+          "category": "result_envelope"
+        },
+        {
+          "path": "tools/ghidra-jms56x/SAVED_EXPORT_INTEGRITY.md",
+          "change": "added",
+          "blob": "7b0dc3cbf719f0be03651f7fc645f34470120334",
+          "inspection": "content_read",
+          "category": "report"
+        },
+        {
+          "path": "tools/ghidra-jms56x/W2AnnotationEnvironmentProbe.java",
+          "change": "added",
+          "blob": "0a43c536ada973382f7bd8349e280a6095cf0010",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/W2EvidenceAnnotate.java",
+          "change": "modified",
+          "blob": "02983ceb3a9c9f6361b7313e4ad3e6f0d87b034b",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/W2_EVIDENCE_ANNOTATION.md",
+          "change": "modified",
+          "blob": "47da58a7ee80089282b2280a6bb6d52343fbae17",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "tools/ghidra-jms56x/annotation-transaction-results.json",
+          "change": "added",
+          "blob": "cee79fed06435c323b2bea2cebf9c87e4036d6e7",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/audit_classified_c.py",
+          "change": "added",
+          "blob": "f479c8462e7c215d4a5c583dd785fa014913907c",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/c-quality-results.json",
+          "change": "added",
+          "blob": "4983f7ec30932382a24b9cccd028633047492015",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/caller-abi-evidence-results.json",
+          "change": "added",
+          "blob": "50e4b1cd1009f4c4cb27bfc05665fefdcc8a3bba",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/caller_abi_evidence.py",
+          "change": "added",
+          "blob": "fb5d622bd448eb37e6292fe300eb210bfb28a384",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/classified-carry-abi-results.json",
+          "change": "added",
+          "blob": "65fdd146a813fa715ee72671d4554c496dc482d4",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/classified-semantic-flow-results.json",
+          "change": "added",
+          "blob": "7816c12925bba721eace544c50689e9cddcc4b9c",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/classified-synthetic-results.json",
+          "change": "added",
+          "blob": "83a4c7488eb64e00a1aef80ece722d8ec01a89d3",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/classified_decompiler.py",
+          "change": "added",
+          "blob": "d5dce881b182e36d42059180a7aae4f3d8142365",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/classified_semantic_flow.py",
+          "change": "added",
+          "blob": "736ae5ed0646db830d59c936469cec344eaa7d4b",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/constant-caller-replay-results.json",
+          "change": "added",
+          "blob": "dee2aa0b2d1e5034bb2a0736a06ccc5421a645c7",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/constant-return-context-results.json",
+          "change": "added",
+          "blob": "3e0840aa2f4653f2646fd2b13fea09b54634d3aa",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/constant_caller_replay.py",
+          "change": "added",
+          "blob": "3072830f2f01a38a598327dfc537d821f9dd80d2",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/internal-call-context-results.json",
+          "change": "added",
+          "blob": "01fd1a651630a2fffa0aa898996b47b3b272201c",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/native_constant_caller.c",
+          "change": "added",
+          "blob": "2bde499f5f8192f29f3ea955dd0b1cbb121fd231",
+          "inspection": "tree_metadata_only",
+          "category": "source_candidate_or_tool_unclassified"
+        },
+        {
+          "path": "tools/ghidra-jms56x/original-decompile-results.json",
+          "change": "added",
+          "blob": "c43b860d850787af3b6835baa27d4768757ee591",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/owner-classification-source-pins.json",
+          "change": "added",
+          "blob": "04fe0a240f8b49534a0b9732c92fcb470ba2a013",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/persistent-project-results.json",
+          "change": "added",
+          "blob": "582312462f818cc1b137eabebfe2adefe779ee0f",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/prepare_owner.py",
+          "change": "added",
+          "blob": "1692aa79fcfd889dc640b0effb66dd7eb14a6ab9",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/probe_annotation_environment.py",
+          "change": "added",
+          "blob": "5ab3afa5f424267cef0effabb2a03cccb230b9ca",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/qualify_local.py",
+          "change": "modified",
+          "blob": "bb56138fd2f72164a1632620fcac0b96a858d7c9",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/resume.json",
+          "change": "modified",
+          "blob": "eb3a3ac55daa1fe3d55e3ea9b6c696ec792e74aa",
+          "inspection": "content_read",
+          "category": "resume"
+        },
+        {
+          "path": "tools/ghidra-jms56x/saved-export-integrity-results.json",
+          "change": "added",
+          "blob": "ede2d9476aec3cefc71edbfe6ca371caac499d6f",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/test_verify_saved_exports.py",
+          "change": "added",
+          "blob": "f8a6b7a0436858884e9644a129d2fbeff950bb50",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/test_w2_annotation_model.py",
+          "change": "modified",
+          "blob": "1b617595b34ae3863dadd9566b20b5ea210cc02c",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "tools/ghidra-jms56x/verify_saved_exports.py",
+          "change": "added",
+          "blob": "57c59414b932f18f11145f4ab3e7d7322b124db6",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        }
+      ]
+    },
+    {
+      "roles": [
+        "CLASSIC"
+      ],
+      "prior": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+      "head": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "ahead": 100,
+      "changed_paths": 59,
+      "owned_paths": 59,
+      "records": [
+        {
+          "path": "research/recovery/classic/ALWAYS-ON-DIAG050-SELECTED.json",
+          "change": "added",
+          "blob": "d69212401bd82349a4722cc6f642a75dbbe98d7f",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/ALWAYS-ON-OBSERVATION-REVIEW-HANDOFF.md",
+          "change": "added",
+          "blob": "ece0170d38a7e324e931c2153ddb41edc1d9becd",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "research/recovery/classic/ALWAYS-ON-OBSERVATION-REVIEW-RESULT.json",
+          "change": "added",
+          "blob": "5013f664c5bf0beb73f403b6ba7f0dadce7d638e",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/ALWAYS-ON-RECONNECT-HANDOFF.md",
+          "change": "added",
+          "blob": "4abfe77dde8ca825d782e687c20caabad988a8c8",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "research/recovery/classic/ALWAYS-ON-RELOAD-HANDOFF.md",
+          "change": "added",
+          "blob": "bb962b302b12bef41fd81e665f6dded6d35ec3ca",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "research/recovery/classic/ALWAYS-ON-SESSION-REVIEW-HANDOFF.md",
+          "change": "added",
+          "blob": "14b5d4a6bc8ca813dc14800ac23804ab217d810c",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "research/recovery/classic/ALWAYS-ON-SESSION-REVIEW-RESULT.json",
+          "change": "added",
+          "blob": "e25565bb4e9903350b084013b95ae1b93b99a17a",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/CLASSIC-READINESS.md",
+          "change": "modified",
+          "blob": "37c0c98e39cb9af8f056456de5730f3f14e0693c",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "research/recovery/classic/COMPLETION-POLICY-GENERIC-RESULT.json",
+          "change": "added",
+          "blob": "ac9a631248d6429cea8534adecc03dff3f7d00cd",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/COMPLETION-POLICY-HANDOFF.md",
+          "change": "added",
+          "blob": "0d15eb1d71f79bf90d246998d8b63159c9a8c9f7",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "research/recovery/classic/COMPLETION-POLICY-OUTCOME-RESULT.json",
+          "change": "added",
+          "blob": "382d837096bb98769c0d0a47ac5d8561b494b441",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/COMPLETION-POLICY-RESET-HANDOFF.md",
+          "change": "added",
+          "blob": "abd56cd1faca9526e72a0c1955b659804c5c5701",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "research/recovery/classic/COMPLETION-POLICY-RESET-RESULT.json",
+          "change": "added",
+          "blob": "a7ab102486d4c859f1e46a6cc12d8cd4b1303518",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/COMPLETION-POLICY-RESOURCE-COMPARISON.json",
+          "change": "added",
+          "blob": "bbf0051c263d1afce48c90c4cdcd8cdb83a68656",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/COMPLETION-POLICY-RESOURCE-OUTCOME-HANDOFF.md",
+          "change": "added",
+          "blob": "488f3e7da6e03af318943c29190ef20375a9e58e",
+          "inspection": "content_read",
+          "category": "report"
+        },
+        {
+          "path": "research/recovery/classic/COMPLETION-POLICY-RESULT.json",
+          "change": "added",
+          "blob": "ee3ce9412431f863a1c23db41335c13645a549f6",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/COMPLETION-POLICY-SETTLEMENT-HANDOFF.md",
+          "change": "added",
+          "blob": "bf4625c990c6eb32716ac0068daaa78eaa3472cc",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "research/recovery/classic/COMPLETION-POLICY-SETTLEMENT-RESULT.json",
+          "change": "added",
+          "blob": "357c75ee9c4b954f96bd4fbec789aca513ff8545",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/FIRST-TRIAL-SCOPE-REVIEW.md",
+          "change": "added",
+          "blob": "6bc8f6a2004bf0810402a598a4ad9fad3b3c783c",
+          "inspection": "content_read",
+          "category": "report"
+        },
+        {
+          "path": "research/recovery/classic/HANDOFF.md",
+          "change": "modified",
+          "blob": "8f1e9a695901fa1209d34d083aadf608eab7b30c",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "research/recovery/classic/POWER-COMMAND-SCOPE-PHASE16-RESULT.json",
+          "change": "added",
+          "blob": "df8199119c65bdcfc55d92df77c83a3fd3446124",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/POWER-RECONNECT-LOCAL-RESULT.json",
+          "change": "added",
+          "blob": "875e87af6dabb589e0d943426ae9609dd6d9d3b1",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/POWER-RELOAD-PHASE16-RESULT.json",
+          "change": "added",
+          "blob": "81ae52cf2d12ab57c1163e0bfd6a121844d9b2f3",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/POWER-RELOAD-RECONNECT-LOCAL-RESULT.json",
+          "change": "added",
+          "blob": "2b440aa71d5fdecc017f794cad84d03dddbdcc9a",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/POWER-ROUNDTRIP-PHASE16-HANDOFF.md",
+          "change": "added",
+          "blob": "f0ab791bf4d7856ecf46a030c429615a0cf00233",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "research/recovery/classic/POWER-ROUNDTRIP-PHASE16-RESULT.json",
+          "change": "added",
+          "blob": "776ea3e6b7c7590fdfc96b23fb70400c4a5b1ec2",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/POWER-SAVED-SHADOW-PHASE16-RESULT.json",
+          "change": "added",
+          "blob": "c87443dfb1f9ad871dfa9787bd8c2f21366ad494",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-003.json",
+          "change": "added",
+          "blob": "9da9c8f7a4536593736ccaca7373b896a4ef5ec6",
+          "inspection": "tree_metadata_only",
+          "category": "result_envelope"
+        },
+        {
+          "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-004.json",
+          "change": "added",
+          "blob": "cda4fbbfae52008021101f9d91a35b3ad50c70ee",
+          "inspection": "tree_metadata_only",
+          "category": "result_envelope"
+        },
+        {
+          "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-005.json",
+          "change": "added",
+          "blob": "6792626b8b16870431969de52497860a45e386bf",
+          "inspection": "tree_metadata_only",
+          "category": "result_envelope"
+        },
+        {
+          "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-006.json",
+          "change": "added",
+          "blob": "27506a411797ffd4b37584ba9472ffe827a0aa8a",
+          "inspection": "tree_metadata_only",
+          "category": "result_envelope"
+        },
+        {
+          "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-007.json",
+          "change": "added",
+          "blob": "94e2df77be21b2e3d40223e3f0ea3dccec42edf3",
+          "inspection": "tree_metadata_only",
+          "category": "result_envelope"
+        },
+        {
+          "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-008.json",
+          "change": "added",
+          "blob": "1d3c6d2a75737c814fe28a38706d6469889cc3f7",
+          "inspection": "tree_metadata_only",
+          "category": "result_envelope"
+        },
+        {
+          "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-009.json",
+          "change": "added",
+          "blob": "ebddaf36833e6ea28f36c4980468c8884e031d1a",
+          "inspection": "tree_metadata_only",
+          "category": "result_envelope"
+        },
+        {
+          "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-010.json",
+          "change": "added",
+          "blob": "1345c2ce71637a9be538834da327928f30a06a4c",
+          "inspection": "tree_metadata_only",
+          "category": "result_envelope"
+        },
+        {
+          "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-011.json",
+          "change": "added",
+          "blob": "4532d722100dca6cbe0288a5f2fe155e5a2e420f",
+          "inspection": "tree_metadata_only",
+          "category": "result_envelope"
+        },
+        {
+          "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-012.json",
+          "change": "added",
+          "blob": "47fa0920a45bf4c5b35ef1041e9d3ed598ebd0a7",
+          "inspection": "tree_metadata_only",
+          "category": "result_envelope"
+        },
+        {
+          "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-013.json",
+          "change": "added",
+          "blob": "d6c14606eedcb52f6c95eefc11564fe0bacc3060",
+          "inspection": "tree_metadata_only",
+          "category": "result_envelope"
+        },
+        {
+          "path": "research/recovery/classic/TEST-FILE-INTEGRITY-HANDOFF.md",
+          "change": "added",
+          "blob": "31ce66dfb12cbec0a6e321314196bd23983b47a7",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "research/recovery/classic/TEST-FILE-INTEGRITY-RESULT.json",
+          "change": "added",
+          "blob": "d0b2fe21817cad1ec03ab8b97a10c0e671cb6d75",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/TWO-TEST-FILES-CLI-RESULT.json",
+          "change": "added",
+          "blob": "ffa3f54cc13a97976694843c956310eb5d4b342e",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/TWO-TEST-FILES-HANDOFF.md",
+          "change": "added",
+          "blob": "5acd765ae0a4f0c7df633e37c27365563b216943",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "research/recovery/classic/TWO-TEST-FILES-RESULT.json",
+          "change": "added",
+          "blob": "0179722abb83ddb15b9f7c1e14e253b6c7caf4e3",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/completion_policy.c",
+          "change": "added",
+          "blob": "ad7138523c5618fd8c5f83fd1a72f2e2ff04401b",
+          "inspection": "tree_metadata_only",
+          "category": "source_candidate_or_tool_unclassified"
+        },
+        {
+          "path": "research/recovery/classic/completion_policy.h",
+          "change": "added",
+          "blob": "631ac452828520412521bff5580bde2b65bdc81c",
+          "inspection": "tree_metadata_only",
+          "category": "source_candidate_or_tool_unclassified"
+        },
+        {
+          "path": "research/recovery/classic/resume.json",
+          "change": "modified",
+          "blob": "4d6d5039e62e1d7941179fba10075ba3b7d15bd3",
+          "inspection": "content_read",
+          "category": "resume"
+        },
+        {
+          "path": "research/recovery/classic/review_always_on_observations.py",
+          "change": "added",
+          "blob": "f3cab26428cfd806219939305002dd3b6cb89965",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/review_always_on_sessions.py",
+          "change": "added",
+          "blob": "d1403440b496093d970658cc8b82a1cfbc1a0b6e",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/test_completion_policy.c",
+          "change": "added",
+          "blob": "7710cc9281dc645f52b7fc099b9c742188e9d387",
+          "inspection": "tree_metadata_only",
+          "category": "source_candidate_or_tool_unclassified"
+        },
+        {
+          "path": "research/recovery/classic/test_completion_policy_generic.c",
+          "change": "added",
+          "blob": "466e6d425ee16386fd2492d3c9b89162db23d881",
+          "inspection": "tree_metadata_only",
+          "category": "source_candidate_or_tool_unclassified"
+        },
+        {
+          "path": "research/recovery/classic/test_power_command_scope_phase16.py",
+          "change": "added",
+          "blob": "84eb22b0086edf8cd44b1e7b8162b65effdcc6b5",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/test_power_reconnect_local.py",
+          "change": "added",
+          "blob": "2000d8c8ac67ded9d5441a0d14a79a36fbdf3b2b",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/test_power_reload_phase16.py",
+          "change": "added",
+          "blob": "7b01d1daeb082736bd83bcc948f195458bd530ec",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/test_power_reload_reconnect_local.py",
+          "change": "added",
+          "blob": "8cf173a2029fab72a148b799b75d69c5f13af4bf",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/test_power_roundtrip_phase16.py",
+          "change": "added",
+          "blob": "dee920fd48669a196e3f13ba59219c9a512b3088",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/test_power_saved_shadow_phase16.py",
+          "change": "added",
+          "blob": "7c820c52f0201135217aa5f4201ecb3f896ebdd5",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/test_two_test_files_cli.py",
+          "change": "added",
+          "blob": "557346933295e94f28eccb938f964cc7a402e0e0",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/verify_test_file_integrity.py",
+          "change": "added",
+          "blob": "1f008fd1b26a39e949c073bc466f5fc7da7d5b8d",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "research/recovery/classic/verify_two_test_files.py",
+          "change": "added",
+          "blob": "3702a7526802d4390c750ed043d28036d2e84309",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        }
+      ]
+    },
+    {
+      "roles": [
+        "W08"
+      ],
+      "prior": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "head": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+      "ahead": 17,
+      "changed_paths": 40,
+      "owned_paths": 40,
+      "records": [
+        {
+          "path": "patches/REGISTERED_BUILDER.md",
+          "change": "modified",
+          "blob": "e3d5d62345c0bd4d568ab75058a2e8c0b1318cd5",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "patches/baseline_input.py",
+          "change": "added",
+          "blob": "5ad3c563a495e8dc4632753420bbcfef5d62fc9d",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "patches/batch_build.py",
+          "change": "added",
+          "blob": "f36d19eb78946ef0d1f579766db256e659a54e71",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "patches/batch_inputs.py",
+          "change": "added",
+          "blob": "ee1d12463a3434789dfd839b5ab5d78194e9224a",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "patches/batch_source_kit.py",
+          "change": "added",
+          "blob": "216a87c3a1ce73d2fd05feba7b347d519b9a5745",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "patches/cache_transport.py",
+          "change": "added",
+          "blob": "6e507ae825e1d3d00b9f6f8732d3ba1a4e1e85d8",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "patches/nas_build.py",
+          "change": "modified",
+          "blob": "3bb1e84968e04e9b83ec27c28e2aad54ba7c603e",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "patches/native/packed_code_union.py",
+          "change": "added",
+          "blob": "eb8dccdfdba09c6516dbe648a590a991cbaf2882",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "patches/native/standby_review.py",
+          "change": "added",
+          "blob": "6472044e70f525b1558bca3fda2a09ebad639c8b",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "patches/native/standby_scope_review.py",
+          "change": "added",
+          "blob": "11e2d714e0a8495c52b7d50681aad8a131befcc0",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "patches/native/ucsim_carry_banks.py",
+          "change": "added",
+          "blob": "67e672de91c50d27e4c37c6c8289c22b1005b9cd",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "patches/native/ucsim_w1_composition.py",
+          "change": "added",
+          "blob": "7ec9c86795b40980d00027c52294613baa6c8d2e",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "patches/prepare_cache.py",
+          "change": "added",
+          "blob": "dafdd2ab450506ce2963bec8ac96448da8739921",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "patches/profile_evidence.py",
+          "change": "added",
+          "blob": "8ad5533cde1c3b8ca894e0b04e0cdcce5e7cf745",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "patches/qualification_guard.py",
+          "change": "modified",
+          "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "patches/registered_build.py",
+          "change": "modified",
+          "blob": "d00fae005024e64e3cd1e85679e92bfe7a9f0698",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "patches/test_cache_transport_actual.py",
+          "change": "added",
+          "blob": "30f991823b0a6d8ce837ad8ac3ac0d36e812e575",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "patches/test_registered_batch.py",
+          "change": "added",
+          "blob": "8e076671fbae8bdc5ce6bc1ab84284ddebb12182",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "patches/test_registered_build.py",
+          "change": "modified",
+          "blob": "a1cccd33f20f37bd2f679a3d7c21a3a63990ab77",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "release/handoffs/2026-12-03-W08.33-persistent-qualification.json",
+          "change": "added",
+          "blob": "3dffb80240edb397eba99daaf90f2a3b04c36a83",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "release/handoffs/2026-12-03-W08.33-persistent-qualification.md",
+          "change": "added",
+          "blob": "939928d6e8041619ec61a6a95604f8ea32f0612d",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "release/handoffs/2026-12-03-W08.34-cache-transport.json",
+          "change": "added",
+          "blob": "4a70c1bcc70ec4472b59837bdcdea1bb6cdac6b2",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "release/handoffs/2026-12-03-W08.34-w1-and-portable-cache.md",
+          "change": "added",
+          "blob": "561bd14db86484cdd29e39a7e98aabc6367a6d94",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "release/handoffs/2026-12-03-W08.34-w1-composition.json",
+          "change": "added",
+          "blob": "5951e639d3cf304c391bb9980531b378d5442e36",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "release/handoffs/2026-12-03-W08.35-packed-code-union.json",
+          "change": "added",
+          "blob": "43d8e5d31195fc802a147aacf8811b1d04571c7a",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "release/handoffs/2026-12-03-W08.35-packed-code-union.md",
+          "change": "added",
+          "blob": "420e6ce7168ea2bae99a32c62d4cc3ef5184af25",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "release/handoffs/2026-12-03-W08.36-input-and-evidence.md",
+          "change": "added",
+          "blob": "f96dac8f70117b2846b66a4cbbfbb4c5426ff9bb",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "release/handoffs/2026-12-03-W08.37-batch-and-preflight.md",
+          "change": "added",
+          "blob": "c403f50c315c279fdd0d962cc0c63650b6f299e5",
+          "inspection": "tree_metadata_only",
+          "category": "report"
+        },
+        {
+          "path": "release/handoffs/2026-12-03-W08.37-preflight.json",
+          "change": "added",
+          "blob": "6b57fb0703348fb078b8ae3e685549c514e36195",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.38A-actual-batch.md",
+          "change": "added",
+          "blob": "61fe9db029a321866a92f2d8674885ce3c73474d",
+          "inspection": "content_read",
+          "category": "report"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.38B-standby-review.json",
+          "change": "added",
+          "blob": "cae590d8d9c4923acec01eaa9a57b9566822ca1c",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.38B-standby-review.md",
+          "change": "added",
+          "blob": "b25eb9d09742100d7b605ac64f28b7d7cdd18466",
+          "inspection": "content_read",
+          "category": "report"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.38C-joint-and-standby-server.md",
+          "change": "added",
+          "blob": "a607f48b227852923fbb381ef3b876a2be9594a3",
+          "inspection": "content_read",
+          "category": "report"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.38C-standby-server.json",
+          "change": "added",
+          "blob": "57e50ad3cca769823ebcd746b342cdc05fc3640f",
+          "inspection": "tree_metadata_only",
+          "category": "other"
+        },
+        {
+          "path": "release/handoffs/RESULT-W08-LEGACY8-001.json",
+          "change": "added",
+          "blob": "69f0f799a274d00f2caecf06bf883baafc2ac291",
+          "inspection": "content_read",
+          "category": "result_envelope"
+        },
+        {
+          "path": "release/handoffs/RESULT-W08-LEGACY8-002.json",
+          "change": "added",
+          "blob": "aee27f88eb4028f24a8fc0b5db8b3a5a8c9689eb",
+          "inspection": "content_read",
+          "category": "result_envelope"
+        },
+        {
+          "path": "release/handoffs/RESULT-W08-LEGACY8-003.json",
+          "change": "added",
+          "blob": "13ae443b174d9c1ee347a69b5f6c5feef9f2b87d",
+          "inspection": "content_read",
+          "category": "result_envelope"
+        },
+        {
+          "path": "release/handoffs/RESULT-W08-LEGACY8-004.json",
+          "change": "added",
+          "blob": "c022918d9778254e6d1e57abd618f721b5d6c072",
+          "inspection": "content_read",
+          "category": "result_envelope"
+        },
+        {
+          "path": "release/handoffs/RESULT-W08-LEGACY8-005.json",
+          "change": "added",
+          "blob": "8b0780cdb4edc24480d76e9289d4d63477df4476",
+          "inspection": "content_read",
+          "category": "result_envelope"
+        },
+        {
+          "path": "release/handoffs/resume.json",
+          "change": "modified",
+          "blob": "7f1ee4584f9acea44e867dd0ab2e031dc5538339",
+          "inspection": "content_read",
+          "category": "resume"
+        }
+      ]
+    }
+  ]
+}
