@@ -210,6 +210,8 @@ class SourceOnly(unittest.TestCase):
         with patch.object(b.guard,'run_full',return_value=subprocess.CompletedProcess([],0,json.dumps(result),'')):
             report,private=b.qualify('classic-exp05',b'fixture',Path('env'),image,{'gates':{'G2':'not-run'}})
         self.assertTrue(report['historical_suite_completed'])
+        self.assertIs(report['qualification_fresh_compile'],False)
+        self.assertEqual(report['qualification_compile_attestation'],'not-attested-by-wrapper')
         self.assertEqual(report['packed_image_full_qualification'],'blocked-open-audit')
         self.assertEqual(report['gates']['G2'],'blocked')
         self.assertFalse(report['export_gate_passed'])

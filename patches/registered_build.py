@@ -241,7 +241,7 @@ def qualify(name, raw, env, image, report):
     result = json.loads(run.stdout)
     validate_full(name, result, p.legacy.sha(image))
     # Do not echo original expected bytes from the legacy full report in this summary.
-    report.update(packed_image_full_qualification='blocked-open-audit', historical_suite_completed=True, qualification_fresh_compile='not-attested-by-wrapper',
+    report.update(packed_image_full_qualification='blocked-open-audit', historical_suite_completed=True, qualification_fresh_compile=False, qualification_compile_attestation='not-attested-by-wrapper',
                   full_qualifier_report_sha256=p.legacy.sha(run.stdout.encode('utf-8')),
                   export_gate_passed=False, dependency_snapshot_rebuilt=True, qualification_scope='historical pinned EXP05 suite only; formal F03/F05 blockers remain open')
     report['gates']['G2'] = 'blocked'
