@@ -183,3 +183,6 @@ ClassifiedDecompile.java and classified_decompiler.py: actual complete synthetic
 
 ## Classified semantic inline overlay
 22 copies,10 switches,188 switch records,210 conditional continuations,668 bytes data; 13 additional conditional graph regions,2315 new unique classified instructions vs1190 ordinary candidate bodies, combined30839. Two exact original-local outputs and 7 synthetic parser checks. Nine W2 special transfers opaque; no actual new original Ghidra C. See CLASSIFIED_SEMANTIC_FLOW.md. No original transfer, firmware or hardware change.
+
+## Actual original classified Ghidra export (owner-authorized)
+All3 logical views exact original classification and roots vs archive; actual Ghidra12.2/JDK25 1190/1190 C completed,54544 P-code starts,621846 ops, exact CFG,0 failed/diagnostics. See ORIGINAL_CLASSIFIED_DECOMPILE.md and original-decompile-results.json. Private originals/output remain in role scratch, no binary Git upload. Ordinary structural candidates only, no full C semantic equivalence, 32 refused entries and special/ROM/physical unknowns. Next private project/semantic qualification.
