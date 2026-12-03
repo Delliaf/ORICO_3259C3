@@ -155,3 +155,7 @@ REPORT_W2_INLINE.md / W2_INLINE_RESULTS.json / audit_w2_inline.py. 17 actual5A62
 ## W2 indexed tables and literal callback provenance
 
 REPORT_W2_ROUTES.md / W2_ROUTE_RESULTS.json / audit_w2_routes.py. All9 indexed tables tested9216 local routes, 388 adjacent literal producer pairs across6 IRAM origins,8 actual5AE6 LCALL prefixes3984 cases, exact retained return frame. 13200 cases twice,97752 instructions. All13 classified W2 computed JMP sites now have bounded mechanism witnesses incl prior5AAD; dynamic origins/IRQ/global reachability/physical ROM unresolved. No ATL/CI, original local only. Independent native/Ghidra pending. No new hardware commands or release; next dynamic producer ownership and physical map/read-only trace feasibility.
+
+## DIAG.7e — offline bench evidence helpers
+
+See REPORT_DIAG7E.md, bench_evidence.py, test_bench_evidence.py. Two local 5/5 synthetic unittest runs PASS; exact source/test blobs checked before branch update. Three selected report schemas, address-space-separated comparison, actual two-image SHA256/size check; known 0.2.0 invalid backup distinguished from 0.2.1 reported match. No hardware, original image rehash, Windows, CI, ATL or live whitelist. Next workbench integration and selected fixture replay; W05 transient error/ownership and W08 descriptor coherence remain open.
