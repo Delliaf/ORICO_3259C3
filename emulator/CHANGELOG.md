@@ -92,3 +92,6 @@ Request fde5830c54a14808ab59c26922b92271 completed exit0. 54 reset-origin native
 
 ## E4A-W2-D746-B93E
 - Native original post-transfer continuation 12 cases/replays,2 targeted groups PASS, next7926/5084. See docs/E4A_W2_POST_AB39.md.
+
+## E4A-W2-DIAG-021
+- Independent original fragment replay:18 SPI cases,4608 post-transfer cases,1248768 ordered writes; two identical reports. DIAG cached ID/header correspondence and exact CAE6 branches; native integration blocked by stopped ATL.

@@ -63,3 +63,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-D746-B93E amendment
 - I08/I20: exact ordered D746/B93E continuation, explicit7033 and70F5 after fresh prior transfer, retained missing-input traps. No physical register meaning claim.
+
+## E4A-W2-DIAG-021 amendment
+- I08/I20: independent bounded fragment replay with explicit cached reply, verified-image readback candidate and synthetic register/mode observations. DIAG host observations are not reset defaults, W2 image view is not W1 RAM, no physical transfer assumption. No native profile change.
