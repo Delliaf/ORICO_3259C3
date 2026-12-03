@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-EMU-LEGACY15-NATIVE-CALLER-STAGED",
+  "revision": 1,
+  "task_id": "legacy-issue-15/E4A-native-caller (LEAD task ID pending)",
+  "role": "EMU",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/emulator",
+  "checkpoint": "078b328c171d53c2499f26cc2f7fb326916b9e3d",
+  "source": [
+    {
+      "commit": "078b328c171d53c2499f26cc2f7fb326916b9e3d",
+      "path": "emulator/tools/w2_caller_native.py",
+      "blob": "a6e62915d0334b7585e97df973c3f56840454ca8"
+    },
+    {
+      "commit": "078b328c171d53c2499f26cc2f7fb326916b9e3d",
+      "path": "emulator/tests/test_w2_caller_native.py",
+      "blob": "fcf9a41224ca6a84cc29b63e0361c55c480b767c"
+    },
+    {
+      "commit": "078b328c171d53c2499f26cc2f7fb326916b9e3d",
+      "path": "emulator/docs/E4A_W2_CALLER_NATIVE.md",
+      "blob": "2720821b5f1f41968a7d7ded007469565f3239f3"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/tools/w2_caller_reference.py",
+      "blob": "67e755a366447e5ccc52de11b3c14f079a0865ca"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/tools/w2_b575_return.py",
+      "blob": "3b1cdfff2aa5801d8131b8d0a3ac04719708de03"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/tools/w2_boot_uart.py",
+      "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/runner.py",
+      "blob": "6ce12614a48dcdd834648cd7a85fb5c94f32f377"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/hardware/bus.py",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/docs/results/E4A_W2_CALLER_REFERENCE.json",
+      "blob": "d4150ec53bc2ebe8f1a6c7a61fd981961562d3e6"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/tests/test_w2_b575_return.py",
+      "blob": "4e29c8ab520910f5794865e48016f5c2056d47b3"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "EMU-native-caller-staged",
+      "source": [
+        {
+          "commit": "078b328c171d53c2499f26cc2f7fb326916b9e3d",
+          "path": "emulator/tools/w2_caller_native.py",
+          "blob": "a6e62915d0334b7585e97df973c3f56840454ca8"
+        },
+        {
+          "commit": "078b328c171d53c2499f26cc2f7fb326916b9e3d",
+          "path": "emulator/tests/test_w2_caller_native.py",
+          "blob": "fcf9a41224ca6a84cc29b63e0361c55c480b767c"
+        },
+        {
+          "commit": "078b328c171d53c2499f26cc2f7fb326916b9e3d",
+          "path": "emulator/docs/E4A_W2_CALLER_NATIVE.md",
+          "blob": "2720821b5f1f41968a7d7ded007469565f3239f3"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run emulator python3 -B -m unittest -v emulator.tests.test_w2_caller_native emulator.tests.test_w2_b575_return",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Strict ordered native synthetic accesses, exact replay, rejection controls and pinned historical differential comparator.",
+      "actual": "First 3/3 tests PASS (1.542s), final7/7 PASS (1.267s). 4124 per-view original scenario plans constructed only; 12 invalid snapshot rejections, six external-event and six differential mismatch controls. Actual synthetic CPU MOVX tested; historical report SHA256 verified. First preflight missing 7C04 write-only seed fixed before pass.",
+      "result_sha256": null,
+      "limitations": [
+        "Actual original native caller and mode6 reset-to-return NOT RUN; private EMU input permission/provision pending #7389851456. Library search did not surface original ZIP.",
+        "Isolated synthetic entry, not continuous reset-origin integration; shared Phase16 oracle, native engine independently executes synthetic test only.",
+        "No physical IRQ/USB/ATA/DMA, ownership, firmware qualification or formal blocker closure; no private transfer."
+      ],
+      "oracle": "Explicit synthetic expectations; shared original Phase16 caller contract and historical report for staged differential",
+      "engine": "CPython / ABI15 native library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+      "negative_controls": [
+        "Wrong PC, value or direction traps",
+        "Denied access does not retire CPU instruction",
+        "Malformed snapshots and external events rejected",
+        "Wrong historical report hash and six mismatched summary fields rejected"
+      ]
+    },
+    {
+      "id": "EMU-original-caller-pending",
+      "source": [
+        {
+          "commit": "078b328c171d53c2499f26cc2f7fb326916b9e3d",
+          "path": "emulator/tools/w2_caller_native.py",
+          "blob": "a6e62915d0334b7585e97df973c3f56840454ca8"
+        },
+        {
+          "commit": "078b328c171d53c2499f26cc2f7fb326916b9e3d",
+          "path": "emulator/tests/test_w2_caller_native.py",
+          "blob": "fcf9a41224ca6a84cc29b63e0361c55c480b767c"
+        },
+        {
+          "commit": "078b328c171d53c2499f26cc2f7fb326916b9e3d",
+          "path": "emulator/docs/E4A_W2_CALLER_NATIVE.md",
+          "blob": "2720821b5f1f41968a7d7ded007469565f3239f3"
+        }
+      ],
+      "inputs": [],
+      "command": "python3 -B -m emulator.tools.w2_caller_native <approved-owner-zip> --full --reference emulator/docs/results/E4A_W2_CALLER_REFERENCE.json --out <new-private-report>",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "not_run",
+      "exit_code": null,
+      "expected": "8248 actual original isolated native cases plus exact terminal replays and pinned Phase16 whole-matrix comparison, after B575 and bounded smoke",
+      "actual": "NOT RUN: EMU-specific authorized private input route not provisioned.",
+      "result_sha256": null,
+      "limitations": [
+        "Actual original native caller and mode6 reset-to-return NOT RUN; private EMU input permission/provision pending #7389851456. Library search did not surface original ZIP.",
+        "Isolated synthetic entry, not continuous reset-origin integration; shared Phase16 oracle, native engine independently executes synthetic test only.",
+        "No physical IRQ/USB/ATA/DMA, ownership, firmware qualification or formal blocker closure; no private transfer."
+      ],
+      "oracle": "Explicit synthetic expectations; shared original Phase16 caller contract and historical report for staged differential",
+      "engine": "ABI15 native CPU runner (not run on original)",
+      "negative_controls": [
+        "Missing reads and withheld UART completion, exact native terminal replay (staged)"
+      ]
+    }
+  ],
+  "limitations": [
+    "Actual original native caller and mode6 reset-to-return NOT RUN; private EMU input permission/provision pending #7389851456. Library search did not surface original ZIP.",
+    "Isolated synthetic entry, not continuous reset-origin integration; shared Phase16 oracle, native engine independently executes synthetic test only.",
+    "No physical IRQ/USB/ATA/DMA, ownership, firmware qualification or formal blocker closure; no private transfer."
+  ],
+  "negative_results": [
+    "Wrong PC, value or direction traps",
+    "Denied access does not retire CPU instruction",
+    "Malformed snapshots and external events rejected",
+    "Wrong historical report hash and six mismatched summary fields rejected"
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "CLASSIC",
+    "DIAG",
+    "INFRA"
+  ],
+  "handoff": {
+    "commit": "078b328c171d53c2499f26cc2f7fb326916b9e3d",
+    "path": "emulator/HANDOFF.md",
+    "blob": "ec5e8237ec72ac385f9ffec85a7da0ea5f7a30f9"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
