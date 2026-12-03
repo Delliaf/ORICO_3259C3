@@ -85,3 +85,7 @@ Coordinator restoration #17 comment7363106175; clean assigned worktree at 9610eb
 
 ## E4A-W2-AB39 native transfer checkpoint
 - Strict optional transfer contract source and four targeted unit groups PASS; native full matrix pending, no qualification claim. See docs/E4A_W2_AB39_NATIVE.md.
+
+
+## Native matrix qualified — 2026-12-03
+Request fde5830c54a14808ab59c26922b92271 completed exit0. 54 reset-origin native scenarios and54 exact terminal snapshot replays; both W2 banks identical. 22 fresh eight-byte transfer cases reach strict D74A/7C20 at26880..27023 instructions; 2 absent4FF8,6 missing716D,6 missing initial714C,6 absent data atAB68/3601;12 bounded permanent busy waits. Matching 7F/9D and three special C2 selectors reach AB39 and D74A. Report SHA256 b54c0245846f975a6bfb7e0178e9c5463f5b67cdc02cb9091672e9fd4872fa4e, matrix d08234f77b7e43787cab2188c1b2d014d800e4c1e11acf027df1c0ddf8c94d53, exact report blob839aa428ea265309523fd4e8e4f52d215163af3e. Four targeted groups PASS; independent second whole matrix and full new regression not run yet (shared CPU contention). Prior parent130 Python/598884 C PASS. No physical DMA inference or new C/firmware. Next D746/B93E, explicit 7033/70F5 etc.
