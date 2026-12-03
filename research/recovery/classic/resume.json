@@ -11,8 +11,8 @@
     8,
     17
   ],
-  "verified_checkpoint": "012a34bf61fdaa02255a7b0526f777b886076cb2",
-  "observed_head": "012a34bf61fdaa02255a7b0526f777b886076cb2",
+  "verified_checkpoint": "476918036630f3a0f4e533a080cc181156ffa293",
+  "observed_head": "476918036630f3a0f4e533a080cc181156ffa293",
   "owned_paths": [
     "research/recovery/classic/"
   ],
@@ -78,34 +78,34 @@
       "blob": "4dcf6cd7cd4fab251d975701991b0a0544618225"
     },
     {
-      "path": "tools/ghidra-jms56x/resume.json",
-      "commit": "6e7fb2c796eb13d427042e6a982abc4562034378",
-      "blob": "65b496ce2efb058fb1200bce43e09bb6d3ad6b9e"
-    },
-    {
-      "path": "release/handoffs/resume.json",
-      "commit": "8efdf5feae57eec82fd4cbaedd70163259e40cd7",
-      "blob": "5426853f47d1c10ab1689b5dfa69a289b4217804"
-    },
-    {
-      "path": "research/boot/phase22/resume.json",
-      "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
-      "blob": "16cc6319c264d9cbd37df734c8d2eb94eb460b70"
-    },
-    {
-      "path": "research/boot/diag/resume.json",
-      "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
-      "blob": "7fd937738fe12abe27a4a08d002e8e405b9a609b"
-    },
-    {
       "path": "research/boot/diag/REPORT_DIAG7P.md",
       "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
       "blob": "52a35bf73846473644faa80a148e091869845709"
     },
     {
+      "path": "research/boot/phase22/resume.json",
+      "commit": "7e9ef1f7ee71326e45f8838812490e10eb9936c4",
+      "blob": "78c434206137374019596b6df2e6d59e10ee51c9"
+    },
+    {
+      "path": "research/boot/diag/resume.json",
+      "commit": "7e9ef1f7ee71326e45f8838812490e10eb9936c4",
+      "blob": "f8dcfc791bf37322c8572beaea7618f3e1518125"
+    },
+    {
       "path": "emulator/resume.json",
-      "commit": "2cb917f3e5ebf025c4381315d995679f06cac422",
-      "blob": "1ea1b1c0d0ba298f5a67feff561a12e923ad1688"
+      "commit": "ba01f9b61600d0cea0a5a3139abcbb214f375a4d",
+      "blob": "048aa0267d1c35a0f0496e07720d5f24ae5cc06e"
+    },
+    {
+      "path": "tools/ghidra-jms56x/resume.json",
+      "commit": "84d5c0d0c979eda5b180cf8f3262b3acaad2a9ff",
+      "blob": "6a7fbba6e84e51a0e858665efd61afa9e099a0d8"
+    },
+    {
+      "path": "release/handoffs/resume.json",
+      "commit": "f6c50ad11434aaed4d3c19aa07167854bd828e05",
+      "blob": "e9c95870680e55a188c2942757d50b526984dbc8"
     }
   ],
   "local_inputs": [
@@ -142,7 +142,7 @@
   ],
   "goal": "Smallest safe original-based NAS Edition Classic for owner JMS561U/project0565/105.1.0.7. Data integrity first. Preserve explicit STOP/FLUSH/parking/protection; truthful errors, correct identity, independent recovery, Always On and coherent cache/UNMAP. W08 packs; AUDIT reviews; OWNER release.",
   "understanding": "Original R1/R2 and E1/E2 remain research candidates. Volatile standby projection works in bounded fixtures; original reload produces disabled-report/runtime-enabled mismatch, and linked original reconnect rearms timer. Shared flag affects explicit conditional power requests, so no blanket clear or rail-control suppression. Electrical Always On distinct from spindle standby/head unload. Actual DIAG050 read-only report now available. F03/F05 and W08 export hold remain.",
-  "current_state": "Session-scoped evidence reviewer plus actual DIAG050 selected summary; 19 targeted tests twice, identical summaries; all 12 physical evidence slots insufficient. No original execution, hardware or firmware changes.",
+  "current_state": "Source-only selected-file integrity helper, 13 checks twice. New GHIDRA original structural export, EMU virtual persistence and W08 input provenance evidence reviewed. No real HDD or original execution in CLASSIC this checkpoint.",
   "active_tasks": [
     "Legacy issue #5/PR11 CLASSIC; owner prioritizes Always On; existing F05 ownership and other Classic safety dependencies retained. No new TASK ID."
   ],
@@ -150,7 +150,8 @@
     "Historical EXP02/R1/R2 timer and parking matrices; volatile original roundtrip 75f7fdf; reload/shadow/explicit command scope6d6e192.",
     "Reconnect 1024 and linked reload/page/reconnect/idle-prefix1792; four source/results and report verified.",
     "Observation review helper, exact source/result/report readback; two server selftests and negative input controls.",
-    "New session reviewer; declared image/identity and warm/cold distinctions; actual DIAG050 baseline classified without physical inference."
+    "New session reviewer; declared image/identity and warm/cold distinctions; actual DIAG050 baseline classified without physical inference.",
+    "Read-only selected-file hash/size helper; actual temporary file negative controls, repeat exact."
   ],
   "unfinished": [
     "Actual cold boot and autonomous reset/reconnect event admission; independent original/candidate compatibility, CODE/ABI placement and W08 qualification.",
@@ -164,10 +165,9 @@
     "Synthetic counter mismatch/underflow and local GOOD staging do not establish actual physical conflict or cause of incident."
   ],
   "limitations": [
-    "Source-only evidence consistency review, no new original execution or physical measurement.",
-    "Submitted image/identity/duration/continuity assertions are not authenticated; warm/cold event types are declared rather than independently proven.",
-    "DIAG050 selected summary transcribed from pinned report; raw owner report not accessed, no physical mapping or effective policy inferred.",
-    "Same-author targeted tests, not independent review or release qualification; existing formal blockers remain."
+    "Host selected-file content comparison only; file match is not physical durability, correct bay, cache bypass or release proof.",
+    "Read may wake disk; not passive idle observation. Only stable test file and independently trusted baseline; concurrent replacement and cache semantics outside assurance.",
+    "Selftest writes only in temporary directory; no Windows test, real HDD or original execution. No hardware authorization or independent qualification."
   ],
   "open_questions": [
     "Real host tag and queue-generation producers, actual IRQ admission, counter semantics and index stability; actual response delivery and durable media behavior.",
@@ -176,49 +176,38 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "CLASSIC-ALWAYS-ON-SESSION-REVIEW-01",
+      "id": "CLASSIC-TEST-FILE-INTEGRITY-01",
       "source": [
         {
-          "path": "research/recovery/classic/review_always_on_observations.py",
-          "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
-          "blob": "f3cab26428cfd806219939305002dd3b6cb89965"
+          "path": "research/recovery/classic/verify_test_file_integrity.py",
+          "commit": "476918036630f3a0f4e533a080cc181156ffa293",
+          "blob": "1f008fd1b26a39e949c073bc466f5fc7da7d5b8d"
         },
         {
-          "path": "research/recovery/classic/review_always_on_sessions.py",
-          "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
-          "blob": "d1403440b496093d970658cc8b82a1cfbc1a0b6e"
-        },
-        {
-          "path": "research/recovery/classic/ALWAYS-ON-DIAG050-SELECTED.json",
-          "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
-          "blob": "d69212401bd82349a4722cc6f642a75dbbe98d7f"
-        },
-        {
-          "path": "research/recovery/classic/ALWAYS-ON-SESSION-REVIEW-RESULT.json",
-          "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
-          "blob": "e25565bb4e9903350b084013b95ae1b93b99a17a"
+          "path": "research/recovery/classic/TEST-FILE-INTEGRITY-RESULT.json",
+          "commit": "476918036630f3a0f4e533a080cc181156ffa293",
+          "blob": "d0b2fe21817cad1ec03ab8b97a10c0e671cb6d75"
         }
       ],
       "inputs": [],
-      "command": "python3 research/recovery/classic/review_always_on_sessions.py research/recovery/classic/ALWAYS-ON-DIAG050-SELECTED.json --selftest (twice via classic light runner; temporary directory)",
+      "command": "python3 research/recovery/classic/verify_test_file_integrity.py selftest (twice via classic light runner; exact source on stdin)",
       "tool_versions": {
         "Python": "Existing persistent lab Python 3"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Reject inconsistent or incomplete session bindings; distinguish warm/cold restart; classify baseline-only observations without physical inference.",
-      "actual": "19 targeted checks passed twice; identical parsed JSON summaries; DIAG050 baseline yields 12 insufficient slots, no assigned physical identity or effective state.",
+      "expected": "Identify matching content, corruption, truncation and unavailable file distinctly; reject malformed baseline.",
+      "actual": "13 targeted checks passed twice; identical parsed summaries; actual temporary file byte changes detected.",
       "result_sha256": null,
       "limitations": [
-        "Source-only evidence consistency review, no new original execution or physical measurement.",
-        "Submitted image/identity/duration/continuity assertions are not authenticated; warm/cold event types are declared rather than independently proven.",
-        "DIAG050 selected summary transcribed from pinned report; raw owner report not accessed, no physical mapping or effective policy inferred.",
-        "Same-author targeted tests, not independent review or release qualification; existing formal blockers remain."
+        "Host selected-file content comparison only; file match is not physical durability, correct bay, cache bypass or release proof.",
+        "Read may wake disk; not passive idle observation. Only stable test file and independently trusted baseline; concurrent replacement and cache semantics outside assurance.",
+        "Selftest writes only in temporary directory; no Windows test, real HDD or original execution. No hardware authorization or independent qualification."
       ],
-      "oracle": "Same-author targeted assertions for session and baseline consistency.",
-      "engine": "Persistent lab Python, source-only CLASSIC light runner.",
+      "oracle": "Known generated bytes and expected SHA256/size/state assertions.",
+      "engine": "Persistent lab Python; temporary filesystem fixtures.",
       "negative_controls": [
-        "Wrong/unknown image and identity; short/unknown duration; noncontinuous observation; missing cold restart; absent mapping; duplicate records; aliased identity; invalid boolean duration; baseline-only evidence."
+        "Same-size corruption, truncation, extension, missing file, directory, malformed hash, boolean size and unknown schema."
       ]
     }
   ],
@@ -230,37 +219,32 @@
     "BLK-AUD-TASK-17-001-03-01: F03 descriptor/capacity coherence; formal AUDIT closure required.",
     "W06 physical board mapping and isolated measurement not authorized/established; actual DIAG050 read-only evidence reconciled but not rail or nonvolatile proof."
   ],
-  "next_action": "Actual independent original boot/reconnect and physical rail/parking/persistence evidence remain missing. Coordinate evidence availability via LEAD/DIAG and issue #6; no new operation without authorization; retain all audit and export gates.",
+  "next_action": "Independent reviewed original boot/reconnect policy and physical rail/parking/persistence evidence remain missing; coordinate scoped results from GHIDRA/EMU and DIAG. No new physical operation or modified export. Keep audit gates.",
   "details": [
     {
-      "path": "research/recovery/classic/review_always_on_observations.py",
-      "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
-      "blob": "f3cab26428cfd806219939305002dd3b6cb89965"
+      "path": "research/recovery/classic/verify_test_file_integrity.py",
+      "commit": "476918036630f3a0f4e533a080cc181156ffa293",
+      "blob": "1f008fd1b26a39e949c073bc466f5fc7da7d5b8d"
     },
     {
-      "path": "research/recovery/classic/review_always_on_sessions.py",
-      "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
-      "blob": "d1403440b496093d970658cc8b82a1cfbc1a0b6e"
+      "path": "research/recovery/classic/TEST-FILE-INTEGRITY-RESULT.json",
+      "commit": "476918036630f3a0f4e533a080cc181156ffa293",
+      "blob": "d0b2fe21817cad1ec03ab8b97a10c0e671cb6d75"
     },
     {
-      "path": "research/recovery/classic/ALWAYS-ON-DIAG050-SELECTED.json",
-      "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
-      "blob": "d69212401bd82349a4722cc6f642a75dbbe98d7f"
+      "path": "research/recovery/classic/TEST-FILE-INTEGRITY-HANDOFF.md",
+      "commit": "476918036630f3a0f4e533a080cc181156ffa293",
+      "blob": "31ce66dfb12cbec0a6e321314196bd23983b47a7"
     },
     {
-      "path": "research/recovery/classic/ALWAYS-ON-SESSION-REVIEW-RESULT.json",
-      "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
-      "blob": "e25565bb4e9903350b084013b95ae1b93b99a17a"
+      "path": "research/recovery/classic/HANDOFF.md",
+      "commit": "476918036630f3a0f4e533a080cc181156ffa293",
+      "blob": "fa5a4614285ff70c7d1817f4aaa83dd4277a4fb3"
     },
     {
       "path": "research/recovery/classic/ALWAYS-ON-SESSION-REVIEW-HANDOFF.md",
       "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
       "blob": "14b5d4a6bc8ca813dc14800ac23804ab217d810c"
-    },
-    {
-      "path": "research/recovery/classic/HANDOFF.md",
-      "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
-      "blob": "6f5348c1fe97af46ee39b2aa07e4ee557ca6cc97"
     },
     {
       "path": "research/recovery/classic/ALWAYS-ON-OBSERVATION-REVIEW-HANDOFF.md",
