@@ -10,8 +10,8 @@
     6,
     17
   ],
-  "verified_checkpoint": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
-  "observed_head": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
+  "verified_checkpoint": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+  "observed_head": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -157,34 +157,36 @@
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
   "understanding": "Original 0565/105.1.0.7, W2 logical XDATA vs MMIO vs image view distinct. Published 021 exact Flash backup, 030 five new scoped observations. Owner-local inputs remain private. Current role DIAG; LEAD assigns tasks; INT/AUDIT independently review, INFRA owns lifecycle. W01 same branch separate paths, CAS fast-forward only.",
-  "current_state": "DIAG.7m: new offline incidents mode and optional bounded read-only Windows System log exporter. Persistent lab 5 new groups PASS,46 collected/43 pass/3 skip. Actual Windows collector, real incident report and 040 preflight still absent. No live change.",
+  "current_state": "DIAG.7n/7o: 13 standard offline response kinds, SMART JSON and cross-report checks; permanent lab 55 PASS/3 SKIP of58; >=157234 synthetic matrix cases. 050 source-only host package maximum51 fixed standard queries, 37 new forms, 80/80 tests twice; owner-local source ZIP delivered, actual Windows NOT RUN. No settings changed.",
   "active_tasks": [
     "legacy #1 DIAG, PR14; no assigned new TASK ID"
   ],
   "completed": [
     "031 source delta, offline report verifier, selected capability registry and 7j report",
     "Restored prior 021 archive and rehashed two baseline backups at 7h",
-    "Earlier offline bench/flash workbench at 7e\u20137g",
+    "Earlier offline bench/flash workbench at 7e–7g",
     "031 physical repeat and exact offline pair comparison; 040 read-only power preflight source and tests",
     "Persistent lab source-only workbench qualification; new power report import/compare and CLI verification",
-    "Windows storage timeline importer, bounded grouping, multiple-removal and signed timeout gap, selected event collector source, regression"
+    "Windows storage timeline importer, bounded grouping, multiple-removal and signed timeout gap, selected event collector source, regression",
+    "13 standard SCSI decoders, SMART JSON and crosschecks, 12 new workbench groups",
+    "050 broad standard metadata batch, 37 new forms, complete/skip/stop regression and exact source delta"
   ],
   "unfinished": [
-    "Actual 040 isolated preflight; setter/rollback review and separate owner consent before any temporary write",
-    "Actual Windows collector execution and selected incident report analysis",
+    "Receive actual050 report (includes040 initial five queries); add strict full050 report importer and review power setter/rollback, separate approval before any write",
+    "Actual Windows event collector and incident report",
     "GUI/EXE and exact private UART catalog qualification",
-    "Physical connector mapping, persistent failure/context lifetime, USB UART logs/direct CPU/ROM not established"
+    "Physical connector mapping, persistent failure/context lifetime, internal log/CPU/ROM unresolved"
   ],
   "discarded_hypotheses": [
     "020 equal Flash files were repeated first block, invalid; 021 corrected.",
-    "D000\u2013EFFF image view is not proof W1 RAM or direct CODE.",
+    "D000–EFFF image view is not proof W1 RAM or direct CODE.",
     "Manual A/B cannot be treated as physical slot; no LUN=connector assumption."
   ],
   "limitations": [
-    "Source-only persistent lab; actual Windows collector/040 and real incident import NOT RUN.",
-    "Selected host events and numeric disk/port labels do not establish physical ORICO membership, same disk across reboots, controller root cause, or causality. Log retention and exhaustive provider coverage not established.",
-    "No change to live settings, hardware/firmware, or physical safety qualification; existing F05 blockers retained.",
-    "GUI/Tk and two private UART-catalog tests skipped; no Windows portable EXE qualification. No private transfer."
+    "Source-only permanent lab and local synthetic host tests; 050 Windows and actual physical response support NOT RUN.",
+    "37 new standard fixed metadata forms require isolated owner consent; no general live whitelist, no writes, vendor, ATA passthrough or Flash/MMIO in default run.",
+    "040 prefix preserved; legacy 040 importer does not yet support full050 report. No persistence, actual standby, physical port mapping, same-device or disk health proof.",
+    "GUI/Tk and two private UART-catalog tests skipped; no Windows portable EXE qualification. No private transfer; F05 and other audit blockers retained."
   ],
   "open_questions": [
     "Which physical discovery event/selector maps to observed logical LUN? W01 J3w AEA8/first query unresolved.",
@@ -194,108 +196,176 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "DIAG7M-incidents",
+      "id": "DIAG7N-offline-matrix",
       "source": [
         {
-          "commit": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
-          "path": "research/boot/diag/storage_incidents.py",
-          "blob": "9e57086c97461eefd0556c0893c66be996a3e34b"
+          "commit": "f868fbc2f6f24b85f11188123ffa69e4ab557466",
+          "path": "research/boot/diag/standard_storage.py",
+          "blob": "b9fb643172d2018624f43f4441329b75f03d3373"
         },
         {
-          "commit": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
-          "path": "research/boot/diag/test_storage_incidents.py",
-          "blob": "fd8c92be257e29ec2b0b37793d94dcc23030071b"
+          "commit": "f868fbc2f6f24b85f11188123ffa69e4ab557466",
+          "path": "research/boot/diag/test_standard_storage.py",
+          "blob": "c00b6efedf19f96fa0bbdaf8919e6bbba5426567"
         },
         {
-          "commit": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
-          "path": "research/boot/diag/export_storage_events.ps1",
-          "blob": "4040ee68e83bedd481fb7cf0f710fc82fde7b136"
+          "commit": "f868fbc2f6f24b85f11188123ffa69e4ab557466",
+          "path": "research/boot/diag/smart_report.py",
+          "blob": "4cb6f2dab475c8f3879a0878eb55bf11834c105a"
         },
         {
-          "commit": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
+          "commit": "f868fbc2f6f24b85f11188123ffa69e4ab557466",
+          "path": "research/boot/diag/test_smart_report.py",
+          "blob": "247e2da9df51ad3d4d3064ade351722c5015d0a6"
+        },
+        {
+          "commit": "f868fbc2f6f24b85f11188123ffa69e4ab557466",
           "path": "research/boot/diag/orico_diagnostics.py",
-          "blob": "83cfaa7c6168eb84ab7a083677747739c4bf3996"
+          "blob": "cc3789911ba075deeef2d476f315b83621d987d2"
         },
         {
-          "commit": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
-          "path": "research/boot/diag/REPORT_DIAG7M.md",
-          "blob": "6091c416b300a74bfb61385d261b4bd6377c0a48"
+          "commit": "f868fbc2f6f24b85f11188123ffa69e4ab557466",
+          "path": "research/boot/diag/REPORT_DIAG7N.md",
+          "blob": "a724189e69163a46e74d86e40d9e379a85407793"
         }
       ],
       "inputs": [],
-      "command": "orico-run --heavy diag sh -c 'cd research/boot/diag && python3 -B -m unittest -v test_storage_incidents && python3 -B -m unittest discover -v -s . -p \"test_*.py\"'",
+      "command": "orico-run --heavy diag sh -c 'cd research/boot/diag && python3 -B -m unittest -v test_standard_storage && python3 -B -m unittest -v test_smart_report && python3 -B -m unittest discover -q -s . -p \"test_*.py\"'",
       "tool_versions": {
         "python": "3.12.3",
-        "platform": "Ubuntu 24.04",
-        "runner": "INFRA parallel 5fe0bd8"
+        "platform": "Ubuntu24.04"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "5 new groups and all available source-only workbench groups pass",
-      "actual": "5/5 targeted; 46 collected,43 PASS,3 SKIP; 15 single-field mutants plus missing query, invalid gap, 501 row and incomplete coverage controls",
+      "expected": "7 standard +5 SMART groups; all available offline groups pass",
+      "actual": "12/12 targeted; 58 collected/55 PASS/3 SKIP; at least157234 synthetic matrix cases plus truncation/invalid/redaction",
       "result_sha256": null,
       "limitations": [
-        "Synthetic JSON only; Windows collector, real incident, GUI and two UART catalog tests not run"
+        "Synthetic inputs only; no Windows/device/SMART reads; GUI/UART skipped"
       ],
-      "oracle": "Strict selected event contract and comparison fixtures plus existing workbench tests",
-      "engine": "CPython unittest on persistent lab",
+      "oracle": "Standard selected numeric response contracts, independent expected flags and rotation classification",
+      "engine": "CPython unittest permanent lab",
       "negative_controls": [
-        "unknown provider/event",
-        "UTC and bounds invalid",
-        "duplicate/zero record IDs",
-        "inconsistent query counts",
-        "501 events",
-        "multiple labels without multiple removals",
-        "negative timing gap",
-        "private field redacted"
+        "all truncations",
+        "invalid page length and fields",
+        "duplicate descriptors/attributes",
+        "capacity mismatch",
+        "nonfinite or invalid JSON fields",
+        "SMART errors suppress crosscheck",
+        "private markers"
       ]
     },
     {
-      "id": "DIAG7M-Windows-collector",
+      "id": "DIAG7O-host-batch",
       "source": [
         {
-          "commit": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
-          "path": "research/boot/diag/export_storage_events.ps1",
-          "blob": "4040ee68e83bedd481fb7cf0f710fc82fde7b136"
+          "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+          "path": "research/boot/diag/trial050/standard_batch.py",
+          "blob": "1a710645a2755d9699ca4e15c199b8a45fc32810"
+        },
+        {
+          "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+          "path": "research/boot/diag/trial050/test_standard_batch.py",
+          "blob": "73391b3ed5c77b1b4c1924681f0ce56ee33fcfa6"
+        },
+        {
+          "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+          "path": "research/boot/diag/trial050/host_040_to_050_min.patch",
+          "blob": "f26a3d0a897e3c2cc7ef1dec029ba8db218a7641"
+        },
+        {
+          "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+          "path": "research/boot/diag/REPORT_DIAG7O.md",
+          "blob": "79fab653a9212fa7174e4134b39482d027fc905d"
         }
       ],
       "inputs": [],
-      "command": "Windows PowerShell export_storage_events.ps1 (owner-local System event read)",
+      "command": "Extract exact 040 source archive, apply delta, copy new modules, python -m unittest discover -q; python orico_usb_trial.py --selftest",
+      "tool_versions": {
+        "python": "3.13.5",
+        "platform": "Linux local"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "80/80 groups, explicit consent max51 exact fixed requests, bounded unsupported and abort",
+      "actual": "80/80 twice; selftest PASS twice; exact delta apply/cmp; 9216 flag fixtures, 2048 status/sense fixtures plus truncations and mock full session; archive CRC PASS",
+      "result_sha256": null,
+      "limitations": [
+        "No physical/Windows 050 execution; previous source-only archive rehashed; no raw vendor/physical data"
+      ],
+      "oracle": "Fixed documented standard read-only request forms, synthetic response and transport expectations",
+      "engine": "CPython mocked host",
+      "negative_controls": [
+        "declined consent",
+        "unadvertised VPD",
+        "invalid status/length",
+        "timeout",
+        "address drift",
+        "unsupported old mandatory metadata",
+        "unknown arbitrary names"
+      ]
+    },
+    {
+      "id": "DIAG7O-Windows",
+      "source": [
+        {
+          "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+          "path": "research/boot/diag/trial050/standard_batch.py",
+          "blob": "1a710645a2755d9699ca4e15c199b8a45fc32810"
+        },
+        {
+          "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+          "path": "research/boot/diag/trial050/test_standard_batch.py",
+          "blob": "73391b3ed5c77b1b4c1924681f0ce56ee33fcfa6"
+        },
+        {
+          "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+          "path": "research/boot/diag/trial050/host_040_to_050_min.patch",
+          "blob": "f26a3d0a897e3c2cc7ef1dec029ba8db218a7641"
+        },
+        {
+          "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+          "path": "research/boot/diag/REPORT_DIAG7O.md",
+          "blob": "79fab653a9212fa7174e4134b39482d027fc905d"
+        }
+      ],
+      "inputs": [],
+      "command": "Owner isolated 050 standard metadata test after SPARE and STANDARD consent",
       "tool_versions": {},
       "outcome": "not_run",
       "exit_code": null,
-      "expected": "Bounded selected System event report, explicit unavailable/truncated coverage",
-      "actual": "NOT RUN; no PowerShell runtime in lab and no owner report",
+      "expected": "Up to51 standard query observations or bounded explicit failure",
+      "actual": "NOT RUN",
       "result_sha256": null,
       "limitations": [
-        "Source inspection only; no OS provider field compatibility or real event retrieval claim"
+        "No real report; no setting write authorization or side-effect proof"
       ],
-      "oracle": "Future owner-local Windows report and parser validation",
-      "engine": "Windows PowerShell",
+      "oracle": "Future owner isolated Windows report",
+      "engine": "Windows/physical controller",
       "negative_controls": []
     }
   ],
   "blockers": [
-    "Actual040 and selected Windows incident report absent; physical effects, persistence and specific write authorization unresolved.",
-    "PowerShell/Tk unavailable on lab, private catalog not transferred; Windows collector/EXE and GUI not qualified.",
-    "Existing CLASSIC F05 blockers retained."
+    "Actual050 report absent; physical support, effect, persistence, and specific write authorization unresolved.",
+    "Legacy040 importer cannot directly import full050 report; GUI/UART/Windows/EXE not qualified.",
+    "Existing CLASSIC and other formal audit blockers retained."
   ],
-  "next_action": "Use actual owner-local selected event report to correlate December1 symptoms, without asserting ORICO attribution; inspect actual040 report with power mode. Continue permitted source-only/offline work and retain physical and F05 release gates.",
+  "next_action": "Analyze actual isolated owner 050 report, validate complete and partial sequence and page controls, integrate offline importer. Continue safe source-only diagnostic research; no broad vendor queries, private transfer, firmware or writes without separate authorization.",
   "details": [
     {
-      "commit": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
+      "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
       "path": "research/boot/diag/HANDOFF.md",
-      "blob": "449d22cfdad7c15da43d26189831b0216bb5b69c"
+      "blob": "b5d15c13bffb3d759e4e85e9182bdd5f5827b121"
     },
     {
-      "commit": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
+      "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
       "path": "research/boot/diag/CAPABILITIES_CURRENT.json",
-      "blob": "abc7fb4819e1b83d7b78a918819d04cf8e19ddd3"
+      "blob": "4fde0ab380b77b41ccfc076b240a6bdb79c03711"
     },
     {
-      "commit": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
-      "path": "research/boot/diag/REPORT_DIAG7M.md",
-      "blob": "6091c416b300a74bfb61385d261b4bd6377c0a48"
+      "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+      "path": "research/boot/diag/REPORT_DIAG7O.md",
+      "blob": "79fab653a9212fa7174e4134b39482d027fc905d"
     }
   ]
 }
