@@ -20,6 +20,22 @@ def main():
     assert result['native_component_count']==8
     assert result['registered_profile_count']==10
     assert len(result['files_sha256'])==15
+    requirements=result['native_link_input_requirements']
+    assert requirements['sum_unlinked_code_area_bytes']==7726
+    assert requirements['sum_unlinked_direct_data_area_bytes']==47
+    assert requirements['sum_unlinked_bit_area_bits']==3
+    assert requirements['register_bank_area_per_object_bytes']==[8]
+    assert len(requirements['per_object'])==8
+    raw=(a.directory/'w01_jm_w2_ingress24.rel').read_bytes()
+    changed=raw.replace(b'A CSEG size 2A0 flags 20 addr 0',
+                        b'A CSEG size 2A0 flags 20 addr 1')
+    assert changed!=raw
+    try:
+        verify.relocatable_area_requirements(changed)
+    except ValueError as exc:
+        assert 'requires review' in str(exc)
+    else:
+        raise AssertionError('unexpected nonzero area address accepted')
     rejected=[]
     with tempfile.TemporaryDirectory(prefix='w08-artifact-regression-') as tmp:
         root=Path(tmp)/'copy'

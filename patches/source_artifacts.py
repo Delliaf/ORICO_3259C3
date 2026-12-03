@@ -30,6 +30,37 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def relocatable_area_requirements(raw):
+    """Read actual ASxxxx area declarations, not inferred target addresses."""
+    lines=raw.decode('ascii').splitlines()
+    require(lines[0]=='XH3', 'unexpected SDCC relocatable format')
+    header=re.fullmatch(r'H ([0-9A-Fa-f]+) areas ([0-9A-Fa-f]+) global symbols',lines[1])
+    require(header is not None, 'invalid SDCC area header')
+    areas={}
+    for line in lines:
+        if not line.startswith('A '):
+            continue
+        row=re.fullmatch(r'A (\S+) size ([0-9A-Fa-f]+) flags ([0-9A-Fa-f]+) addr ([0-9A-Fa-f]+)',line)
+        require(row is not None, 'invalid SDCC area declaration')
+        name=row[1]
+        require(name not in areas,'duplicate SDCC area: '+name)
+        size,flags,address=(int(v,16) for v in row.groups()[1:])
+        areas[name]=(size,flags,address)
+    require(len(areas)==int(header[1],16),'SDCC area count mismatch')
+    known={'CSEG':0x20,'DSEG':0,'BSEG':0x80,'REG_BANK_0':4}
+    for name,(size,flags,address) in areas.items():
+        if size:
+            require(name in known and flags==known[name] and address==0,
+                    'new nonempty SDCC allocation area requires review: '+name)
+    require(all(name in areas and areas[name][1:]==(flags,0) for name,flags in known.items()),
+            'SDCC allocation contract drift')
+    return {'code_area_bytes':areas['CSEG'][0],
+            'direct_data_area_bytes':areas['DSEG'][0],
+            'bit_area_bits':areas['BSEG'][0],
+            'register_bank_0_area_bytes':areas['REG_BANK_0'][0],
+            'nonempty_areas':sorted(name for name,v in areas.items() if v[0])}
+
+
 def inspect(root, pipeline_pin, native_pin=None, standalone_pin=None):
     """Check all saved outputs against trusted out-of-band report digests."""
     guard.owner_local()
@@ -128,6 +159,7 @@ def inspect(root, pipeline_pin, native_pin=None, standalone_pin=None):
         require(sha(arc) == n['archive_sha256'] and len(arc) == n['archive_bytes'],
                 'native library identity mismatch')
         rows = {}
+        allocations = {}
         for source, row in sorted(n['objects'].items()):
             name = Path(source).with_suffix('.rel').name
             raw = read('w01_' + name, native.MAX_OBJECT, row['rel_sha256'])
@@ -138,18 +170,34 @@ def inspect(root, pipeline_pin, native_pin=None, standalone_pin=None):
                     and sorted(refs) == row['referenced_symbols'],
                     'native object metadata mismatch: ' + name)
             rows[source] = {'defines':defs,'references':refs}
+            allocations[source] = relocatable_area_requirements(raw)
         require(native.validate_symbol_contract(rows) == n['unresolved_symbols']
                 == ref['unresolved_symbols'], 'native unresolved import mismatch')
         require(n['archive_members'] == [Path(k).with_suffix('.rel').name for k in sorted(rows)],
                 'native member inventory mismatch')
+        link_requirements={
+            'per_object':allocations,
+            'sum_unlinked_code_area_bytes':sum(r['code_area_bytes'] for r in allocations.values()),
+            'sum_unlinked_direct_data_area_bytes':sum(r['direct_data_area_bytes'] for r in allocations.values()),
+            'sum_unlinked_bit_area_bits':sum(r['bit_area_bits'] for r in allocations.values()),
+            'register_bank_area_per_object_bytes':sorted(set(r['register_bank_0_area_bytes'] for r in allocations.values())),
+            'unresolved_hal_symbols':list(native.EXPECTED_HAL),
+            'unresolved_runtime_symbols':list(native.EXPECTED_SDCC_RUNTIME),
+            'actual_target_placement_known':False,
+            'stack_and_irq_reentrancy_proven':False,
+            'final_linked_footprint_known':False,
+            'scope':'eight unlinked object area declarations; excludes HAL/runtime/startup/stack and target ownership'
+        }
     else:
         require(native_pin is None, 'native report not declared')
+        link_requirements=None
 
     require({x.name for x in root.iterdir()} == set(files), 'unexpected artifact directory entries')
     return {'kind':'saved-source-build-identity-review','files_sha256':files,
             'registered_profile_count':len(b['profiles']),
             'native_component_count':len(n['objects']) if native_pin else 0,
             'standalone_present':standalone_pin is not None,
+            'native_link_input_requirements':link_requirements,
             'fresh_compiler_executed':False,'original_input_used':False,
             'target_link_verified':False,'full_G2_qualification':False,
             'hardware_validated':False,'image_exported':False,'release_approved':False}

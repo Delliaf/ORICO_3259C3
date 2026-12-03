@@ -220,3 +220,7 @@ proof. A successful verification does not permit target linking with unknown
 bindings, modified image export, hardware admission or release.
 `build-source` now performs this same complete persisted-artifact check before
 returning success, using its in-memory expected bytes.
+
+### Native relocatable input requirements (W08.45)
+
+The saved-source verifier additionally reports exact unlinked SDCC area declarations from the eight pinned native objects: 7726 CODE bytes, 47 direct-data bytes, 3 bit-area bits and 8 register-bank bytes declared per object. These are not a linked footprint, physical free space or placement approval. HAL/runtime/startup/stack and target ownership remain unresolved. Unexpected nonempty allocation areas or address/flag drift are refused. The updated full source-build regression reproduced all 15 prior artifact hashes.
