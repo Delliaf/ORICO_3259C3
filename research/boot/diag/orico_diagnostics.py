@@ -14,10 +14,11 @@ import power_report as power
 import storage_incidents as incidents
 import standard_storage as standard
 import smart_report as smart
+import batch_policy as batch
 
-MODES = ('session', 'response', 'timing', 'native', 'uart', 'bench', 'flash', 'power', 'incidents', 'standard', 'smart')
+MODES = ('session', 'response', 'timing', 'native', 'uart', 'bench', 'flash', 'power', 'incidents', 'standard', 'smart', 'batch')
 LIMITS = {'session': 8<<20, 'response': 65539, 'timing': 4<<20,
-          'native': 32<<20, 'uart': 65536, 'bench': 1<<20, 'flash': bench.FLASH_SIZE, 'power': 1<<20, 'incidents': 4<<20, 'standard': 4<<20, 'smart': 4<<20}
+          'native': 32<<20, 'uart': 65536, 'bench': 1<<20, 'flash': bench.FLASH_SIZE, 'power': 1<<20, 'incidents': 4<<20, 'standard': 4<<20, 'smart': 4<<20, 'batch': 1<<20}
 
 
 def local_path(name):
@@ -62,7 +63,17 @@ def analyze(mode, source, kind='vpd', catalog=None, spans=None):
     if mode not in MODES:
         raise ValueError('unknown analysis mode')
     raw = read_local(source, LIMITS[mode])
-    if mode == 'smart':
+    if mode == 'batch':
+        if spans:
+            raise ValueError('timestamp spans not supported in this mode')
+        obj = load_json(raw)
+        if catalog:
+            result = batch.compare(obj, load_json(read_local(catalog, LIMITS[mode])))
+            human = 'USB Bench 0.5.0 selected policy comparison'
+        else:
+            result = batch.summarize(obj)
+            human = f"USB Bench 0.5.0: {result['good']} GOOD, {result['rejected']} rejected"
+    elif mode == 'smart':
         if spans:
             raise ValueError('timestamp spans not supported in this mode')
         obj = load_json(raw)
@@ -175,7 +186,7 @@ def gui():
         p = filedialog.askopenfilename(parent=root)
         if p:
             var.set(p)
-    for i, (label, var) in enumerate(zip(('Input file', 'UART catalog / second bench, power, Flash or SCSI file', 'Timestamp spans (optional)'), paths), 3):
+    for i, (label, var) in enumerate(zip(('Input file', 'UART catalog / second bench, batch, power, Flash or SCSI file', 'Timestamp spans (optional)'), paths), 3):
         ttk.Label(frame, text=label).grid(row=i, column=0, sticky='w', pady=3)
         ttk.Entry(frame, textvariable=var).grid(row=i, column=1, sticky='ew')
         ttk.Button(frame, text='Browse', command=lambda v=var: pick(v)).grid(row=i, column=2)
