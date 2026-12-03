@@ -287,3 +287,7 @@ REPORT_DIAG8K.md. Seven minimal counterexamples distinguish incorrect zero/max/h
 ## DIAG.8l — timer/geometry cross-role correlation
 
 REPORT_DIAG8L.md: 13/13 document assertions, no new CPU/hardware execution. 1232 turns across 12 cases, zero selected timer entries; artificial one-tick-per-turn bound is not actual timer coverage. Both virtual geometries differ from historical reported geometry. Dirty detached server tree preserved; no gate or scope changes.
+
+## DIAG.8m/n — retained original link histories and virtual power observations
+
+REPORT_DIAG8M_N.md. Actual stock prefix 10 histories/40 transitions/1280 instructions per view per image, exact pair and views agree, hash control refused; explicit synthetic observations only. Separate EMU E2 model 24/24 histories, prior GOOD not durable after modeled loss without FUA, interrupted wake remains disconnected until explicit reconnect. Both replays byte-identical. No physical or actual handler proof; formal gates retained.
