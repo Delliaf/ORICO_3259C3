@@ -153,3 +153,6 @@ See [W2_IRQ_CFG.md](W2_IRQ_CFG.md). All379 classified direct-closure instruction
 
 ## 2026-12-03 — W2 UART ownership and orphan formatter
 See [W2_UART_CONTRACT.md](W2_UART_CONTRACT.md). All29363 classified boundaries: one SCON initialization, one software TI seed A979, three clear/TX sites. Init48; send9216 incl3072 withheld TI waits; C96A orphan opcode subset plus original-derived DCE4 lift6144 incl2048 waits,4096 exact hex+space returns, bank1 physical R7 input, R6/R7 scratch, peak5 incl caller frame. Two identical local runs, no actual hardware readiness or entry provenance, no ATL/private CI input. Next UART arbitration and conditional ABI annotations.
+
+## 2026-12-03 — W2 UART/IRQ interleaving witness
+See [W2_UART_IRQ.md](W2_UART_IRQ.md). 720 explicit synthetic sessions,624 complete/48 FG waits/48 IRQ waits,120 stale-sample TX incl96 two TX within same readiness epoch,30 changed Bank1 bytes. Two exact local runs. EA-only injection, not physical IRQ/serial timing, no proven hardware loss or real reachability. No ATL/private CI input. Next ABI annotation and actual admission/ownership.
