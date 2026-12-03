@@ -9,8 +9,8 @@
     20,
     17
   ],
-  "verified_checkpoint": "23b08ea3abb19973a3a713f0d3ba0a2cd16c1f9a",
-  "observed_head": "23b08ea3abb19973a3a713f0d3ba0a2cd16c1f9a",
+  "verified_checkpoint": "b254ac73f181fdc607bf53b32042cf54ed58a69d",
+  "observed_head": "b254ac73f181fdc607bf53b32042cf54ed58a69d",
   "owned_paths": [
     "tools/ghidra-jms56x/"
   ],
@@ -82,7 +82,7 @@
   ],
   "goal": "Deterministic exact W1/W2 import and context-sensitive Ghidra decompilation/ABI/CODE-data provenance, opaque unknowns and independent cross-tool validation.",
   "understanding": "JMS561U owner-reported physical identity; logical W1b0/b1 and identical W2 views are not proven physical map. Separate archival machine lift, Ghidra P-code, native CPU and hardware evidence. ADR-0003 accepted; LEAD owns operations, INFRA CI/ATL, INT canonical knowledge, AUDIT independent reviews.",
-  "current_state": "Actual original W2 normal lifecycle coverage expanded: 34 new ordinary C functions, 1268 additional distinct instructions, 116144 C bytes. Four previously covered starts excluded and two unclassified selected starts deferred. Global1254 C regions,30813 ordinary unique,33225 ordinary+conditional,33325 including partial of54544 classified starts. Raw P-code/edges exact and CODE unchanged. Owner priority actual coverage.",
+  "current_state": "Two actual original Ghidra expansions completed. First W1 callback/W2 IRQ:16 new C regions,23701 C bytes,1192 new distinct instructions incl conditional/partial. Second verified W1 literal high/low callback roots: 112 classified writer sites,78 literal root values,71 new actual C outputs,151558 C bytes,7581 more distinct coverage incl conditional/partial. Global1341 ordinary C regions,36355 ordinary unique,41552 ordinary+conditional unique,42098 structural incl partial of54544 classified starts (77.18%). Two views matched original raw P-code and CFG exactly for each new original export; CODE unchanged. No runtime, ABI, hardware or release closure.",
   "active_tasks": [
     "Legacy issue #20 / PR21, existing GHIDRA scope; no new LEAD task ID assigned."
   ],
@@ -101,13 +101,15 @@
     "New saved export verifier: 11/11 synthetic tests, 18/18 historical file pins, 3/3 CODE identity, 54544 P-code starts, 1190 C files, 32 refusal counts; second digest comparison 3/3. See SAVED_EXPORT_INTEGRITY.md.",
     "COMMAND_REGION_EXPANSION: actual all-view conditional review 13/13, 32 exact ordinary refusal identities, eight new original Ghidra W2 C regions (430 new unique), one conditional (97 new unique) and three partial (41 additional unique). All12 selected starts represented; raw P-code/edges exact and original CODE unchanged.",
     "POWER_REGION_EXPANSION: 22/22 actual original Ghidra C outputs (45294 bytes), 603 memberships/597 unique/591 additional over prior coverage; two partial regions add59 new instructions. All32 selected starts represented, 8 prior-covered excluded. No new firmware, hardware or physical/semantic qualification.",
-    "SCHEDULER_REGION_EXPANSION: actual original Ghidra34/34 new C outputs,116144 bytes; 1315 memberships/1273 unique/1268 additional. Startup9,discovery16,IDENTIFY8,next admission1. Two unclassified starts deferred. No firmware or hardware changes."
+    "SCHEDULER_REGION_EXPANSION: actual original Ghidra34/34 new C outputs,116144 bytes; 1315 memberships/1273 unique/1268 additional. Startup9,discovery16,IDENTIFY8,next admission1. Two unclassified starts deferred. No firmware or hardware changes.",
+    "CALLBACK_RECOVERY_EXPANSION: actual original W1b0 Ghidra11/11 C and W2 5/5 C,23701 bytes; 3-view bounded IRQ/computed private review. Global34517 classified starts structurally covered.",
+    "W1_LITERAL_CALLBACK_EXPANSION: exact 81 W1b0+31 W1b1 original immediate high/low writer sites,58+20 same-view classified literal target roots; 52/52 W1b0 and19/19 W1b1 actual original Ghidra C outputs,151558 bytes; +4848 unique ordinary, +2687 conditional review, +46 partial review. Total42098 structural distinct."
   ],
   "unfinished": [
-    "Two unclassified IDENTIFY-related starts remain deferred; require verified classification evidence rather than forced flow.",
-    "Five partial and fourteen conditional regions remain non-executable structural review; preserve context and ABI limits.",
-    "Continue additional evidence-qualified ordinary firmware coverage without redundant exports. Existing six fully cross-engine W1 sites outside ordinary C retain prior evidence scope.",
-    "Broader semantic equivalence, ABI, Mask ROM, hardware mapping and formal audit/release gates remain open."
+    "W1 literal callback root provenance is static only; actual writer execution, all-path dynamic/indirect producers, interleaved readers and computed-target runtime admission remain unqualified.",
+    "Previously deferred unclassified roots and partial/conditional regions lack semantic proof; no fabricated ordinary C or blanket ABI. 12446 classified starts still outside structural coverage.",
+    "Original W1/W2 native/peripheral ownership, IRQ event producer routing, independent semantic equivalence, Mask ROM, target memory/stack and data integrity cannot be inferred from C export.",
+    "Formal AUDIT physical/target/release blockers unchanged; no release or hardware deployment."
   ],
   "discarded_hypotheses": [
     "Do not infer Bank1 exclusively IRQ-owned: orphan C96A formatter.",
@@ -582,14 +584,120 @@
       "oracle": "Historical pinned classified inventory and prior review hashes; actual Ghidra outputs with exact raw P-code/edge agreement.",
       "engine": "Python and actual Ghidra12.2",
       "negative_controls": []
+    },
+    {
+      "id": "GHIDRA-CALLBACK-RECOVERY-EXPANSION",
+      "source": [
+        {
+          "commit": "6a4de6ef3e6333b75c0e77f557459f455e1bb613",
+          "path": "tools/ghidra-jms56x/callback_recovery_expansion.py",
+          "blob": "0fa194817d614a56757d479bbf1e452b79cd4c85"
+        },
+        {
+          "commit": "6a4de6ef3e6333b75c0e77f557459f455e1bb613",
+          "path": "tools/ghidra-jms56x/callback-recovery-results.json",
+          "blob": "e3cfc89f00634cc506717e104daf607fe9c00bbe"
+        },
+        {
+          "commit": "6a4de6ef3e6333b75c0e77f557459f455e1bb613",
+          "path": "tools/ghidra-jms56x/CALLBACK_RECOVERY_EXPANSION.md",
+          "blob": "842005ee86cb2f79c1189c0b9d8af555fd7ea838"
+        }
+      ],
+      "inputs": [],
+      "command": "Assigned orico-run ghidra python3 -B callback_recovery_expansion.py verified owner scratch; actual isolated original Ghidra ClassifiedDecompile.java on new W1b0 and W2 plans, exact CODE/CFG/P-code and C manifest compare; second deterministic Python regeneration.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Selected W1/W2 callback/IRQ candidate roots retain special/RETI/opaque boundaries; all ordinary new Ghidra C outputs succeed without CODE or saved P-code/CFG changes.",
+      "actual": "11 W1b0 C and5 W2 C (16/16,23701 bytes); W1b1 no ordinary, six partial reviewed; W2 eight RETI-bound IRQ+one computed partial and one conditional. All original Ghidra pass markers, code unchanged, exact raw export comparison. Rerun generated identical plans/reviews for3 views.",
+      "result_sha256": "db4c60aee7e5f0c6b9650a80ae63441060bcc2fe3b3e2330059890b5833914e2",
+      "limitations": [
+        "Non-executable partial/conditional regions not semantic C; no physical IRQ/device or ABIs; no independent runtime/original-native proof. New wrapper synthetic tests not run."
+      ],
+      "oracle": "Historical pinned original CODE/plan/edge/P-code and actual isolated Ghidra result.",
+      "engine": "Python and original Ghidra12.2",
+      "negative_controls": []
+    },
+    {
+      "id": "GHIDRA-W1-LITERAL-CALLBACK-ROOTS",
+      "source": [
+        {
+          "commit": "b254ac73f181fdc607bf53b32042cf54ed58a69d",
+          "path": "tools/ghidra-jms56x/w1_literal_callback_expansion.py",
+          "blob": "e7ec3b02eac254483bd3c6211e91f8a1074bb058"
+        },
+        {
+          "commit": "b254ac73f181fdc607bf53b32042cf54ed58a69d",
+          "path": "tools/ghidra-jms56x/w1-literal-results.json",
+          "blob": "f8fc34725efa9fe27df4dba54d6dd516effe921d"
+        },
+        {
+          "commit": "b254ac73f181fdc607bf53b32042cf54ed58a69d",
+          "path": "tools/ghidra-jms56x/W1_LITERAL_CALLBACK_EXPANSION.md",
+          "blob": "65f89a8d46ddab7360dc3a6b5f69f326911bbe93"
+        }
+      ],
+      "inputs": [],
+      "command": "Assigned orico-run ghidra python3 -B w1_literal_callback_expansion.py verified owner scratch; actual isolated original Ghidra ClassifiedDecompile.java W1b0/W1b1; exact historical P-code/CFG and CODE compares; second reproducible root/review regeneration.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "81+31 high/low writer sites yield58+20 same-view classified literal targets, new ordinary-only Ghidra C outputs and special/conditional review without force edges.",
+      "actual": "52/52 W1b0+19/19 W1b1 actual C exports completed,151558 C bytes; +4848 distinct ordinary C, +2687 conditional and46 partial review. Exact original P-code/CFG and unchanged CODE, source regeneration identical. Total42098 structural unique.",
+      "result_sha256": "0da3677875e8d4a80268897cca0075a1d2fa402eb8c2f18c06c318134132c6af",
+      "limitations": [
+        "Potential literal target roots do not prove callback runtime reachability or concurrency; nonliteral writes and ABI unknown; conditional effects opaque; no independent semantic/target/hardware/release proof."
+      ],
+      "oracle": "Original classified adjacent writer bytes, historical pinned CODE/P-code/CFG, actual Ghidra C export with exact inventory and byte-for-byte raw checks.",
+      "engine": "Python and actual original Ghidra12.2",
+      "negative_controls": []
     }
   ],
   "blockers": [
     "Technical special-flow/unknown ABI and physical/ROM constraints remain; no environment blocker. Strict SFR native excluded two W1 sites; not passed.",
     "Formal AUDIT blockers unchanged."
   ],
-  "next_action": "Continue substantive new firmware coverage from existing documented ordinary lifecycle evidence. Prioritize data-integrity behavior and evidence-qualified regions, preserve explicit boundaries. Do not repeat completed exports or optional tool polishing. No unqualified semantic, hardware or release claims.",
+  "next_action": "Continue substantive original firmware reconstruction beyond literal callback-root inventory, prioritizing independent evidence for remaining computed callback/IRQ and W2 data-owner paths, then bounded semantic/original-native cross-comparison. Avoid redundant C export and tooling polish. Preserve verified protections and explicit unknown edges.",
   "details": [
+    {
+      "commit": "6a4de6ef3e6333b75c0e77f557459f455e1bb613",
+      "path": "tools/ghidra-jms56x/callback_recovery_expansion.py",
+      "blob": "0fa194817d614a56757d479bbf1e452b79cd4c85"
+    },
+    {
+      "commit": "6a4de6ef3e6333b75c0e77f557459f455e1bb613",
+      "path": "tools/ghidra-jms56x/callback-recovery-results.json",
+      "blob": "e3cfc89f00634cc506717e104daf607fe9c00bbe"
+    },
+    {
+      "commit": "6a4de6ef3e6333b75c0e77f557459f455e1bb613",
+      "path": "tools/ghidra-jms56x/CALLBACK_RECOVERY_EXPANSION.md",
+      "blob": "842005ee86cb2f79c1189c0b9d8af555fd7ea838"
+    },
+    {
+      "commit": "b254ac73f181fdc607bf53b32042cf54ed58a69d",
+      "path": "tools/ghidra-jms56x/w1_literal_callback_expansion.py",
+      "blob": "e7ec3b02eac254483bd3c6211e91f8a1074bb058"
+    },
+    {
+      "commit": "b254ac73f181fdc607bf53b32042cf54ed58a69d",
+      "path": "tools/ghidra-jms56x/w1-literal-results.json",
+      "blob": "f8fc34725efa9fe27df4dba54d6dd516effe921d"
+    },
+    {
+      "commit": "b254ac73f181fdc607bf53b32042cf54ed58a69d",
+      "path": "tools/ghidra-jms56x/W1_LITERAL_CALLBACK_EXPANSION.md",
+      "blob": "65f89a8d46ddab7360dc3a6b5f69f326911bbe93"
+    },
     {
       "commit": "23b08ea3abb19973a3a713f0d3ba0a2cd16c1f9a",
       "path": "tools/ghidra-jms56x/scheduler_region_expansion.py",
