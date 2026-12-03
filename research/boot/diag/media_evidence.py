@@ -2,11 +2,16 @@
 Only standard response observations and explicitly labelled historical candidates.
 """
 import re
-from collections import Counter
+import math
 from trial031 import logical_address as logical
 from bench_evidence import BASELINE
 
 OPS=('vpd_00','vpd_b0','vpd_b1','vpd_b2','capacity_10','capacity_16')
+# Recorded standard read-only metadata request identities; comparison only.
+REQUESTS={'vpd_00':('120100004000',64),'vpd_b0':('1201b0004000',64),
+          'vpd_b1':('1201b1004000',64),'vpd_b2':('1201b2000800',8),
+          'capacity_10':('25000000000000000000',8),
+          'capacity_16':('9e100000000000000000000000200000',32)}
 
 def require(ok,msg):
     if not ok: raise ValueError(msg)
@@ -46,17 +51,23 @@ def extract(report):
     a=logical.checked(report['logical_device']['scsi_address'])
     require(report['logical_device']==logical.summary(a),'logical summary mismatch')
     chosen={}
+    previous=-1
     for s in steps:
+        start=uint(s['host_start_ns'],(1<<64)-1);end=uint(s['host_end_ns'],(1<<64)-1)
+        require(previous<=start<=end,'invalid host step chronology');previous=end
         q=s.get('result',{})
         if not isinstance(q,dict) or q.get('operation') not in OPS:continue
         name=q['operation']
         require(name not in chosen and s['status']=='scsi_good' and uint(q['scsi_status'],255)==0,'duplicate or failed selected response')
         logical.require_match(q['scsi_address'],a)
-        n={'vpd_00':64,'vpd_b0':64,'vpd_b1':64,'vpd_b2':8,'capacity_10':8,'capacity_16':32}[name]
+        cdb,n=REQUESTS[name]
+        require(s['name']=='lun1_'+name and q['cdb_hex']==cdb,'selected request identity mismatch')
+        duration=q['duration_ms']
+        require(type(duration) in (int,float) and math.isfinite(duration) and duration>=0,'invalid selected reported duration')
         require(all(uint(q[k],n)==n for k in ('requested','captured_length','driver_transfer_length')),'selected transfer length mismatch')
         p=q['response'];require(p['layout_ok'] is True and uint(p['length'],n)==n,'selected layout mismatch')
         chosen[name]=p
-    require(set(chosen)==set(OPS),'missing required selected response')
+    require(tuple(chosen)==OPS,'missing or reordered selected responses')
     p=chosen['vpd_00'];adv=p['advertised_pages']
     require(p['page']=='00' and p['complete'] is True and isinstance(adv,list)
         and all(isinstance(x,str) and re.fullmatch('[0-9A-F]{2}',x) for x in adv)
@@ -89,6 +100,11 @@ def extract(report):
         warnings.append('reported_capacity_width_disagreement')
     if lbpu and not lbpme:warnings.append('unmap_advertised_without_lbpme')
     cached=None
+    projection={'status':'no_historical_candidate','ata_trim_bit_reported':None,
+                'ata_rotation_class_reported':None,'candidate_projection_bit_matches':None,
+                'mode0e_assumed_for_reference_only':True,'actual_mode_proven':False,
+                'candidate_owner_attested':False,'fresh_ata_identify_proven':False,
+                'actual_runtime_projection_proven':False}
     if version=='0.3.1':
         # Selected historic values, never an actual fresh ATA command or an
         # inferred physical context. Require duplicate agreement between passes.
@@ -118,12 +134,24 @@ def extract(report):
                 'candidate_word169':t,'reported_rotation_words_all_zero':z,
                 'first_provisioning_candidate_byte':flag,
                 'fresh_ata_identify_proven':False,'candidate_owner_attested':False}
+        if stable:
+            # The stock geometry tail in the verified single-device mode
+            # projects word169 bit0, not word217. This is a conditional
+            # consistency check of historical observations, never a proof
+            # of active mode, fresh ATA data, or matching physical owner.
+            bit=bool(t&1)
+            projection.update(status='selected_historical_candidate_consistent' if flag==int(bit) else 'selected_historical_candidate_disagrees',
+                              ata_trim_bit_reported=bit,ata_rotation_class_reported=classify(r),
+                              candidate_projection_bit_matches=flag==int(bit))
+        else:
+            projection['status']='unstable_historical_candidate'
         if stable and classify(r)=='rotating' and media['rotation_class']=='non_rotating':
             warnings.append('candidate_rotating_but_vpd_non_rotating')
         if stable and z and media['rotation_class']=='non_rotating':
             warnings.append('zero_rotation_words_with_non_rotating_vpd')
     return {'schema':'orico.diag.media.selected.v1','trial':version,'logical_device':logical.summary(a),
             'media':media,'historical_candidate':cached,'observed_disagreements':warnings,
+            'historical_projection_comparison':projection,
             'shared_policy_signature':{'matches_selected_nonzero_branch_constants':signature,
                 'historical_candidate_nonzero':None if cached is None or cached['first_provisioning_candidate_byte'] is None
                     else cached['first_provisioning_candidate_byte']!=0,

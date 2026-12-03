@@ -243,3 +243,7 @@ REPORT_DIAG7Z.md. Five-field B0/B1/B2 nonzero-branch signature separately labell
 ## DIAG.8a — selected predicate producer and actual importer qualification
 
 REPORT_DIAG8A.md. Exact original selected geometry tail corroborates W01 word169 bit0 projection in mode0E, zero otherwise; word217 not consulted. Both backup checks identical, mutated hash rejected. Direct exact published media module actual031/050 local compare PASS,14/14, both signatures true. No fresh owner/mode/physical TRIM proof, no hardware or private transfer. Continue related evidence integration.
+
+## DIAG.8b — separate ATA rotation and provisioning evidence
+
+REPORT_DIAG8B.md. Historical conditional projection comparison and strict selected request identity/chronology. Actual 031/050 new module directly PASS,14/14, 8 actual-report mutations rejected. 8 targeted groups,93 collected/90 PASS/3 SKIP. No runtime/freshness/owner/physical TRIM proof, new hardware, firmware or private transfer. Two linked 8a/b checkpoints; previous actual importer gap closed.
