@@ -121,3 +121,6 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 
 ## E4A-W2-CONTEXTS
 - Original two DBD1/5EA0 contexts, separate fresh deliveries;12 native cases/replays,4 actual79B1,4 missing data,4 waits. Two targeted groups PASS. See docs/E4A_W2_CONTEXTS.md.
+
+## E4A-W2-PUBLICATION
+- Original config propagation and B575 entry,6 cases/replays,4 actual entries,2 omitted traps. Power config4C6D..71 matches DIAG via actual CPU writes. One targeted group PASS. See docs/E4A_W2_PUBLICATION.md.
