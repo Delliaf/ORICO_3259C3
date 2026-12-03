@@ -10,8 +10,8 @@
     6,
     17
   ],
-  "verified_checkpoint": "261a2a9661eaa75a1b88082fddb549fc5ccc7818",
-  "observed_head": "b8e2800a22574edeebf1c83a88fd68020ee15184",
+  "verified_checkpoint": "8896d3bcf01325c87616ba01aac6a8372231dae7",
+  "observed_head": "8896d3bcf01325c87616ba01aac6a8372231dae7",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -210,6 +210,51 @@
       "commit": "caa6617291ef7f66acf5151dfbb0b836b7ffc252",
       "path": "emulator/tests/test_power_queue.py",
       "blob": "e9d4eac7c9e1f4401ec5e7ba1f369876ed220376"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/core/cpu.c",
+      "blob": "9d415598e8aec1af21f6a8b890dcf1ed4c6e3820"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/core/session.c",
+      "blob": "096b63efaf87b523e173a117f401b8eeb53f2ecc"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/runner.py",
+      "blob": "6ce12614a48dcdd834648cd7a85fb5c94f32f377"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/hardware/bus.py",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/memory/code_map.py",
+      "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/tools/build.py",
+      "blob": "f78025bf74fb290bd60e57eafdd868ac82ea5ffb"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/tools/w2_bab8.py",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
+      "path": "research/recovery/classic/ALWAYS-ON-RECONNECT-HANDOFF.md",
+      "blob": "4abfe77dde8ca825d782e687c20caabad988a8c8"
+    },
+    {
+      "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
+      "path": "research/recovery/classic/test_power_reconnect_local.py",
+      "blob": "2000d8c8ac67ded9d5441a0d14a79a36fbdf3b2b"
     }
   ],
   "local_inputs": [
@@ -217,7 +262,7 @@
       "label": "Owner archive, exact existing retained stock input",
       "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
       "availability": "verified_local",
-      "scope": "CRC checked; both 524288-byte images match baseline; private DIAG scratch only."
+      "scope": "CRC checked; baseline validated by verify_baseline; private DIAG scratch only."
     }
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
@@ -276,17 +321,62 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "DIAG8M-link-history",
+      "id": "DIAG8O-native-reconnect-boundary",
       "source": [
         {
-          "commit": "261a2a9661eaa75a1b88082fddb549fc5ccc7818",
-          "path": "research/boot/diag/standby_link_history.py",
-          "blob": "8e90bd0e4330649bfc11b190d7c3b51e9571f934"
+          "commit": "8896d3bcf01325c87616ba01aac6a8372231dae7",
+          "path": "research/boot/diag/native_reconnect.py",
+          "blob": "a3c31ceb2092ca86e20022fbac6cdda1a9b7bd5e"
         },
         {
-          "commit": "f660cab30df64c6f1ee2ca098427a97609d337bb",
-          "path": "research/boot/diag/standby_sequence_witness.py",
-          "blob": "32219dd523b5e7ae7372eaa4b9c6b4d17909454d"
+          "commit": "8896d3bcf01325c87616ba01aac6a8372231dae7",
+          "path": "research/boot/diag/REPORT_DIAG8O.md",
+          "blob": "9d519e123de95af58b2910247ae32afa30e3a493"
+        },
+        {
+          "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+          "path": "emulator/core/cpu.c",
+          "blob": "9d415598e8aec1af21f6a8b890dcf1ed4c6e3820"
+        },
+        {
+          "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+          "path": "emulator/core/session.c",
+          "blob": "096b63efaf87b523e173a117f401b8eeb53f2ecc"
+        },
+        {
+          "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+          "path": "emulator/runner.py",
+          "blob": "6ce12614a48dcdd834648cd7a85fb5c94f32f377"
+        },
+        {
+          "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+          "path": "emulator/hardware/bus.py",
+          "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+        },
+        {
+          "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+          "path": "emulator/memory/code_map.py",
+          "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+        },
+        {
+          "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+          "path": "emulator/tools/build.py",
+          "blob": "f78025bf74fb290bd60e57eafdd868ac82ea5ffb"
+        },
+        {
+          "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+          "path": "emulator/tools/w2_bab8.py",
+          "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+        },
+        {
+          "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
+          "path": "research/recovery/classic/ALWAYS-ON-RECONNECT-HANDOFF.md",
+          "blob": "4abfe77dde8ca825d782e687c20caabad988a8c8"
+        },
+        {
+          "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
+          "path": "research/recovery/classic/test_power_reconnect_local.py",
+          "blob": "2000d8c8ac67ded9d5441a0d14a79a36fbdf3b2b"
         }
       ],
       "inputs": [
@@ -294,63 +384,29 @@
           "label": "Owner archive, exact existing retained stock input",
           "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
           "availability": "verified_local",
-          "scope": "CRC checked; both 524288-byte images match baseline; private DIAG scratch only."
+          "scope": "CRC checked; baseline validated by verify_baseline; private DIAG scratch only."
         }
       ],
-      "command": "python3 -B standby_link_history.py ORIGINAL_ARCHIVE; repeat and cmp",
+      "command": "python3 -B -m emulator.tools.build; python3 -B native_reconnect.py ORIGINAL_ARCHIVE; repeat and cmp",
       "tool_versions": {
-        "python": "3.12.3"
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native": "ABI15"
       },
-      "outcome": "pass",
+      "outcome": "partial",
       "exit_code": 0,
-      "expected": "Five retained link histories at two thresholds match explicit transition expectations in both views and copies",
-      "actual": "10 histories/40 transitions/1280 instructions per view per image; identical reports on replay",
-      "result_sha256": "26746527dcefc9cc53b2179bd383476ad3df034337040921bbfd9e8bdeaa039d",
+      "expected": "First continuation selects expected routes; compare reviewed reconnect state if supported, otherwise record strict native refusal.",
+      "actual": "1024/1024 first returns, 512 alternate route selections verified, 512 reconnect paths refused at two sites, 18560 attempted instructions; zero complete reconnect paths.",
+      "result_sha256": "f21ac255e957313d406c10ee6f7828d5a0299304208e3de3b8bcb9085ed3e1b1",
       "limitations": [
-        "Stock timer prefix only with explicit synthetic logical link and policy observations; not actual reset/reconnect handler, autonomous clock, transport, wake or physical effect."
+        "Explicit fixed isolated continuation calls, synthetic initial state and serial readiness; not actual event admission, reset-origin execution or physical reconnect.",
+        "512 reconnect branches stop at unsupported SFR write; no model bypass or post-reconnect timer execution.",
+        "Shared prior CLASSIC reference contract, separate CPU engine; not independent hardware oracle."
       ],
-      "oracle": "Explicit per-transition expected tuples",
-      "engine": "Existing closed stock timer instruction witness",
+      "oracle": "Existing CLASSIC bounded lifted reference",
+      "engine": "Fresh native ABI15 CPU build",
       "negative_controls": [
-        "Changed baseline rejected"
-      ]
-    },
-    {
-      "id": "DIAG8N-power-model",
-      "source": [
-        {
-          "commit": "261a2a9661eaa75a1b88082fddb549fc5ccc7818",
-          "path": "research/boot/diag/power_reconnect_observations.py",
-          "blob": "a04a086487d87264ba2b9cbbc7ce22ef4fbc0d05"
-        },
-        {
-          "commit": "caa6617291ef7f66acf5151dfbb0b836b7ffc252",
-          "path": "emulator/storage/power_queue.py",
-          "blob": "26ff1defa0ddb344f581a1e02cc3ab66fbb8d117"
-        },
-        {
-          "commit": "caa6617291ef7f66acf5151dfbb0b836b7ffc252",
-          "path": "emulator/tests/test_power_queue.py",
-          "blob": "e9d4eac7c9e1f4401ec5e7ba1f369876ed220376"
-        }
-      ],
-      "inputs": [],
-      "command": "From isolated EMU source root: python3 -B power_reconnect_observations.py; repeat and cmp",
-      "tool_versions": {
-        "python": "3.12.3"
-      },
-      "outcome": "pass",
-      "exit_code": 0,
-      "expected": "16 completed-write detach/reconnect and 8 interrupted-wake cases preserve scoped ownership, expected durability and peer isolation",
-      "actual": "24/24; 4 cached completed writes lost volatile data after modeled power loss while prior GOOD retained; 8 interrupted wake cases reconnected active",
-      "result_sha256": "d5a3fe239d227441d1cf1b8f5ff40ebaefb187f5f0fbc42515b0721af2f99082",
-      "limitations": [
-        "Model-only PowerQueue observations not original firmware; prior cached completion is not a durability guarantee."
-      ],
-      "oracle": "Independent expected state and data comparisons",
-      "engine": "EMU PowerQueue source-only model",
-      "negative_controls": [
-        "Old tag reuse refused without state change"
+        "Strict unsupported SFR write refused; no bypass."
       ]
     }
   ],
@@ -388,6 +444,16 @@
       "commit": "261a2a9661eaa75a1b88082fddb549fc5ccc7818",
       "path": "research/boot/diag/REPORT_DIAG8M_N.md",
       "blob": "e6a9c98ecf55619b21d81d75eb9d06080f7f0231"
+    },
+    {
+      "commit": "8896d3bcf01325c87616ba01aac6a8372231dae7",
+      "path": "research/boot/diag/native_reconnect.py",
+      "blob": "a3c31ceb2092ca86e20022fbac6cdda1a9b7bd5e"
+    },
+    {
+      "commit": "8896d3bcf01325c87616ba01aac6a8372231dae7",
+      "path": "research/boot/diag/REPORT_DIAG8O.md",
+      "blob": "9d519e123de95af58b2910247ae32afa30e3a493"
     }
   ]
 }
