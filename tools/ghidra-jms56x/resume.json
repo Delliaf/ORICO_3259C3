@@ -10,7 +10,7 @@
     17
   ],
   "verified_checkpoint": "ab5938440a9a500949cce4e72b6360540f85beb1",
-  "observed_head": "ab5938440a9a500949cce4e72b6360540f85beb1",
+  "observed_head": "e8839118a6595af4b2945ea18b6a462a5e554730",
   "owned_paths": [
     "tools/ghidra-jms56x/"
   ],
@@ -82,7 +82,7 @@
   ],
   "goal": "Deterministic exact W1/W2 import and context-sensitive Ghidra decompilation/ABI/CODE-data provenance, opaque unknowns and independent cross-tool validation.",
   "understanding": "JMS561U owner-reported physical identity; logical W1b0/b1 and identical W2 views are not proven physical map. Separate archival machine lift, Ghidra P-code, native CPU and hardware evidence. ADR-0003 accepted; LEAD owns operations, INFRA CI/ATL, INT canonical knowledge, AUDIT independent reviews.",
-  "current_state": "Role transfer recovered previous exact GHIDRA checkpoint; server clean ancestor advanced, private saved exports verified read-only by new tool. 1190 ordinary outputs retained; 32 refusals remain. No new semantic qualification or Ghidra DB reopen.",
+  "current_state": "New conditional_review.py staged; actual W1b0 and W1b1 review files retained, 1 region/16 memberships/11 inline records, 12 exact ordinary refusals. W2 and final aggregate NOT RUN to completion; runner timeouts including light true. Source published, server checkout not resynchronized due runner timeout.",
   "active_tasks": [
     "Legacy issue #20 / PR21, existing GHIDRA scope; no new LEAD task ID assigned."
   ],
@@ -101,6 +101,7 @@
     "New saved export verifier: 11/11 synthetic tests, 18/18 historical file pins, 3/3 CODE identity, 54544 P-code starts, 1190 C files, 32 refusal counts; second digest comparison 3/3. See SAVED_EXPORT_INTEGRITY.md."
   ],
   "unfinished": [
+    "Finish partial conditional review: W2 output absent; reduce peak memory, streaming read/hash, synthetic negative controls and full exact aggregate verification. See CONDITIONAL_REVIEW_PARTIAL.md.",
     "13 conditional inline semantic graph regions and32 ordinary refused entries: explicit copy/switch continuations, six cross-engine complete W1 sites outside ordinary C; do not force unknown flow or discard helper effects.",
     "Broaden verified context-specific types/ABI beyond current65 target-storage candidates; 64 native SFR exclusions in two W1 sites, unknown input/clobber and dynamic banks; no blanket prototypes.",
     "Global CODE-as-data provenance, dynamic target ownership, Mask ROM, physical IRQ/window mapping; formal physical/target/release blockers unchanged."
@@ -418,10 +419,21 @@
   ],
   "blockers": [
     "Technical special-flow/unknown ABI and physical/ROM constraints remain; no environment blocker. Strict SFR native excluded two W1 sites; not passed.",
-    "Formal AUDIT blockers unchanged."
+    "Formal AUDIT blockers unchanged.",
+    "Persistent runner timeout: first conditional review exceeded 60s, repeated calls including light true time out; SFTP responsive. INFRA diagnosis requested; no restart/lock bypass."
   ],
-  "next_action": "Retain private saved export integrity baseline. Continue evidence-qualified conditional regions and unresolved coverage from prior resume; unknown semantics remain explicit. No repeat of full ordinary export or unchanged regression. Reverify necessary owner-local inputs for any new experiment.",
+  "next_action": "Reconcile untracked server conditional_review.py with published source; after INFRA restores runner, implement streaming verification and synthetic controls, complete W2 and full conditional review. Preserve all previous unresolved conditions; no repeated ordinary C export.",
   "details": [
+    {
+      "commit": "e8839118a6595af4b2945ea18b6a462a5e554730",
+      "path": "tools/ghidra-jms56x/CONDITIONAL_REVIEW_PARTIAL.md",
+      "blob": "02077d6e4f7f7c448af5524ef5c214160b2da7a7"
+    },
+    {
+      "commit": "3a4cb95507bfe92bc168540d4ddab0f0ef9f3cab",
+      "path": "tools/ghidra-jms56x/conditional_review.py",
+      "blob": "5761da080bdde14f9ec80344282385f0ab7baa76"
+    },
     {
       "commit": "ab5938440a9a500949cce4e72b6360540f85beb1",
       "path": "tools/ghidra-jms56x/verify_saved_exports.py",
