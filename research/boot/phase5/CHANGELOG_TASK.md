@@ -1,1 +1,0 @@
-2026-12-01 W01 phase5 — bounded static GPIO/pad analysis, exact five-byte save/restore pair, direct table initialization, computed pad address, conditional writes and COPY diagnostic paths; 8 local tests, 2547 synthetic scenarios. No new F IDs, no firmware bytes changed, no hardware proof. Proposed semantic names local to W01; coordinator review required.

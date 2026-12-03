@@ -11,7 +11,7 @@
     17
   ],
   "verified_checkpoint": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
-  "observed_head": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
+  "observed_head": "703411dd2d1e7d79d92fe28d4fab56940022f099",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -458,7 +458,7 @@
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
   "understanding": "Original 0565/105.1.0.7, W2 logical XDATA vs MMIO vs image view distinct. Published 021 exact Flash backup, 030 five new scoped observations. Owner-local inputs remain private. Current role DIAG; LEAD assigns tasks; INT/AUDIT independently review, INFRA owns lifecycle. W01 same branch separate paths, CAS fast-forward only.",
-  "current_state": "DIAG8t historical hardware USB MMIO 7058=54 (bit4=1) two non-atomic owner 0.2.1 diagnostic passes, reconciled with previous hypothetical exact 14 byte and natural boot 7058=04; 192 original gated chains (16 owner-byte callback saves) +72 original RMW writers,120 original 8628 selector chains (4FF8 0 owner-byte versus1 bit4-cleared counterfactual),7 exact literal accesses/1 writer raw form;3 byte-equal replays and4 negative false-oracle controls. No simultaneous XDATA2/flag07 or physical event.",
+  "current_state": "DIAG.8v: completed owner-requested EQ1 paper-only stock board/SPI/recovery register (no external programmer backup, full restore or isolated qualification). New original W2 D903 four genuine LCALL/RET/JC-JNC site matrix256/256, B89F conditional DD40 shadow cancel384/384, 6656 native original instructions, both repeated results byte-equal, 3 wrong-oracle traps. Natural event admission and physical XDATA2/7058 correlation unknown.",
   "active_tasks": [
     "legacy #1 DIAG, PR14; no assigned new TASK ID"
   ],
@@ -490,7 +490,8 @@
     "DIAG8q: inventory, original 7C7B foreground suffix and pointer dispatch, callback return and next selection; strict negative controls",
     "DIAG8r: original shadow save/restore/cancel; 7CB0 original caller; 7C7B conditional gate; held-state cross-slice chain with strict bus and negative oracles",
     "DIAG8s: original x7058 RMW source and bit4 preservation, D903 flag07 polarity and synthetic transition, original reset-to-foreground bit audit",
-    "DIAG8t: reconcile previously overlooked historical physical 7058=54 bit4-high with original gated chain and independent 8628 selector; strict literal-form inventory; 4 negative oracles"
+    "DIAG8t: reconcile previously overlooked historical physical 7058=54 bit4-high with original gated chain and independent 8628 selector; strict literal-form inventory; 4 negative oracles",
+    "DIAG.8v: EQ1 stock-only evidence register, ADR-0004/AUDIT/LEAD paper alignment and missing physical recovery contracts; four D903 caller native site reproduction and B89F shadow cancel"
   ],
   "unfinished": [
     "Actual autonomous timer admission, clock producer, original setter/commit and reconnect execution chain",
@@ -518,7 +519,8 @@
   "open_questions": [
     "Which physical discovery event/selector maps to observed logical LUN? W01 J3w AEA8/first query unresolved.",
     "Persistent error/owner generation and event lifetime? CLASSIC/W08 dependencies open.",
-    "Whether any scoped new observations are free of read effects? No general live whitelist."
+    "Whether any scoped new observations are free of read effects? No general live whitelist.",
+    "EQ1 hardware: exact flash marking/voltage/capacity, programmer isolation/independent complete image match, board pin/net/rail proofs and separately reviewed stage operation consent; EQ2 restore/readback not run."
   ],
   "consumed_results": [],
   "tests": [
@@ -850,7 +852,7 @@
   "blockers": [
     "Operational waiting exit and inter-window exchange not established; physical qualification and formal gates unchanged."
   ],
-  "next_action": "Investigate alias-complete original software/hardware writer for XDATA7058 bit4 and physical event timing; historical 0.2.1 non-atomic MMIO read alone does not establish simultaneous XDATA0002/soft07 or actual reconnect.",
+  "next_action": "Carry DIAG.8v EQ1 paper and exact pins to LEAD #6/#17 and AUDIT next manual checkpoint; continue original D903/B89F entry/IRQ upstream provenance, independent hardware x7058 event source. No physical operation.",
   "details": [
     {
       "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",

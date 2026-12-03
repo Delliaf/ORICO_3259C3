@@ -1,2 +1,0 @@
-# Parallel publication
-Test dependency 371c0b3bb8409f4c6c8b8fc2e4d0f349c933f4ab; new parent 6f3175c2ab06a9870de39aea3c8cbd53043e4ab9 changes only research/boot/diag/HANDOFF.md, REPORT_W2_ROUTES.md, W2_ROUTE_RESULTS.json, audit_w2_routes.py. Reviewed DIAG handoff: all13 classified W2 computed JMP mechanisms bounded, 13200 cases; actual target provenance, IRQ/physical mapping remain unresolved. No overlap with tested W01 files. Preserved parallel commit, no force push.
