@@ -205,3 +205,7 @@ Actual Ghidra original 5 covered caller regions/10 C variants, W1 one ACC def-us
 ## GHIDRA transfer — saved export integrity
 
 Source checkpoint ab5938440a9a500949cce4e72b6360540f85beb1. Persistent server checkout advanced from clean ancestor 89c5fb6 to latest branch. Existing private artifacts retained. New verifier and 11/11 synthetic tests; 18/18 historical hashes, 3/3 CODE identity, 54544 instruction rows, 1190 C files, 32 excluded candidates; 3/3 new C inventory comparisons matched. See SAVED_EXPORT_INTEGRITY.md and saved-export-integrity-results.json. Historical C tree algorithm not compared; no new semantic or physical claims. Prior unfinished conditional coverage and formal audit blockers retained. Git server push unauthorized; source published through GitHub connector and exact tree compared.
+
+## Conditional review — partial execution and runner blocker
+
+New source 3a4cb95507bfe92bc168540d4ddab0f0ef9f3cab and report e8839118a6595af4b2945ea18b6a462a5e554730, CONDITIONAL_REVIEW_PARTIAL.md. Actual private W1 outputs retained: one region/16 memberships/11 inline records, twelve exact ordinary refusals across both banks. W2 and final aggregate incomplete; no new semantic or executable C qualification. Repeated runner timeouts including light true; read-only SFTP responsive. INFRA diagnosis requested. Resume at 27003581d4c877a368c7115ae77974256915aa45; reconcile local untracked source safely, no lock bypass or system changes. Four formal AUDIT blockers unchanged.
