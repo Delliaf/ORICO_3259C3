@@ -105,9 +105,18 @@ def compare(original,candidate):
     probe=(0,0,0,0,0,0,0,0,0)
     fake=run_case(images[0],*probe)
     positive=run_case(images[1],*probe)
-    if fake["steps"]==positive["steps"]-1: raise AssertionError("incorrect negative control")
+    def bypass_required(a,b):
+        if b["steps"]!=a["steps"]-1:
+            raise AssertionError("missing candidate timer bypass")
+    bypass_required(fake,positive)
+    try:
+        bypass_required(fake,fake)
+    except AssertionError:
+        negative_rejected=True
+    else:
+        raise AssertionError("unmodified candidate accepted")
     return {"counts":counts,"matrix_sha256":digest(trace),
-            "negative_unmodified_candidate_rejected":True}
+            "negative_unmodified_candidate_rejected":negative_rejected}
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
