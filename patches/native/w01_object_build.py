@@ -38,7 +38,27 @@ MAX_LIB=2*1024*1024
 EXPECTED_HAL=('_jm_cread','_jm_xread','_jm_xwrite','_jm_xwrite_PARM_2')
 EXPECTED_SDCC_RUNTIME=('__gptrget','__gptrput','__mulint','__mulint_PARM_2')
 
-def validate_symbol_contract(rows):
+# A new explicitly selected research source set, not a silent replacement
+# of the W08.43 eight-object baseline. Exact independent W01 compile pins.
+EXTENSION_COMMIT='7305d76374684461cbdc9e3adf7b8751bec3416f'
+EXTENSION_SOURCES={
+ 'jm_w2_nested_descriptor24.c':'56d8145900d726cc84694996da03e7d99d6ba952',
+ 'jm_w2_long_submit24.c':'144f8437758ef9e06df6f9565ab9238bd683f95f',
+ 'jm_w2_d4b3_gate24.c':'f032e23168214c4acd43b840fdfaba1c6b540194',
+}
+EXTENSION_REL_SHA256={
+ 'jm_w2_nested_descriptor24.c':'b0205167c9e6b03d097101578fd246d1e7ea0073e51bb55e722434086593ccac',
+ 'jm_w2_long_submit24.c':'d7de7f0a62fadc3c7aafd88a99a6937793176f1d6d197848347b9b9692f8c19c',
+ 'jm_w2_d4b3_gate24.c':'637c2b93c39544433fa379e9a27950d457ed2daaaab918b1bf7983da935df022',
+}
+SOURCE_SETS={
+ '24lm':(W01_COMMIT,SOURCES,LIB_NAME,EXPECTED_HAL,EXPECTED_SDCC_RUNTIME),
+ '24nop':(EXTENSION_COMMIT,EXTENSION_SOURCES,'w01_semantic_w2_24nop.lib',
+          ('_jm_xread','_jm_xwrite','_jm_xwrite_PARM_2'),('__gptrget','__gptrput')),
+}
+
+
+def validate_symbol_contract(rows,expected_hal=EXPECTED_HAL,expected_runtime=EXPECTED_SDCC_RUNTIME):
     definitions={}
     referenced=set()
     for name,row in rows.items():
@@ -48,7 +68,7 @@ def validate_symbol_contract(rows):
             definitions[symbol]=name
         referenced.update(row['references'])
     unresolved=sorted(referenced-set(definitions)-{'.__.ABS.'})
-    require(set(unresolved)==set(EXPECTED_HAL)|set(EXPECTED_SDCC_RUNTIME),
+    require(set(unresolved)==set(expected_hal)|set(expected_runtime),
             'new/unexpected linker imports or missing HAL contract: '+repr(unresolved))
     return unresolved
 
@@ -65,11 +85,11 @@ def read_regular(path,limit):
     require(0<len(raw)<=limit,'invalid source/object size: '+path.name)
     return raw
 
-def source_bytes(root):
+def source_bytes(root,source_set="24lm"):
     root=root.resolve(strict=True)
     require(root.is_dir(),'missing W01 source directory')
     rows={}
-    for name,digest in SOURCES.items():
+    for name,digest in SOURCE_SETS[source_set][1].items():
         data=read_regular(root/name,MAX_SOURCE)
         require(blob(data)==digest,'W01 original-source Git blob mismatch: '+name)
         rows[name]=data
@@ -92,9 +112,11 @@ def invoke(args,cwd,env,timeout=120):
     require('warning' not in (p.stderr+p.stdout).lower(),'compiler warning: '+p.stderr[-800:]+p.stdout[-800:])
     return p
 
-def build(source_root,package_cache,work=None):
+def build(source_root,package_cache,work=None,source_set="24lm"):
     """Return exact compiled artifacts and source/link manifest. No target image."""
-    original=source_bytes(source_root)
+    require(source_set in SOURCE_SETS,"unknown native source set")
+    source_commit,sources,lib_name,expected_hal,expected_runtime=SOURCE_SETS[source_set]
+    original=source_bytes(source_root,source_set)
     pinned.verify_sources()
     package_cache=package_cache.resolve(strict=True)
     def inner(stage):
@@ -127,12 +149,15 @@ def build(source_root,package_cache,work=None):
                      '-c',source_name]
                 invoke(cmd,module,environment)
                 rel=read_regular(module/Path(source_name).with_suffix('.rel').name,MAX_OBJECT)
+                if source_set=='24nop':
+                    require(sha(rel)==EXTENSION_REL_SHA256[source_name],
+                            'W01 independent compiled-object pin mismatch: '+source_name)
                 defs,refs=symbols(rel,source_name)
                 rows[source_name]={'data':rel,'digest':sha(rel),'defines':sorted(defs),
                                    'references':sorted(refs)}
                 defs_all|=defs;refs_all|=refs
             # SDCC deterministic archive is linkable without invented HAL stubs.
-            archive=wd/LIB_NAME
+            archive=wd/lib_name
             copied=[]
             for filename in sorted(rows):
                 path=wd/Path(filename).with_suffix('.rel').name
@@ -143,7 +168,7 @@ def build(source_root,package_cache,work=None):
             members=invoke([sdar,'-t',archive],wd,environment).stdout.splitlines()
             expected=[Path(n).with_suffix('.rel').name for n in sorted(rows)]
             require(members==expected,'unexpected library member order/content')
-            unresolved=validate_symbol_contract(rows)
+            unresolved=validate_symbol_contract(rows,expected_hal,expected_runtime)
             outputs.append((rows,libdata,unresolved,members))
         first,second=outputs
         require(first[1]==second[1],'nonreproducible target library')
@@ -153,27 +178,27 @@ def build(source_root,package_cache,work=None):
                     'nonreproducible target object: '+name)
         manifest={
           'schema':1,'kind':'w01-w2-target-relocatable-components',
-          'w01_source_commit':W01_COMMIT,
-          'source_git_blobs':{SOURCE_PREFIX+n:d for n,d in sorted(SOURCES.items())},
+          'w01_source_commit':source_commit,
+          'source_git_blobs':{SOURCE_PREFIX+n:d for n,d in sorted(sources.items())},
           'compiler_source_commit':pinned.PIN,
           'toolchain_package_sha256':pinned.PACKAGES,
           'compiler_version':ver.strip(),
           'target':'mcs51','model':'small','stack_auto':False,
           'real_sdcc_compilation_per_source':2,
           'module_count':len(first[0]),
-          'objects':{n:{'source_blob':SOURCES[n],
+          'objects':{n:{'source_blob':sources[n],
                         'rel_sha256':first[0][n]['digest'],
                         'rel_bytes':len(first[0][n]['data']),
                         'defined_symbols':first[0][n]['defines'],
                         'referenced_symbols':first[0][n]['references']}
                      for n in sorted(first[0])},
-          'archive_name':LIB_NAME,
+          'archive_name':lib_name,
           'archive_sha256':sha(first[1]),
           'archive_bytes':len(first[1]),
           'archive_members':first[3],
           'unresolved_symbols':first[2],
-          'required_unbound_hardware_api':list(EXPECTED_HAL),
-          'required_sdcc_runtime_symbols':list(EXPECTED_SDCC_RUNTIME),
+          'required_unbound_hardware_api':list(expected_hal),
+          'required_sdcc_runtime_symbols':list(expected_runtime),
           'hal_and_rom_abi_binding_verified':False,
           'target_placement_verified':False,
           'standalone_firmware_built':False,
@@ -181,7 +206,12 @@ def build(source_root,package_cache,work=None):
           'original_input_used':False,
           'hardware_validated':False,'release_approved':False,'image_exported':False,
         }
-        files={LIB_NAME:first[1]}
+        if source_set=='24nop':
+            manifest['kind']='w01-w2-target-relocatable-extension'
+            manifest['source_set']=source_set
+            manifest['independent_w01_rel_sha256']=EXTENSION_REL_SHA256
+            manifest['baseline_eight_modules_replaced']=False
+        files={lib_name:first[1]}
         files.update({Path(n).with_suffix('.rel').name:first[0][n]['data']
                       for n in sorted(first[0])})
         return files,manifest
@@ -197,12 +227,13 @@ def main(argv=None):
     p.add_argument('--sources',type=Path,required=True)
     p.add_argument('--package-cache',type=Path,required=True)
     p.add_argument('--report-dir',type=Path,required=True)
+    p.add_argument('--source-set',choices=sorted(SOURCE_SETS),default='24lm')
     a=p.parse_args(argv)
     try:
         # External use reports compiled artifacts, not target flash images.
         output=a.report_dir.resolve()
         require(not output.exists() and output.parent.is_dir(),'native output must be new')
-        files,manifest=build(a.sources,a.package_cache)
+        files,manifest=build(a.sources,a.package_cache,source_set=a.source_set)
         payload={**files,'w01_objects.json':(json.dumps(manifest,sort_keys=True,indent=2)+'\n').encode()}
         output.mkdir(mode=0o700,exist_ok=False)
         made=[]
