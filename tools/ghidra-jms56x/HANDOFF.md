@@ -108,3 +108,6 @@ Ghidra both W1 views3868 cases/1021164 mask comparisons PASS; strict native3164 
 
 ## 2026-12-03 — W1 qualified entry ABI annotation importer
 W1ABIAnnotate.java actual both banks243/13 entries,921/46 contexts annotated, second application unchanged, CODE/function count unchanged, modified contract hash rejected. Conditional comments only, no unqualified signatures. Exact source SHA in W1_ABI_CONTRACTS.md. Latest W01/DIAG95c2b8d, W05ae5968a, W08b216c48, emulator65d4c3c reviewed. Next actual callback/CPU projection, nested ABI and W2 shared exporter regression. No hardware/firmware, lifecycle or release changes.
+
+## 2026-12-03 — W1 callback pair ordering, local-only
+See [W1_CALLBACK_ORDER.md](W1_CALLBACK_ORDER.md). Exact private baseline and both W1 inner checks, archived classification verified. 112 literal producers/11 consumer prefixes; 52386 explicit ordering scenarios,32972 mixed distinct from both endpoints,16904 not classified instruction starts. Serial controls clean;11 synthetic checks, two identical actual local runs. No scheduler, IRQ reachability, physical or Mask ROM proof. No ATL invocation or CI infrastructure change. Next actual IRQ/EA arbitration, nested ABI and Ghidra regression with private inputs excluded from Actions.
