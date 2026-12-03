@@ -215,3 +215,7 @@ REPORT_DIAG7S.md; new complete/stopped policy-evidence mode, 16 control/field ob
 ## DIAG.7t — timing decomposition, third connected substep
 
 REPORT_DIAG7T.md. Existing exact 050 report independently re-extracted owner-local: GOOD35 median ioctl0.322ms; fast reject3 median1.192ms; slow reject13 median2001.576ms, median outside ioctl182.159ms. All12 noncurrent PC requests for tested01/1C slow; one of four current slow. Delay within synchronous call, driver/transport/firmware attribution unresolved. New batch-timing mode source-only 4 groups,72 PASS/3 SKIP of75; real private report not run through new module. Three linked 7r/s/t checkpoints; no hardware/writes/firmware, no private transfer or gate closure.
+
+## DIAG.7u — power-stage stop and explicit skip import
+
+REPORT_DIAG7U.md; four new groups,76 PASS/3 SKIP of79. Finalized power stage after inquiry only, unknown pages null, no incomplete proposal. Synthetic source-only tests; no actual stopped report or new hardware. 7r/s/t role memory restored.
