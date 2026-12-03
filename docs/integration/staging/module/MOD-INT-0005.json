@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "MOD-INT-0005",
+  "revision": 1,
+  "kind": "module",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W1",
+      "bank": "b0",
+      "address_space": "CODE",
+      "start": "0xACD0",
+      "end": "0xACDA",
+      "context": "registered logical replacement range; source-only link, not placement qualification"
+    }
+  ],
+  "payload": {
+    "variant": "original",
+    "source": [
+      {
+        "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+        "path": "patches/native/w1_init.c",
+        "blob": "8594f6280e09bb22994bef306efa99afc5ebe4f5"
+      },
+      {
+        "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+        "path": "patches/native/ci_compile.py",
+        "blob": "0e6dcc4dd6c91a81937b6187523357378cba6268"
+      }
+    ],
+    "original_ranges": [
+      {
+        "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+        "window": "W1",
+        "bank": "b0",
+        "address_space": "CODE",
+        "start": "0xACD0",
+        "end": "0xACDA",
+        "context": "registered logical replacement range; source-only link, not placement qualification"
+      }
+    ],
+    "contracts": [],
+    "dependencies": [],
+    "stage": "target_linked",
+    "tests": [
+      "TEST-INT-0001@1"
+    ],
+    "review": [],
+    "rollback": "Keep original research paths and registered historical manifests unchanged; omit candidate from selection until independent review and required gates."
+  },
+  "claims": [],
+  "evidence": [
+    "EVID-INT-0011@1"
+  ],
+  "dependencies": [
+    "CLAIM-INT-0007@1"
+  ],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "patches/native/w1_init.c",
+      "blob": "8594f6280e09bb22994bef306efa99afc5ebe4f5"
+    },
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "patches/native/ci_compile.py",
+      "blob": "0e6dcc4dd6c91a81937b6187523357378cba6268"
+    },
+    {
+      "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+      "path": "docs/infra/RESULT-INFRA-TASK-17-003-002.json",
+      "blob": "aa27fc23bc346e45c4fe2297e93224f844e3ade7"
+    },
+    {
+      "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+      "path": "docs/infra/TASK-17-003-EXECUTION.md",
+      "blob": "bf4451846dddafdc0f99408e1e1831e03b4497b3"
+    }
+  ],
+  "review": []
+}

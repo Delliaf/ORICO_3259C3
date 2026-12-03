@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "CLAIM-INT-0003",
+  "revision": 1,
+  "kind": "claim",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "proposition": "The reported discovery limit and cached identity data cannot alone prove current physical device count, ownership or freshness; RPM host policy remains separate NAS candidate.",
+    "applicability": "W01 bounded original query plus DIAG read-only snapshot and independent source-only policy regression.",
+    "alternatives": [],
+    "unknowns": [
+      "Actual admission, physical mapping, generation invalidation, deployed RPM hook"
+    ],
+    "resolution": null,
+    "invalidates": []
+  },
+  "claims": [],
+  "evidence": [
+    "EVID-INT-0005@1",
+    "EVID-INT-0006@1",
+    "EVID-INT-0012@1"
+  ],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/phase22/RESULT-W01-LEGACY1-23J3V.json",
+      "blob": "5dfba141ff19f32c92f707221bcbd506103db823"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/phase22/RESULT-W01-LEGACY1-23J3W.json",
+      "blob": "2255141758fd5c315f89fa8f32a55dabf8f0ee65"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/diag/RESULT-DIAG-LEGACY1-7K.json",
+      "blob": "492ab201afaf67f12daa4f8795ef790a96e09364"
+    },
+    {
+      "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+      "path": "docs/infra/RESULT-INFRA-TASK-17-003-002.json",
+      "blob": "aa27fc23bc346e45c4fe2297e93224f844e3ade7"
+    }
+  ],
+  "review": []
+}

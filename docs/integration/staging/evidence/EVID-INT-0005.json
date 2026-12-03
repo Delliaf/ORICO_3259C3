@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "EVID-INT-0005",
+  "revision": 1,
+  "kind": "evidence",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "category": "independent_semantic",
+    "method": "INT intake of pinned author result envelopes/reports; not a new firmware execution.",
+    "scope": "W01 J3v/J3w author bounded discovery and standalone semantic C query; connected remainder uses original lift and assertions.",
+    "assumptions": [],
+    "limitations": [
+      "No real admission, freshness, physical mapping, AEA8 body, native or target qualification. Do not equate synthetic limit with physical count."
+    ],
+    "source": [
+      {
+        "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+        "path": "research/boot/phase22/RESULT-W01-LEGACY1-23J3V.json",
+        "blob": "5dfba141ff19f32c92f707221bcbd506103db823"
+      },
+      {
+        "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+        "path": "research/boot/phase22/RESULT-W01-LEGACY1-23J3W.json",
+        "blob": "2255141758fd5c315f89fa8f32a55dabf8f0ee65"
+      },
+      {
+        "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+        "path": "research/boot/phase22/REPORT_23J3W.md",
+        "blob": "10cee7bcda1304efe0b120669040430610e81919"
+      }
+    ],
+    "local_inputs": [],
+    "tools": {
+      "intake": "GitHub exact file read and source metadata comparison"
+    },
+    "test_runs": [],
+    "parent_evidence": [
+      "EVID-INT-0001@1"
+    ],
+    "model_ids": [
+      "phase16-lift-sha256:449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463"
+    ],
+    "engine_ids": [
+      "GCC-host-Phase16-C",
+      "W01-independent-C-query"
+    ],
+    "oracle_ids": [
+      "W01-ordered-trace-and-semantic-assertions"
+    ],
+    "fixture_ids": [
+      "W01-J3v-J3w-explicit-events"
+    ],
+    "hardware_validation": "not_run",
+    "result_sha256": null
+  },
+  "claims": [],
+  "evidence": [
+    "EVID-INT-0001@1"
+  ],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/phase22/RESULT-W01-LEGACY1-23J3V.json",
+      "blob": "5dfba141ff19f32c92f707221bcbd506103db823"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/phase22/RESULT-W01-LEGACY1-23J3W.json",
+      "blob": "2255141758fd5c315f89fa8f32a55dabf8f0ee65"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/phase22/REPORT_23J3W.md",
+      "blob": "10cee7bcda1304efe0b120669040430610e81919"
+    }
+  ],
+  "review": []
+}

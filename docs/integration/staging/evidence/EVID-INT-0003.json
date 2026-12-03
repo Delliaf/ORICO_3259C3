@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "EVID-INT-0003",
+  "revision": 1,
+  "kind": "evidence",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "category": "differential",
+    "method": "INT intake of pinned author result envelopes/reports; not a new firmware execution.",
+    "scope": "CLASSIC downstream original retirement scoped author result; distinct seeded post-IU fixture.",
+    "assumptions": [],
+    "limitations": [
+      "No complete admission-to-retirement, v2 replay, physical delivery, busy path or actual IRQ proof."
+    ],
+    "source": [
+      {
+        "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+        "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-001.json",
+        "blob": "ecc17a5cd5d91e5e81a67efbe8a2c702f04c10fc"
+      }
+    ],
+    "local_inputs": [],
+    "tools": {
+      "intake": "GitHub exact file read and source metadata comparison"
+    },
+    "test_runs": [],
+    "parent_evidence": [
+      "EVID-INT-0001@1"
+    ],
+    "model_ids": [
+      "phase16-lift-sha256:449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463"
+    ],
+    "engine_ids": [
+      "GCC-host-Phase16-C",
+      "Phase10-opcode-fragment-VM"
+    ],
+    "oracle_ids": [
+      "CLASSIC-ordered-state-assertions"
+    ],
+    "fixture_ids": [
+      "CLASSIC-post-IU-seeded"
+    ],
+    "hardware_validation": "not_run",
+    "result_sha256": null
+  },
+  "claims": [],
+  "evidence": [
+    "EVID-INT-0001@1"
+  ],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-001.json",
+      "blob": "ecc17a5cd5d91e5e81a67efbe8a2c702f04c10fc"
+    }
+  ],
+  "review": []
+}

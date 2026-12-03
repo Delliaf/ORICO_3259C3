@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "EP-INT-0001",
+  "revision": 1,
+  "kind": "entry",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "b0",
+      "address_space": "CODE",
+      "start": "0xCA3C",
+      "end": "0xCA3C",
+      "context": "original helper entry"
+    }
+  ],
+  "payload": {
+    "body": "FN-INT-0001@1",
+    "contexts": [
+      "Original bounded logical W2 b0 entry"
+    ],
+    "reachability": "bounded",
+    "abi": [
+      "ABI-INT-0001@1"
+    ],
+    "edges": [],
+    "shared_tail": []
+  },
+  "claims": [],
+  "evidence": [
+    "EVID-INT-0013@1"
+  ],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+      "path": "tools/ghidra-jms56x/ABI_CONTRACTS.md",
+      "blob": "75fb91a7c3e724cdfcaec8d6a2b8842eb96a7b9d"
+    }
+  ],
+  "review": []
+}

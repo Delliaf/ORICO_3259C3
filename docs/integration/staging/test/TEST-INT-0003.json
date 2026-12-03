@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "TEST-INT-0003",
+  "revision": 1,
+  "kind": "test",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "id": "W01-23J3W-local",
+    "source": [
+      {
+        "commit": "6ef38d14fb97b7ad3221b305948665d14aa0c2be",
+        "path": "research/boot/phase22/jm_w2_discovery_query23.c",
+        "blob": "d572d67230d969ca123658c1749c674a87ac64b2"
+      },
+      {
+        "commit": "6ef38d14fb97b7ad3221b305948665d14aa0c2be",
+        "path": "research/boot/phase22/w2_discovery_query23_test.py",
+        "blob": "c525776a6225e1d5ba2ecf86c12ddf0681f70263"
+      },
+      {
+        "commit": "6ef38d14fb97b7ad3221b305948665d14aa0c2be",
+        "path": "research/boot/phase22/w2_discovery_query23.json",
+        "blob": "727144358f537e5b981a1a3df2140f127c714a16"
+      }
+    ],
+    "inputs": [
+      {
+        "label": "Owner-local Phase16 unified research archive",
+        "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+        "availability": "verified_local",
+        "scope": "Private local only; extracted manifest rechecked; rehash on resume"
+      },
+      {
+        "label": "Two matching owner-local raw Flash copies",
+        "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+        "availability": "verified_local",
+        "scope": "512 KiB each; never send to CI or development Git"
+      },
+      {
+        "label": "Generated W2 reference lift",
+        "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+        "availability": "verified_local",
+        "scope": "Private generated reference; not independent native execution"
+      }
+    ],
+    "command": "python3 research/boot/phase22/w2_discovery_query23_test.py /owner-local/phase16 /owner-local/verified_flash.bin (both matching Flash copies)",
+    "tool_versions": {
+      "GCC": "14.2.0",
+      "Python": "3.13.5"
+    },
+    "outcome": "pass",
+    "exit_code": 0,
+    "expected": "Exact ordered trace and selected final state for dispatcher; connected limit transfer, error retention and real continuation assertions.",
+    "actual": "8192 standalone C comparisons and 6144 connected sessions with initial C comparison; 43008 returns,293376 reads,638240 writes,3855264 steps,6144 TI; identical complete reports.",
+    "result_sha256": "bfae569bc86a46733205a212b1adef1bf298dd564a3b67d6829ec6bb6573f9c1",
+    "limitations": [
+      "Original-equivalence host C at 8E9B only; connected remainder uses same generated reference and separate assertions.",
+      "Explicit synthetic descriptor status, timer and TI events; no real discovery ingress or physical mapping.",
+      "Failure stops before CBAD; success stops before B539. AEA8 selected but body unqualified.",
+      "Target SDCC/link, independent native/Ghidra replay, actual IRQ/DMA and hardware NOT RUN; no image/release."
+    ],
+    "oracle": "Independent semantic C for query and separate expected assertions for connected original paths",
+    "engine": "Owner-local Phase16 W2 generated C reference, GCC host; not independent hardware engine",
+    "negative_controls": [
+      "Change index2 query selector from2 to3: exit1 exact trace assertion."
+    ]
+  },
+  "claims": [],
+  "evidence": [
+    "EVID-INT-0005@1"
+  ],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/phase22/RESULT-W01-LEGACY1-23J3W.json",
+      "blob": "2255141758fd5c315f89fa8f32a55dabf8f0ee65"
+    }
+  ],
+  "review": []
+}

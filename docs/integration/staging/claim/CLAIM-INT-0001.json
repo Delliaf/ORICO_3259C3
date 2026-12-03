@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "CLAIM-INT-0001",
+  "revision": 1,
+  "kind": "claim",
+  "status": "observed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "proposition": "Metadata-level F05 lineage agreement; W04 wait gate and local later error-lifetime result are compatible.",
+    "applicability": "Pinned metadata and scoped model reports only.",
+    "alternatives": [],
+    "unknowns": [
+      "Physical truth and independent firmware replay"
+    ],
+    "resolution": "No repeated audit of unchanged metadata; original behavior and profile gates remain blocked.",
+    "invalidates": []
+  },
+  "claims": [],
+  "evidence": [
+    "EVID-INT-0001@1",
+    "EVID-INT-0002@1"
+  ],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-01.json",
+      "blob": "cede4b568e44c0cc4ed19bced27ca417f555769e"
+    },
+    {
+      "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-02.json",
+      "blob": "b5fd78c306c8b8fbbb53902300706fa481d9c665"
+    },
+    {
+      "commit": "26a00fb7e1c738403c8bc854ac674b5d18a7a23a",
+      "path": "docs/integration/F05-LINEAGE.json",
+      "blob": "e0d5277cfe137ff0cebf32c8d8a47f9f66dc1116"
+    }
+  ],
+  "review": [
+    "AUD-TASK-17-002-01@1"
+  ]
+}

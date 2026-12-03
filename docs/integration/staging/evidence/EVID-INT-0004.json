@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "EVID-INT-0004",
+  "revision": 1,
+  "kind": "evidence",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "category": "bounded_contract",
+    "method": "INT intake of pinned author result envelopes/reports; not a new firmware execution.",
+    "scope": "CLASSIC proposed lifecycle acceptance model: 1600 single-event and 64000 two-event cases, seven abstract negative variants rejected.",
+    "assumptions": [],
+    "limitations": [
+      "Same author/table policy, no original/candidate execution or independent oracle; reset/rollover/IRQ/delivery excluded."
+    ],
+    "source": [
+      {
+        "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+        "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-002.json",
+        "blob": "0833befb31e7dd9137e6a1ee178ade44ae920362"
+      }
+    ],
+    "local_inputs": [],
+    "tools": {
+      "intake": "GitHub exact file read and source metadata comparison"
+    },
+    "test_runs": [],
+    "parent_evidence": [],
+    "model_ids": [],
+    "engine_ids": [
+      "Python-abstract-model"
+    ],
+    "oracle_ids": [
+      "CLASSIC-same-session-policy-table"
+    ],
+    "fixture_ids": [
+      "two-owner-abstract-events"
+    ],
+    "hardware_validation": "not_run",
+    "result_sha256": null
+  },
+  "claims": [],
+  "evidence": [],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-002.json",
+      "blob": "0833befb31e7dd9137e6a1ee178ade44ae920362"
+    }
+  ],
+  "review": []
+}

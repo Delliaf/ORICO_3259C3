@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "ABI-INT-0001",
+  "revision": 1,
+  "kind": "abi",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "b0",
+      "address_space": "CODE",
+      "start": "0xCA3C",
+      "end": "0xCA5D",
+      "context": "bounded original helper allocation per W08/GHIDRA; b0 tested"
+    }
+  ],
+  "payload": {
+    "entry": "EP-INT-0001@1",
+    "context": "Historical Ghidra/native synthetic W2 b0 helper, 4 PSW banks x 2 DPS entry choices in bounded contracts",
+    "inputs": [
+      "Selected logical XDATA sequential values; entry PSW bank and DPS"
+    ],
+    "outputs": [
+      "CY is semantic all-zero result; ACC and entry-bank R6/R7 state effects"
+    ],
+    "preserved": [
+      "B",
+      "inactive DPTR and selector",
+      "other modeled non-frame IRAM within tested context"
+    ],
+    "clobbered": [
+      "ACC",
+      "CY",
+      "entry-bank R6/R7",
+      "selected DPTR"
+    ],
+    "stack": "Known synthetic return frame; net return restores tested SP; no general nested/IRQ stack proof",
+    "register_bank": "Dynamic entry bank, not fixed bank0",
+    "dptr": "Selected DPTR ends at final accessed cell; sequential, not atomic",
+    "ie_e8": "No general IE/E8 contract established",
+    "call_return_irq": "Ordinary LCALL/RET in bounded context; actual caller carry consumer observed historically; asynchronous IRQ excluded",
+    "unknowns": [
+      "Physical meaning of memory values",
+      "Unresolved dynamic CODE/data/IRQ paths",
+      "Full target composition and arbitrary stack"
+    ]
+  },
+  "claims": [],
+  "evidence": [
+    "EVID-INT-0013@1"
+  ],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+      "path": "tools/ghidra-jms56x/ABI_CONTRACTS.md",
+      "blob": "75fb91a7c3e724cdfcaec8d6a2b8842eb96a7b9d"
+    },
+    {
+      "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+      "path": "tools/ghidra-jms56x/PRACTICAL_ABI.md",
+      "blob": "10f7bd78d4146c52c17d2a36dbc6ce5d733fce64"
+    }
+  ],
+  "review": []
+}

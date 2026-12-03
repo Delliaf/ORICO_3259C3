@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "EVID-INT-0011",
+  "revision": 1,
+  "kind": "evidence",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "category": "differential",
+    "method": "INT intake of pinned author result envelopes/reports; not a new firmware execution.",
+    "scope": "INFRA fresh source-only SDCC compile/link 7 registered instances twice, actual exact compiled hashes; INT verified 13/13 source blobs unchanged at historical compiler pin and current W08 head.",
+    "assumptions": [],
+    "limitations": [
+      "No original input, packed qualification, new uCsim run, physical safety or independent semantic proof. No compile artifact exported."
+    ],
+    "source": [
+      {
+        "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+        "path": "docs/infra/RESULT-INFRA-TASK-17-003-002.json",
+        "blob": "aa27fc23bc346e45c4fe2297e93224f844e3ade7"
+      },
+      {
+        "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+        "path": "docs/infra/TASK-17-003-EXECUTION.md",
+        "blob": "bf4451846dddafdc0f99408e1e1831e03b4497b3"
+      },
+      {
+        "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+        "path": "patches/native/ci_compile.py",
+        "blob": "0e6dcc4dd6c91a81937b6187523357378cba6268"
+      }
+    ],
+    "local_inputs": [],
+    "tools": {
+      "intake": "GitHub exact file read and source metadata comparison"
+    },
+    "test_runs": [],
+    "parent_evidence": [],
+    "model_ids": [],
+    "engine_ids": [
+      "SDCC-4.5.0-15242"
+    ],
+    "oracle_ids": [
+      "registered-compiled-hashes-and-map"
+    ],
+    "fixture_ids": [
+      "W08-pinned-13-sources"
+    ],
+    "hardware_validation": "not_applicable",
+    "result_sha256": null
+  },
+  "claims": [],
+  "evidence": [],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+      "path": "docs/infra/RESULT-INFRA-TASK-17-003-002.json",
+      "blob": "aa27fc23bc346e45c4fe2297e93224f844e3ade7"
+    },
+    {
+      "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+      "path": "docs/infra/TASK-17-003-EXECUTION.md",
+      "blob": "bf4451846dddafdc0f99408e1e1831e03b4497b3"
+    },
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "patches/native/ci_compile.py",
+      "blob": "0e6dcc4dd6c91a81937b6187523357378cba6268"
+    }
+  ],
+  "review": []
+}
