@@ -1,0 +1,759 @@
+{
+  "scope": "Author result metadata and exact source lineage; no independent execution or promotion",
+  "rows": [
+    {
+      "id": "RESULT-GHIDRA-legacy20-003",
+      "revision": 1,
+      "checkpoint": "63a1f827162d67497b8de359007d07aca9b50f11",
+      "role": "GHIDRA",
+      "pin": {
+        "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+        "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-003.json",
+        "blob": "7f2df5dd2cfeb3a6913b98375eff2ac57f468d48"
+      },
+      "tests": [
+        {
+          "id": "GHIDRA-SYNTHETIC-PROBE-LOG-20261203",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "63a1f827162d67497b8de359007d07aca9b50f11",
+              "path": "tools/ghidra-jms56x/probe_annotation_environment.py",
+              "blob": "8b99cd1d3a7667ef0ccfc82cd4d32399c47b7bfe"
+            }
+          ],
+          "engine": "Python local synthetic log validation",
+          "oracle": "Explicit expected markers/status, required import and rejected false success."
+        },
+        {
+          "id": "GHIDRA-SYNTHETIC-API-20261203",
+          "outcome": "not_run",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "63a1f827162d67497b8de359007d07aca9b50f11",
+              "path": "tools/ghidra-jms56x/probe_annotation_environment.py",
+              "blob": "8b99cd1d3a7667ef0ccfc82cd4d32399c47b7bfe"
+            },
+            {
+              "commit": "63a1f827162d67497b8de359007d07aca9b50f11",
+              "path": "tools/ghidra-jms56x/W2AnnotationEnvironmentProbe.java",
+              "blob": "abfcdb242258229d61b97ea3de477b2a501be828"
+            },
+            {
+              "commit": "63a1f827162d67497b8de359007d07aca9b50f11",
+              "path": "tools/ghidra-jms56x/W2EvidenceAnnotate.java",
+              "blob": "ac517127bee044056cd070a2dfbf792d55c62198"
+            }
+          ],
+          "engine": "Not exercised",
+          "oracle": "Actual Ghidra listing state, unchanged synthetic CODE/function count, production identity rejection log."
+        }
+      ],
+      "limits": [
+        "Scoped author acknowledgement only, not a second AUDIT or new acceptance stage.",
+        "No actual headless API, original replay, target, physical, hardware or release qualification; no repeated historical test."
+      ],
+      "negatives": [
+        "Actual ATL status Stopped, no restart. Carry source comment about denied reads exceeds established scope, documented as non-blocking wording caveat; accepted overlay excludes this behavior."
+      ],
+      "dependencies": [
+        {
+          "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+          "path": "docs/management/schemas.json",
+          "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+        },
+        {
+          "commit": "d5b7f33bb1767f717a793d81c4ccc604a91e0838",
+          "path": "docs/infra/TASK-17-005-ENVIRONMENT.md",
+          "blob": "14493396b8c30dcb3e801cd13963952cfc1dd865"
+        },
+        {
+          "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+          "path": "docs/integration/adoption/CARRY-CONTRACT.json",
+          "blob": "511dcf2cf969f69ccc6d33156bb9ee061f137ac7"
+        },
+        {
+          "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+          "path": "docs/integration/adoption/CARRY-CONTRACT.md",
+          "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
+        },
+        {
+          "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+          "path": "docs/audit/reviews/AUD-TASK-17-001-02.json",
+          "blob": "391e7d513989af3d86da4b8964094f73b0e38f9e"
+        },
+        {
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/native/carry_zero.c",
+          "blob": "f495e6943f25fdcbad1c2749ce3f4989512edea6"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/HANDOFF.md",
+          "blob": "78456d91d55420e3592dc376c9f16b5b69fa8942"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/diag/HANDOFF.md",
+          "blob": "231c3107813e7711bcaf25333f371299492625b3"
+        },
+        {
+          "commit": "4a51d5c241f683bfeff8e4289d0fa41a94910ad2",
+          "path": "emulator/HANDOFF.md",
+          "blob": "ccc62dff32bfbf320194df358e3038703713f55e"
+        },
+        {
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/HANDOFF.md",
+          "blob": "1059c230006414c7474ebbe61f06cff31eaedbc5"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-GHIDRA-legacy20-004",
+      "revision": 1,
+      "checkpoint": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+      "role": "GHIDRA",
+      "pin": {
+        "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+        "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-004.json",
+        "blob": "1f202c7ff4d241180827da85d94a9da3e49c9e41"
+      },
+      "tests": [
+        {
+          "id": "GHIDRA-PERSISTENT-ANNOTATION-API-20261203",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+              "path": "tools/ghidra-jms56x/W2EvidenceAnnotate.java",
+              "blob": "02983ceb3a9c9f6361b7313e4ad3e6f0d87b034b"
+            },
+            {
+              "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+              "path": "tools/ghidra-jms56x/W2AnnotationEnvironmentProbe.java",
+              "blob": "0a43c536ada973382f7bd8349e280a6095cf0010"
+            },
+            {
+              "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+              "path": "tools/ghidra-jms56x/probe_annotation_environment.py",
+              "blob": "5ab3afa5f424267cef0effabb2a03cccb230b9ca"
+            },
+            {
+              "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+              "path": "tools/ghidra-jms56x/annotation-transaction-results.json",
+              "blob": "cee79fed06435c323b2bea2cebf9c87e4036d6e7"
+            }
+          ],
+          "engine": "Actual Ghidra 12.2/JDK25",
+          "oracle": "Actual Ghidra listing state and transaction presence, memory bytes, function count, log exception and marker."
+        },
+        {
+          "id": "GHIDRA-ANNOTATION-UPDATED-SOURCE-20261203",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+              "path": "tools/ghidra-jms56x/W2EvidenceAnnotate.java",
+              "blob": "02983ceb3a9c9f6361b7313e4ad3e6f0d87b034b"
+            },
+            {
+              "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+              "path": "tools/ghidra-jms56x/W2AnnotationEnvironmentProbe.java",
+              "blob": "0a43c536ada973382f7bd8349e280a6095cf0010"
+            },
+            {
+              "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+              "path": "tools/ghidra-jms56x/probe_annotation_environment.py",
+              "blob": "5ab3afa5f424267cef0effabb2a03cccb230b9ca"
+            },
+            {
+              "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+              "path": "tools/ghidra-jms56x/test_w2_annotation_model.py",
+              "blob": "1b617595b34ae3863dadd9566b20b5ea210cc02c"
+            },
+            {
+              "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+              "path": "tools/ghidra-jms56x/qualify_local.py",
+              "blob": "bb56138fd2f72164a1632620fcac0b96a858d7c9"
+            },
+            {
+              "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+              "path": "tools/ghidra-jms56x/test_qualify_local.py",
+              "blob": "35cf8e0a83c83471eaad57cbf0765254f149703f"
+            }
+          ],
+          "engine": "Java test double/Python",
+          "oracle": "Existing test assertions plus headless/remaining transaction negative controls and exact pin checks."
+        }
+      ],
+      "limits": [
+        "Actual source-only synthetic Ghidra API and wrong-image rejection only; no positive original, native original, physical/target/release qualification.",
+        "No change to original identity or plan gate; no private transfer."
+      ],
+      "negatives": [
+        "INFRA prior nested rollback failure preserved. Initial uppercase role refused exit64, documented exact lowercase route used. Actual wrong synthetic image rejected."
+      ],
+      "dependencies": [
+        {
+          "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+          "path": "docs/management/schemas.json",
+          "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+        },
+        {
+          "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+          "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+          "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+        },
+        {
+          "commit": "2e0e3f23f53e42c30e7a4f081aa30596c9661c64",
+          "path": "docs/infra/TASK-17-006-PERSISTENT-ENVIRONMENT.md",
+          "blob": "72cbfb1123cac54be57bf425ed7a2df67ee044fc"
+        },
+        {
+          "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+          "path": "docs/integration/adoption/CARRY-CONTRACT.json",
+          "blob": "511dcf2cf969f69ccc6d33156bb9ee061f137ac7"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/HANDOFF.md",
+          "blob": "78456d91d55420e3592dc376c9f16b5b69fa8942"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/diag/HANDOFF.md",
+          "blob": "231c3107813e7711bcaf25333f371299492625b3"
+        },
+        {
+          "commit": "fa91e34c11c5736a92b69d5e088dd8032ccd0ac3",
+          "path": "emulator/HANDOFF.md",
+          "blob": "25448e6a2aef904638a7d7e8700b49b214a2a111"
+        },
+        {
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/HANDOFF.md",
+          "blob": "1059c230006414c7474ebbe61f06cff31eaedbc5"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-GHIDRA-legacy20-005",
+      "revision": 1,
+      "checkpoint": "90ee0203366008fe4de0d2fb9aa178b98ada9d48",
+      "role": "GHIDRA",
+      "pin": {
+        "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+        "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-005.json",
+        "blob": "6fcf4d90ce956a8ba830f5b2138e2b3fae0fb560"
+      },
+      "tests": [
+        {
+          "id": "GHIDRA-CLASSIFIED-REAL-SYNTHETIC",
+          "outcome": "pass",
+          "result_sha256": "b5da2facc26b04e5b61570056c252ebe63b36a933b9e9ecff520059f80534749",
+          "source": [
+            {
+              "commit": "90ee0203366008fe4de0d2fb9aa178b98ada9d48",
+              "path": "tools/ghidra-jms56x/ClassifiedDecompile.java",
+              "blob": "48b3341623cadcf849e3cbcd5f1597dfd9285762"
+            },
+            {
+              "commit": "90ee0203366008fe4de0d2fb9aa178b98ada9d48",
+              "path": "tools/ghidra-jms56x/classified_decompiler.py",
+              "blob": "d5dce881b182e36d42059180a7aae4f3d8142365"
+            },
+            {
+              "commit": "90ee0203366008fe4de0d2fb9aa178b98ada9d48",
+              "path": "tools/ghidra-jms56x/classified-synthetic-results.json",
+              "blob": "83a4c7488eb64e00a1aef80ece722d8ec01a89d3"
+            }
+          ],
+          "engine": "Actual Ghidra12.2/JDK25",
+          "oracle": "Independent Python machine-flow decoder, instruction/file inventory and expected synthetic return values."
+        },
+        {
+          "id": "GHIDRA-CLASSIFIED-INLINE-SEMANTIC-LOCAL",
+          "outcome": "pass",
+          "result_sha256": "bdc0c281d953364865d6b9764cdd31c416e3a7ef5017d053ffa1a6c4f8d4e2cd",
+          "source": [
+            {
+              "commit": "90ee0203366008fe4de0d2fb9aa178b98ada9d48",
+              "path": "tools/ghidra-jms56x/classified_decompiler.py",
+              "blob": "d5dce881b182e36d42059180a7aae4f3d8142365"
+            },
+            {
+              "commit": "90ee0203366008fe4de0d2fb9aa178b98ada9d48",
+              "path": "tools/ghidra-jms56x/classified_semantic_flow.py",
+              "blob": "736ae5ed0646db830d59c936469cec344eaa7d4b"
+            },
+            {
+              "commit": "90ee0203366008fe4de0d2fb9aa178b98ada9d48",
+              "path": "tools/ghidra-jms56x/classified-semantic-flow-results.json",
+              "blob": "7816c12925bba721eace544c50689e9cddcc4b9c"
+            }
+          ],
+          "engine": "Python local graph reconstruction",
+          "oracle": "Original encoded table vs archived case records, classified boundaries, independent machine CFG, exact repeat."
+        }
+      ],
+      "limits": [
+        "Actual new Ghidra synthetic only; original plan/semantic graph local, not complete original C or verified ABI.",
+        "No private transfer or physical, target, deployment or release approval."
+      ],
+      "negatives": [
+        "Draft decoder bit permutation corrected; exact archives and inner checks pass.",
+        "Nine W2 special transfers retained opaque; full original Ghidra unavailable locally; public exact toolchain download failed."
+      ],
+      "dependencies": [
+        {
+          "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+          "path": "docs/management/schemas.json",
+          "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+        },
+        {
+          "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+          "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+          "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+        },
+        {
+          "commit": "a05d2f507f7b9250a5a606ac10adcf8c7deb6bf4",
+          "path": "research/boot/phase22/HANDOFF.md",
+          "blob": "f1c0ef06c508f902a8a13bc683433a287647072d"
+        },
+        {
+          "commit": "a05d2f507f7b9250a5a606ac10adcf8c7deb6bf4",
+          "path": "research/boot/diag/HANDOFF.md",
+          "blob": "b5d15c13bffb3d759e4e85e9182bdd5f5827b121"
+        },
+        {
+          "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+          "path": "emulator/HANDOFF.md",
+          "blob": "012de4696bbf5c715783edab777f0e8abedba6d6"
+        },
+        {
+          "commit": "61508aac3e62e4a5980bb7bbeddffc4da81846a2",
+          "path": "research/recovery/classic/HANDOFF.md",
+          "blob": "d1a34af94a254c460a64afb8ae27b3d47492a827"
+        },
+        {
+          "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
+          "path": "release/handoffs/2026-12-03-W08.34-w1-and-portable-cache.md",
+          "blob": "561bd14db86484cdd29e39a7e98aabc6367a6d94"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-GHIDRA-legacy20-006",
+      "revision": 1,
+      "checkpoint": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+      "role": "GHIDRA",
+      "pin": {
+        "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+        "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-006.json",
+        "blob": "3f1b6a50f6af5202973dd3ab772a264732308df8"
+      },
+      "tests": [
+        {
+          "id": "GHIDRA-ORIGINAL-CLASSIFIED-20261203",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+              "path": "tools/ghidra-jms56x/prepare_owner.py",
+              "blob": "1692aa79fcfd889dc640b0effb66dd7eb14a6ab9"
+            },
+            {
+              "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+              "path": "tools/ghidra-jms56x/owner-classification-source-pins.json",
+              "blob": "04fe0a240f8b49534a0b9732c92fcb470ba2a013"
+            },
+            {
+              "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+              "path": "tools/ghidra-jms56x/ClassifiedDecompile.java",
+              "blob": "48b3341623cadcf849e3cbcd5f1597dfd9285762"
+            },
+            {
+              "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+              "path": "tools/ghidra-jms56x/classified_decompiler.py",
+              "blob": "d5dce881b182e36d42059180a7aae4f3d8142365"
+            },
+            {
+              "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+              "path": "tools/ghidra-jms56x/original-decompile-results.json",
+              "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+            }
+          ],
+          "engine": "Actual Ghidra12.2/JDK25, original owner private input",
+          "oracle": "Exact original/classification/roots SHA256, independent encoded raw CFG, manifest and file inventory."
+        },
+        {
+          "id": "GHIDRA-PERSISTENT-ORIGINAL-PROJECTS-20261203",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+              "path": "tools/ghidra-jms56x/ClassifiedProject.java",
+              "blob": "e56f7cc44dd10829c69b6159e7c4c1d3c572c8d0"
+            },
+            {
+              "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+              "path": "tools/ghidra-jms56x/W2EvidenceAnnotate.java",
+              "blob": "02983ceb3a9c9f6361b7313e4ad3e6f0d87b034b"
+            },
+            {
+              "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+              "path": "tools/ghidra-jms56x/w2-evidence-comments.tsv",
+              "blob": "37790d4a505f33e36a88eafa42c16276b1a866da"
+            },
+            {
+              "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+              "path": "tools/ghidra-jms56x/persistent-project-results.json",
+              "blob": "582312462f818cc1b137eabebfe2adefe779ee0f"
+            }
+          ],
+          "engine": "Actual Ghidra12.2/JDK25",
+          "oracle": "Exact plan and CODE, instruction and function bodies, symbols/comments, separate re-open, annotation markers."
+        },
+        {
+          "id": "GHIDRA-ORIGINAL-C-QUALITY-20261203",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+              "path": "tools/ghidra-jms56x/audit_classified_c.py",
+              "blob": "f479c8462e7c215d4a5c583dd785fa014913907c"
+            },
+            {
+              "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+              "path": "tools/ghidra-jms56x/c-quality-results.json",
+              "blob": "4983f7ec30932382a24b9cccd028633047492015"
+            },
+            {
+              "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+              "path": "tools/ghidra-jms56x/original-decompile-results.json",
+              "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+            }
+          ],
+          "engine": "Python original output audit",
+          "oracle": "Exact plans and raw CFG; C warning-to-call and body membership correlation."
+        }
+      ],
+      "limits": [
+        "Actual original structural C/P-code and persistent project qualification only, no verified full semantic C, placement, hardware or release.",
+        "Private artifacts held on authorized owner server, not Git or Actions."
+      ],
+      "negatives": [
+        "40 C regions have warnings, including71 PIC-to-branch warnings at actual direct internal call sites;35 other internal-call memberships lack warning; 709 unknown type regions. 32 entries remain refused by ordinary planner."
+      ],
+      "dependencies": [
+        {
+          "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+          "path": "docs/management/schemas.json",
+          "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+        },
+        {
+          "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+          "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+          "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+        },
+        {
+          "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+          "path": "research/boot/phase22/HANDOFF.md",
+          "blob": "52ea22ac44fa5628edfc6d149d37177f3c1c6746"
+        },
+        {
+          "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+          "path": "research/boot/diag/HANDOFF.md",
+          "blob": "153c7310acc5fdfac242165a26f56e8b108deb33"
+        },
+        {
+          "commit": "ba01f9b61600d0cea0a5a3139abcbb214f375a4d",
+          "path": "emulator/HANDOFF.md",
+          "blob": "6fc40ff194df411818058f560f8a35baeb07dff7"
+        },
+        {
+          "commit": "7a01ed1e5776fd7ef8d0fce6436997e28eb0b615",
+          "path": "research/recovery/classic/HANDOFF.md",
+          "blob": "6f5348c1fe97af46ee39b2aa07e4ee557ca6cc97"
+        },
+        {
+          "commit": "f6c50ad11434aaed4d3c19aa07167854bd828e05",
+          "path": "release/handoffs/resume.json",
+          "blob": "e9c95870680e55a188c2942757d50b526984dbc8"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-GHIDRA-legacy20-007",
+      "revision": 1,
+      "checkpoint": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+      "role": "GHIDRA",
+      "pin": {
+        "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+        "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-007.json",
+        "blob": "38bd83cb956a0732fdece50e673389df7473d072"
+      },
+      "tests": [
+        {
+          "id": "GHIDRA-INTERNAL-CALL-CONTEXT",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+              "path": "tools/ghidra-jms56x/InternalCallContext.java",
+              "blob": "eb616c98900f364ed418c1ce9f6ccb3da7d46231"
+            },
+            {
+              "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+              "path": "tools/ghidra-jms56x/internal-call-context-results.json",
+              "blob": "01fd1a651630a2fffa0aa898996b47b3b272201c"
+            }
+          ],
+          "engine": "Actual Ghidra12.2",
+          "oracle": "Exact original plans, raw call identities and high P-code; previous quality inventory."
+        },
+        {
+          "id": "GHIDRA-PERSISTENT-CARRY-ABI",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+              "path": "tools/ghidra-jms56x/ClassifiedCarryABI.java",
+              "blob": "2e0b1bcf9eb7d8c02e91574e173d7a0f7233c5a0"
+            },
+            {
+              "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+              "path": "tools/ghidra-jms56x/classified-carry-abi-results.json",
+              "blob": "65fdd146a813fa715ee72671d4554c496dc482d4"
+            }
+          ],
+          "engine": "Actual Ghidra12.2",
+          "oracle": "Actual high P-code output storage and branch dependencies, exact project recheck."
+        },
+        {
+          "id": "GHIDRA-CALLER-ABI-EVIDENCE",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+              "path": "tools/ghidra-jms56x/caller_abi_evidence.py",
+              "blob": "fb5d622bd448eb37e6292fe300eb210bfb28a384"
+            },
+            {
+              "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+              "path": "tools/ghidra-jms56x/caller-abi-evidence-results.json",
+              "blob": "50e4b1cd1009f4c4cb27bfc05665fefdcc8a3bba"
+            }
+          ],
+          "engine": "Python existing P-code abstract model",
+          "oracle": "Exact P-code/CFG, encoded first operand and bounded leaf must-write/known-bit transfer."
+        },
+        {
+          "id": "GHIDRA-CONSTANT-CALLER-CROSS-ENGINE",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+              "path": "tools/ghidra-jms56x/ConstantCallerReplay.java",
+              "blob": "99750c8322447a27be248dfeaedbf4ddd0be0432"
+            },
+            {
+              "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+              "path": "tools/ghidra-jms56x/native_constant_caller.c",
+              "blob": "2bde499f5f8192f29f3ea955dd0b1cbb121fd231"
+            },
+            {
+              "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+              "path": "tools/ghidra-jms56x/constant_caller_replay.py",
+              "blob": "3072830f2f01a38a598327dfc537d821f9dd80d2"
+            },
+            {
+              "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+              "path": "tools/ghidra-jms56x/constant-caller-replay-results.json",
+              "blob": "dee2aa0b2d1e5034bb2a0736a06ccc5421a645c7"
+            }
+          ],
+          "engine": "Ghidra12.2 and independent native core abefb33d",
+          "oracle": "Independent current pinned native CPU vs EmulatorHelper and constant model value/first consumer semantics."
+        },
+        {
+          "id": "GHIDRA-CONSTANT-RETURN-CONTEXT",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+              "path": "tools/ghidra-jms56x/ConstantReturnContext.java",
+              "blob": "dfbb598e6454b26328f0c03e83f34bd0b605a933"
+            },
+            {
+              "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+              "path": "tools/ghidra-jms56x/constant-return-context-results.json",
+              "blob": "3e0840aa2f4653f2646fd2b13fea09b54634d3aa"
+            }
+          ],
+          "engine": "Actual Ghidra12.2",
+          "oracle": "Actual high P-code output storage, first consumer def-use and exact internal call target identity."
+        }
+      ],
+      "limits": [
+        "Bounded contextual C and finite original cross-engine result/consumer verification, not global semantic C, physical, target or release approval.",
+        "No new original transfer; all raw outputs private."
+      ],
+      "negatives": [
+        "64 native strict SFR exclusions at two W1 sites; no successful native evidence there.",
+        "Six fully replayed W1 sites outside ordinary C, W1 selected ACC already correct; remaining 20 warning records in previous affected internal-call regions, unknown types and special flow remain."
+      ],
+      "dependencies": [
+        {
+          "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+          "path": "docs/management/schemas.json",
+          "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+        },
+        {
+          "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+          "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+          "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+        },
+        {
+          "commit": "eb3da36ae5721facad1d2d8fd3f5b7b42272ef7a",
+          "path": "research/boot/phase22/HANDOFF.md",
+          "blob": "b43a25db90a5c59f67a955dc3e5291aab1a733ac"
+        },
+        {
+          "commit": "eb3da36ae5721facad1d2d8fd3f5b7b42272ef7a",
+          "path": "research/boot/diag/HANDOFF.md",
+          "blob": "e00c949c5a30cd44fd925da9805eb6c9347c65ac"
+        },
+        {
+          "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+          "path": "emulator/HANDOFF.md",
+          "blob": "ec5e8237ec72ac385f9ffec85a7da0ea5f7a30f9"
+        },
+        {
+          "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+          "path": "emulator/core/cpu.c",
+          "blob": "9d415598e8aec1af21f6a8b890dcf1ed4c6e3820"
+        },
+        {
+          "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+          "path": "emulator/core/cpu.h",
+          "blob": "b6ef4ddde296a36a0ecaf445ec343754b61c198b"
+        },
+        {
+          "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+          "path": "emulator/core/w1_cpu.h",
+          "blob": "6531553378c6b952ba20e4a86b016140fcd49eb8"
+        },
+        {
+          "commit": "5bd651cf2106da9178ac39ab2eafde8345358499",
+          "path": "research/recovery/classic/HANDOFF.md",
+          "blob": "f05cf5d6224f47e07db48240b48993f3111c16b7"
+        },
+        {
+          "commit": "0f932277720918f679b5350272527df2c258e520",
+          "path": "release/handoffs/resume.json",
+          "blob": "7f1ee4584f9acea44e867dd0ab2e031dc5538339"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-GHIDRA-legacy20-008",
+      "revision": 1,
+      "checkpoint": "ab5938440a9a500949cce4e72b6360540f85beb1",
+      "role": "GHIDRA",
+      "pin": {
+        "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+        "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-008.json",
+        "blob": "48a2abb12625924ec3b8c0b72c44e0d0a7409084"
+      },
+      "tests": [
+        {
+          "id": "GHIDRA-SAVED-EXPORT-INTEGRITY",
+          "outcome": "pass",
+          "result_sha256": "0ab2693609606b2035c770ff75ae0a7d6c282e878763576c291ee77f7507cf72",
+          "source": [
+            {
+              "commit": "ab5938440a9a500949cce4e72b6360540f85beb1",
+              "path": "tools/ghidra-jms56x/verify_saved_exports.py",
+              "blob": "57c59414b932f18f11145f4ab3e7d7322b124db6"
+            },
+            {
+              "commit": "ab5938440a9a500949cce4e72b6360540f85beb1",
+              "path": "tools/ghidra-jms56x/test_verify_saved_exports.py",
+              "blob": "f8a6b7a0436858884e9644a129d2fbeff950bb50"
+            },
+            {
+              "commit": "ab5938440a9a500949cce4e72b6360540f85beb1",
+              "path": "tools/ghidra-jms56x/saved-export-integrity-results.json",
+              "blob": "ede2d9476aec3cefc71edbfe6ca371caac499d6f"
+            },
+            {
+              "commit": "ab5938440a9a500949cce4e72b6360540f85beb1",
+              "path": "tools/ghidra-jms56x/SAVED_EXPORT_INTEGRITY.md",
+              "blob": "7b0dc3cbf719f0be03651f7fc645f34470120334"
+            },
+            {
+              "commit": "ab5938440a9a500949cce4e72b6360540f85beb1",
+              "path": "tools/ghidra-jms56x/original-decompile-results.json",
+              "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+            }
+          ],
+          "engine": "Python standard library",
+          "oracle": "Historical published hashes and structural inventory, synthetic mutation tests"
+        }
+      ],
+      "limits": [
+        "Historical export inventory only; new C digest baseline, not prior C hash equivalence.",
+        "No new original replay, semantic, target, physical or release qualification."
+      ],
+      "negatives": [
+        "32 refused ordinary candidates unchanged; 13 conditional regions and six uncovered W1 callers not qualified."
+      ],
+      "dependencies": [
+        {
+          "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+          "path": "docs/management/schemas.json",
+          "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+        },
+        {
+          "commit": "13fee2b05c47bc8dec8170227c1bbbe05022e780",
+          "path": "research/boot/phase22/HANDOFF.md",
+          "blob": "b43a25db90a5c59f67a955dc3e5291aab1a733ac"
+        },
+        {
+          "commit": "13fee2b05c47bc8dec8170227c1bbbe05022e780",
+          "path": "research/boot/diag/HANDOFF.md",
+          "blob": "57d0de1ace2f5ac7962629279f9d5ab815800212"
+        },
+        {
+          "commit": "0a47f898e03498d7b9441f8b1624534893aa1191",
+          "path": "emulator/HANDOFF.md",
+          "blob": "3b27d989a071dc791d90a79f94778559cde74e26"
+        },
+        {
+          "commit": "ec6b4e205eb795174db6a33f14a978bf7c7ed5ac",
+          "path": "research/recovery/classic/HANDOFF.md",
+          "blob": "8f1e9a695901fa1209d34d083aadf608eab7b30c"
+        },
+        {
+          "commit": "0f932277720918f679b5350272527df2c258e520",
+          "path": "release/handoffs/resume.json",
+          "blob": "7f1ee4584f9acea44e867dd0ab2e031dc5538339"
+        }
+      ]
+    }
+  ]
+}
