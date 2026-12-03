@@ -9,21 +9,21 @@
     1,
     17
   ],
-  "verified_checkpoint": "4e4b402b4a75345e91041c54a4833a519086caab",
-  "observed_head": "4e4b402b4a75345e91041c54a4833a519086caab",
+  "verified_checkpoint": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+  "observed_head": "48d038c5df3388548fa07d74e5c67503dfa2890e",
   "owned_paths": [
     "research/boot/ except research/boot/diag/"
   ],
   "dependencies": [
     {
-      "commit": "fa0886d3f9f54d0a33294cf87d87fcde1de50f79",
+      "commit": "fa24901d780eb66b23b65b3dc784c7716335c995",
       "path": "research/boot/diag/HANDOFF.md",
       "blob": "b5d15c13bffb3d759e4e85e9182bdd5f5827b121"
     },
     {
-      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
       "path": "emulator/HANDOFF.md",
-      "blob": "299ee5e92cd3dba2b9e74a6ec93bfcd887fe18d2"
+      "blob": "7b6e93d1d17fe38dcd601cc1ee4fdc40da8d67f8"
     },
     {
       "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
@@ -31,14 +31,14 @@
       "blob": "2a073fbf560d2e17405ae29858155feb45ce1238"
     },
     {
-      "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+      "commit": "75f7fdf67dba93ba1392ba2196b0bf4fed2e1e90",
       "path": "research/recovery/classic/HANDOFF.md",
-      "blob": "1059c230006414c7474ebbe61f06cff31eaedbc5"
+      "blob": "d1a34af94a254c460a64afb8ae27b3d47492a827"
     },
     {
-      "commit": "d01be9ed6f5ff4f6476921590b94a3bf2aff068c",
+      "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
       "path": "release/handoffs/resume.json",
-      "blob": "f8e39cdaa7061c826ecb57452f06d258430ae1d4"
+      "blob": "895cca4aadd944dfd1c4c1ba39b57bac2d24bc43"
     },
     {
       "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
@@ -73,16 +73,17 @@
   ],
   "goal": "Faithful reconstruction of original JMS561U/0565 105.1.0.7 W1/W2, including original faults, through semantic C/ASM, HAL, scheduler, ROM ABI and qualified target build. Correction experiments separate; W05/CLASSIC and W08 own placement and image changes.",
   "understanding": "Original W2 views match; machine lift is not independent semantic source. W1 codec/inner checksums previously verified. Context discovery selector and stored context differ; actual physical mapping not proven. J3q connected reset-clear->double IDENTIFY->capacity->B1 showed zero RPM writes after reset in tested chain; TRIM override explains conditional false SSD. J3r separate experimental corrected RPM policy, not patched firmware.",
-  "current_state": "Phase23J.3y: small-stack-auto and large-stack-auto joint target link and 614/614 pass. Small 37 linker XRAM vs static-large261, peak SP9B from20 (123 bytes), actual complete host/target ordered trace1028 events/4112 bytes equal. No semantic source changes, no original transferred; owner authorized trusted server, use only required inputs.",
+  "current_state": "Phase23J.3z: AEA8 70-byte prior gap/32 instructions classified and reencoded; 4096 same-CPU query1->AEA8->query2 sessions; unrecognized mode preserves old47. 7F5D 14208 cases exact event and timer branches; counter value3 special path, no terminal retry proof. Two exact backup runs each, both oracle mutants rejected.",
   "active_tasks": [
     "Legacy issue #1 / PR14 reconstruction; formal TASK sequence reserved by LEAD, not assigned here."
   ],
   "completed": [
     "J3q connected init/B1; J3r separate experimental policy; J3s–J3v discovery lifecycle and admission; J3w semantic query dispatch and connected limit producer; J3x source-only target compile and synthetic joint execution.",
-    "J3y small stack-auto link, actual peak SP, full trace equality."
+    "J3y small stack-auto link, actual peak SP, full trace equality.",
+    "J3z mode-query continuation and startup admission contracts."
   ],
   "unfinished": [
-    "AEA8 first query and actual7F5D ingress; discovery->IDENTIFY/B1; paired response callbacks; target memory-model/ABI and stack footprint; remaining W1/W2 semantic and target ROM/IRQ/HAL/ABI."
+    "Connect all three query stages, BA16/discovery->IDENTIFY/B1; actual event producer35B2 and same-CPU 7F5D->C177; physical mapping and freshness; paired response callbacks; compact target ABI/stack/ROM/IRQ/HAL."
   ],
   "discarded_hypotheses": [
     "TRIM alone determines disk type (J3q/J3r).",
@@ -92,10 +93,10 @@
     "Discovery limit is always a fixed constant or cleared on unsuccessful query (J3w)."
   ],
   "limitations": [
-    "Same eight semantic C modules, synthetic C52 flat XDATA only; no independent original oracle.",
-    "Observed stack peak for bounded fixture only; not worst-case stack or actual IRQ/ROM/physical layout proof.",
-    "Instrumented trace buffer 20480 bytes at9000..DFFF not included in linker-reported 40 bytes. No new firmware image for deployment, original not transferred.",
-    "Previous target mutant evidence retained, not repeated; standalone extracted trace parser not independently run."
+    "Owner-local generated reference and explicit synthetic status/timer/TI observations; not independent native execution or real peripheral delivery.",
+    "AEA8 literal-rooted local decode/reencode and actual stack continuation, not global reachability or exclusion of interior entries.",
+    "7F5D seeded event and counter; stops before C177/D883; no physical port mapping, IRQ/DMA/freshness, target layout, firmware or hardware proof.",
+    "No target stack optimization or compilation this phase; J3y evidence retained unchanged."
   ],
   "open_questions": [
     "Physical context/bay/LUN mapping and fresh IDENTIFY ownership.",
@@ -105,190 +106,160 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "W01-23J3Y-stack",
+      "id": "W01-23J3Z-mode",
       "source": [
         {
-          "commit": "f784d700d81d87c28939d70efd03a8b1ba287245",
-          "path": "research/boot/phase22/target_smoke23.c",
-          "blob": "0609ec7eed6623308999f22e6dfdca439554b8ba"
+          "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+          "path": "research/boot/phase22/w2_discovery_mode23.py",
+          "blob": "d7a53744b3fe45ab322e5a7d79075545bdc24b57"
         },
         {
-          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
-          "path": "research/boot/phase22/jm_w2_response_complete23.c",
-          "blob": "52ad6561f6c71c0453b9b1ca4dc4e558cc66e65c"
-        },
-        {
-          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
-          "path": "research/boot/phase22/jm_w2_response_dispatch23.c",
-          "blob": "804d754ee00e61af3c506387c6b189b329a52524"
-        },
-        {
-          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
-          "path": "research/boot/phase22/jm_w2_response_extended23.c",
-          "blob": "1e9f33344d980b1ec1ce9c032ba02fe27b7679a4"
-        },
-        {
-          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
-          "path": "research/boot/phase22/jm_w2_response_pipeline23.c",
-          "blob": "8fe192af74c481a8e5af99267beb307d09d4e022"
-        },
-        {
-          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
-          "path": "research/boot/phase22/jm_w2_response_poll23.c",
-          "blob": "fd54e10c32ab69ed35961690ee1bc6f5ec1a8783"
-        },
-        {
-          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
-          "path": "research/boot/phase22/jm_w2_response_route23.c",
-          "blob": "22aa7504a1e5cf70365a85e1c53af722c56ff369"
-        },
-        {
-          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
-          "path": "research/boot/phase22/jm_w2_context_publish23.c",
-          "blob": "cd7d8c89c058d45290e9c7a9df620de00165d6f3"
-        },
-        {
-          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
-          "path": "research/boot/phase22/jm_w2_discovery_query23.c",
-          "blob": "d572d67230d969ca123658c1749c674a87ac64b2"
+          "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+          "path": "research/boot/phase22/w2_discovery_mode23.json",
+          "blob": "67ae4d2a773d5a540eace4b0753d310b05064fcb"
         }
       ],
-      "inputs": [],
-      "command": "orico-run --heavy w01; pinned SDCC4.5.0 --model-small/large --stack-auto --nostdlib with matching runtime; s51 C52 run, state, marker dump; see REPORT_23J3Y_TARGET.md",
+      "inputs": [
+        {
+          "label": "Owner-local Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Private local only; extracted manifest rechecked; rehash on resume; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        },
+        {
+          "label": "Two matching owner-local raw Flash copies",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "512 KiB each; never send to CI or development Git; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        },
+        {
+          "label": "Generated W2 reference lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "verified_local",
+          "scope": "Private generated reference; not independent native execution; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        }
+      ],
+      "command": "python3 research/boot/phase22/w2_discovery_mode23.py /owner-local/phase16 /owner-local/verified_flash.bin (both matching backups)",
       "tool_versions": {
-        "SDCC": "4.5.0 #15242",
-        "s51": "0.6.4"
+        "GCC": "14.2.0",
+        "Python": "3.13.5"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Joint link succeeds and 614 assertions/marker equal J3x; report actual max SP",
-      "actual": "Small:16597 CODE,37 XRAM,maxSP9B from20,14801184 ticks. Large:17249 CODE,37 XRAM,maxSP9C from20,34274592 ticks. Static large prior:15696/261,maxSP82 from5E.",
-      "result_sha256": null,
+      "expected": "Reencode 32 newly classified instructions; exact actual continuation and mode selection for all returned byte values",
+      "actual": "4096 sessions,36864 turns,3710928 steps; two exact results; wrong mode oracle rejected",
+      "result_sha256": "770721ef0484b88cb28942869eb682becc4bcac3a52dbce200e82a6e8c308e03",
       "limitations": [
-        "Same eight semantic C modules, synthetic C52 flat XDATA only; no independent original oracle.",
-        "Observed stack peak for bounded fixture only; not worst-case stack or actual IRQ/ROM/physical layout proof.",
-        "Instrumented trace buffer 20480 bytes at9000..DFFF not included in linker-reported 40 bytes. No new firmware image for deployment, original not transferred.",
-        "Previous target mutant evidence retained, not repeated; standalone extracted trace parser not independently run."
+        "Owner-local generated reference and explicit synthetic status/timer/TI observations; not independent native execution or real peripheral delivery.",
+        "AEA8 literal-rooted local decode/reencode and actual stack continuation, not global reachability or exclusion of interior entries.",
+        "7F5D seeded event and counter; stops before C177/D883; no physical port mapping, IRQ/DMA/freshness, target layout, firmware or hardware proof.",
+        "No target stack optimization or compilation this phase; J3y evidence retained unchanged."
       ],
-      "oracle": "Existing synthetic expected-value harness and s51 measured stack statistics",
-      "engine": "SDCC machine code / s51 C52",
-      "negative_controls": []
+      "oracle": "Independent expected mode mapping and selected descriptor/stack/state assertions",
+      "engine": "Owner-local Phase16 W2 generated C lift with locally generated AEA8 overlay",
+      "negative_controls": [
+        "Input14 expected mode2 instead of14 rejected exit1."
+      ]
     },
     {
-      "id": "W01-23J3Y-exact-trace",
+      "id": "W01-23J3Z-admit",
       "source": [
         {
-          "commit": "4e4b402b4a75345e91041c54a4833a519086caab",
-          "path": "research/boot/phase22/target_trace23.c",
-          "blob": "ab13a434e247b4e8d84b517311169431464ed5b3"
+          "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+          "path": "research/boot/phase22/w2_startup_admit23.py",
+          "blob": "92e1f2853d56aca0b5fce9d884dd19080d035971"
         },
         {
-          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
-          "path": "research/boot/phase22/jm_w2_response_complete23.c",
-          "blob": "52ad6561f6c71c0453b9b1ca4dc4e558cc66e65c"
-        },
-        {
-          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
-          "path": "research/boot/phase22/jm_w2_response_dispatch23.c",
-          "blob": "804d754ee00e61af3c506387c6b189b329a52524"
-        },
-        {
-          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
-          "path": "research/boot/phase22/jm_w2_response_extended23.c",
-          "blob": "1e9f33344d980b1ec1ce9c032ba02fe27b7679a4"
-        },
-        {
-          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
-          "path": "research/boot/phase22/jm_w2_response_pipeline23.c",
-          "blob": "8fe192af74c481a8e5af99267beb307d09d4e022"
-        },
-        {
-          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
-          "path": "research/boot/phase22/jm_w2_response_poll23.c",
-          "blob": "fd54e10c32ab69ed35961690ee1bc6f5ec1a8783"
-        },
-        {
-          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
-          "path": "research/boot/phase22/jm_w2_response_route23.c",
-          "blob": "22aa7504a1e5cf70365a85e1c53af722c56ff369"
-        },
-        {
-          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
-          "path": "research/boot/phase22/jm_w2_context_publish23.c",
-          "blob": "cd7d8c89c058d45290e9c7a9df620de00165d6f3"
-        },
-        {
-          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
-          "path": "research/boot/phase22/jm_w2_discovery_query23.c",
-          "blob": "d572d67230d969ca123658c1749c674a87ac64b2"
+          "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+          "path": "research/boot/phase22/w2_startup_admit23.json",
+          "blob": "b2b98b88988699badbd1f19286158120eea2917c"
         }
       ],
-      "inputs": [],
-      "command": "GCC host trace.bin; SDCC small-stack-auto instrumented target, s51 dump 9000..A00F and marker F000..F00A; exact Python comparison; see report",
+      "inputs": [
+        {
+          "label": "Owner-local Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Private local only; extracted manifest rechecked; rehash on resume; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        },
+        {
+          "label": "Two matching owner-local raw Flash copies",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "512 KiB each; never send to CI or development Git; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        },
+        {
+          "label": "Generated W2 reference lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "verified_local",
+          "scope": "Private generated reference; not independent native execution; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        }
+      ],
+      "command": "python3 research/boot/phase22/w2_startup_admit23.py /owner-local/phase16 /owner-local/verified_flash.bin (both matching backups)",
       "tool_versions": {
-        "GCC": "13.3.0",
-        "SDCC": "4.5.0 #15242",
-        "s51": "0.6.4",
-        "Python": "3.12.3"
+        "GCC": "14.2.0",
+        "Python": "3.13.5"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "614 assertions pass, no trace overflow, full ordered trace byte equality",
-      "actual": "1028 events,4112 bytes identical SHA256 c6310194fa418e1fe4509eb2a88d0b0053727d318e40030911134045678b7982; marker57 00 02 66 FA AC E1 00 10 10 00; maxSP9B;CODE 16722,40 linker XRAM",
-      "result_sha256": "c6310194fa418e1fe4509eb2a88d0b0053727d318e40030911134045678b7982",
+      "expected": "Exact ordered trace and selected final flags/continuations for startup event and timer scenarios",
+      "actual": "14208 cases,584816 steps; two exact results; wrong counter oracle rejected",
+      "result_sha256": "9cca5ab7e4e2562e8b91d567cfe059070cbf248f8b434ab5a6be03c9f0d8852a",
       "limitations": [
-        "Same eight semantic C modules, synthetic C52 flat XDATA only; no independent original oracle.",
-        "Observed stack peak for bounded fixture only; not worst-case stack or actual IRQ/ROM/physical layout proof.",
-        "Instrumented trace buffer 20480 bytes at9000..DFFF not included in linker-reported 40 bytes. No new firmware image for deployment, original not transferred.",
-        "Previous target mutant evidence retained, not repeated; standalone extracted trace parser not independently run."
+        "Owner-local generated reference and explicit synthetic status/timer/TI observations; not independent native execution or real peripheral delivery.",
+        "AEA8 literal-rooted local decode/reencode and actual stack continuation, not global reachability or exclusion of interior entries.",
+        "7F5D seeded event and counter; stops before C177/D883; no physical port mapping, IRQ/DMA/freshness, target layout, firmware or hardware proof.",
+        "No target stack optimization or compilation this phase; J3y evidence retained unchanged."
       ],
-      "oracle": "Full byte equality against host C trace and explicit harness assertions",
-      "engine": "GCC native x86_64 vs SDCC code in independent s51 C52",
-      "negative_controls": []
+      "oracle": "Separately written expected bus trace and state assertions",
+      "engine": "Owner-local Phase16 W2 generated C lift",
+      "negative_controls": [
+        "Special counter condition4 instead of3 rejected exit1."
+      ]
     }
   ],
   "blockers": [
-    "Actual mapping/freshness and IRQ/DMA still block RPM hook qualification.",
-    "Synthetic small-static joint link fails; stack-auto passes but observed123-byte stack delta and original IRAM ownership unresolved.",
-    "Original-dependent native comparison remains unperformed; authorized server may accept required owner inputs under controlled role scratch and exact hashes.",
+    "Unresolved physical mapping/freshness and IRQ/DMA block actual RPM hook qualification.",
+    "Synthetic small-static joint link fails; stack-auto passes but observed123-byte stack delta and original IRAM ownership unresolved (J3y).",
+    "Independent original native replay not performed; use authorized private route and exact hashes as needed.",
     "F03/F05 formal blockers and release gates unchanged."
   ],
-  "next_action": "Original reconstruction AEA8/7F5D and discovery chain; verify private inputs before use and transfer only necessary exact files into owner-approved role scratch if needed, coordinate INFRA storage boundaries. Pursue compact state/scratch ABI to lower peak stack; do not infer real layout from synthetic link. Use runner and current pins.",
+  "next_action": "Connect query1/2/3 using actual continuations and BA16 to discovery/IDENTIFY with same CPU, qualify 7F5D admission and event source with EMU evidence; independent native/Ghidra replay and compact ABI/stack separate. Use local verified archive for original and assigned role runner for necessary server tests.",
   "details": [
     {
-      "commit": "4e4b402b4a75345e91041c54a4833a519086caab",
-      "path": "research/boot/phase22/target_trace23.c",
-      "blob": "ab13a434e247b4e8d84b517311169431464ed5b3"
+      "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+      "path": "research/boot/phase22/w2_discovery_mode23.py",
+      "blob": "d7a53744b3fe45ab322e5a7d79075545bdc24b57"
     },
     {
-      "commit": "4e4b402b4a75345e91041c54a4833a519086caab",
-      "path": "research/boot/phase22/target_stack23.json",
-      "blob": "f448bf50ab89ce5b2657a101543d4dbce74afe86"
+      "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+      "path": "research/boot/phase22/w2_discovery_mode23.json",
+      "blob": "67ae4d2a773d5a540eace4b0753d310b05064fcb"
     },
     {
-      "commit": "4e4b402b4a75345e91041c54a4833a519086caab",
-      "path": "research/boot/phase22/REPORT_23J3Y_TARGET.md",
-      "blob": "af5c76914566179526adb841d13d47f1e1b42292"
+      "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+      "path": "research/boot/phase22/w2_startup_admit23.py",
+      "blob": "92e1f2853d56aca0b5fce9d884dd19080d035971"
     },
     {
-      "commit": "4e4b402b4a75345e91041c54a4833a519086caab",
-      "path": "research/boot/phase22/target_trace_compare23.py",
-      "blob": "f5d68ca18b6c74f59704680c9f299f72de95c07d"
+      "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+      "path": "research/boot/phase22/w2_startup_admit23.json",
+      "blob": "b2b98b88988699badbd1f19286158120eea2917c"
     },
     {
-      "commit": "4e4b402b4a75345e91041c54a4833a519086caab",
-      "path": "research/boot/phase22/reconstruction_registry23j3y.json",
-      "blob": "533fcb86341d157178d3d3af6890f2af1dffe16b"
+      "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+      "path": "research/boot/phase22/REPORT_23J3Z.md",
+      "blob": "9eb6c710871bcca63ef469e07ec0f6f1be51d387"
     },
     {
-      "commit": "4e4b402b4a75345e91041c54a4833a519086caab",
+      "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+      "path": "research/boot/phase22/reconstruction_registry23j3z.json",
+      "blob": "f9e08801d9d813f5b1cb3b8599c95b62d3bef792"
+    },
+    {
+      "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
       "path": "research/boot/phase22/HANDOFF.md",
-      "blob": "7e56d5ed43604579e6f2e3a01334cce973738caa"
-    },
-    {
-      "commit": "4e4b402b4a75345e91041c54a4833a519086caab",
-      "path": "research/boot/phase22/INTEGRATION_23J3Y_TARGET.md",
-      "blob": "e1ac52371b0c2eb8eea0f6135f38657bac723b17"
+      "blob": "f1c0ef06c508f902a8a13bc683433a287647072d"
     }
   ]
 }
