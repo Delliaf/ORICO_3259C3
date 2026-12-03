@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-CLASSIC-LEGACY5-018",
+  "revision": 1,
+  "task_id": "legacy-issue-5/CLASSIC separate standalone declared observation reviewer",
+  "role": "CLASSIC",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W05-incident-20261201",
+  "checkpoint": "a614ca5787a2328b7b8f56c574e6d05d4127abbc",
+  "source": [
+    {
+      "path": "research/recovery/classic/review_standalone_observations.py",
+      "commit": "ff654b253ad6c84f836f5b01c9eb189bb810aca4",
+      "blob": "17d39c41ed296a8d03a362bd2bbaf10db2df16bb"
+    },
+    {
+      "path": "research/recovery/classic/test_standalone_observations_cli.py",
+      "commit": "65beb56b4a830158c670b34eb9604b013b43fc5d",
+      "blob": "4ae2c28ce336a5a21fb6993f8260be822e62d821"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-OBSERVATION-REVIEW-HANDOFF.md",
+      "commit": "e10d48e931d08c99b3e14c73a362612b35ac1921",
+      "blob": "1a5506d00e71e6176ebe696e6bcc0ca907f99d85"
+    },
+    {
+      "path": "research/recovery/classic/HANDOFF.md",
+      "commit": "a614ca5787a2328b7b8f56c574e6d05d4127abbc",
+      "blob": "a4c6b0329ae48fdcc622a230dd099c8782a67f1e"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "path": "AGENTS.md",
+      "commit": "db5264c15f0b27717d10fb68461862c2f5b2a668",
+      "blob": "1319d1bcee3a6ceb19edcbfe859dc3dbba8cf4fb"
+    },
+    {
+      "path": "docs/decisions/ADR-0004.md",
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
+    },
+    {
+      "path": "docs/audit/reviews/TASK-17-010-EQ0-DELTA.md",
+      "commit": "858141f6f53be92231a44e0b5da2a483e7cc4c32",
+      "blob": "dd7e1279ebd4987c13046bba2c30a477d7ab3d0a"
+    },
+    {
+      "path": "research/boot/diag/EQ1-STOCK-IDENTITY-RECOVERY-PAPER-20261204.md",
+      "commit": "c2c7c68f655fb968cc5c8779e6fbf77573e91969",
+      "blob": "0315fb295dab8ecc7b227a7b012be58965a61ec6"
+    },
+    {
+      "path": "research/boot/phase22/resume.json",
+      "commit": "c2c7c68f655fb968cc5c8779e6fbf77573e91969",
+      "blob": "c9b3264aca07c3996b098f7c4cbf4ee027774588"
+    },
+    {
+      "path": "emulator/resume.json",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "ecc0b9428490a2bc32647520c7d68eb28306e2c6"
+    },
+    {
+      "path": "tools/ghidra-jms56x/resume.json",
+      "commit": "ad5fd4f54fa7e948b44c240141cb5cf7bd6a4634",
+      "blob": "71527c3686b9629f7bc1179eb74f9abc643a2abc"
+    },
+    {
+      "path": "release/handoffs/resume.json",
+      "commit": "19b46f34655f27b254577f09ea751b0537db6b8e",
+      "blob": "f665520c503911cc61ee0abc5b029cdce695eca4"
+    },
+    {
+      "path": "docs/integration/W08-43-DEPENDENCY.md",
+      "commit": "87c4e5f6529790046d0020a47a7b99f03401d56d",
+      "blob": "6656f458729158ee1519c7aae27467244580e02c"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "CLASSIC-STANDALONE-OBSERVATION-LOGIC-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/review_standalone_observations.py",
+          "commit": "ff654b253ad6c84f836f5b01c9eb189bb810aca4",
+          "blob": "17d39c41ed296a8d03a362bd2bbaf10db2df16bb"
+        }
+      ],
+      "inputs": [],
+      "command": "python3 research/recovery/classic/review_standalone_observations.py --selftest",
+      "tool_versions": {
+        "Python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Strictly classify supplied records; no physical, admission, durability or release claim.",
+      "actual": "38 final checks twice, byte-identical stdout; source SHA256 33bad8506a89218a716469002afd8704d5a2dec4483b98d0f8ab1ec62370024d.",
+      "result_sha256": "60f3956a0f25f9e14bd8aa9f55a611e8ccaf1590ba995024fd7a69299502952b",
+      "limitations": [
+        "Declared observation records and synthetic fixture tests only; no real records, hardware, firmware inputs or independent attestation accessed.",
+        "Does not authenticate identity, equivalent observation conditions, elapsed physical time, actual standby, rail, parking or data durability.",
+        "No new G2 firmware evidence; all four formal AUDIT blockers, EQ admission and W08 export hold unchanged.",
+        "Tests are same-author repeats on Python 3.12.3, not independent review; Windows not executed."
+      ],
+      "oracle": "Explicit synthetic expected dispositions and unconditional nonqualification flags.",
+      "engine": "Persistent lab Python 3.12.3, role-local temporary files.",
+      "negative_controls": [
+        "No stock transition insufficient; actual candidate stop or anomaly stop_review.",
+        "Wrong identity, reused session/source, malformed duplicate keys, insufficient duration, discontinuous or perturbing observations refused."
+      ]
+    },
+    {
+      "id": "CLASSIC-STANDALONE-OBSERVATION-CLI-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/review_standalone_observations.py",
+          "commit": "ff654b253ad6c84f836f5b01c9eb189bb810aca4",
+          "blob": "17d39c41ed296a8d03a362bd2bbaf10db2df16bb"
+        },
+        {
+          "path": "research/recovery/classic/test_standalone_observations_cli.py",
+          "commit": "65beb56b4a830158c670b34eb9604b013b43fc5d",
+          "blob": "4ae2c28ce336a5a21fb6993f8260be822e62d821"
+        }
+      ],
+      "inputs": [],
+      "command": "python3 research/recovery/classic/test_standalone_observations_cli.py",
+      "tool_versions": {
+        "Python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Strictly classify supplied records; no physical, admission, durability or release claim.",
+      "actual": "7 subprocess checks twice, byte-identical stdout, input fixture bytes/mtime unchanged; CLI test source SHA256 85ef71c3048ac290330833836baacf7004989dc3ca1c9ff528f4c7c36b2c4383.",
+      "result_sha256": "39c063103f8faaa39b03e1d9e6f1cbdb23334546e1a3bb582d178f325a5b30db",
+      "limitations": [
+        "Declared observation records and synthetic fixture tests only; no real records, hardware, firmware inputs or independent attestation accessed.",
+        "Does not authenticate identity, equivalent observation conditions, elapsed physical time, actual standby, rail, parking or data durability.",
+        "No new G2 firmware evidence; all four formal AUDIT blockers, EQ admission and W08 export hold unchanged.",
+        "Tests are same-author repeats on Python 3.12.3, not independent review; Windows not executed."
+      ],
+      "oracle": "Explicit synthetic expected dispositions and unconditional nonqualification flags.",
+      "engine": "Persistent lab Python 3.12.3, role-local temporary files.",
+      "negative_controls": [
+        "Anomaly exit1; absent stock transition, malformed, duplicate-key or missing JSON exit2."
+      ]
+    }
+  ],
+  "limitations": [
+    "Declared observation records and synthetic fixture tests only; no real records, hardware, firmware inputs or independent attestation accessed.",
+    "Does not authenticate identity, equivalent observation conditions, elapsed physical time, actual standby, rail, parking or data durability.",
+    "No new G2 firmware evidence; all four formal AUDIT blockers, EQ admission and W08 export hold unchanged.",
+    "Tests are same-author repeats on Python 3.12.3, not independent review; Windows not executed."
+  ],
+  "negative_results": [
+    "Old final Always On oracle rejects the intentionally preserved reported standby bit; unsuitable for exact standalone comparison.",
+    "No actual stock/candidate observations or external recovery proof supplied; cannot qualify hardware or upgrade gates."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "DIAG",
+    "W08"
+  ],
+  "handoff": {
+    "path": "research/recovery/classic/HANDOFF.md",
+    "commit": "a614ca5787a2328b7b8f56c574e6d05d4127abbc",
+    "blob": "a4c6b0329ae48fdcc622a230dd099c8782a67f1e"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
