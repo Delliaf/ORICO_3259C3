@@ -126,3 +126,6 @@ See [W1_INLINE_DISPATCH.md](W1_INLINE_DISPATCH.md). Original6 tables/24576 byte-
 
 ## 2026-12-03 — W1 ring mutation and complete callback return, archived C lift
 See [W1_RING_CONTINUOUS.md](W1_RING_CONTINUOUS.md). Original-derived sentinel/literal producers, insert/remove and actual selected callback JMP/RET on same CPU/XDATA, independent list oracle. 448 sessions,704 insert/704 remove,2560 complete turns,213376 steps,10048 RETs, max added stack4, two identical local runs. DIAG e067a90 ring/return witnesses consumed. No manual stack clear, no IRQ/physical/autonomous scheduler proof. No ATL or private CI input. Next actual nested frame replay and unresolved contexts.
+
+## 2026-12-03 — W1 nested frame concrete qualification
+See [W1_NESTED_REPLAY.md](W1_NESTED_REPLAY.md). Archived C lift all508 isolated-tier entries,16256 cases,16248 complete/8 checked MOVC range faults,896 nested cases all complete,8512 strict complete subset. Every active frame and nested depth checked, extra peak4. Two exact local runs. No new Ghidra/latest native core or physical ABI proof. No ATL or private CI input. Next register contracts and W2 computed targets.
