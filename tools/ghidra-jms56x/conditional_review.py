@@ -98,9 +98,10 @@ def derive_overlay(view, code, starts):
 def pcode_index(raw, starts, code):
     """Index the immutable saved export, without translating or duplicating P-code."""
     current, counts, first = None, {}, {}
-    need(raw[0].split("\t") == ["H", sha(code), str(len(code))], "P-code header")
     for line_no, row in enumerate(raw, 1):
-        f = row.split("\t")
+        f = row.rstrip("\n").split("\t")
+        if line_no == 1:
+            need(f == ["H", sha(code), str(len(code))], "P-code header")
         if f[0] == "I":
             current = int(f[1])
             need(current not in counts and current in starts and
@@ -181,7 +182,8 @@ def audit(scratch, out):
             "conditional_unique_instructions":len(union), "refusals":dict(sorted(Counter(rejected.values()).items())),
         }
         need(stats == expected[view], "historical conditional aggregate mismatch")
-        index = pcode_index(read_file(d, "export/pcode.tsv").decode().splitlines(), starts, code)
+        with (d / "export/pcode.tsv").open() as pcode:
+            index = pcode_index(pcode, starts, code)
         need(sum(r["operation_count"] for r in index.values()) == history[view]["pcode_ops"], "P-code operation count")
         need(not (regions.keys() & ordinary.keys()), "conditional/ordinary entry overlap")
         reviews = [review_region(view, root, body, uses, raw, exits, records, index)

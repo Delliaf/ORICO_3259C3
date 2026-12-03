@@ -1,0 +1,128 @@
+{
+  "combined": {
+    "classified_instructions": 54544,
+    "conditional_regions": 14,
+    "including_partial_review_unique": 31407,
+    "ordinary_and_conditional_unique": 31366,
+    "ordinary_c_regions": 1198,
+    "ordinary_c_unique": 28954,
+    "partial_regions": 3,
+    "selected_command_starts_represented": 12
+  },
+  "historical_conditional_review": {
+    "scope": "read-only conditional review; historical aggregates matched; archival per-row comparison not rerun",
+    "views": {
+      "w1b0": {
+        "additional_unique_instructions": 16,
+        "classified_instructions": 20911,
+        "combined_unique_instructions": 7176,
+        "conditional_edges": 142,
+        "conditional_memberships": 16,
+        "conditional_regions": 1,
+        "conditional_unique_instructions": 16,
+        "inline_copy_sites": 5,
+        "inline_data_bytes": 437,
+        "inline_switch_sites": 6,
+        "opaque_special_transfers": 0,
+        "ordinary_call_assumptions": 5,
+        "ordinary_refusals_exact": 8,
+        "pcode_reference_memberships": 16,
+        "private_review_sha256": "ebf53ffb5a1f951dc6ebee50909ddf3c32c49e2768bf9ac7f0847726604fe3b4",
+        "refusals": {
+          "no-ret": 2,
+          "no-ret-path": 2,
+          "nonordinary-exit": 1,
+          "unqualified-entry": 2
+        },
+        "review_regions": 1,
+        "switch_records": 137
+      },
+      "w1b1": {
+        "additional_unique_instructions": 0,
+        "classified_instructions": 4270,
+        "combined_unique_instructions": 2363,
+        "conditional_edges": 0,
+        "conditional_memberships": 0,
+        "conditional_regions": 0,
+        "conditional_unique_instructions": 0,
+        "inline_copy_sites": 0,
+        "inline_data_bytes": 0,
+        "inline_switch_sites": 0,
+        "opaque_special_transfers": 0,
+        "ordinary_call_assumptions": 0,
+        "ordinary_refusals_exact": 4,
+        "pcode_reference_memberships": 0,
+        "private_review_sha256": "6bb2e21d36eec289347db013b58c18b7f3e0ac929a6fdc65e5f9d18101b0f46f",
+        "refusals": {
+          "no-ret": 2,
+          "no-ret-path": 2
+        },
+        "review_regions": 0,
+        "switch_records": 0
+      },
+      "w2": {
+        "additional_unique_instructions": 2299,
+        "classified_instructions": 29363,
+        "combined_unique_instructions": 21300,
+        "conditional_edges": 68,
+        "conditional_memberships": 2697,
+        "conditional_regions": 12,
+        "conditional_unique_instructions": 2354,
+        "inline_copy_sites": 17,
+        "inline_data_bytes": 231,
+        "inline_switch_sites": 4,
+        "opaque_special_transfers": 9,
+        "ordinary_call_assumptions": 194,
+        "ordinary_refusals_exact": 20,
+        "pcode_reference_memberships": 2697,
+        "private_review_sha256": "198274e174d55bcff78a12f10ecc4c5db1e6b2e13906f59f0cbe8a173e463723",
+        "refusals": {
+          "no-ret": 1,
+          "nonordinary-exit": 3,
+          "unqualified-entry": 4
+        },
+        "review_regions": 12,
+        "switch_records": 51
+      }
+    }
+  },
+  "new_command_decompile": {
+    "additional_over_combined": 430,
+    "additional_over_ordinary": 430,
+    "c_bytes": 36240,
+    "c_completed": 8,
+    "c_failed": 0,
+    "c_inventory_sha256": "a266d5f827f79b5b3892c76adc5d1f2d7e55a3a1453295268e33c7e7de89bb2c",
+    "combined_after": 21730,
+    "manifest_sha256": "5cc5706498546f9bf3b8cd457eae2d2270d2cd13f6617e54fce8430b424d9937",
+    "memberships": 480,
+    "new_entries": 8,
+    "plan_sha256": "54e0c06bc1d73f0743e27af1407afea5422a7e15634ad1e495f30f0081aee096",
+    "raw_edges_and_pcode_exact": true,
+    "unique": 430
+  },
+  "new_command_review": {
+    "all_selected_starts_represented": true,
+    "combined_ordinary_conditional_unique": 21827,
+    "combined_with_partial_unique": 21868,
+    "new_conditional_memberships": 97,
+    "new_conditional_regions": 1,
+    "new_conditional_unique": 97,
+    "new_ordinary_unique": 430,
+    "ordinary_candidates": 8,
+    "ordinary_memberships": 480,
+    "partial_boundary_types": {
+      "computed": 2,
+      "opaque-call": 1,
+      "ret": 3
+    },
+    "partial_memberships": 54,
+    "partial_new_unique": 41,
+    "partial_regions": 3,
+    "plan_sha256": "54e0c06bc1d73f0743e27af1407afea5422a7e15634ad1e495f30f0081aee096",
+    "prior_combined_unique": 21300,
+    "private_review_sha256": "12aaebcdde0344b2d5ac64be091d601a2275b8f27b3f91b27a5ce14adf952343",
+    "scope": "structural review, not new semantic equivalence",
+    "selected_starts": 12
+  }
+}
