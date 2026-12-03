@@ -1,0 +1,2 @@
+# Parallel publication
+Test dependency 0bf80097ce2c960a08f6bcd83d7fa19fd4cba31a; new parent ef91a1cb214fe2948ef247c99842f0d2077d242b changes only research/boot/diag/HANDOFF.md, REPORT_DIAG7E.md, bench_evidence.py, test_bench_evidence.py. Reviewed DIAG.7e handoff: synthetic offline report schema and backup verification helpers,5/5 tests twice; no new hardware/ROM evidence. No overlap with tested W01 files. Preserved parallel commit, no force push.
