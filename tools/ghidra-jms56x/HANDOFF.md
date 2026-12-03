@@ -141,3 +141,6 @@ See [W2_CPU_OWNERSHIP.md](W2_CPU_OWNERSHIP.md). Reverified29363 classified bound
 
 ## 2026-12-03 — W2 selected IRQ vector frame contracts
 See [W2_IRQ_FRAMES.md](W2_IRQ_FRAMES.md). All8 classified vector entries,13 fixtures/1664 expected RETI boundaries/31744 instruction visits,2944 reads/1152 writes. Full modeled SFR and nonstack IRAM checked; max stack7 incl synthetic frame. 576 seeded DPS1 nonstub cases clobber DPTR1 while preserving DPTR0; stub paths preserve both. No actual delivery, priority, deeper event calls or real DPS1 reachability proved. Two exact local runs; no ATL/private CI input. Next event branches and independent engine qualification.
+
+## 2026-12-03 — W2 IRQ event/nested frame contracts
+See [W2_IRQ_EVENTS.md](W2_IRQ_EVENTS.md). 14592 explicit synthetic IRQ contexts,13256 RETI completions/1336 withheld TI waits,658224 visits,59408 reads/44640 writes/3392 UART bytes. Seven nested helpers, max stack11 incl injected frame,6628 DPS1 clobbers and4016 bank1 R6/R7 changes in completed cases. Two exact local runs, no physical delivery/timing or all-path proof. No ATL/private CI input. Next precise branch coverage, guard ownership and fail-closed annotations.
