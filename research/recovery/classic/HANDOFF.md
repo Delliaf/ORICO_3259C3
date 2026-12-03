@@ -176,3 +176,7 @@ Report updated1d0c80895726c22ad77c0a8201298565edeb5917. Independent second320-se
 ## CLASSIC — selected test-file integrity helper
 
 [TEST-FILE-INTEGRITY-HANDOFF.md](TEST-FILE-INTEGRITY-HANDOFF.md). Streaming SHA256/size of selected existing test file, compare trusted baseline with match/mismatch/inconclusive. Two persistent-lab source-only selftests,13/13 each, exact summaries; detects equal-size corruption, truncation and unavailable file. No actual HDD observations, no controller commands; verification can wake a disk, not passive idle measurement. Not physical durability or firmware qualification. GHIDRA original structural export now available, EMU virtual durability and W08 provenance enhancements reviewed. W06 rail measurements absent. No firmware/manifests, hardware, private transfer or formal blocker closure. Keep all existing gates.
+
+## CLASSIC — two selected test files
+
+[TWO-TEST-FILES-HANDOFF.md](TWO-TEST-FILES-HANDOFF.md). Two linked source-only stages: 13 targeted checks and 8 subprocess CLI checks, each twice on persistent lab with identical summaries. Separate A/B outcomes; swapped contents, alias, corruption and missing-file controls. No selected-file content/mtime changes during verification in temporary fixtures. Windows and real HDD not tested; labels do not attest physical mapping, match is not physical durability. DIAG7u/v/w reviewed, actual Windows event evidence absent. No new original execution, firmware or hardware; retain formal blockers/export hold. Bounded utility extension complete.
