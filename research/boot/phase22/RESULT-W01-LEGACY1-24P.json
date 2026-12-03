@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-W01-LEGACY1-24P",
+  "revision": 1,
+  "task_id": "legacy-issue-1/Phase24P (LEAD task ID pending)",
+  "role": "W01",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W01-mptool-deep",
+  "checkpoint": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+  "source": [
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/jm_w2_d4b3_gate24.c",
+      "blob": "f032e23168214c4acd43b840fdfaba1c6b540194"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/w2_d4b3_gate24_test.py",
+      "blob": "06a7018e59fbf155c21d05a9273f88fe3cb079f4"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/w2_d4b3_gate24.json",
+      "blob": "508b0a3bef66893d2625d1783777093a9aebe06a"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/REPORT_24P.md",
+      "blob": "a982a8cf07affef4e32f92b7df5fcb6c80c4c8e3"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/reconstruction_registry24p.json",
+      "blob": "61f267ae383edf5b15edebb1f2abae66eb6d4484"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "93b44a994fe209b5565ae87f437b2b29190ea1ac"
+    },
+    {
+      "commit": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
+      "path": "emulator/HANDOFF.md",
+      "blob": "a8cbcdb98327f60517247c42b804b56ff23bc754"
+    },
+    {
+      "commit": "9abee0db5fe94f1a175dd459f3549ce1388f902c",
+      "path": "tools/ghidra-jms56x/HANDOFF.md",
+      "blob": "2210aec6a15f8fa851b1e54d842f74a60bc2ecc5"
+    },
+    {
+      "commit": "25230d6c1f9ef09a31fb617580a506b749f471ee",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "617845e00b590b5683bb644b6499eb63e9fe81b1"
+    },
+    {
+      "commit": "8478508b1a934ec34f3ba98c230f5f8242515bbe",
+      "path": "release/handoffs/resume.json",
+      "blob": "12d7e05d8e24f183f9b0fdcdcf3539734c8a26b0"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+      "path": "docs/integration/adoption/CARRY-CONTRACT.md",
+      "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner-local Phase16 unified research archive",
+      "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+      "availability": "verified_local",
+      "scope": "Private local only; extracted manifest rechecked; rehash on resume; historically verified; raw and lift rehashed during 24LM; no private transfer"
+    },
+    {
+      "label": "Two matching owner-local raw Flash copies",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "512 KiB each; never send to CI or development Git; historically verified; raw and lift rehashed during 24LM; no private transfer"
+    },
+    {
+      "label": "Generated W2 reference lift",
+      "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+      "availability": "verified_local",
+      "scope": "Private generated reference; not independent native execution; historically verified; raw and lift rehashed during 24LM; no private transfer"
+    }
+  ],
+  "claims": [],
+  "affected_loci": [
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0x67D8",
+      "end": "0x67D8",
+      "context": "Bounded original-reference interrupt-state latch; no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xD4B3",
+      "end": "0xD4B3",
+      "context": "Bounded original-reference interrupt-state latch; no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xD4C3",
+      "end": "0xD4C3",
+      "context": "Bounded original-reference interrupt-state latch; no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xD4C6",
+      "end": "0xD4C6",
+      "context": "Bounded original-reference interrupt-state latch; no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xDC55",
+      "end": "0xDC55",
+      "context": "Bounded original-reference interrupt-state latch; no firmware change"
+    }
+  ],
+  "tests": [
+    {
+      "id": "W01-24P-D4B3-latch",
+      "source": [
+        {
+          "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+          "path": "research/boot/phase22/jm_w2_d4b3_gate24.c",
+          "blob": "f032e23168214c4acd43b840fdfaba1c6b540194"
+        },
+        {
+          "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+          "path": "research/boot/phase22/w2_d4b3_gate24_test.py",
+          "blob": "06a7018e59fbf155c21d05a9273f88fe3cb079f4"
+        },
+        {
+          "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+          "path": "research/boot/phase22/w2_d4b3_gate24.json",
+          "blob": "508b0a3bef66893d2625d1783777093a9aebe06a"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Private local only; extracted manifest rechecked; rehash on resume; historically verified; raw and lift rehashed during 24LM; no private transfer"
+        },
+        {
+          "label": "Two matching owner-local raw Flash copies",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "512 KiB each; never send to CI or development Git; historically verified; raw and lift rehashed during 24LM; no private transfer"
+        },
+        {
+          "label": "Generated W2 reference lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "verified_local",
+          "scope": "Private generated reference; not independent native execution; historically verified; raw and lift rehashed during 24LM; no private transfer"
+        }
+      ],
+      "command": "python3 research/boot/phase22/w2_d4b3_gate24_test.py /owner-local/phase16 /owner-local/verified_flash.bin (both matching verified backups)",
+      "tool_versions": {
+        "GCC": "14.2.0",
+        "Python": "3.13.5"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Same-CPU 673B->67B5->67D8 D4B3: seed latch, first entry saves IE/E8 and stops at DC55, latched returns67DB; no XDATA writes",
+      "actual": "256 connected cases 128 each,29056 translated steps incl prior prefix,0 new XDATA reads/writes; both backups byte-identical result SHA256 cceaf48bef39da534885368d8a0e0aff2c49bd2a3b4fbc29cfa40740d9f038eb",
+      "result_sha256": "cceaf48bef39da534885368d8a0e0aff2c49bd2a3b4fbc29cfa40740d9f038eb",
+      "limitations": [
+        "Same original-reference generated W2 CPU/lift on matching owner-local Flash backups, not an independent native original machine-code engine.",
+        "The IRAM21 bit3 latch is explicitly seeded at PC67D8 to qualify both paths; natural latch producer, actual state after hardware reset and IRQ admission remain unknown.",
+        "First-entry D4B3 path stops before DC55 body. Latched branch directly returns67DB. Neither path performs XDATA writes. Nearby D4C7..D4DA writes belong to a separate routine, not this invocation.",
+        "No actual source-only joint link or execution, full target ABI/ROM/IRQ/DMA/hardware, physical operation or firmware release qualification. F03/F05 and export holds remain."
+      ],
+      "oracle": "Exact original PC, stack and IRAM IE/E8 saved state and no XDATA traces vs separately authored C gate",
+      "engine": "Owner-local Phase16 W2 generated C lift",
+      "negative_controls": [
+        "Invert saved EA bit conditional in scratch-only C: original-reference assertion rejects exit1; canonical source restored."
+      ]
+    },
+    {
+      "id": "W01-24P-SDCC-compile",
+      "source": [
+        {
+          "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+          "path": "research/boot/phase22/jm_w2_d4b3_gate24.c",
+          "blob": "f032e23168214c4acd43b840fdfaba1c6b540194"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --light w01 on ams-1-vm-xix1, pinned SDCC4.5.0 #15242 -mmcs51 --model-small/large --std-c11 --opt-code-size --nostdinc with pinned includes -c",
+      "tool_versions": {
+        "SDCC": "4.5.0 #15242"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact source compiles both small and large",
+      "actual": "Small textual REL2500 bytes SHA256637c2b93c39544433fa379e9a27950d457ed2daaaab918b1bf7983da935df022; large2482 bytes SHA25668036077187d8c30755b76a65cdf37a7d27a077720cdd771566905c288567938; no diagnostics.",
+      "result_sha256": null,
+      "limitations": [
+        "Same original-reference generated W2 CPU/lift on matching owner-local Flash backups, not an independent native original machine-code engine.",
+        "The IRAM21 bit3 latch is explicitly seeded at PC67D8 to qualify both paths; natural latch producer, actual state after hardware reset and IRQ admission remain unknown.",
+        "First-entry D4B3 path stops before DC55 body. Latched branch directly returns67DB. Neither path performs XDATA writes. Nearby D4C7..D4DA writes belong to a separate routine, not this invocation.",
+        "No actual source-only joint link or execution, full target ABI/ROM/IRQ/DMA/hardware, physical operation or firmware release qualification. F03/F05 and export holds remain."
+      ],
+      "oracle": "Compiler diagnostics and exact source Git hash and object SHA256",
+      "engine": "SDCC mcs51 source-only assigned scratch",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Same original-reference generated W2 CPU/lift on matching owner-local Flash backups, not an independent native original machine-code engine.",
+    "The IRAM21 bit3 latch is explicitly seeded at PC67D8 to qualify both paths; natural latch producer, actual state after hardware reset and IRQ admission remain unknown.",
+    "First-entry D4B3 path stops before DC55 body. Latched branch directly returns67DB. Neither path performs XDATA writes. Nearby D4C7..D4DA writes belong to a separate routine, not this invocation.",
+    "No actual source-only joint link or execution, full target ABI/ROM/IRQ/DMA/hardware, physical operation or firmware release qualification. F03/F05 and export holds remain."
+  ],
+  "negative_results": [
+    "Scratch inverted saved EA bit rejected.",
+    "Nearby D4C7 XDATA writes are a separate routine; D4B3 has no XDATA writes.",
+    "Natural latch admission and DC55 handler unproven."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "EMU",
+    "GHIDRA",
+    "CLASSIC",
+    "W08",
+    "DIAG"
+  ],
+  "handoff": {
+    "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+    "path": "research/boot/phase22/HANDOFF.md",
+    "blob": "53314aa2e67c98b5505d3c56b2e34c0eb98bf96d"
+  },
+  "requested_stage": "source",
+  "status": "submitted"
+}

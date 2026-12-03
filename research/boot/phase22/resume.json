@@ -9,31 +9,31 @@
     1,
     17
   ],
-  "verified_checkpoint": "625e247bdcf441b258a025c5f84a107610def964",
-  "observed_head": "c46c0b68c29a0c6f5d3b3cb9a64703d7164f7dde",
+  "verified_checkpoint": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+  "observed_head": "7305d76374684461cbdc9e3adf7b8751bec3416f",
   "owned_paths": [
     "research/boot/ except research/boot/diag/"
   ],
   "dependencies": [
     {
-      "commit": "c46c0b68c29a0c6f5d3b3cb9a64703d7164f7dde",
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
       "path": "research/boot/diag/HANDOFF.md",
       "blob": "93b44a994fe209b5565ae87f437b2b29190ea1ac"
     },
     {
-      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "commit": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
       "path": "emulator/HANDOFF.md",
-      "blob": "0a45254f85f248edd2c6f38f80950953c6efbe7a"
+      "blob": "a8cbcdb98327f60517247c42b804b56ff23bc754"
     },
     {
-      "commit": "3d664b6fd446263fa2d7f66c3df49cc10b439696",
+      "commit": "9abee0db5fe94f1a175dd459f3549ce1388f902c",
       "path": "tools/ghidra-jms56x/HANDOFF.md",
-      "blob": "5bfa44d01ede6133a32d4c3db71d4331b145db5c"
+      "blob": "2210aec6a15f8fa851b1e54d842f74a60bc2ecc5"
     },
     {
-      "commit": "101703abd6ae9a8f30fa6b8475367b47b3343743",
+      "commit": "25230d6c1f9ef09a31fb617580a506b749f471ee",
       "path": "research/recovery/classic/HANDOFF.md",
-      "blob": "b41e2938ea1f72c308b9a95d494977efc1df3cff"
+      "blob": "617845e00b590b5683bb644b6499eb63e9fe81b1"
     },
     {
       "commit": "8478508b1a934ec34f3ba98c230f5f8242515bbe",
@@ -73,7 +73,7 @@
   ],
   "goal": "Faithful reconstruction of original JMS561U/0565 105.1.0.7 W1/W2, including original faults, through semantic C/ASM, HAL, scheduler, ROM ABI and qualified target build. Correction experiments separate; W05/CLASSIC and W08 own placement and image changes.",
   "understanding": "Original W2 views match; machine lift is not independent semantic source. W1 codec/inner checksums previously verified. Context discovery selector and stored context differ; actual physical mapping not proven. J3q connected reset-clear->double IDENTIFY->capacity->B1 showed zero RPM writes after reset in tested chain; TRIM override explains conditional false SSD. J3r separate experimental corrected RPM policy, not patched firmware.",
-  "current_state": "Phase24N/O: original D228 response-pointer indirect call, bit11 follow-up, two AB00 descriptor copies at 673B, port0/port1 D930/D93F command staging until 67D8 before D4B3. 384 isolated cases,512 connected 24N and192 connected24O,191616 actual translated steps total, exact two original backup runs and three targeted wrong oracles rejected. Both source C modules individually compile SDCC4.5 small/large. No DMA/IRQ/owner/physical completion. DIAG8r source and result metadata advanced concurrently; peer HEAD c46c0b6 reviewed as DIAG-only, W01 tests/pins unchanged.",
+  "current_state": "Phase24N/O/P: 384 isolated D228/673B,512 connected N,192 connected O and256 connected P. New PhaseP demonstrates D4B3 is an interrupt-state save gate, not XDATA632C/632F command issuer; first entry saves IE.0/EA/E8 and branches to DC55; latched returns67DB. 0 D4B3 XDATA writes. Two exact original backups, targeted saved-EA mutant rejected. New source compiles SDCC4.5 small/large. Original unchanged, no physical DMA/IRQ/ownership proof.",
   "active_tasks": [
     "Legacy issue #1 / PR14 reconstruction; formal TASK sequence reserved by LEAD, not assigned here."
   ],
@@ -93,12 +93,13 @@
     "24L original data preparation semantic C.",
     "24M original connected buffered response continuation; both new modules individually compile.",
     "24N D228 indirect pointer callback and 673B primary/secondary descriptor MOVX prefix, original equivalence and target individual compiles.",
-    "24O continuous secondary descriptor -> port-specific D930/D93F staging up to 67D8, original equivalence and SDCC compiles."
+    "24O continuous secondary descriptor -> port-specific D930/D93F staging up to 67D8, original equivalence and SDCC compiles.",
+    "24P corrected D4B3 interpretation and qualified first-entry vs latched PC/SP/IRAM boundaries, 256 original-reference sessions, independent C and SDCC compiles."
   ],
   "unfinished": [
-    "Continue 67D8 -> D4B3 state-save and actual hardware/control sequence, including primary 674B arm, until proven bounded exit.",
-    "Find real D228 indirect callback writers/admission/owner and complete data transfer and status settlement; independent original native replay.",
-    "Joint C target ABI/stack/placement/IRQ/DMA/HAL/Mask ROM and hardware physical qualification."
+    "Continue actual DC55 from D4B3 first-entry under bounded genuine observations; locate real producer and persistence of IRAM21 bit3.",
+    "Analyze separate actual D4C7..D4DA callers and 673B primary 674B control flow, then concrete ownership/IRQ/DMA and 5AE6 real callback sources.",
+    "Joint target integration and whole-firmware placement/ABI/ROM/HAL/stack qualification, independent native original validation."
   ],
   "discarded_hypotheses": [
     "TRIM alone determines disk type (J3q/J3r).",
@@ -108,10 +109,10 @@
     "Discovery limit is always a fixed constant or cleared on unsuccessful query (J3w)."
   ],
   "limitations": [
-    "Only bounded actual generated-original W2 reference CPU/lift: not independent native original instruction engine. Original raw and generated lift verified locally, neither uploaded.",
-    "Indirect D228 source C supports only real short reference callbacks 673A, D252, D297. No general ABI or proof callback production/admission; hardware completion not asserted.",
-    "673B/67B5/D930/D93F sequence stopped before 67D8->D4B3. XDATA writes are command staging; no physical DMA/IRQ/USB/owner/freshness or SATA completion.",
-    "Independent target individual source compiles only; no joint link, native runtime, target placement, physical hardware, firmware image or release. AUDIT F03/F05 gates open."
+    "Same original-reference generated W2 CPU/lift on matching owner-local Flash backups, not an independent native original machine-code engine.",
+    "The IRAM21 bit3 latch is explicitly seeded at PC67D8 to qualify both paths; natural latch producer, actual state after hardware reset and IRQ admission remain unknown.",
+    "First-entry D4B3 path stops before DC55 body. Latched branch directly returns67DB. Neither path performs XDATA writes. Nearby D4C7..D4DA writes belong to a separate routine, not this invocation.",
+    "No actual source-only joint link or execution, full target ABI/ROM/IRQ/DMA/hardware, physical operation or firmware release qualification. F03/F05 and export holds remain."
   ],
   "open_questions": [
     "Physical context/bay/LUN mapping and fresh IDENTIFY ownership.",
@@ -336,6 +337,96 @@
       "oracle": "Compiler diagnostics, exact source Git blob and object SHA256",
       "engine": "SDCC mcs51 source-only assigned scratch",
       "negative_controls": []
+    },
+    {
+      "id": "W01-24P-D4B3-latch",
+      "source": [
+        {
+          "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+          "path": "research/boot/phase22/jm_w2_d4b3_gate24.c",
+          "blob": "f032e23168214c4acd43b840fdfaba1c6b540194"
+        },
+        {
+          "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+          "path": "research/boot/phase22/w2_d4b3_gate24_test.py",
+          "blob": "06a7018e59fbf155c21d05a9273f88fe3cb079f4"
+        },
+        {
+          "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+          "path": "research/boot/phase22/w2_d4b3_gate24.json",
+          "blob": "508b0a3bef66893d2625d1783777093a9aebe06a"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Private local only; extracted manifest rechecked; rehash on resume; historically verified; raw and lift rehashed during 24LM; no private transfer"
+        },
+        {
+          "label": "Two matching owner-local raw Flash copies",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "512 KiB each; never send to CI or development Git; historically verified; raw and lift rehashed during 24LM; no private transfer"
+        },
+        {
+          "label": "Generated W2 reference lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "verified_local",
+          "scope": "Private generated reference; not independent native execution; historically verified; raw and lift rehashed during 24LM; no private transfer"
+        }
+      ],
+      "command": "python3 research/boot/phase22/w2_d4b3_gate24_test.py /owner-local/phase16 /owner-local/verified_flash.bin (both matching verified backups)",
+      "tool_versions": {
+        "GCC": "14.2.0",
+        "Python": "3.13.5"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Same-CPU 673B->67B5->67D8 D4B3: seed latch, first entry saves IE/E8 and stops at DC55, latched returns67DB; no XDATA writes",
+      "actual": "256 connected cases 128 each,29056 translated steps incl prior prefix,0 new XDATA reads/writes; both backups byte-identical result SHA256 cceaf48bef39da534885368d8a0e0aff2c49bd2a3b4fbc29cfa40740d9f038eb",
+      "result_sha256": "cceaf48bef39da534885368d8a0e0aff2c49bd2a3b4fbc29cfa40740d9f038eb",
+      "limitations": [
+        "Same original-reference generated W2 CPU/lift on matching owner-local Flash backups, not an independent native original machine-code engine.",
+        "The IRAM21 bit3 latch is explicitly seeded at PC67D8 to qualify both paths; natural latch producer, actual state after hardware reset and IRQ admission remain unknown.",
+        "First-entry D4B3 path stops before DC55 body. Latched branch directly returns67DB. Neither path performs XDATA writes. Nearby D4C7..D4DA writes belong to a separate routine, not this invocation.",
+        "No actual source-only joint link or execution, full target ABI/ROM/IRQ/DMA/hardware, physical operation or firmware release qualification. F03/F05 and export holds remain."
+      ],
+      "oracle": "Exact original PC, stack and IRAM IE/E8 saved state and no XDATA traces vs separately authored C gate",
+      "engine": "Owner-local Phase16 W2 generated C lift",
+      "negative_controls": [
+        "Invert saved EA bit conditional in scratch-only C: original-reference assertion rejects exit1; canonical source restored."
+      ]
+    },
+    {
+      "id": "W01-24P-SDCC-compile",
+      "source": [
+        {
+          "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+          "path": "research/boot/phase22/jm_w2_d4b3_gate24.c",
+          "blob": "f032e23168214c4acd43b840fdfaba1c6b540194"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --light w01 on ams-1-vm-xix1, pinned SDCC4.5.0 #15242 -mmcs51 --model-small/large --std-c11 --opt-code-size --nostdinc with pinned includes -c",
+      "tool_versions": {
+        "SDCC": "4.5.0 #15242"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact source compiles both small and large",
+      "actual": "Small textual REL2500 bytes SHA256637c2b93c39544433fa379e9a27950d457ed2daaaab918b1bf7983da935df022; large2482 bytes SHA25668036077187d8c30755b76a65cdf37a7d27a077720cdd771566905c288567938; no diagnostics.",
+      "result_sha256": null,
+      "limitations": [
+        "Same original-reference generated W2 CPU/lift on matching owner-local Flash backups, not an independent native original machine-code engine.",
+        "The IRAM21 bit3 latch is explicitly seeded at PC67D8 to qualify both paths; natural latch producer, actual state after hardware reset and IRQ admission remain unknown.",
+        "First-entry D4B3 path stops before DC55 body. Latched branch directly returns67DB. Neither path performs XDATA writes. Nearby D4C7..D4DA writes belong to a separate routine, not this invocation.",
+        "No actual source-only joint link or execution, full target ABI/ROM/IRQ/DMA/hardware, physical operation or firmware release qualification. F03/F05 and export holds remain."
+      ],
+      "oracle": "Compiler diagnostics and exact source Git hash and object SHA256",
+      "engine": "SDCC mcs51 source-only assigned scratch",
+      "negative_controls": []
     }
   ],
   "blockers": [
@@ -344,7 +435,7 @@
     "Independent original native replay of these semantic modules not performed.",
     "F03/F05 formal blockers and release gates unchanged."
   ],
-  "next_action": "Trace original CODE 67D8 -> D4B3, 674B arm to 673B alternate, and actual real 5AE6 callback targets with ownership. Keep exact XDATA staging vs accepted DMA distinct. Convert new coherent semantics to C, run original differential and joint source-only target if warranted. No deployment/release or formal gate closure.",
+  "next_action": "Trace D4B3 first-entry DC55 continuation with genuine queued/SFR observations, locate IRAM21 bit3 production and D4C7 real callers. Build source equivalence only for bounded proven paths. Keep D4B3 no-XDATA correction explicit, distinguish command staging vs DMA/IRQ completion. No release or hardware authorization.",
   "details": [
     {
       "commit": "fb495881e391e7ed44d695e0c961a043727674fb",
@@ -410,6 +501,36 @@
       "commit": "625e247bdcf441b258a025c5f84a107610def964",
       "path": "research/boot/phase22/HANDOFF.md",
       "blob": "a454b87b32eff48499d56e5e60f77fc8bcc04aab"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/jm_w2_d4b3_gate24.c",
+      "blob": "f032e23168214c4acd43b840fdfaba1c6b540194"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/w2_d4b3_gate24_test.py",
+      "blob": "06a7018e59fbf155c21d05a9273f88fe3cb079f4"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/w2_d4b3_gate24.json",
+      "blob": "508b0a3bef66893d2625d1783777093a9aebe06a"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/REPORT_24P.md",
+      "blob": "a982a8cf07affef4e32f92b7df5fcb6c80c4c8e3"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/reconstruction_registry24p.json",
+      "blob": "61f267ae383edf5b15edebb1f2abae66eb6d4484"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/HANDOFF.md",
+      "blob": "53314aa2e67c98b5505d3c56b2e34c0eb98bf96d"
     }
   ]
 }
