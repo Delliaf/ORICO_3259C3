@@ -12,71 +12,101 @@
     8,
     15
   ],
-  "verified_checkpoint": "c6fde87523a2f87e20732d4f9d0c8bb520e08d72",
-  "observed_head": "c6fde87523a2f87e20732d4f9d0c8bb520e08d72",
+  "verified_checkpoint": "f4175fd83b77078edcd9b100725218ced4c143e7",
+  "observed_head": "f4175fd83b77078edcd9b100725218ced4c143e7",
   "owned_paths": [
     "docs/audit/reviews/",
     "docs/management/state/AUDIT.json"
   ],
   "dependencies": [
     {
-      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
-      "path": "docs/integration/staging/INDEX.json",
-      "blob": "c58401818238b226157a984f33c797dec7a98250"
+      "commit": "c6cf39af97c58457f6154df8fcb5028df4ee8229",
+      "path": "release/handoffs/2026-12-04-W08.38B-standby-review.md",
+      "blob": "b25eb9d09742100d7b605ac64f28b7d7cdd18466"
     },
     {
-      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
-      "path": "docs/integration/INTAKE-QUEUE.json",
-      "blob": "9c46e184f32d96ff325fe46caea6db4cdeabb469"
-    }
-  ],
-  "local_inputs": [
-    {
-      "label": "Owner original SPI (baseline SHA-256; reported, not rehashed here)",
-      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
-      "availability": "unavailable",
-      "scope": "not mounted in local AUDIT environment"
+      "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+      "path": "release/handoffs/2026-12-04-W08.38C-joint-and-standby-server.md",
+      "blob": "a607f48b227852923fbb381ef3b876a2be9594a3"
     },
     {
-      "label": "Generated Phase16 C lift (reported SHA-256)",
-      "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
-      "availability": "unavailable",
-      "scope": "not mounted in local AUDIT environment"
+      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-02-rev2.json",
+      "blob": "6a9f991e3357cc4c8e136b946d06357e2ed9a4da"
+    },
+    {
+      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+      "path": "docs/audit/reviews/AUD-TASK-17-001-03.json",
+      "blob": "386597a71f3e66b7d45fc45d8312b480b6e31ea1"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/resume.json",
+      "blob": "feca3fa5c7cdf59b6374308e83e1965081b3dc77"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/phase22/resume.json",
+      "blob": "383823e3f5370adeb7f9eeb0183e58a34107e544"
+    },
+    {
+      "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "path": "research/recovery/classic/resume.json",
+      "blob": "4d6d5039e62e1d7941179fba10075ba3b7d15bd3"
+    },
+    {
+      "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+      "path": "tools/ghidra-jms56x/resume.json",
+      "blob": "eb3a3ac55daa1fe3d55e3ea9b6c696ec792e74aa"
+    },
+    {
+      "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+      "path": "research/boot/diag/resume.json",
+      "blob": "0f5ebe3f7f601a5a0b8250a290361ef5f6000ead"
+    },
+    {
+      "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+      "path": "docs/management/state/INT.json",
+      "blob": "a22598a137e4bc6872839dfbe7df58e85d6a7eb6"
     }
   ],
-  "goal": "Independent data integrity audit; review only material new evidence or defined promotion, no global waits.",
-  "understanding": "Original 105.1.0.7 is research reference. F05 shared Phase16 evidence and bounded downstream retirement plus abstract safety specification are not full independent lifecycle proof. F03 stable arithmetic not coherent descriptor/capacity ownership. Carry narrow normal-return source contract independently checked, two allocations/one source, source-only compile evidence reused. Staging metadata and physical observations remain scoped. No safety waiver.",
-  "current_state": "TASK-17-002@2 accepted by LEAD (#7378815516). Owner-directed cross-stream follow-up submitted in PR38; INT TASK-17-001@2 reviewing, six queue groups disposition recorded. 4 open scoped formal blockers (3 prior F05 + F03 affected EXP05); no formal closure, retire nonformal fresh SDCC wait on seven exact instances. No global waiting, no new task allocation.",
+  "local_inputs": [],
+  "goal": "Independent data integrity audit; TASK-17-008 documentary assessment of exact standalone No Auto Standby and materially new evidence against existing blocker criteria.",
+  "understanding": "Standalone F07 experimental candidate 03dc56137b38034441e782400dd397e8341d7fa7f3ac0fe050fec2119c717d39, 38 changes (6 payload/32 metadata), exact static identity corroborated. It is not combined EXP02 or registered ten-profile batch. Selected timer suppression is not full Always On, physical rail control or integrity qualification. F05-01/-03 inherited concerns remain; V2 and EXP05 specific restrictions are not directly applicable to absent code, but original risks and G0-G6 still apply. EMU now actually executes bounded original native startup/foreground with shared oracle; input access wait removed, no operational transport or full lifecycle proof.",
+  "current_state": "TASK-17-008@1 claimed #7392735480; submitted paper review in PR38. Standalone CONDITIONAL; 12 independent metadata assertions PASS. Four prior formal blockers remain OPEN, no new blocker or closure. No hardware authorization, export or release. TASK-17-002 accepted historical; INT delta not yet visible in sampled state.",
   "active_tasks": [
-    "Owner-directed follow-up review of INT TASK-17-001@2, prior AUDIT TASK-17-002@2 accepted; no new task ID or revision inferred."
+    "TASK-17-008@1 submitted pending LEAD disposition"
   ],
   "completed": [
-    "Prior F05 metadata review consumed (not repeated).",
     "52 staged records checked structurally and graph; 46 exact pins in 13 trees; 12 legacy mappings checked.",
     "17,104 independent carry source-level predicate cases, three rejected mutants; narrow source/contract review PASS.",
     "Retain exact compiler reproduction, no repeated author matrices/compilation; all six intake groups disposed; per-role minimal deliverables documented.",
-    "Four formal review records, F05 revision 2 retains old IDs and original history; F03 block exact affected EXP05 qualification."
+    "Four formal review records, F05 revision 2 retains old IDs and original history; F03 block exact affected EXP05 qualification.",
+    "TASK-17-008: exact standalone source/manifest and W08.38A/B/C documents reviewed; 12/12 independent consistency checks; 3 exact JSON blob pins matched.",
+    "Material EMU/W01/CLASSIC/GHIDRA/DIAG/W08 delta reviewed against all four existing closure conditions; no closure.",
+    "Retire historical original-input wait for authorized EMU lab and exact Joint wrapper execution-pending statement; no duplicate tests requested."
   ],
   "unfinished": [
-    "Full Draft2020-12 on 52 new records and semantic registry migration; local Git DNS unavailable; prior 22 schema samples already verified by INFRA.",
-    "Independent original/candidate lifecycle, actual owner/generation/capacity producer evidence, relevant target CODE/ABI/IRQ composition, physical G3-G6 remain.",
-    "Canonical source adoption only once LEAD reserves scope and INT consumes exact reviewed pins; no repeat review on identical pins."
+    "Relevant reachable CODE/dynamic entry/IRQ, autonomous reset/reconnect, mode-page consistency, full affected data-integrity offline evidence; G0 physical identity and G3 recovery, G4/G5 hardware/soak, G6 blocked.",
+    "Actual owner/tag/generation, authoritative capacity, end-to-end admission/settlement and independent F05/F03 oracle, linked target layout/ABI/IRQ. All four formal criteria unchanged.",
+    "Consume INT TASK-17-007 material delta when available; no duplicate review of unchanged evidence."
   ],
   "discarded_hypotheses": [
-    "Count/CRC/compile equality proves data integrity or target placement.",
-    "Shared fixtures/lift or abstract acceptance contract establishes independent firmware behavior.",
-    "Finite CODE observations exclude all data reads; cached RPM/manual bay proves current physical map.",
-    "Whole-project pause required because one affected candidate is blocked."
+    "Standalone hash match or finite CODE screen proves all-path safety.",
+    "W08.38A ten-profile batch includes standalone or proves its behavioral qualification.",
+    "Small patch, byte preservation or timer suppression implies safe physical parking/flush or full Always On.",
+    "EMU independent engine on bounded startup paths with shared oracle closes F05/F03.",
+    "Owner lab processing permission is hardware permission."
   ],
   "limitations": [
-    "No local owner original/Phase16, no populated Git checkout due DNS, full independent native/target/hardware NOT RUN.",
-    "No CI dispatch, ATL, private transfer, source/hardware/firmware changes; no owner authorization inferred.",
-    "Structural subset schema check, not full Draft2020-12 on new staging."
+    "Document review only; no private original processed by AUDIT, no machine/target/hardware test or full schema validator.",
+    "Existing evidence from different roles is evaluated within documented scope, not presented as AUDIT reproduction.",
+    "INT state sampled before new delta publication; exact pins govern."
   ],
   "open_questions": [
-    "Shared P0 ownership/generation and authoritative completion/capacity; actual producer/consumer path and independent oracle.",
-    "Exact affected CODE-as-data and IRQ/ABI composition; standby setter acceptance/commit/persistence/rollback only if concrete change proposed.",
-    "LEAD scheduling of narrow source-contract pilot; INFRA permitted native/Ghidra environment."
+    "Actual connected owner/generation/settlement and capacity producer, separate oracle and negative controls.",
+    "Relevant standalone reachable entry/IRQ, policy-report consistency and protective path behavior; physical recovery proof and separate admission.",
+    "INT new material delta and LEAD disposition."
   ],
   "consumed_results": [
     "RESULT-INT-TASK-17-001-02@1",
@@ -90,165 +120,164 @@
   ],
   "tests": [
     {
-      "id": "AUD-INT-STAGING-52",
+      "id": "AUD-008-STANDALONE-CONSISTENCY",
       "source": [
         {
-          "commit": "642addcdf323c014aff90af040cdec148e1e8802",
-          "path": "docs/integration/staging/INDEX.json",
-          "blob": "c58401818238b226157a984f33c797dec7a98250"
+          "commit": "ec6b4e205eb795174db6a33f14a978bf7c7ed5ac",
+          "path": "research/recovery/classic/no-auto-standby.json",
+          "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
         },
         {
-          "commit": "642addcdf323c014aff90af040cdec148e1e8802",
-          "path": "docs/integration/INTAKE-QUEUE.json",
-          "blob": "9c46e184f32d96ff325fe46caea6db4cdeabb469"
+          "commit": "c6cf39af97c58457f6154df8fcb5028df4ee8229",
+          "path": "release/handoffs/2026-12-04-W08.38B-standby-review.json",
+          "blob": "cae590d8d9c4923acec01eaa9a57b9566822ca1c"
         },
         {
-          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
-          "path": "docs/management/schemas.json",
-          "blob": "4367015dd9678f36f414a94432548b7c863ea400"
-        },
-        {
-          "commit": "8ef55afce1954fed377cbc46b9312aba75af12f8",
-          "path": "docs/audit/reviews/CROSS-STREAM-20261203-02.md",
-          "blob": "f40db2898a049f6297144ea37361b996d69611f6"
+          "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+          "path": "release/handoffs/2026-12-04-W08.38C-standby-server.json",
+          "blob": "57e50ad3cca769823ebcd746b342cdc05fc3640f"
         }
       ],
       "inputs": [],
-      "command": "Parse 52 new staging JSONs from PR37 per-file patch at pinned unchanged HEAD; independent JS check of used knowledge schema constraints, index, unique keys, referenced kinds, ordered loci and derivation DAG; collect commit/path/blob triples and compare to 13 exact recursive Git trees.",
+      "command": "Fetch three pinned Git JSON documents, verify returned blob identifiers, parse and compare twelve independently specified report consistency assertions.",
       "tool_versions": {
-        "github_connector": "current session",
+        "github_connector": "current connected session",
         "javascript": "runtime version unavailable"
       },
       "outcome": "pass",
       "exit_code": null,
-      "expected": "52 structurally consistent records, 46 exact referenced source pins, no detected invalid refs/cycles/promotion, seven module ranges fit.",
-      "actual": "52/52, 46/46 across 13 commits, seven range checks pass, zero detected graph/schema-subset/index errors.",
+      "expected": "Identical baseline, manifest, candidate and declared changes/checksums/finite scope; negative qualification/export flags preserved.",
+      "actual": "12/12 consistency assertions passed; three exact Git blob IDs matched. See report.",
       "result_sha256": null,
       "limitations": [
-        "Independent subset implementation, not full Draft2020-12",
-        "Metadata path SHA verified against Git tree, not original bytes",
-        "No firmware execution"
+        "No recomputation of firmware SHA/CRC from original bytes",
+        "No execution of author test or original firmware",
+        "Reported finite CODE checks and identical outputs are not physical proof"
       ],
-      "oracle": "Approved schema and separately specified structural and graph invariants",
-      "engine": "Independent JS checks against GitHub source and metadata",
+      "oracle": "Independently specified document equality, arithmetic and scope constraints",
+      "engine": "Independent JavaScript metadata comparisons",
       "negative_controls": []
     },
     {
-      "id": "AUD-CARRY-SOURCE-17104",
+      "id": "AUD-008-NATIVE-REPLAY",
       "source": [
         {
-          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
-          "path": "patches/native/carry_zero.c",
-          "blob": "f495e6943f25fdcbad1c2749ce3f4989512edea6"
+          "commit": "6cbaaa1c11146f7541e19139d8c44f96484a7597",
+          "path": "research/recovery/classic/EXP02-HANDOFF.md",
+          "blob": "1abb0851f15cbde880c9544819317687eb40f715"
         },
         {
-          "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
-          "path": "tools/ghidra-jms56x/ABI_CONTRACTS.md",
-          "blob": "75fb91a7c3e724cdfcaec8d6a2b8842eb96a7b9d"
-        },
-        {
-          "commit": "8ef55afce1954fed377cbc46b9312aba75af12f8",
-          "path": "docs/audit/reviews/CROSS-STREAM-20261203-02.md",
-          "blob": "f40db2898a049f6297144ea37361b996d69611f6"
+          "commit": "0f932277720918f679b5350272527df2c258e520",
+          "path": "release/handoffs/2026-12-02-W08.6-exp02-w03.md",
+          "blob": "a197025765cae5ba655658390e310944f2ef5398"
         }
       ],
       "inputs": [],
-      "command": "Interpret fetched inline ASM with restricted source interpreter; independent first-nonzero predicate oracle across all-zero, 4x255 single-nonzero and 16x3 mask patterns, 4 PSW banks, 2 DPTR selectors, 2 initial accumulator states; compare read prefix, CY, ACC, pointers and initialized Rn.",
-      "tool_versions": {
-        "javascript": "runtime version unavailable"
-      },
-      "outcome": "pass",
-      "exit_code": null,
-      "expected": "All 17104 source-level cases equal predicate oracle; three incorrect source variants rejected.",
-      "actual": "17104/17104, 3/3 mutants rejected.",
-      "result_sha256": null,
-      "limitations": [
-        "Source-level interpretation only; no target opcode, original, full PSW, stack, IRQ, denied-read or hardware replay",
-        "Fixture overlap deliberately retained"
-      ],
-      "oracle": "Independent first-nonzero/all-zero contract, not derived from branch sequence",
-      "engine": "Restricted independently written JS source-instruction interpreter",
-      "negative_controls": [
-        "omit carry inversion",
-        "nonzero branch returns zero predicate",
-        "first conditional wrong target"
-      ]
-    },
-    {
-      "id": "AUD-CARRY-TARGET-PENDING",
-      "source": [
-        {
-          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
-          "path": "patches/native/carry_zero.c",
-          "blob": "f495e6943f25fdcbad1c2749ce3f4989512edea6"
-        }
-      ],
-      "inputs": [],
-      "command": "Actual composed target CODE/ABI/IRQ regression; NOT RUN.",
+      "command": "New independent exact candidate original comparison; NOT RUN in this audit.",
       "tool_versions": {},
       "outcome": "not_run",
       "exit_code": null,
-      "expected": "Actual composed target CODE/ABI/IRQ regression",
-      "actual": "No original input and qualified target environment in current local session; no specified composition yet",
+      "expected": "New independent exact candidate original comparison",
+      "actual": "Task scope is paper review; existing bounded historical author execution retained, not repeated.",
       "result_sha256": null,
       "limitations": [
-        "No original input and qualified target environment in current local session; no specified composition yet"
+        "Task scope is paper review; existing bounded historical author execution retained, not repeated."
       ],
-      "oracle": "Independent contract and exact evidence required",
-      "engine": "Not exercised",
+      "oracle": "Qualified independent evidence required",
+      "engine": "Not exercised by AUDIT",
       "negative_controls": []
     },
     {
-      "id": "AUD-F03-PRODUCER-PENDING",
+      "id": "AUD-008-PHYSICAL",
       "source": [
         {
-          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
-          "path": "release/handoffs/2026-12-03-W08.28-coherence.md",
-          "blob": "969b1fd3f29afa2fb1dc4f20d923c3a0ece6b941"
+          "commit": "ec6b4e205eb795174db6a33f14a978bf7c7ed5ac",
+          "path": "research/recovery/classic/FIRST-TRIAL-SCOPE-REVIEW.md",
+          "blob": "94074ab5391a214379387ba425aa08198ff76de1"
+        },
+        {
+          "commit": "c6cf39af97c58457f6154df8fcb5028df4ee8229",
+          "path": "release/handoffs/2026-12-04-W08.38B-standby-review.md",
+          "blob": "b25eb9d09742100d7b605ac64f28b7d7cdd18466"
+        },
+        {
+          "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+          "path": "release/handoffs/2026-12-04-W08.38C-joint-and-standby-server.md",
+          "blob": "a607f48b227852923fbb381ef3b876a2be9594a3"
         }
       ],
       "inputs": [],
-      "command": "Independent coherent checked-range proof through actual admission/dispatch and stale/peer controls; NOT RUN.",
+      "command": "Physical recovery, behavioral qualification and soak; NOT RUN in this audit.",
       "tool_versions": {},
       "outcome": "not_run",
       "exit_code": null,
-      "expected": "Independent coherent checked-range proof through actual admission/dispatch and stale/peer controls",
-      "actual": "Actual producers and event attribution not established; no local verified private baseline/native checkout",
+      "expected": "Physical recovery, behavioral qualification and soak",
+      "actual": "No device operations or physical admission authorized under this task.",
       "result_sha256": null,
       "limitations": [
-        "Actual producers and event attribution not established; no local verified private baseline/native checkout"
+        "No device operations or physical admission authorized under this task."
       ],
-      "oracle": "Independent contract and exact evidence required",
-      "engine": "Not exercised",
+      "oracle": "Qualified independent evidence required",
+      "engine": "Not exercised by AUDIT",
       "negative_controls": []
     },
     {
-      "id": "AUD-F05-DELTA-NATIVE-PENDING",
+      "id": "AUD-008-F05-F03-CLOSURE",
       "source": [
         {
-          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
-          "path": "research/recovery/classic/F05-LIFECYCLE-CONTRACT-HANDOFF.md",
-          "blob": "035fb2b754d7326eedfcd50c92d6a7530e19b1c9"
+          "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+          "path": "docs/audit/reviews/AUD-TASK-17-002-02-rev2.json",
+          "blob": "6a9f991e3357cc4c8e136b946d06357e2ed9a4da"
         },
         {
-          "commit": "586958adedfb9f92167384d2c6d38df42294c9a3",
-          "path": "research/recovery/classic/F05-RETIREMENT-HANDOFF.md",
-          "blob": "a84d946f9106070d210b36a137b1b3b82f242350"
+          "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+          "path": "docs/audit/reviews/AUD-TASK-17-001-03.json",
+          "blob": "386597a71f3e66b7d45fc45d8312b480b6e31ea1"
+        },
+        {
+          "commit": "f1ff67b95177469848aab2f2cc683953c4cdb667",
+          "path": "emulator/docs/E4A_W2_NATIVE_ORIGINAL.md",
+          "blob": "df422603a85b98601bf17475c23e182eab7b80d3"
+        },
+        {
+          "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+          "path": "emulator/docs/E4A_W2_CONTINUOUS.md",
+          "blob": "92e0503ccf05822dcd5baeb716940450fedf97ca"
+        },
+        {
+          "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+          "path": "emulator/resume.json",
+          "blob": "feca3fa5c7cdf59b6374308e83e1965081b3dc77"
+        },
+        {
+          "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+          "path": "research/boot/phase22/REPORT_24H.md",
+          "blob": "0320c377c8e54b692cd84697b919701dea303873"
+        },
+        {
+          "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+          "path": "research/boot/phase22/resume.json",
+          "blob": "383823e3f5370adeb7f9eeb0183e58a34107e544"
+        },
+        {
+          "commit": "6cbaaa1c11146f7541e19139d8c44f96484a7597",
+          "path": "research/recovery/classic/COMPLETION-POLICY-RESOURCE-OUTCOME-HANDOFF.md",
+          "blob": "488f3e7da6e03af318943c29190ef20375a9e58e"
         }
       ],
       "inputs": [],
-      "command": "Independent connected original/candidate admission-to-retirement replay against separate oracle; NOT RUN.",
+      "command": "Independent actual original/candidate connected lifecycle and coherence closure; NOT RUN in this audit.",
       "tool_versions": {},
       "outcome": "not_run",
       "exit_code": null,
-      "expected": "Independent connected original/candidate admission-to-retirement replay against separate oracle",
-      "actual": "New author results do not cover actual admission, immutable generation, candidate downstream, independent native engine or physical delivery; private originals unavailable locally",
+      "expected": "Independent actual original/candidate connected lifecycle and coherence closure",
+      "actual": "Submitted evidence does not yet demonstrate authoritative owner/generation, full dispatch/settlement, separate F05/F03 oracle or target/physical qualification.",
       "result_sha256": null,
       "limitations": [
-        "New author results do not cover actual admission, immutable generation, candidate downstream, independent native engine or physical delivery; private originals unavailable locally"
+        "Submitted evidence does not yet demonstrate authoritative owner/generation, full dispatch/settlement, separate F05/F03 oracle or target/physical qualification."
       ],
-      "oracle": "Independent contract and exact evidence required",
-      "engine": "Not exercised",
+      "oracle": "Qualified independent evidence required",
+      "engine": "Not exercised by AUDIT",
       "negative_controls": []
     }
   ],
@@ -258,42 +287,32 @@
     "BLK-AUD-TASK-17-002-02-02",
     "BLK-AUD-TASK-17-002-02-03"
   ],
-  "next_action": "Read main governance and LEAD/INT current task/delta, recover from cross-stream report and exact review IDs. Only revisit affected object when concrete new material evidence or defined adoption arrives. Coordinate one shared producer/consumer proof and independent native runner with W01/EMU/CLASSIC/W08/GHIDRA/INFRA; no unchanged matrices. Continue unaffected research. Do not waive release gates or change other roles' files.",
+  "next_action": "Read current LEAD/INT assignments and new material evidence only. Recover exact report and formal reviews; preserve four original blocker closure criteria. No repeat of standalone static reconstruction/historical timer, native unchanged runs or ten-profile batch. Prioritize actual connected ownership/capacity/completion and relevant standalone offline/recovery evidence. No physical operation, export or release without separate authorized qualification.",
   "details": [
     {
-      "commit": "b4b442fa845385320f2d1cd5ce2e90d6c0db49e1",
-      "path": "docs/audit/reviews/CROSS-STREAM-20261203-02.md",
-      "blob": "f40db2898a049f6297144ea37361b996d69611f6"
+      "commit": "e25f092a6ff57d121d097bf239675c44370522f1",
+      "path": "docs/audit/reviews/TASK-17-008-STANDALONE-DELTA.md",
+      "blob": "b0b5d7447605a93876c90361e35cbc99ab9b11bc"
     },
     {
-      "commit": "b4b442fa845385320f2d1cd5ce2e90d6c0db49e1",
-      "path": "docs/audit/reviews/AUD-TASK-17-001-01.json",
-      "blob": "423d70bdd02898d1d67632decb17fac2399812f0"
+      "commit": "e25f092a6ff57d121d097bf239675c44370522f1",
+      "path": "docs/audit/reviews/AUD-TASK-17-008-01.json",
+      "blob": "d6ec4edd661e26457dd78d8805b4e95eb60d4026"
     },
     {
-      "commit": "b4b442fa845385320f2d1cd5ce2e90d6c0db49e1",
-      "path": "docs/audit/reviews/AUD-TASK-17-001-02.json",
-      "blob": "391e7d513989af3d86da4b8964094f73b0e38f9e"
+      "commit": "e25f092a6ff57d121d097bf239675c44370522f1",
+      "path": "docs/audit/reviews/AUD-TASK-17-008-02.json",
+      "blob": "79bc445f0515cd99633e3310e22bf3eb4cdd2548"
     },
     {
-      "commit": "b4b442fa845385320f2d1cd5ce2e90d6c0db49e1",
-      "path": "docs/audit/reviews/AUD-TASK-17-001-03.json",
-      "blob": "386597a71f3e66b7d45fc45d8312b480b6e31ea1"
+      "commit": "f4175fd83b77078edcd9b100725218ced4c143e7",
+      "path": "docs/audit/reviews/RESULT-AUDIT-TASK-17-008-01.json",
+      "blob": "1e81efe6962e7f4703ebc217142f1e4040b66726"
     },
     {
-      "commit": "b4b442fa845385320f2d1cd5ce2e90d6c0db49e1",
-      "path": "docs/audit/reviews/AUD-TASK-17-002-02-rev2.json",
-      "blob": "6a9f991e3357cc4c8e136b946d06357e2ed9a4da"
-    },
-    {
-      "commit": "c6fde87523a2f87e20732d4f9d0c8bb520e08d72",
-      "path": "docs/audit/reviews/RESULT-AUDIT-TASK-17-002-02.json",
-      "blob": "0ea7f35969abc669da63cef344cc0f1dff174ac1"
-    },
-    {
-      "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
       "path": "docs/management/state/AUDIT.json",
-      "blob": "b17bd20061867ab5c2989dbb15f1186979e89132"
+      "blob": "a0a8fa081c4b2b930f1e89eadcc4e39b0410aaca"
     }
   ]
 }
