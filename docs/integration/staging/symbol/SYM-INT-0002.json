@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "SYM-INT-0002",
+  "revision": 1,
+  "kind": "symbol",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xAB00",
+      "end": "0xAB00",
+      "context": "legacy v1 logical discovery record; physical mapping unverified"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xAB1C",
+      "end": "0xAB1C",
+      "context": "legacy v1 logical discovery record; physical mapping unverified"
+    }
+  ],
+  "payload": {
+    "width_bits": null,
+    "endian": "unknown",
+    "access": "na",
+    "units": null,
+    "mask": null,
+    "reset": null,
+    "type_refs": [],
+    "aliases": [],
+    "producers": [],
+    "consumers": [],
+    "observed_semantics": "Legacy v1 ordered_copy_candidate. Historical candidate name only. Scope A/B/C=B; see exact original source; physical meaning, access policy and reset unverified.",
+    "physical_semantics": null
+  },
+  "claims": [],
+  "evidence": [
+    "EVID-INT-0015@1"
+  ],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "shared/symbols.json",
+      "blob": "245abd8c2b36a96085bc636c16f1a515c5367865"
+    },
+    {
+      "commit": "ef13b3b33b6c2e66b54626c4b31a0d10b224c133",
+      "path": "research/boot/phase15/abi_contract.csv",
+      "blob": "5a5e9e0dbdec1885c2fa14ceb26a246a81278b61"
+    }
+  ],
+  "review": []
+}

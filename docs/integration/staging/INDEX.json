@@ -249,6 +249,72 @@
       "kind": "module",
       "status": "proposed",
       "path": "docs/integration/staging/module/MOD-INT-0009.json"
+    },
+    {
+      "ref": "EVID-INT-0015@1",
+      "kind": "evidence",
+      "status": "proposed",
+      "path": "docs/integration/staging/evidence/EVID-INT-0015.json"
+    },
+    {
+      "ref": "REG-INT-0001@1",
+      "kind": "register",
+      "status": "proposed",
+      "path": "docs/integration/staging/register/REG-INT-0001.json"
+    },
+    {
+      "ref": "REG-INT-0002@1",
+      "kind": "register",
+      "status": "proposed",
+      "path": "docs/integration/staging/register/REG-INT-0002.json"
+    },
+    {
+      "ref": "REG-INT-0003@1",
+      "kind": "register",
+      "status": "proposed",
+      "path": "docs/integration/staging/register/REG-INT-0003.json"
+    },
+    {
+      "ref": "REG-INT-0004@1",
+      "kind": "register",
+      "status": "proposed",
+      "path": "docs/integration/staging/register/REG-INT-0004.json"
+    },
+    {
+      "ref": "REG-INT-0005@1",
+      "kind": "register",
+      "status": "proposed",
+      "path": "docs/integration/staging/register/REG-INT-0005.json"
+    },
+    {
+      "ref": "REG-INT-0006@1",
+      "kind": "register",
+      "status": "proposed",
+      "path": "docs/integration/staging/register/REG-INT-0006.json"
+    },
+    {
+      "ref": "SYM-INT-0001@1",
+      "kind": "symbol",
+      "status": "proposed",
+      "path": "docs/integration/staging/symbol/SYM-INT-0001.json"
+    },
+    {
+      "ref": "SYM-INT-0002@1",
+      "kind": "symbol",
+      "status": "proposed",
+      "path": "docs/integration/staging/symbol/SYM-INT-0002.json"
+    },
+    {
+      "ref": "SYM-INT-0003@1",
+      "kind": "symbol",
+      "status": "proposed",
+      "path": "docs/integration/staging/symbol/SYM-INT-0003.json"
+    },
+    {
+      "ref": "SYM-INT-0004@1",
+      "kind": "symbol",
+      "status": "proposed",
+      "path": "docs/integration/staging/symbol/SYM-INT-0004.json"
     }
   ],
   "external_reviews": {
@@ -427,13 +493,15 @@
     }
   ],
   "counts": {
-    "evidence": 14,
+    "evidence": 15,
     "claim": 9,
     "test": 3,
     "function": 2,
     "entry": 2,
     "abi": 2,
-    "module": 9
+    "module": 9,
+    "register": 6,
+    "symbol": 4
   },
   "validation": {
     "structural_schema_subset": "pass; uses definitions including conditional payload schemas",
@@ -447,6 +515,7 @@
     ],
     "negative_controls": 5,
     "full_external_validator": "NOT RUN on new staging records",
-    "firmware_reproduction": "NOT RUN by INT"
+    "firmware_reproduction": "NOT RUN by INT",
+    "legacy_migration_delta": "11 new records (one evidence, six registers, four symbols) checked; 12 unique legacy IDs mapped, two ABI pointers retained without forced conversion; no physical semantics/reset added. Full external validator NOT RUN on new staging."
   }
 }

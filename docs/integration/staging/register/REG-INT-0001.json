@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "REG-INT-0001",
+  "revision": 1,
+  "kind": "register",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "unknown",
+      "address_space": "SFR",
+      "start": "0x84",
+      "end": "0x84",
+      "context": "legacy v1 logical discovery record; physical mapping unverified"
+    }
+  ],
+  "payload": {
+    "width_bits": 8,
+    "endian": "na",
+    "access": "unknown",
+    "units": null,
+    "mask": null,
+    "reset": null,
+    "type_refs": [],
+    "aliases": [],
+    "producers": [],
+    "consumers": [],
+    "observed_semantics": "Legacy v1 candidate DPTR1 low. Historical candidate name only. Scope A/B/C=B; see exact original source; physical meaning, access policy and reset unverified.",
+    "physical_semantics": null
+  },
+  "claims": [],
+  "evidence": [
+    "EVID-INT-0015@1"
+  ],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "shared/registers.json",
+      "blob": "261b5a4a8f9eed75b70a1cbf95c381c81f2edc8c"
+    },
+    {
+      "commit": "ef13b3b33b6c2e66b54626c4b31a0d10b224c133",
+      "path": "research/boot/phase15/project/include/jmicron_platform.h",
+      "blob": "ae146f3283bb13916563703185f3142147d0ae01"
+    }
+  ],
+  "review": []
+}

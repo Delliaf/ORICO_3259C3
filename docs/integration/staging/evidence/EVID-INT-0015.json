@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "EVID-INT-0015",
+  "revision": 1,
+  "kind": "evidence",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "category": "static_analysis",
+    "method": "Read existing shared v1 records and exact historical source header/CSV/EMU documentation via GitHub. Prepare compatibility migration without changing original or accepting semantics.",
+    "scope": "Six register and four symbol discovery records; two broad historical ABI pointers not entry-specific.",
+    "assumptions": [],
+    "limitations": [
+      "Historical A/B/C retained in migration mapping, not elevated to physical evidence.",
+      "No physical mapping/reset semantics or universal ABI established; no independent original replay by INT."
+    ],
+    "source": [
+      {
+        "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+        "path": "shared/registers.json",
+        "blob": "261b5a4a8f9eed75b70a1cbf95c381c81f2edc8c"
+      },
+      {
+        "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+        "path": "shared/symbols.json",
+        "blob": "245abd8c2b36a96085bc636c16f1a515c5367865"
+      },
+      {
+        "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+        "path": "shared/abi.json",
+        "blob": "70cec0be214b9d4cd3ff589aeb90d4d0f8562b3b"
+      },
+      {
+        "commit": "ef13b3b33b6c2e66b54626c4b31a0d10b224c133",
+        "path": "research/boot/phase15/project/include/jmicron_platform.h",
+        "blob": "ae146f3283bb13916563703185f3142147d0ae01"
+      },
+      {
+        "commit": "ef13b3b33b6c2e66b54626c4b31a0d10b224c133",
+        "path": "research/boot/phase15/abi_contract.csv",
+        "blob": "5a5e9e0dbdec1885c2fa14ceb26a246a81278b61"
+      },
+      {
+        "commit": "efef63b5e3ddb0b6d5336c26baa075a906a6c629",
+        "path": "emulator/docs/E2A.md",
+        "blob": "56b123b74fd64fd2494cbb6571e1c305dc7235ed"
+      }
+    ],
+    "local_inputs": [],
+    "tools": {
+      "intake": "GitHub file read"
+    },
+    "test_runs": [],
+    "parent_evidence": [],
+    "model_ids": [],
+    "engine_ids": [],
+    "oracle_ids": [],
+    "fixture_ids": [],
+    "hardware_validation": "not_run",
+    "result_sha256": null
+  },
+  "claims": [],
+  "evidence": [],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "shared/registers.json",
+      "blob": "261b5a4a8f9eed75b70a1cbf95c381c81f2edc8c"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "shared/symbols.json",
+      "blob": "245abd8c2b36a96085bc636c16f1a515c5367865"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "shared/abi.json",
+      "blob": "70cec0be214b9d4cd3ff589aeb90d4d0f8562b3b"
+    },
+    {
+      "commit": "ef13b3b33b6c2e66b54626c4b31a0d10b224c133",
+      "path": "research/boot/phase15/project/include/jmicron_platform.h",
+      "blob": "ae146f3283bb13916563703185f3142147d0ae01"
+    },
+    {
+      "commit": "ef13b3b33b6c2e66b54626c4b31a0d10b224c133",
+      "path": "research/boot/phase15/abi_contract.csv",
+      "blob": "5a5e9e0dbdec1885c2fa14ceb26a246a81278b61"
+    },
+    {
+      "commit": "efef63b5e3ddb0b6d5336c26baa075a906a6c629",
+      "path": "emulator/docs/E2A.md",
+      "blob": "56b123b74fd64fd2494cbb6571e1c305dc7235ed"
+    }
+  ],
+  "review": []
+}
