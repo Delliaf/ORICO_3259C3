@@ -1,0 +1,430 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-GHIDRA-legacy20-007",
+  "revision": 1,
+  "task_id": "legacy-issue-20",
+  "role": "GHIDRA",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W07-ghidra-jms56x",
+  "checkpoint": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+  "source": [
+    {
+      "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+      "path": "tools/ghidra-jms56x/CALLER_ABI_EVIDENCE.md",
+      "blob": "9cae72a33380ce99242bc83ff8708b8e2fac9dee"
+    },
+    {
+      "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+      "path": "tools/ghidra-jms56x/CLASSIFIED_CARRY_ABI.md",
+      "blob": "19055fc1bdf6f72940a497972ed1dc129dcbad18"
+    },
+    {
+      "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+      "path": "tools/ghidra-jms56x/CONSTANT_RETURN_CONTEXT.md",
+      "blob": "6daf9bc7498ad2ca55423621476494a6fc14853a"
+    },
+    {
+      "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+      "path": "tools/ghidra-jms56x/ClassifiedCarryABI.java",
+      "blob": "2e0b1bcf9eb7d8c02e91574e173d7a0f7233c5a0"
+    },
+    {
+      "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+      "path": "tools/ghidra-jms56x/ConstantCallerReplay.java",
+      "blob": "99750c8322447a27be248dfeaedbf4ddd0be0432"
+    },
+    {
+      "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+      "path": "tools/ghidra-jms56x/ConstantReturnContext.java",
+      "blob": "dfbb598e6454b26328f0c03e83f34bd0b605a933"
+    },
+    {
+      "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+      "path": "tools/ghidra-jms56x/INTERNAL_CALL_CONTEXT.md",
+      "blob": "06c24d2f31bf06729fcd79219abd2c3048084be9"
+    },
+    {
+      "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+      "path": "tools/ghidra-jms56x/InternalCallContext.java",
+      "blob": "eb616c98900f364ed418c1ce9f6ccb3da7d46231"
+    },
+    {
+      "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+      "path": "tools/ghidra-jms56x/caller-abi-evidence-results.json",
+      "blob": "50e4b1cd1009f4c4cb27bfc05665fefdcc8a3bba"
+    },
+    {
+      "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+      "path": "tools/ghidra-jms56x/caller_abi_evidence.py",
+      "blob": "fb5d622bd448eb37e6292fe300eb210bfb28a384"
+    },
+    {
+      "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+      "path": "tools/ghidra-jms56x/classified-carry-abi-results.json",
+      "blob": "65fdd146a813fa715ee72671d4554c496dc482d4"
+    },
+    {
+      "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+      "path": "tools/ghidra-jms56x/constant-caller-replay-results.json",
+      "blob": "dee2aa0b2d1e5034bb2a0736a06ccc5421a645c7"
+    },
+    {
+      "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+      "path": "tools/ghidra-jms56x/constant-return-context-results.json",
+      "blob": "3e0840aa2f4653f2646fd2b13fea09b54634d3aa"
+    },
+    {
+      "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+      "path": "tools/ghidra-jms56x/constant_caller_replay.py",
+      "blob": "3072830f2f01a38a598327dfc537d821f9dd80d2"
+    },
+    {
+      "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+      "path": "tools/ghidra-jms56x/internal-call-context-results.json",
+      "blob": "01fd1a651630a2fffa0aa898996b47b3b272201c"
+    },
+    {
+      "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+      "path": "tools/ghidra-jms56x/native_constant_caller.c",
+      "blob": "2bde499f5f8192f29f3ea955dd0b1cbb121fd231"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "commit": "eb3da36ae5721facad1d2d8fd3f5b7b42272ef7a",
+      "path": "research/boot/phase22/HANDOFF.md",
+      "blob": "b43a25db90a5c59f67a955dc3e5291aab1a733ac"
+    },
+    {
+      "commit": "eb3da36ae5721facad1d2d8fd3f5b7b42272ef7a",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "e00c949c5a30cd44fd925da9805eb6c9347c65ac"
+    },
+    {
+      "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+      "path": "emulator/HANDOFF.md",
+      "blob": "ec5e8237ec72ac385f9ffec85a7da0ea5f7a30f9"
+    },
+    {
+      "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+      "path": "emulator/core/cpu.c",
+      "blob": "9d415598e8aec1af21f6a8b890dcf1ed4c6e3820"
+    },
+    {
+      "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+      "path": "emulator/core/cpu.h",
+      "blob": "b6ef4ddde296a36a0ecaf445ec343754b61c198b"
+    },
+    {
+      "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+      "path": "emulator/core/w1_cpu.h",
+      "blob": "6531553378c6b952ba20e4a86b016140fcd49eb8"
+    },
+    {
+      "commit": "5bd651cf2106da9178ac39ab2eafde8345358499",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "f05cf5d6224f47e07db48240b48993f3111c16b7"
+    },
+    {
+      "commit": "0f932277720918f679b5350272527df2c258e520",
+      "path": "release/handoffs/resume.json",
+      "blob": "7f1ee4584f9acea44e867dd0ab2e031dc5538339"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner Phase16 unified research archive",
+      "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+      "availability": "verified_local",
+      "scope": "Exact local reference archive; not copied wholesale to server."
+    },
+    {
+      "label": "Owner two-copy SPI backup ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Exact owner-authorized private server copy in role scratch; source from existing historical private Git object; never publish new binary or send to Actions."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "GHIDRA-INTERNAL-CALL-CONTEXT",
+      "source": [
+        {
+          "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+          "path": "tools/ghidra-jms56x/InternalCallContext.java",
+          "blob": "eb616c98900f364ed418c1ce9f6ccb3da7d46231"
+        },
+        {
+          "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+          "path": "tools/ghidra-jms56x/internal-call-context-results.json",
+          "blob": "01fd1a651630a2fffa0aa898996b47b3b272201c"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Exact local reference archive; not copied wholesale to server."
+        },
+        {
+          "label": "Owner two-copy SPI backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Exact owner-authorized private server copy in role scratch; source from existing historical private Git object; never publish new binary or send to Actions."
+        }
+      ],
+      "command": "Actual private original headless InternalCallContext.java PLAN NEW_OUTPUT, all3 logical views; see INTERNAL_CALL_CONTEXT.md.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Preserve exact internal CALL site/target in selected high P-code; no PIC warnings.",
+      "actual": "33 regions,106/106 CALLs matched;71 PIC warnings removed; affected warnings456->20; unchanged CODE.",
+      "result_sha256": null,
+      "limitations": [
+        "Temporary symbols, not recovered full ABI, stack equivalence or global C proof."
+      ],
+      "oracle": "Exact original plans, raw call identities and high P-code; previous quality inventory.",
+      "engine": "Actual Ghidra12.2",
+      "negative_controls": []
+    },
+    {
+      "id": "GHIDRA-PERSISTENT-CARRY-ABI",
+      "source": [
+        {
+          "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+          "path": "tools/ghidra-jms56x/ClassifiedCarryABI.java",
+          "blob": "2e0b1bcf9eb7d8c02e91574e173d7a0f7233c5a0"
+        },
+        {
+          "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+          "path": "tools/ghidra-jms56x/classified-carry-abi-results.json",
+          "blob": "65fdd146a813fa715ee72671d4554c496dc482d4"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Exact local reference archive; not copied wholesale to server."
+        },
+        {
+          "label": "Owner two-copy SPI backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Exact owner-authorized private server copy in role scratch; source from existing historical private Git object; never publish new binary or send to Actions."
+        }
+      ],
+      "command": "Apply then reopen/check cloned W2 project, ClassifiedCarryABI.java; see CLASSIFIED_CARRY_ABI.md.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Two previously qualified PSW return declarations and five dependent branches survive save/reload.",
+      "actual": "5/5 CALLs and5 dependent CBRANCH; exact C repeat;29363 instructions,322 primary bodies,123 labels retained.",
+      "result_sha256": null,
+      "limitations": [
+        "Prior accepted Carry scope only; no universal calling convention or hardware claim."
+      ],
+      "oracle": "Actual high P-code output storage and branch dependencies, exact project recheck.",
+      "engine": "Actual Ghidra12.2",
+      "negative_controls": []
+    },
+    {
+      "id": "GHIDRA-CALLER-ABI-EVIDENCE",
+      "source": [
+        {
+          "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+          "path": "tools/ghidra-jms56x/caller_abi_evidence.py",
+          "blob": "fb5d622bd448eb37e6292fe300eb210bfb28a384"
+        },
+        {
+          "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+          "path": "tools/ghidra-jms56x/caller-abi-evidence-results.json",
+          "blob": "50e4b1cd1009f4c4cb27bfc05665fefdcc8a3bba"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Exact local reference archive; not copied wholesale to server."
+        },
+        {
+          "label": "Owner two-copy SPI backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Exact owner-authorized private server copy in role scratch; source from existing historical private Git object; never publish new binary or send to Actions."
+        }
+      ],
+      "command": "python3 -B caller_abi_evidence.py --selftest; --root original-plan --bundle abi-model-bundle.json --out NEW_PRIVATE_OUT",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Recognize explicit first consumers and bounded storage candidates with actual logical call frame, all conditional banks/DPS.",
+      "actual": "4829 direct sites,599 explicit consumers,405 bounded,1944 attempted/1467 accepted contexts,146 candidate sites/65 distinct pairs,13 constant sites.",
+      "result_sha256": null,
+      "limitations": [
+        "Candidate storage is not automatically semantic return or formal C parameter; CY restricted to constants, no full graph reachability."
+      ],
+      "oracle": "Exact P-code/CFG, encoded first operand and bounded leaf must-write/known-bit transfer.",
+      "engine": "Python existing P-code abstract model",
+      "negative_controls": [
+        "12 explicit operand classifier cases; failed/incomplete contexts excluded."
+      ]
+    },
+    {
+      "id": "GHIDRA-CONSTANT-CALLER-CROSS-ENGINE",
+      "source": [
+        {
+          "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+          "path": "tools/ghidra-jms56x/ConstantCallerReplay.java",
+          "blob": "99750c8322447a27be248dfeaedbf4ddd0be0432"
+        },
+        {
+          "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+          "path": "tools/ghidra-jms56x/native_constant_caller.c",
+          "blob": "2bde499f5f8192f29f3ea955dd0b1cbb121fd231"
+        },
+        {
+          "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+          "path": "tools/ghidra-jms56x/constant_caller_replay.py",
+          "blob": "3072830f2f01a38a598327dfc537d821f9dd80d2"
+        },
+        {
+          "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+          "path": "tools/ghidra-jms56x/constant-caller-replay-results.json",
+          "blob": "dee2aa0b2d1e5034bb2a0736a06ccc5421a645c7"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Exact local reference archive; not copied wholesale to server."
+        },
+        {
+          "label": "Owner two-copy SPI backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Exact owner-authorized private server copy in role scratch; source from existing historical private Git object; never publish new binary or send to Actions."
+        }
+      ],
+      "command": "Prepare exact private vectors, strict GCC native core, actual Ghidra original headless, compare; see CALLER_ABI_EVIDENCE.md.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Actual original CALL/RET and first consumer; explicit synthetic data, both CY states,4 banks and W2 DPS0/1.",
+      "actual": "Ghidra544/544,3360 steps; native480/544,2720 steps,64 strict SFR exclusions in two W1 sites. All480 comparable rows exact incl value, consumer PC/effect, steps. Eleven fully completed sites.",
+      "result_sha256": null,
+      "limitations": [
+        "Finite result/consumer agreement, not whole state or arbitrary frame/physical equivalence.64 SFR excluded not passes."
+      ],
+      "oracle": "Independent current pinned native CPU vs EmulatorHelper and constant model value/first consumer semantics.",
+      "engine": "Ghidra12.2 and independent native core abefb33d",
+      "negative_controls": [
+        "Strict native SFR exclusions retained; no permissive new latch."
+      ]
+    },
+    {
+      "id": "GHIDRA-CONSTANT-RETURN-CONTEXT",
+      "source": [
+        {
+          "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+          "path": "tools/ghidra-jms56x/ConstantReturnContext.java",
+          "blob": "dfbb598e6454b26328f0c03e83f34bd0b605a933"
+        },
+        {
+          "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+          "path": "tools/ghidra-jms56x/constant-return-context-results.json",
+          "blob": "3e0840aa2f4653f2646fd2b13fea09b54634d3aa"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Exact local reference archive; not copied wholesale to server."
+        },
+        {
+          "label": "Owner two-copy SPI backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Exact owner-authorized private server copy in role scratch; source from existing historical private Git object; never publish new binary or send to Actions."
+        }
+      ],
+      "command": "Actual original headless ConstantReturnContext.java original PLAN constant SITE native TSV output; W1b0/W2. See CONSTANT_RETURN_CONTEXT.md.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Default and explicit byte return storage variants for cross-engine complete covered callers; retain all internal CALLs.",
+      "actual": "Five caller regions/ten C variants; W1 ACC already valid, W2 4/4 new PSW return outputs and direct CBRANCH dependencies; five other internal calls retained both stages.",
+      "result_sha256": null,
+      "limitations": [
+        "Context-specific experimental storage only; no inferred parameter or universal ABI. Six fully replayed W1 sites outside ordinary C; two native SFR exclusions."
+      ],
+      "oracle": "Actual high P-code output storage, first consumer def-use and exact internal call target identity.",
+      "engine": "Actual Ghidra12.2",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Bounded contextual C and finite original cross-engine result/consumer verification, not global semantic C, physical, target or release approval.",
+    "No new original transfer; all raw outputs private."
+  ],
+  "negative_results": [
+    "64 native strict SFR exclusions at two W1 sites; no successful native evidence there.",
+    "Six fully replayed W1 sites outside ordinary C, W1 selected ACC already correct; remaining 20 warning records in previous affected internal-call regions, unknown types and special flow remain."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "W01",
+    "EMU",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+    "path": "tools/ghidra-jms56x/HANDOFF.md",
+    "blob": "a5469cc0267315bcf466131e3c63eb350eae0228"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
