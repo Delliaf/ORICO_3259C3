@@ -9,8 +9,8 @@
     20,
     17
   ],
-  "verified_checkpoint": "932ae7ec43ac7d41fb768b9b828c808348b34448",
-  "observed_head": "932ae7ec43ac7d41fb768b9b828c808348b34448",
+  "verified_checkpoint": "9a72b5b5c7eea418ed5ce2ab5c68e1e32b2d2901",
+  "observed_head": "9a72b5b5c7eea418ed5ce2ab5c68e1e32b2d2901",
   "owned_paths": [
     "tools/ghidra-jms56x/"
   ],
@@ -82,7 +82,7 @@
   ],
   "goal": "Deterministic exact W1/W2 import and context-sensitive Ghidra decompilation/ABI/CODE-data provenance, opaque unknowns and independent cross-tool validation.",
   "understanding": "JMS561U owner-reported physical identity; logical W1b0/b1 and identical W2 views are not proven physical map. Separate archival machine lift, Ghidra P-code, native CPU and hardware evidence. ADR-0003 accepted; LEAD owns operations, INFRA CI/ATL, INT canonical knowledge, AUDIT independent reviews.",
-  "current_state": "Original three-view GHIDRA static expansion: 266/266 new diagnostic direct-jump-linked C fragments (589390 bytes) with original CODE unchanged and full original Ghidra raw P-code/CFG byte-exact; 48 refused direct-jump roots bounded original P-code-reviewed (+861 unique) and 15 refused actual direct CALL roots P-code-reviewed (+401 unique). Combined structural coverage from45256 to52079 of54544 classified starts (95.48%, +6823). These 266 are NOT validated new callable functions, and nonordinary P-code reviews are NOT executable C. Existing1449 ordinary rooted C candidate regions and seven independently source-effect-qualified original callback C remain separate. No runtime, ABI, hardware or release gates closed.",
+  "current_state": "Original read-only W1b0/W1b1/W2 direct conditional branch expansion and W2 source-level qualification completed:173/173 new original Ghidra C diagnostics of real conditional branch destinations (308601 C bytes) with unchanged CODE and exact original full raw P-code/CFG; plus25 refused conditional roots original P-code reviewed (+276 classified instruction starts). Structural union52079->53689/54544 classified starts (98.43%),855 remaining, but new C diagnostic branches NOT callable functions. Additional13 original W2 generated C setter bodies independently qualified from pinned source by native interpreter and Ghidra original execution:1664 exact full architectural cases,6656 original steps per engine, compiled emitted C all256 IRAM bytes identical, three negative controls rejected. Total20 distinct selected source-effect-qualified original W2 C bodies. No general ABI or hardware/release closure.",
   "active_tasks": [
     "Legacy issue #20 / PR21, existing GHIDRA scope; no new LEAD task ID assigned."
   ],
@@ -108,14 +108,17 @@
     "W2_CALLBACK_SEMANTICS_QUALIFIED: seven actual original W2 callback setter bodies DEEC/DEF3/DD7C/DDA4/DE40/DE49/D6B9; 896 tests across four PSW banks, two DPS, eight bit-mask and two seed configurations; original native/Ghidra 3136 steps identical in ACC/B/PSW/SP/DPTR0/DPTR1/DPS/full256 IRAM, exact trace hash f76cbdb9; original emitted C host-compiled without rewriting C bodies, all256 IRAM byte equality; three deliberately wrong-oracle controls rejected. No target build/physical equivalence.",
     "DIRECT_JUMP_ISLAND_EXPANSION: original 458 classified direct unconditional jump edges ->314 previously unreviewed same-view destinations;266 returned bounded diagnostic C fragments/266 original headless Ghidra PASS,589390 C bytes and+5561 distinct structural instruction starts, zero failures, exact original CODE/P-code/raw CFG; 48 nonordinary entries refused. Never counted as proven standalone functions.",
     "DIRECT_JUMP_PARTIAL_REVIEW: all48 refused direct-jump roots original saved P-code/CFG-bound review, +861 unique structural starts; 22 cycles with no demonstrated termination explicitly marked, no fictitious C or ABI. Two deterministic source runs identical.",
-    "REFUSED_CALL_PCODE_REVIEW: 15 previously unreviewed classified direct LCALL/ACALL target roots (56 original callers) with no-ret/no-ret-path/computed/special entry; +401 distinct original P-code-reviewed starts, no forced ordinary functions. Two independent identical private review regenerations."
+    "REFUSED_CALL_PCODE_REVIEW: 15 previously unreviewed classified direct LCALL/ACALL target roots (56 original callers) with no-ret/no-ret-path/computed/special entry; +401 distinct original P-code-reviewed starts, no forced ordinary functions. Two independent identical private review regenerations.",
+    "CONDITIONAL_BRANCH_ISLAND_EXPANSION: exactly198 previously unreviewed conditional branch targets from238 original instructions edges,173/173 Ghidra12.2 C diagnostic fragments (135 W1b0+33 W1b1+5 W2),308601 C bytes,1334 additional classified instruction starts; CODE unchanged, complete original P-code/CFG byte-exact. No callable source promotion.",
+    "CONDITIONAL_BRANCH_PARTIAL_REVIEW: all25 refused conditional destination roots anchored to actual original raw CFG/P-code,276 extra distinct instructions, all three view private reviews independently regenerated byte-identical; no normal RET, ABI, computed target invented.",
+    "W2_MORE_SEMANTICS_QUALIFIED:13 additional W2 original ordinary-rooted C software state/flag/callback mutators,1664 fixture cases and6656 original instructions per native/Ghidra engine; original exact full-state traces and generated C compiled with private IRAM bindings match 256 bytes/case, native repeat deterministic and all3 negative controls rejected. Combined20 selected C bodies with source-level IRAM effect qualification; no physical/target link equivalence."
   ],
   "unfinished": [
-    "2,465 classified instruction starts remain outside current structural evidence union; seek actual call/IRQ/ROM/code-as-data provenance, not fabricated arbitrary entry roots or decompiler function signatures.",
-    "266 diagnostic direct-jump fragment C outputs are not qualified standalone functions; original caller frame/ABI, runtime reachability and semantic equivalence are unproved.",
-    "The additional 63 refused jump/call P-code reviews are non-executable structural records only; retain explicit RETI/computed/opaque and22 no-terminal direct-jump cases; unknown input/peripheral events.",
-    "Existing1449 rooted C candidates and seven independently original-native/Ghidra/generated-C qualified W2 callback software setters remain distinct from diagnostic region percentages.",
-    "All formal AUDIT physical/target/release blockers stay open: W1/W2 native ownership and ROM ABI, hardware IRQ, USB/SATA mapping, storage durability and rail/power behavior not proven."
+    "855 classified instruction starts remain outside structural coverage: evidence for live incoming edges/ROM/IRQ/vector/unknown calls needed, not arbitrary forcing of orphan roots. Distinguish original orphan/isolated bytes from physically executed firmware.",
+    "173 new conditional-branch C diagnostic fragments plus prior266 direct-jump fragments remain not qualified as normal callable functions: stack frame/caller/context/ABI and source semantic equivalence absent.",
+    "25 original conditional refused-root reviews remain non-executable P-code structural; computed and unknown helper side effects not replaced by ordinary RET, and none of these count as independently semantic validated C.",
+    "20 selected original W2 C functions have bounded independent software IRAM effect proof; all other source bodies and true target linkage/ROM ABI/USB/SATA bus and physical persistence remain unqualified.",
+    "No physical disk/rail/parking/data integrity or firmware release qualification. All formal AUDIT blockers unchanged."
   ],
   "discarded_hypotheses": [
     "Do not infer Bank1 exclusively IRQ-owned: orphan C96A formatter.",
@@ -897,14 +900,216 @@
       "oracle": "Pinned actual original classified CODE and Ghidra full raw P-code/CFG, repeated deterministic independent original source review",
       "engine": "Pinned original machine-code/P-code original flow classification",
       "negative_controls": []
+    },
+    {
+      "id": "GHIDRA-CONDITIONAL-BRANCH-DIAGNOSTIC-C-173",
+      "source": [
+        {
+          "commit": "d29b388ecebfe64e708e03ef8eefad16d18aa25f",
+          "path": "tools/ghidra-jms56x/conditional_branch_island_expansion.py",
+          "blob": "499fc98e12c7d131728a323ec07b4d5fbf60438a"
+        },
+        {
+          "commit": "d29b388ecebfe64e708e03ef8eefad16d18aa25f",
+          "path": "tools/ghidra-jms56x/conditional-branch-island-results.json",
+          "blob": "91d977a09a7417b512e4ccc1e19c71a90beddbd6"
+        },
+        {
+          "commit": "d29b388ecebfe64e708e03ef8eefad16d18aa25f",
+          "path": "tools/ghidra-jms56x/CONDITIONAL_BRANCH_ISLAND_EXPANSION.md",
+          "blob": "7b129345b956c86e681dc76a9dc0c2facacd2f28"
+        }
+      ],
+      "inputs": [],
+      "command": "Assigned orico-run conditional_branch_island_expansion.py owner-private scratch --out FRESH; actual Ghidra12.2 original isolated projects and ClassifiedDecompile.java on each of W1b0/W1b1/W2, raw P-code/CFG byte-for-byte compared with original saved full exports; deterministic source regeneration.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3",
+        "gcc": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "All173 original conditional branch destinations accepted by prior ordinary-return shape produce C diagnostics, no callable ABI claim, CODE/P-code/CFG unchanged.",
+      "actual": "W1b0 135/135, W1b1 33/33, W2 5/5 actual Ghidra completed/zero failed,308601 emitted C bytes,1334 additional structural unique instructions. Original CODE unchanged, full P-code and CFG identical saved original across3 views, source plan/summary CODE copies and raw edges byte-identical in second Python execution.",
+      "result_sha256": "4c20679ecefd4d14119e26e1d5af710d0662714a90dce4f00a6e4cae7fe19693",
+      "limitations": [
+        "The 173 outputs are diagnostics from conditional branch target basic blocks, not proven functions, source equivalence, hardware or run-time reachability."
+      ],
+      "oracle": "Pinned actual original classified CODE and Ghidra full raw P-code/CFG; independent native emulator for semantic cases; explicit original memory-effect oracle with wrong-result negative controls.",
+      "engine": "Actual original Ghidra12.2 and pinned Python original-byte classification",
+      "negative_controls": []
+    },
+    {
+      "id": "GHIDRA-CONDITIONAL-REFUSED-PCODE-25",
+      "source": [
+        {
+          "commit": "3d664b6fd446263fa2d7f66c3df49cc10b439696",
+          "path": "tools/ghidra-jms56x/conditional_branch_partial_review.py",
+          "blob": "74817bef544939f98dcd680df3909207b95a5d82"
+        },
+        {
+          "commit": "3d664b6fd446263fa2d7f66c3df49cc10b439696",
+          "path": "tools/ghidra-jms56x/conditional-branch-partial-results.json",
+          "blob": "5b86058fd0a661f51b0e868bdc79c399f26c4691"
+        },
+        {
+          "commit": "3d664b6fd446263fa2d7f66c3df49cc10b439696",
+          "path": "tools/ghidra-jms56x/CONDITIONAL_BRANCH_PARTIAL_REVIEW.md",
+          "blob": "ca2c4141be881370aed1ab5203a91d80a9830405"
+        }
+      ],
+      "inputs": [],
+      "command": "Assigned orico-run conditional_branch_partial_review.py exact original scratch and pinned conditional diagnostic plan --out FRESH; original P-code index, two deterministic source runs.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3",
+        "gcc": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "All25 remaining refused conditional target roots correctly preserved as P-code structural-only boundaries without arbitrary C.",
+      "actual": "All25 previously refused conditional roots reviewed,276 additional distinct classified starts; original CODE and P-code counts pinned; three private P-code review JSONs and summaries exactly byte-identical across two independent runs, zero new C functions.",
+      "result_sha256": "b59bc0b006f68ec1063112fd421a90d88ace8adb1b7e276061a98ca38ebe6fe9",
+      "limitations": [
+        "Review-only P-code, no native semantic or ABI evidence, computed/helper meaning remains opaque."
+      ],
+      "oracle": "Pinned actual original classified CODE and Ghidra full raw P-code/CFG; independent native emulator for semantic cases; explicit original memory-effect oracle with wrong-result negative controls.",
+      "engine": "Pinned original raw byte CFG/P-code bounded Python review",
+      "negative_controls": []
+    },
+    {
+      "id": "GHIDRA-W2-MORE-13-ORIGINAL-C-SOURCE-EFFECTS",
+      "source": [
+        {
+          "commit": "9a72b5b5c7eea418ed5ce2ab5c68e1e32b2d2901",
+          "path": "tools/ghidra-jms56x/native_w2_more_setters.c",
+          "blob": "53a15a5fb2c8d296996bde7e69fbcc77fe45232d"
+        },
+        {
+          "commit": "9a72b5b5c7eea418ed5ce2ab5c68e1e32b2d2901",
+          "path": "tools/ghidra-jms56x/W2MoreSetterReplay.java",
+          "blob": "4c1facda2d43e49c8be2ce521bfc267de5f70f0b"
+        },
+        {
+          "commit": "9a72b5b5c7eea418ed5ce2ab5c68e1e32b2d2901",
+          "path": "tools/ghidra-jms56x/generated_w2_more_setters.c",
+          "blob": "b80b4d173de7537ded0c135b1116bca81e32c346"
+        },
+        {
+          "commit": "9a72b5b5c7eea418ed5ce2ab5c68e1e32b2d2901",
+          "path": "tools/ghidra-jms56x/compare_w2_more_setters.py",
+          "blob": "a5e49e771dc190ad0040c6f717abbfa325bbc6d0"
+        },
+        {
+          "commit": "9a72b5b5c7eea418ed5ce2ab5c68e1e32b2d2901",
+          "path": "tools/ghidra-jms56x/test_w2_more_semantics.sh",
+          "blob": "e77075dea7d47f2734a92c7a4a4a11a623170bf1"
+        },
+        {
+          "commit": "9a72b5b5c7eea418ed5ce2ab5c68e1e32b2d2901",
+          "path": "tools/ghidra-jms56x/w2-more-semantics-results.json",
+          "blob": "f79655c80ad9697e1dbf2662b01c5b9af7eb2aba"
+        },
+        {
+          "commit": "9a72b5b5c7eea418ed5ce2ab5c68e1e32b2d2901",
+          "path": "tools/ghidra-jms56x/W2_MORE_SEMANTICS_QUALIFIED.md",
+          "blob": "06ec250d1b101b012ad727c744c39308a081ae1e"
+        }
+      ],
+      "inputs": [],
+      "command": "Assigned orico-run --heavy ghidra sh test_w2_more_semantics.sh GHIDRA_ROOT ORIGINAL_W2_CODE PINNED_EMULATOR_CORE PRIVATE_ORIGINAL_GHIDRA_C_DIR FRESH_PRIVATE_OUTPUT; exact input and C SHA256 gates, GCC native and emitted C, actual isolated original Ghidra12.2, full state trace diff, repeat native and3 negative controls.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3",
+        "gcc": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "13 distinct previously extracted original ordinary-return C source bodies produce exactly original W2 software IRAM effects; pinned independent native/P-code full state, 13 source C files compiled without rewriting.",
+      "actual": "13 new qualified functions x128=1664 tests and6656 machine steps per engine. Original native/Ghidra full256 IRAM and ACC/B/PSW/SP/both DPTRs/DPS exact trace SHA256 6a5ac0a4a9134021101e2c63d8363bece96ec0f87b4fbd2164180b4398d9fa32; emitted Ghidra C exact full IRAM match all1664, negative native/Ghidra/C controls rejected, repeat native identical. Total20 distinct selected source-effect-qualified W2 C bodies.",
+      "result_sha256": "87f22b86a13ccb88d2d8db9dd90c2574594a02b915ef1fcaed08dd55a7efda9c",
+      "limitations": [
+        "Only manually bound software IRAM effects for thirteen explicit finite fixture families, not full source/firmware input coverage, target ISA compile or hardware/IRQ/ROM/disk semantics."
+      ],
+      "oracle": "Pinned actual original classified CODE and Ghidra full raw P-code/CFG; independent native emulator for semantic cases; explicit original memory-effect oracle with wrong-result negative controls.",
+      "engine": "Original W2 native CPU and Ghidra12.2 P-code and exact emitted source compiled GCC13.3",
+      "negative_controls": []
     }
   ],
   "blockers": [
     "Technical special-flow/unknown ABI and physical/ROM constraints remain; no environment blocker. Strict SFR native excluded two W1 sites; not passed.",
     "Formal AUDIT blockers unchanged."
   ],
-  "next_action": "Prioritize original-native/Ghidra/compiled-source semantic qualification for newly discovered deterministic callback and data-owner paths with verified caller frames, plus resolved continuation of remaining 2465 classified starts only on evidence-qualified incoming edges. Avoid percent inflation or promotion of jump targets to callable C without ABI; no physical/release claims.",
+  "next_action": "Go beyond static percentage: resolve provenance of remaining855 classified unreviewed regions and expand independent original-native/Ghidra/compiled-source semantic checks to stateful callback installation, scheduler/transport and XDATA owner paths with explicit ABI, stack, bank, memory and event fixtures. No arbitrary entry root or unsupported hardware/release claims.",
   "details": [
+    {
+      "commit": "d29b388ecebfe64e708e03ef8eefad16d18aa25f",
+      "path": "tools/ghidra-jms56x/conditional_branch_island_expansion.py",
+      "blob": "499fc98e12c7d131728a323ec07b4d5fbf60438a"
+    },
+    {
+      "commit": "d29b388ecebfe64e708e03ef8eefad16d18aa25f",
+      "path": "tools/ghidra-jms56x/conditional-branch-island-results.json",
+      "blob": "91d977a09a7417b512e4ccc1e19c71a90beddbd6"
+    },
+    {
+      "commit": "d29b388ecebfe64e708e03ef8eefad16d18aa25f",
+      "path": "tools/ghidra-jms56x/CONDITIONAL_BRANCH_ISLAND_EXPANSION.md",
+      "blob": "7b129345b956c86e681dc76a9dc0c2facacd2f28"
+    },
+    {
+      "commit": "3d664b6fd446263fa2d7f66c3df49cc10b439696",
+      "path": "tools/ghidra-jms56x/conditional_branch_partial_review.py",
+      "blob": "74817bef544939f98dcd680df3909207b95a5d82"
+    },
+    {
+      "commit": "3d664b6fd446263fa2d7f66c3df49cc10b439696",
+      "path": "tools/ghidra-jms56x/conditional-branch-partial-results.json",
+      "blob": "5b86058fd0a661f51b0e868bdc79c399f26c4691"
+    },
+    {
+      "commit": "3d664b6fd446263fa2d7f66c3df49cc10b439696",
+      "path": "tools/ghidra-jms56x/CONDITIONAL_BRANCH_PARTIAL_REVIEW.md",
+      "blob": "ca2c4141be881370aed1ab5203a91d80a9830405"
+    },
+    {
+      "commit": "9a72b5b5c7eea418ed5ce2ab5c68e1e32b2d2901",
+      "path": "tools/ghidra-jms56x/native_w2_more_setters.c",
+      "blob": "53a15a5fb2c8d296996bde7e69fbcc77fe45232d"
+    },
+    {
+      "commit": "9a72b5b5c7eea418ed5ce2ab5c68e1e32b2d2901",
+      "path": "tools/ghidra-jms56x/W2MoreSetterReplay.java",
+      "blob": "4c1facda2d43e49c8be2ce521bfc267de5f70f0b"
+    },
+    {
+      "commit": "9a72b5b5c7eea418ed5ce2ab5c68e1e32b2d2901",
+      "path": "tools/ghidra-jms56x/generated_w2_more_setters.c",
+      "blob": "b80b4d173de7537ded0c135b1116bca81e32c346"
+    },
+    {
+      "commit": "9a72b5b5c7eea418ed5ce2ab5c68e1e32b2d2901",
+      "path": "tools/ghidra-jms56x/compare_w2_more_setters.py",
+      "blob": "a5e49e771dc190ad0040c6f717abbfa325bbc6d0"
+    },
+    {
+      "commit": "9a72b5b5c7eea418ed5ce2ab5c68e1e32b2d2901",
+      "path": "tools/ghidra-jms56x/test_w2_more_semantics.sh",
+      "blob": "e77075dea7d47f2734a92c7a4a4a11a623170bf1"
+    },
+    {
+      "commit": "9a72b5b5c7eea418ed5ce2ab5c68e1e32b2d2901",
+      "path": "tools/ghidra-jms56x/w2-more-semantics-results.json",
+      "blob": "f79655c80ad9697e1dbf2662b01c5b9af7eb2aba"
+    },
+    {
+      "commit": "9a72b5b5c7eea418ed5ce2ab5c68e1e32b2d2901",
+      "path": "tools/ghidra-jms56x/W2_MORE_SEMANTICS_QUALIFIED.md",
+      "blob": "06ec250d1b101b012ad727c744c39308a081ae1e"
+    },
     {
       "commit": "827b86425f1a2e9370609cd204a36b472919cd77",
       "path": "tools/ghidra-jms56x/direct_jump_island_expansion.py",
