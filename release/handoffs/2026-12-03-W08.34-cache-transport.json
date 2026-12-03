@@ -1,0 +1,71 @@
+{
+  "deterministic_same_host": true,
+  "hardware_validated": false,
+  "negative_controls": [
+    {
+      "case": "altered-source",
+      "reason": "source pin mismatch: deps/emu-240b/emulator/core/cpu.c",
+      "rejected": true
+    },
+    {
+      "case": "altered-package",
+      "reason": "package pin mismatch: toolchain/debs/sdcc-libraries_4.5.0+dfsg-1_all.deb",
+      "rejected": true
+    },
+    {
+      "case": "missing",
+      "reason": "archive member count/duplicates",
+      "rejected": true
+    },
+    {
+      "case": "extra",
+      "reason": "archive member count/duplicates",
+      "rejected": true
+    },
+    {
+      "case": "duplicate",
+      "reason": "archive member count/duplicates",
+      "rejected": true
+    },
+    {
+      "case": "manifest",
+      "reason": "archive manifest mismatch",
+      "rejected": true
+    },
+    {
+      "case": "symlink",
+      "reason": "invalid member: deps/emu-240b/emulator/core/cpu.c",
+      "rejected": true
+    },
+    {
+      "case": "traversal",
+      "reason": "archive unexpected or missing member",
+      "rejected": true
+    },
+    {
+      "case": "existing-export",
+      "reason": "destination must be new and outside source tree",
+      "rejected": true
+    },
+    {
+      "case": "existing-import",
+      "reason": "destination must be new and outside source tree",
+      "rejected": true
+    }
+  ],
+  "original_input_used": false,
+  "release_approved": false,
+  "schema": 1,
+  "verified_roundtrip": {
+    "archive_sha256": "cb34a6ed2e4ef83e0029d54de596339207b4170a23059ff1d53339eaa03d376f",
+    "archive_size": 7549051,
+    "compiler_executed": false,
+    "hardware_validated": false,
+    "lock_blob": "a1d34ecbe61f25ecf9b398ad45ab9145906281d3",
+    "original_input_used": false,
+    "release_approved": false,
+    "schema": 1,
+    "verified_packages": 3,
+    "verified_sources": 250
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "actual_callers_proven": false,
+  "candidate_cases": 36864,
+  "compiler": "SDCC : mcs51/z80/z180/r2k/r2ka/r3ka/sm83/tlcs90/ez80_z80/z80n/r800/ds390/TININative/ds400/hc08/s08/stm8/pdk13/pdk14/pdk15/mos6502/mos65c02/f8 TD- 4.5.0 #15242 (Linux)",
+  "hardware_validated": false,
+  "harness_sha256": "5d39d482952cd8e1380592717ddbfe93b892cd3d29793a2b581e88e07c68bf60",
+  "image_exported": false,
+  "modules": {
+    "startup_a5d4": "24d92d858fe6c748e93500ba44ae916a72a1d583202c7c1195ce8e087bb92c3f",
+    "startup_a999": "2f1a53554f307686c92e0a2a2682282bcd39dae7588b0a4f214355de26914f3f",
+    "startup_acd0": "bb132bde30a7627d71d302ad494537b546e6af879e291f876088125762dafdd7"
+  },
+  "negative_controls": {
+    "startup_a5d4": {
+      "completed_before_rejection": 2,
+      "marker": 225
+    },
+    "startup_a999": {
+      "completed_before_rejection": 1,
+      "marker": 228
+    },
+    "startup_acd0": {
+      "completed_before_rejection": 0,
+      "marker": 228
+    }
+  },
+  "ordered_bus_proven": false,
+  "orders": 6,
+  "original_equivalence_proven": false,
+  "original_input_used": false,
+  "psw_seeds_per_bank": 2,
+  "register_banks": 4,
+  "release_approved": false,
+  "schema": 1,
+  "scope": "standard C52, IRQ off, single DPTR; synthetic XRAM, three candidate initializers in every order; re-seeded caller registers each call",
+  "seed_values": 256,
+  "ucsim": "0.8.15"
+}

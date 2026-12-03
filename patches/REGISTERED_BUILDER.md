@@ -1,4 +1,4 @@
-# Registered NAS Edition builder — W08.33
+# Registered NAS Edition builder — W08.34
 
 **Research only. Do not flash.** A successful build establishes exact file identity and structural validity, not hardware safety. Native remains blocked until complete target code, ROM, placement and ABI are known. This is a new front end to the existing tools, not a second packer.
 
@@ -89,3 +89,19 @@ The default runs thirteen source-only groups; five private-input groups are skip
 ## Release boundary
 
 G0 input equality is not a physical backup drill. G1 verified static packing is not semantic safety. G2 offline evidence remains bounded. W08.28 descriptor/table coherence counterexamples and W08.29/30 FLUSH regression remain blocking; W05's detached guard prototype is not a placement-approved manifest and is deliberately absent. E1/E2 have conditional CODE-read intersection ABFF. Native rejects with an explicit missing component list. Never flash or treat the original reference as a hardware recovery guarantee without the separate approved procedure.
+
+## Portable dependency cache — W08.34
+
+Source-only cache transportation separates the exact 250 source paths and three pinned Debian packages from the owner-private baseline. Export/verify/import accept only the dependency inventory, not arbitrary archive members or SPI images. From the repository checkout:
+
+```sh
+python3 -B patches/nas_build.py cache-transport export /path/to/verified-cache /path/to/new-dependency-cache.zip
+python3 -B patches/nas_build.py cache-transport verify /path/to/new-dependency-cache.zip
+python3 -B patches/nas_build.py cache-transport import /path/to/new-dependency-cache.zip /path/to/new-cache-directory
+python3 -B patches/nas_build.py restore-environment /path/to/new-env --cache /path/to/new-cache-directory
+python3 -B patches/nas_build.py verify-environment /path/to/new-env
+```
+
+Run export on the authorized source-only lab using its role runner and scratch directory. Transfer only the exported dependency ZIP by an owner-authorized file route to an owner-local Linux amd64 environment. Keep the original and private qualification output outside Git and off the source-only lab. The ZIP does not contain the W08 checkout itself: obtain the exact W08 branch separately. All destinations must be new and outside source tree. No flash, no release, no modified image output. Actual server archive size 7549051 bytes and SHA256 cb34a6ed2e4ef83e0029d54de596339207b4170a23059ff1d53339eaa03d376f; two same-host exports byte-identical; exact content pins are authoritative across different ZIP/zlib versions. Actual import, restore, version probes and postverify succeeded. Ten negative controls rejected. Run `python3 -B patches/test_cache_transport_actual.py VERIFIED_CACHE SCRATCH` for actual cache regression. Source-only dependency archive remains in W08 scratch w08-34-dependency-cache.zip; not a firmware binary or a GitHub attachment. Transfer into current local container was unavailable (DNS), so no full original-dependent qualifier run. Windows/WSL execution still not tested.
+
+New W1 target-byte composition smoke: `python3 -B patches/native/ucsim_w1_composition.py ENV/toolchain/root/usr`. Three registered W1 bodies, six permutations, four standard C52 register banks, two flag seeds, 256 byte seeds, 36864 calls per complete run; exact prior module digests, no new module compile. Tests re-seed caller registers per invocation; XRAM and cursor state persist within each three-call sequence. Three mutants rejected, first complete run and replay after clean imported-cache restoration matched. This is a candidate-only normal-return synthetic test, not original equivalence, actual caller or IRQ/dual-DPTR/MMIO proof, no profile promotion. All formal audit holds retained.

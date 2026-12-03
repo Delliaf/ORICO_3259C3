@@ -20,11 +20,13 @@ def main():
             return subprocess.run([sys.executable,"-B",str(HERE/"registered_build.py"),*sys.argv[1:]]).returncode
         if command=="compile-modules":
             return subprocess.run([sys.executable,"-I","-B",str(HERE/"native/ci_compile.py"),*sys.argv[2:]]).returncode
+        if command=="cache-transport":
+            return subprocess.run([sys.executable,"-B",str(HERE/"cache_transport.py"),*sys.argv[2:]]).returncode
         if command=="prepare-cache":
             return subprocess.run([sys.executable,"-B",str(HERE/"prepare_cache.py"),*sys.argv[2:]]).returncode
         if command=="restore-environment":
             return subprocess.run([sys.executable,"-B",str(HERE/"experiments/restore_env.py"),*sys.argv[2:]]).returncode
-    p=argparse.ArgumentParser(description=__doc__,epilog="Registered commands: profiles, doctor, check-input, pack, verify-image, qualify-registered, compile-modules, prepare-cache, restore-environment, verify-environment, selftest. Run COMMAND --help for details.")
+    p=argparse.ArgumentParser(description=__doc__,epilog="Registered commands: profiles, doctor, check-input, pack, verify-image, qualify-registered, compile-modules, prepare-cache, cache-transport, restore-environment, verify-environment, selftest. Run COMMAND --help for details.")
     p.add_argument("mode",choices=("original-reference","nas-classic","nas-hybrid","nas-native","evaluate-f01","evaluate-exp02"))
     p.add_argument("baseline",type=Path)
     p.add_argument("--manifest",type=Path)
