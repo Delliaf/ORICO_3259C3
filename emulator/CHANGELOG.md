@@ -133,3 +133,6 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 
 ## E4A-W2-CALLER-REFERENCE
 - Owner-local independent synthetic 7C5C caller matrix:8248 cases/1235000 steps,7176 C6AC and1032 DB06 computed entries,32 missing input,8 TI waits. Two whole reports exact; actual first callback frame verified. No native return or whole-loop qualification. See docs/E4A_W2_CALLER_REFERENCE.md.
+
+## E4A-W2-LOOP-REFERENCE
+- Continuous independent Phase16 C reference synthetic B575 -> actual7C5C -> 64 turns of 7C6F. 742 cases,512 complete sessions,32768 turns,65536 callback entries and actual returns,222 missing-input traps,8 UART waits;3689404 translated steps. Two exact reports, both views, all four PSW banks. Explicit events separate from CPU writes, no automatic readiness. See docs/E4A_W2_LOOP_REFERENCE.md.

@@ -1,0 +1,226 @@
+{
+  "allowed_accesses": 328,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "callback_entries": 65536,
+  "callback_returns": 65536,
+  "cases": 742,
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "complete_sessions": 512,
+  "complete_turns": 32768,
+  "explicit_external_events": 448,
+  "final_callbacks": {
+    "B899/7F5D": 64,
+    "CDD5/7F5D": 192,
+    "D52B/7F5D": 192,
+    "D53F/7F5D": 64
+  },
+  "hardware_validated": false,
+  "matrix_sha256": "796367e0aa538b3f3493e34b3ae8633c49871619b0c49f0732a29eec95102de2",
+  "omission_sites": 47,
+  "outcomes": {
+    "missing": 222,
+    "turns": 512,
+    "wait": 8
+  },
+  "reference_archive_sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+  "reference_source_sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+  "representative_rows": [
+    {
+      "callback_entries": 128,
+      "callback_returns": 128,
+      "callback_sha256": "82669531062cab99f892c7138d6ea61646cecd5395a918ea469012261ab54375",
+      "config": 0,
+      "delay": 2,
+      "events": false,
+      "external_events": [],
+      "fault": [],
+      "final_callback": [
+        52693,
+        32605
+      ],
+      "omit": null,
+      "pc": 31855,
+      "psw": 0,
+      "root_sha256": "8e4f167aa04c095bcc9e77fbfacbeb1b907ccd000c9355c9e4f7a211b08fe538",
+      "state_sha256": "17a81be7d0d032577124aa08da953e4b14fc4eb0a7e8b07bad713f3fd5a9eb72",
+      "status": 23,
+      "steps": 7067,
+      "stop": "turns",
+      "trace_sha256": "ded8c99e9c0f9f5b24403a9a58f2c516d5295952afabe83c5f4199a424c1530a",
+      "turns": 64,
+      "tx_count": 12,
+      "x2": 0,
+      "x58": 0
+    },
+    {
+      "callback_entries": 128,
+      "callback_returns": 128,
+      "callback_sha256": "db897b7763861bf4cbd7bec0688ca36ff4f0f58134e95e09998289db06fb9330",
+      "config": 0,
+      "delay": 2,
+      "events": true,
+      "external_events": [
+        [
+          4,
+          32272,
+          12,
+          0
+        ],
+        [
+          7,
+          20488,
+          0,
+          4
+        ]
+      ],
+      "fault": [],
+      "final_callback": [
+        54571,
+        32605
+      ],
+      "omit": null,
+      "pc": 31855,
+      "psw": 0,
+      "root_sha256": "ac87952d78eda7f73d310259bc745ae20679c0bb664de17ccd2db511f1cdb2cf",
+      "state_sha256": "9fd44953c5ce27a6eb24edc1f243b81ba9bb54730a8aee632ca7aba399b19621",
+      "status": 23,
+      "steps": 7162,
+      "stop": "turns",
+      "trace_sha256": "7506744882c74680eb504510a47e71ab754f8a37f6bd9f2c59ee1f63f5e660ac",
+      "turns": 64,
+      "tx_count": 12,
+      "x2": 0,
+      "x58": 0
+    },
+    {
+      "callback_entries": 128,
+      "callback_returns": 128,
+      "callback_sha256": "d3492c51ef430c8af63fb09335ad88c8bc0ef0f64d33ec30ac9be5eda68bfe19",
+      "config": 0,
+      "delay": 2,
+      "events": false,
+      "external_events": [],
+      "fault": [],
+      "final_callback": [
+        47257,
+        32605
+      ],
+      "omit": null,
+      "pc": 31855,
+      "psw": 0,
+      "root_sha256": "ee492ab2d68f1693b35340718a96da212c9cf4e070b3235f14b25e697df310cc",
+      "state_sha256": "b7437d067c5d07a97708fd830f928c6c6cbb4b8dda2fe06a66b48dff820bd25c",
+      "status": 23,
+      "steps": 6732,
+      "stop": "turns",
+      "trace_sha256": "3d9039771b2ad9ed8b7b603051906e56578b1b5d67d61f74272c57a41b64fc5a",
+      "turns": 64,
+      "tx_count": 18,
+      "x2": 0,
+      "x58": 84
+    },
+    {
+      "callback_entries": 128,
+      "callback_returns": 128,
+      "callback_sha256": "d1a95ee00572812430613d60331bd7326fc1f5f5e11565dbfcf91bf20867cb36",
+      "config": 0,
+      "delay": 2,
+      "events": true,
+      "external_events": [
+        [
+          4,
+          32295,
+          10,
+          0
+        ]
+      ],
+      "fault": [],
+      "final_callback": [
+        54591,
+        32605
+      ],
+      "omit": null,
+      "pc": 31855,
+      "psw": 0,
+      "root_sha256": "5d541dd27e7c4da715e7153f45a335decc56c1dad6a335b3fba7c225b18ba752",
+      "state_sha256": "8354d00660b3b3367ed79bdc6bec58883c871f6c96317c355b2f745cc46e6900",
+      "status": 23,
+      "steps": 6195,
+      "stop": "turns",
+      "trace_sha256": "fedf592c5dd1392e41cf173217df759b13d5891d1e2405753ab5ea2a6298e622",
+      "turns": 64,
+      "tx_count": 18,
+      "x2": 0,
+      "x58": 84
+    },
+    {
+      "callback_entries": 128,
+      "callback_returns": 128,
+      "callback_sha256": "82669531062cab99f892c7138d6ea61646cecd5395a918ea469012261ab54375",
+      "config": 0,
+      "delay": 2,
+      "events": false,
+      "external_events": [],
+      "fault": [],
+      "final_callback": [
+        52693,
+        32605
+      ],
+      "omit": null,
+      "pc": 31855,
+      "psw": 0,
+      "root_sha256": "bb5d5902bf02ebb9a08f97451de3c4feec3ebf22d4ece9884b1ae55a74c924fc",
+      "state_sha256": "754bd25f2deb5ce03cc68fb36f9fc901413a5897f4294566cd7bd15471feb5a1",
+      "status": 23,
+      "steps": 6427,
+      "stop": "turns",
+      "trace_sha256": "6889c11c662cfbdc15cf9e0545e52213dd5005bd10a09fb2ee4c4bd7270b558c",
+      "turns": 64,
+      "tx_count": 12,
+      "x2": 16,
+      "x58": 0
+    },
+    {
+      "callback_entries": 128,
+      "callback_returns": 128,
+      "callback_sha256": "ffc4f6e29c392efa688909e060ed34bb2a83cc25e2fa44e66711366d997d0ef4",
+      "config": 0,
+      "delay": 2,
+      "events": true,
+      "external_events": [
+        [
+          4,
+          32272,
+          12,
+          0
+        ],
+        [
+          7,
+          20488,
+          0,
+          4
+        ]
+      ],
+      "fault": [],
+      "final_callback": [
+        54571,
+        32605
+      ],
+      "omit": null,
+      "pc": 31855,
+      "psw": 0,
+      "root_sha256": "c317bdebe9be08ca3dee536e5cb2105494e8e5407ffe5004cbec570b15030b88",
+      "state_sha256": "86c3e09567efde46b171c907fa06be57632ae6be6afe4491fa020cce6ddbbef3",
+      "status": 23,
+      "steps": 6498,
+      "stop": "turns",
+      "trace_sha256": "f1ff665f42d0646ff34511e3459623352bb7e488fa6f2eced0d5c1ea293cd370",
+      "turns": 64,
+      "tx_count": 12,
+      "x2": 16,
+      "x58": 0
+    }
+  ],
+  "scope": "independent synthetic B575 caller to 64 actual foreground turns; explicit observations/events; not native reset or physical transport",
+  "steps": 3689404
+}

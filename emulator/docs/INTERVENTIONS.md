@@ -102,3 +102,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-CALLER-REFERENCE amendment
 - I08/I20: bounded independent caller fragment, synthetic SP/register inputs and explicit 7E25 readback/0002/7054/7058 observations. Actual indirect callback and UART branch; no callback body completion, no hardware provenance, no native adapter qualification, no I09/I13 intervention reduction.
+
+## E4A-W2-LOOP-REFERENCE amendment
+- I08/I20: independent bounded synthetic caller and explicit initial observations, frozen PC/op/address scope and three separately controlled external register updates. Actual callback return, replacement and stack preservation through repeated loop turns; no manual callback/PC/SP assignments after entry. No reduction of native reset/physical ingress I09/I13 interventions claimed. Unknown producer/IRQ/transport remain unresolved.
