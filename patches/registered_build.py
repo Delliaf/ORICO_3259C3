@@ -256,7 +256,7 @@ def selftest(a):
         if path is not None:
             require(path.exists(), 'missing selftest input: '+key)
             env[key] = str(path.resolve())
-    return subprocess.run([sys.executable,'-B','-m','unittest','discover','-s',str(HERE),'-p','test_registered_build.py','-v'],env=env).returncode
+    return subprocess.run([sys.executable,'-B','-m','unittest','discover','-s',str(HERE),'-p','test_registered*.py','-v'],env=env).returncode
 
 
 def main(argv=None):
