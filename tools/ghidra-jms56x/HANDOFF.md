@@ -195,3 +195,6 @@ Actual original Ghidra all three views:33 regions/106 high-P-code CALL membershi
 
 ## Persistent classified Carry ABI variant
 Actual original W2 separate project clone: two previously qualified PSW-byte return declarations, five CALLs and five dependent CBRANCH across two callers; apply and reopened check PASS, exact C repeat, all29363 instructions/322 bodies/123 labels preserved. See CLASSIFIED_CARRY_ABI.md. No universal ABI or firmware change.
+
+## Caller-observed ABI and constant-consumer replay
+Actual full classified scan4829 direct calls,599 explicit consumers,146 candidate storage sites/65 target-storage pairs,13 constant candidates. Actual original CALL/RET and first consumer Ghidra544/544; native480 exact matched rows/2720 steps,64 strict SFR exclusions in W1 (2 sites). 11 sites cross-engine complete. Candidate storage not accepted global ABI, no hardware or firmware change. See CALLER_ABI_EVIDENCE.md. Next targeted entry-scoped signatures.
