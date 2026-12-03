@@ -151,3 +151,6 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 
 ## E4A-W2-RETRY-REFERENCE
 - Consume INFRA exact parent native regression161 Python/598884 C PASS without repeat. New synthetic foreground reference721D->AA01/9616->9644,3098 cases, two exact runs, timer event hypothesis, no physical/native original claim. See docs/E4A_W2_RETRY_REFERENCE.md.
+
+## E4A-W2-UART-NATIVE-COMPOSITION
+- Actual persistent-server native synthetic UART composition:176 fixtures,3 groups PASS, full and due-boundary replay, no original input. See docs/E4A_W2_UART_NATIVE_COMPOSITION.md.

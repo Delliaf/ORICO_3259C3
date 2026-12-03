@@ -120,3 +120,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-RETRY-REFERENCE amendment
 - I08/I20: synthetic root721D/explicit initial observations, explicit timer3->0 only after one retained turn, no fabricated counter/callback assignments. Native interventions unchanged; no physical timer or transport semantics inferred. No new I09/I13 reduction.
+
+## E4A-W2-UART-NATIVE-COMPOSITION amendment
+- I08/I20: source-only native synthetic fixture qualification of existing UART observation and replay contract, not original boot or new physical event semantics. No I09/I13 reduction.
