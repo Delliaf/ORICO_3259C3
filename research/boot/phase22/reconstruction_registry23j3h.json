@@ -1,0 +1,30 @@
+{
+  "schema": "W01 incremental reconstruction registry",
+  "phase": "23J.3h",
+  "prior": "reconstruction_registry23j3g.json",
+  "blocks": [
+    {
+      "address": "CF44..CF52",
+      "contract": "exact XDATA3000..4FEF reset clear",
+      "original_cases": 2
+    },
+    {
+      "address": "20A1..20FA",
+      "contract": "mode0E B1 flags and modulo256 RPM byte offset",
+      "original_cases": 4096
+    },
+    {
+      "address": "4B5D..4BAF",
+      "contract": "context selection and exhausted prefix",
+      "original_cases": 240
+    }
+  ],
+  "open": [
+    "nonzero RPM producer",
+    "unresolved W1/W2 pointer and bulk writer provenance",
+    "4BAF onward",
+    "5DB6/DF45",
+    "target ABI"
+  ],
+  "environment": "owner-local original-dependent tests; no ATL; existing CI only"
+}
