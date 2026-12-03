@@ -11,8 +11,8 @@
     8,
     17
   ],
-  "verified_checkpoint": "79ce727f9c7f452e329178f6d19785038453548c",
-  "observed_head": "79ce727f9c7f452e329178f6d19785038453548c",
+  "verified_checkpoint": "6ba387878e857dbc6fe7baa3a555a234c0e83e85",
+  "observed_head": "6ba387878e857dbc6fe7baa3a555a234c0e83e85",
   "owned_paths": [
     "research/recovery/classic/"
   ],
@@ -103,24 +103,9 @@
       "blob": "b25eb9d09742100d7b605ac64f28b7d7cdd18466"
     },
     {
-      "path": "research/boot/diag/resume.json",
-      "commit": "e7840dada2e868280cd4f378c91e51970565ecc8",
-      "blob": "4ea13b3633f8ef70b845b6ee7e4396514a389174"
-    },
-    {
-      "path": "emulator/resume.json",
-      "commit": "6f9a5e9bcb68e6d7342e1831bbba532b7306b62f",
-      "blob": "9e17e0634b82b401150043044f986512a306bcfd"
-    },
-    {
       "path": "tools/ghidra-jms56x/resume.json",
       "commit": "69c49b165c27cd6efb736fe0b6630ffdc9807caf",
       "blob": "1d0716b9c5f98ce31cac6d2bb31290e46fdac576"
-    },
-    {
-      "path": "release/handoffs/resume.json",
-      "commit": "735186f1c74697bf562dc273e9d8f980b76921d4",
-      "blob": "5317323ecf1f6ed6162668a84e4d5d9d5545ffb2"
     },
     {
       "path": "emulator/core/cpu.c",
@@ -151,6 +136,21 @@
       "path": "patches/window1_codec.py",
       "commit": "7805e305a3bab3e14348d3484688572f5a25137f",
       "blob": "b5acec43035105cb99af4f02c80df14c85ee09f3"
+    },
+    {
+      "path": "emulator/resume.json",
+      "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+      "blob": "5be3ebdf82b22d6c430477339fb840b96d599330"
+    },
+    {
+      "path": "research/boot/diag/resume.json",
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "blob": "fb7fdc4f242514dc9cc019ceee75c83c324791e3"
+    },
+    {
+      "path": "release/handoffs/resume.json",
+      "commit": "0eae301defc79d50f57723d628821fd868dfa166",
+      "blob": "4cbc0944887722718ff1c3ff4d957c8537c48929"
     }
   ],
   "local_inputs": [
@@ -187,7 +187,7 @@
   ],
   "goal": "Smallest safe original-based NAS Edition Classic for owner JMS561U/project0565/105.1.0.7. Data integrity first. Preserve explicit STOP/FLUSH/parking/protection; truthful errors, correct identity, independent recovery, Always On and coherent cache/UNMAP. W08 packs; AUDIT reviews; OWNER release.",
   "understanding": "Original R1/R2 and E1/E2 remain research candidates. Volatile standby projection works in bounded fixtures; original reload produces disabled-report/runtime-enabled mismatch, and linked original reconnect rearms timer. Shared flag affects explicit conditional power requests, so no blanket clear or rail-control suppression. Electrical Always On distinct from spindle standby/head unload. Actual DIAG050 read-only report now available. F03/F05 and W08 export hold remain. New standalone portable completion policy is proposed source implementation, not target adoption; externally supplied event provenance and epoch required.",
-  "current_state": "OWNER assumes SPI readability for continued development; physical read/restore not observed. Actual separate exact standalone No Auto Standby preservation regression complete, 28816 pairs/run twice identical; same pinned historical oracle, no new negative mutants. Concurrent parallel same-matrix handoff retained without double-counting. Exact private original and sources available in CLASSIC isolated lab. No firmware changes or physical admission.",
+  "current_state": "Exact standalone No Auto Standby original/candidate native W2 foreground callback-to-idle-and-full-tail differential PASS: 1024 pairs per pass, two identical passes, 64 active stock-only counter updates, negative no-bypass rejected. Uses owner-authorized private exact original and temporary candidate. SPI read/write assumed by OWNER, no real restore/physical admission; no firmware edits/export.",
   "active_tasks": [
     "Legacy issue #5/PR11 CLASSIC; owner prioritizes Always On; existing F05 ownership and other Classic safety dependencies retained. No new TASK ID."
   ],
@@ -203,7 +203,8 @@
     "Token-bound settlement and failure precedence; isolated generic simulator execution.",
     "Generic resource tradeoff measured; corrected outcome-bound settlement, host and isolated generic regressions.",
     "First-trial scope decision and exact standalone policy expectations under ADR-0004.",
-    "Exact standalone bounded preservation execution and original private lab input restoration; no combined-profile evidence substitution."
+    "Exact standalone bounded preservation execution and original private lab input restoration; no combined-profile evidence substitution.",
+    "Connected selected W2 foreground-to-idle and full tail return native exact standalone differential (1024 pairs twice) with no-bypass negative control."
   ],
   "unfinished": [
     "Actual cold boot and autonomous reset/reconnect event admission; independent original/candidate compatibility, CODE/ABI placement and W08 qualification.",
@@ -218,11 +219,10 @@
     "Synthetic counter mismatch/underflow and local GOOD staging do not establish actual physical conflict or cause of incident."
   ],
   "limitations": [
-    "Exact standalone original/candidate bounded native regression; historical test oracle/engine, two identical runs are not independent execution engines. Concurrent separate report is the same matrix and must not be double-counted.",
-    "No new negative mutants; prior combined controls not repeated or assigned to standalone.",
-    "Synthetic selected USB/command boundaries, not complete autonomous boot, IRQ, transport delivery, physical flush/park, rail or recovery proof.",
-    "OWNER SPI readability is accepted as capability assumption for offline development, not observed physical recovery or admission pass.",
-    "All four formal blockers, ADR-0004 and W08 modified export hold retained."
+    "Manually seeded original W2 callback pointer(s), selected bus/timer and zero tail conditions; not autonomous scheduler ingress or actual device timing.",
+    "Entry at original W2 6A76 via native callback JMP/RET, selected timer early gate and 6B37..6B43 to synthetic caller EFF0; hardware/IRQ, full boot, standby expiration and ATA completion not represented.",
+    "Same historical native emulator family as prior CLASSIC fixture; two identical runs and first bounded prefix are not independent engines or additive sample counts.",
+    "Physical SPI readability is OWNER capability assumption for offline work; independent recovery/restore not observed. EQ3, W08 modified export and all four formal AUDIT blockers unchanged."
   ],
   "open_questions": [
     "Real host tag and queue-generation producers, actual IRQ admission, counter semantics and index stability; actual response delivery and durable media behavior.",
@@ -231,68 +231,88 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "CLASSIC-STANDALONE-PRESERVATION-01",
+      "id": "CLASSIC-STANDALONE-FOREGROUND-01",
       "source": [
         {
-          "path": "research/recovery/classic/review_standalone_preservation.py",
-          "commit": "8e4cf2243472ee29515fd3eea59d4a19ff0196e1",
-          "blob": "fa25da73f5f5cd9d4b16aae7fe616244067c4c32"
+          "path": "research/recovery/classic/test_standalone_foreground_native.c",
+          "commit": "cf955a6bbdb28b839f7df1d9b16489b3bf5c90a2",
+          "blob": "376ebe68806f18b82f2408458098ec2b9dd6bda6"
         },
         {
-          "path": "research/recovery/classic/STANDALONE-PRESERVATION-RESULT.json",
-          "commit": "8e4cf2243472ee29515fd3eea59d4a19ff0196e1",
-          "blob": "45d011d003d03eeb0dfe03fff01109ae34ca2692"
+          "path": "research/recovery/classic/qualify_standalone_foreground.py",
+          "commit": "09ac65347561bb753fabfacfd15d113aa8855bc7",
+          "blob": "0a6d05f03845526d67d0f8aae7d683f746ae27af"
         },
         {
-          "path": "research/recovery/classic/STANDALONE-PRESERVATION-HANDOFF.md",
-          "commit": "8e4cf2243472ee29515fd3eea59d4a19ff0196e1",
-          "blob": "7ad0b71698b87fb0b06e834e6ea5c3170db7e98a"
+          "path": "research/recovery/classic/STANDALONE-FOREGROUND-RESULT.json",
+          "commit": "aa9833661de59bacabc4afa4d51b6226b5de06ba",
+          "blob": "d2fea27879573134e429d7dda2d62dc2052364e8"
         },
         {
-          "path": "research/recovery/classic/qualify_parking.py",
-          "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
-          "blob": "4a93a1213c1a9fe1fb9989e5614d693ae7c73012"
-        },
-        {
-          "path": "research/recovery/classic/test_parking_native.c",
-          "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
-          "blob": "e479ed0b7102beeead4b612c28d6e8fcb830150a"
+          "path": "research/recovery/classic/STANDALONE-FOREGROUND-HANDOFF.md",
+          "commit": "659dabef57fc186d760893b9d1f475742382bf9b",
+          "blob": "e9fba8abd446028b87aedd2f5a5c30fb1d85d3d1"
         },
         {
           "path": "research/recovery/classic/no-auto-standby.json",
-          "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
+          "commit": "9642daeea67dca785d0b2577632afda9beacbe4c",
           "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
         }
       ],
       "inputs": [
         {
-          "label": "Exact owner backup ZIP",
+          "label": "Owner-local original backup ZIP",
           "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
-          "availability": "verified_local",
-          "scope": "Verified isolated CLASSIC private lab copy from pre-existing exact historical Git object; no new publication."
+          "availability": "unverified",
+          "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+        },
+        {
+          "label": "Two matching raw original SPI images",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "unverified",
+          "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+        },
+        {
+          "label": "Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "unverified",
+          "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+        },
+        {
+          "label": "Archived W2 generated C lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "unverified",
+          "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+        },
+        {
+          "label": "Archived fragment opcode VM",
+          "sha256": "814ff9bf97790a4d59a6b0d961480fb1e86f9b7c89acb8a20df93ce772f94c3e",
+          "availability": "unverified",
+          "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
         }
       ],
-      "command": "Execute review_standalone_preservation.py against private staged pinned historical source tree and exact owner backup via CLASSIC runner; qualifier executes unchanged C regression twice, verifies exact standalone identity and protected views.",
+      "command": "python3 qualify_standalone_foreground.py --root <owner-authorized private CLASSIC source+ZIP directory>; exact pinned builder packs temporary candidate, strict GCC native C, original/candidate whole callback->gate->common tail return twice; negative original-as-candidate control.",
       "tool_versions": {
-        "Python": "3.12.3 persistent lab",
-        "GCC": "13.3.0 persistent lab",
-        "core": "Historical pinned native core"
+        "Python": "3.12.3",
+        "GCC": "13.3.0",
+        "core": "historical ABI11 native CPU pinned exact Git blobs"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Exact standalone digest and configuration guards, 28816 historical scoped original/candidate comparison pairs per pass with identical results.",
-      "actual": "Actual two complete runs exit0, byte-identical native summaries; 3437248 instructions across both variants per run, both W1 and 48 protected spans, 128 explicit stop pairs including64 flush/standby preparation. No temporary image files retained.",
-      "result_sha256": "46c0b9d8ac5f72888d8e297594c23627830a6a50396e90c5a12e821eb1ef7bfd",
+      "expected": "Stock-only selected counter/latch update during active early timer path; candidate bypass, preserved dispatcher/optional secondary callback and full tail return.",
+      "actual": "1024 pairs per run ×2 identical reports; 512 secondary callback cases and 64 active stock-only counter/latch changes per pass; 28032 stock vs22016 candidate steps per pass. Missing bypass negative control rejected. Original ZIP/raw/hash validated; only ephemeral modified image.",
+      "result_sha256": null,
       "limitations": [
-        "Exact standalone original/candidate bounded native regression; historical test oracle/engine, two identical runs are not independent execution engines. Concurrent separate report is the same matrix and must not be double-counted.",
-        "No new negative mutants; prior combined controls not repeated or assigned to standalone.",
-        "Synthetic selected USB/command boundaries, not complete autonomous boot, IRQ, transport delivery, physical flush/park, rail or recovery proof.",
-        "OWNER SPI readability is accepted as capability assumption for offline development, not observed physical recovery or admission pass.",
-        "All four formal blockers, ADR-0004 and W08 modified export hold retained."
+        "Manually seeded original W2 callback pointer(s), selected bus/timer and zero tail conditions; not autonomous scheduler ingress or actual device timing.",
+        "Entry at original W2 6A76 via native callback JMP/RET, selected timer early gate and 6B37..6B43 to synthetic caller EFF0; hardware/IRQ, full boot, standby expiration and ATA completion not represented.",
+        "Same historical native emulator family as prior CLASSIC fixture; two identical runs and first bounded prefix are not independent engines or additive sample counts.",
+        "Physical SPI readability is OWNER capability assumption for offline work; independent recovery/restore not observed. EQ3, W08 modified export and all four formal AUDIT blockers unchanged."
       ],
-      "oracle": "Unchanged historical parking native regression and exact source/image guards.",
-      "engine": "Pinned historical native emulator on persistent CLASSIC lab.",
-      "negative_controls": []
+      "oracle": "Same-author exact selected original code control-flow invariants; original/candidate differential and no-bypass negative.",
+      "engine": "Pinned original W2 machine CPU in temporary CLASSIC owner-private lab.",
+      "negative_controls": [
+        "Unmodified original used as candidate fails active timer bypass assertion."
+      ]
     }
   ],
   "blockers": [
@@ -303,8 +323,38 @@
     "BLK-AUD-TASK-17-001-03-01: F03 descriptor/capacity coherence; formal AUDIT closure required.",
     "W06 physical board mapping and isolated measurement not authorized/established; actual DIAG050 read-only evidence reconciled but not rail or nonvolatile proof."
   ],
-  "next_action": "Consume exact standalone preservation result in AUDIT/LEAD/W08 scoped review; continue material offline gaps independent of physical-read assumption. Actual full boot/autonomous event admission, physical restore and separate EQ admission remain unproven.",
+  "next_action": "Use DIAG8p and EMU ABI15 as distinct sources to qualify exact original/candidate reconnect continuation under reviewed isolated SFR observations without inventing natural event provenance. Expand original loop entry/scheduling proof only where source shows a producer. Independent EQ1/EQ2 restore and EQ3 admission remain for physical stage; do not repeat earlier preservation matrix.",
   "details": [
+    {
+      "path": "research/recovery/classic/test_standalone_foreground_native.c",
+      "commit": "cf955a6bbdb28b839f7df1d9b16489b3bf5c90a2",
+      "blob": "376ebe68806f18b82f2408458098ec2b9dd6bda6"
+    },
+    {
+      "path": "research/recovery/classic/qualify_standalone_foreground.py",
+      "commit": "09ac65347561bb753fabfacfd15d113aa8855bc7",
+      "blob": "0a6d05f03845526d67d0f8aae7d683f746ae27af"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-FOREGROUND-RESULT.json",
+      "commit": "aa9833661de59bacabc4afa4d51b6226b5de06ba",
+      "blob": "d2fea27879573134e429d7dda2d62dc2052364e8"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-FOREGROUND-HANDOFF.md",
+      "commit": "659dabef57fc186d760893b9d1f475742382bf9b",
+      "blob": "e9fba8abd446028b87aedd2f5a5c30fb1d85d3d1"
+    },
+    {
+      "path": "research/recovery/classic/no-auto-standby.json",
+      "commit": "9642daeea67dca785d0b2577632afda9beacbe4c",
+      "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+    },
+    {
+      "path": "research/recovery/classic/HANDOFF.md",
+      "commit": "6ba387878e857dbc6fe7baa3a555a234c0e83e85",
+      "blob": "b41e2938ea1f72c308b9a95d494977efc1df3cff"
+    },
     {
       "path": "research/recovery/classic/review_standalone_preservation.py",
       "commit": "8e4cf2243472ee29515fd3eea59d4a19ff0196e1",
@@ -329,16 +379,6 @@
       "path": "research/recovery/classic/test_parking_native.c",
       "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
       "blob": "e479ed0b7102beeead4b612c28d6e8fcb830150a"
-    },
-    {
-      "path": "research/recovery/classic/no-auto-standby.json",
-      "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
-      "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
-    },
-    {
-      "path": "research/recovery/classic/HANDOFF.md",
-      "commit": "b93ba3ef2b9fce896f8e7ae267060b9caf2caed2",
-      "blob": "12edd5b37eead2de80aa29315b5255b0230637bc"
     },
     {
       "path": "research/recovery/classic/STANDALONE-PRESERVATION-LAB-HANDOFF.md",
