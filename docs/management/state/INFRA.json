@@ -8,8 +8,8 @@
   "issues": [
     17
   ],
-  "verified_checkpoint": "c9e51707feb3fda8a90540d24a427cd4b8121cf6",
-  "observed_head": "c9e51707feb3fda8a90540d24a427cd4b8121cf6",
+  "verified_checkpoint": "c316850e79b414e5751fe0b32cba03924aaac5d3",
+  "observed_head": "c316850e79b414e5751fe0b32cba03924aaac5d3",
   "owned_paths": [
     "docs/infra/",
     "docs/management/state/INFRA.json",
@@ -46,26 +46,68 @@
       "commit": "984fe031de400fafffe76c53684eea1bcb7b6082",
       "path": "docs/management/schemas.json",
       "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": ".github/workflows/offline.yml",
+      "blob": "52ac39a4ab4ed57633570b77c439443d864630db"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "452462b1cf5d45f9a6b193a10948fd9049ec1b56"
+    },
+    {
+      "commit": "f62edd880cbc55e852e3224b82326a917271af55",
+      "path": "release/handoffs/2026-12-03-W08.31-registered-builder.md",
+      "blob": "bcc826b601dae448b2a8aab6ec91ac88727477c6"
+    },
+    {
+      "commit": "f62edd880cbc55e852e3224b82326a917271af55",
+      "path": "patches/ci_safe.py",
+      "blob": "b6f366b00b319f33f7ee92d17b43685cf7a396f4"
+    },
+    {
+      "commit": "f62edd880cbc55e852e3224b82326a917271af55",
+      "path": "patches/native/ci_compile.py",
+      "blob": "0e6dcc4dd6c91a81937b6187523357378cba6268"
+    },
+    {
+      "commit": "502d3201f9bb08a4de5e0432493036f583b38acd",
+      "path": "tools/ghidra-jms56x/qualify_local.py",
+      "blob": "0f25e5ab59d0800175378b5b69d768ccefabf13f"
+    },
+    {
+      "commit": "b0455e395eac9fad212d57fd93871831bb8e0db6",
+      "path": "docs/management/state/LEAD.json",
+      "blob": "a44438aa39d1242e593820ab6b123bd379e8c051"
     }
   ],
   "local_inputs": [],
   "goal": "Maintain reproducible and economical infrastructure for existing workstreams, with safe CI, isolated compute, artifact provenance and deterministic automation.",
-  "understanding": "ADR-0003 accepted by ARCH; PR35 not merged at inspection. Owner assigns INFRA permanent role. Formal T2/T4 transfer awaits main acceptance and LEAD acknowledgement in #17. Retain caretaker continuity until then, no concurrent editing of root ops.",
-  "current_state": "PR34 open, last recovery documented. ATL orico-infra-lab Stopped, disposable workspace, Free plan one concurrent sandbox, one-hour lifetime, $0.559879 remaining at status read. No compute started during transition. Current private inputs not verified.",
+  "understanding": "ADR-0003 operationally activated in main 264ea87d; LEAD explicitly accepted root operations in #17 comment 7377505943. INFRA retains CI/tooling/artifact/ATL scope and existing PR34; no root operational edits.",
+  "current_state": "TASK-17-003 claimed and feasibility plan prepared for LEAD acceptance; PR36 scoped infrastructure review no blocker. ATL last observed stopped in previous checkpoint; not started or re-polled this turn.",
   "active_tasks": [
-    "Legacy #17 / PR34 infrastructure continuity; no new TASK ID assigned",
-    "T4 readiness and explicit operational ownership handoff to LEAD"
+    "Legacy #17 / PR34 infrastructure continuity",
+    "TASK-17-003 submitted plan; LEAD acceptance pending"
   ],
   "completed": [
     "Three recorded ATL recovery episodes; most recent six pinned worktrees and toolchain smoke tests documented in recovery record",
     "Parallel request probe: five successful short commands observed sequentially; serialization layer not established",
-    "Read governance, ADR, roles, memory, process and transition at pinned PR35 review commit"
+    "Read governance, ADR, roles, memory, process and transition at pinned PR35 review commit",
+    "T2/T4 formal transfer verified",
+    "TASK-17-003 read-only CI plan and PR36 8/8 blob checks"
   ],
   "unfinished": [
-    "LEAD acknowledgement and main acceptance of governance",
     "A1/A3/A6 and shared A2/A4/A5 deterministic automation backlog; scope with LEAD/INT/AUDIT/W08 before modifying existing workflow",
     "Durable ATL storage unavailable/unverified; use local and permitted existing CI first",
-    "Full schema validation of this resume and independent recovery drill NOT RUN"
+    "Full schema validation of this resume and independent recovery drill NOT RUN",
+    "Agree bounded CI implementation scope; no dispatch or workflow edits yet"
   ],
   "discarded_hypotheses": [
     "ATL failures are not all credit exhaustion: repeated Stopped states with positive credit were observed; exact service stop cause unavailable",
@@ -77,8 +119,8 @@
     "No new workflow, paid resource, restart, release or hardware action authorized by transition"
   ],
   "open_questions": [
-    "LEAD formal acceptance and exact operational ownership effective checkpoint",
-    "Prioritize automation backlog against actual needs; no unapproved workflow changes"
+    "LEAD approval of minimal pilot and resource caps",
+    "Automation backlog scope and schema validation/recovery drill"
   ],
   "consumed_results": [],
   "tests": [
@@ -136,18 +178,49 @@
       "negative_controls": [
         "Not independently inventoried for this smoke record"
       ]
+    },
+    {
+      "id": "PR36-pin-readback",
+      "source": [
+        {
+          "commit": "b0455e395eac9fad212d57fd93871831bb8e0db6",
+          "path": "docs/management/state/LEAD.json",
+          "blob": "a44438aa39d1242e593820ab6b123bd379e8c051"
+        }
+      ],
+      "inputs": [],
+      "command": "GitHub fetch_file for each of LEAD.json dependencies and details at exact commit; compare returned blob SHA",
+      "tool_versions": {},
+      "outcome": "pass",
+      "exit_code": null,
+      "expected": "All eight declared blobs match",
+      "actual": "8/8 match; JSON parsed; existing CI run 47101823259 separately inspected",
+      "result_sha256": null,
+      "limitations": [
+        "Read-only connector checks; full schema validation and recovery drill NOT RUN"
+      ],
+      "oracle": "Declared exact Git blob identity",
+      "engine": "GitHub contents API",
+      "negative_controls": [
+        "NOT RUN; no mutation to LEAD-owned state"
+      ]
     }
   ],
   "blockers": [
-    "Governance PR35 open/unmerged at check; no LEAD acceptance yet",
-    "ATL stopped, disposable storage; original/private inputs unavailable to INFRA unless separately verified"
+    "No approved workflow implementation or manual dispatch under TASK-17-003",
+    "ATL disposable storage and private-input isolation constraints"
   ],
-  "next_action": "Publish readiness to #17, request LEAD acknowledgement after governance main acceptance, then agree first bounded automation task; no resource use unless objectively needed.",
+  "next_action": "LEAD review TASK-17-003 proposal and reserve bounded implementation if accepted; preserve existing CI and resources until then.",
   "details": [
     {
       "commit": "c9e51707feb3fda8a90540d24a427cd4b8121cf6",
       "path": "docs/infra/ATL-RECOVERY-20261203.md",
       "blob": "b8b5dddd585ea24bf1dd545da13dc4afde0ac795"
+    },
+    {
+      "commit": "c316850e79b414e5751fe0b32cba03924aaac5d3",
+      "path": "docs/infra/TASK-17-003-CI-PLAN.md",
+      "blob": "4b047f82d3483a1c3d9fc91fdb3c6945836ea4bd"
     }
   ]
 }
