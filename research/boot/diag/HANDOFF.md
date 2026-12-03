@@ -127,3 +127,7 @@ REPORT_CPU_PROJECTION.md, CPU_PROJECTION_RESULTS.json, audit_cpu_projection.py; 
 ## FF fixed CODE/status responses and producer audit
 
 REPORT_FF_STATUS.md / FF_RESULTS.json / audit_ff.py. Actual28D1 fixed7 CODE bytes,3463->3A12,constant1, low length (0 clear256),290D one-byte3465, separate2907 clear; 863C config projection to3463/7CD8, C9D4 sets3465/35FC=2 and continuation. 76559 local cases twice incl exhaustive state/selector routing and explicit paired dispatch; no downstream hardware or generic CODE/CPU/ROM access. ATL ready own clean DIAG probe; no lifecycle. Next 3C and read-only management, event correlation with IDENTIFY W01. No new live commands/release.
+
+## READ BUFFER local response/address/counter
+
+REPORT_READ_BUFFER.md / READ_BUFFER_RESULTS.json / audit_3c.py. 73481 original local scenarios twice:1064 fixed response,1143 conditional high address +2,118A short nonzero or1024-byte staging clear,1243 all65536 remaining counter values. 70Bx hardware transfer remains unknown, no direct CPU/ROM access or new live command. 3C separate from DF FA confirmed backup. Next unresolved ROM/address-space mapping and actual transfer boundaries, W01 event correlation. No release.
