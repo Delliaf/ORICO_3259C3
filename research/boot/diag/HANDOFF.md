@@ -291,3 +291,7 @@ REPORT_DIAG8L.md: 13/13 document assertions, no new CPU/hardware execution. 1232
 ## DIAG.8m/n — retained original link histories and virtual power observations
 
 REPORT_DIAG8M_N.md. Actual stock prefix 10 histories/40 transitions/1280 instructions per view per image, exact pair and views agree, hash control refused; explicit synthetic observations only. Separate EMU E2 model 24/24 histories, prior GOOD not durable after modeled loss without FUA, interrupted wake remains disconnected until explicit reconnect. Both replays byte-identical. No physical or actual handler proof; formal gates retained.
+
+## DIAG.8o — native reconnect boundary
+
+REPORT_DIAG8O.md: 1024 first isolated continuation returns; 512 alternate route selections verified; 512 reconnect entries refuse unmodeled SFR 0x8D write at two sites, 256 each. Native attempts 18560, no reconnect completion or timer follow-up. Exact replay, no speculative support or physical qualification. Notify EMU/GHIDRA for evidence-driven modeling.

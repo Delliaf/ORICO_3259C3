@@ -11,7 +11,7 @@
     17
   ],
   "verified_checkpoint": "261a2a9661eaa75a1b88082fddb549fc5ccc7818",
-  "observed_head": "261a2a9661eaa75a1b88082fddb549fc5ccc7818",
+  "observed_head": "b8e2800a22574edeebf1c83a88fd68020ee15184",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -222,7 +222,7 @@
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
   "understanding": "Original 0565/105.1.0.7, W2 logical XDATA vs MMIO vs image view distinct. Published 021 exact Flash backup, 030 five new scoped observations. Owner-local inputs remain private. Current role DIAG; LEAD assigns tasks; INT/AUDIT independently review, INFRA owns lifecycle. W01 same branch separate paths, CAS fast-forward only.",
-  "current_state": "DIAG8m: actual bounded stock timer link histories, 10 histories/40 transitions/1280 instructions per view per exact image, both views/copies match, altered baseline refused; 8n model-only 24/24 virtual cases. Original archive verified in DIAG assigned scratch. Natural admission and actual detach/reconnect path remain unresolved.",
+  "current_state": "DIAG8o: actual independent native reconnect continuation coverage; 1024 first calls pass,512 alternate routes verified,512 reconnect attempts refused at unmodeled SFR 0x8D, no reconnect completion. Verified original archive; exact report replay. Prior 8m/n retained.",
   "active_tasks": [
     "legacy #1 DIAG, PR14; no assigned new TASK ID"
   ],
@@ -247,7 +247,8 @@
     "Original retained timer threshold, enable and helper sequence checks; linked evidence reviewed with CLASSIC and EMU",
     "Stock selected timer transition oracle and minimal incorrect-model controls; exact local backup agreement",
     "DIAG8l cross-role document-level timer/geometry coverage correlation; REPORT_DIAG8L.md",
-    "DIAG8m/n retained stock link history and separate EMU virtual power reconnect observations"
+    "DIAG8m/n retained stock link history and separate EMU virtual power reconnect observations",
+    "DIAG8o native reconnect boundary classification; REPORT_DIAG8O.md"
   ],
   "unfinished": [
     "Actual autonomous timer admission, clock producer, original setter/commit and reconnect execution chain",
@@ -264,7 +265,8 @@
     "Arithmetic oracle independently expressed but same existing interpreter; backup/view agreement and minimal counterexamples are not independent engine qualification.",
     "No hardware operations, settings, firmware changes, private transfer or formal gate closure. No SMART/Windows expansion.",
     "DIAG8l: 13 document assertions only; original execution and raw 050 NOT RUN, local private input availability not verified in this session. Prior technical checkpoint unchanged.",
-    "8m explicit synthetic link/policy observations and bounded original timer prefix, not actual handler or physical transition; 8n model only."
+    "8m explicit synthetic link/policy observations and bounded original timer prefix, not actual handler or physical transition; 8n model only.",
+    "DIAG8o fixed explicitly invoked continuation, 512 reconnect paths refused; no post-reconnect timer checks or actual physical event."
   ],
   "open_questions": [
     "Which physical discovery event/selector maps to observed logical LUN? W01 J3w AEA8/first query unresolved.",
@@ -355,7 +357,7 @@
   "blockers": [
     "Operational waiting exit and inter-window exchange not established; physical qualification and formal gates unchanged."
   ],
-  "next_action": "Consume new evidence for actual normal event admission and original reset/reconnect chain; distinguish virtual phase and durable status. EQ0 physical evidence gaps remain. No repeats of unchanged matrices.",
+  "next_action": "Coordinate exact native coverage gap with EMU and GHIDRA; do not assume unknown register semantics. Re-run only after independently justified model update, then compare actual reconnect completion against CLASSIC reference. Natural ordinary admission remains unproven.",
   "details": [
     {
       "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
