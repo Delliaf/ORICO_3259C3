@@ -165,3 +165,6 @@ Preflight moved inside transaction, reject conflicting/duplicate markers, preser
 
 ## 2026-12-03 — pinned local regression entrypoint
 See LOCAL_REGRESSION.md. qualify_local.py pins36 files/16 historical private regression series, default identity only, opt-in synthetic/one private case/anchor verifier, private mode denied in GitHub Actions. Local36/36 pins, three synthetic groups, two selected private matrices exact,23 anchors/4 negatives, new unit tests7/7 twice. Other14 private cases not rerun. No ATL, new workflow, private upload, hardware or firmware change. Actual Ghidra and independent native validation still open.
+
+## 2026-12-03 — full registered replay sweep / ADR-0003
+All16 private registered matrices rerun separately, exact stdout/report gate PASS (7 W1/9 W2), one grouped timeout resolved by isolated W2 computed replay. Report local-regression-sweep-results.json and LOCAL_REGRESSION.md. Same engine/oracle, not independent Ghidra/native/hardware validation. Governance accepted, same GHIDRA task/branch; compact resume next. No ATL/private CI input/firmware change.
