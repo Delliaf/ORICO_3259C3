@@ -1,0 +1,87 @@
+{
+  "global": {
+    "classified_starts": 54544,
+    "combined_structural_unique": 51678,
+    "new_c_fragments": 0,
+    "new_c_functions": 0,
+    "partial_review_additional_unique": 861,
+    "partial_review_roots": 48,
+    "previous_callable_candidates": 1449,
+    "previous_diagnostic_fragments": 266,
+    "prior_structural_unique": 50817,
+    "remaining_classified_outside_review": 2866
+  },
+  "scope": "original refused jump roots P-code review only, no new C or semantic claims",
+  "verification": {
+    "Pcode_index_checked_each_view": true,
+    "no_forced_C_or_call_abi": true,
+    "original_code_unchanged": true,
+    "private_output_scope": "GHIDRA role scratch only",
+    "second_original_Pcode_review_byte_equal": true,
+    "zero_new_C_functions": true
+  },
+  "views": {
+    "w1b0": {
+      "boundary_types": {
+        "computed": 4,
+        "ret": 5,
+        "reti": 6
+      },
+      "classification": "P-code anchored review of originally refused direct jump roots; never executable C",
+      "combined_structural_covered_unique": 18866,
+      "cycle_without_terminal": 10,
+      "original_refusal_reasons": {
+        "no-ret": 10,
+        "nonordinary-exit": 10,
+        "special-or-unknown-call": 1
+      },
+      "partial_review_completed": 21,
+      "previous_refused_diagnostic_roots": 21,
+      "private_review_sha256": "86a6639e0cd6386df2bd1849296932219091ad215dc60922c8c3593b4c33d32c",
+      "review_memberships": 1155,
+      "review_unique_additional_over_all_previous": 458,
+      "review_unique_in_view": 596
+    },
+    "w1b1": {
+      "boundary_types": {
+        "computed": 3,
+        "ret": 2,
+        "reti": 2
+      },
+      "classification": "P-code anchored review of originally refused direct jump roots; never executable C",
+      "combined_structural_covered_unique": 3754,
+      "cycle_without_terminal": 11,
+      "original_refusal_reasons": {
+        "no-ret": 11,
+        "nonordinary-exit": 5
+      },
+      "partial_review_completed": 16,
+      "previous_refused_diagnostic_roots": 16,
+      "private_review_sha256": "4f0c1668fc01b3657733f7b78585c4daf2a4c834a7bb6ed755e15b1f37ecef6b",
+      "review_memberships": 605,
+      "review_unique_additional_over_all_previous": 222,
+      "review_unique_in_view": 248
+    },
+    "w2": {
+      "boundary_types": {
+        "computed": 2,
+        "opaque-call": 4,
+        "reti": 6
+      },
+      "classification": "P-code anchored review of originally refused direct jump roots; never executable C",
+      "combined_structural_covered_unique": 29058,
+      "cycle_without_terminal": 1,
+      "original_refusal_reasons": {
+        "no-ret": 1,
+        "nonordinary-exit": 8,
+        "special-or-unknown-call": 2
+      },
+      "partial_review_completed": 11,
+      "previous_refused_diagnostic_roots": 11,
+      "private_review_sha256": "1184846bbea672d24a7079cecaa445126f0be02d126dbe164d504b527101882d",
+      "review_memberships": 291,
+      "review_unique_additional_over_all_previous": 181,
+      "review_unique_in_view": 227
+    }
+  }
+}
