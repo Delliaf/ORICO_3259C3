@@ -16,7 +16,7 @@ Scope: non-promoting inventory. Exact sources, result IDs, role state pointers, 
 - RESULT-INFRA-TASK-17-003-001@1: **historical_plan** → EVID-INT-0014@1. PR36 pin review already done; execution delta in 002; workflow implementation remains separate.
 - RESULT-INFRA-TASK-17-003-002@1: **consume_exact_source_only** → EVID-INT-0011@1. Accepted task delivery by LEAD, compiler/link 7x2, 13 unchanged source pins and 3 RPM pins; no repeat compile for unchanged exact pins.
 - RESULT-AUDIT-TASK-17-002-01@1: **metadata_review_consumed** → EVID-INT-0001@1. Metadata pass, three formal blockers remain; do not request duplicate review.
-- RESULT-INT-TASK-17-001-01@1: **prior_int_checkpoint** → CLAIM-INT-0001@1. Task reviewing rev2, no promotion; lineage integrated into staging.
+- RESULT-INT-TASK-17-001-01@1: **prior_int_checkpoint** → CLAIM-INT-0001@1. Historical task reviewing rev2; delivery subsequently accepted at rev3. Lineage integrated into staging.
 - W08.32 legacy handoff consumed; no formal RESULT found at sampled head. Do not make W08 redo the reported work; LEAD/author can add pointer at next normal checkpoint.
 
 ## Resolved apparent contradictions
@@ -29,7 +29,7 @@ Scope: non-promoting inventory. Exact sources, result IDs, role state pointers, 
 - **GHIDRA historical sweep vs tool access:** All 16 repeats completed, current real tool/native qualification remains unavailable. Finite CODE data not global free-space proof.
 - **W08 capacity:** Stable arithmetic and explicit mutation counterexamples have different conditions; no physical interleaving claim.
 - **EMU UART:** Isolated epoch tests complete, native current checkpoint not qualified; no conflict.
-- **LEAD queue snapshot:** PR36 is historical activation; current task revisions #7378814543/5516/6405 govern, do not edit LEAD-owned state.
+- **LEAD queue snapshot:** PR36 is historical activation; historical task revisions #7378814543/5516/6405 were superseded by LEAD acceptance #7380273224/#7380274000 and reservations #7380274827/#7380275683, do not edit LEAD-owned state.
 
 ## Single AUDIT routing queue
 
@@ -44,7 +44,7 @@ Review trigger: Concrete new coherence evidence or defined affected candidate pr
 Existing formal ID: BLK-AUD-TASK-17-001-03-01.
 
 ### carry-source-pilot (P1) — reviewed documentation adopted on PR37, target pending
-Review pinned historic original ABI/caller and candidate differential lineage, exact source and link hashes; preserve two placements and one source identity. For target adoption require actual composition/CODE-as-data/IRQ and affected regressions.
+Pinned historic original ABI/caller and candidate differential lineage reviewed; retain two entries and one source identity. For target adoption require actual composition/CODE-as-data/IRQ and affected regressions.
 Review trigger: Existing AUD-TASK-17-001-02 PASS consumed under TASK-17-004; no repeat review or compile. Affected author/W08 review and actual composition needed before further promotion.
 No new formal blocker allocated by INT.
 
@@ -73,14 +73,14 @@ No new formal blocker allocated by INT.
 - **GHIDRA:** Actual qualified Ghidra/JDK25/native route; targeted ABI/CODE data/entry/IRQ evidence for narrow pilot and affected ownership paths. Avoid: Do not repeat 16 historical series or treat finite reads as global exclusion.
 - **W08:** Consume actual INFRA source-only compile evidence on 13 unchanged blobs; maintain target module hash/placement and profile separation; actual full owner-local qualifier when prerequisites/permission met. Avoid: No duplicate fresh compiler request for same pins; no blocked profile promotion or export.
 - **INFRA:** Provide permitted reproducible native EMU and real GHIDRA environment, minimal existing CI reconciliation only with LEAD; full validation of new staging delta can be batched in existing tooling. Avoid: No repeat 22 validated samples or fresh compile unless pins changed; no new workflow or unauthorized resource.
-- **AUDIT:** Consume existing F05 metadata pass and three blocker conditions, review only new closure evidence or defined adoption review. Avoid: No duplicate F05 metadata audit.
-- **LEAD:** Register this intake/checkpoint and exact role pointers, acknowledge staged-only scope; reserve narrow adoption task if appropriate and consolidate environment dependencies. Avoid: No need to interrupt ongoing research.
+- **AUDIT:** Consume existing scoped reviews and four blocker conditions; review only material new closure evidence or a new defined promotion. Avoid: No duplicate F05 metadata audit.
+- **LEAD:** Register TASK-17-004 delivery, exact adoption manifest and role pointers; coordinate TASK-17-005 without duplicate audit. Avoid: No need to interrupt ongoing research.
 - **ARCH:** No strategic decision required on present evidence. Avoid: No routine escalation.
 - **OWNER/W06:** Physical recovery/durability/parking and setting operations only with separate specific authorization and safe isolated setup. Avoid: No device action in INT scope.
 
 ## Integration actually prepared
 
-Source inventory 147 current source paths/147 unique blobs; 201 occurrences across seven trees/151 unique blobs, 50 redundant occurrences, four historical-only blobs. Staging includes 52 schema-shaped evidence/claim/test/function/entry/ABI/module/register/symbol records and one index; seven target-link instances (six distinct compiled hashes, four source files), two host-only candidates. No source file copied or modified. Two carry placements are separate original entries, not double counted as source blobs. Strongest narrow candidate for scoped source/contract adoption: MOD-INT-0003/0004 and ABI-INT-0001/0002, contingent on required review/LEAD scope; no target/profile promotion. Existing shared v1 remains untouched. Staged tree readback 52/52 record paths (current tree metadata and index correspondence). No firmware test by INT, private input use, hardware, ATL or workflow action. Historical semantic source classification remains incomplete, no percentage of reconstruction inferred.
+Source inventory 147 current source paths/147 unique blobs; 201 occurrences across seven trees/151 unique blobs, 50 redundant occurrences, four historical-only blobs. Staging includes 52 schema-shaped evidence/claim/test/function/entry/ABI/module/register/symbol records and one index; seven target-link instances (six distinct compiled hashes, four source files), two host-only candidates. No source file copied or modified. Two carry placements are separate original entries, not double counted as source blobs. Carry documentation adoption now recorded in the manifest; both module candidates remain unqualified; no target/profile promotion. Existing shared v1 remains untouched. Staged tree readback 52/52 record paths (current tree metadata and index correspondence). No firmware test by INT, private input use, hardware, ATL or workflow action. Historical semantic source classification remains incomplete, no percentage of reconstruction inferred.
 
 ## Amendment — TASK-17-004
 The approved documentation contract is indexed in [CARRY-CONTRACT.md](adoption/CARRY-CONTRACT.md); [machine manifest](adoption/CARRY-CONTRACT.json) is authoritative for the narrow acceptance and exact pins. Original staged files/index remain unchanged for the full validator. TEST-INT-0001@2 corrects provenance-control terminology only, and the two carry digest entries distinguish 31 linked bytes from the padded 34-byte extent; no new compile. F03 is now formally blocked by AUDIT; no global research block. No other module or profile promoted.
