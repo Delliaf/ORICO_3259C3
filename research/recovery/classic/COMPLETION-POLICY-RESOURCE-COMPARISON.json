@@ -1,0 +1,37 @@
+{
+  "scope": "comparison of isolated generic fixture builds at pinned source; not actual device layout or worst-case stack",
+  "source_commit": "74df0c0117284bb0aa92958e5c75f739b1d522bb",
+  "compiler": "SDCC 4.2.0",
+  "simulator": "uCsim 0.6.4 C52",
+  "repeat_count": 2,
+  "checks_per_run": 26,
+  "results": [
+    {
+      "name": "stack_auto",
+      "checks": 26,
+      "fixture_code_bytes": 5861,
+      "linker_xram_bytes": 82,
+      "stack_growth": 63,
+      "status": "pass"
+    },
+    {
+      "name": "stack_auto_size",
+      "checks": 26,
+      "fixture_code_bytes": 5861,
+      "linker_xram_bytes": 82,
+      "stack_growth": 63,
+      "status": "pass"
+    },
+    {
+      "name": "static_large",
+      "checks": 26,
+      "fixture_code_bytes": 5345,
+      "linker_xram_bytes": 172,
+      "stack_growth": 15,
+      "status": "pass"
+    }
+  ],
+  "identical_selected_results": true,
+  "actual_device_layout": false,
+  "release_approved": false
+}
