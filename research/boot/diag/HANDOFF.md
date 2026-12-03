@@ -159,3 +159,7 @@ REPORT_W2_ROUTES.md / W2_ROUTE_RESULTS.json / audit_w2_routes.py. All9 indexed t
 ## DIAG.7e — offline bench evidence helpers
 
 See REPORT_DIAG7E.md, bench_evidence.py, test_bench_evidence.py. Two local 5/5 synthetic unittest runs PASS; exact source/test blobs checked before branch update. Three selected report schemas, address-space-separated comparison, actual two-image SHA256/size check; known 0.2.0 invalid backup distinguished from 0.2.1 reported match. No hardware, original image rehash, Windows, CI, ATL or live whitelist. Next workbench integration and selected fixture replay; W05 transient error/ownership and W08 descriptor coherence remain open.
+
+## DIAG.7f — integrated bench and Flash offline modes
+
+See REPORT_DIAG7F.md, orico_diagnostics.py, test_bench_workbench.py. 8/8 targeted local groups PASS twice with stand-ins for unrelated decoder imports; three existing sanitized USB bench input Git blobs exactly reproduced, modified workbench/test source verified. New bench import/compare and flash byte verifier exposed through existing CLI and GUI selector; --second alias; reject incorrect equal images with exit1, invalid input/output exit2. GUI rendering, existing full decoder regression, Windows EXE, original Flash bytes and hardware NOT RUN. No live authorization; next full regression and bounded field/protocol registry, monitor contract review and request safe ownership/timing evidence. No sibling path changes.

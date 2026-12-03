@@ -9,10 +9,11 @@ import diagnostic_decode as responses
 import diag_session as sessions
 import uart_timing as timing
 import trace_adapters as traces
+import bench_evidence as bench
 
-MODES = ('session', 'response', 'timing', 'native', 'uart')
+MODES = ('session', 'response', 'timing', 'native', 'uart', 'bench', 'flash')
 LIMITS = {'session': 8<<20, 'response': 65539, 'timing': 4<<20,
-          'native': 32<<20, 'uart': 65536}
+          'native': 32<<20, 'uart': 65536, 'bench': 1<<20, 'flash': bench.FLASH_SIZE}
 
 
 def local_path(name):
@@ -57,7 +58,23 @@ def analyze(mode, source, kind='vpd', catalog=None, spans=None):
     if mode not in MODES:
         raise ValueError('unknown analysis mode')
     raw = read_local(source, LIMITS[mode])
-    if mode == 'response':
+    if mode in ('bench', 'flash'):
+        if spans:
+            raise ValueError('timestamp spans not supported in this mode')
+        if mode == 'flash':
+            if not catalog:
+                raise ValueError('second image required')
+            result = bench.verify_flash(raw, read_local(catalog, LIMITS[mode]))
+            human = 'Flash: ' + result['status']
+        else:
+            obj = load_json(raw)
+            if catalog:
+                result = bench.compare(obj, load_json(read_local(catalog, LIMITS[mode])))
+                human = 'Selected bench comparison: ' + result['first']['trial'] + ' / ' + result['second']['trial']
+            else:
+                result = bench.selected(obj)
+                human = 'Selected bench report: ' + result['trial'] + ' / ' + result['flash_report']
+    elif mode == 'response':
         result = responses.decode(kind, raw)
         fields = result['fields']
         if 'static_label_not_link_speed' in fields and fields['static_label_not_link_speed'] != 'USB3.0':
@@ -124,7 +141,7 @@ def gui():
         p = filedialog.askopenfilename(parent=root)
         if p:
             var.set(p)
-    for i, (label, var) in enumerate(zip(('Input file', 'UART catalog (UART only)', 'Timestamp spans (optional)'), paths), 3):
+    for i, (label, var) in enumerate(zip(('Input file', 'UART catalog / second bench or Flash file', 'Timestamp spans (optional)'), paths), 3):
         ttk.Label(frame, text=label).grid(row=i, column=0, sticky='w', pady=3)
         ttk.Entry(frame, textvariable=var).grid(row=i, column=1, sticky='ew')
         ttk.Button(frame, text='Browse', command=lambda v=var: pick(v)).grid(row=i, column=2)
@@ -164,7 +181,7 @@ def main():
     p.add_argument('mode', nargs='?', choices=MODES)
     p.add_argument('source', nargs='?')
     p.add_argument('--kind', choices=responses.KINDS, default='vpd')
-    p.add_argument('--catalog'); p.add_argument('--spans')
+    p.add_argument('--catalog', '--second', dest='catalog'); p.add_argument('--spans')
     p.add_argument('--output'); p.add_argument('--format', choices=('json','text'), default='json')
     a = p.parse_args()
     if a.mode is None:
@@ -177,6 +194,8 @@ def main():
             export_report(a.output, result, a.format)
         else:
             print(render(result, a.format), end='')
+        if a.mode == 'flash' and not result['analysis']['baseline_match']:
+            p.exit(1)
     except INPUT_ERRORS:
         p.exit(2, 'Analysis failed: invalid, unavailable or unsupported input/output.\n')
 
