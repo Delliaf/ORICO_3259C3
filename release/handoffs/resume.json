@@ -9,57 +9,47 @@
     8,
     17
   ],
-  "verified_checkpoint": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
-  "observed_head": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
+  "verified_checkpoint": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+  "observed_head": "a1898ddd3ebb4405f5fae87a471697b47c296754",
   "owned_paths": [
     "patches/",
     "release/"
   ],
   "dependencies": [
     {
-      "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
+      "commit": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
+      "path": "release/handoffs/2026-12-03-W08.35-packed-code-union.json",
+      "blob": "43d8e5d31195fc802a147aacf8811b1d04571c7a"
+    },
+    {
+      "commit": "8efdf5feae57eec82fd4cbaedd70163259e40cd7",
+      "path": "patches/qualification_guard.py",
+      "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
+    },
+    {
+      "commit": "8efdf5feae57eec82fd4cbaedd70163259e40cd7",
       "path": "patches/native/owner_pack.py",
       "blob": "027528719dc8731ec72596a10ad380c326548c21"
     },
     {
-      "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
-      "path": "patches/experiments/exp05_diag_recovery.py",
-      "blob": "401bfb7eb6d1caa1ff10e05000780c47ad06cfe5"
+      "commit": "7a01ed1e5776fd7ef8d0fce6436997e28eb0b615",
+      "path": "research/recovery/classic/resume.json",
+      "blob": "fed779db1d02d1391005cf3ff2bbff1da4f1152b"
     },
     {
-      "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
-      "path": "tools/ghidra-jms56x/code_data_audit.py",
-      "blob": "c41c1d4342e5fafadf3b654d4e269aedc53a8977"
+      "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
+      "path": "research/boot/phase22/resume.json",
+      "blob": "16cc6319c264d9cbd37df734c8d2eb94eb460b70"
     },
     {
-      "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
-      "path": "tools/ghidra-jms56x/code_data_crossview.py",
-      "blob": "e92e348d9060291965d74cecb6f276ae196999e5"
+      "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+      "path": "emulator/resume.json",
+      "blob": "1ea1b1c0d0ba298f5a67feff561a12e923ad1688"
     },
     {
-      "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
-      "path": "tools/ghidra-jms56x/pointer-witness-audit-results.json",
-      "blob": "feb8daadc98ca997fb351910bb2a53d8cd1c0c1c"
-    },
-    {
-      "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
-      "path": "tools/ghidra-jms56x/w1-nested-code-reads-results.json",
-      "blob": "4bd093b68d8ab2464ed9db06c5bd37f9e67bbc5a"
-    },
-    {
-      "commit": "4e4b402b4a75345e91041c54a4833a519086caab",
-      "path": "research/boot/phase22/REPORT_23J3Y_TARGET.md",
-      "blob": "af5c76914566179526adb841d13d47f1e1b42292"
-    },
-    {
-      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
-      "path": "docs/audit/reviews/AUD-TASK-17-001-03.json",
-      "blob": "386597a71f3e66b7d45fc45d8312b480b6e31ea1"
-    },
-    {
-      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
-      "path": "docs/audit/reviews/AUD-TASK-17-002-02-rev2.json",
-      "blob": "6a9f991e3357cc4c8e136b946d06357e2ed9a4da"
+      "commit": "6e7fb2c796eb13d427042e6a982abc4562034378",
+      "path": "tools/ghidra-jms56x/resume.json",
+      "blob": "65b496ce2efb058fb1200bce43e09bb6d3ad6b9e"
     }
   ],
   "local_inputs": [
@@ -67,24 +57,19 @@
       "label": "binaries_only.zip",
       "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
       "availability": "verified_local",
-      "scope": "Owner-local only, two matching raw copies/header verified."
-    },
-    {
-      "label": "ORICO_W01_Complete_Research_Phase16_UNIFIED.zip",
-      "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
-      "availability": "verified_local",
-      "scope": "Owner-local only, exact archived W1 codec/decoder/listings."
+      "scope": "Owner-local only, actual parser test of dual SPI copies/header and raw snapshot; never transferred."
     }
   ],
   "goal": "Deterministic owner-local Original, guarded Classic, incremental Hybrid, eventual independent Native; source-only target compile separated from original packing. Data integrity first.",
   "understanding": "Original 105.1.0.7 project0565, physical JMS561U owner-reported; exact 524288-byte SPI, both banks/windows, 10 outer and 2 inner checksums, config preserved. A verified packed hash is not hardware qualification. No speculative CODE padding, physical mapping, or ownership semantics.",
-  "current_state": "W08.35 actual owner-local independent report-only packed comparison: all ten exact registered identities, both windows/banks (40 comparisons), two identical runs. W1 conditional finite 2231/1358; W2 combined2455; zero finite intersections, E1/E2 separate synthetic witness intersection both banks. W1 latest nested observed four target addresses not included; all-path unknown. W01 J3y small stack-auto link now succeeds under changed flags; synthetic stack demand remains placement constraint. No actual full original-dependent qualification or modified export.",
+  "current_state": "W08.36 two linked code stages and final affected-test refinement per LEAD pacing amendment. Immutable bounded ZIP/raw snapshot and same verified bytes passed to qualifier, correct G2 formal hold. Exact W08.35 packed CODE evidence attached to 10 registered catalog/report identities, no fresh inference; E1/E2 synthetic hits separate. 16 source-only groups PASS/5 SKIP; final changed policy test PASS; real original parser tested separately. No full original-dependent qualifier.",
   "active_tasks": [
     "Legacy issue #8 / PR10 W08 builder and image qualification; current lease continues, no formal TASK ID supplied."
   ],
   "completed": [
     "W08.31/32 ten registered offline profiles and hardened dependency/owner-local CLI; W08.33 exact source-only toolchain restore, Carry C52 probe, audit hold; W08.34 portable source-only cache verified and W1 synthetic all-order probe.",
-    "W08.35 exact packed finite CODE screen, 10 profiles and 40 bank views per run, 2 byte-identical reports; six positive/refusal controls."
+    "W08.35 exact packed finite CODE screen, 10 profiles and 40 bank views per run, 2 byte-identical reports; six positive/refusal controls.",
+    "W08.36 immutable snapshot parser and exact CODE evidence binding; source-only tests and actual original parser; final attestation bool correction; three implementation commits."
   ],
   "unfinished": [
     "Full original-dependent qualification owner-local; portable dependency archive remains on persistent server; prior local DNS prevented transfer.",
@@ -96,8 +81,9 @@
     "Historic full-suite PASS cannot lift audit/export hold; separate source-only successful compilation is not full target placement."
   ],
   "limitations": [
-    "No hardware, merge, release approval, modified image export, full qualifier, CI dispatch, ATL, private archive transfer. G3–G6 open.",
-    "Owner-local Python comparison; archived codec, prior CRC algebra and projected W2 static range metadata; not independent original CPU execution."
+    "No hardware, merge, release approval, modified image export, full qualifier, CI dispatch, ATL or private transfer. G3-G6 open.",
+    "Current registered input ZIP exact payload inventory (no unrelated files); full checkout including W08.35 evidence required. Legacy standalone tools unchanged.",
+    "Actual owner-local parser only, no fresh full pack at new pin; source-only tests use synthetic inputs/mocked qualifier and pinned historical evidence."
   ],
   "open_questions": [
     "W1 nested exact targets owner-local reconciliation; new actual ownership/producer/IRQ evidence.",
@@ -110,37 +96,62 @@
   ],
   "tests": [
     {
-      "id": "W08.35-packed-code-union",
+      "id": "W08.36-source-only",
       "source": [
         {
+          "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+          "path": "patches/baseline_input.py",
+          "blob": "5ad3c563a495e8dc4632753420bbcfef5d62fc9d"
+        },
+        {
+          "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+          "path": "patches/profile_evidence.py",
+          "blob": "8ad5533cde1c3b8ca894e0b04e0cdcce5e7cf745"
+        },
+        {
+          "commit": "74529f7f993d61fedb94a2e5dfb1cfbeaa65b6aa",
+          "path": "patches/registered_build.py",
+          "blob": "2e26e0b76d95e49ce4fae7d5fd9088cd5d0874eb"
+        },
+        {
+          "commit": "74529f7f993d61fedb94a2e5dfb1cfbeaa65b6aa",
+          "path": "patches/test_registered_build.py",
+          "blob": "fd6f29d8f622b64193bd447b5fb5892b1715027e"
+        },
+        {
           "commit": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
-          "path": "patches/native/packed_code_union.py",
-          "blob": "eb8dccdfdba09c6516dbe648a590a991cbaf2882"
-        },
+          "path": "release/handoffs/2026-12-03-W08.35-packed-code-union.json",
+          "blob": "43d8e5d31195fc802a147aacf8811b1d04571c7a"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy w08 sh -c 'GITHUB_ACTIONS=true GITHUB_RUN_ID=fixture ORICO_BASELINE=must-not-read python3 -B patches/nas_build.py selftest'",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "16 source-only groups pass, five private-input groups skipped",
+      "actual": "16 PASS, five intentional SKIP,21 total 4.867s; stage A 15 PASS/5 SKIP. Catalog verified ten profiles/seven modules, 9 report-only, E1/E2 synthetic count2 each, four blockers.",
+      "result_sha256": null,
+      "limitations": [
+        "Local simulated CI markers on persistent lab, not hosted workflow",
+        "Synthetic baseline fixture and mocked child qualifier; actual pinned historical CODE report consumed, not rerun",
+        "Final boolean field refinement tested separately"
+      ],
+      "oracle": "Exact pinned report identities and scope, fixture snapshot and CLI assertions",
+      "engine": "Python unittest and actual CLI subprocesses",
+      "negative_controls": [
+        "ZIP payload/path/type/size/identity errors, file replacement, evidence missing/tamper/profile mismatch, legacy modified export refusal"
+      ]
+    },
+    {
+      "id": "W08.36-actual-input-parser",
+      "source": [
         {
-          "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
-          "path": "patches/native/owner_pack.py",
-          "blob": "027528719dc8731ec72596a10ad380c326548c21"
-        },
-        {
-          "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
-          "path": "patches/experiments/exp05_diag_recovery.py",
-          "blob": "401bfb7eb6d1caa1ff10e05000780c47ad06cfe5"
-        },
-        {
-          "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
-          "path": "tools/ghidra-jms56x/code_data_audit.py",
-          "blob": "c41c1d4342e5fafadf3b654d4e269aedc53a8977"
-        },
-        {
-          "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
-          "path": "tools/ghidra-jms56x/code_data_crossview.py",
-          "blob": "e92e348d9060291965d74cecb6f276ae196999e5"
-        },
-        {
-          "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
-          "path": "tools/ghidra-jms56x/pointer-witness-audit-results.json",
-          "blob": "feb8daadc98ca997fb351910bb2a53d8cd1c0c1c"
+          "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+          "path": "patches/baseline_input.py",
+          "blob": "5ad3c563a495e8dc4632753420bbcfef5d62fc9d"
         }
       ],
       "inputs": [
@@ -148,33 +159,59 @@
           "label": "binaries_only.zip",
           "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
           "availability": "verified_local",
-          "scope": "Owner-local only, two matching raw copies/header verified."
-        },
-        {
-          "label": "ORICO_W01_Complete_Research_Phase16_UNIFIED.zip",
-          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
-          "availability": "verified_local",
-          "scope": "Owner-local only, exact archived W1 codec/decoder/listings."
+          "scope": "Owner-local only, actual parser test of dual SPI copies/header and raw snapshot; never transferred."
         }
       ],
-      "command": "python3 -B patches/native/packed_code_union.py PRIVATE_BACKUP.zip PRIVATE_PHASE16.zip",
+      "command": "Owner-local Python import baseline_input; load exact backup ZIP and decode identical raw; reject truncated raw, modified raw and truncated archive",
       "tool_versions": {
-        "python": "3.13.5"
+        "python": "local Python 3"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "All ten registered exact image hashes, 40 bank/window screens, exact finite unions 2231/1358/2455; detect synthetic E1/E2 intersections and positive-hit controls",
-      "actual": "Two full final owner-local runs byte-identical. All ten SHA/diff identities matched, all finite overlap counts zero. E1/E2 separate synthetic one-byte intersection in each W2 bank. W1 41 payload +4 checksum changes for W1-only/Joint; four actual-view finite positive-hit controls, synthetic payload/checksum control and unregistered diff rejection pass.",
-      "result_sha256": "19c0c8ec924a0c7ff2006be17322c8ec5b9e3fea3e69380afa7bccc1f5d874d3",
+      "expected": "Exact raw SHA256 and size, two independent files/header agree; three negatives rejected",
+      "actual": "ZIP232659 bytes and raw524288 exact registered hashes; both copies and header match, raw snapshot accepted, three negatives rejected. Git blob of tested module matched.",
+      "result_sha256": null,
       "limitations": [
-        "Uses exact archived decoder/codec and prior CRC algebra, no independent ISA or original execution proof",
-        "Uses pinned projected W2 static ranges; W1 latest nested four observed target addresses not included",
-        "All-path unknown, no target/physical placement or release; no binary exported"
+        "Parser only, not a fresh full registered pack or target suite",
+        "No raw output or private transfer"
       ],
-      "oracle": "Exact registered packed SHA/diff and checksums, finite set intersection and explicit changed/reserved accounting",
-      "engine": "Local Python independent report-only packing/checker on owner archives",
+      "oracle": "Exact raw/archive SHA256 and independently read ZIP member equality",
+      "engine": "Local Python stdlib ZIP and hash",
       "negative_controls": [
-        "Four altered actual extracted views inside finite domains, synthetic payload/checksum hit, unregistered changed-byte rejection"
+        "Truncated raw, changed raw, truncated archive"
+      ]
+    },
+    {
+      "id": "W08.36-final-attestation-policy",
+      "source": [
+        {
+          "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+          "path": "patches/registered_build.py",
+          "blob": "c50e34f559b05d8755108aa5703f8b44d6fafabd"
+        },
+        {
+          "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+          "path": "patches/test_registered_build.py",
+          "blob": "a1cccd33f20f37bd2f679a3d7c21a3a63990ab77"
+        }
+      ],
+      "inputs": [],
+      "command": "cd patches; python3 -B -m unittest -v test_registered_build.SourceOnly.test_historical_success_cannot_lift_audit",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Mock historical success remains blocked, compile attestation bool false",
+      "actual": "1/1 affected test PASS at final source pin; git diff --check PASS",
+      "result_sha256": null,
+      "limitations": [
+        "Mocked child, not actual qualifier; aggregate prior pin tested"
+      ],
+      "oracle": "Explicit bool/type and gate assertions",
+      "engine": "Python unittest",
+      "negative_controls": [
+        "Historical PASS cannot authorize export or assert fresh compile"
       ]
     }
   ],
@@ -185,12 +222,12 @@
     "BLK-AUD-TASK-17-002-02-03",
     "Full original-dependent qualification not run; current local transfer route previously unavailable; Native missing code/ROM/ABI."
   ],
-  "next_action": "Consume genuinely new producer/owner and CODE/IRQ evidence; reconcile nested W1 observed target set owner-locally when reproducible. Source-only persistent toolchain/cache available; keep private originals local unless specific authorized route. No unchanged compilation repeats. Continue packed report-only qualification and source-only work, no modified export.",
+  "next_action": "Consume genuinely new connected publication/ownership and IRQ/CODE evidence, continue bounded qualification. Authorized owner-local portable cache for full original-dependent suite remains outstanding; no private transfer to source-only VM. Keep exact registered evidence and formal audit hold. Reconcile assigned detached W08 checkout without reset; published tested deltas retained.",
   "details": [
     {
-      "commit": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
-      "path": "release/handoffs/2026-12-03-W08.35-packed-code-union.md",
-      "blob": "420e6ce7168ea2bae99a32c62d4cc3ef5184af25"
+      "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+      "path": "release/handoffs/2026-12-03-W08.36-input-and-evidence.md",
+      "blob": "f96dac8f70117b2846b66a4cbbfbb4c5426ff9bb"
     },
     {
       "commit": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
@@ -198,9 +235,9 @@
       "blob": "43d8e5d31195fc802a147aacf8811b1d04571c7a"
     },
     {
-      "commit": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
+      "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
       "path": "patches/REGISTERED_BUILDER.md",
-      "blob": "9d76b1fa237b774145cc47c6e24cdb169e7b4b94"
+      "blob": "7b37330bc061f9769015a5608aa587236901243a"
     }
   ]
 }

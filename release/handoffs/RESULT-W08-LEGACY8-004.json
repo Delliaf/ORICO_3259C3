@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-W08-LEGACY8-004",
+  "revision": 1,
+  "task_id": "LEGACY-8",
+  "role": "W08",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W08-offline-builder",
+  "checkpoint": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+  "source": [
+    {
+      "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+      "path": "patches/baseline_input.py",
+      "blob": "5ad3c563a495e8dc4632753420bbcfef5d62fc9d"
+    },
+    {
+      "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+      "path": "patches/profile_evidence.py",
+      "blob": "8ad5533cde1c3b8ca894e0b04e0cdcce5e7cf745"
+    },
+    {
+      "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+      "path": "patches/registered_build.py",
+      "blob": "c50e34f559b05d8755108aa5703f8b44d6fafabd"
+    },
+    {
+      "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+      "path": "patches/test_registered_build.py",
+      "blob": "a1cccd33f20f37bd2f679a3d7c21a3a63990ab77"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
+      "path": "release/handoffs/2026-12-03-W08.35-packed-code-union.json",
+      "blob": "43d8e5d31195fc802a147aacf8811b1d04571c7a"
+    },
+    {
+      "commit": "8efdf5feae57eec82fd4cbaedd70163259e40cd7",
+      "path": "patches/qualification_guard.py",
+      "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
+    },
+    {
+      "commit": "8efdf5feae57eec82fd4cbaedd70163259e40cd7",
+      "path": "patches/native/owner_pack.py",
+      "blob": "027528719dc8731ec72596a10ad380c326548c21"
+    },
+    {
+      "commit": "7a01ed1e5776fd7ef8d0fce6436997e28eb0b615",
+      "path": "research/recovery/classic/resume.json",
+      "blob": "fed779db1d02d1391005cf3ff2bbff1da4f1152b"
+    },
+    {
+      "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
+      "path": "research/boot/phase22/resume.json",
+      "blob": "16cc6319c264d9cbd37df734c8d2eb94eb460b70"
+    },
+    {
+      "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+      "path": "emulator/resume.json",
+      "blob": "1ea1b1c0d0ba298f5a67feff561a12e923ad1688"
+    },
+    {
+      "commit": "6e7fb2c796eb13d427042e6a982abc4562034378",
+      "path": "tools/ghidra-jms56x/resume.json",
+      "blob": "65b496ce2efb058fb1200bce43e09bb6d3ad6b9e"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "binaries_only.zip",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Owner-local only, actual parser test of dual SPI copies/header and raw snapshot; never transferred."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "W08.36-source-only",
+      "source": [
+        {
+          "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+          "path": "patches/baseline_input.py",
+          "blob": "5ad3c563a495e8dc4632753420bbcfef5d62fc9d"
+        },
+        {
+          "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+          "path": "patches/profile_evidence.py",
+          "blob": "8ad5533cde1c3b8ca894e0b04e0cdcce5e7cf745"
+        },
+        {
+          "commit": "74529f7f993d61fedb94a2e5dfb1cfbeaa65b6aa",
+          "path": "patches/registered_build.py",
+          "blob": "2e26e0b76d95e49ce4fae7d5fd9088cd5d0874eb"
+        },
+        {
+          "commit": "74529f7f993d61fedb94a2e5dfb1cfbeaa65b6aa",
+          "path": "patches/test_registered_build.py",
+          "blob": "fd6f29d8f622b64193bd447b5fb5892b1715027e"
+        },
+        {
+          "commit": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
+          "path": "release/handoffs/2026-12-03-W08.35-packed-code-union.json",
+          "blob": "43d8e5d31195fc802a147aacf8811b1d04571c7a"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy w08 sh -c 'GITHUB_ACTIONS=true GITHUB_RUN_ID=fixture ORICO_BASELINE=must-not-read python3 -B patches/nas_build.py selftest'",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "16 source-only groups pass, five private-input groups skipped",
+      "actual": "16 PASS, five intentional SKIP,21 total 4.867s; stage A 15 PASS/5 SKIP. Catalog verified ten profiles/seven modules, 9 report-only, E1/E2 synthetic count2 each, four blockers.",
+      "result_sha256": null,
+      "limitations": [
+        "Local simulated CI markers on persistent lab, not hosted workflow",
+        "Synthetic baseline fixture and mocked child qualifier; actual pinned historical CODE report consumed, not rerun",
+        "Final boolean field refinement tested separately"
+      ],
+      "oracle": "Exact pinned report identities and scope, fixture snapshot and CLI assertions",
+      "engine": "Python unittest and actual CLI subprocesses",
+      "negative_controls": [
+        "ZIP payload/path/type/size/identity errors, file replacement, evidence missing/tamper/profile mismatch, legacy modified export refusal"
+      ]
+    },
+    {
+      "id": "W08.36-actual-input-parser",
+      "source": [
+        {
+          "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+          "path": "patches/baseline_input.py",
+          "blob": "5ad3c563a495e8dc4632753420bbcfef5d62fc9d"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "binaries_only.zip",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner-local only, actual parser test of dual SPI copies/header and raw snapshot; never transferred."
+        }
+      ],
+      "command": "Owner-local Python import baseline_input; load exact backup ZIP and decode identical raw; reject truncated raw, modified raw and truncated archive",
+      "tool_versions": {
+        "python": "local Python 3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact raw SHA256 and size, two independent files/header agree; three negatives rejected",
+      "actual": "ZIP232659 bytes and raw524288 exact registered hashes; both copies and header match, raw snapshot accepted, three negatives rejected. Git blob of tested module matched.",
+      "result_sha256": null,
+      "limitations": [
+        "Parser only, not a fresh full registered pack or target suite",
+        "No raw output or private transfer"
+      ],
+      "oracle": "Exact raw/archive SHA256 and independently read ZIP member equality",
+      "engine": "Local Python stdlib ZIP and hash",
+      "negative_controls": [
+        "Truncated raw, changed raw, truncated archive"
+      ]
+    },
+    {
+      "id": "W08.36-final-attestation-policy",
+      "source": [
+        {
+          "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+          "path": "patches/registered_build.py",
+          "blob": "c50e34f559b05d8755108aa5703f8b44d6fafabd"
+        },
+        {
+          "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+          "path": "patches/test_registered_build.py",
+          "blob": "a1cccd33f20f37bd2f679a3d7c21a3a63990ab77"
+        }
+      ],
+      "inputs": [],
+      "command": "cd patches; python3 -B -m unittest -v test_registered_build.SourceOnly.test_historical_success_cannot_lift_audit",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Mock historical success remains blocked, compile attestation bool false",
+      "actual": "1/1 affected test PASS at final source pin; git diff --check PASS",
+      "result_sha256": null,
+      "limitations": [
+        "Mocked child, not actual qualifier; aggregate prior pin tested"
+      ],
+      "oracle": "Explicit bool/type and gate assertions",
+      "engine": "Python unittest",
+      "negative_controls": [
+        "Historical PASS cannot authorize export or assert fresh compile"
+      ]
+    }
+  ],
+  "limitations": [
+    "Existing legacy #8 lease, no new task ID; no firmware bytes changed.",
+    "Full original-dependent qualification NOT RUN, actual owner-local parser only, Windows/WSL NOT RUN.",
+    "All four F03/F05 formal audit blockers open; all modified export held. No placement, hardware, release or source adoption claim."
+  ],
+  "negative_results": [
+    "Malformed ZIP and changed input refused; exact historical evidence mismatches refused.",
+    "Historical suite success cannot lift formal audit hold or imply fresh compile."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "INFRA"
+  ],
+  "handoff": {
+    "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+    "path": "release/handoffs/2026-12-03-W08.36-input-and-evidence.md",
+    "blob": "f96dac8f70117b2846b66a4cbbfbb4c5426ff9bb"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
