@@ -165,3 +165,7 @@ REPORT_24FG.md; jm_w2_foreground24.c + test/result (17408 prior comparisons, sou
 ## Phase24H
 
 REPORT_24H.md, jm_w2_status_wait24.c + test/result. 512 same-CPU sessions A58D -> B974 withheld -> B974 ready, stop551C; 1024 new follow-up comparisons,1536 returns,418560 steps incl preparation, two exact backup outputs, inverted78E0 interpretation rejected. Finite explicit poll observations; no physical acknowledgement or final delivery proof. SDCC4.5 individual compile PASS,3698 textual REL bytes, no joint link. No hardware/firmware/private transfer. Next 551C, 7FF5/CC0F and actual settlement/ownership boundary. No formal gate closure.
+
+## Phase24I
+
+REPORT_24I.md; jm_w2_queue_admission24.c + test/result. Actual original551C normal valid admission reuses exact ingress24; idle/deferred C7B7 gates, record and associated slot state, cursor wrap and nonidentity logical mapping.616 exact comparisons (576 admissions/40 gates),296056 steps, two exact backup runs, ring mask mutant rejected. Excluded guards/alternate branches stop bounded model. Actual SDCC4.5 small compile PASS,7313 textual REL bytes. No linked run/physical/ownership/async/USB/IRQ proof or firmware. Next connected status-to-idle and target composition. DIAG changes preserved.
