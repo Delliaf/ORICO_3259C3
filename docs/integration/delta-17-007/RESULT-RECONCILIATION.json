@@ -1,0 +1,1163 @@
+{
+  "format": "INT-delta-result-reconciliation-v1",
+  "task": "TASK-17-007@1",
+  "scope": "Result-envelope metadata reconciliation, not independent test qualification. Outcome counts are reported test records, not independent cases, and not a test of original firmware.",
+  "indexes": [
+    {
+      "commit": "3948690bb536d2651d23a690785475ef26173bce",
+      "path": "docs/integration/delta-17-007/RESULT-INDEX-W01.json",
+      "blob": "ccd7f5c08b0b5260edae4a9632f8c0fa15386eb5",
+      "count": 7
+    },
+    {
+      "commit": "3948690bb536d2651d23a690785475ef26173bce",
+      "path": "docs/integration/delta-17-007/RESULT-INDEX-DIAG-A.json",
+      "blob": "9714c8957dcada7052345e0c7c068d09ba5f9d25",
+      "count": 6
+    },
+    {
+      "commit": "3948690bb536d2651d23a690785475ef26173bce",
+      "path": "docs/integration/delta-17-007/RESULT-INDEX-DIAG-B.json",
+      "blob": "25963c80a741bffc92b6e2ecd11799e4e94bd7a7",
+      "count": 5
+    },
+    {
+      "commit": "3948690bb536d2651d23a690785475ef26173bce",
+      "path": "docs/integration/delta-17-007/RESULT-INDEX-EMU-A.json",
+      "blob": "3700ed7c266cb6e4c8f5c016779b767474852375",
+      "count": 6
+    },
+    {
+      "commit": "3948690bb536d2651d23a690785475ef26173bce",
+      "path": "docs/integration/delta-17-007/RESULT-INDEX-EMU-B.json",
+      "blob": "52840a59e29b427a4e984aab51912ad8c3d9ab4d",
+      "count": 5
+    },
+    {
+      "commit": "3948690bb536d2651d23a690785475ef26173bce",
+      "path": "docs/integration/delta-17-007/RESULT-INDEX-CLASSIC-A.json",
+      "blob": "e649f833014bbc063c71f6cee549e0d90244c7c8",
+      "count": 6
+    },
+    {
+      "commit": "3948690bb536d2651d23a690785475ef26173bce",
+      "path": "docs/integration/delta-17-007/RESULT-INDEX-CLASSIC-B.json",
+      "blob": "f577f78c2aded37eaae368279ddc375ffee18903",
+      "count": 5
+    },
+    {
+      "commit": "3948690bb536d2651d23a690785475ef26173bce",
+      "path": "docs/integration/delta-17-007/RESULT-INDEX-GHIDRA.json",
+      "blob": "0900e4e06a10e749d1de06441301456f8d7049d4",
+      "count": 6
+    },
+    {
+      "commit": "3948690bb536d2651d23a690785475ef26173bce",
+      "path": "docs/integration/delta-17-007/RESULT-INDEX-W08.json",
+      "blob": "2218e6d5da8340ea503dbf84958f4b0425a89a54",
+      "count": 5
+    }
+  ],
+  "metrics": {
+    "result_envelopes": 51,
+    "unique_ids": 51,
+    "tests": 115,
+    "outcomes": {
+      "pass": 106,
+      "fail": 1,
+      "not_run": 8
+    },
+    "repeated_test_ids": 0,
+    "reported_dependency_and_test_pin_occurrences": 1196,
+    "unique_commit_path_pairs": 487,
+    "conflicting_reported_pin_pairs": 1
+  },
+  "results": [
+    {
+      "ref": "RESULT-W01-LEGACY1-23J3X-TARGET@1",
+      "role": "W01",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/phase22/RESULT-W01-LEGACY1-23J3X-TARGET.json",
+        "blob": "ccd804ec919e33f04a7ef365dbb37b6e4658588e"
+      },
+      "checkpoint": "f784d700d81d87c28939d70efd03a8b1ba287245",
+      "tests": [
+        {
+          "id": "W01-23J3X-compile",
+          "outcome": "pass"
+        },
+        {
+          "id": "W01-23J3X-small-link",
+          "outcome": "fail"
+        },
+        {
+          "id": "W01-23J3X-host-target",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-W01-LEGACY1-23J3Y-TARGET@1",
+      "role": "W01",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/phase22/RESULT-W01-LEGACY1-23J3Y-TARGET.json",
+        "blob": "d47c6847c12a50a78cc3b5680abe6a1439933983"
+      },
+      "checkpoint": "4e4b402b4a75345e91041c54a4833a519086caab",
+      "tests": [
+        {
+          "id": "W01-23J3Y-stack",
+          "outcome": "pass"
+        },
+        {
+          "id": "W01-23J3Y-exact-trace",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-W01-LEGACY1-23J3Z@1",
+      "role": "W01",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/phase22/RESULT-W01-LEGACY1-23J3Z.json",
+        "blob": "7ead35fecc86236b0aea4484f80863f2395b6b7f"
+      },
+      "checkpoint": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+      "tests": [
+        {
+          "id": "W01-23J3Z-mode",
+          "outcome": "pass"
+        },
+        {
+          "id": "W01-23J3Z-admit",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-W01-LEGACY1-24A@1",
+      "role": "W01",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/phase22/RESULT-W01-LEGACY1-24A.json",
+        "blob": "38d1d6db927901e3ed8b0087f0af5bbba53a4e38"
+      },
+      "checkpoint": "6d592eafe388f3672087ea07ebfb51b9a8cbfade",
+      "tests": [
+        {
+          "id": "W01-24A-discovery",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-W01-LEGACY1-24BC@1",
+      "role": "W01",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/phase22/RESULT-W01-LEGACY1-24BC.json",
+        "blob": "9f25efb593d786b48103f91dbb34b5cdb40cc1cc"
+      },
+      "checkpoint": "ce3ca870d40da30dcbdf8ddd33fe7ecc6541a749",
+      "tests": [
+        {
+          "id": "W01-24B-discovery-publication",
+          "outcome": "pass"
+        },
+        {
+          "id": "W01-24C-startup-b1-rc16",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-W01-LEGACY1-24DE@1",
+      "role": "W01",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/phase22/RESULT-W01-LEGACY1-24DE.json",
+        "blob": "d5f27656d4c97c643cb4a4246abeaa1b1a35a969"
+      },
+      "checkpoint": "496e63d7213d733f1b3821f4950a9e00576879f2",
+      "tests": [
+        {
+          "id": "W01-24D-inquiry",
+          "outcome": "pass"
+        },
+        {
+          "id": "W01-24D-ingress",
+          "outcome": "pass"
+        },
+        {
+          "id": "W01-24E-route",
+          "outcome": "pass"
+        },
+        {
+          "id": "W01-24E-SDCC",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-W01-LEGACY1-24FGH@1",
+      "role": "W01",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/phase22/RESULT-W01-LEGACY1-24FGH.json",
+        "blob": "ae97d3b549069b9981b13892f11e80b5c2530d95"
+      },
+      "checkpoint": "fdf238fb9dfb157f03be32967618db1969298927",
+      "tests": [
+        {
+          "id": "W01-24F-foreground",
+          "outcome": "pass"
+        },
+        {
+          "id": "W01-24G-status",
+          "outcome": "pass"
+        },
+        {
+          "id": "W01-24H-followup",
+          "outcome": "pass"
+        },
+        {
+          "id": "W01-24FGH-compile",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-DIAG-LEGACY1-7L@1",
+      "role": "DIAG",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/diag/RESULT-DIAG-LEGACY1-7L.json",
+        "blob": "38c6badf63aa36ecb2740d148a7defb680cf45e9"
+      },
+      "checkpoint": "630dbdd0cd77f2c0505bc0e7f7bbf8203a580cc6",
+      "tests": [
+        {
+          "id": "DIAG7L-persistent-workbench",
+          "outcome": "pass"
+        },
+        {
+          "id": "DIAG7L-decoder-cli",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-DIAG-LEGACY1-7M@1",
+      "role": "DIAG",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/diag/RESULT-DIAG-LEGACY1-7M.json",
+        "blob": "eef88bf875f9508ca3b8d7a12787d608b668907d"
+      },
+      "checkpoint": "cb9743333cff167589ff88b1ebb7bde99a5a9a22",
+      "tests": [
+        {
+          "id": "DIAG7M-incidents",
+          "outcome": "pass"
+        },
+        {
+          "id": "DIAG7M-Windows-collector",
+          "outcome": "not_run"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-DIAG-LEGACY1-7O@1",
+      "role": "DIAG",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/diag/RESULT-DIAG-LEGACY1-7O.json",
+        "blob": "b5fde303af96969954f3e56b82f072dafb1f068c"
+      },
+      "checkpoint": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+      "tests": [
+        {
+          "id": "DIAG7N-offline-matrix",
+          "outcome": "pass"
+        },
+        {
+          "id": "DIAG7O-host-batch",
+          "outcome": "pass"
+        },
+        {
+          "id": "DIAG7O-Windows",
+          "outcome": "not_run"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-DIAG-LEGACY1-7P@1",
+      "role": "DIAG",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/diag/RESULT-DIAG-LEGACY1-7P.json",
+        "blob": "7e1df7b228fb1059984b0e82ed0f570c21fbb0dc"
+      },
+      "checkpoint": "440b33db9a04ffce4e44a69ba6f01325cc44f89a",
+      "tests": [
+        {
+          "id": "DIAG7P-owner050",
+          "outcome": "pass"
+        },
+        {
+          "id": "DIAG7P-mode-original",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-DIAG-LEGACY1-7Q@1",
+      "role": "DIAG",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/diag/RESULT-DIAG-LEGACY1-7Q.json",
+        "blob": "b327a395c61ee1522c1a4f498dd862a32a01e13d"
+      },
+      "checkpoint": "8404e81809880ec12c42331a652552c5c93e5709",
+      "tests": [
+        {
+          "id": "DIAG7Q-cache-slice",
+          "outcome": "pass"
+        },
+        {
+          "id": "DIAG7Q-initializer",
+          "outcome": "pass"
+        },
+        {
+          "id": "DIAG7Q-actual-policy",
+          "outcome": "pass"
+        },
+        {
+          "id": "DIAG7Q-lab-workbench",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-DIAG-LEGACY1-7T@1",
+      "role": "DIAG",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/diag/RESULT-DIAG-LEGACY1-7T.json",
+        "blob": "68d5b69f8c4682fa445f1a282504704aef02cfae"
+      },
+      "checkpoint": "ec56e83b39f45a380a2bde72cf8c773e160951a3",
+      "tests": [
+        {
+          "id": "DIAG7RST-regression",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-DIAG-LEGACY1-7W@1",
+      "role": "DIAG",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/diag/RESULT-DIAG-LEGACY1-7W.json",
+        "blob": "897999fac4b78236d56e96e0fcbc1a0a3eabdf08"
+      },
+      "checkpoint": "d91cc8ee0f2f424881122b654b1ea9cc558fecf1",
+      "tests": [
+        {
+          "id": "DIAG7U-power-stage",
+          "outcome": "pass"
+        },
+        {
+          "id": "DIAG7V-policy",
+          "outcome": "pass"
+        },
+        {
+          "id": "DIAG7W-events",
+          "outcome": "pass"
+        },
+        {
+          "id": "DIAG7V-host-shape",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-DIAG-LEGACY1-7Z@1",
+      "role": "DIAG",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/diag/RESULT-DIAG-LEGACY1-7Z.json",
+        "blob": "e89800819a4e119d5c318c40f478c0b50a23e600"
+      },
+      "checkpoint": "82696e704926a791026ee0d45847ccfe46f94820",
+      "tests": [
+        {
+          "id": "DIAG7Z-media-regression",
+          "outcome": "pass"
+        },
+        {
+          "id": "DIAG7Y-original-static",
+          "outcome": "pass"
+        },
+        {
+          "id": "DIAG7XZ-actual-selected",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-DIAG-LEGACY1-8B@1",
+      "role": "DIAG",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/diag/RESULT-DIAG-LEGACY1-8B.json",
+        "blob": "08b355502731674999d9c3bdf844d0d1a80a4770"
+      },
+      "checkpoint": "a3ffdc4113f350752b010fb3f0f961f1e32f599e",
+      "tests": [
+        {
+          "id": "DIAG8A-producer",
+          "outcome": "pass"
+        },
+        {
+          "id": "DIAG8B-media-regression",
+          "outcome": "pass"
+        },
+        {
+          "id": "DIAG8B-actual-compare",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-DIAG-LEGACY1-8D@1",
+      "role": "DIAG",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/diag/RESULT-DIAG-LEGACY1-8D.json",
+        "blob": "04d4ef0fcbc6c795fbe3f3fb328f6c142c8888f2"
+      },
+      "checkpoint": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+      "tests": [
+        {
+          "id": "DIAG8C-stock-rc16",
+          "outcome": "pass"
+        },
+        {
+          "id": "DIAG8C-actual-rc16",
+          "outcome": "pass"
+        },
+        {
+          "id": "DIAG8D-regression",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-DIAG-LEGACY1-8F@1",
+      "role": "DIAG",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/diag/RESULT-DIAG-LEGACY1-8F.json",
+        "blob": "60c3b88eebf2199234a560194203f6aadad4ec84"
+      },
+      "checkpoint": "78163cad1ae3c71ac2aab8d0419678dbf2d15014",
+      "tests": [
+        {
+          "id": "DIAG8E-smart-history",
+          "outcome": "pass"
+        },
+        {
+          "id": "DIAG8F-smart-events",
+          "outcome": "pass"
+        },
+        {
+          "id": "DIAG8F-actual-timing",
+          "outcome": "pass"
+        },
+        {
+          "id": "DIAG8F-collector-copy",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-EMU-LEGACY15-UART-NATIVE-COMPOSITION@1",
+      "role": "EMU",
+      "pin": {
+        "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+        "path": "emulator/RESULT-EMU-LEGACY15-UART-NATIVE-COMPOSITION.json",
+        "blob": "0dfa47065c4a134d9ffafc4b5d397bc9539997b0"
+      },
+      "checkpoint": "6de0e062d920c8e9016cbf32a9fd86519962a4c7",
+      "tests": [
+        {
+          "id": "EMU-UART-native-composition",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-EMU-LEGACY15-W2-RETRY@1",
+      "role": "EMU",
+      "pin": {
+        "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+        "path": "emulator/RESULT-EMU-LEGACY15-W2-RETRY.json",
+        "blob": "a383b08d25f418b7a3e7a7281d6aeefad80e1699"
+      },
+      "checkpoint": "c006a31fb72eef2a8ab6b50989aeea5d4b5ad6cd",
+      "tests": [
+        {
+          "id": "EMU-W2-retry-reference",
+          "outcome": "pass"
+        },
+        {
+          "id": "INFRA-TASK-17-005-EMU-native",
+          "outcome": "pass"
+        },
+        {
+          "id": "EMU-original-mode6-pending",
+          "outcome": "not_run"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-EMU-LEGACY15-DMA-COMPOSITE-REPLAY@1",
+      "role": "EMU",
+      "pin": {
+        "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+        "path": "emulator/RESULT-EMU-LEGACY15-DMA-COMPOSITE-REPLAY.json",
+        "blob": "1f2dea27bfd929a78b75b1ed4450ee1ebad916a9"
+      },
+      "checkpoint": "f61c269088fcc535ab8af09e9b9237b40a8c4fdc",
+      "tests": [
+        {
+          "id": "EMU-DMA-composite-replay",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-EMU-LEGACY15-NATIVE-DEVICE-MACHINE@1",
+      "role": "EMU",
+      "pin": {
+        "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+        "path": "emulator/RESULT-EMU-LEGACY15-NATIVE-DEVICE-MACHINE.json",
+        "blob": "2f0d506830a541021ce89d9d6e66ab89b2424796"
+      },
+      "checkpoint": "67a8fb89ed087a51b960f6249f93c99700267b17",
+      "tests": [
+        {
+          "id": "EMU-native-device-machine",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-EMU-LEGACY15-DUAL-NATIVE-MACHINE@1",
+      "role": "EMU",
+      "pin": {
+        "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+        "path": "emulator/RESULT-EMU-LEGACY15-DUAL-NATIVE-MACHINE.json",
+        "blob": "83585e8915722f809b8abeec27271de31308cff3"
+      },
+      "checkpoint": "bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
+      "tests": [
+        {
+          "id": "EMU-dual-native-machine",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-EMU-LEGACY15-SCSI-REFERENCE@1",
+      "role": "EMU",
+      "pin": {
+        "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+        "path": "emulator/RESULT-EMU-LEGACY15-SCSI-REFERENCE.json",
+        "blob": "b8f7b7fc326f21341f86fa9669d263b3ca2320d7"
+      },
+      "checkpoint": "14c930d4513d2442855a1689e7b3cb3b7e649737",
+      "tests": [
+        {
+          "id": "EMU-scsi-reference",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-EMU-LEGACY15-BOT-REFERENCE@1",
+      "role": "EMU",
+      "pin": {
+        "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+        "path": "emulator/RESULT-EMU-LEGACY15-BOT-REFERENCE.json",
+        "blob": "8b464f75a1ca9ca2daf6e173d1a3a83f88959668"
+      },
+      "checkpoint": "643e0a125685df993d443debf83a2f2358f94af0",
+      "tests": [
+        {
+          "id": "EMU-BOT-framing-recovery",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-EMU-LEGACY15-HOST-QUEUE@1",
+      "role": "EMU",
+      "pin": {
+        "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+        "path": "emulator/RESULT-EMU-LEGACY15-HOST-QUEUE.json",
+        "blob": "7f8b271e4c0fd6829999f6ce8159e0d40f9c4f57"
+      },
+      "checkpoint": "3c0820bb9a7176e969154acba02923333744edcf",
+      "tests": [
+        {
+          "id": "EMU-host-queue-fault-replay",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-EMU-LEGACY15-NATIVE-CALLER-STAGED@1",
+      "role": "EMU",
+      "pin": {
+        "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+        "path": "emulator/RESULT-EMU-LEGACY15-NATIVE-CALLER-STAGED.json",
+        "blob": "7cf8db011d6ca1d9a2a1502936c7d54a2fc64e87"
+      },
+      "checkpoint": "078b328c171d53c2499f26cc2f7fb326916b9e3d",
+      "tests": [
+        {
+          "id": "EMU-native-caller-staged",
+          "outcome": "pass"
+        },
+        {
+          "id": "EMU-original-caller-pending",
+          "outcome": "not_run"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-EMU-LEGACY15-NATIVE-ORIGINAL@1",
+      "role": "EMU",
+      "pin": {
+        "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+        "path": "emulator/RESULT-EMU-LEGACY15-NATIVE-ORIGINAL.json",
+        "blob": "70f92ec07f98eb05e746c57f7e41afa7318f9df6"
+      },
+      "checkpoint": "f1ff67b95177469848aab2f2cc683953c4cdb667",
+      "tests": [
+        {
+          "id": "EMU-original-B575-mode6-actual",
+          "outcome": "pass"
+        },
+        {
+          "id": "EMU-original-native-caller-smoke",
+          "outcome": "pass"
+        },
+        {
+          "id": "EMU-original-native-caller-full",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-EMU-LEGACY15-CONTINUOUS-W2@1",
+      "role": "EMU",
+      "pin": {
+        "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+        "path": "emulator/RESULT-EMU-LEGACY15-CONTINUOUS-W2.json",
+        "blob": "3da0b915375cf3afde1229ad9daa438cc1faef80"
+      },
+      "checkpoint": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+      "tests": [
+        {
+          "id": "EMU-original-continuous-first-callback",
+          "outcome": "pass"
+        },
+        {
+          "id": "EMU-original-continuous-foreground-64",
+          "outcome": "pass"
+        },
+        {
+          "id": "EMU-continuous-targeted-source-regression",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-CLASSIC-LEGACY5-003@1",
+      "role": "CLASSIC",
+      "pin": {
+        "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+        "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-003.json",
+        "blob": "9da9c8f7a4536593736ccaca7373b896a4ef5ec6"
+      },
+      "checkpoint": "97599167341939c4258453e9534853235894245a",
+      "tests": [
+        {
+          "id": "CLASSIC-POWER-ROUNDTRIP-LOCAL-01",
+          "outcome": "pass"
+        },
+        {
+          "id": "CLASSIC-POWER-NATIVE-DEVICE",
+          "outcome": "not_run"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-CLASSIC-LEGACY5-004@1",
+      "role": "CLASSIC",
+      "pin": {
+        "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+        "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-004.json",
+        "blob": "cda4fbbfae52008021101f9d91a35b3ad50c70ee"
+      },
+      "checkpoint": "2519ab146ce5d5df81d45d99699a970fafbad490",
+      "tests": [
+        {
+          "id": "CLASSIC-POWER-RELOAD-LOCAL-01",
+          "outcome": "pass"
+        },
+        {
+          "id": "CLASSIC-POWER-SHADOW-LOCAL-01",
+          "outcome": "pass"
+        },
+        {
+          "id": "CLASSIC-POWER-COMMAND-LOCAL-01",
+          "outcome": "pass"
+        },
+        {
+          "id": "CLASSIC-ALWAYS-ON-PHYSICAL-AND-NATIVE",
+          "outcome": "not_run"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-CLASSIC-LEGACY5-005@1",
+      "role": "CLASSIC",
+      "pin": {
+        "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+        "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-005.json",
+        "blob": "6792626b8b16870431969de52497860a45e386bf"
+      },
+      "checkpoint": "ce93e21f8889449c6480f25f43e999a340ebf684",
+      "tests": [
+        {
+          "id": "CLASSIC-POWER-RECONNECT-LOCAL-01",
+          "outcome": "pass"
+        },
+        {
+          "id": "CLASSIC-POWER-RELOAD-RECONNECT-LOCAL-01",
+          "outcome": "pass"
+        },
+        {
+          "id": "CLASSIC-ALWAYS-ON-BOOT-AND-PHYSICAL",
+          "outcome": "not_run"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-CLASSIC-LEGACY5-006@1",
+      "role": "CLASSIC",
+      "pin": {
+        "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+        "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-006.json",
+        "blob": "27506a411797ffd4b37584ba9472ffe827a0aa8a"
+      },
+      "checkpoint": "c498ef100b1e726d9d99acdbd94b663b8fe31ab8",
+      "tests": [
+        {
+          "id": "CLASSIC-ALWAYS-ON-OBSERVATION-REVIEW-01",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-CLASSIC-LEGACY5-007@1",
+      "role": "CLASSIC",
+      "pin": {
+        "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+        "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-007.json",
+        "blob": "94e2df77be21b2e3d40223e3f0ea3dccec42edf3"
+      },
+      "checkpoint": "012a34bf61fdaa02255a7b0526f777b886076cb2",
+      "tests": [
+        {
+          "id": "CLASSIC-ALWAYS-ON-SESSION-REVIEW-01",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-CLASSIC-LEGACY5-008@1",
+      "role": "CLASSIC",
+      "pin": {
+        "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+        "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-008.json",
+        "blob": "1d3c6d2a75737c814fe28a38706d6469889cc3f7"
+      },
+      "checkpoint": "476918036630f3a0f4e533a080cc181156ffa293",
+      "tests": [
+        {
+          "id": "CLASSIC-TEST-FILE-INTEGRITY-01",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-CLASSIC-LEGACY5-009@1",
+      "role": "CLASSIC",
+      "pin": {
+        "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+        "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-009.json",
+        "blob": "ebddaf36833e6ea28f36c4980468c8884e031d1a"
+      },
+      "checkpoint": "f723c600aca91ee83bb5283803a9903a31d88922",
+      "tests": [
+        {
+          "id": "CLASSIC-TWO-TEST-FILES-01",
+          "outcome": "pass"
+        },
+        {
+          "id": "CLASSIC-TWO-TEST-FILES-CLI-01",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-CLASSIC-LEGACY5-010@1",
+      "role": "CLASSIC",
+      "pin": {
+        "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+        "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-010.json",
+        "blob": "1345c2ce71637a9be538834da327928f30a06a4c"
+      },
+      "checkpoint": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+      "tests": [
+        {
+          "id": "CLASSIC-F05-PORTABLE-C-01",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-CLASSIC-LEGACY5-011@1",
+      "role": "CLASSIC",
+      "pin": {
+        "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+        "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-011.json",
+        "blob": "4532d722100dca6cbe0288a5f2fe155e5a2e420f"
+      },
+      "checkpoint": "f6c517a4745426b1c1d654f480badcafbebb883e",
+      "tests": [
+        {
+          "id": "CLASSIC-F05-RESET-PORTABLE-01",
+          "outcome": "pass"
+        },
+        {
+          "id": "CLASSIC-F05-GENERIC-COMPILER-01",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-CLASSIC-LEGACY5-012@1",
+      "role": "CLASSIC",
+      "pin": {
+        "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+        "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-012.json",
+        "blob": "47fa0920a45bf4c5b35ef1041e9d3ed598ebd0a7"
+      },
+      "checkpoint": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+      "tests": [
+        {
+          "id": "CLASSIC-F05-SETTLEMENT-HOST-01",
+          "outcome": "pass"
+        },
+        {
+          "id": "CLASSIC-F05-GENERIC-SIM-01",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-CLASSIC-LEGACY5-013@1",
+      "role": "CLASSIC",
+      "pin": {
+        "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+        "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-013.json",
+        "blob": "d6c14606eedcb52f6c95eefc11564fe0bacc3060"
+      },
+      "checkpoint": "42e746c46874092528cabad3e6d96e58105fa1d0",
+      "tests": [
+        {
+          "id": "CLASSIC-F05-RESOURCE-COMPARE-01",
+          "outcome": "pass"
+        },
+        {
+          "id": "CLASSIC-F05-OUTCOME-01",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-GHIDRA-legacy20-003@1",
+      "role": "GHIDRA",
+      "pin": {
+        "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+        "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-003.json",
+        "blob": "7f2df5dd2cfeb3a6913b98375eff2ac57f468d48"
+      },
+      "checkpoint": "63a1f827162d67497b8de359007d07aca9b50f11",
+      "tests": [
+        {
+          "id": "GHIDRA-SYNTHETIC-PROBE-LOG-20261203",
+          "outcome": "pass"
+        },
+        {
+          "id": "GHIDRA-SYNTHETIC-API-20261203",
+          "outcome": "not_run"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-GHIDRA-legacy20-004@1",
+      "role": "GHIDRA",
+      "pin": {
+        "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+        "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-004.json",
+        "blob": "1f202c7ff4d241180827da85d94a9da3e49c9e41"
+      },
+      "checkpoint": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+      "tests": [
+        {
+          "id": "GHIDRA-PERSISTENT-ANNOTATION-API-20261203",
+          "outcome": "pass"
+        },
+        {
+          "id": "GHIDRA-ANNOTATION-UPDATED-SOURCE-20261203",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-GHIDRA-legacy20-005@1",
+      "role": "GHIDRA",
+      "pin": {
+        "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+        "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-005.json",
+        "blob": "6fcf4d90ce956a8ba830f5b2138e2b3fae0fb560"
+      },
+      "checkpoint": "90ee0203366008fe4de0d2fb9aa178b98ada9d48",
+      "tests": [
+        {
+          "id": "GHIDRA-CLASSIFIED-REAL-SYNTHETIC",
+          "outcome": "pass"
+        },
+        {
+          "id": "GHIDRA-CLASSIFIED-INLINE-SEMANTIC-LOCAL",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-GHIDRA-legacy20-006@1",
+      "role": "GHIDRA",
+      "pin": {
+        "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+        "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-006.json",
+        "blob": "3f1b6a50f6af5202973dd3ab772a264732308df8"
+      },
+      "checkpoint": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+      "tests": [
+        {
+          "id": "GHIDRA-ORIGINAL-CLASSIFIED-20261203",
+          "outcome": "pass"
+        },
+        {
+          "id": "GHIDRA-PERSISTENT-ORIGINAL-PROJECTS-20261203",
+          "outcome": "pass"
+        },
+        {
+          "id": "GHIDRA-ORIGINAL-C-QUALITY-20261203",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-GHIDRA-legacy20-007@1",
+      "role": "GHIDRA",
+      "pin": {
+        "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+        "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-007.json",
+        "blob": "38bd83cb956a0732fdece50e673389df7473d072"
+      },
+      "checkpoint": "25382469728c6bcbfc0ea3866bb838b609d749d9",
+      "tests": [
+        {
+          "id": "GHIDRA-INTERNAL-CALL-CONTEXT",
+          "outcome": "pass"
+        },
+        {
+          "id": "GHIDRA-PERSISTENT-CARRY-ABI",
+          "outcome": "pass"
+        },
+        {
+          "id": "GHIDRA-CALLER-ABI-EVIDENCE",
+          "outcome": "pass"
+        },
+        {
+          "id": "GHIDRA-CONSTANT-CALLER-CROSS-ENGINE",
+          "outcome": "pass"
+        },
+        {
+          "id": "GHIDRA-CONSTANT-RETURN-CONTEXT",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-GHIDRA-legacy20-008@1",
+      "role": "GHIDRA",
+      "pin": {
+        "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+        "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-008.json",
+        "blob": "48a2abb12625924ec3b8c0b72c44e0d0a7409084"
+      },
+      "checkpoint": "ab5938440a9a500949cce4e72b6360540f85beb1",
+      "tests": [
+        {
+          "id": "GHIDRA-SAVED-EXPORT-INTEGRITY",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-W08-LEGACY8-001@1",
+      "role": "W08",
+      "pin": {
+        "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+        "path": "release/handoffs/RESULT-W08-LEGACY8-001.json",
+        "blob": "69f0f799a274d00f2caecf06bf883baafc2ac291"
+      },
+      "checkpoint": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+      "tests": [
+        {
+          "id": "W08.33-cache-restore",
+          "outcome": "pass"
+        },
+        {
+          "id": "W08.33-c52-carry",
+          "outcome": "pass"
+        },
+        {
+          "id": "W08.33-cli-audit-hold",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-W08-LEGACY8-002@1",
+      "role": "W08",
+      "pin": {
+        "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+        "path": "release/handoffs/RESULT-W08-LEGACY8-002.json",
+        "blob": "aee27f88eb4028f24a8fc0b5db8b3a5a8c9689eb"
+      },
+      "checkpoint": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
+      "tests": [
+        {
+          "id": "W08.34-w1-c52-composition",
+          "outcome": "pass"
+        },
+        {
+          "id": "W08.34-cache-transport",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-W08-LEGACY8-003@1",
+      "role": "W08",
+      "pin": {
+        "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+        "path": "release/handoffs/RESULT-W08-LEGACY8-003.json",
+        "blob": "13ae443b174d9c1ee347a69b5f6c5feef9f2b87d"
+      },
+      "checkpoint": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
+      "tests": [
+        {
+          "id": "W08.35-packed-code-union",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-W08-LEGACY8-004@1",
+      "role": "W08",
+      "pin": {
+        "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+        "path": "release/handoffs/RESULT-W08-LEGACY8-004.json",
+        "blob": "c022918d9778254e6d1e57abd618f721b5d6c072"
+      },
+      "checkpoint": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+      "tests": [
+        {
+          "id": "W08.36-source-only",
+          "outcome": "pass"
+        },
+        {
+          "id": "W08.36-actual-input-parser",
+          "outcome": "pass"
+        },
+        {
+          "id": "W08.36-final-attestation-policy",
+          "outcome": "pass"
+        }
+      ]
+    },
+    {
+      "ref": "RESULT-W08-LEGACY8-005@1",
+      "role": "W08",
+      "pin": {
+        "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+        "path": "release/handoffs/RESULT-W08-LEGACY8-005.json",
+        "blob": "8b0780cdb4edc24480d76e9289d4d63477df4476"
+      },
+      "checkpoint": "d8191b02415d583bf904d7f56bf1aade51041d04",
+      "tests": [
+        {
+          "id": "W08.37-batch-source-only",
+          "outcome": "pass"
+        },
+        {
+          "id": "W08.37-actual-preflight",
+          "outcome": "pass"
+        },
+        {
+          "id": "W08.37-source-kit",
+          "outcome": "pass"
+        }
+      ]
+    }
+  ],
+  "repeated_test_ids": [],
+  "reported_pin_conflicts": [
+    {
+      "key": "46c4bbc90d59c324648a69b79e4d373b7407a654:research/recovery/classic/HANDOFF.md",
+      "blobs": [
+        "452462b1cf5d45f9a6b193a10948fd9049ec1b56",
+        "1059c230006414c7474ebbe61f06cff31eaedbc5"
+      ]
+    }
+  ],
+  "limitations": [
+    "All 51 changed RESULT envelopes parsed; result file pins checked on retrieval. Individual nested test/dependency anchors are author-reported; not all independently resolved to Git objects.",
+    "No semantic source equivalence claim from repeated test IDs or hashes; no test execution by INT."
+  ]
+}
