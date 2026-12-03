@@ -10,13 +10,13 @@ def capture(version='0.5.0',rate=1,lbpu=True,lbpme=False):
     r=fixture()
     if version=='0.3.1':
         r.update(version=version,trial_mode='single_spare_bay_and_experimental_foreground')
-        blocks=[{'selected_fields':{'candidate_identify_word217_le':'1815','candidate_identify_word169_le':'0100','rotation_words':'0000000000000000'}}]+[{'selected_fields':{}} for _ in range(11)]
+        blocks=[{'selected_fields':{'candidate_identify_word217_le':'1815','candidate_identify_word169_le':'0100','rotation_words':'0000000000000000','provisioning':'01000000'}}]+[{'selected_fields':{}} for _ in range(11)]
         r['port_comparison']={'schema':'orico.diag.port_compare.v1','atomic':False,'candidate_identify_is_not_fresh_ata_command':True,'physical_mapping_proven':False,'logical_device':r['logical_device'],'passes':[dict(pass_=i,complete=True,blocks=json.loads(json.dumps(blocks))) for i in range(2)]}
         for p in r['port_comparison']['passes']:p['pass']=p.pop('pass_')
     for s in r['steps'][4:]:
         q=s['result'];p=q.get('response',{});n=q['operation']
         if n=='vpd_b0':
-            b=bytearray(64);b[:4]=bytes.fromhex('00b0003c');b[20:24]=(65472).to_bytes(4,'big');b[24:28]=(1).to_bytes(4,'big');p['raw_hex']=b.hex()
+            b=bytearray(64);b[:4]=bytes.fromhex('00b0003c');b[20:24]=(65472).to_bytes(4,'big');b[24:28]=(1).to_bytes(4,'big');b[28:32]=(1).to_bytes(4,'big');p['raw_hex']=b.hex()
         elif n=='vpd_b1':
             b=bytearray.fromhex(p['raw_hex']);b[4:6]=rate.to_bytes(2,'big');p.update(raw_hex=b.hex(),reported_rotation_rate=rate)
         elif n=='vpd_b2':
@@ -55,6 +55,27 @@ class MediaEvidence(unittest.TestCase):
             r=capture();p=next(s['result']['response'] for s in r['steps'][4:] if s['result']['operation']==name)
             p[key]=value
             with self.assertRaises(ValueError):m.extract(r)
+    def test_signature(self):
+        for version in ('0.3.1','0.5.0'):
+            a=m.extract(capture(version))
+            x=a['shared_policy_signature']
+            self.assertTrue(x['matches_selected_nonzero_branch_constants'])
+            self.assertIs(x['historical_candidate_nonzero'],True if version=='0.3.1' else None)
+            self.assertFalse(x['actual_runtime_branch_proven'])
+            self.assertFalse(x['candidate_owner_attested'])
+        for r in (capture(rate=5400),capture(lbpu=False)):
+            self.assertFalse(m.extract(r)['shared_policy_signature']['matches_selected_nonzero_branch_constants'])
+        for offset in (23,27,31):
+            r=capture();p=next(x['result']['response'] for x in r['steps'][4:] if x['result']['operation']=='vpd_b0')
+            b=bytearray.fromhex(p['raw_hex']);b[offset]^=1;p['raw_hex']=b.hex()
+            self.assertFalse(m.extract(r)['shared_policy_signature']['matches_selected_nonzero_branch_constants'])
+        r=capture('0.3.1')
+        for q in r['port_comparison']['passes']:q['blocks'][0]['selected_fields']['provisioning']='00000000'
+        a=m.extract(r)['shared_policy_signature']
+        self.assertTrue(a['matches_selected_nonzero_branch_constants'])
+        self.assertFalse(a['historical_candidate_nonzero'])
+        r['port_comparison']['passes'][1]['blocks'][0]['selected_fields']['provisioning']='01000000'
+        self.assertIsNone(m.extract(r)['shared_policy_signature']['historical_candidate_nonzero'])
     def test_workbench(self):
         with tempfile.TemporaryDirectory() as td:
             a=Path(td)/'a.json';b=Path(td)/'b.json';r=capture('0.3.1');r['private']='PRIVATE_SENTINEL';a.write_text(json.dumps(r));b.write_text(json.dumps(capture()))

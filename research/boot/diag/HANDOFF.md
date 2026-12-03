@@ -235,3 +235,7 @@ REPORT_DIAG7X.md. Actual 031/050 13 selected fields equal; 031 private passes re
 ## DIAG.7y — shared standard VPD policy witness
 
 REPORT_DIAG7Y.md. Three selected original B0/B1/B2 slices per bank, both backups exact and matching. Shared nonzero predicate explains selected literal B0 limits/B1 nonrotating/B2 LBPU; zero B1 uses rotation lookup. Actual031/050 selected signature matches and prior 031 provisioning candidate first byte1; no actual path/owner/physical TRIM proof, no RC16 inference. Exact source hash, negative modified-image rejection. No hardware/patch/private transfer.
+
+## DIAG.7z — integrate stock shared-policy signature
+
+REPORT_DIAG7Z.md. Five-field B0/B1/B2 nonzero-branch signature separately labelled, 031 historical candidate first byte retained only when two passes agree. Both actual selected reports 5/5 constants, no owner/runtime/physical proof. Final91 collected/88 PASS/3 SKIP. New importer not run directly on private captures; independent local extraction. Three linked 7x/y/z checkpoints; no hardware/writes/firmware/private transfer or formal gate closure.

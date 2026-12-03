@@ -79,7 +79,11 @@ def extract(report):
            'capacity10_saturated':l10==0xffffffff,'capacity10_last_lba':l10,'capacity16_last_lba':l16,
            'lbpu':lbpu,'lbpme':lbpme,'lbprz':lbprz,
            'max_unmap_lba_count':int.from_bytes(b0[20:24],'big'),
-           'max_unmap_descriptors':int.from_bytes(b0[24:28],'big')}
+           'max_unmap_descriptors':int.from_bytes(b0[24:28],'big'),
+           'optimal_unmap_granularity':int.from_bytes(b0[28:32],'big')}
+    signature=(media['rotation']==1 and media['lbpu'] and
+               media['max_unmap_lba_count']==65472 and media['max_unmap_descriptors']==1 and
+               media['optimal_unmap_granularity']==1)
     warnings=[]
     if bs10!=bs16 or (l10!=0xffffffff and l10!=l16) or (l10==0xffffffff and l16<0xffffffff):
         warnings.append('reported_capacity_width_disagreement')
@@ -99,18 +103,20 @@ def extract(report):
             found={}
             for row in p['blocks']:
                 fields=row['selected_fields']
-                for k in ('candidate_identify_word217_le','candidate_identify_word169_le','rotation_words'):
+                for k in ('candidate_identify_word217_le','candidate_identify_word169_le','rotation_words','provisioning'):
                     if k in fields:
                         require(k not in found,'duplicate selected candidate')
                         found[k]=fields[k]
-            require(set(found)=={'candidate_identify_word217_le','candidate_identify_word169_le','rotation_words'},'missing selected candidate')
+            require(set(found)=={'candidate_identify_word217_le','candidate_identify_word169_le','rotation_words','provisioning'},'missing selected candidate')
             values.append((int.from_bytes(rawhex(found['candidate_identify_word217_le'],2),'little'),
                            int.from_bytes(rawhex(found['candidate_identify_word169_le'],2),'little'),
-                           rawhex(found['rotation_words'],8)==bytes(8)))
+                           rawhex(found['rotation_words'],8)==bytes(8),
+                           rawhex(found['provisioning'],4)[0]))
         stable=values[0]==values[1]
-        r,t,z=values[0] if stable else (None,None,None)
+        r,t,z,flag=values[0] if stable else (None,None,None,None)
         cached={'two_reported_passes_agree':stable,'candidate_word217':r,
                 'candidate_word169':t,'reported_rotation_words_all_zero':z,
+                'first_provisioning_candidate_byte':flag,
                 'fresh_ata_identify_proven':False,'candidate_owner_attested':False}
         if stable and classify(r)=='rotating' and media['rotation_class']=='non_rotating':
             warnings.append('candidate_rotating_but_vpd_non_rotating')
@@ -118,6 +124,12 @@ def extract(report):
             warnings.append('zero_rotation_words_with_non_rotating_vpd')
     return {'schema':'orico.diag.media.selected.v1','trial':version,'logical_device':logical.summary(a),
             'media':media,'historical_candidate':cached,'observed_disagreements':warnings,
+            'shared_policy_signature':{'matches_selected_nonzero_branch_constants':signature,
+                'historical_candidate_nonzero':None if cached is None or cached['first_provisioning_candidate_byte'] is None
+                    else cached['first_provisioning_candidate_byte']!=0,
+                'reference_scope':'stock single-device B1 and selected B0/B2 literal stores, zeroed response',
+                'actual_runtime_branch_proven':False,'candidate_owner_attested':False,
+                'physical_trim_support_proven':False},
             'provenance':'selected_fields_only_not_full_report_verification',
             'same_device_attested':False,'physical_mapping_proven':False,
             'actual_rotation_proven':False,'actual_trim_support_proven':False,
