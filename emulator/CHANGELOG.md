@@ -181,3 +181,5 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 - 2026-12-03 E4A original waiting audit8/8 twice and joint W1/W2 logical boot lab16/16 twice;48 virtual host requests and0 firmware requests per matrix,64 malformed snapshot controls,22 targeted tests PASS. No forced readiness or physical channel.
 
 - 2026-12-04 E4A/B unfrozen W1/W2 original progress and read-only timer coverage12 cases twice; booted original W1 plus existing W2 fixture file persistence8 process exits twice,56 success/8 expected faults per matrix; targeted16 tests PASS. No operational readiness or physical channel.
+
+- 2026-12-04 E4B 4TB-class original W1 booted service witness8/8 twice exact,272 successful commands,8 terminal bounds faults,96 reopen checks per matrix; model-only geometry/failed FLUSH controls;24 selected tests PASS. No physical qualification.
