@@ -1,0 +1,39 @@
+{
+  "schema": "classic-standalone-reconnect-abi15-v1",
+  "date": "2026-12-04",
+  "exact_baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "exact_candidate_sha256": "03dc56137b38034441e782400dd397e8341d7fa7f3ac0fe050fec2119c717d39",
+  "owner_archive_sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+  "qualification_source_git_blob": "ee24ee345ff8953fea6b812bbfeb7aaa552383f8",
+  "emu_source_commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+  "pinned_emu_files": 12,
+  "compiler": "GCC 13.3.0",
+  "engine": "EMU ABI15 native original W2 isolated reconnect profile, exact-site opaque SFR byte retention",
+  "run_count": 2,
+  "paired_cases_per_run": 1024,
+  "observations_per_run": {
+    "alternate_path_exact_equal": 512,
+    "reconnect_path_all_non_step_fields_equal": 512,
+    "reconnect_runtime_disabled_candidate_steps_less_by_1": 256,
+    "reconnect_runtime_enabled_candidate_steps_less_by_8": 256,
+    "reported_disabled_but_runtime_enabled_rearmed": 128,
+    "other_unexpected_deltas": 0
+  },
+  "four_targeted_negative_controls_rejected": true,
+  "negative_control_cases": [
+    "unmodified original supplied as candidate while runtime disabled",
+    "unmodified original supplied as candidate while runtime enabled",
+    "wrong oracle selects reported standby enabled instead of runtime enabled",
+    "wrong oracle selects reported standby disabled instead of runtime disabled"
+  ],
+  "matrix_sha256": "77a7b751b1f85713fd668ed853dea392afa8ad624be4d62bfb52e1746a053aff",
+  "canonical_report_json_sha256": "f595741eb621c67bc1df749ee7bbb43e8595e0cb30069ae6baa3537030f09f79",
+  "original_and_candidate_temporary_files_removed": true,
+  "device_hardware_test": false,
+  "natural_reset_to_reconnect_proven": false,
+  "natural_idle_timer_elapsed_proven": false,
+  "original_peripheral_semantics_proven": false,
+  "firmware_changed": false,
+  "modified_image_exported": false,
+  "release_approved": false
+}
