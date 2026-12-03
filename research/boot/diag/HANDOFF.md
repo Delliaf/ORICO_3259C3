@@ -211,3 +211,7 @@ REPORT_DIAG7R.md; 184 synthetic terminal scenarios, 4 new groups, 64 PASS/3 SKIP
 ## DIAG.7s — policy observation comparison
 
 REPORT_DIAG7S.md; new complete/stopped policy-evidence mode, 16 control/field observations per capture, distinguishes two-width agreement, partial and contradictory evidence; 4 new groups,68 PASS/3 SKIP of71. No physical inference, private transfer, writes or gate closure.
+
+## DIAG.7t — timing decomposition, third connected substep
+
+REPORT_DIAG7T.md. Existing exact 050 report independently re-extracted owner-local: GOOD35 median ioctl0.322ms; fast reject3 median1.192ms; slow reject13 median2001.576ms, median outside ioctl182.159ms. All12 noncurrent PC requests for tested01/1C slow; one of four current slow. Delay within synchronous call, driver/transport/firmware attribution unresolved. New batch-timing mode source-only 4 groups,72 PASS/3 SKIP of75; real private report not run through new module. Three linked 7r/s/t checkpoints; no hardware/writes/firmware, no private transfer or gate closure.

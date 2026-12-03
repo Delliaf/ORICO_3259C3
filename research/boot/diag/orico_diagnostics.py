@@ -17,10 +17,11 @@ import smart_report as smart
 import batch_policy as batch
 import verify_report050 as batch_verify
 import policy_observations as evidence
+import report_timing as batch_timing
 
-MODES = ('session', 'response', 'timing', 'native', 'uart', 'bench', 'flash', 'power', 'incidents', 'standard', 'smart', 'batch', 'batch-partial', 'policy-evidence')
+MODES = ('session', 'response', 'timing', 'native', 'uart', 'bench', 'flash', 'power', 'incidents', 'standard', 'smart', 'batch', 'batch-partial', 'policy-evidence', 'batch-timing')
 LIMITS = {'session': 8<<20, 'response': 65539, 'timing': 4<<20,
-          'native': 32<<20, 'uart': 65536, 'bench': 1<<20, 'flash': bench.FLASH_SIZE, 'power': 1<<20, 'incidents': 4<<20, 'standard': 4<<20, 'smart': 4<<20, 'batch': 1<<20, 'batch-partial': 1<<20, 'policy-evidence': 1<<20}
+          'native': 32<<20, 'uart': 65536, 'bench': 1<<20, 'flash': bench.FLASH_SIZE, 'power': 1<<20, 'incidents': 4<<20, 'standard': 4<<20, 'smart': 4<<20, 'batch': 1<<20, 'batch-partial': 1<<20, 'policy-evidence': 1<<20, 'batch-timing': 1<<20}
 
 
 def local_path(name):
@@ -65,7 +66,12 @@ def analyze(mode, source, kind='vpd', catalog=None, spans=None):
     if mode not in MODES:
         raise ValueError('unknown analysis mode')
     raw = read_local(source, LIMITS[mode])
-    if mode == 'policy-evidence':
+    if mode == 'batch-timing':
+        if catalog or spans:
+            raise ValueError('batch timing requires one report')
+        result = batch_timing.analyze(load_json(raw))
+        human = 'USB Bench host timing: reported SCSI call vs enclosing step'
+    elif mode == 'policy-evidence':
         if spans:
             raise ValueError('timestamp spans not supported in this mode')
         obj = load_json(raw)
