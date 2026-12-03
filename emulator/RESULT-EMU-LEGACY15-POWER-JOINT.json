@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-EMU-LEGACY15-POWER-JOINT",
+  "revision": 1,
+  "task_id": "legacy-issue-15/E2-E4A-power-joint (LEAD task ID pending)",
+  "role": "EMU",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/emulator",
+  "checkpoint": "a424c7815eb6e5db9c0cf577e9242e052e8a31f7",
+  "source": [
+    {
+      "commit": "caa6617291ef7f66acf5151dfbb0b836b7ffc252",
+      "path": "emulator/storage/power_queue.py",
+      "blob": "26ff1defa0ddb344f581a1e02cc3ab66fbb8d117"
+    },
+    {
+      "commit": "caa6617291ef7f66acf5151dfbb0b836b7ffc252",
+      "path": "emulator/tests/test_power_queue.py",
+      "blob": "e9d4eac7c9e1f4401ec5e7ba1f369876ed220376"
+    },
+    {
+      "commit": "caa6617291ef7f66acf5151dfbb0b836b7ffc252",
+      "path": "emulator/docs/results/E2_POWER_QUEUE.json",
+      "blob": "8152390ed9f79601c8b10e11a09c9a8cecd7bac2"
+    },
+    {
+      "commit": "a424c7815eb6e5db9c0cf577e9242e052e8a31f7",
+      "path": "emulator/tools/joint_power_witness.py",
+      "blob": "3eefbd6ff277721392d6e76b59194908d9a1b0fb"
+    },
+    {
+      "commit": "a424c7815eb6e5db9c0cf577e9242e052e8a31f7",
+      "path": "emulator/docs/results/E4A_JOINT_POWER.json",
+      "blob": "a17c59c55198be526e37c2ea7a1a1280c4d88da9"
+    },
+    {
+      "commit": "a424c7815eb6e5db9c0cf577e9242e052e8a31f7",
+      "path": "emulator/docs/E4A_JOINT_POWER.md",
+      "blob": "8bc9ee871dbd3d2a4bb60656395ca85e13b95871"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "a424c7815eb6e5db9c0cf577e9242e052e8a31f7",
+      "path": "emulator/tools/joint_boot_lab.py",
+      "blob": "12570261770c2c06d0ff0382570c183c42a88714"
+    },
+    {
+      "commit": "a424c7815eb6e5db9c0cf577e9242e052e8a31f7",
+      "path": "emulator/storage/host_queue.py",
+      "blob": "adeb1c425470dd64321dd8ec5174db243ae656ba"
+    },
+    {
+      "commit": "a424c7815eb6e5db9c0cf577e9242e052e8a31f7",
+      "path": "emulator/storage/dma.py",
+      "blob": "5f203649a6f0a109e5fc1c4499da9f1572b5861b"
+    },
+    {
+      "commit": "a424c7815eb6e5db9c0cf577e9242e052e8a31f7",
+      "path": "emulator/storage/scheduler.py",
+      "blob": "616b2371af2a0841e94e7f2486608391b640c77c"
+    },
+    {
+      "commit": "a424c7815eb6e5db9c0cf577e9242e052e8a31f7",
+      "path": "emulator/storage/media.py",
+      "blob": "2a4dacd3fe082ab541ff1f0c0c5d0b8a00693687"
+    },
+    {
+      "commit": "a424c7815eb6e5db9c0cf577e9242e052e8a31f7",
+      "path": "emulator/storage/file_media.py",
+      "blob": "34a74e347fc4bc9fbc458e1db952978d178493aa"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner backup ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+    },
+    {
+      "label": "Owner original raw pair",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "source": [
+        {
+          "commit": "caa6617291ef7f66acf5151dfbb0b836b7ffc252",
+          "path": "emulator/storage/power_queue.py",
+          "blob": "26ff1defa0ddb344f581a1e02cc3ab66fbb8d117"
+        },
+        {
+          "commit": "caa6617291ef7f66acf5151dfbb0b836b7ffc252",
+          "path": "emulator/tests/test_power_queue.py",
+          "blob": "e9d4eac7c9e1f4401ec5e7ba1f369876ed220376"
+        },
+        {
+          "commit": "caa6617291ef7f66acf5151dfbb0b836b7ffc252",
+          "path": "emulator/docs/results/E2_POWER_QUEUE.json",
+          "blob": "8152390ed9f79601c8b10e11a09c9a8cecd7bac2"
+        },
+        {
+          "commit": "a424c7815eb6e5db9c0cf577e9242e052e8a31f7",
+          "path": "emulator/tools/joint_power_witness.py",
+          "blob": "3eefbd6ff277721392d6e76b59194908d9a1b0fb"
+        },
+        {
+          "commit": "a424c7815eb6e5db9c0cf577e9242e052e8a31f7",
+          "path": "emulator/docs/results/E4A_JOINT_POWER.json",
+          "blob": "a17c59c55198be526e37c2ea7a1a1280c4d88da9"
+        },
+        {
+          "commit": "a424c7815eb6e5db9c0cf577e9242e052e8a31f7",
+          "path": "emulator/docs/E4A_JOINT_POWER.md",
+          "blob": "8bc9ee871dbd3d2a4bb60656395ca85e13b95871"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "New source-only power oracle: abstract ticks, explicit host wrapper, no stock timer encoding, physical power/parking or hardware mapping. None disables auto standby only in this model.",
+        "Existing original logical W1/W2 boot and separate buses; freeze-at-root barrier and laboratory clock. Joint witness uses isolated virtual host requests, zero firmware-origin requests. No new firmware state interventions, no actual inter-window channel or natural W2 wait exit.",
+        "File-backed disks support operational tests and reopen, not atomic multi-file checkpoint restore. Recoverable injected flush failures and actual SQLite lock failure before commit, no physical cache/COMMIT-crash qualification.",
+        "No firmware changes, hardware activity, EQ admission or release, all four formal F03/F05 blockers unchanged; no full unchanged suite repeated."
+      ],
+      "inputs": [],
+      "id": "EMU-model-power-policy-regression",
+      "command": "orico-run --light emulator python3 -B -m unittest -v emulator.tests.test_power_queue emulator.tests.test_large_media emulator.tests.test_host_queue emulator.tests.test_file_media emulator.tests.test_scheduler emulator.tests.test_dma_replay",
+      "expected": "Six new power lifecycle test groups over36 parameter combinations; data preservation, failure/refusal, peer isolation, reset/disconnect and memory replay",
+      "actual": "34/34 selected tests PASS1.805s;6 new groups,36 combinations,32 malformed checkpoint controls. First run exposed unsupported file-backed DMA snapshot use; fixed constructor admission and file test scope, final tests pass.",
+      "result_sha256": null,
+      "oracle": "Independent explicit virtual power and media policy expectations, SQLite lock-induced failure",
+      "engine": "Python storage model",
+      "negative_controls": [
+        "Pending/unread completion inhibits standby",
+        "No admission while standby/waking or failed flush",
+        "Failed flush prevents standby; SQLite failure quarantines only victim",
+        "Transport reset preserves standby/wake phase; canceled writes absent",
+        "Malformed memory snapshots rejected atomically"
+      ]
+    },
+    {
+      "source": [
+        {
+          "commit": "caa6617291ef7f66acf5151dfbb0b836b7ffc252",
+          "path": "emulator/storage/power_queue.py",
+          "blob": "26ff1defa0ddb344f581a1e02cc3ab66fbb8d117"
+        },
+        {
+          "commit": "caa6617291ef7f66acf5151dfbb0b836b7ffc252",
+          "path": "emulator/tests/test_power_queue.py",
+          "blob": "e9d4eac7c9e1f4401ec5e7ba1f369876ed220376"
+        },
+        {
+          "commit": "caa6617291ef7f66acf5151dfbb0b836b7ffc252",
+          "path": "emulator/docs/results/E2_POWER_QUEUE.json",
+          "blob": "8152390ed9f79601c8b10e11a09c9a8cecd7bac2"
+        },
+        {
+          "commit": "a424c7815eb6e5db9c0cf577e9242e052e8a31f7",
+          "path": "emulator/tools/joint_power_witness.py",
+          "blob": "3eefbd6ff277721392d6e76b59194908d9a1b0fb"
+        },
+        {
+          "commit": "a424c7815eb6e5db9c0cf577e9242e052e8a31f7",
+          "path": "emulator/docs/results/E4A_JOINT_POWER.json",
+          "blob": "a17c59c55198be526e37c2ea7a1a1280c4d88da9"
+        },
+        {
+          "commit": "a424c7815eb6e5db9c0cf577e9242e052e8a31f7",
+          "path": "emulator/docs/E4A_JOINT_POWER.md",
+          "blob": "8bc9ee871dbd3d2a4bb60656395ca85e13b95871"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "New source-only power oracle: abstract ticks, explicit host wrapper, no stock timer encoding, physical power/parking or hardware mapping. None disables auto standby only in this model.",
+        "Existing original logical W1/W2 boot and separate buses; freeze-at-root barrier and laboratory clock. Joint witness uses isolated virtual host requests, zero firmware-origin requests. No new firmware state interventions, no actual inter-window channel or natural W2 wait exit.",
+        "File-backed disks support operational tests and reopen, not atomic multi-file checkpoint restore. Recoverable injected flush failures and actual SQLite lock failure before commit, no physical cache/COMMIT-crash qualification.",
+        "No firmware changes, hardware activity, EQ admission or release, all four formal F03/F05 blockers unchanged; no full unchanged suite repeated."
+      ],
+      "inputs": [
+        {
+          "label": "Owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+        },
+        {
+          "label": "Owner original raw pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+        }
+      ],
+      "id": "EMU-original-joint-power-model-composition",
+      "command": "orico-run --heavy emulator python3 -B -m emulator.tools.joint_power_witness <verified-private-zip> --out <new-private-report>; repeat and cmp",
+      "expected": "Joint original CPU foreground continues during isolated virtual power policy workload; no fabricated readiness; exact composite replay and peer durability",
+      "actual": "4 cases/4 replays twice, exit0 twice cmp PASS. Per matrix2048 rounds,68 W1/14 W2 turns,24 virtual requests,0 firmware-origin requests,4 explicit wake,8 admission refusals,4 canceled writes,8 malformed checkpoint controls. CPU snapshots equal no-request control; retained cache flush/peer writes verified.",
+      "result_sha256": "5a1fca86b4e258d3a438d535d05b2eeeca70f3528581afa3722ac90fda02e664",
+      "oracle": "Existing logical startup/foreground contracts, no-workload CPU control, explicit model sector expectations",
+      "engine": "ABI15 native CPU library with existing W1/W2 profiles and Python virtual power policy",
+      "negative_controls": [
+        "No-request control matches actual CPU states",
+        "Pending write canceled on reset, no false success",
+        "No admission during virtual standby/wake",
+        "Malformed joint clock and phase refused"
+      ]
+    }
+  ],
+  "limitations": [
+    "New source-only power oracle: abstract ticks, explicit host wrapper, no stock timer encoding, physical power/parking or hardware mapping. None disables auto standby only in this model.",
+    "Existing original logical W1/W2 boot and separate buses; freeze-at-root barrier and laboratory clock. Joint witness uses isolated virtual host requests, zero firmware-origin requests. No new firmware state interventions, no actual inter-window channel or natural W2 wait exit.",
+    "File-backed disks support operational tests and reopen, not atomic multi-file checkpoint restore. Recoverable injected flush failures and actual SQLite lock failure before commit, no physical cache/COMMIT-crash qualification.",
+    "No firmware changes, hardware activity, EQ admission or release, all four formal F03/F05 blockers unchanged; no full unchanged suite repeated."
+  ],
+  "negative_results": [
+    "Pending/unread completion inhibits standby",
+    "No admission while standby/waking or failed flush",
+    "Failed flush prevents standby; SQLite failure quarantines only victim",
+    "Transport reset preserves standby/wake phase; canceled writes absent",
+    "Malformed memory snapshots rejected atomically",
+    "No-request control matches actual CPU states",
+    "Pending write canceled on reset, no false success",
+    "No admission during virtual standby/wake",
+    "Malformed joint clock and phase refused"
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "CLASSIC",
+    "DIAG",
+    "W01",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "a424c7815eb6e5db9c0cf577e9242e052e8a31f7",
+    "path": "emulator/HANDOFF.md",
+    "blob": "751a7c535af0fbc732a2c044be698472de755161"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
