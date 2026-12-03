@@ -37,7 +37,7 @@ static void setup(w1_cpu *c,fixture *f,const uint8_t *code,unsigned rb,
     bit_put(c,0x1a,enable);bit_put(c,0x1b,armed);bit_put(c,0x10,busy);
     f->x[2]=(uint8_t)(present?0x10:0);
     f->x[0x7e24]=(uint8_t)latch;
-    for(unsigned i=0;i<4;i++)f->x[0x4c6e+i]=0xff;
+    for(unsigned i=0;i<4;i++)f->x[0x4c6e + i]=0xff;
 }
 static unsigned execute(w1_cpu *c) {
     c->pc=0x6a76;unsigned n=0;
