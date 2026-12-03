@@ -8,8 +8,8 @@
   "issues": [
     17
   ],
-  "verified_checkpoint": "31e3701de12b13eb492bd343eb03c6db0a8f3ac0",
-  "observed_head": "31e3701de12b13eb492bd343eb03c6db0a8f3ac0",
+  "verified_checkpoint": "7794dcd68801144cee3a4b0997821bea38fe6cd8",
+  "observed_head": "7794dcd68801144cee3a4b0997821bea38fe6cd8",
   "owned_paths": [
     "docs/integration/",
     "docs/management/state/INT.json",
@@ -167,25 +167,92 @@
       "commit": "4c5909825b3c13cd27c7e6e70a879792c5d54bd2",
       "path": "WORKSTREAMS.md",
       "blob": "051802f02ff50273afeecf8228263c7484c75094"
+    },
+    {
+      "commit": "19b46f34655f27b254577f09ea751b0537db6b8e",
+      "path": "release/handoffs/2026-12-04-W08.47-native-input-inventory.json",
+      "blob": "9854131a3181329f4126f5c9ccd4b1aceaf6f5ec"
+    },
+    {
+      "commit": "19b46f34655f27b254577f09ea751b0537db6b8e",
+      "path": "release/handoffs/2026-12-04-W08.47-native-prelink-inputs.md",
+      "blob": "8b060cfdfb35607a3e635e19ac563a970f888d4e"
+    },
+    {
+      "commit": "19b46f34655f27b254577f09ea751b0537db6b8e",
+      "path": "release/handoffs/RESULT-W08-LEGACY8-013.json",
+      "blob": "3d70a8636b066abfddd7d588cbc6194e6e828eb1"
+    },
+    {
+      "commit": "c2c7c68f655fb968cc5c8779e6fbf77573e91969",
+      "path": "research/boot/diag/REPORT_DIAG8T.md",
+      "blob": "345311d7891d99f527b90d62cc71b8478a30f46d"
+    },
+    {
+      "commit": "c2c7c68f655fb968cc5c8779e6fbf77573e91969",
+      "path": "research/boot/diag/EQ1-EVIDENCE-REGISTER-20261204.json",
+      "blob": "dcec5b08c5b874775275a712cb6646e48e420813"
+    },
+    {
+      "commit": "ad5fd4f54fa7e948b44c240141cb5cf7bd6a4634",
+      "path": "tools/ghidra-jms56x/ORIGINAL_REMAINING_745.md",
+      "blob": "a93c189ea4263bc19f86b0a3895f165d23b3127f"
+    },
+    {
+      "commit": "40b385b140a534885175f20e633d969cbde63b11",
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-018.json",
+      "blob": "fb35dde4bd2eb8b755c6b56fe8646d163e7c04ff"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/jm_w2_d4b3_gate24.c",
+      "blob": "f032e23168214c4acd43b840fdfaba1c6b540194"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/jm_w2_long_submit24.c",
+      "blob": "144f8437758ef9e06df6f9565ab9238bd683f95f"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/jm_w2_nested_descriptor24.c",
+      "blob": "56d8145900d726cc84694996da03e7d99d6ba952"
+    },
+    {
+      "commit": "7794dcd68801144cee3a4b0997821bea38fe6cd8",
+      "path": "docs/integration/W08-43-READINESS.json",
+      "blob": "55e1feb0de3670dc2c257bf30bc2bfd792cbbb30"
+    },
+    {
+      "commit": "7794dcd68801144cee3a4b0997821bea38fe6cd8",
+      "path": "docs/integration/W08-47-C03-MAINTENANCE.json",
+      "blob": "366609409959f008b760b3c47639db8acd1846fa"
+    },
+    {
+      "commit": "7794dcd68801144cee3a4b0997821bea38fe6cd8",
+      "path": "docs/integration/W08-43-DEPENDENCY.md",
+      "blob": "347a21c8ffe0d049e228c9c8d8574a084ff38701"
     }
   ],
   "local_inputs": [],
   "goal": "Document W08.43 cross-stream readiness and exact missing target contracts without binding or building firmware.",
   "understanding": "INT owns evidence/provenance, source research adoption only after author, W08 and AUDIT reviews. LEAD owns task revisions/merge. Historic TASK-17-007 accepted by LEAD; prior 51 RESULT / 19 groups indexed in docs/integration/delta-17-007. No new source or profile adoption.",
-  "current_state": "TASK-17-009@1 claimed #7394912116; W08.42/.43 exact modules and new W01/GHIDRA/EMU evidence reconciled. 8/8 source blobs and symbol graph verified from Git. 9 missing contracts with role routing. PR40 scoped nonblocking review 6180121432. No target qualification.",
-  "active_tasks": [
-    "TASK-17-009"
-  ],
+  "current_state": "TASK-17-009@2 accepted by LEAD #7395123589; post-acceptance INT maintenance on PR37 at 7794dcd68801144cee3a4b0997821bea38fe6cd8. W08.47 11 distinct relocatable source members; C03 runtime provider archive/member identity confirmed by W08 but actual link remains NOT RUN. PR40/41 documentation merged into main. No new formal INT task, no technical target qualification.",
+  "active_tasks": [],
   "completed": [
     "TASK-17-007 prior scoped delta preserved at RESULT-INT-TASK-17-007-01 and docs/integration/delta-17-007.",
     "TASK-17-009 W08.42/.43 and exact W01 dcf782 input: 8/8 Git source pins; 15 unique definitions, 8 external imports (4 HAL, 4 SDCC); two compiler repeats each reported by W08.",
     "W01 latest 24N/O, GHIDRA 20 bounded setter functions, EMU exact callback chain consumed with independence distinctions; nine contracts and role responsibility documented in W08-43-READINESS.json.",
-    "PR40 two-file owner authorization documentation reviewed COMMENT, no INT blocking objection. No firmware or hardware action."
+    "TASK-17-009@2 accepted, no reassignment; PR40/PR41 merged documentation only.",
+    "Maintenance: W08.46/47 24LM 8 + 24NOP 3 distinct sources; 3/3 exact Git source pins verified by INT, W08-reported 11/11 REL/archive members, 19 named definitions; four actual runtime providers identified but no link.",
+    "Maintenance: DIAG owner MMIO 7058=0x54 observed nonatomically, GHIDRA structural 53799/54544 is not placement; EQ1 paper and CLASSIC018 are not physical admission/qualification."
   ],
   "unfinished": [
-    "LEAD disposition of TASK-17-009 and PR37, normal role checkpoint consumption of missing-contract register.",
     "W01/GHIDRA observed ROM/HAL/call ABI and bank/CODE/stack/IRQ provenance; EMU independent compiled candidate vs original where justified; W08 target link only on proven contracts.",
-    "No verified final runtime component or G0-G6/EQ admission; formal blockers OPEN."
+    "No verified final runtime component or G0-G6/EQ admission; formal blockers OPEN.",
+    "Actual target HAL/CODE/ABI, linker map/IRQ/stack/overlay, independent compiled-candidate equivalence, owner lifecycle still open; four AUDIT formal blockers OPEN.",
+    "EQ1 stock-only paper stage not admitted; no external-programmer recovery proof.",
+    "No new formal INT task assigned; await LEAD direction or concrete author contract evidence at next requested checkpoint."
   ],
   "discarded_hypotheses": [
     "A deterministic .rel archive or registered-profile build means eight W01 C bodies are linked in SPI.",
@@ -203,13 +270,15 @@
   "open_questions": [
     "C01: HAL XDATA read/write (W01/GHIDRA)",
     "C02: CODE read and ROM interface (W01/GHIDRA)",
-    "C03: SDCC runtime and ABI (W08)",
     "C04: Target CODE placement/relocation (GHIDRA/W08)",
     "C05: Stack/IRAM/ABI ownership (W01/GHIDRA/W08)",
     "C06: End-to-end original command/status lifetime (W01/EMU)",
     "C07: Independent W01 eight-module candidate validation (EMU/W01/GHIDRA)",
     "C08: Target link and image separation (W08)",
-    "C09: F03/F05 and safety qualification (AUDIT/LEAD)"
+    "C09: F03/F05 and safety qualification (AUDIT/LEAD)",
+    "C03: pinned SDCC library provider found; actual linker/map, absolute/parameter symbol ownership, ABI and IRQ/stack not qualified",
+    "Unlinked 11-object CODE/DSEG/BSEG/OSEG declarations do not establish target placement/overlay/reentrancy",
+    "DIAG observed bit4 of 7058, not its event source/owner/timing; no physical reconnect proven"
   ],
   "consumed_results": [
     "RESULT-INT-TASK-17-007-01@1",
@@ -219,7 +288,12 @@
     "RESULT-W01-LEGACY1-24LM@1",
     "RESULT-W01-LEGACY1-24NO@1",
     "RESULT-GHIDRA-legacy20-016@1",
-    "RESULT-EMU-LEGACY15-W2-CALLBACK-CHAIN@1"
+    "RESULT-EMU-LEGACY15-W2-CALLBACK-CHAIN@1",
+    "RESULT-W08-LEGACY8-013@1",
+    "RESULT-DIAG-LEGACY1-8T@1",
+    "RESULT-DIAG-LEGACY1-8V@1",
+    "RESULT-GHIDRA-legacy20-017@1",
+    "RESULT-CLASSIC-LEGACY5-018@1"
   ],
   "tests": [
     {
@@ -314,6 +388,62 @@
       "oracle": "Pinned author manifests vs exact Git blob identity, symbol graph and OWNER/LEAD task scope",
       "engine": "Connector metadata check (not firmware execution)",
       "negative_controls": []
+    },
+    {
+      "id": "INT-maintenance-w08-47-provenance",
+      "source": [
+        {
+          "commit": "7794dcd68801144cee3a4b0997821bea38fe6cd8",
+          "path": "docs/integration/W08-43-READINESS.json",
+          "blob": "55e1feb0de3670dc2c257bf30bc2bfd792cbbb30"
+        },
+        {
+          "commit": "7794dcd68801144cee3a4b0997821bea38fe6cd8",
+          "path": "docs/integration/W08-47-C03-MAINTENANCE.json",
+          "blob": "366609409959f008b760b3c47639db8acd1846fa"
+        },
+        {
+          "commit": "7794dcd68801144cee3a4b0997821bea38fe6cd8",
+          "path": "docs/integration/W08-43-DEPENDENCY.md",
+          "blob": "347a21c8ffe0d049e228c9c8d8574a084ff38701"
+        },
+        {
+          "commit": "19b46f34655f27b254577f09ea751b0537db6b8e",
+          "path": "release/handoffs/2026-12-04-W08.47-native-input-inventory.json",
+          "blob": "9854131a3181329f4126f5c9ccd4b1aceaf6f5ec"
+        },
+        {
+          "commit": "19b46f34655f27b254577f09ea751b0537db6b8e",
+          "path": "release/handoffs/2026-12-04-W08.47-native-prelink-inputs.md",
+          "blob": "8b060cfdfb35607a3e635e19ac563a970f888d4e"
+        },
+        {
+          "commit": "19b46f34655f27b254577f09ea751b0537db6b8e",
+          "path": "release/handoffs/RESULT-W08-LEGACY8-013.json",
+          "blob": "3d70a8636b066abfddd7d588cbc6194e6e828eb1"
+        },
+        {
+          "commit": "c2c7c68f655fb968cc5c8779e6fbf77573e91969",
+          "path": "research/boot/diag/REPORT_DIAG8T.md",
+          "blob": "345311d7891d99f527b90d62cc71b8478a30f46d"
+        }
+      ],
+      "inputs": [],
+      "command": "Compare published W08 11-object manifest group sizes, SDCC provider declarations, exact three W01 source Git objects, original eight-component registry invariants and INT-owned changed paths.",
+      "tool_versions": {
+        "environment": "GitHub connector + JS"
+      },
+      "outcome": "pass",
+      "exit_code": null,
+      "expected": "8+3 sources, 19 definitions, four direct runtime providers, four HAL unresolved, no target link, no unrelated modifications",
+      "actual": "W08 report 11/11 members and 19 declared symbols; three W01 source Git blobs resolved; eight original registry module rows retained; four runtime providers identified, no final link; three INT-only files changed.",
+      "result_sha256": null,
+      "limitations": [
+        "No local REL bytes, runtime calls, original firmware, physical access or target map checked; author-reported compilation preserved as reported."
+      ],
+      "oracle": "Exact pinned Git tree and W08 author report metadata, immutable legacy W08.43 accepted registry",
+      "engine": "GitHub metadata comparison, no execution of firmware",
+      "negative_controls": []
     }
   ],
   "blockers": [
@@ -322,7 +452,7 @@
     "BLK-AUD-TASK-17-002-02-02 OPEN",
     "BLK-AUD-TASK-17-002-02-03 OPEN"
   ],
-  "next_action": "LEAD accepts scoped RESULT; W01/GHIDRA/EMU/W08 consume C01-C09 at ordinary checkpoints, no duplicate tests. No guessed HAL/relocation, export or physical work. Next INT review only material new contract evidence and author/W08/AUDIT adoption dispositions.",
+  "next_action": "For the next owner/LEAD-requested INT checkpoint, consume ONLY new exact C01/C02/C04/C05/C06 evidence or material W08/DIAG change. Keep 24LM/24NOP separate, no recompile of unchanged sources, no guessed HAL or target address, no physical operations.",
   "details": [
     {
       "commit": "31e3701de12b13eb492bd343eb03c6db0a8f3ac0",
@@ -333,6 +463,21 @@
       "commit": "31e3701de12b13eb492bd343eb03c6db0a8f3ac0",
       "path": "docs/integration/W08-43-READINESS.json",
       "blob": "14c8d988e395d7ff2307704f0ced2dcfa6780631"
+    },
+    {
+      "commit": "7794dcd68801144cee3a4b0997821bea38fe6cd8",
+      "path": "docs/integration/W08-43-READINESS.json",
+      "blob": "55e1feb0de3670dc2c257bf30bc2bfd792cbbb30"
+    },
+    {
+      "commit": "7794dcd68801144cee3a4b0997821bea38fe6cd8",
+      "path": "docs/integration/W08-47-C03-MAINTENANCE.json",
+      "blob": "366609409959f008b760b3c47639db8acd1846fa"
+    },
+    {
+      "commit": "7794dcd68801144cee3a4b0997821bea38fe6cd8",
+      "path": "docs/integration/W08-43-DEPENDENCY.md",
+      "blob": "347a21c8ffe0d049e228c9c8d8574a084ff38701"
     }
   ]
 }
