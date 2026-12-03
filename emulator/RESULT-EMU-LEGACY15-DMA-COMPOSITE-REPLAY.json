@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-EMU-LEGACY15-DMA-COMPOSITE-REPLAY",
+  "revision": 1,
+  "task_id": "legacy-issue-15/E2-DMA-COMPOSITE-REPLAY (LEAD task ID pending)",
+  "role": "EMU",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/emulator",
+  "checkpoint": "f61c269088fcc535ab8af09e9b9237b40a8c4fdc",
+  "source": [
+    {
+      "commit": "f61c269088fcc535ab8af09e9b9237b40a8c4fdc",
+      "path": "emulator/storage/dma.py",
+      "blob": "5f203649a6f0a109e5fc1c4499da9f1572b5861b"
+    },
+    {
+      "commit": "f61c269088fcc535ab8af09e9b9237b40a8c4fdc",
+      "path": "emulator/tests/test_dma_replay.py",
+      "blob": "06860afbc2ae36e0b55e68efe9ab0e168eb23453"
+    },
+    {
+      "commit": "f61c269088fcc535ab8af09e9b9237b40a8c4fdc",
+      "path": "emulator/docs/E2_DMA_COMPOSITE_REPLAY.md",
+      "blob": "e3b0b5eabff3a544e869383f5c60eba903dcd17c"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/ROLES.md",
+      "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/roles.json",
+      "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/MEMORY.md",
+      "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "d5b7f33bb1767f717a793d81c4ccc604a91e0838",
+      "path": "docs/infra/TASK-17-005-ENVIRONMENT.md",
+      "blob": "14493396b8c30dcb3e801cd13963952cfc1dd865"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/phase22/HANDOFF.md",
+      "blob": "78456d91d55420e3592dc376c9f16b5b69fa8942"
+    },
+    {
+      "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "1059c230006414c7474ebbe61f06cff31eaedbc5"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/TASK-17-006-PERSISTENT-ENVIRONMENT.md",
+      "blob": "72cbfb1123cac54be57bf425ed7a2df67ee044fc"
+    },
+    {
+      "commit": "1be857383e97c8ad2539a76ed9bb6d6d354090c2",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "449d22cfdad7c15da43d26189831b0216bb5b69c"
+    },
+    {
+      "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+      "path": "tools/ghidra-jms56x/HANDOFF.md",
+      "blob": "2a073fbf560d2e17405ae29858155feb45ce1238"
+    },
+    {
+      "commit": "d01be9ed6f5ff4f6476921590b94a3bf2aff068c",
+      "path": "release/handoffs/resume.json",
+      "blob": "f8e39cdaa7061c826ecb57452f06d258430ae1d4"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/storage/scheduler.py",
+      "blob": "616b2371af2a0841e94e7f2486608391b640c77c"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/storage/ata.py",
+      "blob": "b9144d26a56bd74db5fa3022201abf6aff004d75"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/storage/media.py",
+      "blob": "2a4dacd3fe082ab541ff1f0c0c5d0b8a00693687"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/storage/file_media.py",
+      "blob": "34a74e347fc4bc9fbc458e1db952978d178493aa"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/tests/test_dma.py",
+      "blob": "17d28056146ae18cd0b968e3528701414583ff3a"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/tests/test_scheduler.py",
+      "blob": "7a9b59d5b5852ca2f585f68ac597341f6740c19f"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/tests/test_ata.py",
+      "blob": "8b0d3af71a6feac706e3bc7da39416b422e54426"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/tests/test_media.py",
+      "blob": "adc5ec218bd942cedf168514471788ccd0817abc"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/tests/test_file_media.py",
+      "blob": "c9dc434a5a36df05bb54155a561b23d965708972"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "EMU-DMA-composite-replay",
+      "source": [
+        {
+          "commit": "f61c269088fcc535ab8af09e9b9237b40a8c4fdc",
+          "path": "emulator/storage/dma.py",
+          "blob": "5f203649a6f0a109e5fc1c4499da9f1572b5861b"
+        },
+        {
+          "commit": "f61c269088fcc535ab8af09e9b9237b40a8c4fdc",
+          "path": "emulator/tests/test_dma_replay.py",
+          "blob": "06860afbc2ae36e0b55e68efe9ab0e168eb23453"
+        },
+        {
+          "commit": "f61c269088fcc535ab8af09e9b9237b40a8c4fdc",
+          "path": "emulator/docs/E2_DMA_COMPOSITE_REPLAY.md",
+          "blob": "e3b0b5eabff3a544e869383f5c60eba903dcd17c"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy emulator python3 -B -m unittest emulator.tests.test_dma_replay emulator.tests.test_dma emulator.tests.test_scheduler emulator.tests.test_ata emulator.tests.test_media emulator.tests.test_file_media -v",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Replay both virtual drives and DMA with exact data/queue/descriptor state; no mutation on invalid composite snapshots.",
+      "actual": "37/37 affected groups PASS in 0.286s; 16 disconnect/reconnect cases with exact full-state replay across different tick partitions; 18 malformed snapshot controls, persistent-media refusal and unowned scheduler completion refusal. First fixture failed unsupported kind cmr; corrected to hdd before successful runs.",
+      "result_sha256": null,
+      "limitations": [
+        "Synthetic command-level media and host DMA buffer only; no physical wire protocol, real IRQ or firmware execution.",
+        "Composite restore in-memory only, rejects FileMedia; structural ownership not historical authentication; serial timeline restored intentionally.",
+        "Native CPU unchanged and full suite not repeated. All nine storage dependencies matched current parent."
+      ],
+      "oracle": "Exact memory/media bytes, queue/owner state and deterministic snapshot equality; explicit fault and power-loss policy",
+      "engine": "CPython virtual media, ATA, scheduler and DMA adapter",
+      "negative_controls": [
+        "18 malformed composite states rejected atomically",
+        "16 failed victim read/write pairs with healthy port continuity",
+        "16 stale completion serial rejections after tag reuse",
+        "File-backed composite rollback refused without media change",
+        "Unowned scheduler completion cannot be taken through adapter"
+      ]
+    }
+  ],
+  "limitations": [
+    "Synthetic command-level media and host DMA buffer only; no physical wire protocol, real IRQ or firmware execution.",
+    "Composite restore in-memory only, rejects FileMedia; structural ownership not historical authentication; serial timeline restored intentionally.",
+    "Native CPU unchanged and full suite not repeated. All nine storage dependencies matched current parent."
+  ],
+  "negative_results": [
+    "18 malformed composite states rejected atomically",
+    "16 failed victim read/write pairs with healthy port continuity",
+    "16 stale completion serial rejections after tag reuse",
+    "File-backed composite rollback refused without media change",
+    "Unowned scheduler completion cannot be taken through adapter"
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "CLASSIC",
+    "INFRA"
+  ],
+  "handoff": {
+    "commit": "f61c269088fcc535ab8af09e9b9237b40a8c4fdc",
+    "path": "emulator/HANDOFF.md",
+    "blob": "63769ba216ee99745d8eac1936d1271590113d77"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

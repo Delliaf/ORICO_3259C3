@@ -9,8 +9,8 @@
     15,
     17
   ],
-  "verified_checkpoint": "6de0e062d920c8e9016cbf32a9fd86519962a4c7",
-  "observed_head": "6de0e062d920c8e9016cbf32a9fd86519962a4c7",
+  "verified_checkpoint": "f61c269088fcc535ab8af09e9b9237b40a8c4fdc",
+  "observed_head": "f61c269088fcc535ab8af09e9b9237b40a8c4fdc",
   "owned_paths": [
     "emulator/"
   ],
@@ -56,19 +56,9 @@
       "blob": "78456d91d55420e3592dc376c9f16b5b69fa8942"
     },
     {
-      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
-      "path": "research/boot/diag/HANDOFF.md",
-      "blob": "231c3107813e7711bcaf25333f371299492625b3"
-    },
-    {
       "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
       "path": "research/recovery/classic/HANDOFF.md",
       "blob": "1059c230006414c7474ebbe61f06cff31eaedbc5"
-    },
-    {
-      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
-      "path": "release/handoffs/resume.json",
-      "blob": "a919162d88993168a51d8f4d55f361cd12aaeae3"
     },
     {
       "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
@@ -81,9 +71,64 @@
       "blob": "72cbfb1123cac54be57bf425ed7a2df67ee044fc"
     },
     {
-      "commit": "89c5fb6f2e01e77ae4843e5ecdb3c517fc4d6a15",
+      "commit": "1be857383e97c8ad2539a76ed9bb6d6d354090c2",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "449d22cfdad7c15da43d26189831b0216bb5b69c"
+    },
+    {
+      "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
       "path": "tools/ghidra-jms56x/HANDOFF.md",
-      "blob": "a0e5763ebb18d718783d24a59540419a142077b6"
+      "blob": "2a073fbf560d2e17405ae29858155feb45ce1238"
+    },
+    {
+      "commit": "d01be9ed6f5ff4f6476921590b94a3bf2aff068c",
+      "path": "release/handoffs/resume.json",
+      "blob": "f8e39cdaa7061c826ecb57452f06d258430ae1d4"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/storage/scheduler.py",
+      "blob": "616b2371af2a0841e94e7f2486608391b640c77c"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/storage/ata.py",
+      "blob": "b9144d26a56bd74db5fa3022201abf6aff004d75"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/storage/media.py",
+      "blob": "2a4dacd3fe082ab541ff1f0c0c5d0b8a00693687"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/storage/file_media.py",
+      "blob": "34a74e347fc4bc9fbc458e1db952978d178493aa"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/tests/test_dma.py",
+      "blob": "17d28056146ae18cd0b968e3528701414583ff3a"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/tests/test_scheduler.py",
+      "blob": "7a9b59d5b5852ca2f585f68ac597341f6740c19f"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/tests/test_ata.py",
+      "blob": "8b0d3af71a6feac706e3bc7da39416b422e54426"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/tests/test_media.py",
+      "blob": "adc5ec218bd942cedf168514471788ccd0817abc"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/tests/test_file_media.py",
+      "blob": "c9dc434a5a36df05bb54155a561b23d965708972"
     }
   ],
   "local_inputs": [
@@ -108,7 +153,7 @@
   ],
   "goal": "Strict virtual laboratory executing original and candidate firmware from reset through autonomous W1/W2 cooperation, dual media and actual command lifecycle; deterministic fault/persistence replay, unknowns fail closed.",
   "understanding": "Original owner-authorized JMS561U ORICO 105.1.0.7. Data integrity first. Native machine execution, Phase16 lifted reference, virtual media oracle and physical confirmation are distinct. Explicit observation hypotheses do not establish silicon semantics; no ready/default values or fake successful completion.",
-  "current_state": "Persistent lab is accessible from EMU, clean fa91e34 checkout before test, role runner token emulator, uid997. INFRA 161 Python/598884 C at 4a51d5c retained; native library on VM built by INFRA at fa91e34. New integrated source-only native UART test 176 fixtures/3 groups PASS; prior local retry reference remains qualified only as shared Phase16 synthetic entry. Original-mode6 reset-to-return still unrun because original-dependent test must remain owner-local. No new formal task ID or blocker closure.",
+  "current_state": "Persistent source-only VM verified; actual native synthetic UART composition 176 cases PASS retained, INFRA prior161 Python/598884 C retained. New synthetic DMA composite snapshot/replay 37 affected groups PASS; 16 dual-disk disconnect/reconnect exact replays and18 malformed states rejected. No original-dependent native mode6 or whole controller proof. Four formal F03/F05 blockers unchanged.",
   "active_tasks": [
     "#15 existing E4A original W2 native mode6/caller qualification and W1/W2 integration"
   ],
@@ -118,23 +163,27 @@
     "UART exact completion history and start-tick boundary, isolated six groups twice PASS at 1c92fa283275854ec9dbf404c6a8d8a06a62aaef",
     "INFRA full current source-only native regression 4a51d5c:161 Python/598884 C PASS; no repeat.",
     "New 3098 local retry reference cases, original threshold and retained wait behavior, two identical reports at c006a31fb72eef2a8ab6b50989aeea5d4b5ad6cd",
-    "Persistent source-only VM cross-chat access confirmed; exact new test 176 native synthetic fixtures, 3 groups PASS at 6de0e062d920c8e9016cbf32a9fd86519962a4c7"
+    "Persistent source-only VM cross-chat access confirmed; exact new test 176 native synthetic fixtures, 3 groups PASS at 6de0e062d920c8e9016cbf32a9fd86519962a4c7",
+    "Composite DMA ownership and two-media replay implemented and tested on persistent VM at f61c269088fcc535ab8af09e9b9237b40a8c4fdc"
   ],
   "unfinished": [
     "Original native mode6 reset-to-return and actual caller/whole-loop integration; original private inputs and exact checkout must be combined in authorized owner-local environment.",
-    "9644/917E/AA50 continuation, actual timer/IRQ producers, W1/W2 cooperation, dual media/USB/ATA/DMA/failure persistence."
+    "9644/917E/AA50 continuation, actual timer/IRQ producers, W1/W2 cooperation, physical USB/ATA/DMA and fault/persistence ownership.",
+    "Integrate explicit device event model with native synthetic CPU test; composite DMA snapshot available but not yet bound to CPU/IRQ snapshots."
   ],
   "discarded_hypotheses": [
     "Non-atomic DIAG register capture is not reset seed or physical ready proof.",
     "Elapsed UART completion cannot be delivered late silently; pending events and prior-epoch observations rejected.",
     "EA alone is not proof of vector43 delivery; no direct internal event/callback assignment.",
     "Prior synthetic shared fixtures are not independent oracle or physical success.",
-    "Initial oracle inverted unsigned 34A0 limit branch; corrected after rejected run. No physical timer event attribution."
+    "Initial oracle inverted unsigned 34A0 limit branch; corrected after rejected run. No physical timer event attribution.",
+    "Scheduler-only restore cannot reproduce DMA buffer and ownership; invalid synthetic media kind cmr rejected; explicit hdd fixture used."
   ],
   "limitations": [
     "Persistent VM source-only, no permission to transfer owner private originals/decoded code/raw logs. New native tests synthetic only.",
     "No original mode6, native whole-loop, physical or firmware qualification; no new CI, lifecycle, hardware or private transfer.",
-    "Existing formal F03/F05 ownership blockers unchanged."
+    "Existing formal F03/F05 ownership blockers unchanged.",
+    "DMA composite snapshots are in-memory only; scheduler is exclusively owned by adapter. No cross-timeline external completion acceptance or physical generation claim."
   ],
   "open_questions": [
     "Physical timer/IRQ/DMA producer, inter-window ownership and real ingress.",
@@ -334,14 +383,78 @@
         "24 withheld TI or initial readiness wait cases",
         "8 second-helper strict traps in old profiles"
       ]
+    },
+    {
+      "id": "EMU-DMA-composite-replay",
+      "source": [
+        {
+          "commit": "f61c269088fcc535ab8af09e9b9237b40a8c4fdc",
+          "path": "emulator/storage/dma.py",
+          "blob": "5f203649a6f0a109e5fc1c4499da9f1572b5861b"
+        },
+        {
+          "commit": "f61c269088fcc535ab8af09e9b9237b40a8c4fdc",
+          "path": "emulator/tests/test_dma_replay.py",
+          "blob": "06860afbc2ae36e0b55e68efe9ab0e168eb23453"
+        },
+        {
+          "commit": "f61c269088fcc535ab8af09e9b9237b40a8c4fdc",
+          "path": "emulator/docs/E2_DMA_COMPOSITE_REPLAY.md",
+          "blob": "e3b0b5eabff3a544e869383f5c60eba903dcd17c"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy emulator python3 -B -m unittest emulator.tests.test_dma_replay emulator.tests.test_dma emulator.tests.test_scheduler emulator.tests.test_ata emulator.tests.test_media emulator.tests.test_file_media -v",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Replay both virtual drives and DMA with exact data/queue/descriptor state; no mutation on invalid composite snapshots.",
+      "actual": "37/37 affected groups PASS in 0.286s; 16 disconnect/reconnect cases with exact full-state replay across different tick partitions; 18 malformed snapshot controls, persistent-media refusal and unowned scheduler completion refusal. First fixture failed unsupported kind cmr; corrected to hdd before successful runs.",
+      "result_sha256": null,
+      "limitations": [
+        "Synthetic command-level media and host DMA buffer only; no physical wire protocol, real IRQ or firmware execution.",
+        "Composite restore in-memory only, rejects FileMedia; structural ownership not historical authentication; serial timeline restored intentionally.",
+        "Native CPU unchanged and full suite not repeated. All nine storage dependencies matched current parent."
+      ],
+      "oracle": "Exact memory/media bytes, queue/owner state and deterministic snapshot equality; explicit fault and power-loss policy",
+      "engine": "CPython virtual media, ATA, scheduler and DMA adapter",
+      "negative_controls": [
+        "18 malformed composite states rejected atomically",
+        "16 failed victim read/write pairs with healthy port continuity",
+        "16 stale completion serial rejections after tag reuse",
+        "File-backed composite rollback refused without media change",
+        "Unowned scheduler completion cannot be taken through adapter"
+      ]
     }
   ],
   "blockers": [
     "Source-only infrastructure access resolved; remaining original-dependent native execution needs authorized owner-local exact source environment, no private upload.",
     "Physical IRQ/timer/USB/ATA/DMA and immutable ownership unresolved; all four formal F03/F05 AUDIT blockers unchanged."
   ],
-  "next_action": "Use orico-run --heavy emulator for changed source-only tests on assigned worktree, light token for small checks; two heavy slots, no bypass. Reconcile new exact HEAD with INFRA role-worktree policy before next write; tested new file remains in old detached checkout and matches Git blob. Original mode6 on permitted owner-local source environment, continue local reference 9644/917E/AA50 and source-only component differential work. Do not repeat unchanged prior native suite. No routine approval wait or private transfer.",
+  "next_action": "Continue source-only native CPU/device event composition, add exact cross-component replay with explicit timing/ownership; use orico-run emulator role. Original mode6 and original caller-loop remain owner-local only. Detached fa91e34 worktree contains exact published UART test and DMA delta; reconcile role worktree via INFRA before new changes as needed; no forced reset. No repeated unchanged native suite, private transfer, hardware operations or shared configuration.",
   "details": [
+    {
+      "commit": "f61c269088fcc535ab8af09e9b9237b40a8c4fdc",
+      "path": "emulator/HANDOFF.md",
+      "blob": "63769ba216ee99745d8eac1936d1271590113d77"
+    },
+    {
+      "commit": "f61c269088fcc535ab8af09e9b9237b40a8c4fdc",
+      "path": "emulator/storage/dma.py",
+      "blob": "5f203649a6f0a109e5fc1c4499da9f1572b5861b"
+    },
+    {
+      "commit": "f61c269088fcc535ab8af09e9b9237b40a8c4fdc",
+      "path": "emulator/tests/test_dma_replay.py",
+      "blob": "06860afbc2ae36e0b55e68efe9ab0e168eb23453"
+    },
+    {
+      "commit": "f61c269088fcc535ab8af09e9b9237b40a8c4fdc",
+      "path": "emulator/docs/E2_DMA_COMPOSITE_REPLAY.md",
+      "blob": "e3b0b5eabff3a544e869383f5c60eba903dcd17c"
+    },
     {
       "commit": "6de0e062d920c8e9016cbf32a9fd86519962a4c7",
       "path": "emulator/HANDOFF.md",
