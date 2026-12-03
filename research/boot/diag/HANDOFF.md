@@ -207,3 +207,7 @@ REPORT_DIAG7Q.md. Original cache/control selected slices:17408+2048 cases, separ
 ## DIAG.7r — stopped standard batch import
 
 REPORT_DIAG7R.md; 184 synthetic terminal scenarios, 4 new groups, 64 PASS/3 SKIP of67. Complete default strict, partial prefix after full preflight and consent only; terminal cause unknown, no failed payload export; actual interrupted hardware report unavailable. Intermediate checkpoint; continue same iteration.
+
+## DIAG.7s — policy observation comparison
+
+REPORT_DIAG7S.md; new complete/stopped policy-evidence mode, 16 control/field observations per capture, distinguishes two-width agreement, partial and contradictory evidence; 4 new groups,68 PASS/3 SKIP of71. No physical inference, private transfer, writes or gate closure.
