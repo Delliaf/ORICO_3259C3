@@ -239,3 +239,7 @@ REPORT_DIAG7Y.md. Three selected original B0/B1/B2 slices per bank, both backups
 ## DIAG.7z — integrate stock shared-policy signature
 
 REPORT_DIAG7Z.md. Five-field B0/B1/B2 nonzero-branch signature separately labelled, 031 historical candidate first byte retained only when two passes agree. Both actual selected reports 5/5 constants, no owner/runtime/physical proof. Final91 collected/88 PASS/3 SKIP. New importer not run directly on private captures; independent local extraction. Three linked 7x/y/z checkpoints; no hardware/writes/firmware/private transfer or formal gate closure.
+
+## DIAG.8a — selected predicate producer and actual importer qualification
+
+REPORT_DIAG8A.md. Exact original selected geometry tail corroborates W01 word169 bit0 projection in mode0E, zero otherwise; word217 not consulted. Both backup checks identical, mutated hash rejected. Direct exact published media module actual031/050 local compare PASS,14/14, both signatures true. No fresh owner/mode/physical TRIM proof, no hardware or private transfer. Continue related evidence integration.
