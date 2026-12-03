@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-EMU-LEGACY15-W2-GATEWAY-STATUS",
+  "revision": 1,
+  "task_id": "legacy-issue-15/E4A-W2-7702-DADF-gateway-status (LEAD task ID pending)",
+  "role": "EMU",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/emulator",
+  "checkpoint": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
+  "source": [
+    {
+      "commit": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
+      "path": "emulator/tools/w2_gateway_native.py",
+      "blob": "1eba3b839709be5b089740a47b0e237f4248bd9d"
+    },
+    {
+      "commit": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
+      "path": "emulator/tests/test_w2_gateway_native.py",
+      "blob": "1bc08fca3e09eae986f59d023a5e34a31ff34a23"
+    },
+    {
+      "commit": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
+      "path": "emulator/docs/results/E4A_W2_GATEWAY_STATUS.json",
+      "blob": "bea75698b635f30a68d1d9b297b7c1da191651e7"
+    },
+    {
+      "commit": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
+      "path": "emulator/docs/E4A_W2_GATEWAY_STATUS.md",
+      "blob": "5553d466b3a05bc5d34b434d83c69fb04549f7aa"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
+      "path": "emulator/core/session.c",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "commit": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "commit": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
+      "path": "emulator/tools/w2_callback_chain.py",
+      "blob": "85c3fb5d1a1e273b741cfcfcf39ecc92033ccfe9"
+    },
+    {
+      "commit": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
+      "path": "emulator/memory/code_map.py",
+      "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+    },
+    {
+      "commit": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
+      "path": "emulator/hardware/bus.py",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "commit": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
+      "path": "emulator/tools/w2_continuous_loop.py",
+      "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner backup ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+    },
+    {
+      "label": "Owner original raw pair",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "source": [
+        {
+          "commit": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
+          "path": "emulator/tools/w2_gateway_native.py",
+          "blob": "1eba3b839709be5b089740a47b0e237f4248bd9d"
+        },
+        {
+          "commit": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
+          "path": "emulator/tests/test_w2_gateway_native.py",
+          "blob": "1bc08fca3e09eae986f59d023a5e34a31ff34a23"
+        },
+        {
+          "commit": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
+          "path": "emulator/docs/results/E4A_W2_GATEWAY_STATUS.json",
+          "blob": "bea75698b635f30a68d1d9b297b7c1da191651e7"
+        },
+        {
+          "commit": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
+          "path": "emulator/docs/E4A_W2_GATEWAY_STATUS.md",
+          "blob": "5553d466b3a05bc5d34b434d83c69fb04549f7aa"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+        },
+        {
+          "label": "Owner original raw pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3",
+        "native_cpu_abi": 15,
+        "host_library_sha256": "62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Original PC7702 and original 7CCF computed dispatcher are explicitly selected lab entries; the physical autonomous source of entering 7702 or dispatching a callback is not established by a reset trace.",
+        "Initial software bit address0x72 set and XDATA000F status0 or1 are explicitly supplied test observations, not device measurements. A true hardware producer or status protocol is not inferred.",
+        "Original DADF writes 7E20=5A and IRAM68/69=C746; original 714E clears bit72 conditional on modeled status1. No direct fixture mutation of these internal values after entry, but original XDATA status is a modeled external stimulus.",
+        "Extra original subsidiary paths 70AA/5008, D4F5/346C and CD45/0017 have fail-closed boundaries; no general XDATA/SFR reads, IRQ, timing or physical inter-window access is assumed.",
+        "Actual native CPU source is old pinned ABI15 library with scoped W2 reconnect; no C CPU changes this stage, no target firmware binary, actual ROM/ABI link, hardware/persistence qualification, EQ admission or formal F03/F05 G0–G6 gate closure."
+      ],
+      "id": "EMU-original-W2-7702-DADF-C746-status-transition",
+      "command": "orico-run --heavy emulator python3 -B -m emulator.tools.w2_gateway_native <verified-private-original-zip> --out <new-private-file>; repeat clean process and cmp",
+      "expected": "Both original W2 views and four register banks, genuine DADF XDATA7E20=5A and 68/69=C746 producer, 7702 JNB gate, 70A1 status0 vs1, 714E original bit72 clear, subsequent 7CCF/5AE6 original callback chain; exact replay; unexplained MMIO fail-closed.",
+      "actual": "1024 original native cases per run,1024 exact in-process replays, two complete byte-identical fresh reports. Direct C746:512 cases (128 D2DB,256 zero-7E20 bounds,128 bit72 bounds). DADF producer:256 cases (128 D2DB,128 external MMIO bounds). PC7702:256 cases (64 modeled status1 original 714E clears bit72 and later D2DB/BB21/6A76 succeeds;64 status0 no clear,64+64 mode1 MMIO 5008 fault). 32 PC7702-group nested DF58 returns. Both views agree; no physical event/source claim.",
+      "result_sha256": "70102d81e2780c61d72d87a3ea9fb35095641041d6915c0ce469b91e37ccbfcd",
+      "oracle": "Verified original native W2 CODE and actual original firmware source write/read/branch/bit-clear sites; strict exact-site XDATA contract; status input explicit and not physically sourced",
+      "engine": "ABI15 original CPU binary sha256 62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13",
+      "negative_controls": [
+        "Status0 does not clear bit72 or reach D2DB and repeated C746 remains selected",
+        "Bit0-set alternative halts at unsupported 5008 read",
+        "Zero 7E20 direct-entry and unqualified helper MMIO stop without fabricated data",
+        "Without original DADF write, produced-mode read of7E20=5A is forbidden"
+      ]
+    },
+    {
+      "source": [
+        {
+          "commit": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
+          "path": "emulator/tools/w2_gateway_native.py",
+          "blob": "1eba3b839709be5b089740a47b0e237f4248bd9d"
+        },
+        {
+          "commit": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
+          "path": "emulator/tests/test_w2_gateway_native.py",
+          "blob": "1bc08fca3e09eae986f59d023a5e34a31ff34a23"
+        },
+        {
+          "commit": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
+          "path": "emulator/docs/results/E4A_W2_GATEWAY_STATUS.json",
+          "blob": "bea75698b635f30a68d1d9b297b7c1da191651e7"
+        },
+        {
+          "commit": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
+          "path": "emulator/docs/E4A_W2_GATEWAY_STATUS.md",
+          "blob": "5553d466b3a05bc5d34b434d83c69fb04549f7aa"
+        }
+      ],
+      "inputs": [],
+      "tool_versions": {
+        "python": "3.12.3",
+        "native_cpu_abi": 15,
+        "host_library_sha256": "62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Original PC7702 and original 7CCF computed dispatcher are explicitly selected lab entries; the physical autonomous source of entering 7702 or dispatching a callback is not established by a reset trace.",
+        "Initial software bit address0x72 set and XDATA000F status0 or1 are explicitly supplied test observations, not device measurements. A true hardware producer or status protocol is not inferred.",
+        "Original DADF writes 7E20=5A and IRAM68/69=C746; original 714E clears bit72 conditional on modeled status1. No direct fixture mutation of these internal values after entry, but original XDATA status is a modeled external stimulus.",
+        "Extra original subsidiary paths 70AA/5008, D4F5/346C and CD45/0017 have fail-closed boundaries; no general XDATA/SFR reads, IRQ, timing or physical inter-window access is assumed.",
+        "Actual native CPU source is old pinned ABI15 library with scoped W2 reconnect; no C CPU changes this stage, no target firmware binary, actual ROM/ABI link, hardware/persistence qualification, EQ admission or formal F03/F05 G0–G6 gate closure."
+      ],
+      "id": "EMU-7702-source-only-guard-regression",
+      "command": "orico-run --heavy emulator bash -lc 'python3 -B -m unittest discover -s emulator/tests -q; cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic emulator/core/cpu.c emulator/tests/test_cpu.c -o emulator/build/test_cpu; emulator/build/test_cpu'",
+      "expected": "Fail closed exact PC/address/value and source/status distinction, original software JNB/CLR opcode, CPU replay/identity; old emulation suite unaffected",
+      "actual": "230 Python tests PASS in31.745s including7 new groups; C CPU18 groups/598884 step/trap checks PASS including256 opcode classifications. All exact site, malformed snapshot, cross-profile, no source read-before-write, alternate status and bit72 tests pass.",
+      "result_sha256": null,
+      "oracle": "Isolated source-checked bit72 and 7702 opcode controls, strict XDATA traceback/snapshot and historical CPU regression",
+      "engine": "Python ABI15 wrapper, C native host CPU",
+      "negative_controls": [
+        "Wrong PC, value or unqualified XDATA operation fails atomically",
+        "Cross-profile/snapshot trace/values tampering rejected",
+        "Synthetic CODE verifies original JNB and CLR bit72 across four register banks without broad SFR admission",
+        "No source-published or test-injected fake XDATA7E20=5A in DADF mode"
+      ]
+    }
+  ],
+  "limitations": [
+    "Original PC7702 and original 7CCF computed dispatcher are explicitly selected lab entries; the physical autonomous source of entering 7702 or dispatching a callback is not established by a reset trace.",
+    "Initial software bit address0x72 set and XDATA000F status0 or1 are explicitly supplied test observations, not device measurements. A true hardware producer or status protocol is not inferred.",
+    "Original DADF writes 7E20=5A and IRAM68/69=C746; original 714E clears bit72 conditional on modeled status1. No direct fixture mutation of these internal values after entry, but original XDATA status is a modeled external stimulus.",
+    "Extra original subsidiary paths 70AA/5008, D4F5/346C and CD45/0017 have fail-closed boundaries; no general XDATA/SFR reads, IRQ, timing or physical inter-window access is assumed.",
+    "Actual native CPU source is old pinned ABI15 library with scoped W2 reconnect; no C CPU changes this stage, no target firmware binary, actual ROM/ABI link, hardware/persistence qualification, EQ admission or formal F03/F05 G0–G6 gate closure."
+  ],
+  "negative_results": [
+    "Status0 does not clear bit72 or reach D2DB and repeated C746 remains selected",
+    "Bit0-set alternative halts at unsupported 5008 read",
+    "Zero 7E20 direct-entry and unqualified helper MMIO stop without fabricated data",
+    "Without original DADF write, produced-mode read of7E20=5A is forbidden",
+    "Wrong PC, value or unqualified XDATA operation fails atomically",
+    "Cross-profile/snapshot trace/values tampering rejected",
+    "Synthetic CODE verifies original JNB and CLR bit72 across four register banks without broad SFR admission",
+    "No source-published or test-injected fake XDATA7E20=5A in DADF mode"
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "CLASSIC",
+    "DIAG",
+    "W01",
+    "GHIDRA",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "41f9f1ef19fa3fe4bcd8df716162f8bb0742dd6d",
+    "path": "emulator/HANDOFF.md",
+    "blob": "a8cbcdb98327f60517247c42b804b56ff23bc754"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
