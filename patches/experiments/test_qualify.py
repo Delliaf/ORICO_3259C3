@@ -30,7 +30,7 @@ class Qualification(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"latest emulator mismatch"):latest.verify_sources(root,dest)
     def test_restore_lock(self):
         lock=json.loads(restore.LOCK.read_text())
-        self.assertEqual(len(restore.validate_lock(lock)["sources"]),142)
+        self.assertEqual(len(restore.validate_lock(lock)["sources"]),250)
         lock["sources"][0]["path"]="../escape"
         with self.assertRaises(ValueError):restore.validate_lock(lock)
     def test_environment_missing(self):

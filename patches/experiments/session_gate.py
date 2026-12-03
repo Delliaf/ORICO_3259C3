@@ -35,17 +35,25 @@ def verified_sources(root,dest,abi=8):
                      "unpinned session dependency: "+path)
         out=dest/p;out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(data)
 
-def gate(raw,packed,root,*,manifest=None,taskfile_source=None,capacity=False):
+def gate(raw,packed,root,*,manifest=None,taskfile_source=None,capacity=False,cross_window=False):
     base.require(base.legacy.sha(raw)==base.legacy.SHA,"session baseline")
     base.packer.verify(packed)
     abi=select_abi(root.resolve())
     with tempfile.TemporaryDirectory(prefix="orico-w08-session-") as directory:
         td=Path(directory);verified_sources(root.resolve(),td,abi)
         shutil.copyfile(HERE/"session_probe.py",td/"session_probe.py")
+        args=[]
+        if cross_window:
+            import cross_policy
+            cross_policy.check(raw,packed,manifest)
+            for name in ("cross_policy.py","cross_views.py"):
+                shutil.copyfile(HERE/name,td/name)
+            (td/"cross.json").write_text(json.dumps(manifest))
+            args=["--cross-manifest","cross.json"]
         (td/"original.bin").write_bytes(raw);(td/"candidate.bin").write_bytes(packed)
         base.run([sys.executable,"-E","-s","-B","-m","emulator.tools.build"],td)
         result=json.loads(base.run([sys.executable,"-E","-s","-B",td/"session_probe.py","original.bin","candidate.bin",
-                                   base.legacy.sha(packed),str(abi)],td,timeout=300))
+                                   base.legacy.sha(packed),str(abi),*args],td,timeout=300))
         base.require(result["chain_pairs"]==176 and result["success_pairs"]==128 and
                      result["expected_failure_pairs"]==48 and result["event_pairs"]==8 and
                      result["healthy_port_pending_pairs"]==6 and result["identical_results"] is True and
@@ -63,4 +71,4 @@ def gate(raw,packed,root,*,manifest=None,taskfile_source=None,capacity=False):
         if capacity:
             import capacity_guard
             result["capacity_provenance"]=capacity_guard.gate(raw,packed,manifest,td/"emulator/core",td,checked=capacity=="checked") if abi==9 else {"status":"not-run","reason":"ABI9 capacity oracle required"}
-    return {"emulator_pin":PINS[abi][0],"session_abi":abi,**result}
+    return {"emulator_pin":PINS[abi][0],"session_abi":abi,"cross_window_exception":cross_window,**result}

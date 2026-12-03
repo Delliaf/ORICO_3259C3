@@ -60,3 +60,7 @@ Four additional SDCC-linked W2 candidates are report-only, not default Hybrid mo
 ## W08.18 — cross-window EXP05
 
 `cross_eval.py` reconstructs the exact prior four-module W2 Hybrid and combines three registered W1b0 initializers, independently validates all views, runs actual packed startup and current C09B and local W2 gates. Historical ABI9/14 session and parking gates requiring unchanged W1 remain excluded from this joint experiment; no default profile or output. See [W08.18](../../release/handoffs/2026-12-03-W08.18-cross-window.md).
+
+## W08.19 — cross-window qualification command
+
+Restore the 250-source lock with `restore_env.py`, then `python3 patches/experiments/cross_complete.py /owner-local/binaries_only.zip --environment-root /owner-local/w08-env-250`. Exact W08.18 image-only opt-in for historical W1 guards; independent standard C52 and current 240B startup. All three stages completed individually and aggregate checked; full wrapper not rerun in one invocation. Report-only; see [W08.19](../../release/handoffs/2026-12-03-W08.19-complete-gates.md).

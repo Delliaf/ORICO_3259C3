@@ -154,7 +154,7 @@ def main(argv=None):
         try:
             record=json.loads((env/"environment.json").read_text())
             require(record["lock_sha256"]==restore_env.sha(restore_env.LOCK.read_bytes(),"sha256"),"environment lock mismatch")
-            require(record["verified_sources"]==142 and record["verified_packages"]==3,"environment incomplete")
+            require(record["verified_sources"]==250 and record["verified_packages"]==3,"environment incomplete")
             toolchain=env/"toolchain/root/usr"
             require((toolchain/"bin/sdcc").is_file() and (toolchain/"bin/ucsim_51").is_file(),"toolchain missing")
         except (OSError,ValueError,TypeError,KeyError) as e:

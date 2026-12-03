@@ -729,6 +729,546 @@
       "path": "deps/ghidra-w08/tools/ghidra-jms56x/native_event_caller.c",
       "sha": "45c726cb6caa41b0e51e21e2a68f842889a8b5e0",
       "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/bfd18d2ad6416a6e7ba511b3c3ec11e561a7d342/tools/ghidra-jms56x/native_event_caller.c"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/core/cpu.c",
+      "sha": "869e3277aa83a5784eafd71ac6482cec049865c9",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/core/cpu.c"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/core/cpu.h",
+      "sha": "7b5c698ab8d9ae2db1d7fd9789f89308b749de8a",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/core/cpu.h"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/core/session.c",
+      "sha": "a25120077e70df6fd94ed475dc640950dda6ebbd",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/core/session.c"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/core/w1_cpu.h",
+      "sha": "6531553378c6b952ba20e4a86b016140fcd49eb8",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/core/w1_cpu.h"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/hardware/bus.py",
+      "sha": "e1e9f93932b5af30e65e65329d8999accd6a0be9",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/hardware/bus.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/hardware/events.py",
+      "sha": "08ce1877fb9bc38487d6ad71a27e8d91cf4bd8d1",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/hardware/events.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/hardware/irq.py",
+      "sha": "933ee82416b677d608897f1e1a3237ce1134a3ca",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/hardware/irq.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/hardware/reset.py",
+      "sha": "b6463a1ec551b5a419a5e7b7124b971f3ae7bc5b",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/hardware/reset.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/hardware/spi_pio.py",
+      "sha": "075a000bef4d992872a16d8eaf864e7dd8ba1a15",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/hardware/spi_pio.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/memory/code_map.py",
+      "sha": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/memory/code_map.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/memory/codec.py",
+      "sha": "b5acec43035105cb99af4f02c80df14c85ee09f3",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/memory/codec.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/memory/spi.py",
+      "sha": "44d42f5355da1ef1f110e42a7f0b9c036d0921f7",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/memory/spi.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/runner.py",
+      "sha": "098404ffc35bfd181a841e0b4781c7bac901af4d",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/runner.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/storage/ata.py",
+      "sha": "b9144d26a56bd74db5fa3022201abf6aff004d75",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/storage/ata.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/storage/completion.py",
+      "sha": "643515c9d1feba084bb3dd8719f09a31eef3a820",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/storage/completion.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/storage/dma.py",
+      "sha": "166b0a2f8d3d333323cf2931915228b981e8e9b2",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/storage/dma.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/storage/file_media.py",
+      "sha": "34a74e347fc4bc9fbc458e1db952978d178493aa",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/storage/file_media.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/storage/integrity.py",
+      "sha": "c9d50295107259ba21de8187700d725bdf0ce789",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/storage/integrity.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/storage/main_loop.py",
+      "sha": "8425ed761773be9b3ec6b7ab8bff00fe605ba463",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/storage/main_loop.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/storage/media.py",
+      "sha": "2a4dacd3fe082ab541ff1f0c0c5d0b8a00693687",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/storage/media.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/storage/readback.py",
+      "sha": "4a14b0986666ec6dfd6276358e107298cd97a3ff",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/storage/readback.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/storage/request_gate.py",
+      "sha": "1e4678c1f937276a7c1cb17f38da312065f7aa82",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/storage/request_gate.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/storage/scheduler.py",
+      "sha": "616b2371af2a0841e94e7f2486608391b640c77c",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/storage/scheduler.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/storage/service_queue.py",
+      "sha": "398e356632a0bdea33b4a662bc31d1911d7f9c70",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/storage/service_queue.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/storage/taskfile.py",
+      "sha": "143061c0628d9afbd8dc5f5d7fd0b4926592da2f",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/storage/taskfile.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/ata_checksum_probe.py",
+      "sha": "020f922e3c113bf298cdeb4e26e75c9ecbd6409f",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/ata_checksum_probe.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/boot_probe.py",
+      "sha": "690622f891591f431b6cdc6923474a993e41ac7b",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/boot_probe.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/booted_service.py",
+      "sha": "84c4e9258baa0165f5f7033fcdd0d67969e35232",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/booted_service.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/build.py",
+      "sha": "f78025bf74fb290bd60e57eafdd868ac82ea5ffb",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/build.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/completion_probe.py",
+      "sha": "b2e251182a1322fe6c8fcd3bb42140eb16f73869",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/completion_probe.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/deferred_ata_probe.py",
+      "sha": "abd1d2bfcb90dacdae1ede55b5758740cb76b66b",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/deferred_ata_probe.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/differential.py",
+      "sha": "d5f6af92fbe08bf40883885a0e9bc1a0288dfa41",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/differential.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/event_probe.py",
+      "sha": "a7ad615d4ff74605232e0f38be70acd7a0f87b8f",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/event_probe.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/finalizer_chain_probe.py",
+      "sha": "d801666d3afa41dfa7ecf38ab5b5211fdd628745",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/finalizer_chain_probe.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/ghidra_compare.py",
+      "sha": "f9f301f8de9f13d6a6404c451de07a4468cb30c8",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/ghidra_compare.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/integrity_probe.py",
+      "sha": "c6987f4099f8270a76fd47514b29a51a7d0c61d2",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/integrity_probe.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/irq_probe.py",
+      "sha": "a2b003d2d29d2fad2d35a267afb622a5566c537e",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/irq_probe.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/isr_matrix.py",
+      "sha": "8620b80a742ae430fe5fd7ac6a9d47963aaa7501",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/isr_matrix.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/main_loop_probe.py",
+      "sha": "b32f71fe327d42a42dfeb0a3bd16b582369e2f6b",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/main_loop_probe.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/main_loop_service.py",
+      "sha": "15ed1916d8be1982aa220d3686cc168ab78817a4",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/main_loop_service.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/persistent_probe.py",
+      "sha": "1525f2600739a88dfda792582a50c5d6c092b097",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/persistent_probe.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/persistent_service.py",
+      "sha": "69edd57571c1d83d2ad00b12c5ce497ae7196b55",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/persistent_service.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/queue_probe.py",
+      "sha": "9f7c88509b0b9a4aeecd39d60de3d1eb2c0b1226",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/queue_probe.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/readback_probe.py",
+      "sha": "0895082f0255b36b3ceaca74a47a03a26d733c79",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/readback_probe.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/request_gate_probe.py",
+      "sha": "cf5a71f76e3682b182154cf1f963eac775d8cb3a",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/request_gate_probe.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/spi_probe.py",
+      "sha": "d6e8344038c68d45182f2318d26f1290e88e8fde",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/spi_probe.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/startup.py",
+      "sha": "8fe4954619a1406ef669734007e9cf7521227bf6",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/startup.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/startup_probe.py",
+      "sha": "5b51f2ee90df66ac433897340c6a67dd394b120d",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/startup_probe.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/taskfile_probe.py",
+      "sha": "9ed30d227ffb4e735c13826b6de888dae32f49b0",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/taskfile_probe.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/w2_bab8.py",
+      "sha": "dac2302a6f09260131aed0473e2ac109de95b21a",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/w2_bab8.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/w2_c09b.py",
+      "sha": "4785bd85946d3e0d4212975b18dfa459485b46f9",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/w2_c09b.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/w2_startup.py",
+      "sha": "7ad34ce3cd6a5a3e472437f1f4f0273b30534620",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/w2_startup.py"
+    },
+    {
+      "path": "deps/emu-c09b/emulator/tools/write_lifecycle_probe.py",
+      "sha": "f036ac54bdfd3ad2813b92f0c9aae26e885be405",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/340534fd15c62f6fc96e588ecad42252d02808b2/emulator/tools/write_lifecycle_probe.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/core/cpu.c",
+      "sha": "869e3277aa83a5784eafd71ac6482cec049865c9",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/core/cpu.c"
+    },
+    {
+      "path": "deps/emu-240b/emulator/core/cpu.h",
+      "sha": "7b5c698ab8d9ae2db1d7fd9789f89308b749de8a",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/core/cpu.h"
+    },
+    {
+      "path": "deps/emu-240b/emulator/core/session.c",
+      "sha": "a25120077e70df6fd94ed475dc640950dda6ebbd",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/core/session.c"
+    },
+    {
+      "path": "deps/emu-240b/emulator/core/w1_cpu.h",
+      "sha": "6531553378c6b952ba20e4a86b016140fcd49eb8",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/core/w1_cpu.h"
+    },
+    {
+      "path": "deps/emu-240b/emulator/hardware/bus.py",
+      "sha": "e1e9f93932b5af30e65e65329d8999accd6a0be9",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/hardware/bus.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/hardware/events.py",
+      "sha": "08ce1877fb9bc38487d6ad71a27e8d91cf4bd8d1",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/hardware/events.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/hardware/irq.py",
+      "sha": "933ee82416b677d608897f1e1a3237ce1134a3ca",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/hardware/irq.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/hardware/reset.py",
+      "sha": "b6463a1ec551b5a419a5e7b7124b971f3ae7bc5b",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/hardware/reset.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/hardware/spi_pio.py",
+      "sha": "075a000bef4d992872a16d8eaf864e7dd8ba1a15",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/hardware/spi_pio.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/memory/code_map.py",
+      "sha": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/memory/code_map.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/memory/codec.py",
+      "sha": "b5acec43035105cb99af4f02c80df14c85ee09f3",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/memory/codec.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/memory/spi.py",
+      "sha": "44d42f5355da1ef1f110e42a7f0b9c036d0921f7",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/memory/spi.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/runner.py",
+      "sha": "098404ffc35bfd181a841e0b4781c7bac901af4d",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/runner.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/storage/ata.py",
+      "sha": "b9144d26a56bd74db5fa3022201abf6aff004d75",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/storage/ata.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/storage/completion.py",
+      "sha": "643515c9d1feba084bb3dd8719f09a31eef3a820",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/storage/completion.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/storage/dma.py",
+      "sha": "166b0a2f8d3d333323cf2931915228b981e8e9b2",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/storage/dma.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/storage/file_media.py",
+      "sha": "34a74e347fc4bc9fbc458e1db952978d178493aa",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/storage/file_media.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/storage/integrity.py",
+      "sha": "c9d50295107259ba21de8187700d725bdf0ce789",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/storage/integrity.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/storage/main_loop.py",
+      "sha": "8425ed761773be9b3ec6b7ab8bff00fe605ba463",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/storage/main_loop.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/storage/media.py",
+      "sha": "2a4dacd3fe082ab541ff1f0c0c5d0b8a00693687",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/storage/media.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/storage/readback.py",
+      "sha": "4a14b0986666ec6dfd6276358e107298cd97a3ff",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/storage/readback.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/storage/request_gate.py",
+      "sha": "1e4678c1f937276a7c1cb17f38da312065f7aa82",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/storage/request_gate.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/storage/scheduler.py",
+      "sha": "616b2371af2a0841e94e7f2486608391b640c77c",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/storage/scheduler.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/storage/service_queue.py",
+      "sha": "398e356632a0bdea33b4a662bc31d1911d7f9c70",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/storage/service_queue.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/storage/taskfile.py",
+      "sha": "143061c0628d9afbd8dc5f5d7fd0b4926592da2f",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/storage/taskfile.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/ata_checksum_probe.py",
+      "sha": "020f922e3c113bf298cdeb4e26e75c9ecbd6409f",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/ata_checksum_probe.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/boot_probe.py",
+      "sha": "690622f891591f431b6cdc6923474a993e41ac7b",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/boot_probe.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/booted_service.py",
+      "sha": "84c4e9258baa0165f5f7033fcdd0d67969e35232",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/booted_service.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/build.py",
+      "sha": "f78025bf74fb290bd60e57eafdd868ac82ea5ffb",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/build.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/completion_probe.py",
+      "sha": "b2e251182a1322fe6c8fcd3bb42140eb16f73869",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/completion_probe.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/deferred_ata_probe.py",
+      "sha": "abd1d2bfcb90dacdae1ede55b5758740cb76b66b",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/deferred_ata_probe.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/differential.py",
+      "sha": "d5f6af92fbe08bf40883885a0e9bc1a0288dfa41",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/differential.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/event_probe.py",
+      "sha": "a7ad615d4ff74605232e0f38be70acd7a0f87b8f",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/event_probe.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/finalizer_chain_probe.py",
+      "sha": "d801666d3afa41dfa7ecf38ab5b5211fdd628745",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/finalizer_chain_probe.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/ghidra_compare.py",
+      "sha": "f9f301f8de9f13d6a6404c451de07a4468cb30c8",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/ghidra_compare.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/integrity_probe.py",
+      "sha": "c6987f4099f8270a76fd47514b29a51a7d0c61d2",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/integrity_probe.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/irq_probe.py",
+      "sha": "a2b003d2d29d2fad2d35a267afb622a5566c537e",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/irq_probe.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/isr_matrix.py",
+      "sha": "8620b80a742ae430fe5fd7ac6a9d47963aaa7501",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/isr_matrix.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/main_loop_probe.py",
+      "sha": "b32f71fe327d42a42dfeb0a3bd16b582369e2f6b",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/main_loop_probe.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/main_loop_service.py",
+      "sha": "15ed1916d8be1982aa220d3686cc168ab78817a4",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/main_loop_service.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/persistent_probe.py",
+      "sha": "1525f2600739a88dfda792582a50c5d6c092b097",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/persistent_probe.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/persistent_service.py",
+      "sha": "69edd57571c1d83d2ad00b12c5ce497ae7196b55",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/persistent_service.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/queue_probe.py",
+      "sha": "9f7c88509b0b9a4aeecd39d60de3d1eb2c0b1226",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/queue_probe.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/readback_probe.py",
+      "sha": "0895082f0255b36b3ceaca74a47a03a26d733c79",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/readback_probe.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/request_gate_probe.py",
+      "sha": "cf5a71f76e3682b182154cf1f963eac775d8cb3a",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/request_gate_probe.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/spi_probe.py",
+      "sha": "d6e8344038c68d45182f2318d26f1290e88e8fde",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/spi_probe.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/startup.py",
+      "sha": "8fe4954619a1406ef669734007e9cf7521227bf6",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/startup.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/startup_probe.py",
+      "sha": "5b51f2ee90df66ac433897340c6a67dd394b120d",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/startup_probe.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/taskfile_probe.py",
+      "sha": "9ed30d227ffb4e735c13826b6de888dae32f49b0",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/taskfile_probe.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/w2_bab8.py",
+      "sha": "dac2302a6f09260131aed0473e2ac109de95b21a",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/w2_bab8.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/w2_c09b.py",
+      "sha": "4785bd85946d3e0d4212975b18dfa459485b46f9",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/w2_c09b.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/w2_foreground_entry.py",
+      "sha": "96aea28605b4a45828f78d97a9eed9265ab7fc34",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/w2_foreground_entry.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/w2_startup.py",
+      "sha": "7ad34ce3cd6a5a3e472437f1f4f0273b30534620",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/w2_startup.py"
+    },
+    {
+      "path": "deps/emu-240b/emulator/tools/write_lifecycle_probe.py",
+      "sha": "f036ac54bdfd3ad2813b92f0c9aae26e885be405",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/3f9584fa8356ab3024f0287089d49bb3c00d7a17/emulator/tools/write_lifecycle_probe.py"
+    },
+    {
+      "path": "deps/ghidra-w08/tools/ghidra-jms56x/native_w1_startup_replay.c",
+      "sha": "0349c77e9c8155076bd06648f3ed0b8ad38c08da",
+      "url": "https://raw.githubusercontent.com/Delliaf/ORICO_3259C3/86bf70e6019388d5a821d055bfa9963be3306ea6/tools/ghidra-jms56x/native_w1_startup_replay.c"
     }
   ]
 }

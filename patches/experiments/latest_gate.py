@@ -23,16 +23,24 @@ def verify_sources(root,dest):
         out=dest/p;out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(data)
     return {name:pins["files"]["emulator/core/"+name] for name in ("cpu.c","cpu.h","w1_cpu.h")}
 
-def gate(raw,packed,root,carry=False,*,manifest=None,taskfile_source=None,capacity=None):
+def gate(raw,packed,root,carry=False,*,manifest=None,taskfile_source=None,capacity=None,cross_window=False):
     base.require(base.legacy.sha(raw)==base.legacy.SHA,"latest baseline")
     base.packer.verify(packed)
     with tempfile.TemporaryDirectory(prefix="orico-w08-abi14-") as directory:
         td=Path(directory);core=verify_sources(root.resolve(),td)
         shutil.copyfile(HERE/"latest_probe.py",td/"latest_probe.py")
+        args=[]
+        if cross_window:
+            import cross_policy
+            cross_policy.check(raw,packed,manifest)
+            for name in ("cross_policy.py","cross_views.py"):
+                shutil.copyfile(HERE/name,td/name)
+            (td/"cross.json").write_text(json.dumps(manifest))
+            args=["--cross-manifest","cross.json"]
         (td/"original.bin").write_bytes(raw);(td/"candidate.bin").write_bytes(packed)
         base.run([sys.executable,"-E","-s","-B","-m","emulator.tools.build"],td)
         result=json.loads(base.run([sys.executable,"-E","-s","-B",td/"latest_probe.py","original.bin","candidate.bin",
-                                   base.legacy.sha(packed)],td,timeout=300))
+                                   base.legacy.sha(packed),*args],td,timeout=300))
         base.require(result["sessions"]==16 and result["successful_commands"]==240 and
                      result["faulted_commands"]==16 and result["loop_turns"]==2992 and
                      result["identical_results"] is True,"latest main-loop gate incomplete")
@@ -46,4 +54,4 @@ def gate(raw,packed,root,carry=False,*,manifest=None,taskfile_source=None,capaci
         if capacity is not None:
             import capacity_guard
             result["capacity_provenance"]=capacity_guard.gate(raw,packed,manifest,td/"emulator/core",td,checked=capacity)
-    return {"emulator_pin":PIN,"session_abi":ABI,**result}
+    return {"emulator_pin":PIN,"session_abi":ABI,"cross_window_exception":cross_window,**result}

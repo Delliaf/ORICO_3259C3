@@ -21,7 +21,7 @@ MUTATIONS=(("drop-debounce",0xb89f,"12d903","02b8cf"),
            ("replace-flush",0xd34f,"74ea","74e7"),
            ("replace-standby",0xd37b,"74e0","74e1"))
 
-def protect(raw,image):
+def protect(raw,image,*,w1_reference=None):
     base.require(len(raw)==len(image),"parking image size")
     for p in base.packer.W2:
         for a,b in SPANS:
@@ -34,8 +34,9 @@ def protect(raw,image):
             key=raw[pos+2];base.require(key not in table,"duplicate CDB key")
             table[key]=dest;pos+=3
         base.require(table.get(0x1b)==0x49e9 and raw[p+0x49e9:p+0x49ec]==bytes.fromhex("1233d2"),"STOP route")
+    reference=raw if w1_reference is None else w1_reference
     for p in base.legacy.BANKS:
-        base.require(raw[p+0x1000:p+0x10000]==image[p+0x1000:p+0x10000],"parking W1 packed change")
+        base.require(reference[p+0x1000:p+0x10000]==image[p+0x1000:p+0x10000],"parking W1 packed change")
 
 def no_core():
     import resource
@@ -51,9 +52,13 @@ def checked_result(p):
     base.require(result==EXPECTED and all(type(v) is int for v in result.values()),"parking summary mismatch")
     return result
 
-def gate(raw,image,manifest,source,core,td):
+def gate(raw,image,manifest,source,core,td,*,cross_window=False):
     # Caller verifies exact source/core blobs before passing them.
-    protect(raw,image)
+    reference=None
+    if cross_window:
+        import cross_policy
+        reference=cross_policy.check(raw,image,manifest)
+    protect(raw,image,w1_reference=reference)
     old=td/"parking-original.bin";new=td/"parking-candidate.bin";exe=td/"test-parking"
     old.write_bytes(raw);new.write_bytes(image)
     base.run(["gcc","-std=c11","-O2","-Wall","-Wextra","-Werror","-pedantic",
@@ -73,7 +78,7 @@ def gate(raw,image,manifest,source,core,td):
         base.require(p.returncode!=0 and ("Assertion" in p.stderr or "trap pc=" in p.stderr),
                      "parking oracle missed mutation: "+name)
         badpath.unlink();rejected.append(name)
-    return {**result,"pairs":28816,"protected_w2_spans":48,"both_w1_identical":True,
+    return {**result,"pairs":28816,"protected_w2_spans":48,"both_w1_identical":not cross_window,"registered_w1_exception":cross_window,
             "negative_controls_rejected":rejected,"repeat_native_reports_identical":True,
             "physical_park_proven":False,"detach_completion_proven":False,
             "hardware_validated":False,"release_approved":False}

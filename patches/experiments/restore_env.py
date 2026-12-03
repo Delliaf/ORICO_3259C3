@@ -30,7 +30,7 @@ def sha(data,kind):
 def validate_lock(lock):
     require(lock["schema"]==1 and lock["repository"]=="Delliaf/ORICO_3259C3" and
             lock["architecture"]=="linux-amd64","dependency lock identity")
-    require(len(lock["sources"])==142 and len(lock["packages"])==3,"dependency lock count")
+    require(len(lock["sources"])==250 and len(lock["packages"])==3,"dependency lock count")
     paths=set()
     for x in lock["sources"]+lock["packages"]:
         p=Path(x["path"])

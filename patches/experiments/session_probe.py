@@ -41,9 +41,17 @@ def main():
     require(__debug__,"upstream assertions must remain enabled")
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("original",type=Path);p.add_argument("candidate",type=Path);p.add_argument("sha");p.add_argument("abi",type=int,choices=(8,9))
+    p.add_argument("--cross-manifest",type=Path)
     a=p.parse_args()
-    stock=parse(a.original.read_bytes(),BASELINE);candidate=parse(a.candidate.read_bytes(),a.sha)
-    require(all(stock.code(b,1)==candidate.code(b,1) for b in (0,1)),"W1 changed")
+    raw=a.original.read_bytes();packed=a.candidate.read_bytes()
+    stock=parse(raw,BASELINE);candidate=parse(packed,a.sha)
+    if a.cross_manifest:
+        from cross_policy import check_hashes
+        from cross_views import validate
+        check_hashes(raw,packed)
+        validate(stock,candidate,json.loads(a.cross_manifest.read_text())["edits"],require)
+    else:
+        require(all(stock.code(b,1)==candidate.code(b,1) for b in (0,1)),"W1 changed")
     old,old_events=run(stock);new,new_events=run(candidate)
     require(old==new and old_events==new_events,"ABI8 packed behavior mismatch")
     require(len(new)==176 and len(new_events)==8,"incomplete ABI8 scenario count")

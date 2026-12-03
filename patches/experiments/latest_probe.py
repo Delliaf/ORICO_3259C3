@@ -23,9 +23,17 @@ def main():
     require(__debug__,"upstream assertions disabled")
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("original",type=Path);p.add_argument("candidate",type=Path);p.add_argument("sha")
+    p.add_argument("--cross-manifest",type=Path)
     a=p.parse_args()
-    stock=parse(a.original.read_bytes(),BASELINE);candidate=parse(a.candidate.read_bytes(),a.sha)
-    require(all(stock.code(b,1)==candidate.code(b,1) for b in (0,1)),"unexpected W1 change")
+    raw=a.original.read_bytes();packed=a.candidate.read_bytes()
+    stock=parse(raw,BASELINE);candidate=parse(packed,a.sha)
+    if a.cross_manifest:
+        from cross_policy import check_hashes
+        from cross_views import validate
+        check_hashes(raw,packed)
+        validate(stock,candidate,json.loads(a.cross_manifest.read_text())["edits"],require)
+    else:
+        require(all(stock.code(b,1)==candidate.code(b,1) for b in (0,1)),"unexpected W1 change")
     old=execute(stock);new=execute(candidate)
     require(old==new,"ABI14 main-loop original/candidate mismatch")
     rows=new["rows"]
