@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "record_type": "resume",
+  "role": "INFRA",
+  "instruction_version": "1.0",
+  "branch": "docs/infra-recovery-20261203",
+  "pr": 34,
+  "issues": [
+    17
+  ],
+  "verified_checkpoint": "c9e51707feb3fda8a90540d24a427cd4b8121cf6",
+  "observed_head": "c9e51707feb3fda8a90540d24a427cd4b8121cf6",
+  "owned_paths": [
+    "docs/infra/",
+    "docs/management/state/INFRA.json",
+    "ARTIFACTS.md (after explicit handoff)",
+    "coordination tooling and workflows (existing scope; coordinated changes only)"
+  ],
+  "dependencies": [
+    {
+      "commit": "984fe031de400fafffe76c53684eea1bcb7b6082",
+      "path": "docs/decisions/ADR-0003.md",
+      "blob": "053033738a708133ee2726dfbc43a3a1c97a947e"
+    },
+    {
+      "commit": "984fe031de400fafffe76c53684eea1bcb7b6082",
+      "path": "docs/architect/GOVERNANCE.md",
+      "blob": "f198762eb7f35db30b46bfebfbf969a8dc745800"
+    },
+    {
+      "commit": "984fe031de400fafffe76c53684eea1bcb7b6082",
+      "path": "docs/management/ROLES.md",
+      "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+    },
+    {
+      "commit": "984fe031de400fafffe76c53684eea1bcb7b6082",
+      "path": "docs/management/TRANSITION.md",
+      "blob": "ce98a56594072dfeb7c784d2ff7ae8a82502c382"
+    },
+    {
+      "commit": "984fe031de400fafffe76c53684eea1bcb7b6082",
+      "path": "docs/management/MEMORY.md",
+      "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+    },
+    {
+      "commit": "984fe031de400fafffe76c53684eea1bcb7b6082",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    }
+  ],
+  "local_inputs": [],
+  "goal": "Maintain reproducible and economical infrastructure for existing workstreams, with safe CI, isolated compute, artifact provenance and deterministic automation.",
+  "understanding": "ADR-0003 accepted by ARCH; PR35 not merged at inspection. Owner assigns INFRA permanent role. Formal T2/T4 transfer awaits main acceptance and LEAD acknowledgement in #17. Retain caretaker continuity until then, no concurrent editing of root ops.",
+  "current_state": "PR34 open, last recovery documented. ATL orico-infra-lab Stopped, disposable workspace, Free plan one concurrent sandbox, one-hour lifetime, $0.559879 remaining at status read. No compute started during transition. Current private inputs not verified.",
+  "active_tasks": [
+    "Legacy #17 / PR34 infrastructure continuity; no new TASK ID assigned",
+    "T4 readiness and explicit operational ownership handoff to LEAD"
+  ],
+  "completed": [
+    "Three recorded ATL recovery episodes; most recent six pinned worktrees and toolchain smoke tests documented in recovery record",
+    "Parallel request probe: five successful short commands observed sequentially; serialization layer not established",
+    "Read governance, ADR, roles, memory, process and transition at pinned PR35 review commit"
+  ],
+  "unfinished": [
+    "LEAD acknowledgement and main acceptance of governance",
+    "A1/A3/A6 and shared A2/A4/A5 deterministic automation backlog; scope with LEAD/INT/AUDIT/W08 before modifying existing workflow",
+    "Durable ATL storage unavailable/unverified; use local and permitted existing CI first",
+    "Full schema validation of this resume and independent recovery drill NOT RUN"
+  ],
+  "discarded_hypotheses": [
+    "ATL failures are not all credit exhaustion: repeated Stopped states with positive credit were observed; exact service stop cause unavailable",
+    "Five simultaneously active sandboxes unsupported on current plan; serialization probe does not establish cross-chat exclusivity"
+  ],
+  "limitations": [
+    "Historical smoke tests do not establish original-firmware comparison or physical qualification",
+    "No private images, generated lifts or raw diagnostics to public CI",
+    "No new workflow, paid resource, restart, release or hardware action authorized by transition"
+  ],
+  "open_questions": [
+    "LEAD formal acceptance and exact operational ownership effective checkpoint",
+    "Prioritize automation backlog against actual needs; no unapproved workflow changes"
+  ],
+  "consumed_results": [],
+  "tests": [
+    {
+      "id": "historical-emulator-smoke",
+      "source": [
+        {
+          "commit": "fdb452a5a13a5bee858aa762e7b03b9e79056524",
+          "path": "emulator/tools/build.py",
+          "blob": "f78025bf74fb290bd60e57eafdd868ac82ea5ffb"
+        }
+      ],
+      "inputs": [],
+      "command": "python3 -m emulator.tools.build --test",
+      "tool_versions": {},
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "All selected smoke tests pass",
+      "actual": "136 PASS, 23.257s; historical 09:41 UTC run, not rerun",
+      "result_sha256": null,
+      "limitations": [
+        "Historical result summarized in recovery record, raw log disposable"
+      ],
+      "oracle": "Existing test suite",
+      "engine": "Existing emulator build test runner",
+      "negative_controls": [
+        "Not independently inventoried for this smoke record"
+      ]
+    },
+    {
+      "id": "historical-ghidra-smoke",
+      "source": [
+        {
+          "commit": "57226abaca4d5c072ca00249768681d853cfad78",
+          "path": "tools/ghidra-jms56x/test_code_data_audit.py",
+          "blob": "7ef21226c5cb475d3cb15a9380e09a32196ab774"
+        }
+      ],
+      "inputs": [],
+      "command": "python3 test_code_data_audit.py",
+      "tool_versions": {
+        "Ghidra": "12.2",
+        "JDK": "25.0.5.1"
+      },
+      "outcome": "partial",
+      "exit_code": 0,
+      "expected": "Available smoke tests pass",
+      "actual": "10 PASS, 5 SKIP; historical run, not rerun",
+      "result_sha256": null,
+      "limitations": [
+        "Pinned evidence absent; not original/native comparison"
+      ],
+      "oracle": "Existing smoke assertions",
+      "engine": "Python test suite",
+      "negative_controls": [
+        "Not independently inventoried for this smoke record"
+      ]
+    }
+  ],
+  "blockers": [
+    "Governance PR35 open/unmerged at check; no LEAD acceptance yet",
+    "ATL stopped, disposable storage; original/private inputs unavailable to INFRA unless separately verified"
+  ],
+  "next_action": "Publish readiness to #17, request LEAD acknowledgement after governance main acceptance, then agree first bounded automation task; no resource use unless objectively needed.",
+  "details": [
+    {
+      "commit": "c9e51707feb3fda8a90540d24a427cd4b8121cf6",
+      "path": "docs/infra/ATL-RECOVERY-20261203.md",
+      "blob": "b8b5dddd585ea24bf1dd545da13dc4afde0ac795"
+    }
+  ]
+}
