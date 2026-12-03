@@ -1,0 +1,37 @@
+{
+  "schema": "W01 incremental reconstruction registry",
+  "phase": "24Q-R",
+  "prior": "reconstruction_registry24p.json",
+  "blocks": [
+    {
+      "address": "673B/67B5/67D8/D4B3/DC55/67DB/D724/680A",
+      "contract": "complete same-CPU logical IRQ state roundtrip and next callback",
+      "sessions": 1536,
+      "read_count": 30720,
+      "write_count": 49152,
+      "original_steps": 381696,
+      "first_entry": 768,
+      "synthetic_latched_consistent": 256,
+      "synthetic_latched_inconsistent": 512
+    },
+    {
+      "address": "D4C7/DCC3-DCCB",
+      "contract": "distinct 4-write control routine and static direct callers",
+      "sessions": 192,
+      "write_count": 768,
+      "original_steps": 2400
+    }
+  ],
+  "conditional_observations": [
+    "D4B3 first-entry saved IE/E8 restored by D724 in all tested fixtures",
+    "Already-set latch with deliberately stale saved bits can alter IE/E8; no real-state reachability proof",
+    "D4C7 separate, five ordinary direct jump/call sites; indirect callers not excluded"
+  ],
+  "target": "4 individual SDCC small/large .rel builds PASS; joint link not run",
+  "physical": "NOT RUN",
+  "open": [
+    "actual natural D4B3 latch provenance and CPU/IRQ ownership",
+    "dynamic callbacks D4C7/ROM and peripheral real event chain",
+    "joint target execution, transport/USB/DMA completion, physical qualification"
+  ]
+}

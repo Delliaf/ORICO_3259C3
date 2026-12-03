@@ -1,0 +1,24 @@
+{
+  "cases": {
+    "d4c7_direct": 96,
+    "dcc3_zero_branch": 96
+  },
+  "original_translation_steps": 2400,
+  "reads": 0,
+  "scope": "Same-CPU original standalone D4C7 and DCC3 R7=0 tail jump; static ordinary text callsites only, no dynamic completeness or physical acknowledgment",
+  "static_direct_or_tail_jump_callers": [
+    "B4B7:LCALL",
+    "BAFD:LCALL",
+    "CB56:LCALL",
+    "DCCB:LJMP",
+    "DDE9:LCALL"
+  ],
+  "static_explicit_latch_clearer": [
+    "D732"
+  ],
+  "static_explicit_latch_setter": [
+    "D4B6"
+  ],
+  "total_cases": 192,
+  "writes": 768
+}
