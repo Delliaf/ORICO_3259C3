@@ -65,10 +65,10 @@ bool cp_cancel_port(cp_context *c, uint8_t port) {
 static bool terminal(uint8_t state) {
     return state == CP_DURABLE || state == CP_FAILED || state == CP_CANCELLED;
 }
-bool cp_confirm_settled(cp_context *c, const cp_token *t) {
+bool cp_confirm_settled(cp_context *c, const cp_token *t, cp_state expected_outcome) {
     if (!matches(c,t)) return false;
     cp_slot *s = &c->slots[t->port];
-    if (!terminal(s->state) || s->settled) return false;
+    if (!terminal(s->state) || s->settled || s->state != expected_outcome) return false;
     s->settled=true;
     return true;
 }
