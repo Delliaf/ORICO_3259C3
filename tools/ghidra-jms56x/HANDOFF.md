@@ -217,3 +217,7 @@ Technical checkpoint e231c469ec32aadf8199c85e81332bea4f9389a7. COMMAND_REGION_EX
 ## Stock power/timer/reconnect expansion
 
 Technical checkpoint c1e20d570c57c123bb7185cb844cf073601b64d4. POWER_REGION_EXPANSION.md and power-region-expansion-results.json. Actual original W2 Ghidra22/22 new C outputs,45294 bytes,591 newly covered instructions. Two partial regions add59 distinct instructions, all32 selected starts represented (8 prior-covered). Global1220 ordinary regions,29545 ordinary unique,31957 ordinary+conditional,32057 incl partial of54544 classified instructions. Exact raw edges/P-code, CODE unchanged. No new semantic/physical/release qualification; formal blockers unchanged. Continue additional evidence-qualified scheduler/callback coverage without optional tooling polish.
+
+## Normal startup/discovery/IDENTIFY and scheduler expansion
+
+Technical checkpoint 23b08ea3abb19973a3a713f0d3ba0a2cd16c1f9a. SCHEDULER_REGION_EXPANSION.md and scheduler-region-expansion-results.json. Actual original W2 Ghidra34/34 new C outputs,116144 bytes,1268 additional distinct instructions. Four prior-covered starts excluded; two unclassified deferred. Global1254 ordinary regions,30813 ordinary unique,33225 ordinary+conditional,33325 incl partial of54544 classified instructions. Exact raw edges/P-code, CODE unchanged. No new semantic/physical/release qualification; formal blockers unchanged.
