@@ -10,8 +10,8 @@
     6,
     17
   ],
-  "verified_checkpoint": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
-  "observed_head": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+  "verified_checkpoint": "78163cad1ae3c71ac2aab8d0419678dbf2d15014",
+  "observed_head": "78163cad1ae3c71ac2aab8d0419678dbf2d15014",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -166,31 +166,31 @@
     {
       "label": "Owner-local 030 report",
       "sha256": "3765be4e64e6f0d3bf10cdc9424e6617bccf7dbc29dc2b221c3e57ec65148c72",
-      "availability": "verified_local",
-      "scope": "Decoded selected RC16 field and arithmetic extraction, not transferred"
+      "availability": "unverified",
+      "scope": "Historical hash not rechecked this session"
     },
     {
       "label": "Owner-local 031 report",
       "sha256": "af3b64d82abdb5efb972197e8b34c54c2260471544ac8b9bb7c316dd1179fdf1",
-      "availability": "verified_local",
-      "scope": "Rehashed actual report, decoded selected RC16 metadata extracted locally"
+      "availability": "unverified",
+      "scope": "Historical hash not rechecked this session"
     },
     {
       "label": "Owner-local 050 report",
       "sha256": "70361798da27754015e29ef161779f5937d7cc69a5375d283be7cbaa8ac0352f",
       "availability": "verified_local",
-      "scope": "Rehashed actual report, decoded selected RC16 metadata extracted locally"
+      "scope": "Exact owner-local 050 rehashed; independent step interval and duration extraction"
     },
     {
       "label": "Owner-local identical stock physical backup copies",
       "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
-      "availability": "verified_local",
-      "scope": "Both exact stock physical backups, local selected RC16 static witness"
+      "availability": "unverified",
+      "scope": "Historical hash not rechecked this session"
     }
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
   "understanding": "Original 0565/105.1.0.7, W2 logical XDATA vs MMIO vs image view distinct. Published 021 exact Flash backup, 030 five new scoped observations. Owner-local inputs remain private. Current role DIAG; LEAD assigns tasks; INT/AUDIT independently review, INFRA owns lifecycle. W01 same branch separate paths, CAS fast-forward only.",
-  "current_state": "DIAG.8c/d: selected original RC16 static zero metadata layout corroborated on both exact backup copies; three actual report decoded metadata sets match. Direct SMART/USB Bench selected geometry/rotation comparison implemented;98 collected/95 PASS/3 SKIP, actual SMART JSON absent. No hardware changes.",
+  "current_state": "DIAG.8e/f: compare saved ATA SMART history with reported identity/geometry/time gate, correlate selected Windows System event interval. 9 new groups,107 collected/104 PASS/3 SKIP; actual050 timing nesting checked 51/51 and zero UTC step overlaps. Existing collector exact local source copy verified, Windows run pending. No new hardware/settings.",
   "active_tasks": [
     "legacy #1 DIAG, PR14; no assigned new TASK ID"
   ],
@@ -209,11 +209,12 @@
     "Early finalized power stage importer including explicit skip; cross-stage policy comparison; selected Windows event temporal correlation; source-only regression and exact host mock shape check",
     "Selected media coherence comparison and original shared B0/B1/B2 literal-store witness; integrated signature and candidate uncertainty",
     "Stock selected producer witness; direct actual media importer compatibility; independent historical rotation/provisioning comparison and strict selected request provenance",
-    "Stock selected RC16 response-layout witness and historical actual decoded metadata comparison; direct saved SMART/USB Bench evidence integration"
+    "Stock selected RC16 response-layout witness and historical actual decoded metadata comparison; direct saved SMART/USB Bench evidence integration",
+    "Saved SMART history and event interval comparison; actual050 independent timing nesting and UTC alignment; exact existing PowerShell collector source copy verified"
   ],
   "unfinished": [
-    "Independent boot/reconnect and fresh ATA ownership provenance, physical policy/cache/rail and actual persistence",
-    "Actual isolated HDD SMART report and Windows event collector log; actual interrupted report",
+    "Actual Windows event export and paired SMART reports, independent boot/reconnect and fresh owner provenance",
+    "Physical policy/cache/rail and actual persistence",
     "GUI/EXE and exact private UART catalog qualification",
     "Internal logs, physical bay mapping and actual timing origin"
   ],
@@ -223,9 +224,10 @@
     "Manual A/B cannot be treated as physical slot; no LUN=connector assumption."
   ],
   "limitations": [
-    "Selected original RC16 static spans and call-side assumptions only; earlier W01 execution evidence consumed not repeated. No full command or asynchronous helper proof, raw capacity bytes unavailable in actual captures.",
-    "New SMART/USB Bench comparison tested on synthetic fixtures; actual SMART JSON for isolated HDD absent. Reported geometry and rotation are not physical ownership, actual sector size, capability or disk damage proof.",
-    "No hardware commands, setting writes, firmware changes, private transfer or formal gate closure. GUI and two private UART tests skipped."
+    "SMART history and event interval new modules tested on synthetic saved reports only; actual pair and event log absent.",
+    "Identity, freshness, actual power loss, clock synchronization, log retention and causal linkage not attested. SMART attribute raw numeric changes are vendor-dependent.",
+    "Actual 050 timing and estimated UTC step alignment independently checked locally, not direct new module execution. Existing Windows event exporter source verified byte-for-byte; Windows execution not tested.",
+    "No new hardware commands, setting writes, firmware changes, private transfer or formal gate closure. GUI and two private UART tests skipped."
   ],
   "open_questions": [
     "Which physical discovery event/selector maps to observed logical LUN? W01 J3w AEA8/first query unresolved.",
@@ -235,161 +237,178 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "DIAG8C-stock-rc16",
+      "id": "DIAG8E-smart-history",
       "source": [
         {
-          "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
-          "path": "research/boot/diag/rc16_metadata_witness.py",
-          "blob": "c0ccb5ed5813fb0e026e5bcdaef2fc3a163cbd7d"
+          "commit": "78163cad1ae3c71ac2aab8d0419678dbf2d15014",
+          "path": "research/boot/diag/smart_history.py",
+          "blob": "d91cf2c9db98d34642366adf1d59d731a626469f"
         },
         {
-          "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
-          "path": "research/boot/diag/REPORT_DIAG8C.md",
-          "blob": "0ea6882e45868ec5ee3d6c03dc47521d0f4fb5e0"
-        }
-      ],
-      "inputs": [
-        {
-          "label": "Owner-local identical stock physical backup copies",
-          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
-          "availability": "verified_local",
-          "scope": "Both exact stock physical backups, local selected RC16 static witness"
-        }
-      ],
-      "command": "python -B rc16_metadata_witness.py <owner-local baseline> (both backup copies); cmp; in-memory modified baseline rejection",
-      "tool_versions": {
-        "python": "local CPython"
-      },
-      "outcome": "pass",
-      "exit_code": 0,
-      "expected": "4 pinned span checks per image; selected zero initialization and explicit field stores",
-      "actual": "Both stock images identical selected witness summary; modified baseline refused",
-      "result_sha256": "f507e1ff8baf5ab19de8bf83c3ab738f3ab4eeff6d11a8ac7435ceb246bc9b2f",
-      "limitations": [
-        "Selected original RC16 static spans and call-side assumptions only; earlier W01 execution evidence consumed not repeated. No full command or asynchronous helper proof, raw capacity bytes unavailable in actual captures."
-      ],
-      "oracle": "Exact original spans and reviewed local response-layout contract, W01 prior bounded evidence",
-      "engine": "CPython static witness",
-      "negative_controls": [
-        "changed baseline rejected before inspection"
-      ]
-    },
-    {
-      "id": "DIAG8C-actual-rc16",
-      "source": [
-        {
-          "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
-          "path": "research/boot/diag/REPORT_DIAG8C.md",
-          "blob": "0ea6882e45868ec5ee3d6c03dc47521d0f4fb5e0"
-        }
-      ],
-      "inputs": [
-        {
-          "label": "Owner-local 030 report",
-          "sha256": "3765be4e64e6f0d3bf10cdc9424e6617bccf7dbc29dc2b221c3e57ec65148c72",
-          "availability": "verified_local",
-          "scope": "Decoded selected RC16 field and arithmetic extraction, not transferred"
+          "commit": "78163cad1ae3c71ac2aab8d0419678dbf2d15014",
+          "path": "research/boot/diag/test_smart_history.py",
+          "blob": "a0d4b86059cfac1107ffd0f4bcb3649171b7a9e1"
         },
         {
-          "label": "Owner-local 031 report",
-          "sha256": "af3b64d82abdb5efb972197e8b34c54c2260471544ac8b9bb7c316dd1179fdf1",
-          "availability": "verified_local",
-          "scope": "Rehashed actual report, decoded selected RC16 metadata extracted locally"
-        },
-        {
-          "label": "Owner-local 050 report",
-          "sha256": "70361798da27754015e29ef161779f5937d7cc69a5375d283be7cbaa8ac0352f",
-          "availability": "verified_local",
-          "scope": "Rehashed actual report, decoded selected RC16 metadata extracted locally"
-        }
-      ],
-      "command": "Owner-local independent Python extraction of GOOD RC16 decoded fields/length/capacity arithmetic from rehashed 030/031/050",
-      "tool_versions": {
-        "python": "local CPython"
-      },
-      "outcome": "pass",
-      "exit_code": 0,
-      "expected": "Three selected RC16 metadata values match stock conditional witness in each",
-      "actual": "3/3 fields in each of 3 actual reports; capacity product4000787030016",
-      "result_sha256": null,
-      "limitations": [
-        "Selected original RC16 static spans and call-side assumptions only; earlier W01 execution evidence consumed not repeated. No full command or asynchronous helper proof, raw capacity bytes unavailable in actual captures."
-      ],
-      "oracle": "Reported decoded fields and arithmetic, not raw response",
-      "engine": "CPython local extraction",
-      "negative_controls": []
-    },
-    {
-      "id": "DIAG8D-regression",
-      "source": [
-        {
-          "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
-          "path": "research/boot/diag/smart_media_compare.py",
-          "blob": "d9dc0af4bd75d95fd8fed74d4a4634e637e66720"
-        },
-        {
-          "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
-          "path": "research/boot/diag/test_smart_media_compare.py",
-          "blob": "e7c98fdecfeefa696170a461990c4d368bc93880"
-        },
-        {
-          "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
-          "path": "research/boot/diag/orico_diagnostics.py",
-          "blob": "14a3fbd50cacd6bd08bf0cc62f94ad504aa91291"
-        },
-        {
-          "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
-          "path": "research/boot/diag/REPORT_DIAG8D.md",
-          "blob": "52c34a7c4ae76fb9bf10279dc79a3e6436a99689"
+          "commit": "78163cad1ae3c71ac2aab8d0419678dbf2d15014",
+          "path": "research/boot/diag/REPORT_DIAG8E.md",
+          "blob": "843466b6a107b7a571404e91adf22673e06dc650"
         }
       ],
       "inputs": [],
-      "command": "orico-run --heavy diag sh -c 'cd research/boot/diag && python3 -B -m unittest -v test_smart_media_compare && python3 -B -m unittest discover -q -s . -p \"test_*.py\"'",
+      "command": "orico-run --heavy diag sh -c 'cd research/boot/diag && python3 -B -m unittest -v test_smart_history && python3 -B -m unittest discover -q -s . -p \"test_*.py\"'",
       "tool_versions": {
         "python": "3.12.3",
         "platform": "Ubuntu24.04"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Five new groups and all available regression pass",
-      "actual": "5/5 targeted;98 collected/95 PASS/3 SKIP",
+      "expected": "Targeted groups and available regression pass",
+      "actual": "5/5 targeted;103 collected/100 PASS/3 SKIP",
       "result_sha256": null,
       "limitations": [
-        "New SMART/USB Bench comparison tested on synthetic fixtures; actual SMART JSON for isolated HDD absent. Reported geometry and rotation are not physical ownership, actual sector size, capability or disk damage proof.",
-        "No hardware commands, setting writes, firmware changes, private transfer or formal gate closure. GUI and two private UART tests skipped."
+        "SMART history and event interval new modules tested on synthetic saved reports only; actual pair and event log absent.",
+        "Identity, freshness, actual power loss, clock synchronization, log retention and causal linkage not attested. SMART attribute raw numeric changes are vendor-dependent."
       ],
-      "oracle": "Selected reported geometry/rotation and synthetic consistency expectations",
+      "oracle": "Selected reported fields and explicit synthetic fixture expectations",
       "engine": "CPython unittest persistent lab",
       "negative_controls": [
-        "SMART invocation error",
-        "missing/unknown fields",
-        "invalid geometry product",
-        "unstable historical candidate",
-        "bad USB profile",
+        "identity or geometry disagreement",
+        "command error",
+        "missing data",
+        "unordered timestamps",
         "redaction"
       ]
+    },
+    {
+      "id": "DIAG8F-smart-events",
+      "source": [
+        {
+          "commit": "78163cad1ae3c71ac2aab8d0419678dbf2d15014",
+          "path": "research/boot/diag/smart_history_events.py",
+          "blob": "27697093187e02682bbde59fab5df5f399c0f6e4"
+        },
+        {
+          "commit": "78163cad1ae3c71ac2aab8d0419678dbf2d15014",
+          "path": "research/boot/diag/test_smart_history_events.py",
+          "blob": "0ceb4af6be53c7ab02c14d366f032d0123faf6d0"
+        },
+        {
+          "commit": "78163cad1ae3c71ac2aab8d0419678dbf2d15014",
+          "path": "research/boot/diag/orico_diagnostics.py",
+          "blob": "91d5fbd51f4f13fed28f6e5f6b60c4e6f1c8c037"
+        },
+        {
+          "commit": "78163cad1ae3c71ac2aab8d0419678dbf2d15014",
+          "path": "research/boot/diag/REPORT_DIAG8F.md",
+          "blob": "5dc7b7da8c7ad15988f53af3331ca69143d55b35"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy diag sh -c 'cd research/boot/diag && python3 -B -m unittest -v test_smart_history_events && python3 -B -m unittest discover -q -s . -p \"test_*.py\"'",
+      "tool_versions": {
+        "python": "3.12.3",
+        "platform": "Ubuntu24.04"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Targeted groups and available regression pass",
+      "actual": "4/4 targeted;107 collected/104 PASS/3 SKIP",
+      "result_sha256": null,
+      "limitations": [
+        "SMART history and event interval new modules tested on synthetic saved reports only; actual pair and event log absent.",
+        "Identity, freshness, actual power loss, clock synchronization, log retention and causal linkage not attested. SMART attribute raw numeric changes are vendor-dependent."
+      ],
+      "oracle": "Selected reported fields and explicit synthetic fixture expectations",
+      "engine": "CPython unittest persistent lab",
+      "negative_controls": [
+        "ineligible pair",
+        "partial/disjoint/unavailable event coverage",
+        "missing cycle count",
+        "invalid log",
+        "redaction"
+      ]
+    },
+    {
+      "id": "DIAG8F-actual-timing",
+      "source": [
+        {
+          "commit": "78163cad1ae3c71ac2aab8d0419678dbf2d15014",
+          "path": "research/boot/diag/REPORT_DIAG8F.md",
+          "blob": "5dc7b7da8c7ad15988f53af3331ca69143d55b35"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local 050 report",
+          "sha256": "70361798da27754015e29ef161779f5937d7cc69a5375d283be7cbaa8ac0352f",
+          "availability": "verified_local",
+          "scope": "Exact owner-local 050 rehashed; independent step interval and duration extraction"
+        }
+      ],
+      "command": "Owner-local Python json/hashlib/datetime extraction of recorded 050 timing and estimated step intervals",
+      "tool_versions": {
+        "python": "local CPython"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Recorded UTC steps do not overlap/fall outside session and 51 SCSI duration intervals nest",
+      "actual": "55 steps, zero overlapping/out-of-session estimated intervals;51/51 duration relationships pass; minimum span minus elapsed3.3945ms and elapsed minus call155.124ms",
+      "result_sha256": null,
+      "limitations": [
+        "Actual 050 timing and estimated UTC step alignment independently checked locally, not direct new module execution. Existing Windows event exporter source verified byte-for-byte; Windows execution not tested."
+      ],
+      "oracle": "Recorded monotonic and UTC timing arithmetic",
+      "engine": "CPython local extraction",
+      "negative_controls": []
+    },
+    {
+      "id": "DIAG8F-collector-copy",
+      "source": [
+        {
+          "commit": "78163cad1ae3c71ac2aab8d0419678dbf2d15014",
+          "path": "research/boot/diag/export_storage_events.ps1",
+          "blob": "4040ee68e83bedd481fb7cf0f710fc82fde7b136"
+        }
+      ],
+      "inputs": [],
+      "command": "Reconstruct exact existing source-only PowerShell collector locally; compute Git blob and SHA256",
+      "tool_versions": {
+        "python": "local CPython"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Byte-identical collector source 4040ee68e83bedd481fb7cf0f710fc82fde7b136",
+      "actual": "3443 bytes, exact Git blob match, SHA256 d3810a7120faf980dc2c1e9f6b4f27bca3534751589a8fa3819e1c6a879aaa1c",
+      "result_sha256": "d3810a7120faf980dc2c1e9f6b4f27bca3534751589a8fa3819e1c6a879aaa1c",
+      "limitations": [
+        "Source-only copy; Windows execution not tested, no actual event records"
+      ],
+      "oracle": "Exact Git source blob",
+      "engine": "CPython hashlib",
+      "negative_controls": []
     }
   ],
   "blockers": [
-    "Actual owner/context freshness and physical effect unproven; SMART JSON for isolated test HDD absent.",
-    "Formal audit/export gates, GUI/UART/EXE and real event report remain."
+    "Actual event log, SMART pair, and physical state/persistence evidence absent; software checks do not prove physical power loss.",
+    "Formal audit/export gates, GUI/UART/EXE and Windows collector execution remain."
   ],
-  "next_action": "Use actual owner-provided saved SMART/event evidence when available; prioritize independent scoped boot/reconnect evidence and avoid duplicating W01 execution. Do not equate reported geometry or state with actual physical behavior. No new vendor commands, setting changes, firmware or private transfers.",
+  "next_action": "Use actual saved Windows event export and SMART evidence when owner supplies them; continue permitted original standard response evidence and independent boot/reconnect cooperation, avoid duplicate matrices or new live operations. No vendor commands, setting changes, firmware or private transfers.",
   "details": [
     {
-      "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+      "commit": "78163cad1ae3c71ac2aab8d0419678dbf2d15014",
       "path": "research/boot/diag/HANDOFF.md",
-      "blob": "57d0de1ace2f5ac7962629279f9d5ab815800212"
+      "blob": "4cadd90865195021633b2195e7258b38ac467faf"
     },
     {
-      "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+      "commit": "78163cad1ae3c71ac2aab8d0419678dbf2d15014",
       "path": "research/boot/diag/CAPABILITIES_CURRENT.json",
-      "blob": "e5ab116a1bc5ef425c9d2f96eb7c8fa52e0dc774"
+      "blob": "83e38cd39c2f3308a67a89ea9da26d2c25744f56"
     },
     {
-      "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
-      "path": "research/boot/diag/REPORT_DIAG8D.md",
-      "blob": "52c34a7c4ae76fb9bf10279dc79a3e6436a99689"
+      "commit": "78163cad1ae3c71ac2aab8d0419678dbf2d15014",
+      "path": "research/boot/diag/REPORT_DIAG8F.md",
+      "blob": "5dc7b7da8c7ad15988f53af3331ca69143d55b35"
     }
   ]
 }
