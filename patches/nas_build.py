@@ -16,6 +16,8 @@ REGISTERED=("profiles","doctor","check-input","pack","verify-image","qualify-reg
 def main():
     if len(sys.argv)>1:
         command=sys.argv[1]
+        if command == "build-source":
+            return subprocess.run([sys.executable,"-B",str(HERE/"source_pipeline.py"),*sys.argv[2:]]).returncode
         if command in ("prepare-manifests","batch-preflight"):
             return subprocess.run([sys.executable,"-B",str(HERE/"batch_inputs.py"),*sys.argv[1:]]).returncode
         if command in ("pack-all","verify-batch","inspect-batch"):
