@@ -7,3 +7,14 @@ W2EvidenceAnnotate.java is STAGED, NOT compiled or run with Ghidra in this envir
     python3 verify_w2_evidence_comments.py PRIVATE_PHASE16.zip PRIVATE_BACKUP.zip w2-evidence-comments.tsv
 
 In already imported verified W2 ALU project, use W2EvidenceAnnotate.java with sole argument the path to the exact TSV. Do not use on a patched or unknown CODE view; no firmware/prototype/register changes. This adds conditional contextual evidence and does not establish hardware IRQ/UART ownership or physical reachability.
+
+## Transaction and comment safety hardening (2026-12-03)
+
+Parent 902cfe2327d24abeca83c55d3b1159060e808b50. Current main af824d57fcc004bfb7fdcfd5e55e2f842b1e840e. W01/DIAG a04f20e2771801d125dac7d04258f8f32ee13d29, W05 a1f210c429a2e0e5293a9a357fea3be1a623874f, emulator 991ea2f0a464f8ee50b95cd734def4ec8795521e handoffs read; W08 f62edd880cbc55e852e3224b82326a917271af55 identified, not used for this tooling-only experiment. Verified local owner archives and reran exact 23-anchor verifier (four negative controls). Existing annotation plan unchanged.
+
+Moved all project preflight checks into transaction, reject duplicate, altered or non-line-delimited evidence markers; preserve unrelated comment prefix/suffix, recheck each preflight comment immediately before writing, check cancellation during preflight, writes and before commit. No claim of actual concurrent isolation. Added standalone test_w2_annotation_model.py, Java21.0.12.1 javac -Xlint:all -Werror against minimal explicit transaction test double (NOT actual Ghidra API). 19 cases: initial 23 comments, repeat zero writes, suffix preservation; 16 negative controls for marker conflicts, bad profile/identity/short read/plan, interior anchor, partial write failure, readback failure, CODE/function mutation, modeled comment drift, and three cancellation points. All rejection scenarios assert rollback of modeled comments, CODE and function count; no success marker. Twice synthetic runs (only original CODE identity constant changed in temporary copy) and twice exact owner-local original source/backup runs, 19/19 each. No original data sent to CI; test default requires only Python/JDK and repository TSV. Actual Ghidra 12.2 API behavior, script transaction semantics including nested script transactions, and actual project import remain unqualified; test double models expected semantics, not an independent Ghidra substitute.
+
+    python3 test_w2_annotation_model.py
+    python3 test_w2_annotation_model.py --backup PRIVATE_BACKUP.zip
+
+Source SHA256 7fddd6d6c8a147047add2727cb29af64b273e9ebf4b8507b4900ea6ee560289c; test SHA256 5040e14399250d9cf41f407811cddab794a06f8989dc8629bb008b05a656dfa2. No ATL, new workflow, firmware or hardware changes. Request coordinator consideration of synthetic-only Java check using existing CI, no workflow edit from W07. Next actual Ghidra import on isolated owner-local toolchain, independent native replay, and evidence reconciliation.

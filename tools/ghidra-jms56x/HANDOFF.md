@@ -159,3 +159,6 @@ See [W2_UART_IRQ.md](W2_UART_IRQ.md). 720 explicit synthetic sessions,624 comple
 
 ## 2026-12-03 — W2 Ghidra conditional evidence plan
 See [W2_EVIDENCE_ANNOTATION.md](W2_EVIDENCE_ANNOTATION.md). 23 original classified anchors MODEL_ONLY, private baseline verifier twice PASS, four negative controls. W2EvidenceAnnotate.java staged NOT compiled/run in Ghidra (unavailable locally); exact hash gate and intended comment-only transaction/readback. Next actual Ghidra import/idempotency/rejection qualification, IRQ admission and independent native cross-check. No ATL/private CI upload or firmware change.
+
+## 2026-12-03 — W2 annotation transaction safety
+Preflight moved inside transaction, reject conflicting/duplicate markers, preserve unrelated text, check drift and cancellation. Java21 test double 19/19 twice synthetic and twice exact owner-local original source/backup; 16 negative controls incl rollback. 23 anchors and four prior negatives reverified. Actual Ghidra API/transaction NOT RUN; no ATL/private CI input. See W2_EVIDENCE_ANNOTATION.md. Next actual Ghidra and native independent qualification.
