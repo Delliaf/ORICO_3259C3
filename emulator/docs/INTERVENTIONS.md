@@ -117,3 +117,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-UART-EPOCH amendment
 - I08/I20: observation epoch identity and temporal boundary checks only; IRQ excluded, no new completion source, physical or native qualification claim.
+
+## E4A-W2-RETRY-REFERENCE amendment
+- I08/I20: synthetic root721D/explicit initial observations, explicit timer3->0 only after one retained turn, no fabricated counter/callback assignments. Native interventions unchanged; no physical timer or transport semantics inferred. No new I09/I13 reduction.
