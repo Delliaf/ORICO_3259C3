@@ -1,0 +1,124 @@
+{
+  "artifact": "E4A_W2_STATUS000F_SOURCES",
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "full_regression": {
+    "c_cpu_groups_pass": 18,
+    "c_step_trap_checks_pass": 598884,
+    "new_source_only_test_groups": 7,
+    "python_seconds": 33.532,
+    "python_unittest_pass": 243
+  },
+  "ghidra_original_pcode_sha256": "26c6b679c8a9324b2a7d45d05354db1888867d5096b32e6ea7c5b57c5510d05b",
+  "hardware_validated": false,
+  "inventory": {
+    "db7b_incremented_dptr_writes": [
+      {
+        "address": "0x000C",
+        "pc": "0xDB80",
+        "value": "0xFF"
+      },
+      {
+        "address": "0x000D",
+        "pc": "0xDB82",
+        "value": "0xFF"
+      },
+      {
+        "address": "0x000E",
+        "pc": "0xDB84",
+        "value": "0xFF"
+      },
+      {
+        "address": "0x000F",
+        "pc": "0xDB86",
+        "value": "0xFF"
+      }
+    ],
+    "direct_writes_to_000f_with_constant_0x10": 0,
+    "explicit_status_writes": [
+      {
+        "pc": "0x714D",
+        "value": "0x01"
+      },
+      {
+        "pc": "0x916F",
+        "value": "0x01"
+      },
+      {
+        "pc": "0x97AC",
+        "value": "0x01"
+      },
+      {
+        "pc": "0xCEA1",
+        "value": "0x20"
+      }
+    ],
+    "global_indirect_alias_writers_proven_exhaustive": false,
+    "literal_dptr_000f": [
+      "0x4AFA",
+      "0x4B0A",
+      "0x712C",
+      "0x7144",
+      "0x7155",
+      "0x9153",
+      "0x9166",
+      "0x97A7",
+      "0xB369",
+      "0xB375",
+      "0xB7F2",
+      "0xB7FC",
+      "0xCE9C"
+    ],
+    "literal_dptr_000f_count": 13,
+    "status_reads": [
+      "0x4AFD",
+      "0x4B0D",
+      "0x712F",
+      "0x7147",
+      "0x7158",
+      "0x9156",
+      "0x9169",
+      "0xB36C",
+      "0xB378",
+      "0xB7F5",
+      "0xB7FF"
+    ]
+  },
+  "native": {
+    "Ghidra_checked_original_instruction_starts": 29363,
+    "conditional_no_write_cases": 64,
+    "counterfactual_w1c_cases": 160,
+    "exact_in_process_replays": 320,
+    "identical_full_report_sha256": "1dc306b0f90e4eb6e4b26c1a86febd0c265c85a14441f1d90fb0384b333780d5",
+    "independent_runs": 2,
+    "initial_status_hex": [
+      "00",
+      "10",
+      "11",
+      "FF"
+    ],
+    "matrix_sha256": "4d1476e6a8b4e41da8ed621d4521b713d87243bf95c8424b7648068f27cc66e5",
+    "model_semantics": [
+      "ram-mirror",
+      "w1c-counterfactual"
+    ],
+    "native_case_count": 320,
+    "original_code_views": 2,
+    "original_native_retired_instructions": 1536,
+    "original_register_banks": 4,
+    "original_writes": 448,
+    "ram_mirror_cases": 160,
+    "selected_writer_sequences": 5,
+    "status_write_cases": 256
+  },
+  "native_abi": 15,
+  "original_archive_sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+  "original_cpu_binary_sha256": "62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13",
+  "scope": "original W2 65520-byte CODE stream literal DPTR 000F sites, DB7B incremented DPTR original writer, native 8051 execution under explicit RAM vs W1C alternative model; no complete dynamic alias coverage and no silicon register semantics",
+  "unresolved": [
+    "Neither RAM-mirror nor W1C semantics verified against hardware",
+    "No original literal direct write of byte 10 to XDATA000F within scoped sites; dynamic DPTR aliases and physical status producer remain unknown",
+    "Physical 7058=54 DIAG8t observation is a different address and timestamp; do not bind it as XDATA000F",
+    "Original PC7702, PC7CCF and PC4A48 natural reset/IRQ/host entry not proven",
+    "No W1/W2 real physical bus, USB, SATA, reset persistence, autonomous IRQ, firmware image or release gate closure"
+  ]
+}
