@@ -36,3 +36,7 @@ Actual C041/6595/9CDF/541D->54D0 or5511, 551C/TUR/A58D/B974 local chain reproduc
 ## Phase23G update
 
 Integrated original mode1 RW registration/descriptor/completion/retirement; eight two-record deferred5215 sessions; conditional changing7096 observation affects status, no physical false GOOD proof. Candidate graph and CF44 boot clear narrow slot producer search, unresolved dynamic/ROM/DMA paths remain. SDCC object compiled, not linked. Next AB86 other mode, recovery7CC0, actual producer and native. See REPORT_23G.md.
+
+## Phase23H update
+
+Alternate bit00=0 receive AB86 and local RW/TUR through B974 and deferred5215 reproduced. C prefix compared, remainder original assertion tests. E8/IE difference, response0068/1480, explicit slot/status/readiness. Actual slot producer/IRQ, physical semantics, target ABI, native/SDCC still open. ATL stopped, local GCC fallback. W05 recovery scope preflight consumed; no duplicate patch. See REPORT_23H.md.
