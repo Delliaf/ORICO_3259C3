@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "record_type": "review",
+  "revision": 1,
+  "supersedes": null,
+  "reviewer": "AUDIT-20261203",
+  "reviewer_role": "AUDIT",
+  "date": "2026-12-03",
+  "task_id": "TASK-17-001",
+  "id": "AUD-TASK-17-001-03",
+  "objects": [
+    "CLAIM-INT-0004@1",
+    "CLAIM-INT-0003@1",
+    "CLAIM-INT-0005@1",
+    "CLAIM-INT-0006@1",
+    "CLAIM-INT-0007@1",
+    "CLAIM-INT-0008@1",
+    "MOD-INT-0008@1",
+    "MOD-INT-0009@1"
+  ],
+  "source": [
+    {
+      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
+      "path": "docs/integration/staging/INDEX.json",
+      "blob": "c58401818238b226157a984f33c797dec7a98250"
+    },
+    {
+      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
+      "path": "docs/integration/INTAKE-QUEUE.json",
+      "blob": "9c46e184f32d96ff325fe46caea6db4cdeabb469"
+    },
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "release/handoffs/2026-12-03-W08.28-coherence.md",
+      "blob": "969b1fd3f29afa2fb1dc4f20d923c3a0ece6b941"
+    },
+    {
+      "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+      "path": "docs/infra/TASK-17-003-EXECUTION.md",
+      "blob": "bf4451846dddafdc0f99408e1e1831e03b4497b3"
+    },
+    {
+      "commit": "8ef55afce1954fed377cbc46b9312aba75af12f8",
+      "path": "docs/audit/reviews/CROSS-STREAM-20261203-02.md",
+      "blob": "f40db2898a049f6297144ea37361b996d69611f6"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/phase22/REPORT_23J3W.md",
+      "blob": "10cee7bcda1304efe0b120669040430610e81919"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/diag/REPORT_DIAG7K.md",
+      "blob": "c3b6cfca07639d6213ae7d70cc76be6399911a25"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/phase22/jm_rpm_policy23.c",
+      "blob": "373e69156c5a30684d6650c0d44f7dbdc5d69d3e"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/phase22/jm_w2_discovery_query23.c",
+      "blob": "d572d67230d969ca123658c1749c674a87ac64b2"
+    }
+  ],
+  "scope": "F03 qualification of exact W08.28 Classic EXP05 and Joint EXP05 and dependent affected variants; other reviewed claims retained only in explicitly bounded research/metadata scope.",
+  "status": "blocked",
+  "evidence": [
+    "EVID-INT-0009@1",
+    "EVID-INT-0005@1",
+    "EVID-INT-0006@1",
+    "EVID-INT-0007@1",
+    "EVID-INT-0008@1",
+    "EVID-INT-0011@1",
+    "EVID-INT-0012@1"
+  ],
+  "reproduced_tests": [
+    {
+      "id": "AUD-F03-PRODUCER-PENDING",
+      "source": [
+        {
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "release/handoffs/2026-12-03-W08.28-coherence.md",
+          "blob": "969b1fd3f29afa2fb1dc4f20d923c3a0ece6b941"
+        }
+      ],
+      "inputs": [],
+      "command": "Independent coherent checked-range proof through actual admission/dispatch and stale/peer controls; NOT RUN.",
+      "tool_versions": {},
+      "outcome": "not_run",
+      "exit_code": null,
+      "expected": "Independent coherent checked-range proof through actual admission/dispatch and stale/peer controls",
+      "actual": "Actual producers and event attribution not established; no local verified private baseline/native checkout",
+      "result_sha256": null,
+      "limitations": [
+        "Actual producers and event attribution not established; no local verified private baseline/native checkout"
+      ],
+      "oracle": "Independent contract and exact evidence required",
+      "engine": "Not exercised",
+      "negative_controls": []
+    }
+  ],
+  "missing_inputs": [
+    "Authoritative capacity/owner generation and actual producer/consumer contract",
+    "Independent native execution and verified owner-local original"
+  ],
+  "independence": {
+    "engine": "shared",
+    "oracle": "shared",
+    "shared_ancestors": [
+      "EVID-INT-0009@1"
+    ],
+    "reason": "Published synthetic mutation experiment is conditional; independent review of scope is not a new firmware execution."
+  },
+  "findings": [
+    "F03 stable arithmetic alone cannot qualify affected EXP05 variants; hypothetical mutations are not proof physical interleavings occur.",
+    "Other claims: retain bounded identity, CODE observer, UART mock, source-only compile and DIAG observations with original limitations. Host candidates remain separate; no setting or target authorization.",
+    "Retire nonformal fresh-SDCC wait for seven unchanged exact instances; no recompile on identical pins."
+  ],
+  "blockers": [
+    {
+      "id": "BLK-AUD-TASK-17-001-03-01",
+      "severity": "critical",
+      "affected": [
+        "CLAIM-INT-0004@1"
+      ],
+      "profiles": [
+        "Classic",
+        "Hybrid"
+      ],
+      "gates": [
+        "G2",
+        "G4",
+        "G6"
+      ],
+      "evidence": [
+        "EVID-INT-0009@1"
+      ],
+      "closure_test": "For exact affected EXP05 candidates establish actual authoritative owner/capacity generation and checked descriptor identity/lifetime through dispatch/commit; independently demonstrate stable coherent range, stale/changed/invalidated and peer isolation outcomes with justified event provenance. Authorized isolated G4 and release gates required before deployment; no synthetic swap alone or inferred real interleaving.",
+      "state": "open",
+      "closure_review": null
+    }
+  ],
+  "limitations": [
+    "Block applies only affected EXP05 candidate qualification/unsafe promotion, not unrelated source/knowledge publication.",
+    "No new physical or target replay; model limitations not physical findings.",
+    "For other host candidates further review only when concrete adoption or new evidence is proposed."
+  ]
+}
