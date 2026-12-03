@@ -23,10 +23,15 @@ public class W2EvidenceAnnotate extends GhidraScript {
         return old;
     }
     public void run()throws Exception{
+        need(isRunningHeadless(),"headless isolated project required");
         String[] args=getScriptArgs();need(args.length==1,"annotation TSV required");
         byte[] plan=Files.readAllBytes(Path.of(args[0]));need(sha(plan).equals(PLAN),"qualified plan identity");
         String[] rows=new String(plan,StandardCharsets.UTF_8).split("\n");
         need(rows.length==24&&rows[0].equals("entry\tscope\tevidence\tcomment"),"annotation header/count");
+        // GhidraScript.executeNormal opens an outer transaction. A nested rollback
+        // does not independently restore the listing. We have made no edits yet.
+        end(true);
+        need(currentProgram.getCurrentTransactionInfo()==null,"outer transaction remains");
         int tx=currentProgram.startTransaction("W07 conditional W2 evidence comments");boolean commit=false;int changed=0;
         try{
             need(currentProgram.getLanguageID().toString().equals("8051:BE:16:JMS56x-W2-alu-experimental"),"W2 ALU profile required");
@@ -53,7 +58,10 @@ public class W2EvidenceAnnotate extends GhidraScript {
             }
             byte[] after=new byte[code.length];need(currentProgram.getMemory().getBytes(a(0),after)==after.length&&Arrays.equals(code,after)&&functions==currentProgram.getFunctionManager().getFunctionCount(),"CODE/function mutation");
             monitor.checkCancelled();commit=true;
-        }finally{currentProgram.endTransaction(tx,commit);}
+        }finally{
+            currentProgram.endTransaction(tx,commit);
+            need(currentProgram.getCurrentTransactionInfo()==null,"annotation transaction remains");
+        }
         println("W2_EVIDENCE_ANNOTATE_PASS entries=23 changed="+changed+" unchanged="+(23-changed)+" code_unchanged=true functions_unchanged=true");
     }
 }

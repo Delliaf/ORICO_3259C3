@@ -32,6 +32,8 @@ public abstract class GhidraScript {
     public Model currentProgram; public String[] args; public String message="";
     public Monitor monitor=new Monitor();
     public String[] getScriptArgs(){return args;}
+    public boolean isRunningHeadless(){return currentProgram.headless;}
+    public void end(boolean ok){if(!ok)throw new AssertionError("unexpected outer abort");currentProgram.outer=false;}
     public void println(String s){message=s;}
     public abstract void run()throws Exception;
     public static class Monitor {
@@ -42,7 +44,8 @@ public abstract class GhidraScript {
         public final byte[] code; public Map<Address,String> comments=new TreeMap<>(Comparator.comparingInt(Address::offset));
         public String language="8051:BE:16:JMS56x-W2-alu-experimental";
         public int functions=7,starts,ends,writes,interior=-1,failAfter=-1,driftAfter=-1;
-        public boolean active,shortRead,mutateFunctions,ignoreWrite,changeCode;
+        public boolean active,shortRead,mutateFunctions,ignoreWrite,changeCode,outer=true,headless=true,unrelated;
+        public Object getCurrentTransactionInfo(){return active||outer||unrelated?this:null;}
         private Map<Address,String> saved; private byte[] savedCode;private int savedFunctions;
         public Model(byte[] b){code=b.clone();}
         public String getLanguageID(){return language;}
@@ -65,7 +68,7 @@ public abstract class GhidraScript {
             if(changeCode)code[0]^=1;
             if(writes==driftAfter)comments.put(new Address(0x13),"simulated concurrent edit");
         }
-        public int startTransaction(String name){if(active)throw new AssertionError("nested transaction");active=true;starts++;saved=new HashMap<>(comments);savedCode=code.clone();savedFunctions=functions;return 1;}
+        public int startTransaction(String name){if(active||outer||unrelated)throw new AssertionError("nested transaction");active=true;starts++;saved=new HashMap<>(comments);savedCode=code.clone();savedFunctions=functions;return 1;}
         public void endTransaction(int id,boolean ok){if(!active||id!=1)throw new AssertionError("transaction");if(!ok){comments.clear();comments.putAll(saved);System.arraycopy(savedCode,0,code,0,code.length);functions=savedFunctions;}active=false;ends++;}
     }
 }''',
@@ -76,7 +79,7 @@ import java.util.*;
 public class Harness {
     static byte[] code;static String plan;static int tests;
     static void need(boolean b,String why){if(!b)throw new AssertionError(why);}
-    static W2EvidenceAnnotate script(Model m,String p){var s=new W2EvidenceAnnotate();s.currentProgram=m;s.args=new String[]{p};return s;}
+    static W2EvidenceAnnotate script(Model m,String p){var s=new W2EvidenceAnnotate();s.currentProgram=m;m.outer=true;s.args=new String[]{p};return s;}
     static Model model(){return new Model(code);}
     static void reject(Model m,String p,String reason,int cancel)throws Exception{
         var before=new HashMap<>(m.comments);var bytes=m.code.clone();int f=m.functions;
@@ -96,6 +99,8 @@ public class Harness {
         badm=model();badm.code[0]^=1;reject(badm,plan,"identity",1000);
         badm=model();badm.shortRead=true;reject(badm,plan,"identity",1000);
         reject(model(),bad,"plan identity",1000);
+        badm=model();badm.headless=false;reject(badm,plan,"headless isolated",1000);
+        badm=model();badm.unrelated=true;reject(badm,plan,"outer transaction remains",1000);
         badm=model();badm.interior=0x13;reject(badm,plan,"interior",1000);
         badm=model();badm.failAfter=2;reject(badm,plan,"write failure",1000);
         badm=model();badm.ignoreWrite=true;reject(badm,plan,"readback",1000);

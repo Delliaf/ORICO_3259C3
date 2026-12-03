@@ -9,7 +9,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 PLAN = '75474b29eadc969e1524060d53506a8272c7e6a263a3367a134974c5bf839437'
-IMPORTER = '7fddd6d6c8a147047add2727cb29af64b273e9ebf4b8507b4900ea6ee560289c'
+IMPORTER = 'ba5fc63ec47ab424b83db5b684dc0bc37c02a50f23a1edb48d15a601d102ca1d'
 PROFILE = '8051:BE:16:JMS56x-W2-alu-experimental'
 IMPORT = 'REPORT: Import succeeded'
 API = 'W2_SYNTHETIC_ANNOTATION_API_PASS commit=true rollback=true code_unchanged=true functions_unchanged=true'

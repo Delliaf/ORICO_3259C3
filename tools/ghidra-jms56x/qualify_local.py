@@ -31,8 +31,8 @@ CASES = (
     ('w2_uart_irq','w2-uart-irq-results.json','88038c557173a8a78a8d502d693dcfb7265556b8','d098c137a1c6ce35bf70024eebe639ce32cbe10a'),
 )
 EXTRA = {
-    'W2EvidenceAnnotate.java':'ac517127bee044056cd070a2dfbf792d55c62198',
-    'test_w2_annotation_model.py':'f0ad93238e6d38f026cbc15d0983e5be0235d9e2',
+    'W2EvidenceAnnotate.java':'02983ceb3a9c9f6361b7313e4ad3e6f0d87b034b',
+    'test_w2_annotation_model.py':'1b617595b34ae3863dadd9566b20b5ea210cc02c',
     'verify_w2_evidence_comments.py':'5b3fc8a808756332bc13ae031c0cdbc17c2b6526',
     'w2-evidence-comments.tsv':'37790d4a505f33e36a88eafa42c16276b1a866da',
 }
@@ -40,7 +40,7 @@ PLAN = '75474b29eadc969e1524060d53506a8272c7e6a263a3367a134974c5bf839437'
 SYNTHETIC = (
     ('w1_callback_interleave.py', ['--selftest'], b'CALLBACK_INTERLEAVE_SELFTEST_PASS 11 checks\n'),
     ('w1_nested_frames.py', ['--selftest'], b'NESTED_FRAME_SELFTEST_PASS 9 checks\n'),
-    ('test_w2_annotation_model.py', [], b'W2_ANNOTATION_TEST_DOUBLE_PASS cases=19\nmode=synthetic-code-gate-only; test double only; actual Ghidra NOT RUN\n'),
+    ('test_w2_annotation_model.py', [], b'W2_ANNOTATION_TEST_DOUBLE_PASS cases=21\nmode=synthetic-code-gate-only; test double only; actual Ghidra NOT RUN\n'),
 )
 
 

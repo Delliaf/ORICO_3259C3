@@ -12,6 +12,7 @@ public class W2AnnotationEnvironmentProbe extends GhidraScript {
         if (!yes) throw new Exception(reason);
     }
     public void run() throws Exception {
+        need(isRunningHeadless(), "headless isolated project required");
         need(getScriptArgs().length == 0, "no external inputs allowed");
         need(currentProgram.getLanguageID().toString().equals("8051:BE:16:JMS56x-W2-alu-experimental"), "wrong profile");
         var space = currentProgram.getAddressFactory().getDefaultAddressSpace();
@@ -25,6 +26,8 @@ public class W2AnnotationEnvironmentProbe extends GhidraScript {
         String second = listing.getComment(CodeUnit.PRE_COMMENT, b);
         need(first == null && second == null, "fresh synthetic project required");
         int functions = currentProgram.getFunctionManager().getFunctionCount();
+        end(true);
+        need(currentProgram.getCurrentTransactionInfo() == null, "outer transaction remains");
         int tx = currentProgram.startTransaction("synthetic annotation commit");
         boolean commit = false;
         try {
@@ -33,6 +36,7 @@ public class W2AnnotationEnvironmentProbe extends GhidraScript {
             need(Objects.equals(listing.getComment(CodeUnit.PRE_COMMENT, a), "probe retained comment"), "commit readback");
             commit = true;
         } finally { currentProgram.endTransaction(tx, commit); }
+        need(currentProgram.getCurrentTransactionInfo() == null, "commit left transaction");
         need(Objects.equals(listing.getComment(CodeUnit.PRE_COMMENT, a), "probe retained comment"), "commit persistence");
         tx = currentProgram.startTransaction("synthetic annotation rollback");
         try {
@@ -42,6 +46,7 @@ public class W2AnnotationEnvironmentProbe extends GhidraScript {
             need(Objects.equals(listing.getComment(CodeUnit.PRE_COMMENT, a), "probe replaced comment"), "rollback fixture a");
             need(Objects.equals(listing.getComment(CodeUnit.PRE_COMMENT, b), "probe temporary comment"), "rollback fixture b");
         } finally { currentProgram.endTransaction(tx, false); }
+        need(currentProgram.getCurrentTransactionInfo() == null, "rollback left transaction");
         need(Objects.equals(listing.getComment(CodeUnit.PRE_COMMENT, a), "probe retained comment"), "rollback did not restore existing comment");
         need(listing.getComment(CodeUnit.PRE_COMMENT, b) == null, "rollback did not remove new comment");
         byte[] after = new byte[code.length];

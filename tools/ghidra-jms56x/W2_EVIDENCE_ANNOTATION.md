@@ -18,3 +18,6 @@ Moved all project preflight checks into transaction, reject duplicate, altered o
     python3 test_w2_annotation_model.py --backup PRIVATE_BACKUP.zip
 
 Source SHA256 7fddd6d6c8a147047add2727cb29af64b273e9ebf4b8507b4900ea6ee560289c; test SHA256 5040e14399250d9cf41f407811cddab794a06f8989dc8629bb008b05a656dfa2. No ATL, new workflow, firmware or hardware changes. Request coordinator consideration of synthetic-only Java check using existing CI, no workflow edit from W07. Next actual Ghidra import on isolated owner-local toolchain, independent native replay, and evidence reconciliation.
+
+## Actual Ghidra transaction correction
+Historical test double rollback assumption was incomplete: actual INFRA nested rollback failed. See ANNOTATION_TRANSACTION_QUALIFICATION.md for corrected headless-only independent transaction, 21 test-double cases, real synthetic commit/rollback and production wrong-image rejection PASS. Original positive application NOT RUN; gate unchanged. Earlier statement of unavailable Ghidra superseded by persistent source-only environment.
