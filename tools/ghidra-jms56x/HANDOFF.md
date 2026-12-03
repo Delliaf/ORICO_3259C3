@@ -114,3 +114,6 @@ See [W1_CALLBACK_ORDER.md](W1_CALLBACK_ORDER.md). Exact private baseline and bot
 
 ## 2026-12-03 — W1 actual callback wrapper gates, local-only
 See [W1_CALLBACK_GUARDS.md](W1_CALLBACK_GUARDS.md). 21696 bounded original local opcode cases/170016 steps,15840 jump/5760 RET/96 zero-error boundaries, two identical runs. B0 B pair guarded by EA5B, A pair uses FDA3->97, B1 A pair checks zero and bit47->97. All tested IE unchanged; no direct classified targets to wrapper entries/second reads/second writes. External IRQ arbitration and physical mapping unknown. No ATL or new workflows, original Ghidra/native comparison NOT RUN. Next IRQ/vector ownership and nested ABI.
+
+## 2026-12-03 — W1 linked-dispatch actual byte stack, local-only
+See [W1_SCHEDULER_FRAME.md](W1_SCHEDULER_FRAME.md). DIAG f66b487 scheduler evidence expanded to 110592 local original-opcode contexts, all 256 SP/four PSW banks, explicit wrapping IRAM/XDATA. 72864 jump boundaries/37728 unseeded-read stops,576 changed synthetic return frames under stack overlap; stops not passes, no real reachability. Node-link reads IE05, target reads IE85; original sets IE rather than preserving it. Two exact reports. No ATL/new workflow/private CI input. Next bounded nested direct-call frame analysis and remaining computed dispatch.
