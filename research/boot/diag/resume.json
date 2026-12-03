@@ -10,8 +10,8 @@
     6,
     17
   ],
-  "verified_checkpoint": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
-  "observed_head": "703411dd2d1e7d79d92fe28d4fab56940022f099",
+  "verified_checkpoint": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+  "observed_head": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -440,20 +440,69 @@
       "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
       "path": "emulator/tools/w2_bab8.py",
       "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "docs/decisions/ADR-0004.md",
+      "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "hardware/BOARD-20261203.md",
+      "blob": "4dcf6cd7cd4fab251d975701991b0a0544618225"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "firmware/baseline.json",
+      "blob": "0c49d2b37bec971e958c25da1f44f6921c780056"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "docs/validation.md",
+      "blob": "13d4a1d39c65cdeb33d8f3cf91212a7468299356"
+    },
+    {
+      "commit": "e159a271b9d1f8f9a348c0aa40b53c81e37642f6",
+      "path": "docs/audit/reviews/TASK-17-010-EQ0-DELTA.md",
+      "blob": "dd7e1279ebd4987c13046bba2c30a477d7ab3d0a"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/USB_BENCH_CPU_TRACE.md",
+      "blob": "6ce247ad63af2dbe7d1a3e72e8fe8440fccb025d"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/USB_BENCH_MMIO_021.json",
+      "blob": "70d96b9b881823e01ad2404a2739203575f81baa"
+    },
+    {
+      "commit": "25230d6c1f9ef09a31fb617580a506b749f471ee",
+      "path": "research/recovery/classic/EQ0-STANDBY-POLICY-EXPECTATIONS.md",
+      "blob": "985c57d49c05b8289f39c3ec5da29526886592b5"
+    },
+    {
+      "commit": "25230d6c1f9ef09a31fb617580a506b749f471ee",
+      "path": "research/recovery/classic/STANDALONE-RECONNECT-ABI15-HANDOFF.md",
+      "blob": "ae087ddb5d12cbbe334b76a27373e35ab40b6570"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
     }
   ],
   "local_inputs": [
     {
-      "label": "Verified original owner stock ZIP",
+      "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
       "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
       "availability": "verified_local",
-      "scope": "two identical 524288-byte images match original SPI baseline, private scratch only"
-    },
-    {
-      "label": "Already published sanitized owner 0.2.1 two-pass non-atomic MMIO selection",
-      "sha256": "227d7b8fd24fb8d5171e6842af1546555ab22b019693bf95c7621cf0e8f6cc3e",
-      "availability": "verified_local",
-      "scope": "historical actual vendor-command-context XDATA7058=0x54, observer effects unknown, not co-sampled with XDATA0002/bit07"
+      "scope": "two identical unmodified stock images matching 524288 B original baseline; no physical operation"
     }
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
@@ -514,7 +563,11 @@
     "8q manually enters original setter, then separately enters 7C7B suffix and second foreground turn; explicit XDATA2 bit4 and UART TI observations are synthetic. Does not establish reset-to-event or physical reconnect.",
     "8r experimental gate value XDATA7058=0x14 and UART TI are controlled, not physical measurements; separate stages include explicit PC/SP entry after 7C7B.",
     "8s finite natural reset traces use established synthetic LoopBus inputs; no spontaneous host transition, no physical bit4 source or callback memory persistence. Synthetic x2 change in 32 histories is explicitly injected.",
-    "8t 7058=54 is a real historical 0.2.1 diagnostic-command snapshot with observer effects/non-atomic, not an original-reset value or a time-synchronized xdata2/flag07 observation; synthetic combining only."
+    "8t 7058=54 is a real historical 0.2.1 diagnostic-command snapshot with observer effects/non-atomic, not an original-reset value or a time-synchronized xdata2/flag07 observation; synthetic combining only.",
+    "Owner 0.2.1 corrected USB full image reads are not external SPI-programmer backup, physical chip voltage confirmation or stock restore proof.",
+    "EQ1 stock-only NOT ADMITTED; isolated equipment, board electrical identity and independent external programmer full backup not evidenced.",
+    "EQ2 stock-only restore and full readback NOT RUN, requires separate independent review/OWNER operation consent after EQ1.",
+    "ADR-0004/G0–G6, four formal F03/F05 blockers and candidate W08 export hold untouched; no production disk, candidate or physical action."
   ],
   "open_questions": [
     "Which physical discovery event/selector maps to observed logical LUN? W01 J3w AEA8/first query unresolved.",
@@ -525,67 +578,12 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "DIAG8T-owner-7058-original-gate-callback",
+      "id": "DIAG8V-original-D903-four-literal-callers",
       "source": [
         {
-          "commit": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
-          "path": "research/boot/diag/historical_bit4_8t.py",
-          "blob": "6954f3a615fde8d9bd5d5d754cb9ffe4c30a9f8c"
-        },
-        {
-          "commit": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
-          "path": "research/boot/diag/foreground_chain_8r.py",
-          "blob": "181671f0ad3dd508b066546b2908c88452493991"
-        },
-        {
-          "commit": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
-          "path": "research/boot/diag/x7058_writer_8s.py",
-          "blob": "be469b0dbdad7ab93e8be1f0bcf5fd8998b2e687"
-        }
-      ],
-      "inputs": [
-        {
-          "label": "Verified original owner stock ZIP",
-          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
-          "availability": "verified_local",
-          "scope": "two identical 524288-byte images match original SPI baseline, private scratch only"
-        },
-        {
-          "label": "Already published sanitized owner 0.2.1 two-pass non-atomic MMIO selection",
-          "sha256": "227d7b8fd24fb8d5171e6842af1546555ab22b019693bf95c7621cf0e8f6cc3e",
-          "availability": "verified_local",
-          "scope": "historical actual vendor-command-context XDATA7058=0x54, observer effects unknown, not co-sampled with XDATA0002/bit07"
-        }
-      ],
-      "command": "python3 -B historical_bit4_8t.py ORIGINAL_ZIP historical_bench_021.json; repeat and cmp",
-      "tool_versions": {
-        "python": "3.12.3",
-        "gcc": "13.3.0",
-        "native": "ABI15"
-      },
-      "outcome": "pass",
-      "exit_code": 0,
-      "expected": "0x54 historical byte matches prior 0x14 bit4-gate behavior; 0x44 bit4-cleared counterfactual does not save",
-      "actual": "192 original staged gated callback chains,72 C86E writer cases,264 total original-fixture cases,12552 native original instructions. 64 owner-byte gate cases→16 saves/48 BB21,64 legacy-byte→16/48,64 bit4-cleared→0/64;72/72 writer bit4 preserved. 64 matched paired execution path signatures; sixteen bit4-sensitive distinctions, repeated byte-identical result",
-      "result_sha256": "86d98b2a34aa876ae091203798e18da9e757af8de8845b7d3527fd9c7210cefa",
-      "limitations": [
-        "The real USB MMIO returned byte 0x54 at XDATA7058 in historical owner trial, two non-atomic passes. It is not a reset value, physical-link timestamp or same-time observation with XDATA2/bit07.",
-        "Original 7C7B gate and subsequent 4A48,7CCF/5AE6/D2DB/DA0E callbacks are explicitly staged and all non-7058 input values are independently seeded; no normal IRQ/USB producer is demonstrated.",
-        "No new hardware commands, firmware patch, live flash or physical storage/power/parking validation. F03/F05 and G0–G6/EQ holds unchanged."
-      ],
-      "oracle": "Pinned original 8r/8s native CPU continuations and original owner 0.2.1 sanitized hardware byte",
-      "engine": "Unmodified native W2 ABI15 with exact XDATA rules",
-      "negative_controls": [
-        "Owner byte with bit4 masked produces no preserved callback in gated branch"
-      ]
-    },
-    {
-      "id": "DIAG8T-owner-7058-selector-8628",
-      "source": [
-        {
-          "commit": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
-          "path": "research/boot/diag/x7058_selector_8t.py",
-          "blob": "bd929ce074f3a1bc640172741716c40cf96aab32"
+          "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+          "path": "research/boot/diag/original_d903_calls_8v.py",
+          "blob": "e67042e85aca7bbfe0ea2320dbda192c380f1d32"
         },
         {
           "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
@@ -596,38 +594,17 @@
           "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
           "path": "emulator/runner.py",
           "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
-        },
-        {
-          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
-          "path": "emulator/memory/code_map.py",
-          "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
-        },
-        {
-          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
-          "path": "emulator/hardware/bus.py",
-          "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
-        },
-        {
-          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
-          "path": "emulator/tools/w2_bab8.py",
-          "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
         }
       ],
       "inputs": [
         {
-          "label": "Verified original owner stock ZIP",
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
           "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
           "availability": "verified_local",
-          "scope": "two identical 524288-byte images match original SPI baseline, private scratch only"
-        },
-        {
-          "label": "Already published sanitized owner 0.2.1 two-pass non-atomic MMIO selection",
-          "sha256": "227d7b8fd24fb8d5171e6842af1546555ab22b019693bf95c7621cf0e8f6cc3e",
-          "availability": "verified_local",
-          "scope": "historical actual vendor-command-context XDATA7058=0x54, observer effects unknown, not co-sampled with XDATA0002/bit07"
+          "scope": "two identical unmodified stock images matching 524288 B original baseline; no physical operation"
         }
       ],
-      "command": "python3 -B x7058_selector_8t.py ORIGINAL_ZIP historical_bench_021.json; repeat and cmp",
+      "command": "python3 -B original_d903_calls_8v.py ORIGINAL_OWNER_ZIP; repeat and cmp",
       "tool_versions": {
         "python": "3.12.3",
         "gcc": "13.3.0",
@@ -635,217 +612,205 @@
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Original W2 8628-8650 selects 4FF8=0 on owner 0x54 and 4FF8=1 on counterfactual 0x44, then copies derived nibble to3463/7CD8",
-      "actual": "120 cases,2240 original native instructions,40/40 owner-byte selects 4FF8=0,40/40 counterfactual selects4FF8=1,40/40 legacy 0x14 selects0, strictly scoped XDATA accesses and selected derived register writes, exact repeat",
-      "result_sha256": "66fb88bdacf3ad33cd51de8c8cca3aa1e121c3599090b8c1f688e57202430e6e",
+      "expected": "Stock original four LCALL D903 paths return with correct C/bit07, native PSW banks/SP and immediate original JC/JNC branch target",
+      "actual": "256/256 scenarios, two W2 views, four original callers, four xdata2 values, four regbanks, two initial soft flags; 2048 native original instructions,128 C/bit07=1 and128=0; all native return stacks restored; byte-identical repeat",
+      "result_sha256": "37fb5cab6bbfa45c04d0bcb8a3592f035b8c4850392c92b8fccccc099efd47cd",
       "limitations": [
-        "The real USB MMIO returned byte 0x54 at XDATA7058 in historical owner trial, two non-atomic passes. It is not a reset value, physical-link timestamp or same-time observation with XDATA2/bit07.",
-        "4FF9 seeds in 8628 selector experiment are explicit hypothetical values; no qualified physical 4FF9 value or normal entry to 8628.",
-        "No new hardware commands, firmware patch, live flash or physical storage/power/parking validation. F03/F05 and G0–G6/EQ holds unchanged."
+        "Stock original D903/B89F entry PCs and XDATA0002/IRAM states explicitly selected in native fixture, NOT real IRQ/event/physical device admissions.",
+        "Tests share native EMU ABI15 engine and original source; repeat exact result is not independent hardware or engine verification."
       ],
-      "oracle": "Native PC and site-scoped 7058→4FF8→3463/7CD8 instructions and controlled 4FF9 low nibble",
-      "engine": "Unmodified native W2 ABI15",
+      "oracle": "Original LCALL/RET stack, exact D906 XDATA0002 read, PSW C and bit07, caller branch PC",
+      "engine": "Stock native W2 ABI15 unchanged CPU",
       "negative_controls": [
-        "Owner bit4-high always produces zero-selector in tested slice"
+        "No other XDATA sites permitted",
+        "All bank/view/native return invariants"
       ]
     },
     {
-      "id": "DIAG8T-7058-exact-literal-inventory",
+      "id": "DIAG8V-original-B89F-conditional-DD40-shadow",
       "source": [
         {
-          "commit": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
-          "path": "research/boot/diag/x7058_literal_refs_8t.py",
-          "blob": "b3c82ff1e6688879476a69709c66e64d2ce2902f"
+          "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+          "path": "research/boot/diag/original_b89f_shadow_8v.py",
+          "blob": "ea17a60fc1d308f82cdb37f5a8fea6acc9c6106c"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/core/cpu.c",
+          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/runner.py",
+          "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
         }
       ],
       "inputs": [
         {
-          "label": "Verified original owner stock ZIP",
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
           "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
           "availability": "verified_local",
-          "scope": "two identical 524288-byte images match original SPI baseline, private scratch only"
+          "scope": "two identical unmodified stock images matching 524288 B original baseline; no physical operation"
         }
       ],
-      "command": "python3 -B x7058_literal_refs_8t.py ORIGINAL_ZIP; repeat and cmp",
+      "command": "python3 -B original_b89f_shadow_8v.py ORIGINAL_OWNER_ZIP; repeat and cmp",
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native": "ABI15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "B89F D903 JNC selects whether original DD40 clears bit15 and both XDATA3422/23 bytes, preserving shadow on other branch",
+      "actual": "384/384 cases, two W2 views×four banks×four explicit XDATA2 values×three prior pointers×two initial bit15×two initial bit07;192 DD40-cleared shadow,192 preserved original shadow,4608 original native instructions, strict read D906 and write DD46/DD48 only; byte-identical repeat",
+      "result_sha256": "2523ca1e947dc68a75e995065b871aefe07d37bb4a3cbc3990042dcf7895fa99",
+      "limitations": [
+        "Stock original D903/B89F entry PCs and XDATA0002/IRAM states explicitly selected in native fixture, NOT real IRQ/event/physical device admissions.",
+        "Tests share native EMU ABI15 engine and original source; repeat exact result is not independent hardware or engine verification."
+      ],
+      "oracle": "Original B89F D903 return/JNC original PC and scoped XDATA shadow value & bit15",
+      "engine": "Stock native W2 ABI15",
+      "negative_controls": [
+        "No shadow writes on bypass branch",
+        "No unmodeled MMIO/ROM/silicon assumptions"
+      ]
+    },
+    {
+      "id": "DIAG8V-EQ1-paper-register-structural-constraints",
+      "source": [
+        {
+          "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+          "path": "research/boot/diag/EQ1-STOCK-IDENTITY-RECOVERY-PAPER-20261204.md",
+          "blob": "0315fb295dab8ecc7b227a7b012be58965a61ec6"
+        },
+        {
+          "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+          "path": "research/boot/diag/EQ1-EVIDENCE-REGISTER-20261204.json",
+          "blob": "dcec5b08c5b874775275a712cb6646e48e420813"
+        }
+      ],
+      "inputs": [],
+      "command": "python3 -B -c 'import json; j=json.load(open(\"EQ1-EVIDENCE-REGISTER-20261204.json\")); assert len(j[\"evidence\"])==12 and len(j[\"contracts\"])==6 and j[\"stage_status\"][\"EQ1\"]==\"NOT_ADMITTED\" and j[\"stage_status\"][\"EQ2\"]==\"NOT_ADMITTED\" and j[\"stage_status\"][\"EQ3\"]==\"BLOCKED\"; print(\"PASS\")'",
       "tool_versions": {
         "python": "3.12.3"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Seven raw exact direct-literal MOV DPTR,#7058 then MOVX A,@DPTR across each original W2 view",
-      "actual": "Two original logical views identical; seven matched positions each, six read-only literal forms and C88A exactly one read-modify-write OR04 literal form; byte-identical repeat",
-      "result_sha256": "b41e1511f19dd2efa9433c6813e37a3db89c22ed66177ec4f0a2c1637fa3d022",
+      "expected": "Stock-only EQ1 12 evidence objects, six missing contracts and stage holds retained",
+      "actual": "12 evidence entries, 6 missing contracts, 6 explicit stage statuses; two source script blobs fetched and matched private lab; internal JSON structural validation PASS",
+      "result_sha256": null,
       "limitations": [
-        "The direct-reference inventory is raw exact MOV DPTR,#7058+MOVX A,@DPTR only; indirect/paged/DMA/peripheral updating is not ruled out."
+        "Documentary consistency only; no real chip, external-programmer, voltage, stock restoration or hardware observation proof"
       ],
-      "oracle": "Exact original raw opcode match only",
-      "engine": "Stock binary scanner",
+      "oracle": "Owned evidence-register counts and exact status fields",
+      "engine": "Python stdlib JSON readback",
       "negative_controls": [
-        "No second exact-literal-form writer detected"
+        "No EQ1/2 physical admission or EQ3 export declared"
       ]
     },
     {
-      "id": "DIAG8T-negative-historical-bit4",
+      "id": "DIAG8V-negative-bit07",
       "source": [
         {
-          "commit": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
-          "path": "research/boot/diag/historical_bit4_8t.py",
-          "blob": "6954f3a615fde8d9bd5d5d754cb9ffe4c30a9f8c"
+          "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+          "path": "research/boot/diag/original_d903_calls_8v.py",
+          "blob": "e67042e85aca7bbfe0ea2320dbda192c380f1d32"
         }
       ],
       "inputs": [
         {
-          "label": "Verified original owner stock ZIP",
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
           "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
           "availability": "verified_local",
-          "scope": "two identical 524288-byte images match original SPI baseline, private scratch only"
-        },
-        {
-          "label": "Already published sanitized owner 0.2.1 two-pass non-atomic MMIO selection",
-          "sha256": "227d7b8fd24fb8d5171e6842af1546555ab22b019693bf95c7621cf0e8f6cc3e",
-          "availability": "verified_local",
-          "scope": "historical actual vendor-command-context XDATA7058=0x54, observer effects unknown, not co-sampled with XDATA0002/bit07"
+          "scope": "two identical unmodified stock images matching 524288 B original baseline; no physical operation"
         }
       ],
-      "command": "python3 -B historical_bit4_8t.py ORIGINAL_ZIP historical_bench_021.json --wrong-source-bit-oracle",
+      "command": "python3 -B original_d903_calls_8v.py ORIGINAL_OWNER_ZIP --wrong-bit-polarity",
       "tool_versions": {
         "python": "3.12.3"
       },
       "outcome": "expected_trap",
       "exit_code": 1,
-      "expected": "Incorrect claim reported 0x54 bit4 is clear",
-      "actual": "AssertionError: wrong expected physical byte bit4 clear",
+      "expected": "False inverted bit07/C oracle should fail",
+      "actual": "AssertionError original caller software bit07",
       "result_sha256": null,
       "limitations": [
-        "Expected false-oracle rejection; no hardware experiment."
+        "Intentionally wrong-oracle only, not hardware evidence"
       ],
-      "oracle": "Intentionally false interpretation",
-      "engine": "Native ABI15 or original byte inventory",
+      "oracle": "Deliberately false native CPU interpretation",
+      "engine": "Stock native W2 ABI15",
       "negative_controls": [
-        "Unsupported assumption rejected"
+        "False claim rejected"
       ]
     },
     {
-      "id": "DIAG8T-negative-gate-bit4",
+      "id": "DIAG8V-negative-caller-target",
       "source": [
         {
-          "commit": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
-          "path": "research/boot/diag/historical_bit4_8t.py",
-          "blob": "6954f3a615fde8d9bd5d5d754cb9ffe4c30a9f8c"
+          "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+          "path": "research/boot/diag/original_d903_calls_8v.py",
+          "blob": "e67042e85aca7bbfe0ea2320dbda192c380f1d32"
         }
       ],
       "inputs": [
         {
-          "label": "Verified original owner stock ZIP",
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
           "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
           "availability": "verified_local",
-          "scope": "two identical 524288-byte images match original SPI baseline, private scratch only"
-        },
-        {
-          "label": "Already published sanitized owner 0.2.1 two-pass non-atomic MMIO selection",
-          "sha256": "227d7b8fd24fb8d5171e6842af1546555ab22b019693bf95c7621cf0e8f6cc3e",
-          "availability": "verified_local",
-          "scope": "historical actual vendor-command-context XDATA7058=0x54, observer effects unknown, not co-sampled with XDATA0002/bit07"
+          "scope": "two identical unmodified stock images matching 524288 B original baseline; no physical operation"
         }
       ],
-      "command": "python3 -B historical_bit4_8t.py ORIGINAL_ZIP historical_bench_021.json --wrong-counterfactual-oracle",
+      "command": "python3 -B original_d903_calls_8v.py ORIGINAL_OWNER_ZIP --wrong-branch-oracle",
       "tool_versions": {
         "python": "3.12.3"
       },
       "outcome": "expected_trap",
       "exit_code": 1,
-      "expected": "Incorrect claim 0x54 and 0x44 are gate-equivalent",
-      "actual": "AssertionError: wrong no-bit4-branch-impact hypothesis",
+      "expected": "False JC/JNC outcome should fail",
+      "actual": "AssertionError original caller branch",
       "result_sha256": null,
       "limitations": [
-        "Expected false-oracle rejection; no hardware experiment."
+        "Intentionally wrong-oracle only, not hardware evidence"
       ],
-      "oracle": "Intentionally false interpretation",
-      "engine": "Native ABI15 or original byte inventory",
+      "oracle": "Deliberately false native CPU interpretation",
+      "engine": "Stock native W2 ABI15",
       "negative_controls": [
-        "Unsupported assumption rejected"
+        "False claim rejected"
       ]
     },
     {
-      "id": "DIAG8T-negative-selector",
+      "id": "DIAG8V-negative-shadow-cancel",
       "source": [
         {
-          "commit": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
-          "path": "research/boot/diag/x7058_selector_8t.py",
-          "blob": "bd929ce074f3a1bc640172741716c40cf96aab32"
+          "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+          "path": "research/boot/diag/original_b89f_shadow_8v.py",
+          "blob": "ea17a60fc1d308f82cdb37f5a8fea6acc9c6106c"
         }
       ],
       "inputs": [
         {
-          "label": "Verified original owner stock ZIP",
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
           "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
           "availability": "verified_local",
-          "scope": "two identical 524288-byte images match original SPI baseline, private scratch only"
-        },
-        {
-          "label": "Already published sanitized owner 0.2.1 two-pass non-atomic MMIO selection",
-          "sha256": "227d7b8fd24fb8d5171e6842af1546555ab22b019693bf95c7621cf0e8f6cc3e",
-          "availability": "verified_local",
-          "scope": "historical actual vendor-command-context XDATA7058=0x54, observer effects unknown, not co-sampled with XDATA0002/bit07"
+          "scope": "two identical unmodified stock images matching 524288 B original baseline; no physical operation"
         }
       ],
-      "command": "python3 -B x7058_selector_8t.py ORIGINAL_ZIP historical_bench_021.json --wrong-selector-oracle",
+      "command": "python3 -B original_b89f_shadow_8v.py ORIGINAL_OWNER_ZIP --wrong-cancel-polarity",
       "tool_versions": {
         "python": "3.12.3"
       },
       "outcome": "expected_trap",
       "exit_code": 1,
-      "expected": "Incorrect claim owner 0x54 sets 4FF8=1",
-      "actual": "AssertionError: wrong claim owner byte selects 4FF8=1",
+      "expected": "False cancellation on bypass should fail",
+      "actual": "AssertionError DD40 conditional branch",
       "result_sha256": null,
       "limitations": [
-        "Expected false-oracle rejection; no hardware experiment."
+        "Intentionally wrong-oracle only, not hardware evidence"
       ],
-      "oracle": "Intentionally false interpretation",
-      "engine": "Native ABI15 or original byte inventory",
+      "oracle": "Deliberately false native CPU interpretation",
+      "engine": "Stock native W2 ABI15",
       "negative_controls": [
-        "Unsupported assumption rejected"
-      ]
-    },
-    {
-      "id": "DIAG8T-negative-literal-refs",
-      "source": [
-        {
-          "commit": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
-          "path": "research/boot/diag/x7058_literal_refs_8t.py",
-          "blob": "b3c82ff1e6688879476a69709c66e64d2ce2902f"
-        }
-      ],
-      "inputs": [
-        {
-          "label": "Verified original owner stock ZIP",
-          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
-          "availability": "verified_local",
-          "scope": "two identical 524288-byte images match original SPI baseline, private scratch only"
-        },
-        {
-          "label": "Already published sanitized owner 0.2.1 two-pass non-atomic MMIO selection",
-          "sha256": "227d7b8fd24fb8d5171e6842af1546555ab22b019693bf95c7621cf0e8f6cc3e",
-          "availability": "verified_local",
-          "scope": "historical actual vendor-command-context XDATA7058=0x54, observer effects unknown, not co-sampled with XDATA0002/bit07"
-        }
-      ],
-      "command": "python3 -B x7058_literal_refs_8t.py ORIGINAL_ZIP --wrong-double-writer-oracle",
-      "tool_versions": {
-        "python": "3.12.3"
-      },
-      "outcome": "expected_trap",
-      "exit_code": 1,
-      "expected": "Incorrect claim of two direct-literal writers",
-      "actual": "AssertionError: wrong second literal writer",
-      "result_sha256": null,
-      "limitations": [
-        "Expected false-oracle rejection; no hardware experiment."
-      ],
-      "oracle": "Intentionally false interpretation",
-      "engine": "Native ABI15 or original byte inventory",
-      "negative_controls": [
-        "Unsupported assumption rejected"
+        "False claim rejected"
       ]
     }
   ],
@@ -1013,6 +978,36 @@
       "commit": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
       "path": "research/boot/diag/HANDOFF.md",
       "blob": "6c545de10836d76168fec87bc492d0d5a8c5bb62"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/original_d903_calls_8v.py",
+      "blob": "e67042e85aca7bbfe0ea2320dbda192c380f1d32"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/original_b89f_shadow_8v.py",
+      "blob": "ea17a60fc1d308f82cdb37f5a8fea6acc9c6106c"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/REPORT_DIAG8V.md",
+      "blob": "4526d025fd589c546fb700f0869920fe0de9f4a5"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/EQ1-STOCK-IDENTITY-RECOVERY-PAPER-20261204.md",
+      "blob": "0315fb295dab8ecc7b227a7b012be58965a61ec6"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/EQ1-EVIDENCE-REGISTER-20261204.json",
+      "blob": "dcec5b08c5b874775275a712cb6646e48e420813"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "e8e859cb6644d24026cce6ddb060f05694499221"
     }
   ]
 }
