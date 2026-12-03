@@ -90,3 +90,6 @@ Actual Ghidra P-code2208 cases/17088 retired steps/588868 checks PASS; cmp match
 
 ## 2026-12-03 — original pointer-prefix native checkpoint
 See [POINTER_PREFIX_CROSS_ENGINE.md](POINTER_PREFIX_CROSS_ENGINE.md). 688 original caller-prefix cases/53232 native steps/4512 CODE reads/256 XDATA reads/4168 writes PASS. Exact plan and trace hashes; Ghidra comparison not yet complete. No all-path or hardware proof.
+
+## 2026-12-03 — original pointer-prefix exact cross-engine result
+Ghidra688 cases/53232 steps/4512 CODE/256 XDATA reads/4168 writes/132117 checks PASS. Exact native/Ghidra emitted state and event cmp, SHA644e04c8... . Covers all16 known AB1C direct transfers, literal/dynamic pointer and descriptor boundaries; no continuous scheduler, hardware or all-path proof. Next W1 shared tails and CPU projections.
