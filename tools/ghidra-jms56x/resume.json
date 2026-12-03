@@ -9,8 +9,8 @@
     20,
     17
   ],
-  "verified_checkpoint": "3065e33a6971b268b473dcadec1dd84825a545db",
-  "observed_head": "3065e33a6971b268b473dcadec1dd84825a545db",
+  "verified_checkpoint": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+  "observed_head": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
   "owned_paths": [
     "tools/ghidra-jms56x/"
   ],
@@ -82,7 +82,7 @@
   ],
   "goal": "Deterministic exact W1/W2 import and context-sensitive Ghidra decompilation/ABI/CODE-data provenance, opaque unknowns and independent cross-tool validation.",
   "understanding": "JMS561U owner-reported physical identity; logical W1b0/b1 and identical W2 views are not proven physical map. Separate archival machine lift, Ghidra P-code, native CPU and hardware evidence. ADR-0003 accepted; LEAD owns operations, INFRA CI/ATL, INT canonical knowledge, AUDIT independent reviews.",
-  "current_state": "Original W2 70A1/714E software status path now independently verified by actual original W2 native CPU older, current EMU at9ea371f, and Ghidra12.2 original-P-code. Seven fixture families x4 PSW banks x2 DPS x8 masks x2 seeds =896 cases/10112 original machine instructions per engine; exact full ACC/B/PSW/SP/both DPTRs/DPS/256 IRAM plus XDATA000F,7E20 trace SHA256 eb7d239564fd2489a2d01c7cf42e1a2e27e658e196738c10ca6eaadc1691b403, native repeat exact, two wrong bit72 oracle controls rejected. XDATA000F=1 under software IRAM20 bit0 clear executes original 714D write1/714E CLR bit72 and original nested C746->70A1 LCALL has real stack effects; status0 retains bit72 and nested 715F RET->C76B RET; status10h stops before DD40 and20h before CE9C. IRAM20 bit0 set stops before unknown XDATA5008 and native strict bus denies 128/128 atomically, no guessed peripheral data. No actual natural original IRQ/scheduler/physical XDATA000F producer or later callback D2DB proven. Structural classified review UNCHANGED 53799/54544 (98.63%),745 original starts remain. Prior20 selected W2 source-effect-equivalent C bodies and two adapted 7702/DADF remain unchanged. Formal AUDIT physical/target/release blockers stay open.",
+  "current_state": "Original W2 70A1/714E software status path independently verified 896 cases/10112 original steps each by original native legacy/current EMU/Ghidra12.2, exact full CPU and 256-byte IRAM/XDATA trace SHA256 eb7d239564fd2489a2d01c7cf42e1a2e27e658e196738c10ca6eaadc1691b403, strict native 5008 denial128 and two negative controls. NEW: same original native CPU from actual original DADF source XDATA7E20=5A and IRAM68:69=C746, manually admitted only at original scheduler PC7CD0/SP=A2, then ORIGINAL 7CD0/5AE6 computed JMP @A+DPTR dispatches to C746, nested C768 LCALL70A1 handles status000F=0/1 in same IRAM/XDATA with original stack, 128/128 cases/4224 steps per independent old native/current EMU/Ghidra engine, full architectural trace SHA256 083f226de70b99cb9a509a3c5abff6ffa2ebb9168d43a88f09dd10adba70083d, two pointer state mutants rejected, native repeat identical. Together 1024 separate test cases,14336 original machine steps per engine; not proof of natural IRQ/reset scheduler ingress, actual status source or second C746/D2DB event. Structural static still53799/54544 classified starts (98.63%),745 original instruction starts unreviewed. No source C target ABI equivalence, hardware or release qualification.",
   "active_tasks": [
     "Legacy issue #20 / PR21, existing GHIDRA scope; no new LEAD task ID assigned."
   ],
@@ -117,14 +117,15 @@
     "ORIGINAL_REMAINING_745: reproducible pinned classification of remaining original W1b0 514/W1b1 137/W2 94 classified instruction starts; 128 have no direct classified incoming (W1b0 85, W1b1 27, W2 16); none has a direct predecessor in already-reviewed graph. All residual original addresses and incoming provenance remain private; prioritized bounded W1 call/ROM/stack and W2 B748/C922/D042 owners. No arbitrary roots or source C claims.",
     "ORIGINAL_W2_GATEWAY_7702_DADF: 384 cases across three actual original code paths (direct DADF, 7702 bit72-set to DADF via LJMP, 7702 bit72-clear read/OR/write XDATA3401), four banks/two DPS/eight mask/two seeds. Actual original W2 native legacy and current EMU and Ghidra12.2 machine/P-code 2560 steps per engine with full 256-byte IRAM, CPU register and bounded XDATA trace byte-identical. Two original Ghidra C outputs from fresh original classified export, 8 exact reversible address/DPS host-fixture substitutions, GCC compiled memory effects identical. Three wrong-result controls rejected. Crucial ACC/DPTR/PSW source ABI gap recorded; no physical/live claim.",
     "ORIGINAL_W2_C746_BOUNDARIES: three original code frontiers (read7E20=0->SETB software bit07, write XDATA346C=01 then stop C753 before D5DA; read5A+bit72 clear->IRAM68:69=D2DB then stop C763 before UART; read5A+bit72 set->pointer retain stop C768 before 70A1). Four banks/two DPS/eight bit masks/two seeds =384 cases,2176 steps per engine; older native,current EMU and Ghidra12.2 byte-identical full CPU and 256-byte IRAM/XDATA trace sha256 1b6354bb7d1b16553d2f4ddab3fbffb1687d61b993187672efe49d37a073e85f; two mutants rejected and repeat byte-identical. Critical bit72 gate prevents automatic D2DB. No source C export or ABI assertion for C746.",
-    "ORIGINAL_W2_STATUS_70A1_714E: seven bounded exact original software execution paths including natural nested original C746 LCALL70A1 stack/RET and conditional XDATA000F write1/CLR bit72;896 cases/10112 original steps per engine, full original CPU/256 IRAM/XDATA values independently identical across legacy native/current EMU/Ghidra12.2, SHA256 eb7d239564fd2489a2d01c7cf42e1a2e27e658e196738c10ca6eaadc1691b403. Strict native MMIO5008 deny atomically 128 cases; Ghidra stops before. Two intentionally wrong original bit72 oracle controls rejected. Structural count and physical gates unchanged."
+    "ORIGINAL_W2_STATUS_70A1_714E: seven bounded exact original software execution paths including natural nested original C746 LCALL70A1 stack/RET and conditional XDATA000F write1/CLR bit72;896 cases/10112 original steps per engine, full original CPU/256 IRAM/XDATA values independently identical across legacy native/current EMU/Ghidra12.2, SHA256 eb7d239564fd2489a2d01c7cf42e1a2e27e658e196738c10ca6eaadc1691b403. Strict native MMIO5008 deny atomically 128 cases; Ghidra stops before. Two intentionally wrong original bit72 oracle controls rejected. Structural count and physical gates unchanged.",
+    "ORIGINAL_W2_DISPATCH_STATUS: 128 same-CPU two-phase original sessions actual DADF producer -> manual scheduler PC7CD0 and SP=A2 -> original 7CD0 pair copy IRAM68:69 to66:67 and R2:R1 -> LCALL5AE6 -> original 5AEB computed JMP @A+DPTR to C746 -> original C768 nested LCALL70A1 -> status0 original 715F RET and C76B RET to7CDD or status1 original 714D XDATA000F write and714E CLR bit72 stop before DCD9. 128 original source returns+128 computed jumps,4224 original instructions per independent old native/current EMU/Ghidra engine, SHA256 083f226de70b99cb9a509a3c5abff6ffa2ebb9168d43a88f09dd10adba70083d, two wrong pointer oracles rejected and deterministic rerun. CPU/IRAM/XDATA preserved after DADF except explicit manual scheduler PC/SP. DPS0 and SP=A2 only, no silicon ingress."
   ],
   "unfinished": [
-    "XDATA000F status 0/1/10h/20h is explicit synthetic external input; physical status producer, time, IRQ map and actual W2 reset/scheduler admission remain unresolved. Test must not qualify real USB reconnect or HDD power.",
-    "At original 70A1 software IRAM20 bit0 set, status input attempts unmodeled 5008 read: strict native rejects and Ghidra stops prior. No guessed 5008 value/side effect or physical device mapping.",
-    "Nested C746->70A1 original call and actual software bit72 clear at714E proved under synthetic input, but the original post-DCD9 scheduling callback retrigger into C746 and pointer D2DB install are not demonstrated as continuous normal firmware execution.",
-    "Previously emitted C for 7702/DADF does not carry original ACC/DPTR/PSW target ABI; no new compiled decompiled-C source equivalence claimed for 70A1. W08 must not promote source on software-memory equivalence alone.",
-    "745 original classified starts remain structurally unreviewed: W1b0=514, W1b1=137, W2=94; original ROM/stack/computed/real IRQ ingress evidence missing. All AUDIT F03/F05 and G0-G6/EQ physical/release blockers open."
+    "Only the 7CD0 scheduler PC/SP selection after original DADF return is synthetic: natural reset/IRQ/USB event source and producer/callback due timing not proven. Independent W01/EMU/DIAG source evidence required before claiming automatic D2DB/reconnect.",
+    "Actual 5AE6 computed pointer to C746 proved under DPS0 and SP=A2 only. Prior SP5F potential stack alias documented; cannot infer runtime stack, DPS1 behavior or absence of races.",
+    "XDATA000F status 0/1 in integrated chain is explicitly supplied, not physically identified. Status1 stops before opaque DCD9 with two pending stack frames; status0 returns via original C76B then stops at7CDD. No second hardware-driven 7CD0 turn or automatic D2DB source.",
+    "Previous source C exported for 7702/DADF after address/DPS binding still lacks original ACC/DPTR/PSW/stack ABI. No newly compiled C source semantics for 70A1, C746 or 7CD0; W08 may not substitute without ABI proof.",
+    "745 original classified starts still outside structural review: W1b0=514, W1b1=137, W2=94. ROM/interrupt/indirect ingress missing and formal AUDIT F03/F05 and G0-G6/EQ physical/release blockers stay open."
   ],
   "discarded_hypotheses": [
     "Do not infer Bank1 exclusively IRQ-owned: orphan C96A formatter.",
@@ -1342,14 +1343,88 @@
       "oracle": "Exact pinned original W2 raw CODE, original independent Ghidra12.2 8051 P-code and old/current native EMU 8051 CPU, independently checked CPU/IRAM/XDATA traces, 128 fail-closed invalid peripheral traps and two wrong-bit72 negative controls.",
       "engine": "Original W2 native CPU older+current and actual Ghidra12.2 original P-code, bounded synthetic status software bus.",
       "negative_controls": []
+    },
+    {
+      "id": "GHIDRA-W2-DADF-7CD0-5AE6-C746-70A1-ORIGINAL-COMPUTED-STATUS",
+      "source": [
+        {
+          "commit": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+          "path": "tools/ghidra-jms56x/original_w2_dispatch_status_native.c",
+          "blob": "b67d62d18ec4b8902b8707e768174b1f1784b85a"
+        },
+        {
+          "commit": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+          "path": "tools/ghidra-jms56x/OriginalW2DispatchStatusReplay.java",
+          "blob": "b8ac30d31fa3f672c3e97061da0614423973b599"
+        },
+        {
+          "commit": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+          "path": "tools/ghidra-jms56x/test_original_w2_dispatch_status.sh",
+          "blob": "83b5a92e226df804024f57091bf0e965da862738"
+        },
+        {
+          "commit": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+          "path": "tools/ghidra-jms56x/w2-dispatch-status-original-results.json",
+          "blob": "4f375206ba8581989f7d53656bb56f6f5ee83776"
+        },
+        {
+          "commit": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+          "path": "tools/ghidra-jms56x/W2_ORIGINAL_DISPATCH_STATUS_CHAIN.md",
+          "blob": "49e3e68b9f84882d7f63e52a527bdf55e9bb4a81"
+        }
+      ],
+      "inputs": [],
+      "command": "Owner-isolated orico-run --heavy ghidra sh test_original_w2_dispatch_status.sh GHIDRA_ROOT ORIGINAL_PRIVATE_GHIDRA_SCRATCH PINNED_OLDER_EMU_CORE PINNED_CURRENT_EMU_CORE FRESH_PRIVATE_OUTPUT; sha W2 CODE and old/current native EMU source pins; independent GCC native and actual original headless Ghidra12.2 P-code; same CPU original DADF producer first, explicit only scheduler PC7CD0/SP=A2, original 5AEB indirect callback C746 plus nested 70A1 status input0/1, full CPU/256 IRAM/XDATA trace compare and old native repeat and two intentionally corrupt pointer state controls.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3",
+        "gcc": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Original W2 DADF writes 7E20=5A and software pointer C746, original 7CD0 copies pair and 5AEB indexed JMP reaches C746, which calls 70A1; status0 returns to7CDD preserving bit72, status1 clears bit72 at714E and stops before DCD9. Native/current EMU/Ghidra full state byte exact; scheduler selection remains synthetic.",
+      "actual": "2 status values x4 PSW banks x8 seeds x2 patterns=128 same-CPU original sessions. All128 actual DADF original source returns and128 computed C746 callbacks,4224 original instruction steps per independent old native/current EMU/Ghidra; full ACC/B/PSW/SP/both DPTRs/DPS/256-byte IRAM and explicit000F/7E20 ledger exact trace SHA256 083f226de70b99cb9a509a3c5abff6ffa2ebb9168d43a88f09dd10adba70083d. Negative native/Ghidra pointer oracle mutants rejected and repeat native byte exact. Previous status independent896 plus new128 are1024 separate executed fixtures/14336 original machine steps per engine. No structural numerator or source C proof gain.",
+      "result_sha256": "a9976ef2deb92bbe90db5c6c6342bba14424c3c91f81d88e85a9147db8d1de99",
+      "limitations": [
+        "Manual original scheduler PC/SP admission after DADF, DPS0/SP=A2 synthetic only; no natural silicon interrupt/reset or actual event. Status000F synthetic and no actual USB/SATA/physical mapping. Status1 stops at DCD9 with pending nested frames; no automatic second D2DB callback, C source ABI, hardware or release qualification."
+      ],
+      "oracle": "Exact pinned owner-original W2 bytes at DADF,7CD0,5AE6,C746,70A1, original legacy/current native CPU and independent actual Ghidra12.2 8051 P-code, full architectural trace and two intentionally wrong callback-pointer control mutants.",
+      "engine": "Original W2 native CPU older+current and Ghidra12.2 original P-code, explicit bounded software XDATA status observer and manual scheduler admission.",
+      "negative_controls": []
     }
   ],
   "blockers": [
     "Technical special-flow/unknown ABI and physical/ROM constraints remain; no environment blocker. Strict SFR native excluded two W1 sites; not passed.",
     "Formal AUDIT blockers unchanged."
   ],
-  "next_action": "Reconstruct original W2 7CCF computed dispatcher with independent native/Ghidra same-CPU admission of C746/70A1 synthetic status event and explicit original stack ownership, stopping at DCD9; or prioritize actual IRQ/event source of XDATA000F. Only then assess second scheduler callback D2DB branch. Do not invent 5008 register values or actual silicon event.",
+  "next_action": "Independent actual natural event/interrupt provenance into W2 7CD0 and XDATA000F status before any real callback/reconnect inference; if suitable original evidence is available, extend bounded original post-DCD9 scheduling and second C746 turn under exact return/stack/IRQ contract. Otherwise investigate W1/W2 ROM/stack indirect ingress for remaining745 classified roots. Avoid arbitrary C qualification or firmware release claims.",
   "details": [
+    {
+      "commit": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+      "path": "tools/ghidra-jms56x/original_w2_dispatch_status_native.c",
+      "blob": "b67d62d18ec4b8902b8707e768174b1f1784b85a"
+    },
+    {
+      "commit": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+      "path": "tools/ghidra-jms56x/OriginalW2DispatchStatusReplay.java",
+      "blob": "b8ac30d31fa3f672c3e97061da0614423973b599"
+    },
+    {
+      "commit": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+      "path": "tools/ghidra-jms56x/test_original_w2_dispatch_status.sh",
+      "blob": "83b5a92e226df804024f57091bf0e965da862738"
+    },
+    {
+      "commit": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+      "path": "tools/ghidra-jms56x/w2-dispatch-status-original-results.json",
+      "blob": "4f375206ba8581989f7d53656bb56f6f5ee83776"
+    },
+    {
+      "commit": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+      "path": "tools/ghidra-jms56x/W2_ORIGINAL_DISPATCH_STATUS_CHAIN.md",
+      "blob": "49e3e68b9f84882d7f63e52a527bdf55e9bb4a81"
+    },
     {
       "commit": "3065e33a6971b268b473dcadec1dd84825a545db",
       "path": "tools/ghidra-jms56x/original_w2_status_native.c",
