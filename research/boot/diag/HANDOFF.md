@@ -139,3 +139,7 @@ REPORT_ROM_EDGES.md / ROM_EDGE_RESULTS.json / audit_rom_edges.py. 11481 direct b
 ## W1 IRAM callbacks and linked scheduler prefixes
 
 REPORT_W1_CALLBACKS.md / W1_CALLBACK_RESULTS.json / audit_w1_callbacks.py. 160 literal pairs all same-view targets,10 IRAM-based JMP prefixes; 5 guards and 2 linked scheduler prefixes 93C0/1E0C. 6880 local cases twice (1280 literal,5120 guards,480 scheduler), explicit return address push order, pointer read/replace and EA sequencing, stop before computed JMP. Actual stack, node producers, IRQ/ROM mapping unresolved. New resource priority CI non-private, local private, ATL exceptional; this stage local only, no CI/ATL calls or workflow change. Next actual node producers and independent native/Ghidra contracts. No hardware/release.
+
+## W1 actual ring node producers and list mutation
+
+REPORT_W1_RING.md / W1_RING_RESULTS.json / audit_w1_ring.py. Six-byte BE callback/next/prev nodes; actual A5D4/2475 sentinel self-links E7D9/D25B, A7E9/10C1 callback initialization. 97D7/1F59 insert before current,9483/1E82 unlink, if current then cursor=previous; actual dispatcher prefix on same VM. 1152 sessions twice,3456 inserts/removes,4032 dispatch prefixes,59904 reads/56448 writes. Explicit stack clear between prefixes; actual target/RET/IRQ/invalid topology not qualified. No ATL/CI, original local only. Next actual caller lifecycle and stack/IRQ integration, W2 computed dispatch/physical ROM unresolved. No hardware/release.
