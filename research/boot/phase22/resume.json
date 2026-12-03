@@ -2,48 +2,48 @@
   "schema_version": 1,
   "record_type": "resume",
   "role": "W01",
-  "instruction_version": "ADR-0003 active; LEAD #17 comment7377545843; AGENTS 2db7a93",
+  "instruction_version": "ADR-0003 active; LEAD #17; INFRA persistent lab #7385763224",
   "branch": "research/W01-mptool-deep",
   "pr": 14,
   "issues": [
     1,
     17
   ],
-  "verified_checkpoint": "6ef38d14fb97b7ad3221b305948665d14aa0c2be",
-  "observed_head": "6ef38d14fb97b7ad3221b305948665d14aa0c2be",
+  "verified_checkpoint": "f784d700d81d87c28939d70efd03a8b1ba287245",
+  "observed_head": "f784d700d81d87c28939d70efd03a8b1ba287245",
   "owned_paths": [
     "research/boot/ except research/boot/diag/"
   ],
   "dependencies": [
     {
-      "commit": "ca94f5b553adaf668ec1c02b9c9960d2ad02045b",
-      "path": "research/boot/phase22/resume.json",
-      "blob": "688499096371128f5d9cbd34b6c0dfc7c8cb65b0"
-    },
-    {
-      "commit": "ca94f5b553adaf668ec1c02b9c9960d2ad02045b",
+      "commit": "69f2069dbd7d23d3b673ace086001abdfc42fdd6",
       "path": "research/boot/diag/HANDOFF.md",
-      "blob": "573567c4ad70cf78ab84e3376c8896503a94c3f6"
+      "blob": "ac1586dc880390de505fe8a849d0460a83e121db"
     },
     {
-      "commit": "5eaa6fe97bb5aaeec0c92d71b713fa6ccca67a26",
+      "commit": "fa91e34c11c5736a92b69d5e088dd8032ccd0ac3",
       "path": "emulator/HANDOFF.md",
-      "blob": "13107862badc6b9e76d0c37d3044592bfda9424a"
+      "blob": "25448e6a2aef904638a7d7e8700b49b214a2a111"
     },
     {
-      "commit": "e505d86ba85b197606e73c9a4ef68ad0a4d35a93",
-      "path": "tools/ghidra-jms56x/HANDOFF.md",
-      "blob": "eb609ce6b781b2308bd074a6ba3ddb1e939bd164"
-    },
-    {
-      "commit": "fba51024b96416870573389ea64b86b037761077",
+      "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
       "path": "research/recovery/classic/HANDOFF.md",
       "blob": "452462b1cf5d45f9a6b193a10948fd9049ec1b56"
     },
     {
-      "commit": "2a87aaa9b7701d5ab7825b6e22936abbf4ee9fdf",
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
       "path": "release/handoffs/resume.json",
-      "blob": "a764ed2bec2dd015d8a9086105fdc9a187c09a8c"
+      "blob": "a919162d88993168a51d8f4d55f361cd12aaeae3"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+      "path": "docs/integration/adoption/CARRY-CONTRACT.md",
+      "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
     }
   ],
   "local_inputs": [
@@ -51,32 +51,32 @@
       "label": "Owner-local Phase16 unified research archive",
       "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
       "availability": "verified_local",
-      "scope": "Private local only; extracted manifest rechecked; rehash on resume"
+      "scope": "Private local only; extracted manifest rechecked; rehash on resume; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
     },
     {
       "label": "Two matching owner-local raw Flash copies",
       "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
       "availability": "verified_local",
-      "scope": "512 KiB each; never send to CI or development Git"
+      "scope": "512 KiB each; never send to CI or development Git; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
     },
     {
       "label": "Generated W2 reference lift",
       "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
       "availability": "verified_local",
-      "scope": "Private generated reference; not independent native execution"
+      "scope": "Private generated reference; not independent native execution; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
     }
   ],
   "goal": "Faithful reconstruction of original JMS561U/0565 105.1.0.7 W1/W2, including original faults, through semantic C/ASM, HAL, scheduler, ROM ABI and qualified target build. Correction experiments separate; W05/CLASSIC and W08 own placement and image changes.",
   "understanding": "Original W2 views match; machine lift is not independent semantic source. W1 codec/inner checksums previously verified. Context discovery selector and stored context differ; actual physical mapping not proven. J3q connected reset-clear->double IDENTIFY->capacity->B1 showed zero RPM writes after reset in tested chain; TRIM override explains conditional false SSD. J3r separate experimental corrected RPM policy, not patched firmware.",
-  "current_state": "Phase23J.3w complete: semantic 8E9B all selectors; connected query2 produces discovery limit34A0 from accepted response, arbitrary byte copied; bad/timeout retains old limit. Success increments query and stages query3 through D31D, stop B539. AEA8 selected, body unclassified in pinned lift.",
+  "current_state": "Phase23J.3x-target-smoke: eight exact existing modules compile SDCC4.5.0 individually. Pinned small joint synthetic link fails DSEG/OSEG. Large joint link + actual s51 C52 target PASS 614 checks and host-matched trace digest; wrong selector mutant detected. New compute route works using lowercase w01 and assigned scratch. No original transferred.",
   "active_tasks": [
     "Legacy issue #1 / PR14 reconstruction; formal TASK sequence reserved by LEAD, not assigned here."
   ],
   "completed": [
-    "J3q connected init/B1; J3r separate experimental policy; J3s–J3v discovery lifecycle and admission; J3w semantic query dispatch and connected limit producer."
+    "J3q connected init/B1; J3r separate experimental policy; J3s–J3v discovery lifecycle and admission; J3w semantic query dispatch and connected limit producer; J3x source-only target compile and synthetic joint execution."
   ],
   "unfinished": [
-    "AEA8 and first query, B539/BA16 continuation, actual7F5D ingress; discovery->IDENTIFY/B1; paired response callbacks; remaining W1/W2 semantic and target ROM/IRQ/HAL/ABI."
+    "AEA8 first query and actual7F5D ingress; discovery->IDENTIFY/B1; paired response callbacks; target memory-model/ABI and stack footprint; remaining W1/W2 semantic and target ROM/IRQ/HAL/ABI."
   ],
   "discarded_hypotheses": [
     "TRIM alone determines disk type (J3q/J3r).",
@@ -86,10 +86,10 @@
     "Discovery limit is always a fixed constant or cleared on unsuccessful query (J3w)."
   ],
   "limitations": [
-    "Original-equivalence host C at 8E9B only; connected remainder uses same generated reference and separate assertions.",
-    "Explicit synthetic descriptor status, timer and TI events; no real discovery ingress or physical mapping.",
-    "Failure stops before CBAD; success stops before B539. AEA8 selected but body unqualified.",
-    "Target SDCC/link, independent native/Ghidra replay, actual IRQ/DMA and hardware NOT RUN; no image/release."
+    "Source-only; synthetic flat XDATA and shadow state; no original code/image or device input transferred.",
+    "32-bit ordered trace digest comparison, not byte-by-byte trace proof or independent original oracle.",
+    "No original placement, stack peak, asynchronous IRQ, timing, real MMIO/DMA, masked ROM, actual ABI or deployable image qualification.",
+    "Initial harness lexical mistake fixed; initial compiler link used both system and pinned libs; final link uses nostdlib and explicit pinned libraries. Old s51 is not modern uCsim 0.8.15."
   ],
   "open_questions": [
     "Physical context/bay/LUN mapping and fresh IDENTIFY ownership.",
@@ -99,102 +99,249 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "W01-23J3W-local",
+      "id": "W01-23J3X-compile",
       "source": [
         {
-          "commit": "6ef38d14fb97b7ad3221b305948665d14aa0c2be",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_complete23.c",
+          "blob": "52ad6561f6c71c0453b9b1ca4dc4e558cc66e65c"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_dispatch23.c",
+          "blob": "804d754ee00e61af3c506387c6b189b329a52524"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_extended23.c",
+          "blob": "1e9f33344d980b1ec1ce9c032ba02fe27b7679a4"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_pipeline23.c",
+          "blob": "8fe192af74c481a8e5af99267beb307d09d4e022"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_poll23.c",
+          "blob": "fd54e10c32ab69ed35961690ee1bc6f5ec1a8783"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_route23.c",
+          "blob": "22aa7504a1e5cf70365a85e1c53af722c56ff369"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_context_publish23.c",
+          "blob": "cd7d8c89c058d45290e9c7a9df620de00165d6f3"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
           "path": "research/boot/phase22/jm_w2_discovery_query23.c",
           "blob": "d572d67230d969ca123658c1749c674a87ac64b2"
-        },
-        {
-          "commit": "6ef38d14fb97b7ad3221b305948665d14aa0c2be",
-          "path": "research/boot/phase22/w2_discovery_query23_test.py",
-          "blob": "c525776a6225e1d5ba2ecf86c12ddf0681f70263"
-        },
-        {
-          "commit": "6ef38d14fb97b7ad3221b305948665d14aa0c2be",
-          "path": "research/boot/phase22/w2_discovery_query23.json",
-          "blob": "727144358f537e5b981a1a3df2140f127c714a16"
         }
       ],
-      "inputs": [
-        {
-          "label": "Owner-local Phase16 unified research archive",
-          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
-          "availability": "verified_local",
-          "scope": "Private local only; extracted manifest rechecked; rehash on resume"
-        },
-        {
-          "label": "Two matching owner-local raw Flash copies",
-          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
-          "availability": "verified_local",
-          "scope": "512 KiB each; never send to CI or development Git"
-        },
-        {
-          "label": "Generated W2 reference lift",
-          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
-          "availability": "verified_local",
-          "scope": "Private generated reference; not independent native execution"
-        }
-      ],
-      "command": "python3 research/boot/phase22/w2_discovery_query23_test.py /owner-local/phase16 /owner-local/verified_flash.bin (both matching Flash copies)",
+      "inputs": [],
+      "command": "orico-run --heavy w01; pinned SDCC 4.5.0 -mmcs51 --model-small --std-c11 --opt-code-size -c each source (see REPORT_23J3X_TARGET.md)",
       "tool_versions": {
-        "GCC": "14.2.0",
-        "Python": "3.13.5"
+        "SDCC": "4.5.0 #15242"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Exact ordered trace and selected final state for dispatcher; connected limit transfer, error retention and real continuation assertions.",
-      "actual": "8192 standalone C comparisons and 6144 connected sessions with initial C comparison; 43008 returns,293376 reads,638240 writes,3855264 steps,6144 TI; identical complete reports.",
-      "result_sha256": "bfae569bc86a46733205a212b1adef1bf298dd564a3b67d6829ec6bb6573f9c1",
+      "expected": "Eight individual objects compile",
+      "actual": "8/8 exit0; exact REL text lengths and hashes in target_smoke23.json",
+      "result_sha256": null,
       "limitations": [
-        "Original-equivalence host C at 8E9B only; connected remainder uses same generated reference and separate assertions.",
-        "Explicit synthetic descriptor status, timer and TI events; no real discovery ingress or physical mapping.",
-        "Failure stops before CBAD; success stops before B539. AEA8 selected but body unqualified.",
-        "Target SDCC/link, independent native/Ghidra replay, actual IRQ/DMA and hardware NOT RUN; no image/release."
+        "Source-only; synthetic flat XDATA and shadow state; no original code/image or device input transferred.",
+        "32-bit ordered trace digest comparison, not byte-by-byte trace proof or independent original oracle.",
+        "No original placement, stack peak, asynchronous IRQ, timing, real MMIO/DMA, masked ROM, actual ABI or deployable image qualification.",
+        "Initial harness lexical mistake fixed; initial compiler link used both system and pinned libs; final link uses nostdlib and explicit pinned libraries. Old s51 is not modern uCsim 0.8.15."
       ],
-      "oracle": "Independent semantic C for query and separate expected assertions for connected original paths",
-      "engine": "Owner-local Phase16 W2 generated C reference, GCC host; not independent hardware engine",
+      "oracle": "Compiler diagnostics and object existence",
+      "engine": "SDCC mcs51",
+      "negative_controls": []
+    },
+    {
+      "id": "W01-23J3X-small-link",
+      "source": [
+        {
+          "commit": "f784d700d81d87c28939d70efd03a8b1ba287245",
+          "path": "research/boot/phase22/target_smoke23.c",
+          "blob": "0609ec7eed6623308999f22e6dfdca439554b8ba"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_complete23.c",
+          "blob": "52ad6561f6c71c0453b9b1ca4dc4e558cc66e65c"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_dispatch23.c",
+          "blob": "804d754ee00e61af3c506387c6b189b329a52524"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_extended23.c",
+          "blob": "1e9f33344d980b1ec1ce9c032ba02fe27b7679a4"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_pipeline23.c",
+          "blob": "8fe192af74c481a8e5af99267beb307d09d4e022"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_poll23.c",
+          "blob": "fd54e10c32ab69ed35961690ee1bc6f5ec1a8783"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_route23.c",
+          "blob": "22aa7504a1e5cf70365a85e1c53af722c56ff369"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_context_publish23.c",
+          "blob": "cd7d8c89c058d45290e9c7a9df620de00165d6f3"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_discovery_query23.c",
+          "blob": "d572d67230d969ca123658c1749c674a87ac64b2"
+        }
+      ],
+      "inputs": [],
+      "command": "Pinned small-model joint link with --nostdlib -L<pin>/lib/small -lmcs51 -llibsdcc -llibint -lliblong, see report",
+      "tool_versions": {
+        "SDCC": "4.5.0 #15242"
+      },
+      "outcome": "fail",
+      "exit_code": 1,
+      "expected": "Try linked synthetic harness, reject if DSEG/OSEG unavailable",
+      "actual": "DSEG/OSEG allocation failure for contiguous59/16/15/11/3/4 byte areas",
+      "result_sha256": null,
+      "limitations": [
+        "Source-only; synthetic flat XDATA and shadow state; no original code/image or device input transferred.",
+        "32-bit ordered trace digest comparison, not byte-by-byte trace proof or independent original oracle.",
+        "No original placement, stack peak, asynchronous IRQ, timing, real MMIO/DMA, masked ROM, actual ABI or deployable image qualification.",
+        "Initial harness lexical mistake fixed; initial compiler link used both system and pinned libs; final link uses nostdlib and explicit pinned libraries. Old s51 is not modern uCsim 0.8.15."
+      ],
+      "oracle": "Linker allocation error",
+      "engine": "ASlink pinned SDCC libraries",
+      "negative_controls": []
+    },
+    {
+      "id": "W01-23J3X-host-target",
+      "source": [
+        {
+          "commit": "f784d700d81d87c28939d70efd03a8b1ba287245",
+          "path": "research/boot/phase22/target_smoke23.c",
+          "blob": "0609ec7eed6623308999f22e6dfdca439554b8ba"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_complete23.c",
+          "blob": "52ad6561f6c71c0453b9b1ca4dc4e558cc66e65c"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_dispatch23.c",
+          "blob": "804d754ee00e61af3c506387c6b189b329a52524"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_extended23.c",
+          "blob": "1e9f33344d980b1ec1ce9c032ba02fe27b7679a4"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_pipeline23.c",
+          "blob": "8fe192af74c481a8e5af99267beb307d09d4e022"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_poll23.c",
+          "blob": "fd54e10c32ab69ed35961690ee1bc6f5ec1a8783"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_route23.c",
+          "blob": "22aa7504a1e5cf70365a85e1c53af722c56ff369"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_context_publish23.c",
+          "blob": "cd7d8c89c058d45290e9c7a9df620de00165d6f3"
+        },
+        {
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_discovery_query23.c",
+          "blob": "d572d67230d969ca123658c1749c674a87ac64b2"
+        }
+      ],
+      "inputs": [],
+      "command": "Host GCC harness; pinned SDCC --model-large compile/link + s51 -t C52 -b -c - harness.ihx with breakpoint and xram marker; exact commands in report",
+      "tool_versions": {
+        "GCC": "13.3.0",
+        "SDCC": "4.5.0 #15242",
+        "s51": "0.6.4"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "614 assertions pass on host and target; same trace digest; target stops at done with valid marker",
+      "actual": "GCC checks614 error0 tracefaace100; target 57 00 02 66 FA AC E1 00 at done0319,17516712 ticks; link reports15696 ROM bytes,261 XRAM",
+      "result_sha256": null,
+      "limitations": [
+        "Source-only; synthetic flat XDATA and shadow state; no original code/image or device input transferred.",
+        "32-bit ordered trace digest comparison, not byte-by-byte trace proof or independent original oracle.",
+        "No original placement, stack peak, asynchronous IRQ, timing, real MMIO/DMA, masked ROM, actual ABI or deployable image qualification.",
+        "Initial harness lexical mistake fixed; initial compiler link used both system and pinned libs; final link uses nostdlib and explicit pinned libraries. Old s51 is not modern uCsim 0.8.15."
+      ],
+      "oracle": "Harness expected-value assertions plus cross-build FNV32 ordered logical trace digest",
+      "engine": "GCC native x86_64 vs SDCC machine code in independent s51 C52 simulator",
       "negative_controls": [
-        "Change index2 query selector from2 to3: exit1 exact trace assertion."
+        "Target mutant query index2 selector02->03: marker57 03 02 66 EF EA 0B 93 at done; failure ID3 detected."
       ]
     }
   ],
   "blockers": [
     "Unresolved physical mapping/freshness and IRQ/DMA block actual RPM hook qualification.",
-    "SDCC absent locally; assigned ATL stopped; native/target validation requires coordinated allowed environment."
+    "Synthetic small joint link fails internal RAM allocation; large success does not establish original placement.",
+    "Original-dependent native comparison remains owner-local only; no private transfer to persistent VPS.",
+    "F03/F05 formal AUDIT blockers unchanged; no release authorization."
   ],
-  "next_action": "Recheck live heads/LEAD claims; verify private inputs; classify AEA8 without treating orphan bytes as proven code, qualify first-query continuation and B539/BA16; pursue actual event admission with EMU evidence. Keep original equivalence separate from policy; no ATL lifecycle or private CI.",
+  "next_action": "Continue owner-local AEA8/7F5D original reconstruction using verified archive. For source-only target work use orico-run --heavy w01 in assigned scratch, check actual live pins, pursue compact ABI/state overlay and peak stack, and exact trace comparison. No changes to shared config or private transfer; if remote head stale use exact pinned files/INFRA coordination. No global waiting on routine reviews.",
   "details": [
     {
-      "commit": "6ef38d14fb97b7ad3221b305948665d14aa0c2be",
-      "path": "research/boot/phase22/jm_w2_discovery_query23.c",
-      "blob": "d572d67230d969ca123658c1749c674a87ac64b2"
+      "commit": "f784d700d81d87c28939d70efd03a8b1ba287245",
+      "path": "research/boot/phase22/target_smoke23.c",
+      "blob": "0609ec7eed6623308999f22e6dfdca439554b8ba"
     },
     {
-      "commit": "6ef38d14fb97b7ad3221b305948665d14aa0c2be",
-      "path": "research/boot/phase22/w2_discovery_query23_test.py",
-      "blob": "c525776a6225e1d5ba2ecf86c12ddf0681f70263"
+      "commit": "f784d700d81d87c28939d70efd03a8b1ba287245",
+      "path": "research/boot/phase22/target_smoke23.json",
+      "blob": "47949608910f91c0c34a81162f187463427a370d"
     },
     {
-      "commit": "6ef38d14fb97b7ad3221b305948665d14aa0c2be",
-      "path": "research/boot/phase22/w2_discovery_query23.json",
-      "blob": "727144358f537e5b981a1a3df2140f127c714a16"
+      "commit": "f784d700d81d87c28939d70efd03a8b1ba287245",
+      "path": "research/boot/phase22/REPORT_23J3X_TARGET.md",
+      "blob": "e80dc7b4f5e31f89822cd2bf17c56cfdadb5ec6d"
     },
     {
-      "commit": "6ef38d14fb97b7ad3221b305948665d14aa0c2be",
-      "path": "research/boot/phase22/REPORT_23J3W.md",
-      "blob": "10cee7bcda1304efe0b120669040430610e81919"
+      "commit": "f784d700d81d87c28939d70efd03a8b1ba287245",
+      "path": "research/boot/phase22/reconstruction_registry23j3x_target.json",
+      "blob": "257968be3d57d973148bcb585004e500213eedb6"
     },
     {
-      "commit": "6ef38d14fb97b7ad3221b305948665d14aa0c2be",
-      "path": "research/boot/phase22/reconstruction_registry23j3w.json",
-      "blob": "0d0f5f6693b5acd983751de8cdc80015dd897552"
-    },
-    {
-      "commit": "6ef38d14fb97b7ad3221b305948665d14aa0c2be",
+      "commit": "f784d700d81d87c28939d70efd03a8b1ba287245",
       "path": "research/boot/phase22/HANDOFF.md",
-      "blob": "78456d91d55420e3592dc376c9f16b5b69fa8942"
+      "blob": "a1511a2e40c5f5a069afb9d1c04d06c67d9f1bd0"
+    },
+    {
+      "commit": "f784d700d81d87c28939d70efd03a8b1ba287245",
+      "path": "research/boot/phase22/INTEGRATION_23J3X_TARGET.md",
+      "blob": "f8a68131ed6e9fecea786af36de361584951464b"
     }
   ]
 }
