@@ -93,3 +93,6 @@ See [POINTER_PREFIX_CROSS_ENGINE.md](POINTER_PREFIX_CROSS_ENGINE.md). 688 origin
 
 ## 2026-12-03 — original pointer-prefix exact cross-engine result
 Ghidra688 cases/53232 steps/4512 CODE/256 XDATA reads/4168 writes/132117 checks PASS. Exact native/Ghidra emitted state and event cmp, SHA644e04c8... . Covers all16 known AB1C direct transfers, literal/dynamic pointer and descriptor boundaries; no continuous scheduler, hardware or all-path proof. Next W1 shared tails and CPU projections.
+
+## 2026-12-03 — W1 shared-tail planning
+See [W1_SHARED_REGIONS.md](W1_SHARED_REGIONS.md). Actual Ghidra W1 graph regenerated both banks,0 conflicts; deterministic entry-scoped plans add161/34 cross-entry candidates, preserve447/86 ordinary entries; combined unique8210/1916, multiple-owner944/144, six remaining rejected. No reachability/ABI proof. Two plans per bank identical. Decompiler verification not yet complete. Live DIAG fff76e8, W05 47068e0, W08 b216c48, emulator e37b0c5 reviewed. No firmware/hardware/lifecycle or release.
