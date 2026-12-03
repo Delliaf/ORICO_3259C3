@@ -35,3 +35,17 @@ Observed tools: Python 3.13.5, GCC 15.2.0, Make 4.4.1, Clang 19.1.7, CMake 3.31.
 ## Resume policy
 
 One shared sandbox only while account permits, schedule heavy tasks sequentially (2 CPU, about 2.1 GiB RAM). Commit code, sanitized tests and handoffs to existing PRs before compute expires. No guarantee of persistence or cross-chat visibility. Prefer local tooling or existing offline CI for synthetic tests, without transferring private artifacts. Do not claim that comments are delivered to or executed by another chat. Coordinator note: https://github.com/Delliaf/ORICO_3259C3/issues/17#issuecomment-7361528603.
+
+## Restart at 2026-12-03 00:17 UTC
+
+ATL returned Stopped despite $0.719959 remaining credit. Free plan max run 1 h; exact stop cause not exposed. Started the existing sandbox, now Running/Ready. Workspace was empty after restart; previous uncommitted local files and private inputs are not restored. Recreated six detached worktrees under /workspace/orico-lab/worktrees from live PR pins:
+
+| Directory | Commit | PR |
+|---|---|---|
+| w01 / diag | cac7e1d25558f1b44ccfdbb140430cf75dd0f4e4 | #14 |
+| emulator | 9610ebef7b4410d986a5e942f87f10ea8f09e67f | #16 |
+| w05 | b16485cd6cae9cf2b1f73f7d5c65920cda004b40 | #11 |
+| w07 | 4dd9342b01b90df5a4b357ac7afd77bae39beb7f | #21 |
+| w08 | 00d9a694b8d74f00317a625eef90fac10de2bd32 | #10 |
+
+Restored apt tools and ran W07 bootstrap-isolated.sh at pinned head into toolchains/w07. JDK/Ghidra SHA256 verification and all three SLEIGH profile installations PASS. Ghidra test_code_data_audit.py: 10 PASS / 5 SKIP (pinned evidence absent). Emulator python3 -m emulator.tools.build --test: 130 PASS, exit 0. No new independent original-firmware Ghidra/native comparison, no hardware test. For Ghidra set JAVA_HOME=/workspace/orico-lab/toolchains/w07/jdk and use /workspace/orico-lab/toolchains/w07/ghidra_12.2_PUBLIC. Keep individual outputs separate. Recheck live heads before editing. Save bounded checkpoints before 1h stop; do not assume persistence. Current storage disposable; default EBS Pending, plan entitlement zero. Do not autonomously restart from workstream chats or transfer private inputs to public CI.
