@@ -75,3 +75,6 @@
 
 ## E4A-W2-240B-UART recovered source (2026-12-03)
 - Six exact previously tested source blobs recovered after ATL stopped; first native34 cases/replays and3 targeted groups PASS, repeat/full regression/sanitizer NOT CONFIRMED. Optional W2 UART TI profile and actual 5AAD selector; see docs/E4A_W2_240B_UART.md.
+
+## E4A-W2-AB39 reference (2026-12-03)
+- Independent owner-local Phase16 fragment replay:132096 selector cases,1048 AB85 local returns,22 expected negative outcomes; both banks agree, two exact reports. Native continuation blocked by stopped assigned ATL. See docs/E4A_W2_AB39_REFERENCE.md.

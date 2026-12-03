@@ -54,3 +54,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-240B-UART amendment
 - I08/I20: separate optional startup mode4, exact SFR98/99 sites; explicit instruction-tick TI event after actual TX, not hardware time. Permanent wait and pending TX retained. Original computed 5AAD selector observed; next strict AB3C/4FF8 or extra SPI. No autonomous UART or physical transport claim.
+
+## E4A-W2-AB39 reference amendment
+- I08/I20: independent bounded fragment contract only. Explicit4FF8, prior3480, two transaction poll profiles and3601..4 data observations; no physical DMA or freshness assumption. 7F/9D matching adjacent bytes and C2 three special paths observed. Native continuation still open.
