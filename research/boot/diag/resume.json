@@ -11,7 +11,7 @@
     17
   ],
   "verified_checkpoint": "5c0793bc16080f4e8dafe14c2ae4a5e2ab91cad7",
-  "observed_head": "5c0793bc16080f4e8dafe14c2ae4a5e2ab91cad7",
+  "observed_head": "ba6c886fbf9d7724644c84187ea272f6fc419a41",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -407,7 +407,7 @@
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
   "understanding": "Original 0565/105.1.0.7, W2 logical XDATA vs MMIO vs image view distinct. Published 021 exact Flash backup, 030 five new scoped observations. Owner-local inputs remain private. Current role DIAG; LEAD assigns tasks; INT/AUDIT independently review, INFRA owns lifecycle. W01 same branch separate paths, CAS fast-forward only.",
-  "current_state": "DIAG8s: actual original W2 CB23/C86E 144/144 exact-scoped RMW cases preserve x7058 bit4, original D903 flag07 160 bounded histories including32 controlled xdata2 00->10->00 transitions, natural original reset 4 cases/256 foreground turns 185600 steps with x7058=04 and flag07=0 at all260 root checkpoints, native C86E invoked eight times, D903 not reached; all repeated reports byte-identical;3 expected negative oracles refused. No physical event source.",
+  "current_state": "DIAG8t historical hardware USB MMIO 7058=54 (bit4=1) two non-atomic owner 0.2.1 diagnostic passes, reconciled with previous hypothetical exact 14 byte and natural boot 7058=04; 192 original gated chains (16 owner-byte callback saves) +72 original RMW writers,120 original 8628 selector chains (4FF8 0 owner-byte versus1 bit4-cleared counterfactual),7 exact literal accesses/1 writer raw form;3 byte-equal replays and4 negative false-oracle controls. No simultaneous XDATA2/flag07 or physical event.",
   "active_tasks": [
     "legacy #1 DIAG, PR14; no assigned new TASK ID"
   ],
@@ -438,7 +438,8 @@
     "DIAG8p reproducibility amendment: all three native profiles verified with the same committed script, no scratch-only classifier dependency",
     "DIAG8q: inventory, original 7C7B foreground suffix and pointer dispatch, callback return and next selection; strict negative controls",
     "DIAG8r: original shadow save/restore/cancel; 7CB0 original caller; 7C7B conditional gate; held-state cross-slice chain with strict bus and negative oracles",
-    "DIAG8s: original x7058 RMW source and bit4 preservation, D903 flag07 polarity and synthetic transition, original reset-to-foreground bit audit"
+    "DIAG8s: original x7058 RMW source and bit4 preservation, D903 flag07 polarity and synthetic transition, original reset-to-foreground bit audit",
+    "DIAG8t: reconcile previously overlooked historical physical 7058=54 bit4-high with original gated chain and independent 8628 selector; strict literal-form inventory; 4 negative oracles"
   ],
   "unfinished": [
     "Actual autonomous timer admission, clock producer, original setter/commit and reconnect execution chain",
@@ -460,7 +461,8 @@
     "DIAG8p site-scoped opaque byte retention does not model TH1 timing or 0xE8 peripheral effects, physical reconnect, or actual event producer.",
     "8q manually enters original setter, then separately enters 7C7B suffix and second foreground turn; explicit XDATA2 bit4 and UART TI observations are synthetic. Does not establish reset-to-event or physical reconnect.",
     "8r experimental gate value XDATA7058=0x14 and UART TI are controlled, not physical measurements; separate stages include explicit PC/SP entry after 7C7B.",
-    "8s finite natural reset traces use established synthetic LoopBus inputs; no spontaneous host transition, no physical bit4 source or callback memory persistence. Synthetic x2 change in 32 histories is explicitly injected."
+    "8s finite natural reset traces use established synthetic LoopBus inputs; no spontaneous host transition, no physical bit4 source or callback memory persistence. Synthetic x2 change in 32 histories is explicitly injected.",
+    "8t 7058=54 is a real historical 0.2.1 diagnostic-command snapshot with observer effects/non-atomic, not an original-reset value or a time-synchronized xdata2/flag07 observation; synthetic combining only."
   ],
   "open_questions": [
     "Which physical discovery event/selector maps to observed logical LUN? W01 J3w AEA8/first query unresolved.",
@@ -783,7 +785,7 @@
   "blockers": [
     "Operational waiting exit and inter-window exchange not established; physical qualification and formal gates unchanged."
   ],
-  "next_action": "Investigate actual original producer of XDATA7058 bit4=1 and external XDATA0002 event; correlate W01/GHIDRA/EMU IRQ/transport tracing before claiming natural D2DB reconnect; no hardware event inferred.",
+  "next_action": "Investigate alias-complete original software/hardware writer for XDATA7058 bit4 and physical event timing; historical 0.2.1 non-atomic MMIO read alone does not establish simultaneous XDATA0002/soft07 or actual reconnect.",
   "details": [
     {
       "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",

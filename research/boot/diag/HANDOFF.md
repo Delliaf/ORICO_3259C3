@@ -313,3 +313,7 @@ REPORT_DIAG8R.md: actual W2 DCA2 saves IRAM callback into XDATA3422/23 and sets 
 ## DIAG.8s — original 7058 bit4, D903 bit07 and natural reset-to-foreground
 
 REPORT_DIAG8S.md: unchanged W2 CB23/C86E 144/144 native read-modify-write shows 7058 |=04, bit4 unchanged (72 clear/72 set); original D903 software bit07 polarity through160 bounded staged histories incl 32 explicit virtual XDATA2 transitions; continuous original reset2 views ×2 configs ×64 turns, 185600 native instructions, x7058=04 and bit07=0 at260 roots,8 executions original C86E,0 D903. 3 wrong-oracle traps and exact replay. Physical event and source 7058 bit4 remain unproven; no hardware or release impact.
+
+## DIAG.8t — historical physical MMIO bit4 witness reconciled
+
+REPORT_DIAG8T.md: owner 0.2.1 preserved **non-atomic, observer-effect** two-pass MMIO sample XDATA7058=54, bit4=1, previously overlooked when DIAG8r/8s called exact synthetic 14 unmeasured (14 itself remains synthetic). Same-CPU unchanged stock original native W2: 192 gated chains+72 C86E original writer cases, x7058 54 and14 produce identical 64 branch/return results (16 saved callback vs48 BB21), 44 counterfactual gives0 saved/64 BB21; 120 original 8628→8650 selector cases: 54→4FF8=0,44→4FF8=1. Exact direct literal references seven (six reads/one C88A RMW) per logical view, **not alias-complete**. Three identical repeat logs and four negative-oracle rejects. Historical MMIO 54 not time-synchronized with xdata2/soft07/reset; physical reconnect/producer unknown, formal gates unchanged.
