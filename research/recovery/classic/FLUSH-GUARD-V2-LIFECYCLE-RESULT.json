@@ -1,0 +1,27 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": {
+    "actual_iu_stage_error": 384,
+    "actual_iu_stage_fallback": 1152,
+    "actual_iu_stage_prior_preserved": 384,
+    "actual_iu_stage_selector_changed": 384,
+    "actual_iu_stage_timeout": 384,
+    "actual_iu_stage_wrong_owner": 384,
+    "error": 384,
+    "selector_changed": 384,
+    "timeout": 384,
+    "wrong_owner": 384
+  },
+  "explicit_uart_wait_steps": 387072,
+  "hardware_validated": false,
+  "helper_bytes": 156,
+  "hook_bytes": 6,
+  "lift_steps": 5269632,
+  "ordered_reads": 367488,
+  "ordered_writes": 523392,
+  "release_approved": false,
+  "scheduler_or_entry_turns": 15360,
+  "scope": "detached v2, explicit changed selector and inconsistent flag/slot fixtures; separate BOT prefix and scheduler-selected UASP staging, no physical delivery",
+  "total_cases": 1536,
+  "uart_tx": 96768
+}
