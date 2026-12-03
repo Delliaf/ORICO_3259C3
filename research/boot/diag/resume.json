@@ -10,8 +10,8 @@
     6,
     17
   ],
-  "verified_checkpoint": "0e0a2911629bc62cd27026339e1c654ce384e5b5",
-  "observed_head": "0e0a2911629bc62cd27026339e1c654ce384e5b5",
+  "verified_checkpoint": "8056a8a1718570b5f2a255c614d53940f7ea2672",
+  "observed_head": "8056a8a1718570b5f2a255c614d53940f7ea2672",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -202,12 +202,12 @@
       "label": "Owner-local identical stock physical backup files",
       "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
       "availability": "verified_local",
-      "scope": "Both exact owner-local backups rehashed and used locally; no transfer"
+      "scope": "Both exact owner-local backup copies rehashed and used locally in both fixed witnesses; no transfer"
     }
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
   "understanding": "Original 0565/105.1.0.7, W2 logical XDATA vs MMIO vs image view distinct. Published 021 exact Flash backup, 030 five new scoped observations. Owner-local inputs remain private. Current role DIAG; LEAD assigns tasks; INT/AUDIT independently review, INFRA owns lifecycle. W01 same branch separate paths, CAS fast-forward only.",
-  "current_state": "DIAG.8i: seven retained-state original timer policy histories: threshold changes, pause/resume, disarm/rearm, busy deferral and disabled helper sequences; 51 transitions/view,1433 modeled instructions/view; both original views and backups agree. EMU latest joint lab zero firmware-origin requests; autonomous timing/exit not established. SMART/Windows expansion paused.",
+  "current_state": "DIAG.8j/k: stock timer prefix arithmetic/admission contract and seven minimal incorrect-model discriminators. 614 checks and 16754 interpreted instructions/view, both exact backups agree; zero threshold not disable sentinel, maximum reachable, nonzero held observations pause, busy rollback and unsigned wrap established within selected prefix. Both scripts refuse altered baseline. No actual setter, autonomous admission or physical proof.",
   "active_tasks": [
     "legacy #1 DIAG, PR14; no assigned new TASK ID"
   ],
@@ -229,12 +229,13 @@
     "Stock selected RC16 response-layout witness and historical actual decoded metadata comparison; direct saved SMART/USB Bench evidence integration",
     "Saved SMART history and event interval comparison; actual050 independent timing nesting and UTC alignment; exact existing PowerShell collector source copy verified",
     "Original retained-state timer replay and fixed timer latch direct-reference verification; continuous EMU trace coverage gap identified",
-    "Original retained timer threshold, enable and helper sequence checks; linked evidence reviewed with CLASSIC and EMU"
+    "Original retained timer threshold, enable and helper sequence checks; linked evidence reviewed with CLASSIC and EMU",
+    "Stock selected timer transition oracle and minimal incorrect-model controls; exact local backup agreement"
   ],
   "unfinished": [
     "Actual autonomous timer admission, clock producer, original setter/commit and reconnect execution chain",
     "Physical standby, durable completion/parking, rail, persistence and owner mapping",
-    "Firmware internal error recovery and independent transport evidence"
+    "Firmware internal recovery and independent transport evidence"
   ],
   "discarded_hypotheses": [
     "020 equal Flash files were repeated first block, invalid; 021 corrected.",
@@ -242,9 +243,9 @@
     "Manual A/B cannot be treated as physical slot; no LUN=connector assumption."
   ],
   "limitations": [
-    "Closed original timer subset and existing rearm/disarm helpers; synthetic policy observations and explicit entries, stops at expiry boundary. Actual setter, autonomous admission, wall-clock rate, actual device state and protection/completion not established.",
-    "Both identical backups and logical views are agreement checks, not independent engine qualification. CLASSIC and EMU complementary results consumed, not rerun or connected to this execution.",
-    "No hardware operation, settings, firmware changes, private transfer or formal gate closure. No SMART/Windows expansion."
+    "Closed original timer prefix, explicit synthetic state, stop at expiry boundary. No actual configuration setter, autonomous event admission, clock rate, device state or physical completion proof.",
+    "Arithmetic oracle independently expressed but same existing interpreter; backup/view agreement and minimal counterexamples are not independent engine qualification.",
+    "No hardware operations, settings, firmware changes, private transfer or formal gate closure. No SMART/Windows expansion."
   ],
   "open_questions": [
     "Which physical discovery event/selector maps to observed logical LUN? W01 J3w AEA8/first query unresolved.",
@@ -254,20 +255,20 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "DIAG8I-policy-history",
+      "id": "DIAG8J-transition-contract",
       "source": [
         {
-          "commit": "0e0a2911629bc62cd27026339e1c654ce384e5b5",
-          "path": "research/boot/diag/standby_policy_history.py",
-          "blob": "c5920f2d103debe4d874c584a2e129c8f163ef45"
+          "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
+          "path": "research/boot/diag/standby_transition_contract.py",
+          "blob": "a98cd501a1fc7d7e16d8a699389e4fa877e67a5b"
         },
         {
-          "commit": "0e0a2911629bc62cd27026339e1c654ce384e5b5",
-          "path": "research/boot/diag/REPORT_DIAG8I.md",
-          "blob": "c5b7f67cd1dcb9b3e02b59ae4adf3e4a1941fdb6"
+          "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
+          "path": "research/boot/diag/REPORT_DIAG8J.md",
+          "blob": "b24e262b4b52b4257bbce4cf0967fe5e8be1299b"
         },
         {
-          "commit": "0e0a2911629bc62cd27026339e1c654ce384e5b5",
+          "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
           "path": "research/boot/diag/standby_sequence_witness.py",
           "blob": "32219dd523b5e7ae7372eaa4b9c6b4d17909454d"
         }
@@ -277,44 +278,106 @@
           "label": "Owner-local identical stock physical backup files",
           "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
           "availability": "verified_local",
-          "scope": "Both exact owner-local backups rehashed and used locally; no transfer"
+          "scope": "Both exact owner-local backup copies rehashed and used locally in both fixed witnesses; no transfer"
         }
       ],
-      "command": "python -B standby_policy_history.py <owner-local exact baseline> (both backup copies); cmp summaries; in-memory mutated baseline rejection",
+      "command": "python -B standby_transition_contract.py <owner-local exact baseline> (both backup copies); cmp summaries",
       "tool_versions": {
         "python": "local CPython"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "7 linked histories with retained count/armed state and independent explicit expected transitions; stop at expiry boundary",
-      "actual": "7 histories,51 transitions per logical view (32 tick,7 helper,12 synthetic observations),1433 interpreted instructions; both views and backups agree; changed hash refused",
-      "result_sha256": "6087d63602d4141bf39ef96d54db4e21d92187a54a33859e89260d11526f7816",
+      "expected": "Arithmetic oracle agrees with reviewed original prefix for admission, held values and unsigned boundaries",
+      "actual": "614 checks per view including six illustrative repeats; 16754 interpreted instructions/view; both views and backups agree",
+      "result_sha256": "8ee3bffe52ae5e26f183805d5ed49d7c94e77545c23f75f499b909be37ff98dd",
       "limitations": [
-        "Closed original timer subset and existing rearm/disarm helpers; synthetic policy observations and explicit entries, stops at expiry boundary. Actual setter, autonomous admission, wall-clock rate, actual device state and protection/completion not established.",
-        "Both identical backups and logical views are agreement checks, not independent engine qualification. CLASSIC and EMU complementary results consumed, not rerun or connected to this execution."
+        "Closed original timer prefix, explicit synthetic state, stop at expiry boundary. No actual configuration setter, autonomous event admission, clock rate, device state or physical completion proof.",
+        "Arithmetic oracle independently expressed but same existing interpreter; backup/view agreement and minimal counterexamples are not independent engine qualification."
       ],
-      "oracle": "Explicit per-transition expected count, armed state and stop boundary",
-      "engine": "CPython existing DIAG8g closed original instruction witness",
+      "oracle": "Separate arithmetic expression for selected timer transitions",
+      "engine": "CPython existing DIAG8g closed instruction witness",
       "negative_controls": [
-        "changed original hash refused"
+        "Changed original hash refused"
+      ]
+    },
+    {
+      "id": "DIAG8K-model-controls",
+      "source": [
+        {
+          "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
+          "path": "research/boot/diag/standby_transition_contract.py",
+          "blob": "a98cd501a1fc7d7e16d8a699389e4fa877e67a5b"
+        },
+        {
+          "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
+          "path": "research/boot/diag/standby_contract_counterexamples.py",
+          "blob": "5f3ecb2c734cbfdcc2848e26426fa6bf69eb0ce1"
+        },
+        {
+          "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
+          "path": "research/boot/diag/REPORT_DIAG8K.md",
+          "blob": "f2a01b8d410acffd45763d59912f0b32d8b59106"
+        },
+        {
+          "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
+          "path": "research/boot/diag/standby_sequence_witness.py",
+          "blob": "32219dd523b5e7ae7372eaa4b9c6b4d17909454d"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local identical stock physical backup files",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Both exact owner-local backup copies rehashed and used locally in both fixed witnesses; no transfer"
+        }
+      ],
+      "command": "python -B standby_contract_counterexamples.py <owner-local exact baseline> (both backup copies); cmp; in-memory altered input rejection in both scripts",
+      "tool_versions": {
+        "python": "local CPython"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "All seven deliberately incorrect predictions differ from actual reviewed original transition",
+      "actual": "7/7 per view; both exact backups agree, both hash negative controls PASS",
+      "result_sha256": "3da987d043433481302b8e8415046de34590a2cfa9b76c8eeb1ea63adeca2e53",
+      "limitations": [
+        "Closed original timer prefix, explicit synthetic state, stop at expiry boundary. No actual configuration setter, autonomous event admission, clock rate, device state or physical completion proof.",
+        "Arithmetic oracle independently expressed but same existing interpreter; backup/view agreement and minimal counterexamples are not independent engine qualification."
+      ],
+      "oracle": "Explicit incorrect alternative predictions contrasted with original and arithmetic contract",
+      "engine": "CPython existing DIAG8g closed instruction witness",
+      "negative_controls": [
+        "zero disabled",
+        "max infinite",
+        "only one held",
+        "busy always pauses",
+        "busy expiry consumes tick",
+        "signed comparison",
+        "saturating increment",
+        "changed image hash"
       ]
     }
   ],
   "blockers": [
-    "Actual operational model waiting exit and inter-window exchange not established; EMU latest joint lab zero firmware-origin requests.",
-    "Physical qualification and formal audit/export gates unchanged."
+    "Operational waiting exit and inter-window exchange not established; physical qualification and formal gates unchanged."
   ],
-  "next_action": "Continue firmware behavior, not SMART/Windows formatting; coordinate actual ordinary event admission and retained-state trace with EMU/W01, preserve current protective behavior and evidence boundaries. No new device operations or firmware changes.",
+  "next_action": "Continue firmware behavior: coordinate observed ordinary event admission and retained-state trace with EMU/W01, then bounded error recovery and preservation of completion/protective behavior. Avoid repeating unchanged timer matrices. No new device operations or firmware changes.",
   "details": [
     {
-      "commit": "0e0a2911629bc62cd27026339e1c654ce384e5b5",
+      "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
       "path": "research/boot/diag/HANDOFF.md",
-      "blob": "e54cd0afdf8adc3589d02c9fd65d889b1d1636ae"
+      "blob": "fd2c921256036605675091be2c919e3280e575b3"
     },
     {
-      "commit": "0e0a2911629bc62cd27026339e1c654ce384e5b5",
-      "path": "research/boot/diag/REPORT_DIAG8I.md",
-      "blob": "c5b7f67cd1dcb9b3e02b59ae4adf3e4a1941fdb6"
+      "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
+      "path": "research/boot/diag/REPORT_DIAG8J.md",
+      "blob": "b24e262b4b52b4257bbce4cf0967fe5e8be1299b"
+    },
+    {
+      "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
+      "path": "research/boot/diag/REPORT_DIAG8K.md",
+      "blob": "f2a01b8d410acffd45763d59912f0b32d8b59106"
     }
   ]
 }
