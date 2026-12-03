@@ -12,8 +12,8 @@
     8,
     15
   ],
-  "verified_checkpoint": "33c5a5bf71821c0bc9f9c384262ae961760cf239",
-  "observed_head": "33c5a5bf71821c0bc9f9c384262ae961760cf239",
+  "verified_checkpoint": "6cd88f44bdf9562d5fede1b9145f62eaa961dee9",
+  "observed_head": "6cd88f44bdf9562d5fede1b9145f62eaa961dee9",
   "owned_paths": [
     "docs/audit/reviews/",
     "docs/management/state/AUDIT.json"
@@ -48,43 +48,77 @@
       "commit": "25230d6c1f9ef09a31fb617580a506b749f471ee",
       "path": "research/recovery/classic/resume.json",
       "blob": "0c471f287472e55ba28f84db400798c9d8a4e481"
+    },
+    {
+      "commit": "c2c7c68f655fb968cc5c8779e6fbf77573e91969",
+      "path": "research/boot/diag/EQ1-STOCK-IDENTITY-RECOVERY-PAPER-20261204.md",
+      "blob": "0315fb295dab8ecc7b227a7b012be58965a61ec6"
+    },
+    {
+      "commit": "c2c7c68f655fb968cc5c8779e6fbf77573e91969",
+      "path": "research/boot/diag/EQ1-EVIDENCE-REGISTER-20261204.json",
+      "blob": "dcec5b08c5b874775275a712cb6646e48e420813"
+    },
+    {
+      "commit": "c2c7c68f655fb968cc5c8779e6fbf77573e91969",
+      "path": "research/boot/diag/USB_BENCH_MMIO_021.json",
+      "blob": "70d96b9b881823e01ad2404a2739203575f81baa"
+    },
+    {
+      "commit": "c2c7c68f655fb968cc5c8779e6fbf77573e91969",
+      "path": "research/boot/diag/RESULT-DIAG-LEGACY1-8V.json",
+      "blob": "2b15fdb3ec85deb478bb6dfe2574e4246c578f9d"
+    },
+    {
+      "commit": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
+      "path": "research/boot/diag/REPORT_DIAG8T.md",
+      "blob": "345311d7891d99f527b90d62cc71b8478a30f46d"
+    },
+    {
+      "commit": "40b385b140a534885175f20e633d969cbde63b11",
+      "path": "research/recovery/classic/STANDALONE-OBSERVATION-REVIEW-HANDOFF.md",
+      "blob": "1a5506d00e71e6176ebe696e6bcc0ca907f99d85"
     }
   ],
   "local_inputs": [],
-  "goal": "Independent AUDIT review of exact standalone evidence and staged experimental qualification EQ, without physical authority or gate waiver.",
-  "understanding": "ADR-0004 separates EQ from release; recovery before candidate, no circular recovery gate for separately admitted stock-only stages. Exact standby candidate unchanged; CLASSIC 015 preservation 28816 pairs/pass, 016 foreground 1024, 017 reconnect 1024 under synthetic conditions. Duplicate preservation LAB report not additive. Final Always On reported-disabled oracle not applicable to standalone. G2 strengthened partial, not complete. Four prior formal blockers remain OPEN; absent EXP05/V2 not direct implementation blockers, inherited stock integrity remains.",
-  "current_state": "TASK-17-010@1 claimed #7394893386; paper review submitted in PR38. TASK-17-008@2 and INT TASK-17-007 accepted documentation only. AUD-010-01 CONDITIONAL evidence; AUD-010-02 PASS PR41 documentary alignment. EQ0 ready planning, EQ1/EQ2 not admitted, EQ3 blocked, EQ4 not admitted, EQ5 not run. No physical consent inferred.",
-  "active_tasks": [
-    "TASK-17-010@1 submitted pending LEAD disposition"
-  ],
+  "goal": "Independent storage-safety audit; targeted EQ1 stock-only paper packet triage under accepted ADR-0004, preserving four original blockers and physical approval boundaries.",
+  "understanding": "LEAD accepted TASK-17-010@2 and PR41 merged. New DIAG EQ1 12-evidence/6-contract register is internally consistent and ready as EQ0 source, NOT an EQ1 admission packet. Corrected owner 0.2.1 USB two 524288-byte reads establish source output identity, not external SPI-programmer recovery. 0x2.0 was invalid first-32KiB repeat. Real historical diagnostic-command-context XDATA7058=0x54 bit4 high, synthetic 0x14 exact byte remains distinct; not spontaneous reconnect proof. CLASSIC018 pure host declared observations, no G2 or actual physical measurements.",
+  "current_state": "TASK-17-010 accepted by LEAD #7395124458; PR41 merged #7395145952. Follow-up owner-requested AUDIT check of newly delivered DIAG/W06 EQ1 paper completed as supplemental advisory, not a LEAD task revision. EQ1 documentary register CONDITIONAL for EQ0 integration, NOT READY FOR EQ1 ADMISSION. No physical operations or new formal blocker; 17/17 independent document checks. EQ0 preparation ready; EQ1/EQ2 not admitted; EQ3 blocked; EQ4 not admitted; EQ5 not run.",
+  "active_tasks": [],
   "completed": [
-    "TASK-17-008: exact standalone source/manifest and W08.38A/B/C documents reviewed; 12/12 independent consistency checks; 3 exact JSON blob pins matched.",
     "Material EMU/W01/CLASSIC/GHIDRA/DIAG/W08 delta reviewed against all four existing closure conditions; no closure.",
     "Retire historical original-input wait for authorized EMU lab and exact Joint wrapper execution-pending statement; no duplicate tests requested.",
     "CLASSIC 014-017 and concurrent preservation LAB report assessed at 25230d6c1f9ef09a31fb617580a506b749f471ee; 14 independent document assertions, six assigned pins matched.",
     "PR41 four docs reviewed at 1411a89ed153d358072c39c924c39515efe7da15; three governance blobs unchanged; nonblocking INT acceptance wording note.",
-    "EQ0 gap and stock-only EQ1/EQ2 entry/exit distinction recorded, no new blocker/closure or physical admission."
+    "EQ0 gap and stock-only EQ1/EQ2 entry/exit distinction recorded, no new blocker/closure or physical admission.",
+    "TASK-17-010@2 accepted by LEAD (paper review only), PR41 merged documentation.",
+    "Owner-requested supplemental post-task DIAG/W06 EQ1 paper triage: 12 evidence objects, 6 contracts, 17/17 independent document assertions; no admission.",
+    "DIAG.8t historical real XDATA7058=0x54 byte provenance corrected; CLASSIC018 source-only declared observation helper triaged without gate promotion."
   ],
   "unfinished": [
-    "LEAD/DIAG/W06 separate stock-only EQ1 scope/identity/electrical/recovery feasibility evidence and approval references, G0 exit proof; EQ2 separate recovery scope and G3 exit proof.",
-    "For later EQ3 relevant G1/G2 and inherited risk containment, exact W08 export hold disposition, independent review and separate owner consent. No candidate action yet.",
-    "F03/F05 original four closure criteria unchanged; actual connected producer/owner/capacity/completion and independent oracle, relevant target/IRQ/CODE and physical gates remain."
+    "LEAD/DIAG/W06 submit exact stock-only EQ1 operation-specific bounded admission packet and verified electrical/isolation/equipment feasibility with owner consent; existing DIAG registry only source inventory.",
+    "EQ1 complete independent external full stock SPI programmer backup & matching baseline is future exit evidence, not yet observed; EQ2 separate permitted stock restore and full readback G3.",
+    "EQ3 candidate G0/G1/G3 plus scope-specific G2, inherited integrity risk, W08 export hold, independent review and separate OWNER approval remain mandatory.",
+    "Formal F03/F05 original closure conditions still unsatisfied."
   ],
   "discarded_hypotheses": [
     "Concurrent duplicate runs or same engine repeated matrices are independent physical proof.",
     "Standalone must report disabled standby bit to pass its limited intended behavior.",
     "Owner-reported SPI read/write capability proves G0/G3 recovery.",
-    "Full emulator, complete reconstruction, G5/G6 needed before planning stock-only EQ; conversely EQ success equals release."
+    "Full emulator, complete reconstruction, G5/G6 needed before planning stock-only EQ; conversely EQ success equals release.",
+    "Two full baseline-matching USB 0.2.1 vendor reads prove external programmer access or recovery.",
+    "0x14 exact synthetic 7058 input physically observed; only 0x54 byte in specific real diagnostic context is evidenced.",
+    "Host declared JSON consistency classifier authenticates real stock/candidate physical idle transitions."
   ],
   "limitations": [
-    "Paper review only; no raw firmware or technical execution, physical action, export or release.",
-    "Independent metadata assertions and scoped review, limited schema checker not full external Draft2020-12 run.",
-    "PR41 reviewed pinned head, strategic readiness is dated not live integrated state."
+    "Document metadata consistency only; no binary rerun, independent new host/device test or electrical measurements.",
+    "The EQ1 register is not an operation-specific admission request, thus AUDIT cannot approve or reject a specific unsubmitted physical procedure.",
+    "Physical stage authorities, G0–G6 and exact four blocker IDs remain unchanged."
   ],
   "open_questions": [
-    "Separate stock-only EQ1/2 scope and evidence packet; actual G0/G3 recovery.",
-    "Ordinary autonomous producer-to-timer admission, relevant IRQ/CODE/transport and protection behavior for later EQ3.",
-    "LEAD acceptance and normal PR41 documentation incorporation."
+    "LEAD stage-specific EQ1 scope/owner consent; actual available external programmer, board flash ID/voltage/capacity/isolation feasibility.",
+    "EQ1 full stock independent SPI programmer backup and EQ2 full restore/readback after separately authorized stages.",
+    "Actual time-correlated MMIO owner/IRQ/reconnect observations and real stock-vs-candidate physical evidence at later EQ stage."
   ],
   "consumed_results": [
     "RESULT-INT-TASK-17-001-02@1",
@@ -98,7 +132,9 @@
     "RESULT-CLASSIC-LEGACY5-014@1",
     "RESULT-CLASSIC-LEGACY5-015@1",
     "RESULT-CLASSIC-LEGACY5-016@1",
-    "RESULT-CLASSIC-LEGACY5-017@1"
+    "RESULT-CLASSIC-LEGACY5-017@1",
+    "RESULT-DIAG-LEGACY1-8V@1",
+    "RESULT-CLASSIC-LEGACY5-018@1"
   ],
   "tests": [
     {
@@ -176,6 +212,49 @@
       "oracle": "Separate actual recovery and observation evidence",
       "engine": "Not exercised",
       "negative_controls": []
+    },
+    {
+      "id": "AUDIT-EQ1-PAPER-REGISTRY-20261204",
+      "source": [
+        {
+          "commit": "c2c7c68f655fb968cc5c8779e6fbf77573e91969",
+          "path": "research/boot/diag/EQ1-STOCK-IDENTITY-RECOVERY-PAPER-20261204.md",
+          "blob": "0315fb295dab8ecc7b227a7b012be58965a61ec6"
+        },
+        {
+          "commit": "c2c7c68f655fb968cc5c8779e6fbf77573e91969",
+          "path": "research/boot/diag/EQ1-EVIDENCE-REGISTER-20261204.json",
+          "blob": "dcec5b08c5b874775275a712cb6646e48e420813"
+        },
+        {
+          "commit": "c2c7c68f655fb968cc5c8779e6fbf77573e91969",
+          "path": "research/boot/diag/USB_BENCH_MMIO_021.json",
+          "blob": "70d96b9b881823e01ad2404a2739203575f81baa"
+        },
+        {
+          "commit": "c2c7c68f655fb968cc5c8779e6fbf77573e91969",
+          "path": "research/boot/diag/RESULT-DIAG-LEGACY1-8V.json",
+          "blob": "2b15fdb3ec85deb478bb6dfe2574e4246c578f9d"
+        }
+      ],
+      "inputs": [],
+      "command": "Fetch and JSON-parse exact 12-entry DIAG EQ1 register, corrected USB0.2.1 selected output and main immutable baseline; independently compare 17 identity/count/stage/evidence-provenance invariants.",
+      "tool_versions": {
+        "github_connector": "connected session",
+        "javascript": "runtime version unavailable"
+      },
+      "outcome": "pass",
+      "exit_code": null,
+      "expected": "12 unique evidence entries, 6 unique unresolved contracts, exact stage holds, original baseline two USB hashes equal but physical/recovery flags false, correct entry/exit distinction and 0x54 witness provenance.",
+      "actual": "17/17 assertions PASS; exact report and register Git blob readback verified. Documentary consistency only.",
+      "result_sha256": null,
+      "limitations": [
+        "No physical or original binary processing; not a new external programmer backup, observation, recovery or equipment validation.",
+        "No CPU/native/original firmware test repeated. Limited structural consistency, not full Draft2020-12 external validator."
+      ],
+      "oracle": "Independently specified identity, count and stage consistency constraints",
+      "engine": "Independent document-level JS assertions",
+      "negative_controls": []
     }
   ],
   "blockers": [
@@ -184,7 +263,7 @@
     "BLK-AUD-TASK-17-002-02-02",
     "BLK-AUD-TASK-17-002-02-03"
   ],
-  "next_action": "Read current LEAD/INT assignments and new decisive evidence. Recover TASK-17-010 report and review pins. Prioritize review of separate stock-only EQ1/EQ2 planning evidence and actual exits under ADR-0004; do not treat document acceptance as physical admission. Preserve all four original blocker closure criteria. No duplicate historical matrices, no technical execution or export under paper-review scope.",
+  "next_action": "No current LEAD technical AUDIT task. Wait only for newly submitted specific stock-only EQ1 admission scope/evidence, not for repeat unchanged matrices. At next manual LEAD review, convey EQ1 register is consistent EQ0 source not ready for stage admission; require exact electrical/containment plan and separately approved OWNER operation, retain original four blocker statuses and all candidate export gates. New DIAG hardware byte 0x54 provenance should be consumed by INT as a conditional vendor-command observation, not reset value or physical event producer.",
   "details": [
     {
       "commit": "e159a271b9d1f8f9a348c0aa40b53c81e37642f6",
@@ -210,6 +289,16 @@
       "commit": "3d080ccf3ec4a5d41fa98ad2a4bf706b37c2d67d",
       "path": "docs/management/state/AUDIT.json",
       "blob": "81f4a7ae27d5ed148e06c80fce8dee5cd0992f3d"
+    },
+    {
+      "commit": "6cd88f44bdf9562d5fede1b9145f62eaa961dee9",
+      "path": "docs/audit/reviews/EQ1-STOCK-PAPER-TRIAGE-20261204.md",
+      "blob": "77c493a62f98bc1c234906163e735ab3d476fada"
+    },
+    {
+      "commit": "858141f6f53be92231a44e0b5da2a483e7cc4c32",
+      "path": "docs/management/state/AUDIT.json",
+      "blob": "6d330e7d0743f932d0a03fc66e25cd183fcf1691"
     }
   ]
 }
