@@ -1,0 +1,321 @@
+{
+  "schema": "orico.diag.capabilities.current.v1",
+  "date": "2026-12-03",
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "target": "ORICO 3259C3 stock 105.1.0.7",
+  "previous_registry": "CAPABILITIES_DIAG6F.json",
+  "scope": {
+    "physical_trial": "historical isolated Windows 11 / one expendable disk / UASP",
+    "general_live_whitelist": [],
+    "new_hardware_operations_authorized": false,
+    "atomic": false,
+    "reset_default": false,
+    "observer_effect_possible": true,
+    "independent_device_identity_attestation": false,
+    "raw_private_not_published": true
+  },
+  "capabilities": [
+    {
+      "id": "standard_metadata",
+      "purpose": "USB and SCSI identity, VPD, reported geometry and power",
+      "address_space": "USB/SCSI",
+      "original_handler": "DIAG6F/G/H; C3 and VPD routes",
+      "request_response": "Fixed INQUIRY/VPD, RC10/16, MODE SENSE current power page; declared response lengths",
+      "physical_status": "observed 0.1.4 onward",
+      "limitations": "B1/B2 and RC16 are bridge-reported; no disk-type/UNMAP/durability proof. Raw timer 6000, physical units not established.",
+      "consumers": [
+        "W01",
+        "W02",
+        "W03",
+        "W05",
+        "W08"
+      ],
+      "evidence": [
+        "USB_BENCH_20261203.md"
+      ],
+      "live_authorized": false
+    },
+    {
+      "id": "e0_identity",
+      "purpose": "Fixed controller identification",
+      "address_space": "SCSI/vendor",
+      "original_handler": "W2 6CD4 variant selector",
+      "request_response": "Fixed E0 F4 E7, 16 bytes",
+      "physical_status": "observed 0.1.5 onward; 0565",
+      "limitations": "Factory ID differs from USB PID; not running CODE attestation.",
+      "consumers": [
+        "W01",
+        "emulator",
+        "Ghidra",
+        "W08"
+      ],
+      "evidence": [
+        "USB_BENCH_E0_DF_MONITOR.md"
+      ],
+      "live_authorized": false
+    },
+    {
+      "id": "df_fixed_xdata",
+      "purpose": "Fixed identity bytes and selected W2 XDATA observations",
+      "address_space": "W2 XDATA",
+      "original_handler": "DF/10 48EA/5A93 ->49E4 ->0C69 ->AB00",
+      "request_response": "FD read; address CDB[6:8]; exact approved lengths; response bytes",
+      "physical_status": "observed 0.1.6 onward, 34AC..34AF=152D0561; monitor 0.1.8; bulk 0.1.9",
+      "limitations": "Single outstanding active request; observed scope not a universal read whitelist; response staging and aliases can perturb results; no arbitrary addressing.",
+      "consumers": [
+        "W01",
+        "emulator",
+        "Ghidra",
+        "W05",
+        "W08"
+      ],
+      "evidence": [
+        "USB_BENCH_E0_DF_MONITOR.md",
+        "USB_BENCH_RAM_MONITOR.md",
+        "USB_BENCH_RAM_CAPTURE.md"
+      ],
+      "live_authorized": false
+    },
+    {
+      "id": "w2_ram_capture",
+      "purpose": "Selected W2 snapshot",
+      "address_space": "W2 XDATA",
+      "original_handler": "DF FD; W2 CF44..CF52 boot clear candidate",
+      "request_response": "3000..39FF and 3E00..4FEF inclusive, two passes, max64 bytes/block",
+      "physical_status": "observed 0.1.9/0.2.0/0.2.1: 7152 bytes/pass",
+      "limitations": "Non-atomic, not physical RAM size, excluded response staging; no idle, reset, all-port, queue occupancy or producer inference. Raw capture private.",
+      "consumers": [
+        "W01",
+        "emulator",
+        "Ghidra",
+        "W05",
+        "W08"
+      ],
+      "evidence": [
+        "USB_BENCH_RAM_CAPTURE.md",
+        "USB_BENCH_CPU_TRACE.md"
+      ],
+      "live_authorized": false
+    },
+    {
+      "id": "w2_image_view",
+      "purpose": "Host-visible image content view",
+      "address_space": "W2 XDATA image-content view",
+      "original_handler": "DF FD / underlying mapping unresolved",
+      "request_response": "D000..EFFF, two passes, 8192 bytes/pass",
+      "physical_status": "observed 0.2.0/0.2.1 exactly matching original W2 image ranges",
+      "limitations": "Not W1 runtime RAM, not direct CODE read, physical alias vs initialized copy unresolved.",
+      "consumers": [
+        "W01",
+        "emulator",
+        "Ghidra",
+        "W08"
+      ],
+      "evidence": [
+        "USB_BENCH_EXTENDED_020.md",
+        "USB_BENCH_CPU_TRACE.md"
+      ],
+      "live_authorized": false
+    },
+    {
+      "id": "fixed_mmio",
+      "purpose": "Five previously tested ranges",
+      "address_space": "MMIO logical addresses via W2 XDATA read",
+      "original_handler": "DF FD; local read sites per USB_BENCH_EXTENDED_020",
+      "request_response": "7CFF/1,7058/2,7026/1,50E2/1,714C/1; two passes",
+      "physical_status": "observed 0.2.1; 17,5400,00,00,00",
+      "limitations": "No safe general MMIO access; effects not independently characterized, not reset defaults; 7071 excluded.",
+      "consumers": [
+        "W01",
+        "emulator",
+        "Ghidra",
+        "W05"
+      ],
+      "evidence": [
+        "USB_BENCH_EXTENDED_020.md",
+        "USB_BENCH_CPU_TRACE.md"
+      ],
+      "live_authorized": false
+    },
+    {
+      "id": "flash_backup",
+      "purpose": "Stock image backup",
+      "address_space": "SPI Flash via vendor service",
+      "original_handler": "0C69 state0->6->7 ->BF5B; 0EDC..0F0B; CB31",
+      "request_response": "DF/10 FA length CDB[2:5], corrected address CDB[8:11]; 32768-byte chunks",
+      "physical_status": "0.2.0 invalid repeated first block; 0.2.1 two complete 524288-byte images match baseline",
+      "limitations": "No running CODE attestation, physical bus, independent programmer restore or general live approval. Unbounded waits in local code.",
+      "consumers": [
+        "W01",
+        "emulator",
+        "Ghidra",
+        "W08"
+      ],
+      "evidence": [
+        "REPORT_DIAG6I.md",
+        "USB_BENCH_EXTENDED_020.md",
+        "USB_BENCH_CPU_TRACE.md"
+      ],
+      "live_authorized": false
+    },
+    {
+      "id": "cpu_projection",
+      "purpose": "Selected existing CPU-state projections",
+      "address_space": "W2 XDATA; not IRAM/SFR access",
+      "original_handler": "4C42, A8C3, B18F, 9689",
+      "request_response": "Selected fields only; see REPORT_CPU_PROJECTION",
+      "physical_status": "Selected XDATA bytes observed 0.2.1",
+      "limitations": "Not simultaneous CPU state, no full register dump; no owner or mode causal proof.",
+      "consumers": [
+        "W01",
+        "emulator",
+        "Ghidra",
+        "W05"
+      ],
+      "evidence": [
+        "REPORT_CPU_PROJECTION.md",
+        "USB_BENCH_CPU_TRACE.md"
+      ],
+      "live_authorized": false
+    },
+    {
+      "id": "generic_address_spaces",
+      "purpose": "IRAM/SFR/CODE/Mask ROM read feasibility",
+      "address_space": "IRAM/SFR/CODE/Mask ROM",
+      "original_handler": "59F7 generic pointer; AB1C MOVC helper; AB00 MOVX helper",
+      "request_response": "Internal ABI only; no verified host-selectable kind/address",
+      "physical_status": "not established",
+      "limitations": "No numeric alias inference; kind FE paged behavior unknown; no arbitrary direct CPU, CODE or ROM access.",
+      "consumers": [
+        "W01",
+        "emulator",
+        "Ghidra",
+        "W08"
+      ],
+      "evidence": [
+        "REPORT_CPU_PROJECTION.md",
+        "REPORT_ACCESS_SURVEY.md",
+        "REPORT_ROM_EDGES.md"
+      ],
+      "live_authorized": false
+    },
+    {
+      "id": "ff_3c",
+      "purpose": "Other vendor/READ BUFFER routes",
+      "address_space": "W2 local state and response staging",
+      "original_handler": "28D1/290D, 1064/1143/118A/1243",
+      "request_response": "Bounded local responses/counters; not qualified for new hardware requests",
+      "physical_status": "NOT RUN",
+      "limitations": "Mixed mutating/boot routes in FF; 3C downstream 70Bx unresolved; no blind probes.",
+      "consumers": [
+        "W01",
+        "emulator",
+        "Ghidra"
+      ],
+      "evidence": [
+        "REPORT_FF_STATUS.md",
+        "REPORT_READ_BUFFER.md"
+      ],
+      "live_authorized": false
+    },
+    {
+      "id": "management",
+      "purpose": "SATA/RAID details and host tool interfaces",
+      "address_space": "W2 management context",
+      "original_handler": "DIAG6F inventory; separate Phase22 bodies",
+      "request_response": "Partial local evidence; no general host carrier established",
+      "physical_status": "NOT RUN for new management access",
+      "limitations": "Do not use DLL Get name as read safety or proof of host availability.",
+      "consumers": [
+        "W01",
+        "emulator",
+        "Ghidra",
+        "W05"
+      ],
+      "evidence": [
+        "REPORT_DIAG6F.md"
+      ],
+      "live_authorized": false
+    },
+    {
+      "id": "uart_logs",
+      "purpose": "UART output and USB log feasibility",
+      "address_space": "SFR/physical UART",
+      "original_handler": "W1 SBUF/TI, W2 logger CE80 and AD8C",
+      "request_response": "No retained USB log stream or UART RX console proven",
+      "physical_status": "physical UART NOT RUN; USB forwarding not established",
+      "limitations": "Absolute baud, voltage, pinmux/board routing unverified. No TESTEN or UART hookup without separate approval.",
+      "consumers": [
+        "W01",
+        "emulator",
+        "Ghidra",
+        "W05"
+      ],
+      "evidence": [
+        "DIAGNOSTIC_CONTRACT.md",
+        "REPORT_DIAG2I.md",
+        "USB_BENCH_CPU_TRACE.md"
+      ],
+      "live_authorized": false
+    },
+    {
+      "id": "offline_workbench",
+      "purpose": "Selected reports, response decoding, comparisons and actual backup verification",
+      "address_space": "local files",
+      "original_handler": "not a firmware handler",
+      "request_response": "bench/flash modes, existing session/response/timing/native/uart modes",
+      "physical_status": "offline targeted tests only",
+      "limitations": "No real transport, no full regression or Windows EXE yet; selected report imports unverified; review exports.",
+      "consumers": [
+        "W01",
+        "emulator",
+        "Ghidra",
+        "W05",
+        "W08"
+      ],
+      "evidence": [
+        "REPORT_DIAG7E.md",
+        "REPORT_DIAG7F.md"
+      ],
+      "live_authorized": false
+    }
+  ],
+  "unresolved_priority": [
+    {
+      "id": "W05-transient-failure",
+      "request": "Prove 3414 writer/clear order and context ownership, and propose persistent nonprivate observation point. Polling cannot establish absence of same-turn error.",
+      "consumer": [
+        "W05",
+        "W01",
+        "emulator"
+      ]
+    },
+    {
+      "id": "W01-RPM-port",
+      "request": "Establish physical port mapping and safe independent ATA IDENTIFY observation; no new passthrough approval.",
+      "consumer": [
+        "W01",
+        "W02",
+        "W05"
+      ]
+    },
+    {
+      "id": "W08-generation",
+      "request": "Identify persistent descriptor/context generation and validity state, not raw payload; show read-side-effect evidence and lifetime before requesting a trial.",
+      "consumer": [
+        "W08",
+        "W01",
+        "emulator",
+        "Ghidra"
+      ]
+    },
+    {
+      "id": "W07-boot",
+      "request": "Separate observable host-context state from reset defaults and model independent ingress/egress; request exact safe read fields rather than arbitrary ranges.",
+      "consumer": [
+        "emulator",
+        "Ghidra"
+      ]
+    }
+  ]
+}
