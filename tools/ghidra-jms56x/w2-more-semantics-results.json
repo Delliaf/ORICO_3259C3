@@ -1,0 +1,52 @@
+{
+  "cases": 1664,
+  "combined_original_case_executions_per_engine": 2560,
+  "combined_original_machine_steps_per_engine": 9792,
+  "combined_selected_source_qualified_entries": 20,
+  "entries": 13,
+  "full_iram_bytes_per_case": 256,
+  "generated_c_trace_sha256": "74716bcf71df0d8a61b55c907c70d64bb93ef5d32524f155cdb3af1e56989620",
+  "limitations": [
+    "The generated C source is decompiler pseudocode with manually bound IRAM globals; not firmware-target compiled or linked",
+    "No proof of runtime callback entry, physical IRQ, transport, timing or backend effects",
+    "Only thirteen additional selected small C bodies, explicit finite fixtures; no claim other firmware C is equivalent"
+  ],
+  "machine_steps": 6656,
+  "native_ghidra_trace_sha256": "6a5ac0a4a9134021101e2c63d8363bece96ec0f87b4fbd2164180b4398d9fa32",
+  "native_repeat_byte_exact": true,
+  "negative_controls_rejected": [
+    "native_wrong_iram_oracle",
+    "generated_c_wrong_iram_oracle",
+    "ghidra_wrong_iram_oracle"
+  ],
+  "original_code_sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+  "original_emulator_core_commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+  "original_native_ghidra_byte_exact": true,
+  "previous_source_qualified_entries": 7,
+  "provenance": {
+    "final_test_location": "assigned GHIDRA role private scratch semantic-more-final.dBQmff/results",
+    "native_core": "exact pinned EMU source git blob",
+    "negative_controls": "three independent oracle mutants caught",
+    "read_only_original_W2": "original-decompile-results.json",
+    "selected_C": "owner-original Ghidra C emitted, SHA256-pinned individually by test_w2_more_semantics.sh",
+    "target_binary_or_hardware": "not executed"
+  },
+  "qualified_contract": "Thirteen additional short status/callback pointer and flag mutators, original native/Ghidra exact CPU and full IRAM; emitted C exactly reproduces all IRAM bytes only",
+  "scope": "original machine-level native and Ghidra 8051 exact replay; selected Ghidra C IRAM mapping only",
+  "selected_generated_c_iram_byte_exact": true,
+  "selected_new_roots": [
+    "D600",
+    "DCCE",
+    "DC81",
+    "DF2D",
+    "DED7",
+    "DE52",
+    "DE37",
+    "DDDD",
+    "DDD4",
+    "DEFA",
+    "DEE5",
+    "DEBB",
+    "DF48"
+  ]
+}
