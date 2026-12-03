@@ -45,3 +45,7 @@ See REPORT_23J3B.md, jm_w2_identify_continue23.c, w2_identify_continue23_test.py
 ## Phase23J.3c
 
 REPORT_23J3C.md, jm_w2_identify_context23.c, w2_identify_context23_test.py/.json, reconstruction_registry23j3c.json. Same verified owner-local fallback. 190B..1992 context identity extraction complete at host XDATA level: 4608 comparisons,410976 reads,265248 writes,6067296 original translation steps; twice identical,2 rejected mutations. Preserve low-nibble*16 and low-byte*24 address arithmetic; 3FA6+context gate from3699.bit0/7CFF/34A0. No RPM source/writer in this range. SDCC/native/Ghidra/target link NOT RUN. Next 5CCB bodies, continuous callback replay with explicit TI, actual DMA/IRQ and RPM producer,5DB6/DF45. No hardware/patch/release.
+
+## Phase23J.3d
+
+REPORT_23J3D.md, jm_w2_identify_dispatch23.c, w2_identify_dispatch23_test.py/.json, reconstruction_registry23j3d.json. 1856 local comparisons,5504 reads/6176 writes/54720 original translation steps,768 explicit TI events, two identical runs and one rejected mutant. 5D06/97/25/33/3A callback suffixes, D695/BE41 stack clear/push, C8FE selection and distinct TX waits. SDCC4.5.0 exact source REL PASS, no target link/native. ATL ready own stale dirty CSV worktree left unchanged; host tests verified isolated owner-local archive. 4C04..07 also used by other command paths; RPM producer4C00..03 unproven. Next continuous callback chain, DMA/IRQ, RPM and5DB6/DF45. No hardware/patch/merge/release.

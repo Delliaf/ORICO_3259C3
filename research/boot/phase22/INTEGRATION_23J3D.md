@@ -1,0 +1,2 @@
+# Parallel publication
+Test dependency 7ffb20e47f07203a638fd0f3486439032f5ce50d; new parent fff76e89dc439b81a7db73457402e37151695c71 changes only DIAG/HANDOFF, REPORT_ROM_EDGES, ROM_EDGE_RESULTS, audit_rom_edges.py. Reviewed new DIAG handoff: direct flow closure and SFR callback pairs, unresolved physical mapping, independently confirmed candidate RPM bytes, non-atomic. No changes to tested W01 files. Preserved parallel commit, no force push.
