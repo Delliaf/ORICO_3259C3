@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-CLASSIC-LEGACY5-020",
+  "revision": 1,
+  "task_id": "legacy-issue-5/CLASSIC original 7CDD caller register-liveness qualification",
+  "role": "CLASSIC",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W05-incident-20261201",
+  "checkpoint": "14f69910f2d5516d507c6ea4eb8130524ff5d77f",
+  "source": [
+    {
+      "path": "research/recovery/classic/qualify_standalone_caller_liveness.py",
+      "commit": "14070b266f46726da9b6b8c3330b9e5117a1767b",
+      "blob": "ba2be389ba3303a4a724a47af70b14016c65b95f"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-CALLER-LIVENESS-ABI15-RESULT.json",
+      "commit": "ae392205fdcf1d997a64c1179b29ad5ee1eacb89",
+      "blob": "e1b928e88f6f28b97016c8f16d28ca503f4bebfc"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-CALLER-LIVENESS-ABI15-HANDOFF.md",
+      "commit": "7330d15e7eb5cc2ddee8980b62314b55feaf7f25",
+      "blob": "4e9589985306d3d3436f7637e1d9182368038764"
+    },
+    {
+      "path": "research/recovery/classic/HANDOFF.md",
+      "commit": "14f69910f2d5516d507c6ea4eb8130524ff5d77f",
+      "blob": "583ee34cd37d0560e8c25e8f805d79a37ad1c5a3"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "path": "emulator/tools/w2_gateway_native.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "1eba3b839709be5b089740a47b0e237f4248bd9d"
+    },
+    {
+      "path": "emulator/tools/w2_callback_chain.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "85c3fb5d1a1e273b741cfcfcf39ecc92033ccfe9"
+    },
+    {
+      "path": "emulator/hardware/bus.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "path": "emulator/memory/spi.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "44d42f5355da1ef1f110e42a7f0b9c036d0921f7"
+    },
+    {
+      "path": "emulator/memory/code_map.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+    },
+    {
+      "path": "emulator/runner.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "path": "emulator/tools/w2_bab8.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "path": "emulator/core/cpu.c",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "path": "emulator/core/cpu.h",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "b6ef4ddde296a36a0ecaf445ec343754b61c198b"
+    },
+    {
+      "path": "emulator/core/session.c",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "path": "emulator/core/w1_cpu.h",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "6531553378c6b952ba20e4a86b016140fcd49eb8"
+    },
+    {
+      "path": "emulator/tools/build.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "f78025bf74fb290bd60e57eafdd868ac82ea5ffb"
+    },
+    {
+      "path": "research/recovery/classic/no-auto-standby.json",
+      "commit": "9642daeea67dca785d0b2577632afda9beacbe4c",
+      "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+    },
+    {
+      "label": "Owner original SPI baseline, memory from pinned archive",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "CLASSIC-STANDALONE-CALLER-LIVENESS-ABI15-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/qualify_standalone_caller_liveness.py",
+          "commit": "14070b266f46726da9b6b8c3330b9e5117a1767b",
+          "blob": "ba2be389ba3303a4a724a47af70b14016c65b95f"
+        },
+        {
+          "path": "research/recovery/classic/STANDALONE-CALLER-LIVENESS-ABI15-RESULT.json",
+          "commit": "ae392205fdcf1d997a64c1179b29ad5ee1eacb89",
+          "blob": "e1b928e88f6f28b97016c8f16d28ca503f4bebfc"
+        },
+        {
+          "path": "research/recovery/classic/STANDALONE-CALLER-LIVENESS-ABI15-HANDOFF.md",
+          "commit": "7330d15e7eb5cc2ddee8980b62314b55feaf7f25",
+          "blob": "4e9589985306d3d3436f7637e1d9182368038764"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "orico-run --heavy classic python3 research/recovery/classic/qualify_standalone_caller_liveness.py --private-root <authorized CLASSIC owner-source> --emu-root <pinned EMU ef74883 source checkout> (2 separate complete invocations, 2 internal passes each)",
+      "tool_versions": {
+        "Python": "3.12.3",
+        "CPU": "EMU native ABI15 original W2 CODE",
+        "emulator_head": "ef74883c9febd9d6a8fac320f840cd75593b11ab"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Bounded actual original JNB software bit0x10 helper/callback paths from F07 return: compare full CPU+IRAM+modeled XDATA before first real register use and verify next JNZ/JMP PC, with fail-closed synthetic read.",
+      "actual": "128 paired stock/candidate cases per new caller matrix; both original 7CDD branches, two bank views, 4 register banks, runtime0/1, helper byte0/1 and BB21 signal0/1. 64 runtime1 pairs retain four-SFR difference at 7CDD, but 128/128 pairs converge full SFR/IRAM, modeled XDATA and UART by PC5905 or PC5AEB; next actual JNZ or JMP PC equal in all pairs. Two identical internal full passes and two separate byte-identical complete CLI invocations, 3 negative controls. Matrix SHA256 7d83a5a4332efd9b40a4de228948d5729c3c60cff274aa8d688822e6d3b5cc05; report SHA256 8b8ca76a0b74f7eb26c55d01983e3b0d853bbc70e6daf30d207ec4ec7dea4981.",
+      "result_sha256": "8b8ca76a0b74f7eb26c55d01983e3b0d853bbc70e6daf30d207ec4ec7dea4981",
+      "limitations": [
+        "Native W2 source-produced 7702/DADF to manually selected 7CCF dispatcher turns; no naturally delivered event or real hardware, no inter-window W1/W2 or IRQ preemption.",
+        "First original helper MOVX read at 3400 is explicitly synthetic 00/01. Both paths examined only to 5905 or 5AEB plus next JNZ/JMP; no full downstream helper, ROM or async caller proof.",
+        "Same pinned native CPU ABI15 engine and same-author source/oracle; repeated passes and paired original CODE do not equal an independent second engine.",
+        "No physical SPI restore, no export/flash, no full G2/release; four formal AUDIT blockers and W08 export hold remain."
+      ],
+      "oracle": "Exact original source bytes JNB 7CDD, 5901 MOV DPTR/MOVX A, 5AE6 MOV DPH,R2 / MOV DPL,R1 / CLR A; original native CPU and exact allowed site-value MMIO; explicit software bit10 choice. Neither physical XDATA3400 nor IRQ source is inferred.",
+      "engine": "Native EMU ABI15 on pinned original source ef74883, same engine for stock/candidate, strict synthetic XDATA bus",
+      "negative_controls": [
+        "False oracle demanding full SFR equality at 7CDD for runtime1 rejected by exact native divergence.",
+        "Deliberately incorrect claimed MMIO read value at original 5904 fails closed instead of silently substituting data.",
+        "False oracle expecting 5904 read on bit10=1 computed-dispatch path rejected; no such read on that original path."
+      ]
+    }
+  ],
+  "limitations": [
+    "Native W2 source-produced 7702/DADF to manually selected 7CCF dispatcher turns; no naturally delivered event or real hardware, no inter-window W1/W2 or IRQ preemption.",
+    "First original helper MOVX read at 3400 is explicitly synthetic 00/01. Both paths examined only to 5905 or 5AEB plus next JNZ/JMP; no full downstream helper, ROM or async caller proof.",
+    "Same pinned native CPU ABI15 engine and same-author source/oracle; repeated passes and paired original CODE do not equal an independent second engine.",
+    "No physical SPI restore, no export/flash, no full G2/release; four formal AUDIT blockers and W08 export hold remain."
+  ],
+  "negative_results": [
+    "019 genuine DPL/DPH/PSW-parity/ACC difference at PC7CDD persists, but does NOT survive into two studied first-consumer frontiers (PC5905 and PC5AEB). Local reconvergence cannot prove all caller contexts safe.",
+    "Unverified natural USB/IRQ and MMIO admission remains, including first helper 3400 source; no new hardware/output evidence."
+  ],
+  "consumers": [
+    "LEAD",
+    "EMU",
+    "GHIDRA",
+    "W01",
+    "AUDIT",
+    "INT",
+    "W08"
+  ],
+  "handoff": {
+    "path": "research/recovery/classic/HANDOFF.md",
+    "commit": "14f69910f2d5516d507c6ea4eb8130524ff5d77f",
+    "blob": "583ee34cd37d0560e8c25e8f805d79a37ad1c5a3"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
