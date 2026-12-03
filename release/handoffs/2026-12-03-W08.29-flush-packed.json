@@ -1,0 +1,166 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "hardware_validated": false,
+  "image_exported": false,
+  "native_emulator": false,
+  "phase16_lift_sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+  "physical_host_delivery_proven": false,
+  "profiles": {
+    "classic-e2": {
+      "changed_w2_bytes_per_bank": 29,
+      "fixture": {
+        "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+        "cases": {
+          "actual_iu_stage_error": 32,
+          "actual_iu_stage_ok": 32,
+          "actual_iu_stage_timeout": 32,
+          "actual_iu_stage_wrong_owner": 32,
+          "error_no_local_error": 32,
+          "error_prior_error_preserved": 32,
+          "ok_no_local_error": 32,
+          "ok_prior_error_preserved": 32,
+          "pending_wait": 64,
+          "timeout_no_local_error": 32,
+          "timeout_prior_error_preserved": 32,
+          "wrong_owner_no_local_error": 32,
+          "wrong_owner_prior_error_preserved": 32
+        },
+        "explicit_uart_wait_steps": 32256,
+        "hardware_validated": false,
+        "lift_steps": 493760,
+        "ordered_reads": 39744,
+        "ordered_writes": 30272,
+        "release_approved": false,
+        "scheduler_or_entry_turns": 2752,
+        "scope": "original C lift, seeded foreground, actual scheduler loop, explicit descriptor events and SFR byte latches; no hardware completion or host status delivery",
+        "total_cases": 320,
+        "uart_tx": 8064
+      },
+      "image_sha256": "50ea61e565d2e8254dd19248fcd10e4d38a24051a568a2ca826529add0211ee3",
+      "overlay_executed_steps": 1728,
+      "overlay_instructions": 17,
+      "overlay_visited_entries": [
+        "6A99"
+      ],
+      "reserved_w2_bytes_per_bank": 33
+    },
+    "classic-exp05": {
+      "changed_w2_bytes_per_bank": 193,
+      "fixture": {
+        "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+        "cases": {
+          "actual_iu_stage_error": 32,
+          "actual_iu_stage_ok": 32,
+          "actual_iu_stage_timeout": 32,
+          "actual_iu_stage_wrong_owner": 32,
+          "error_no_local_error": 32,
+          "error_prior_error_preserved": 32,
+          "ok_no_local_error": 32,
+          "ok_prior_error_preserved": 32,
+          "pending_wait": 64,
+          "timeout_no_local_error": 32,
+          "timeout_prior_error_preserved": 32,
+          "wrong_owner_no_local_error": 32,
+          "wrong_owner_prior_error_preserved": 32
+        },
+        "explicit_uart_wait_steps": 32256,
+        "hardware_validated": false,
+        "lift_steps": 493760,
+        "ordered_reads": 39744,
+        "ordered_writes": 30272,
+        "release_approved": false,
+        "scheduler_or_entry_turns": 2752,
+        "scope": "original C lift, seeded foreground, actual scheduler loop, explicit descriptor events and SFR byte latches; no hardware completion or host status delivery",
+        "total_cases": 320,
+        "uart_tx": 8064
+      },
+      "image_sha256": "fdc8c3a37ca91f7629ea8bcb931160a8d6330113a18b540f67b78c49e3582e4f",
+      "overlay_executed_steps": 1728,
+      "overlay_instructions": 127,
+      "overlay_visited_entries": [
+        "6A99"
+      ],
+      "reserved_w2_bytes_per_bank": 229
+    },
+    "joint-exp05": {
+      "changed_w2_bytes_per_bank": 324,
+      "fixture": {
+        "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+        "cases": {
+          "actual_iu_stage_error": 32,
+          "actual_iu_stage_ok": 32,
+          "actual_iu_stage_timeout": 32,
+          "actual_iu_stage_wrong_owner": 32,
+          "error_no_local_error": 32,
+          "error_prior_error_preserved": 32,
+          "ok_no_local_error": 32,
+          "ok_prior_error_preserved": 32,
+          "pending_wait": 64,
+          "timeout_no_local_error": 32,
+          "timeout_prior_error_preserved": 32,
+          "wrong_owner_no_local_error": 32,
+          "wrong_owner_prior_error_preserved": 32
+        },
+        "explicit_uart_wait_steps": 32256,
+        "hardware_validated": false,
+        "lift_steps": 493760,
+        "ordered_reads": 39744,
+        "ordered_writes": 30272,
+        "release_approved": false,
+        "scheduler_or_entry_turns": 2752,
+        "scope": "original C lift, seeded foreground, actual scheduler loop, explicit descriptor events and SFR byte latches; no hardware completion or host status delivery",
+        "total_cases": 320,
+        "uart_tx": 8064
+      },
+      "image_sha256": "9c7c2fc197fa4736a3960abdde168f5a13628629eb639abc9578b10f9b858c50",
+      "overlay_executed_steps": 1728,
+      "overlay_instructions": 229,
+      "overlay_visited_entries": [
+        "6A99"
+      ],
+      "reserved_w2_bytes_per_bank": 421
+    },
+    "original-reference": {
+      "changed_w2_bytes_per_bank": 0,
+      "fixture": {
+        "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+        "cases": {
+          "actual_iu_stage_error": 32,
+          "actual_iu_stage_ok": 32,
+          "actual_iu_stage_timeout": 32,
+          "actual_iu_stage_wrong_owner": 32,
+          "error_no_local_error": 32,
+          "error_prior_error_preserved": 32,
+          "ok_no_local_error": 32,
+          "ok_prior_error_preserved": 32,
+          "pending_wait": 64,
+          "timeout_no_local_error": 32,
+          "timeout_prior_error_preserved": 32,
+          "wrong_owner_no_local_error": 32,
+          "wrong_owner_prior_error_preserved": 32
+        },
+        "explicit_uart_wait_steps": 32256,
+        "hardware_validated": false,
+        "lift_steps": 495488,
+        "ordered_reads": 39744,
+        "ordered_writes": 30272,
+        "release_approved": false,
+        "scheduler_or_entry_turns": 2752,
+        "scope": "original C lift, seeded foreground, actual scheduler loop, explicit descriptor events and SFR byte latches; no hardware completion or host status delivery",
+        "total_cases": 320,
+        "uart_tx": 8064
+      },
+      "image_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "overlay_executed_steps": 0,
+      "overlay_instructions": 0,
+      "overlay_visited_entries": [],
+      "reserved_w2_bytes_per_bank": 0
+    }
+  },
+  "release_approved": false,
+  "schema": 1,
+  "scope": "packed W2 views with exact changed-span host C overlays; W05 seeded foreground, explicit peripheral events",
+  "target_compilation": false,
+  "w05_fixture_blob": "f09decf67b262da591b5a5fecbed38b6d511f831",
+  "w1_executed": false
+}
