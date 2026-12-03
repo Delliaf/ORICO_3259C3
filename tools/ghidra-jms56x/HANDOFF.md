@@ -189,3 +189,6 @@ All3 logical views exact original classification and roots vs archive; actual Gh
 
 ## Actual persistent original projects and C quality
 All3 Ghidra original projects built and separately reopened/check PASS:54544 instructions,867 nonoverlapping primary bodies,323 shared entry labels,1190 entries retained. W2 actual positive23 annotation import and idempotent23 unchanged PASS. C quality audit1190:40 regions with warnings,71 call-to-branch PIC warnings all actual internal calls;33 regions/106 internal-call memberships incl35 without PIC warning,709 undefined type regions. Raw CFG/P-code retained, no speculative override. See PERSISTENT_CLASSIFIED_PROJECTS.md. Original projects private, no firmware/release. Next context-sensitive call/inline ABI and independent native cross-check.
+
+## Internal CALL contexts
+Actual original Ghidra all three views:33 regions/106 high-P-code CALL memberships preserved;71 PIC warnings removed; affected warning records456->20. Temporary target symbols, no raw flow override or ABI claim. See INTERNAL_CALL_CONTEXT.md. Private original alternate C remains separate. Next bounded ABI/type recovery.
