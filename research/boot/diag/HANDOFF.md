@@ -135,3 +135,7 @@ REPORT_READ_BUFFER.md / READ_BUFFER_RESULTS.json / audit_3c.py. 73481 original l
 ## Direct flow closure and SFR callback audit
 
 REPORT_ROM_EDGES.md / ROM_EDGE_RESULTS.json / audit_rom_edges.py. 11481 direct branch/call targets inside same classified view; 38 computed JMP. 112 literal W1 A2/A3,B2/B3 pairs all known local addresses,11 consumer prefixes;2704 paired local tests twice, no physical SFR/IRQ/ROM claim. Owner021 ATA IDENTIFY candidate word217=5400, word169=1, cached4C00..07 zero independently matched current W01, non-atomic provenance unresolved. Next remaining computed and stack targets, physical CODE mapping, event correlation, no new live commands/release.
+
+## W1 IRAM callbacks and linked scheduler prefixes
+
+REPORT_W1_CALLBACKS.md / W1_CALLBACK_RESULTS.json / audit_w1_callbacks.py. 160 literal pairs all same-view targets,10 IRAM-based JMP prefixes; 5 guards and 2 linked scheduler prefixes 93C0/1E0C. 6880 local cases twice (1280 literal,5120 guards,480 scheduler), explicit return address push order, pointer read/replace and EA sequencing, stop before computed JMP. Actual stack, node producers, IRQ/ROM mapping unresolved. New resource priority CI non-private, local private, ATL exceptional; this stage local only, no CI/ATL calls or workflow change. Next actual node producers and independent native/Ghidra contracts. No hardware/release.
