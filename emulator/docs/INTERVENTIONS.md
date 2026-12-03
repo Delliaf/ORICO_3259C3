@@ -72,3 +72,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-REPEAT-INIT amendment
 - I08/I20: second DE01/CB08/C86E uses prior actual CPU writes under explicit repeat-readback hypothesis; no initial FF reseeding or physical readiness. CB6B actual inline CODE copy.
+
+## E4A-W2-SECOND-BLOCK amendment
+- I08/I20: second image-slice readback candidate under D3E2 address/count contract, separate full-block event and716F status; no physical NOR/DMA assumption or implicit fresh RAM. AB08 DPS remains strict.

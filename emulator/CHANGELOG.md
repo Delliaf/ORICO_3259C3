@@ -101,3 +101,6 @@ Request fde5830c54a14808ab59c26922b92271 completed exit0. 54 reset-origin native
 
 ## E4A-W2-REPEAT-INIT
 - 8 native cases/replays,6 actual returns to7985,2 strict omitted repeat-readback traps. See docs/E4A_W2_REPEAT_INIT.md.
+
+## E4A-W2-SECOND-BLOCK
+- 16 native cases/replays through D3E2 and96FA, six actual798B returns, explicit independent1024-byte readback and status, strict AB08 and missing-observation/busy controls.

@@ -1,0 +1,182 @@
+{
+  "abi": 15,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": 16,
+  "hardware_validated": false,
+  "matrix_sha256": "ae5be628e7c9b8518910b8cf4d160de2a53f4bcaafb236c0dacd83fe122608bb",
+  "replays": 16,
+  "rows": [
+    {
+      "additional_steps": 128,
+      "block_cursor": 38,
+      "block_sha256": null,
+      "busy": [
+        0,
+        0
+      ],
+      "config": 0,
+      "deliver": false,
+      "fault": {
+        "address": 29039,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 57118,
+        "opcode": 224,
+        "pc": 57118,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "fresh": false,
+      "pc": 57118,
+      "status": null,
+      "steps": 28212,
+      "stop": "trap",
+      "trace_sha256": "db161f9067f01079c25436f749fd54e9717a0a92c10083acaaf726fdc6b02927"
+    },
+    {
+      "additional_steps": 136,
+      "block_cursor": 40,
+      "block_sha256": null,
+      "busy": [
+        0,
+        0
+      ],
+      "config": 0,
+      "deliver": false,
+      "fault": {
+        "address": 14336,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 38677,
+        "opcode": 224,
+        "pc": 38677,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "fresh": false,
+      "pc": 38677,
+      "status": 1,
+      "steps": 28220,
+      "stop": "trap",
+      "trace_sha256": "871cd717aa785c3a96ddd0c929871a83706caf30cd91af49f3dde5171ce6389d"
+    },
+    {
+      "additional_steps": 133,
+      "block_cursor": 39,
+      "block_sha256": "e3e3be8912cb7ab6cea5f6c5185dc69d584f433acc6015b6edb0a8e89255e114",
+      "busy": [
+        0,
+        0
+      ],
+      "config": 0,
+      "deliver": true,
+      "fault": null,
+      "fresh": true,
+      "pc": 31115,
+      "status": 0,
+      "steps": 28217,
+      "stop": "breakpoint",
+      "trace_sha256": "980493e340263745949e57021d3e68909427a639c3ba4b237e5f9270716b7f34"
+    },
+    {
+      "additional_steps": 174,
+      "block_cursor": 47,
+      "block_sha256": "e3e3be8912cb7ab6cea5f6c5185dc69d584f433acc6015b6edb0a8e89255e114",
+      "busy": [
+        1,
+        3
+      ],
+      "config": 0,
+      "deliver": true,
+      "fault": {
+        "address": 133,
+        "detail": null,
+        "next_pc": 43784,
+        "opcode": 142,
+        "pc": 43784,
+        "reason": "unmodeled-sfr",
+        "space": "sfr",
+        "write": true
+      },
+      "fresh": true,
+      "pc": 43784,
+      "status": 1,
+      "steps": 28258,
+      "stop": "trap",
+      "trace_sha256": "fc40b6d39bf67f78f62bea58366ed0f61ce76582305220cd0afc3a854dd14ce1"
+    },
+    {
+      "additional_steps": 171,
+      "block_cursor": 52,
+      "block_sha256": "092b129a43c9a2f685542ff63514322829b118822de304ac959ec16e016de6e0",
+      "busy": [
+        7,
+        1
+      ],
+      "config": 1,
+      "deliver": true,
+      "fault": null,
+      "fresh": true,
+      "pc": 31115,
+      "status": 1,
+      "steps": 28258,
+      "stop": "breakpoint",
+      "trace_sha256": "73d577cda7a7ac32ba4d38274427bcb4e2e917c917a98c78b11bfb361639f2ce"
+    },
+    {
+      "additional_steps": 512,
+      "block_cursor": 15,
+      "block_sha256": "e3e3be8912cb7ab6cea5f6c5185dc69d584f433acc6015b6edb0a8e89255e114",
+      "busy": [
+        null,
+        0
+      ],
+      "config": 0,
+      "deliver": true,
+      "fault": null,
+      "fresh": false,
+      "pc": 57057,
+      "status": 1,
+      "steps": 28596,
+      "stop": "budget",
+      "trace_sha256": "2657d6b2293ad6b7d6355f5315611c6b7468ec8dd98e8656237b66fd4a5bb58a"
+    },
+    {
+      "additional_steps": 512,
+      "block_cursor": 35,
+      "block_sha256": "092b129a43c9a2f685542ff63514322829b118822de304ac959ec16e016de6e0",
+      "busy": [
+        0,
+        null
+      ],
+      "config": 1,
+      "deliver": true,
+      "fault": null,
+      "fresh": false,
+      "pc": 57054,
+      "status": 1,
+      "steps": 28599,
+      "stop": "budget",
+      "trace_sha256": "56482823a5599869f8cd60264da4454ff0753415c265725f1c0992777d32cda0"
+    },
+    {
+      "additional_steps": 133,
+      "block_cursor": 39,
+      "block_sha256": null,
+      "busy": [
+        0,
+        0
+      ],
+      "config": 0,
+      "deliver": false,
+      "fault": null,
+      "fresh": false,
+      "pc": 31115,
+      "status": 0,
+      "steps": 28217,
+      "stop": "breakpoint",
+      "trace_sha256": "6b45392941e48a03b3016eb0943020b04216ce47dfc50d857a2108e05a3a6d8b"
+    }
+  ],
+  "scope": "native reset through second image-slice transfer and 96FA consumer prefix"
+}
