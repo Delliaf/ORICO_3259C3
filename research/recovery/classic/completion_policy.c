@@ -11,12 +11,15 @@ static bool matches(const cp_context *c, cp_token t) {
     return s->state != CP_EMPTY && s->generation == t.generation && s->tag == t.tag;
 }
 bool cp_init(cp_context *c, uint64_t epoch) {
-    if (c == NULL || epoch == 0) return false;
-    *c = (cp_context){ .epoch = epoch };
+    if (c == NULL || epoch == 0 || c->epoch != 0 || c->quiescing) return false;
+    for (uint8_t p=0; p<CP_PORTS; ++p) {
+        if (c->slots[p].state != CP_EMPTY || c->slots[p].generation != 0 || c->slots[p].tag != 0) return false;
+    }
+    c->epoch = epoch;
     return true;
 }
 bool cp_begin(cp_context *c, uint8_t port, uint32_t tag, cp_token *out) {
-    if (!valid(c,port) || out == NULL) return false;
+    if (!valid(c,port) || out == NULL || c->quiescing) return false;
     cp_slot *s = &c->slots[port];
     if (s->state != CP_EMPTY || s->generation > UINT32_MAX - 2u) return false;
     /* Odd generations for A, even for B; no cross-port alias on misrouting. */
@@ -55,5 +58,22 @@ bool cp_retire(cp_context *c, cp_token t, cp_state acknowledged) {
     s->state = CP_EMPTY;
     s->tag = 0;
     /* Generation deliberately survives retirement. Never wrap. */
+    return true;
+}
+
+bool cp_quiesce(cp_context *c) {
+    if (!valid(c,0)) return false;
+    c->quiescing=true;
+    for (uint8_t p=0; p<CP_PORTS; ++p) {
+        (void)cp_cancel_port(c,p);
+    }
+    return true;
+}
+bool cp_rotate_epoch(cp_context *c, uint64_t epoch) {
+    if (!valid(c,0) || !c->quiescing || epoch <= c->epoch) return false;
+    for (uint8_t p=0; p<CP_PORTS; ++p) {
+        if (c->slots[p].state != CP_EMPTY) return false;
+    }
+    *c = (cp_context){ .epoch = epoch };
     return true;
 }
