@@ -10,8 +10,8 @@
     6,
     17
   ],
-  "verified_checkpoint": "8896d3bcf01325c87616ba01aac6a8372231dae7",
-  "observed_head": "11e5a42aa58fe8745ffabd7fcb506e243c739a3c",
+  "verified_checkpoint": "e9cdbabc30ecf0418ed6769bf130db1cda16c058",
+  "observed_head": "e9cdbabc30ecf0418ed6769bf130db1cda16c058",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -255,14 +255,49 @@
       "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
       "path": "research/recovery/classic/test_power_reconnect_local.py",
       "blob": "2000d8c8ac67ded9d5441a0d14a79a36fbdf3b2b"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/core/cpu.c",
+      "blob": "9d415598e8aec1af21f6a8b890dcf1ed4c6e3820"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/core/session.c",
+      "blob": "096b63efaf87b523e173a117f401b8eeb53f2ecc"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/runner.py",
+      "blob": "6ce12614a48dcdd834648cd7a85fb5c94f32f377"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/memory/code_map.py",
+      "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/tools/build.py",
+      "blob": "f78025bf74fb290bd60e57eafdd868ac82ea5ffb"
+    },
+    {
+      "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
+      "path": "research/recovery/classic/test_power_reconnect_local.py",
+      "blob": "2000d8c8ac67ded9d5441a0d14a79a36fbdf3b2b"
+    },
+    {
+      "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
+      "path": "research/recovery/classic/ALWAYS-ON-RECONNECT-HANDOFF.md",
+      "blob": "4abfe77dde8ca825d782e687c20caabad988a8c8"
     }
   ],
   "local_inputs": [
     {
-      "label": "Owner archive, exact existing retained stock input",
+      "label": "Verified original owner backup ZIP",
       "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
       "availability": "verified_local",
-      "scope": "CRC checked; baseline validated by verify_baseline; private DIAG scratch only."
+      "scope": "two identical 524288-byte images match baseline, input read in private DIAG scratch only"
     }
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
@@ -323,17 +358,107 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "DIAG8O-native-reconnect-boundary",
+      "id": "DIAG8P-native-original-strict",
       "source": [
         {
-          "commit": "8896d3bcf01325c87616ba01aac6a8372231dae7",
-          "path": "research/boot/diag/native_reconnect.py",
-          "blob": "a3c31ceb2092ca86e20022fbac6cdda1a9b7bd5e"
+          "commit": "e9cdbabc30ecf0418ed6769bf130db1cda16c058",
+          "path": "research/boot/diag/REPORT_DIAG8P.md",
+          "blob": "b0f4089d00195f6ab3c5665bf280935b269f48f2"
         },
         {
-          "commit": "8896d3bcf01325c87616ba01aac6a8372231dae7",
-          "path": "research/boot/diag/REPORT_DIAG8O.md",
-          "blob": "9d519e123de95af58b2910247ae32afa30e3a493"
+          "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+          "path": "emulator/core/cpu.c",
+          "blob": "9d415598e8aec1af21f6a8b890dcf1ed4c6e3820"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Verified original owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical 524288-byte images match baseline, input read in private DIAG scratch only"
+        }
+      ],
+      "command": "scoped_sfr_probe_8p.py cpu_before.c emulator/core/cpu.c --mode none && python3 -B -m emulator.tools.build && python3 -B native_reconnect.py ORIGINAL_ARCHIVE",
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native": "ABI15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Strict native refuses unmodeled 0x8D while first continuation and alternate selection work",
+      "actual": "1024 first calls,512 alternate selected,0 reconnect completed,512 refused at DD2C/DDCB (256 each)",
+      "result_sha256": "f21ac255e957313d406c10ee6f7828d5a0299304208e3de3b8bcb9085ed3e1b1",
+      "limitations": [
+        "Stock original code with opt-in exact-site opaque SFR byte retention; native profile does not model physical timer, baud clock, wake, USB reconnection, rail or peripheral effects."
+      ],
+      "oracle": "Native strict-refusal coverage control",
+      "engine": "Unmodified native ABI15 CPU",
+      "negative_controls": [
+        "Unknown SFR refused, no default permissive SFR map"
+      ]
+    },
+    {
+      "id": "DIAG8P-native-0x8D-site",
+      "source": [
+        {
+          "commit": "e9cdbabc30ecf0418ed6769bf130db1cda16c058",
+          "path": "research/boot/diag/REPORT_DIAG8P.md",
+          "blob": "b0f4089d00195f6ab3c5665bf280935b269f48f2"
+        },
+        {
+          "commit": "e9cdbabc30ecf0418ed6769bf130db1cda16c058",
+          "path": "research/boot/diag/scoped_sfr_probe_8p.py",
+          "blob": "fb9c2b4b2aa2ebe468f7cae720134f0ae918874a"
+        },
+        {
+          "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+          "path": "emulator/core/cpu.c",
+          "blob": "9d415598e8aec1af21f6a8b890dcf1ed4c6e3820"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Verified original owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical 524288-byte images match baseline, input read in private DIAG scratch only"
+        }
+      ],
+      "command": "scoped_sfr_probe_8p.py cpu_before.c emulator/core/cpu.c --mode th1-only && python3 -B -m emulator.tools.build && python3 -B native_reconnect_extended.py ORIGINAL_ARCHIVE",
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native": "ABI15"
+      },
+      "outcome": "partial",
+      "exit_code": 0,
+      "expected": "0x8D exact bytes only; no generic SFR access",
+      "actual": "256 reconnects complete;256 refused at PC0031:SFR0xE8;256 post-reconnect timer prefix checks",
+      "result_sha256": "0a109ac722fa02de3d3e687f2f3687c086004977e2fdfc3d611d0e733ff03098",
+      "limitations": [
+        "Stock original code with opt-in exact-site opaque SFR byte retention; native profile does not model physical timer, baud clock, wake, USB reconnection, rail or peripheral effects.",
+        "Extended classification script was disposable local scratch variant, not committed; reproduced finite outcome."
+      ],
+      "oracle": "Native strict-refusal classifier",
+      "engine": "Private scratch site-limited CPU",
+      "negative_controls": [
+        "0xE8 remains unsupported"
+      ]
+    },
+    {
+      "id": "DIAG8P-native-two-site-reconnect",
+      "source": [
+        {
+          "commit": "e9cdbabc30ecf0418ed6769bf130db1cda16c058",
+          "path": "research/boot/diag/native_reconnect_8p.py",
+          "blob": "4b0a7bf2a12ae3a775542d04e5a9aa649f11b8cc"
+        },
+        {
+          "commit": "e9cdbabc30ecf0418ed6769bf130db1cda16c058",
+          "path": "research/boot/diag/scoped_sfr_probe_8p.py",
+          "blob": "fb9c2b4b2aa2ebe468f7cae720134f0ae918874a"
         },
         {
           "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
@@ -352,11 +477,6 @@
         },
         {
           "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
-          "path": "emulator/hardware/bus.py",
-          "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
-        },
-        {
-          "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
           "path": "emulator/memory/code_map.py",
           "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
         },
@@ -364,51 +484,112 @@
           "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
           "path": "emulator/tools/build.py",
           "blob": "f78025bf74fb290bd60e57eafdd868ac82ea5ffb"
-        },
-        {
-          "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
-          "path": "emulator/tools/w2_bab8.py",
-          "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
-        },
-        {
-          "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
-          "path": "research/recovery/classic/ALWAYS-ON-RECONNECT-HANDOFF.md",
-          "blob": "4abfe77dde8ca825d782e687c20caabad988a8c8"
-        },
-        {
-          "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
-          "path": "research/recovery/classic/test_power_reconnect_local.py",
-          "blob": "2000d8c8ac67ded9d5441a0d14a79a36fbdf3b2b"
         }
       ],
       "inputs": [
         {
-          "label": "Owner archive, exact existing retained stock input",
+          "label": "Verified original owner backup ZIP",
           "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
           "availability": "verified_local",
-          "scope": "CRC checked; baseline validated by verify_baseline; private DIAG scratch only."
+          "scope": "two identical 524288-byte images match baseline, input read in private DIAG scratch only"
         }
       ],
-      "command": "python3 -B -m emulator.tools.build; python3 -B native_reconnect.py ORIGINAL_ARCHIVE; repeat and cmp",
+      "command": "scoped_sfr_probe_8p.py cpu_before.c emulator/core/cpu.c --mode two-site && python3 -B -m emulator.tools.build && python3 -B native_reconnect_8p.py ORIGINAL_ARCHIVE; repeat and cmp",
       "tool_versions": {
         "python": "3.12.3",
         "gcc": "13.3.0",
         "native": "ABI15"
       },
-      "outcome": "partial",
+      "outcome": "pass",
       "exit_code": 0,
-      "expected": "First continuation selects expected routes; compare reviewed reconnect state if supported, otherwise record strict native refusal.",
-      "actual": "1024/1024 first returns, 512 alternate route selections verified, 512 reconnect paths refused at two sites, 18560 attempted instructions; zero complete reconnect paths.",
-      "result_sha256": "f21ac255e957313d406c10ee6f7828d5a0299304208e3de3b8bcb9085ed3e1b1",
+      "expected": "512 reconnect continuations and retained timer-prefix checks match prior CLASSIC bounded expectations",
+      "actual": "1024 initial calls,512 alternate routes,512 completed reconnect,512 subsequent timer checks,256 runtime-enabled rearm,256 disabled preserve,128 report-disabled rearm,35456 retired instructions,site counts 256/256/256,2 exact repeated runs",
+      "result_sha256": "c5d3224f204a4c3de4e2030c0c1d74160036f44987c7abf59b02703d6843160b",
       "limitations": [
-        "Explicit fixed isolated continuation calls, synthetic initial state and serial readiness; not actual event admission, reset-origin execution or physical reconnect.",
-        "512 reconnect branches stop at unsupported SFR write; no model bypass or post-reconnect timer execution.",
-        "Shared prior CLASSIC reference contract, separate CPU engine; not independent hardware oracle."
+        "Stock original code with opt-in exact-site opaque SFR byte retention; native profile does not model physical timer, baud clock, wake, USB reconnection, rail or peripheral effects.",
+        "Explicit bounded synthetic entry, UART completion and link observations; no demonstrated actual reset-to-reconnect reachability or ordinary timer admission.",
+        "Source-only scratch experiments, not EMU branch changes, firmware candidate, independent hardware oracle, or release approval."
       ],
-      "oracle": "Existing CLASSIC bounded lifted reference",
-      "engine": "Fresh native ABI15 CPU build",
+      "oracle": "Prior CLASSIC bounded continuation expected state, distinct native CPU engine",
+      "engine": "Private scratch exact-site opaque SFR ABI15",
       "negative_controls": [
-        "Strict unsupported SFR write refused; no bypass."
+        "No blanket SFR allowance"
+      ]
+    },
+    {
+      "id": "DIAG8P-sfr-site-guards",
+      "source": [
+        {
+          "commit": "e9cdbabc30ecf0418ed6769bf130db1cda16c058",
+          "path": "research/boot/diag/native_sfr_guard_8p.py",
+          "blob": "f3da11728991b368ad38c117b1e28427484e4e9f"
+        },
+        {
+          "commit": "e9cdbabc30ecf0418ed6769bf130db1cda16c058",
+          "path": "research/boot/diag/scoped_sfr_probe_8p.py",
+          "blob": "fb9c2b4b2aa2ebe468f7cae720134f0ae918874a"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Verified original owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical 524288-byte images match baseline, input read in private DIAG scratch only"
+        }
+      ],
+      "command": "python3 -B native_sfr_guard_8p.py ORIGINAL_ARCHIVE",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Only exact sites/values/profile accepted; changed literal/profile refused without mutating CPU state",
+      "actual": "9/9 cases:3 allowed,6 expected refusals with CPU snapshot unchanged",
+      "result_sha256": "a89a0beb917871f526c5278026a743a5c4e37265fa1d2fdaa11c10722d4e8e32",
+      "limitations": [
+        "Memory-only negative altered bytes; never generated a modified firmware image."
+      ],
+      "oracle": "Exact site and snapshot invariant",
+      "engine": "DIAG scratch native ABI15",
+      "negative_controls": [
+        "3 wrong literal rejections",
+        "3 wrong startup profile rejections"
+      ]
+    },
+    {
+      "id": "DIAG8P-wrong-report-oracle",
+      "source": [
+        {
+          "commit": "e9cdbabc30ecf0418ed6769bf130db1cda16c058",
+          "path": "research/boot/diag/native_reconnect_8p.py",
+          "blob": "4b0a7bf2a12ae3a775542d04e5a9aa649f11b8cc"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Verified original owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical 524288-byte images match baseline, input read in private DIAG scratch only"
+        }
+      ],
+      "command": "python3 -B native_reconnect_8p.py ORIGINAL_ARCHIVE --wrong-report-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "Invalid report-source-as-runtime oracle must fail",
+      "actual": "AssertionError: elapsed count; nonzero exit 1",
+      "result_sha256": null,
+      "limitations": [
+        "Expected negative control only; no canonical file hash."
+      ],
+      "oracle": "Intentionally wrong effective-enable oracle",
+      "engine": "Native ABI15",
+      "negative_controls": [
+        "Incorrect oracle rejected"
       ]
     }
   ],
@@ -456,6 +637,26 @@
       "commit": "8896d3bcf01325c87616ba01aac6a8372231dae7",
       "path": "research/boot/diag/REPORT_DIAG8O.md",
       "blob": "9d519e123de95af58b2910247ae32afa30e3a493"
+    },
+    {
+      "commit": "e9cdbabc30ecf0418ed6769bf130db1cda16c058",
+      "path": "research/boot/diag/REPORT_DIAG8P.md",
+      "blob": "b0f4089d00195f6ab3c5665bf280935b269f48f2"
+    },
+    {
+      "commit": "e9cdbabc30ecf0418ed6769bf130db1cda16c058",
+      "path": "research/boot/diag/native_reconnect_8p.py",
+      "blob": "4b0a7bf2a12ae3a775542d04e5a9aa649f11b8cc"
+    },
+    {
+      "commit": "e9cdbabc30ecf0418ed6769bf130db1cda16c058",
+      "path": "research/boot/diag/native_sfr_guard_8p.py",
+      "blob": "f3da11728991b368ad38c117b1e28427484e4e9f"
+    },
+    {
+      "commit": "e9cdbabc30ecf0418ed6769bf130db1cda16c058",
+      "path": "research/boot/diag/scoped_sfr_probe_8p.py",
+      "blob": "fb9c2b4b2aa2ebe468f7cae720134f0ae918874a"
     }
   ]
 }
