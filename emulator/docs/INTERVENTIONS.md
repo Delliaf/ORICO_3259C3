@@ -126,3 +126,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E2-DMA-COMPOSITE-REPLAY amendment
 - Synthetic host-side DMA ownership and in-memory replay only. No new firmware execution or physical DMA/IRQ producer. Existing interventions and native/physical blockers remain. Reject multi-file rollback; serial replay restricted to same modeled timeline.
+
+## E2-NATIVE-DEVICE-MACHINE amendment
+- Synthetic CPU/device completion mailbox and one-tick-per-retirement rule only; explicit host ingress, no physical mapping, original callback or IRQ producer inference. Actual native synthetic execution and composite replay. No I09/I13 intervention reduction or F03/F05 closure.

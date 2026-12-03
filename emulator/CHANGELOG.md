@@ -157,3 +157,6 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 
 ## E2-DMA-COMPOSITE-REPLAY
 - Composite DMA/scheduler/media replay with explicit ownership ledger and in-memory-only restore. 16 disconnect/replay cases,18 invalid snapshot controls,37 affected tests PASS. See docs/E2_DMA_COMPOSITE_REPLAY.md.
+
+## E2-NATIVE-DEVICE-MACHINE
+- Actual native CPU + synthetic mailbox/IRQ + dual-media DMA composed executor and snapshot. Six new groups,16 affected tests PASS; original boot and physical delivery not qualified. See docs/E2_NATIVE_DEVICE_MACHINE.md.
