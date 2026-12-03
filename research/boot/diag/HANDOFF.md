@@ -309,3 +309,7 @@ REPORT_DIAG8Q.md: six D2DB literal writers and BB21 alternate setter, original 7
 ## DIAG.8r — original callback shadow, cancel, and foreground gate
 
 REPORT_DIAG8R.md: actual W2 DCA2 saves IRAM callback into XDATA3422/23 and sets bit15, D2DB/DA0E restores on set; DD40 cancels. 288 save/cancel scenarios pass; original 7CB0 caller24/24; conditional original 7C7B gate64/64 (16 saved,48 skipped); chained 7C7B→staged original 4A48→D2DB→next selected callback64/64. Byte-identical repeat, two wrong-oracle traps. Crucially XDATA7058=0x14 is synthetic and source, reset, physical persistence and hardware IRQ admission unproven. No release/gate effect.
+
+## DIAG.8s — original 7058 bit4, D903 bit07 and natural reset-to-foreground
+
+REPORT_DIAG8S.md: unchanged W2 CB23/C86E 144/144 native read-modify-write shows 7058 |=04, bit4 unchanged (72 clear/72 set); original D903 software bit07 polarity through160 bounded staged histories incl 32 explicit virtual XDATA2 transitions; continuous original reset2 views ×2 configs ×64 turns, 185600 native instructions, x7058=04 and bit07=0 at260 roots,8 executions original C86E,0 D903. 3 wrong-oracle traps and exact replay. Physical event and source 7058 bit4 remain unproven; no hardware or release impact.

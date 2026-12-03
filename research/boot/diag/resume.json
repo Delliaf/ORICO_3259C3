@@ -11,7 +11,7 @@
     17
   ],
   "verified_checkpoint": "576c8f647371ceb8f8903c292918f765d3376a5e",
-  "observed_head": "576c8f647371ceb8f8903c292918f765d3376a5e",
+  "observed_head": "9d7ea3b936d18ed5503c9db4021b84587f1a7c8a",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -367,7 +367,7 @@
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
   "understanding": "Original 0565/105.1.0.7, W2 logical XDATA vs MMIO vs image view distinct. Published 021 exact Flash backup, 030 five new scoped observations. Owner-local inputs remain private. Current role DIAG; LEAD assigns tasks; INT/AUDIT independently review, INFRA owns lifecycle. W01 same branch separate paths, CAS fast-forward only.",
-  "current_state": "DIAG8r: original W2 callback shadow state, DCA2 save and DA0E restore, DD40 clear, original 7CB0 caller and synthetic 7C7B gate; 288/288 saved/cancel,24/24 original caller,64/64 gate,64/64 held-state chained; two wrong oracles rejected, two fresh exact replays of each. No physical RAM persistence, reset-to-event or real USB proof.",
+  "current_state": "DIAG8s: actual original W2 CB23/C86E 144/144 exact-scoped RMW cases preserve x7058 bit4, original D903 flag07 160 bounded histories including32 controlled xdata2 00->10->00 transitions, natural original reset 4 cases/256 foreground turns 185600 steps with x7058=04 and flag07=0 at all260 root checkpoints, native C86E invoked eight times, D903 not reached; all repeated reports byte-identical;3 expected negative oracles refused. No physical event source.",
   "active_tasks": [
     "legacy #1 DIAG, PR14; no assigned new TASK ID"
   ],
@@ -397,7 +397,8 @@
     "DIAG8p native two-site opaque SFR continuation coverage and guard negative controls",
     "DIAG8p reproducibility amendment: all three native profiles verified with the same committed script, no scratch-only classifier dependency",
     "DIAG8q: inventory, original 7C7B foreground suffix and pointer dispatch, callback return and next selection; strict negative controls",
-    "DIAG8r: original shadow save/restore/cancel; 7CB0 original caller; 7C7B conditional gate; held-state cross-slice chain with strict bus and negative oracles"
+    "DIAG8r: original shadow save/restore/cancel; 7CB0 original caller; 7C7B conditional gate; held-state cross-slice chain with strict bus and negative oracles",
+    "DIAG8s: original x7058 RMW source and bit4 preservation, D903 flag07 polarity and synthetic transition, original reset-to-foreground bit audit"
   ],
   "unfinished": [
     "Actual autonomous timer admission, clock producer, original setter/commit and reconnect execution chain",
@@ -418,7 +419,8 @@
     "DIAG8o fixed explicitly invoked continuation, 512 reconnect paths refused; no post-reconnect timer checks or actual physical event.",
     "DIAG8p site-scoped opaque byte retention does not model TH1 timing or 0xE8 peripheral effects, physical reconnect, or actual event producer.",
     "8q manually enters original setter, then separately enters 7C7B suffix and second foreground turn; explicit XDATA2 bit4 and UART TI observations are synthetic. Does not establish reset-to-event or physical reconnect.",
-    "8r experimental gate value XDATA7058=0x14 and UART TI are controlled, not physical measurements; separate stages include explicit PC/SP entry after 7C7B."
+    "8r experimental gate value XDATA7058=0x14 and UART TI are controlled, not physical measurements; separate stages include explicit PC/SP entry after 7C7B.",
+    "8s finite natural reset traces use established synthetic LoopBus inputs; no spontaneous host transition, no physical bit4 source or callback memory persistence. Synthetic x2 change in 32 histories is explicitly injected."
   ],
   "open_questions": [
     "Which physical discovery event/selector maps to observed logical LUN? W01 J3w AEA8/first query unresolved.",
@@ -785,7 +787,7 @@
   "blockers": [
     "Operational waiting exit and inter-window exchange not established; physical qualification and formal gates unchanged."
   ],
-  "next_action": "Investigate normal original upstream sourcing of XDATA0x7058 bit4 and software bit0x07 from reset/IRQ; ordinary admission to six D2DB pointer producers. Preserve no hardware persistence claims for XDATA3422/23.",
+  "next_action": "Investigate actual original producer of XDATA7058 bit4=1 and external XDATA0002 event; correlate W01/GHIDRA/EMU IRQ/transport tracing before claiming natural D2DB reconnect; no hardware event inferred.",
   "details": [
     {
       "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
