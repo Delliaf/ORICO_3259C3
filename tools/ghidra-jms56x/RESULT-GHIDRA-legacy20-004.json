@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-GHIDRA-legacy20-004",
+  "revision": 1,
+  "task_id": "legacy-issue-20",
+  "role": "GHIDRA",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W07-ghidra-jms56x",
+  "checkpoint": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+  "source": [
+    {
+      "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+      "path": "tools/ghidra-jms56x/W2EvidenceAnnotate.java",
+      "blob": "02983ceb3a9c9f6361b7313e4ad3e6f0d87b034b"
+    },
+    {
+      "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+      "path": "tools/ghidra-jms56x/W2AnnotationEnvironmentProbe.java",
+      "blob": "0a43c536ada973382f7bd8349e280a6095cf0010"
+    },
+    {
+      "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+      "path": "tools/ghidra-jms56x/probe_annotation_environment.py",
+      "blob": "5ab3afa5f424267cef0effabb2a03cccb230b9ca"
+    },
+    {
+      "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+      "path": "tools/ghidra-jms56x/test_w2_annotation_model.py",
+      "blob": "1b617595b34ae3863dadd9566b20b5ea210cc02c"
+    },
+    {
+      "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+      "path": "tools/ghidra-jms56x/qualify_local.py",
+      "blob": "bb56138fd2f72164a1632620fcac0b96a858d7c9"
+    },
+    {
+      "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+      "path": "tools/ghidra-jms56x/test_qualify_local.py",
+      "blob": "35cf8e0a83c83471eaad57cbf0765254f149703f"
+    },
+    {
+      "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+      "path": "tools/ghidra-jms56x/ANNOTATION_TRANSACTION_QUALIFICATION.md",
+      "blob": "440644813a1922f14cdfe21f60c76053b57c7179"
+    },
+    {
+      "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+      "path": "tools/ghidra-jms56x/annotation-transaction-results.json",
+      "blob": "cee79fed06435c323b2bea2cebf9c87e4036d6e7"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "commit": "2e0e3f23f53e42c30e7a4f081aa30596c9661c64",
+      "path": "docs/infra/TASK-17-006-PERSISTENT-ENVIRONMENT.md",
+      "blob": "72cbfb1123cac54be57bf425ed7a2df67ee044fc"
+    },
+    {
+      "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+      "path": "docs/integration/adoption/CARRY-CONTRACT.json",
+      "blob": "511dcf2cf969f69ccc6d33156bb9ee061f137ac7"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/phase22/HANDOFF.md",
+      "blob": "78456d91d55420e3592dc376c9f16b5b69fa8942"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "231c3107813e7711bcaf25333f371299492625b3"
+    },
+    {
+      "commit": "fa91e34c11c5736a92b69d5e088dd8032ccd0ac3",
+      "path": "emulator/HANDOFF.md",
+      "blob": "25448e6a2aef904638a7d7e8700b49b214a2a111"
+    },
+    {
+      "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "1059c230006414c7474ebbe61f06cff31eaedbc5"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "GHIDRA-PERSISTENT-ANNOTATION-API-20261203",
+      "source": [
+        {
+          "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+          "path": "tools/ghidra-jms56x/W2EvidenceAnnotate.java",
+          "blob": "02983ceb3a9c9f6361b7313e4ad3e6f0d87b034b"
+        },
+        {
+          "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+          "path": "tools/ghidra-jms56x/W2AnnotationEnvironmentProbe.java",
+          "blob": "0a43c536ada973382f7bd8349e280a6095cf0010"
+        },
+        {
+          "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+          "path": "tools/ghidra-jms56x/probe_annotation_environment.py",
+          "blob": "5ab3afa5f424267cef0effabb2a03cccb230b9ca"
+        },
+        {
+          "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+          "path": "tools/ghidra-jms56x/annotation-transaction-results.json",
+          "blob": "cee79fed06435c323b2bea2cebf9c87e4036d6e7"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy ghidra; from staged exact source directory python3 -B probe_annotation_environment.py --ghidra \"$GHIDRA_HOME\" --timeout 120",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Real synthetic commit/rollback with no remaining transaction; unchanged original gate rejects synthetic image.",
+      "actual": "Actual synthetic commit/rollback PASS, CODE/function count unchanged, existing comment restored and new comment removed. Actual production negative identity check PASS with explicit exception, no success marker. Both headless exit0, wrapper exit0.",
+      "result_sha256": null,
+      "limitations": [
+        "Synthetic API test and production negative path only. Positive original production annotation and original native comparison NOT RUN.",
+        "No private inputs or hardware. Independent transaction requires headless operation and no remaining active transaction."
+      ],
+      "oracle": "Actual Ghidra listing state and transaction presence, memory bytes, function count, log exception and marker.",
+      "engine": "Actual Ghidra 12.2/JDK25",
+      "negative_controls": [
+        "Original synthetic wrong-image rejected by unchanged original CODE SHA gate; INFRA historical nested rollback failure retained as prior negative evidence."
+      ]
+    },
+    {
+      "id": "GHIDRA-ANNOTATION-UPDATED-SOURCE-20261203",
+      "source": [
+        {
+          "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+          "path": "tools/ghidra-jms56x/W2EvidenceAnnotate.java",
+          "blob": "02983ceb3a9c9f6361b7313e4ad3e6f0d87b034b"
+        },
+        {
+          "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+          "path": "tools/ghidra-jms56x/W2AnnotationEnvironmentProbe.java",
+          "blob": "0a43c536ada973382f7bd8349e280a6095cf0010"
+        },
+        {
+          "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+          "path": "tools/ghidra-jms56x/probe_annotation_environment.py",
+          "blob": "5ab3afa5f424267cef0effabb2a03cccb230b9ca"
+        },
+        {
+          "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+          "path": "tools/ghidra-jms56x/test_w2_annotation_model.py",
+          "blob": "1b617595b34ae3863dadd9566b20b5ea210cc02c"
+        },
+        {
+          "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+          "path": "tools/ghidra-jms56x/qualify_local.py",
+          "blob": "bb56138fd2f72164a1632620fcac0b96a858d7c9"
+        },
+        {
+          "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+          "path": "tools/ghidra-jms56x/test_qualify_local.py",
+          "blob": "35cf8e0a83c83471eaad57cbf0765254f149703f"
+        }
+      ],
+      "inputs": [],
+      "command": "env -u JAVA_TOOL_OPTIONS python3 -B test_w2_annotation_model.py; python3 -B qualify_local.py; python3 -B probe_annotation_environment.py --selftest; env -u JAVA_TOOL_OPTIONS python3 -B test_qualify_local.py -v",
+      "tool_versions": {
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Updated test double21, log parser14, runner7 and 36 exact pins.",
+      "actual": "21/21 model,14/14 log parser,7/7 runner (1.356s),36/36 pinned files. No historical original replay.",
+      "result_sha256": null,
+      "limitations": [
+        "Model and runner controls are not actual original Ghidra qualification."
+      ],
+      "oracle": "Existing test assertions plus headless/remaining transaction negative controls and exact pin checks.",
+      "engine": "Java test double/Python",
+      "negative_controls": [
+        "Model rejects unrelated active transaction and non-headless use; existing failures retained. Log parser11 negative cases; runner7 test groups."
+      ]
+    }
+  ],
+  "limitations": [
+    "Actual source-only synthetic Ghidra API and wrong-image rejection only; no positive original, native original, physical/target/release qualification.",
+    "No change to original identity or plan gate; no private transfer."
+  ],
+  "negative_results": [
+    "INFRA prior nested rollback failure preserved. Initial uppercase role refused exit64, documented exact lowercase route used. Actual wrong synthetic image rejected."
+  ],
+  "consumers": [
+    "LEAD",
+    "INFRA",
+    "INT",
+    "EMU"
+  ],
+  "handoff": {
+    "commit": "08cabeeb0e492ff4d44e6872d6b0f32f27712ede",
+    "path": "tools/ghidra-jms56x/HANDOFF.md",
+    "blob": "2a073fbf560d2e17405ae29858155feb45ce1238"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
