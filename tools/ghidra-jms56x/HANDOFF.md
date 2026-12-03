@@ -162,3 +162,6 @@ See [W2_EVIDENCE_ANNOTATION.md](W2_EVIDENCE_ANNOTATION.md). 23 original classifi
 
 ## 2026-12-03 — W2 annotation transaction safety
 Preflight moved inside transaction, reject conflicting/duplicate markers, preserve unrelated text, check drift and cancellation. Java21 test double 19/19 twice synthetic and twice exact owner-local original source/backup; 16 negative controls incl rollback. 23 anchors and four prior negatives reverified. Actual Ghidra API/transaction NOT RUN; no ATL/private CI input. See W2_EVIDENCE_ANNOTATION.md. Next actual Ghidra and native independent qualification.
+
+## 2026-12-03 — pinned local regression entrypoint
+See LOCAL_REGRESSION.md. qualify_local.py pins36 files/16 historical private regression series, default identity only, opt-in synthetic/one private case/anchor verifier, private mode denied in GitHub Actions. Local36/36 pins, three synthetic groups, two selected private matrices exact,23 anchors/4 negatives, new unit tests7/7 twice. Other14 private cases not rerun. No ATL, new workflow, private upload, hardware or firmware change. Actual Ghidra and independent native validation still open.
