@@ -68,3 +68,7 @@ User continues natural wait exit and W1/W2/peripheral interaction. DIAG8h/i read
 
 ## E4B 4 TB virtual disk address and durability (2026-12-04 local)
 Owner accelerated isolated bench priority; reuse bcf0c30 previous unfrozen progress and file witness, no duplicate matrix. New original W1 BootedService with separate W2 IRQ fixture and two 4TB-class sparse virtual disks:8 cases twice exact,272 successes (160 reads,80 writes,16 IDENTIFY,16 FLUSH),136 explicit waits,8 terminal bounds faults,96 reopened checks incl16 low aliases per matrix. Independent model-only geometry across both LUN maps and failed SQLite lock FLUSH isolation across both victim choices; 2 new groups,24/24 selected regression. No original RC16/VPD qualification, no actual W2 handover, autonomous timer or wait exit. See docs/E4B_LARGE_MEDIA.md and result aggregate. All formal gates unchanged.
+
+
+## E2 virtual per-LUN power lifecycle (2026-12-04)
+New exclusive HostQueue power-policy oracle with independent idle/wake, flush-before-standby, explicit disabled auto policy, safe manual stop, failure/quarantine and reset vs disconnect distinction. None disabled, not stock zero encoding. 6 new test groups/36 parameter combinations,32 malformed checkpoint controls,34/34 selected regression PASS. Source-only, no new original execution or physical mapping. See docs/E2_POWER_QUEUE.md and aggregate. Original W2 natural wait exit/actual W1/W2 handover/autonomous timer remain unresolved; EQ admission and four formal audit blockers unchanged. No firmware or hardware modification.

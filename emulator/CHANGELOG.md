@@ -183,3 +183,5 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 - 2026-12-04 E4A/B unfrozen W1/W2 original progress and read-only timer coverage12 cases twice; booted original W1 plus existing W2 fixture file persistence8 process exits twice,56 success/8 expected faults per matrix; targeted16 tests PASS. No operational readiness or physical channel.
 
 - 2026-12-04 E4B 4TB-class original W1 booted service witness8/8 twice exact,272 successful commands,8 terminal bounds faults,96 reopen checks per matrix; model-only geometry/failed FLUSH controls;24 selected tests PASS. No physical qualification.
+
+- 2026-12-04 E2 explicit virtual per-LUN power lifecycle oracle,6 new groups/36 parameter combinations,34/34 targeted tests PASS; no original firmware semantics or hardware qualification.
