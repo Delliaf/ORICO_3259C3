@@ -26,7 +26,10 @@ Milestones: M0 reproducible baseline; M1 evidence closure for minimal identifica
 - [W07 — issue #7](https://github.com/Delliaf/ORICO_3259C3/issues/7)
 - [W08 — issue #8](https://github.com/Delliaf/ORICO_3259C3/issues/8)
 
-All issues initially unclaimed. Independent branches should be created when a task is claimed; no placeholder or active background worker is implied.
+Historical initial state: all issues initially unclaimed. Independent branches should be created when a task is claimed; no placeholder or active background worker is implied.
 
 ## Amendment — 2026-12-02
-W01 additionally develops native C/ASM reconstruction offline; W07/emulator has independent issue #15, path `emulator/` and PR #16. No change to existing W01–W08 ownership or release gates. Coordinator #17 owns synchronization and shared evidence indexes, and prepares isolated pinned integration snapshots. Native firmware target linking and emulator hardware behavior remain blocked; these are not M3/M4 approvals. See [WORKSTREAMS.md](WORKSTREAMS.md) for current checkpoints.
+W01 additionally develops native C/ASM reconstruction offline; W07/emulator has independent issue #15, path `emulator/` and PR #16. No change to existing W01–W08 ownership or release gates. Historical coordinator #17 owned synchronization and shared evidence indexes, and prepares isolated pinned integration snapshots. Native firmware target linking and emulator hardware behavior remain blocked; these are not M3/M4 approvals. See [WORKSTREAMS.md](WORKSTREAMS.md) for current checkpoints.
+
+## Operational amendment — 2026-12-03 (ADR-0003)
+LEAD owns operational status and dependencies; INT owns shared evidence, AUDIT independent reviews, INFRA tooling. Existing workstream leases continue. Prioritize P0 data-integrity evidence and scoped F05/F03 blocker resolution; parallel independent research proceeds. [TASK-17-004](https://github.com/Delliaf/ORICO_3259C3/issues/17#issuecomment-7380274827) and [TASK-17-005](https://github.com/Delliaf/ORICO_3259C3/issues/17#issuecomment-7380275683) are bounded documentation/environment follow-ups. No new strategic milestone or changed release gates. See [CURRENT_BRIEF](docs/architect/CURRENT_BRIEF.md).
