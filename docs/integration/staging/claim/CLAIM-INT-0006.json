@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "CLAIM-INT-0006",
+  "revision": 1,
+  "kind": "claim",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "proposition": "A host UART snapshot epoch check improves isolated adapter validation, but is not whole native boot or physical UART arbitration.",
+    "applicability": "EMU current exact author unit result.",
+    "alternatives": [],
+    "unknowns": [
+      "Current native regression, mode6 reset-origin trace, IRQ and unique identity"
+    ],
+    "resolution": null,
+    "invalidates": []
+  },
+  "claims": [],
+  "evidence": [
+    "EVID-INT-0008@1"
+  ],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "4a51d5c241f683bfeff8e4289d0fa41a94910ad2",
+      "path": "emulator/RESULT-EMU-LEGACY15-UART-EPOCH.json",
+      "blob": "06b448f62bcf73af9fe513c3fb41b597b0e701d3"
+    }
+  ],
+  "review": []
+}

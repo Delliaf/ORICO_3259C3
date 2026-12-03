@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "EVID-INT-0009",
+  "revision": 1,
+  "kind": "evidence",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "category": "synthetic_observation",
+    "method": "INT intake of pinned author result envelopes/reports; not a new firmware execution.",
+    "scope": "W08.28 exact two packed-profile local coherence counterexamples under explicit synthetic table and descriptor changes.",
+    "assumptions": [],
+    "limitations": [
+      "No actual writer/IRQ/DMA interleaving, physical ownership or ATA dispatch proof. Counts overlap; no unique aggregate claim."
+    ],
+    "source": [
+      {
+        "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+        "path": "release/handoffs/2026-12-03-W08.28-coherence.md",
+        "blob": "969b1fd3f29afa2fb1dc4f20d923c3a0ece6b941"
+      }
+    ],
+    "local_inputs": [],
+    "tools": {
+      "intake": "GitHub exact file read and source metadata comparison"
+    },
+    "test_runs": [],
+    "parent_evidence": [],
+    "model_ids": [],
+    "engine_ids": [
+      "Phase11-VM-W08-extension"
+    ],
+    "oracle_ids": [
+      "ordered-read-composite-table-oracle"
+    ],
+    "fixture_ids": [
+      "synthetic-coherence-read-cuts"
+    ],
+    "hardware_validation": "not_run",
+    "result_sha256": null
+  },
+  "claims": [],
+  "evidence": [],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "release/handoffs/2026-12-03-W08.28-coherence.md",
+      "blob": "969b1fd3f29afa2fb1dc4f20d923c3a0ece6b941"
+    }
+  ],
+  "review": []
+}

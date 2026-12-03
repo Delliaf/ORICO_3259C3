@@ -1,0 +1,2296 @@
+{
+  "format": "INT source content-addressed inventory v1",
+  "date": "2026-12-03",
+  "scope": "C/H/ASM/S/INC paths in seven exact trees; historical path aliases are not extra unique blobs or functions; classification is filename/path hint only, not validated semantics",
+  "refs": {
+    "W01_DIAG": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+    "CLASSIC": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+    "GHIDRA": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+    "EMU": "4a51d5c241f683bfeff8e4289d0fa41a94910ad2",
+    "W08": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+    "HISTORICAL_INTEGRATION": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+    "HISTORICAL_CI": "20a73b1b75cfb9785ccb2449f51d65ba08436272"
+  },
+  "counts": {
+    "W01_DIAG": 84,
+    "CLASSIC": 24,
+    "GHIDRA": 8,
+    "EMU": 5,
+    "W08": 26,
+    "HISTORICAL_INTEGRATION": 27,
+    "HISTORICAL_CI": 27
+  },
+  "metrics": {
+    "live_paths": 147,
+    "live_unique_blobs": 147,
+    "all_paths": 201,
+    "all_unique_blobs": 151,
+    "duplicate_aliases": 50,
+    "historical_only_blobs": 4
+  },
+  "records": [
+    {
+      "blob": "01b436335bed1502efd99ea4a4f80a1889e8ce30",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "research/boot/phase8/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "research/boot/phase8/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase8/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "0349c77e9c8155076bd06648f3ed0b8ad38c08da",
+      "aliases": [
+        {
+          "role": "GHIDRA",
+          "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+          "path": "tools/ghidra-jms56x/native_w1_startup_replay.c",
+          "classification_hint": "tool_reference_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "06e677d73d44d0c160c21b1f3e1a939298273f85",
+      "aliases": [
+        {
+          "role": "GHIDRA",
+          "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+          "path": "tools/ghidra-jms56x/alu_native_reference.c",
+          "classification_hint": "tool_reference_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "071dc65642f38ae549f0cfcf91ece971dbf15427",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/native/differential_scan.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "096b63efaf87b523e173a117f401b8eeb53f2ecc",
+      "aliases": [
+        {
+          "role": "EMU",
+          "commit": "4a51d5c241f683bfeff8e4289d0fa41a94910ad2",
+          "path": "emulator/core/session.c",
+          "classification_hint": "emulator_source_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "0a8cdeca1bed2f9d22eef61bc79f8461e493ee3d",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "emulator/core/cpu.c",
+          "classification_hint": "emulator_source_candidate"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "emulator/core/cpu.c",
+          "classification_hint": "emulator_source_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "0c1007fd441bc63d8bf5f411e9424092bea60ea8",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "research/boot/phase5/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "research/boot/phase5/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase5/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "0d61df1523f24ee4600eb09c260d867c4266aeeb",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "research/boot/phase4/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "research/boot/phase4/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase4/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "0d8e5fd1ac436574e5fd5dbabb2118509868d907",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_error_owner_ingress_abi15.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "0e5dd11f657fcc0f992e3ee1f40bb866b4a254dc",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_selective_abi11.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "111138d3857fd247ff65e66316e83460c20f7ffe",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w1_startup.h",
+          "classification_hint": "header_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "118b5e833e296c627e7c4870171fdfba079067d7",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/native/ucsim_scan.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "13d935df467cb7916f1b45877662fe48b270471a",
+      "aliases": [
+        {
+          "role": "GHIDRA",
+          "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+          "path": "tools/ghidra-jms56x/native_carry_contract.c",
+          "classification_hint": "tool_reference_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "1595eab5c4e2547a84d48a30715736224dce610f",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_sleep_dispatch.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "16241efeaaec7b51afd9311a4117b85dc34392d3",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_smart22.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "1ae2b0e145ea7be74ed88e7fa892e4393a14faa2",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_raid_entry22.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "1baef21f3b6d7a4db8880115f7a896f62fe1455e",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_pending23.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "1d1e9526955804928d333c5b5a2235af8fd6d315",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase17/project/target/status_probe.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "1e40456bdd7e838242834192b2f3cd3dd9ffb462",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "emulator/core/session.c",
+          "classification_hint": "emulator_source_candidate"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "emulator/core/session.c",
+          "classification_hint": "emulator_source_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "1e9f33344d980b1ec1ce9c032ba02fe27b7679a4",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_extended23.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "1f82e9c575f89d49184cb85bc5cdd4fabffc57ec",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase21/jm_smart_merge.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "20c31d723b7b3c3e794af60948d9d555a1845496",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/native/memory_helpers.c",
+          "classification_hint": "target_or_support_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "20fee52ddbb4b1bb91fa583853019f1dd3cf14d5",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "emulator/core/cpu.h",
+          "classification_hint": "emulator_source_candidate"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "emulator/core/cpu.h",
+          "classification_hint": "emulator_source_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "221220d9849a318504eaa80177f3e6509eaa0ddb",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/native/w04_guard.c",
+          "classification_hint": "target_or_support_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "22aa7504a1e5cf70365a85e1c53af722c56ff369",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_route23.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "24f7df968aac1bba5b890fc4b80e89cd3714c2b8",
+      "aliases": [
+        {
+          "role": "GHIDRA",
+          "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+          "path": "tools/ghidra-jms56x/native_raid_strict.c",
+          "classification_hint": "tool_reference_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "259a674bd43ee4afdf99062a962b5abcb67abb4c",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_identify_dispatch23.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "2753e0358d91b84150739c62383e584638f4985a",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase18/jm_pointer.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "28731d4d6a2654b5cf7f81bf2f413d9fd4be1ceb",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/experiments/f03_end_matrix.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "2a0d00ec3d97b2c3fadf0d38b63baf3612d28422",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "research/boot/phase3/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "research/boot/phase3/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase3/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "2cf626c4cdc36a714db4f3088ddef84f8b238957",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/experiments/f03_prefix.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "2fb8ca40353da8c32d6de4ce2c1aeada00f34037",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_w1_mode_reset_abi14.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "31a2199eb831cede8b309234b007ce4e6e949013",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_mode0_23.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "334863b8cfe5166730a2ab4503c603fd713e606d",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/native/status_dispatch.c",
+          "classification_hint": "target_or_support_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "3427378db55ca83854e23d75023379c6e395ff66",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w1_raid_ingress.h",
+          "classification_hint": "header_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "367050d8f510bcbab022ad2a1fad0a19d74226f0",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_power_select_abi11.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "369957f41d6eff76119a5633011c1a32a2d7fbab",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase21/jm_donor_trace.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "36e097b8f18b294b397ee7f718362f37e89f9943",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_raid_create22.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "3715a20f29697cdfe85055c5686f9c76b55edd0c",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase18/jm_pointer.h",
+          "classification_hint": "header_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "373e69156c5a30684d6650c0d44f7dbdc5d69d3e",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_rpm_policy23.c",
+          "classification_hint": "NAS_policy_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "37fe33ba83c5683333bc72a59fddbbb91fa9ece8",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_recovery_scope_abi15.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "3a607e2f9db280d8552511c4db02b753f525c6b1",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_raid22.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "3d27691b01df307c90b3ee015747341d36c2eacb",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_queue_abi9.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "3da46efb0b4bdbeb26a2cc497c3817ef8e99d30f",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "research/boot/phase15/project/include/jm_models.h",
+          "classification_hint": "header_candidate"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "research/boot/phase15/project/include/jm_models.h",
+          "classification_hint": "header_candidate"
+        },
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase15/project/include/jm_models.h",
+          "classification_hint": "header_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "3f1318eedbc48b963e501a56428c798bee8f6ccb",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_irq_suspend_abi15.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "3fee79e7ce14d08d6c51b3a820ac3b5d9757112f",
+      "aliases": [
+        {
+          "role": "GHIDRA",
+          "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+          "path": "tools/ghidra-jms56x/native_return_replay.c",
+          "classification_hint": "tool_reference_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "4415c0ea4d334f5ec2c6da91a2e76e8b4abe7d87",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_identify_setup23.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "45c726cb6caa41b0e51e21e2a68f842889a8b5e0",
+      "aliases": [
+        {
+          "role": "GHIDRA",
+          "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+          "path": "tools/ghidra-jms56x/native_event_caller.c",
+          "classification_hint": "tool_reference_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "47efeb2f0a86fb71e67a7564328e4a41ad8fc1f8",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/native/event_scan.c",
+          "classification_hint": "target_or_support_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "48f787daf4c94c5b0c332ac9d4c2b9b016669dd9",
+      "aliases": [
+        {
+          "role": "GHIDRA",
+          "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+          "path": "tools/ghidra-jms56x/native_w2_selector_replay.c",
+          "classification_hint": "tool_reference_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "4bc25563fcfffe6e51827073e390002ffa6fd2f5",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/experiments/f01_matrix.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "4c44d75c168dc22a55d68091d7a9e7b388f4fbce",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_f69d_ring_abi15.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "4c8d8a238478b12969071282e508e8b38fdd1227",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/experiments/capacity_guard.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "4de8a06d1fbe0c1bbbd822eea7044b111ed25d7f",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_raid_restore22.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "52ad6561f6c71c0453b9b1ca4dc4e558cc66e65c",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_complete23.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "52e2cfcddaea3dac42178dd410acb036949cfc53",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/experiments/f03_stack.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "53c9e4de4925c89a13b1cd1c43b00e3cd3b2e4b3",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/native/ucsim_carry.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "5ab2e19e9a32f62fa4a15530dabf6eb75d9254b1",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "research/boot/phase15/project/src/jm_models.c",
+          "classification_hint": "research_source_unclassified"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "research/boot/phase15/project/src/jm_models.c",
+          "classification_hint": "research_source_unclassified"
+        },
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase15/project/src/jm_models.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "5fe5eee12c979a2419e226d284c8fe4c0757a3c7",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_identify_context23.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "601e5934980932214c4f71aeb312ada7a172ce66",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "emulator/tests/test_cpu.c",
+          "classification_hint": "test_or_probe_candidate"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "emulator/tests/test_cpu.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "60314ff03d792857af490809a2ff0592ac0fd049",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase20/jm_inline.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "61a6e5bf9cb156a8cca02de3988cacc5e0fd6d27",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_rw_completion_abi15.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "61ef979052d6b9c61d6e8f85fe42574e6a89c616",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w1_event_ingress.h",
+          "classification_hint": "header_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "62b368364bc32f05a6aac4a0f7cdc1e10b8f9d59",
+      "aliases": [
+        {
+          "role": "GHIDRA",
+          "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+          "path": "tools/ghidra-jms56x/native_w1_return_replay.c",
+          "classification_hint": "tool_reference_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "635ee4189486f7cf43534e0b1c400b3d1464f4e1",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_info22.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "63d3616dc5feb35fb43c9a353c2e1bc202710890",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/experiments/f03_capacity.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "64076de21614a896b927a2ab55c9cfc9d2d25102",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_callback_lifecycle_abi15.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "6531553378c6b952ba20e4a86b016140fcd49eb8",
+      "aliases": [
+        {
+          "role": "EMU",
+          "commit": "4a51d5c241f683bfeff8e4289d0fa41a94910ad2",
+          "path": "emulator/core/w1_cpu.h",
+          "classification_hint": "emulator_source_candidate"
+        },
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "emulator/core/w1_cpu.h",
+          "classification_hint": "emulator_source_candidate"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "emulator/core/w1_cpu.h",
+          "classification_hint": "emulator_source_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "65fb4f9ae3c67848ed480181d9805728f6f22166",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "research/boot/phase15/project/target/abi_probe.c",
+          "classification_hint": "test_or_probe_candidate"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "research/boot/phase15/project/target/abi_probe.c",
+          "classification_hint": "test_or_probe_candidate"
+        },
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase15/project/target/abi_probe.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "695905e2e830dfdc4e8e584ab3d14cc98a4f5a42",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/native/differential_carry.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "6c7860464dc5e1659d917b4a7964ca13b0fa9a16",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "research/boot/phase15/w2_cpu.h",
+          "classification_hint": "header_candidate"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "research/boot/phase15/w2_cpu.h",
+          "classification_hint": "header_candidate"
+        },
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase15/w2_cpu.h",
+          "classification_hint": "header_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "6fd57343d9b7f42104dee99fdf081316a65aae5b",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/experiments/f03_continuation.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "70e818f61376923412b484f852e2fee0463da3ec",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_raid_advance22.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "75ba84979c9030bb62bb0f8a263eebee108fee5c",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/native/differential_status.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "7931f915742b8a0e0b7b9d5c50f5b50587d5bdc3",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_context22.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "79b030b46989976d113577615a21681d775fc450",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_power_page_abi11.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "7b98d7e5e1348b6dfe74f5162c1c6372fe171b30",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase19/offset.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "7cf4eea4e48d5b16e58d63eadd3112690aaab134",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase17/project/src/jm_status_code.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "7e8bb818d92436c16fd95d991a392b08eda9eb31",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_scheduler_ownership_abi15.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "804d754ee00e61af3c506387c6b189b329a52524",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_dispatch23.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "8172170341dbe47d7f43e9e2940d7b35d99ec4b9",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_raid_complete22.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "84c7d8f080661ab445606ea0106bf8b12e12760c",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_identity_native.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "8594f6280e09bb22994bef306efa99afc5ebe4f5",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/native/w1_init.c",
+          "classification_hint": "target_or_support_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "8a39f7fe18c1943915d278750e1a47c6e9018f6d",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_raid_follow22.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "8c7d4273c45e0abf9c9ce1cc384a00eb081da09d",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "research/boot/phase6/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "research/boot/phase6/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase6/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "8e2893eac85bdc1952b740b6d237b6f7bf8048f1",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "research/boot/phase15/project/include/jmicron_sfr_sdcc.h",
+          "classification_hint": "header_candidate"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "research/boot/phase15/project/include/jmicron_sfr_sdcc.h",
+          "classification_hint": "header_candidate"
+        },
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase15/project/include/jmicron_sfr_sdcc.h",
+          "classification_hint": "header_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "8e55f9d217e4051158b99327c7c48fe0296b751f",
+      "aliases": [
+        {
+          "role": "EMU",
+          "commit": "4a51d5c241f683bfeff8e4289d0fa41a94910ad2",
+          "path": "emulator/tests/test_cpu.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "8e856ed792c484fa19779b9014e13c46e2c0ecab",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_descriptor_fault_abi15.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "8e9be500c49359ea4d354b750b8dd2eb85ff8b01",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_power_policy_pages_abi11.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "8fe192af74c481a8e5af99267beb307d09d4e022",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_pipeline23.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "9266b01b594bfad1168560c4a7c0cf14d2cd933d",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_completion23.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "93ba0dbd7ce73ba66a423745735c027c848c4707",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_rpm_policy23.h",
+          "classification_hint": "NAS_policy_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "970dbb5a085c1749dbf1b0f166a32db033e9116f",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase17/project/include/jm_lifecycle.h",
+          "classification_hint": "header_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "9888749d0a22fc1b902566b7c05017f8a4a923c1",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_deferred22.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "9bea9c77fcbd266706eabc42e029c364c612974a",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "research/boot/phase9/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "research/boot/phase9/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase9/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "9d415598e8aec1af21f6a8b890dcf1ed4c6e3820",
+      "aliases": [
+        {
+          "role": "EMU",
+          "commit": "4a51d5c241f683bfeff8e4289d0fa41a94910ad2",
+          "path": "emulator/core/cpu.c",
+          "classification_hint": "emulator_source_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "a109d2e4280571aee0ae6f3deb0996524e9db8ca",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "research/boot/phase5/completion/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "research/boot/phase5/completion/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase5/completion/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "a6ff9e9c2136702327c003059ef27289e27dea65",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_queue23.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "a77bfe041368fa15c5e687f355726341d55320c1",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "research/boot/phase16/project/src/jm_transport.c",
+          "classification_hint": "research_source_unclassified"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "research/boot/phase16/project/src/jm_transport.c",
+          "classification_hint": "research_source_unclassified"
+        },
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase16/project/src/jm_transport.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "abfe97ab8def6f357d8bbaaa2745eb0a1cfac8a6",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_completion23.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "ac59ce8847dd7a3d9ceb64317f184f167e8b63d2",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/experiments/f03_capacity_matrix.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "acd56eeb7c6ce550db71617ef400efc179cfa008",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "research/boot/phase11/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "research/boot/phase11/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase11/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "adee17f7e9bcabd2347f172a42c4479a1b768c46",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_raid_metadata22.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "ae146f3283bb13916563703185f3142147d0ae01",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "research/boot/phase15/project/include/jmicron_platform.h",
+          "classification_hint": "header_candidate"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "research/boot/phase15/project/include/jmicron_platform.h",
+          "classification_hint": "header_candidate"
+        },
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase15/project/include/jmicron_platform.h",
+          "classification_hint": "header_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "b03f168bbcf98f172804d7b2c73fa75e396a24ed",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_standby_native.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "b3a8e5b3959cd88fc907c2d37b6fe869f5cb9acb",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase20/jm_inline.h",
+          "classification_hint": "header_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "b3aac2eda34ad1c83c6c210e7bb4a57d02b67dfe",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_w1_failure_abi10.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "b6ef4ddde296a36a0ecaf445ec343754b61c198b",
+      "aliases": [
+        {
+          "role": "EMU",
+          "commit": "4a51d5c241f683bfeff8e4289d0fa41a94910ad2",
+          "path": "emulator/core/cpu.h",
+          "classification_hint": "emulator_source_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "b79e269f6936c9eb36ec7dbe41718f5b45e5598b",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_raid_select22.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "b898b47f5d2a5156323baaccc86fd0ab775ff8f5",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_abort_owner_abi15.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "b962f504139815a1c8e93a013934c14a1d629eaa",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w1_event_ingress.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "ba92c76aa32d4d230c12c45855cea0deb7c28d42",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_dispatch22.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "bbd6512ee8600d472811acdd8b2d040c559fedf4",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_capacity_tables23.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "c1c622191c13655914cf2600a089b7121fba17f9",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "research/boot/phase15/project/target/abi_probe.asm",
+          "classification_hint": "test_or_probe_candidate"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "research/boot/phase15/project/target/abi_probe.asm",
+          "classification_hint": "test_or_probe_candidate"
+        },
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase15/project/target/abi_probe.asm",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "c1f7f2e84c1ac9394ff591b20658255f2e19a564",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_taskfile_abi8.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "c4067515df51c52f2919f07cc5103694d2d85833",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "research/boot/phase2/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "research/boot/phase2/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase2/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "c67c6ea026d735c1269e95929831a3b60d541053",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_raid_select_tail22.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "c6bd67c3acba88dc3dedb054ee0985dd5de38227",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/experiments/f03_end.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "cd7d8c89c058d45290e9c7a9df620de00165d6f3",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_context_publish23.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "cee13c3b6c54634c23e53dd7eb720c7a0b007daf",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_raid_scan22.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "cf4f6154913a35074a645454f863501ee34edd48",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "research/boot/phase10/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "research/boot/phase10/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase10/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "d0204c2a9c0f51c769069e6047716e280de0a1df",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase19/offset_thunk.asm",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "d19c7b96ef8508e646f1e47b5ac2b3da3bc0eb0a",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w1_startup.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "d4d3da873f80df73f9f0ee9c4cb80c21fd4a4a0d",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "research/boot/phase7/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "research/boot/phase7/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase7/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "d572d67230d969ca123658c1749c674a87ac64b2",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_discovery_query23.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "d60bb974b87a9caaff26e63fe914981cb17f7227",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_identify_continue23.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "d710941ebc1e698a55d7d3c311deb39dac2cf1bb",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_service_body22.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "da688f1fd37f753bec7e51a6da60ab08d842d3ba",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_reset_events_abi9.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "dd35ec482bf4467fe22a4b894bf1225a2e526b25",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_capacity23.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "ddd70e8210da3a8f10c5b3a242fb513a891e3945",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w1_raid_ingress.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "dee978445ea1f87b6adfb1c04d029e0ad88149ac",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_service22.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "e3dec4d51b4447e9e345ed60d6c1c0a1aba4503f",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_identify_scheduler_abi15.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "e44ae62b8528a408662030df1fb776b611031690",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/native/w03_guard.c",
+          "classification_hint": "target_or_support_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "e479ed0b7102beeead4b612c28d6e8fcb830150a",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_parking_native.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "e61a9afbe2c1fda66cfee8d1e9ce13862b829a37",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/test_rpm_policy23.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "e6939a4bc7b170a71a6b4207755fc15cf45b318a",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "research/boot/phase12/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "research/boot/phase12/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        },
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase12/selected_pseudo.c",
+          "classification_hint": "historical_pseudocode_name"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "e8102bf05dd5371be160e57e1d48b041743d4be2",
+      "aliases": [
+        {
+          "role": "CLASSIC",
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/test_suspend_reset_abi14.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "ed3cadc4f5335ef3b6f7f51997895ee02a0350d4",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_identify_fetch23.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "ed8b23b608c1722e5ee93ba9defdc30d53b595c4",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/native/ucsim_w1.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "edbc60d5be87e591edcfa9d755de51980c7351c3",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase18/pointer_probe.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "f2263853dbee65d742db87146ca02fbb5ad57e4e",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "research/boot/phase15/project/include/jm_access.h",
+          "classification_hint": "header_candidate"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "research/boot/phase15/project/include/jm_access.h",
+          "classification_hint": "header_candidate"
+        },
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase15/project/include/jm_access.h",
+          "classification_hint": "header_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "f2b9970639f88902e7501e6bff5a0e206c6a7b9c",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_identify23.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "f2d2320464a7f2911112eff541b6aee609ffa2ed",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/experiments/f03_matrix.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "f495e6943f25fdcbad1c2749ce3f4989512edea6",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/native/carry_zero.c",
+          "classification_hint": "target_or_support_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "f8cab865fb15955940ee10d202f25646a3f19501",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/native/ucsim_probe.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "f94581bc0b0e39d24e3aea477621fc11eb802d80",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_ingress23.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "f960f77521c281a2d94b63b0b9f7e6193b484736",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/experiments/f03_capacity_continuation.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "f9f7ef7ae384a886bc70720f5af7f9d36d817100",
+      "aliases": [
+        {
+          "role": "HISTORICAL_CI",
+          "commit": "20a73b1b75cfb9785ccb2449f51d65ba08436272",
+          "path": "research/boot/phase16/project/include/jm_transport.h",
+          "classification_hint": "header_candidate"
+        },
+        {
+          "role": "HISTORICAL_INTEGRATION",
+          "commit": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67",
+          "path": "research/boot/phase16/project/include/jm_transport.h",
+          "classification_hint": "header_candidate"
+        },
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase16/project/include/jm_transport.h",
+          "classification_hint": "header_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "fac545c4d093b3d916151b6c9ca4d82e363c3671",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase17/project/src/jm_lifecycle.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "fd54e10c32ab69ed35961690ee1bc6f5ec1a8783",
+      "aliases": [
+        {
+          "role": "W01_DIAG",
+          "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+          "path": "research/boot/phase22/jm_w2_response_poll23.c",
+          "classification_hint": "research_source_unclassified"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    },
+    {
+      "blob": "fde3eb47d79051be0a006164a39dad58f5fa2cb2",
+      "aliases": [
+        {
+          "role": "W08",
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/native/differential_memory.c",
+          "classification_hint": "test_or_probe_candidate"
+        }
+      ],
+      "semantic_review": "not_complete",
+      "adoption": "not_approved"
+    }
+  ]
+}

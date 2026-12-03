@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "CLAIM-INT-0004",
+  "revision": 1,
+  "kind": "claim",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "proposition": "Exact stable-table range checks do not prove coherent descriptor or capacity lifecycle under possible asynchronous change.",
+    "applicability": "W08.28 explicitly injected synthetic changes only.",
+    "alternatives": [],
+    "unknowns": [
+      "Actual producers/interleaving, immutable checked descriptor, verified capacity generation, completion"
+    ],
+    "resolution": null,
+    "invalidates": []
+  },
+  "claims": [],
+  "evidence": [
+    "EVID-INT-0009@1",
+    "EVID-INT-0005@1",
+    "EVID-INT-0006@1"
+  ],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "release/handoffs/2026-12-03-W08.28-coherence.md",
+      "blob": "969b1fd3f29afa2fb1dc4f20d923c3a0ece6b941"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/phase22/RESULT-W01-LEGACY1-23J3W.json",
+      "blob": "2255141758fd5c315f89fa8f32a55dabf8f0ee65"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/diag/RESULT-DIAG-LEGACY1-7K.json",
+      "blob": "492ab201afaf67f12daa4f8795ef790a96e09364"
+    }
+  ],
+  "review": []
+}

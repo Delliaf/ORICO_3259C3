@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "TEST-INT-0002",
+  "revision": 1,
+  "kind": "test",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "id": "W01-RPM-host",
+    "source": [
+      {
+        "commit": "edc40d655028050823aa22f9f32a16ce6048cdc3",
+        "path": "research/boot/phase22/jm_rpm_policy23.c",
+        "blob": "373e69156c5a30684d6650c0d44f7dbdc5d69d3e"
+      },
+      {
+        "commit": "edc40d655028050823aa22f9f32a16ce6048cdc3",
+        "path": "research/boot/phase22/jm_rpm_policy23.h",
+        "blob": "93ba0dbd7ce73ba66a423745735c027c848c4707"
+      },
+      {
+        "commit": "edc40d655028050823aa22f9f32a16ce6048cdc3",
+        "path": "research/boot/phase22/test_rpm_policy23.c",
+        "blob": "e61a9afbe2c1fda66cfee8d1e9ce13862b829a37"
+      }
+    ],
+    "inputs": [],
+    "command": "gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic jm_rpm_policy23.c test_rpm_policy23.c; run; repeat -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer and compare stdout",
+    "tool_versions": {
+      "GCC": "15.2.0"
+    },
+    "outcome": "pass",
+    "exit_code": 0,
+    "expected": "Strict and sanitizer tests match",
+    "actual": "262144 Word217 values,20 fault cases,767 mode/mapping cases; equal stdout",
+    "result_sha256": "5ee899b2d30e16800a73af880627f6be810d1ffeafe53cdffaa3feb75f014c09",
+    "limitations": [
+      "Standalone abstract policy, not hardware identity or target implementation"
+    ],
+    "oracle": "Existing standalone C assertions",
+    "engine": "GCC host and ASan/UBSan",
+    "negative_controls": []
+  },
+  "claims": [],
+  "evidence": [
+    "EVID-INT-0012@1"
+  ],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+      "path": "docs/infra/RESULT-INFRA-TASK-17-003-002.json",
+      "blob": "aa27fc23bc346e45c4fe2297e93224f844e3ade7"
+    }
+  ],
+  "review": []
+}

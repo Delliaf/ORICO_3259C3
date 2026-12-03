@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-INT-TASK-17-009-01",
+  "revision": 1,
+  "task_id": "TASK-17-009",
+  "role": "INT",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "docs/integration-f05-lineage-20261203",
+  "checkpoint": "31e3701de12b13eb492bd343eb03c6db0a8f3ac0",
+  "source": [
+    {
+      "commit": "31e3701de12b13eb492bd343eb03c6db0a8f3ac0",
+      "path": "docs/integration/W08-43-DEPENDENCY.md",
+      "blob": "6656f458729158ee1519c7aae27467244580e02c"
+    },
+    {
+      "commit": "31e3701de12b13eb492bd343eb03c6db0a8f3ac0",
+      "path": "docs/integration/W08-43-READINESS.json",
+      "blob": "14c8d988e395d7ff2307704f0ced2dcfa6780631"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "8478508b1a934ec34f3ba98c230f5f8242515bbe",
+      "path": "release/handoffs/2026-12-04-W08.43-native-W2-builder.md",
+      "blob": "a243bd64e08a68c931abad6c88a951cf8de2aba3"
+    },
+    {
+      "commit": "8478508b1a934ec34f3ba98c230f5f8242515bbe",
+      "path": "release/handoffs/2026-12-04-W08.43-w01-target-objects.json",
+      "blob": "21c8c0e6edf1eb8a960d08fd52df5939c15acfd9"
+    },
+    {
+      "commit": "8478508b1a934ec34f3ba98c230f5f8242515bbe",
+      "path": "release/handoffs/2026-12-04-W08.43-combined-builder.json",
+      "blob": "7a91fade34555c4948226000ff2722799592172b"
+    },
+    {
+      "commit": "8478508b1a934ec34f3ba98c230f5f8242515bbe",
+      "path": "release/handoffs/RESULT-W08-LEGACY8-011.json",
+      "blob": "c35b2379e0350c0158de322d4a221ed5c51d2e03"
+    },
+    {
+      "commit": "8478508b1a934ec34f3ba98c230f5f8242515bbe",
+      "path": "release/handoffs/2026-12-04-W08.42-actual-source-builder.md",
+      "blob": "c03a6e3b7e13e6fd41a45d79ba97890db208e7bd"
+    },
+    {
+      "commit": "8478508b1a934ec34f3ba98c230f5f8242515bbe",
+      "path": "release/handoffs/RESULT-W08-LEGACY8-010.json",
+      "blob": "9b1b053c1a0962cda36af778bfad634fc19c02a8"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/REPORT_24K.md",
+      "blob": "e332fd392f0a045de25ebffaf0ec7d9077ed4b3d"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/REPORT_24LM.md",
+      "blob": "4576df069c3c852dc349bc46f0beb368356bf281"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/RESULT-W01-LEGACY1-24K.json",
+      "blob": "1644123ce1e4387801ce1ca3d017353113caac9c"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/RESULT-W01-LEGACY1-24LM.json",
+      "blob": "ee4739dd89dd8c70295417ebeb6a392d170e9447"
+    },
+    {
+      "commit": "a03988a1ffd5399787e5fec006d058fcc8221525",
+      "path": "research/boot/phase22/REPORT_24N.md",
+      "blob": "9adc8d854ef4610c3f0111bd2b609d848e691687"
+    },
+    {
+      "commit": "a03988a1ffd5399787e5fec006d058fcc8221525",
+      "path": "research/boot/phase22/REPORT_24O.md",
+      "blob": "2d96487fbf1e224e5fddb84fa3a41c968b38988d"
+    },
+    {
+      "commit": "a03988a1ffd5399787e5fec006d058fcc8221525",
+      "path": "research/boot/phase22/RESULT-W01-LEGACY1-24NO.json",
+      "blob": "e447c6d612132fb767d1ce3ad00d05b0abfa2b67"
+    },
+    {
+      "commit": "9abee0db5fe94f1a175dd459f3549ce1388f902c",
+      "path": "tools/ghidra-jms56x/W2_MORE_SEMANTICS_QUALIFIED.md",
+      "blob": "06ec250d1b101b012ad727c744c39308a081ae1e"
+    },
+    {
+      "commit": "9abee0db5fe94f1a175dd459f3549ce1388f902c",
+      "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-016.json",
+      "blob": "570d66d76f4d879a6a74aaea30bf8dc32d98fce5"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/docs/E4A_W2_CALLBACK_CHAIN.md",
+      "blob": "4e7f9977519549b57ab24ef715e096f5618d4d85"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/RESULT-EMU-LEGACY15-W2-CALLBACK-CHAIN.json",
+      "blob": "b653a748b7ed316f099f45fa220582f92d752156"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_buffer_followup24.c",
+      "blob": "83e9b81bddcc98d8a90a501a7f6379550872e5cd"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_data_prepare24.c",
+      "blob": "aa572fa279d7860bcdbaa71411983ba4e7743d17"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_foreground24.c",
+      "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/REPORT_24FG.md",
+      "blob": "af1efab7f7b23de71e831a36c558a913e9939466"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_ingress24.c",
+      "blob": "5cfa839835f9964ab95861321794587c60e2a96a"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/REPORT_24D.md",
+      "blob": "0896248e04ee7dabc07617c76c0a5644be2890d9"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_inquiry24.c",
+      "blob": "d2a41800e9f2d35205c09471d22f3f1dbbf9fb6b"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_queue_admission24.c",
+      "blob": "c424d322814ab9c50aad877e2c275f90a42a2463"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/REPORT_24I.md",
+      "blob": "72158b5ca80126388e2c877e7f4c9a160f8bc9b3"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_status24.c",
+      "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_status_wait24.c",
+      "blob": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/REPORT_24H.md",
+      "blob": "0320c377c8e54b692cd84697b919701dea303873"
+    },
+    {
+      "commit": "4c5909825b3c13cd27c7e6e70a879792c5d54bd2",
+      "path": "WORKSTREAMS.md",
+      "blob": "051802f02ff50273afeecf8228263c7484c75094"
+    },
+    {
+      "commit": "4c5909825b3c13cd27c7e6e70a879792c5d54bd2",
+      "path": "docs/architect/CURRENT_BRIEF.md",
+      "blob": "7a9a057b4ff4d0427656ca9a3bc439592b8a2abf"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "INT-TASK-17-009-source-and-symbol-metadata",
+      "source": [
+        {
+          "commit": "31e3701de12b13eb492bd343eb03c6db0a8f3ac0",
+          "path": "docs/integration/W08-43-READINESS.json",
+          "blob": "14c8d988e395d7ff2307704f0ced2dcfa6780631"
+        },
+        {
+          "commit": "31e3701de12b13eb492bd343eb03c6db0a8f3ac0",
+          "path": "docs/integration/W08-43-DEPENDENCY.md",
+          "blob": "6656f458729158ee1519c7aae27467244580e02c"
+        }
+      ],
+      "inputs": [],
+      "command": "Read W08.43 compiler object report and exact W01 source Git refs; compare eight source blobs and validate 15 distinct exported symbols against internal imports; verify remaining unbound externals",
+      "tool_versions": {
+        "environment": "GitHub connector + JS; GitHub source file/tree metadata"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "8/8 source blobs, no duplicate named exports, eight documented external imports, no accepted target placement",
+      "actual": "8/8 exact source Git blobs match; 15 unique public definitions in eight objects; all intra-library imports resolved by declared symbols, eight external unresolved reported (4 HAL/API incl parameter symbol, 4 standard SDCC).",
+      "result_sha256": null,
+      "limitations": [
+        "This verifies published source identity and declared symbol graph, not binary .rel bytes, runtime definitions, target ABI, or independent W08 compiler execution"
+      ],
+      "oracle": "Pinned author manifests vs exact Git blob identity, symbol graph and OWNER/LEAD task scope",
+      "engine": "Connector metadata check (not firmware execution)",
+      "negative_controls": []
+    },
+    {
+      "id": "INT-TASK-17-009-PR40-scope",
+      "source": [
+        {
+          "commit": "31e3701de12b13eb492bd343eb03c6db0a8f3ac0",
+          "path": "docs/integration/W08-43-READINESS.json",
+          "blob": "14c8d988e395d7ff2307704f0ced2dcfa6780631"
+        },
+        {
+          "commit": "31e3701de12b13eb492bd343eb03c6db0a8f3ac0",
+          "path": "docs/integration/W08-43-DEPENDENCY.md",
+          "blob": "6656f458729158ee1519c7aae27467244580e02c"
+        }
+      ],
+      "inputs": [],
+      "command": "Read both PR40 documentation file patches and exact OWNER comments 7392718112,7392958918,7393057288; submit scoped COMMENT review",
+      "tool_versions": {
+        "environment": "GitHub connector + JS; GitHub source file/tree metadata"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Documentation faithfully limits permission to owner project work, with resource/physical/export/release guard preservation",
+      "actual": "PR40 HEAD 4c590982; two files reviewed, comment review_id 6180121432; no blocking INT discrepancy; dated inventory freshness nonblocking.",
+      "result_sha256": null,
+      "limitations": [
+        "This is documentation review, not certification or owner-approval action"
+      ],
+      "oracle": "Pinned author manifests vs exact Git blob identity, symbol graph and OWNER/LEAD task scope",
+      "engine": "Connector metadata check (not firmware execution)",
+      "negative_controls": []
+    },
+    {
+      "id": "INT-TASK-17-009-target-qualification",
+      "source": [
+        {
+          "commit": "31e3701de12b13eb492bd343eb03c6db0a8f3ac0",
+          "path": "docs/integration/W08-43-READINESS.json",
+          "blob": "14c8d988e395d7ff2307704f0ced2dcfa6780631"
+        },
+        {
+          "commit": "31e3701de12b13eb492bd343eb03c6db0a8f3ac0",
+          "path": "docs/integration/W08-43-DEPENDENCY.md",
+          "blob": "6656f458729158ee1519c7aae27467244580e02c"
+        }
+      ],
+      "inputs": [],
+      "command": "Build/link eight rel against actual controller HAL/ROM; independent native original/candidate equivalence, physical and G0-G6",
+      "tool_versions": {
+        "environment": "GitHub connector + JS; GitHub source file/tree metadata"
+      },
+      "outcome": "not_run",
+      "exit_code": null,
+      "expected": "Actual target qualification would require separately reviewed binding, composition and permissions",
+      "actual": "NOT RUN by INT; missing reviewed target contracts and outside task scope.",
+      "result_sha256": null,
+      "limitations": [
+        "No new SDCC invocation, original image input, mapped address, firmware output or hardware operation"
+      ],
+      "oracle": "Pinned author manifests vs exact Git blob identity, symbol graph and OWNER/LEAD task scope",
+      "engine": "Connector metadata check (not firmware execution)",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Eight compiled modules are research-source/relocatable candidates, not an accepted target component or firmware image.",
+    "W01 bounded original-reference source comparisons are not independent full original-native qualification; GHIDRA selected callback semantics and EMU original native chains do not automatically validate these eight W01 modules.",
+    "Actual external SDCC runtime definitions and four HAL/API symbol bindings, ROM/CODE/IRQ/stack/placement, target link, natural transport and owner lifecycle unresolved.",
+    "No private original input, target compile/link, candidate image, physical tests or full external schema validation by INT; PR40 documentation review only.",
+    "Four formal AUDIT F03/F05 blockers and export, EQ/G0-G6 remain open."
+  ],
+  "negative_results": [
+    "W08.43 reports source tamper/missing, duplicate/unknown import negative controls rejected by its own tests; INT did not rerun them.",
+    "No target/physical qualification. W01 later 24NO source candidates are outside the eight-object W08.43 pin.",
+    "No new formal blocking ID allocated or other role task changed."
+  ],
+  "consumers": [
+    "LEAD",
+    "W08",
+    "W01",
+    "GHIDRA",
+    "EMU",
+    "AUDIT",
+    "DIAG",
+    "CLASSIC"
+  ],
+  "handoff": {
+    "commit": "31e3701de12b13eb492bd343eb03c6db0a8f3ac0",
+    "path": "docs/integration/W08-43-DEPENDENCY.md",
+    "blob": "6656f458729158ee1519c7aae27467244580e02c"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "CLAIM-INT-0005",
+  "revision": 1,
+  "kind": "claim",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "proposition": "Finite CODE-read observations do not prove globally unused CODE or an available replacement slot.",
+    "applicability": "GHIDRA W1 nested observer and historical bounded regression.",
+    "alternatives": [],
+    "unknowns": [
+      "Unresolved domains, dynamic edges, actual Ghidra/native latest tool qualification"
+    ],
+    "resolution": null,
+    "invalidates": []
+  },
+  "claims": [],
+  "evidence": [
+    "EVID-INT-0007@1"
+  ],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+      "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-001.json",
+      "blob": "5b7802f2a0e099b38ace9b30798a285f6bbb0a60"
+    },
+    {
+      "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+      "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-002.json",
+      "blob": "d71ecd2990907b12328f71be83adb2be949870a6"
+    }
+  ],
+  "review": []
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "EVID-INT-0006",
+  "revision": 1,
+  "kind": "evidence",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "category": "hardware_observation",
+    "method": "INT intake of pinned author result envelopes/reports; not a new firmware execution.",
+    "scope": "DIAG 030/031 author-reported physical read-only scoped observations; same logical address and selected RAM/response samples, 031 Windows actual PASS.",
+    "assumptions": [],
+    "limitations": [
+      "Owner raw reports not available/independently verified by INT; non-atomic, no physical connector mapping, reset value, transient failure exclusion or side-effect proof. 040 preflight Windows NOT RUN; no setting changed."
+    ],
+    "source": [
+      {
+        "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+        "path": "research/boot/diag/RESULT-DIAG-LEGACY1-7J.json",
+        "blob": "a877c659ee39b807aaf38a112d8a1faa3521e536"
+      },
+      {
+        "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+        "path": "research/boot/diag/RESULT-DIAG-LEGACY1-7K.json",
+        "blob": "492ab201afaf67f12daa4f8795ef790a96e09364"
+      },
+      {
+        "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+        "path": "research/boot/diag/REPORT_DIAG7K.md",
+        "blob": "c3b6cfca07639d6213ae7d70cc76be6399911a25"
+      }
+    ],
+    "local_inputs": [],
+    "tools": {
+      "intake": "GitHub exact file read and source metadata comparison"
+    },
+    "test_runs": [],
+    "parent_evidence": [],
+    "model_ids": [],
+    "engine_ids": [
+      "Windows physical controller",
+      "DIAG offline report parser"
+    ],
+    "oracle_ids": [
+      "DIAG-sanitized-report-contract"
+    ],
+    "fixture_ids": [
+      "030",
+      "031",
+      "040-host-only"
+    ],
+    "hardware_validation": "observed",
+    "result_sha256": null
+  },
+  "claims": [],
+  "evidence": [],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/diag/RESULT-DIAG-LEGACY1-7J.json",
+      "blob": "a877c659ee39b807aaf38a112d8a1faa3521e536"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/diag/RESULT-DIAG-LEGACY1-7K.json",
+      "blob": "492ab201afaf67f12daa4f8795ef790a96e09364"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/diag/REPORT_DIAG7K.md",
+      "blob": "c3b6cfca07639d6213ae7d70cc76be6399911a25"
+    }
+  ],
+  "review": []
+}

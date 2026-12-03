@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "EVID-INT-0007",
+  "revision": 1,
+  "kind": "evidence",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "category": "differential",
+    "method": "INT intake of pinned author result envelopes/reports; not a new firmware execution.",
+    "scope": "GHIDRA 16/16 historical regression series reproduced, separate W1 finite CODE read/value observer.",
+    "assumptions": [],
+    "limitations": [
+      "Historical archived lift/reused assertions, not a new independent engine; finite observation cannot establish global CODE-as-data exclusion or target placement."
+    ],
+    "source": [
+      {
+        "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+        "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-001.json",
+        "blob": "5b7802f2a0e099b38ace9b30798a285f6bbb0a60"
+      },
+      {
+        "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+        "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-002.json",
+        "blob": "d71ecd2990907b12328f71be83adb2be949870a6"
+      }
+    ],
+    "local_inputs": [],
+    "tools": {
+      "intake": "GitHub exact file read and source metadata comparison"
+    },
+    "test_runs": [],
+    "parent_evidence": [],
+    "model_ids": [],
+    "engine_ids": [
+      "archived-W1-W2-C-lifts",
+      "Python-observer"
+    ],
+    "oracle_ids": [
+      "historical-aggregate-bytes",
+      "W1-address-value-range-oracle"
+    ],
+    "fixture_ids": [
+      "registered-historical-series",
+      "W1-nested-contexts"
+    ],
+    "hardware_validation": "not_run",
+    "result_sha256": null
+  },
+  "claims": [],
+  "evidence": [],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+      "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-001.json",
+      "blob": "5b7802f2a0e099b38ace9b30798a285f6bbb0a60"
+    },
+    {
+      "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+      "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-002.json",
+      "blob": "d71ecd2990907b12328f71be83adb2be949870a6"
+    }
+  ],
+  "review": []
+}

@@ -1,0 +1,887 @@
+{
+  "scope": "Author result metadata and exact source lineage; no independent execution or promotion",
+  "rows": [
+    {
+      "id": "RESULT-CLASSIC-LEGACY5-003",
+      "revision": 1,
+      "checkpoint": "97599167341939c4258453e9534853235894245a",
+      "role": "CLASSIC",
+      "pin": {
+        "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+        "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-003.json",
+        "blob": "9da9c8f7a4536593736ccaca7373b896a4ef5ec6"
+      },
+      "tests": [
+        {
+          "id": "CLASSIC-POWER-ROUNDTRIP-LOCAL-01",
+          "outcome": "pass",
+          "result_sha256": "2dd6645b5d27593536aa6df3d1e522f3a75cc590511cb30de5f436b5bfac58ce",
+          "source": [
+            {
+              "commit": "97599167341939c4258453e9534853235894245a",
+              "path": "research/recovery/classic/test_power_roundtrip_phase16.py",
+              "blob": "dee920fd48669a196e3f13ba59219c9a512b3088"
+            },
+            {
+              "commit": "97599167341939c4258453e9534853235894245a",
+              "path": "research/recovery/classic/POWER-ROUNDTRIP-PHASE16-RESULT.json",
+              "blob": "776ea3e6b7c7590fdfc96b23fb70400c4a5b1ec2"
+            }
+          ],
+          "engine": "Rebuilt archived original W2 C lift, local GCC, explicit XDATA fixture.",
+          "oracle": "Explicit expected current/saved fields, runtime bit and timer-gate outcomes, plus page-control assertions."
+        },
+        {
+          "id": "CLASSIC-POWER-NATIVE-DEVICE",
+          "outcome": "not_run",
+          "result_sha256": null,
+          "source": [],
+          "engine": "Not exercised",
+          "oracle": "Independent engine and separately authorized isolated hardware evidence required."
+        }
+      ],
+      "limits": [
+        "Explicit original parser/current application/runtime projection/page builder, not autonomous host command scheduling or physical completion.",
+        "Synthetic initialized parameter buffer, DPS0, SP6F, strict allowed XDATA, fixed observation and deliberately distinct context comparison; selected current/saved fields and page header/enable/timer only.",
+        "No persistent save, power-cycle/rollback on actual hardware, physical rail or spindle behavior, full native/IRQ/transport replay, or proof of media durability.",
+        "Original-derived archived C lift and selected explicit expected-state oracle; not independently authored engine or AUDIT review."
+      ],
+      "negatives": [
+        "Malformed length, reserved byte, reserved flag and short parameter list rejected in tested original parser states.",
+        "Inverted runtime oracle rejected; no actual code mutation.",
+        "Cannot infer persistent save, physical power/rail, full host dispatch or durability."
+      ],
+      "dependencies": [
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "AGENTS.md",
+          "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/ROLES.md",
+          "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/roles.json",
+          "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/MEMORY.md",
+          "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/PROCESS.md",
+          "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+        },
+        {
+          "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+          "path": "docs/audit/reviews/AUD-TASK-17-002-02.json",
+          "blob": "b5fd78c306c8b8fbbb53902300706fa481d9c665"
+        },
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/FLUSH-GUARD-V2-HANDOFF.md",
+          "blob": "5419b5bd30e71a74a63846af05e10502d652ac21"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/decisions/ADR-0003.md",
+          "blob": "053033738a708133ee2726dfbc43a3a1c97a947e"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/schemas.json",
+          "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+        },
+        {
+          "path": "research/boot/phase22/resume.json",
+          "commit": "1be857383e97c8ad2539a76ed9bb6d6d354090c2",
+          "blob": "09a1d18dcd99a755fa33f9fd735d2d35dd7a8cc8"
+        },
+        {
+          "path": "research/boot/diag/resume.json",
+          "commit": "1be857383e97c8ad2539a76ed9bb6d6d354090c2",
+          "blob": "b48fefc3c2763b50960204b06c1a8d56867260d8"
+        },
+        {
+          "path": "emulator/resume.json",
+          "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+          "blob": "c01407c80f83982f32691e2dd8080f098e23589a"
+        },
+        {
+          "path": "tools/ghidra-jms56x/resume.json",
+          "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+          "blob": "669650da2ba1a2a1760090023ca32122031d8bd4"
+        },
+        {
+          "path": "release/handoffs/resume.json",
+          "commit": "d01be9ed6f5ff4f6476921590b94a3bf2aff068c",
+          "blob": "f8e39cdaa7061c826ecb57452f06d258430ae1d4"
+        },
+        {
+          "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+          "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+          "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+        },
+        {
+          "path": "WORKSTREAMS.md",
+          "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+          "blob": "87a39a91ec1b94c2727b8e35d051427306e352ab"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-CLASSIC-LEGACY5-004",
+      "revision": 1,
+      "checkpoint": "2519ab146ce5d5df81d45d99699a970fafbad490",
+      "role": "CLASSIC",
+      "pin": {
+        "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+        "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-004.json",
+        "blob": "cda4fbbfae52008021101f9d91a35b3ad50c70ee"
+      },
+      "tests": [
+        {
+          "id": "CLASSIC-POWER-RELOAD-LOCAL-01",
+          "outcome": "pass",
+          "result_sha256": "d41547c3713dcb80a7580ce22a6250a9821f834aaffd02e502e87dbb6682d398",
+          "source": [
+            {
+              "commit": "2519ab146ce5d5df81d45d99699a970fafbad490",
+              "path": "research/recovery/classic/test_power_reload_phase16.py",
+              "blob": "7b01d1daeb082736bd83bcc948f195458bd530ec"
+            },
+            {
+              "commit": "2519ab146ce5d5df81d45d99699a970fafbad490",
+              "path": "research/recovery/classic/POWER-RELOAD-PHASE16-RESULT.json",
+              "blob": "81ae52cf2d12ab57c1163e0bfd6a121844d9b2f3"
+            }
+          ],
+          "engine": "Owner-local rebuilt archived W2 C lift, GCC host execution.",
+          "oracle": "Explicit independent expected-state assertions authored for the bounded fixture, shared original lineage."
+        },
+        {
+          "id": "CLASSIC-POWER-SHADOW-LOCAL-01",
+          "outcome": "pass",
+          "result_sha256": "2e530efaf15789b4b0d48197f07bab3252994322a57749ec32c548c86268dba8",
+          "source": [
+            {
+              "commit": "2519ab146ce5d5df81d45d99699a970fafbad490",
+              "path": "research/recovery/classic/test_power_saved_shadow_phase16.py",
+              "blob": "7c820c52f0201135217aa5f4201ecb3f896ebdd5"
+            },
+            {
+              "commit": "2519ab146ce5d5df81d45d99699a970fafbad490",
+              "path": "research/recovery/classic/POWER-SAVED-SHADOW-PHASE16-RESULT.json",
+              "blob": "c87443dfb1f9ad871dfa9787bd8c2f21366ad494"
+            }
+          ],
+          "engine": "Owner-local rebuilt archived W2 C lift, GCC host execution.",
+          "oracle": "Explicit independent expected-state assertions authored for the bounded fixture, shared original lineage."
+        },
+        {
+          "id": "CLASSIC-POWER-COMMAND-LOCAL-01",
+          "outcome": "pass",
+          "result_sha256": "e54bd913fa290c233e7cfbd7bdd4ca9aaea367ce7c0f46afc996ace23214f626",
+          "source": [
+            {
+              "commit": "2519ab146ce5d5df81d45d99699a970fafbad490",
+              "path": "research/recovery/classic/test_power_command_scope_phase16.py",
+              "blob": "84eb22b0086edf8cd44b1e7b8162b65effdcc6b5"
+            },
+            {
+              "commit": "2519ab146ce5d5df81d45d99699a970fafbad490",
+              "path": "research/recovery/classic/POWER-COMMAND-SCOPE-PHASE16-RESULT.json",
+              "blob": "df8199119c65bdcfc55d92df77c83a3fd3446124"
+            }
+          ],
+          "engine": "Owner-local rebuilt archived W2 C lift, GCC host execution.",
+          "oracle": "Explicit independent expected-state assertions authored for the bounded fixture, shared original lineage."
+        },
+        {
+          "id": "CLASSIC-ALWAYS-ON-PHYSICAL-AND-NATIVE",
+          "outcome": "not_run",
+          "result_sha256": null,
+          "source": [],
+          "engine": "Not exercised",
+          "oracle": "Independent engine and separately authorized isolated physical evidence."
+        }
+      ],
+      "limits": [
+        "Three bounded explicit-entry original C-lift experiments, not autonomous host dispatch, full boot/reset or actual device operation.",
+        "Synthetic link/selected state and UART readiness; not physical signal semantics, real IRQ/DMA, SATA completion, durability or bay identity.",
+        "No actual nonvolatile storage commit, cold reboot, electrical rail measurement, independent native/Ghidra replay, target or modified image qualification.",
+        "All four F03/F05 formal audit blockers and W08 modified export hold retained; no new candidate or hardware operation."
+      ],
+      "negatives": [
+        "Three wrong-oracle controls rejected; no code mutation.",
+        "Reported disabled can coexist with runtime enable in original reload fixture.",
+        "Shared flag changes explicit conditional command acceptance; no blanket clear or physical inference."
+      ],
+      "dependencies": [
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "AGENTS.md",
+          "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/ROLES.md",
+          "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/roles.json",
+          "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/MEMORY.md",
+          "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/PROCESS.md",
+          "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+        },
+        {
+          "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+          "path": "docs/audit/reviews/AUD-TASK-17-002-02.json",
+          "blob": "b5fd78c306c8b8fbbb53902300706fa481d9c665"
+        },
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/FLUSH-GUARD-V2-HANDOFF.md",
+          "blob": "5419b5bd30e71a74a63846af05e10502d652ac21"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/decisions/ADR-0003.md",
+          "blob": "053033738a708133ee2726dfbc43a3a1c97a947e"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/schemas.json",
+          "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+        },
+        {
+          "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+          "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+          "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+        },
+        {
+          "path": "WORKSTREAMS.md",
+          "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+          "blob": "87a39a91ec1b94c2727b8e35d051427306e352ab"
+        },
+        {
+          "path": "research/boot/phase22/resume.json",
+          "commit": "fa24901d780eb66b23b65b3dc784c7716335c995",
+          "blob": "6b359be44c6f4688c82bf4e4a3f91481ad5d8611"
+        },
+        {
+          "path": "research/boot/diag/resume.json",
+          "commit": "fa24901d780eb66b23b65b3dc784c7716335c995",
+          "blob": "b08bff3ad14f685c0c04a17f4cb7a76e3ec80f7e"
+        },
+        {
+          "path": "emulator/resume.json",
+          "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+          "blob": "a9cc83252dd941e35805e94096fe24b67c3ca080"
+        },
+        {
+          "path": "tools/ghidra-jms56x/resume.json",
+          "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+          "blob": "669650da2ba1a2a1760090023ca32122031d8bd4"
+        },
+        {
+          "path": "release/handoffs/resume.json",
+          "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
+          "blob": "895cca4aadd944dfd1c4c1ba39b57bac2d24bc43"
+        },
+        {
+          "path": "hardware/BOARD-20261203.md",
+          "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+          "blob": "4dcf6cd7cd4fab251d975701991b0a0544618225"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-CLASSIC-LEGACY5-005",
+      "revision": 1,
+      "checkpoint": "ce93e21f8889449c6480f25f43e999a340ebf684",
+      "role": "CLASSIC",
+      "pin": {
+        "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+        "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-005.json",
+        "blob": "6792626b8b16870431969de52497860a45e386bf"
+      },
+      "tests": [
+        {
+          "id": "CLASSIC-POWER-RECONNECT-LOCAL-01",
+          "outcome": "pass",
+          "result_sha256": "3e23e17e5ea7793d7f31ac9d1fa57576bc7a311deed648345ff38249ef125bc4",
+          "source": [
+            {
+              "commit": "ce93e21f8889449c6480f25f43e999a340ebf684",
+              "path": "research/recovery/classic/test_power_reconnect_local.py",
+              "blob": "2000d8c8ac67ded9d5441a0d14a79a36fbdf3b2b"
+            },
+            {
+              "commit": "ce93e21f8889449c6480f25f43e999a340ebf684",
+              "path": "research/recovery/classic/POWER-RECONNECT-LOCAL-RESULT.json",
+              "blob": "875e87af6dabb589e0d943426ae9609dd6d9d3b1"
+            }
+          ],
+          "engine": "Owner-local rebuilt archived W2 C lift, GCC host execution.",
+          "oracle": "Explicit expected-state assertions."
+        },
+        {
+          "id": "CLASSIC-POWER-RELOAD-RECONNECT-LOCAL-01",
+          "outcome": "pass",
+          "result_sha256": "5c61a4047c1e993967dd240dd235a89f8ab25106080de03ea4e828a396e06853",
+          "source": [
+            {
+              "commit": "ce93e21f8889449c6480f25f43e999a340ebf684",
+              "path": "research/recovery/classic/test_power_reload_reconnect_local.py",
+              "blob": "8cf173a2029fab72a148b799b75d69c5f13af4bf"
+            },
+            {
+              "commit": "ce93e21f8889449c6480f25f43e999a340ebf684",
+              "path": "research/recovery/classic/POWER-RELOAD-RECONNECT-LOCAL-RESULT.json",
+              "blob": "2b440aa71d5fdecc017f794cad84d03dddbdcc9a"
+            }
+          ],
+          "engine": "Owner-local rebuilt archived W2 C lift, GCC host execution.",
+          "oracle": "Explicit expected-state assertions."
+        },
+        {
+          "id": "CLASSIC-ALWAYS-ON-BOOT-AND-PHYSICAL",
+          "outcome": "not_run",
+          "result_sha256": null,
+          "source": [],
+          "engine": "Not exercised",
+          "oracle": "Independent engine and separately authorized isolated physical evidence."
+        }
+      ],
+      "limits": [
+        "Explicit original continuation and link fixtures, not autonomous event admission or cold boot.",
+        "Original-derived archived C lift and selected state assertions, not independent engine or physical proof.",
+        "Actual DIAG050 now complete; logical LUN0, current/saved enable1 timer6000, default18000. No physical bay/rail or running-code attestation, no actual NVRAM commit or setting change.",
+        "No target/modified image or hardware qualification. Four formal F03/F05 audit blockers and W08 modified export hold retained."
+      ],
+      "negatives": [
+        "Two wrong-oracle controls rejected; no code mutation.",
+        "Original reload itself can create inconsistent report/runtime state; reconnect follows runtime in the linked fixture.",
+        "No physical rail, actual nonvolatile commit or autonomous boot proof."
+      ],
+      "dependencies": [
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "AGENTS.md",
+          "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/ROLES.md",
+          "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/roles.json",
+          "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/MEMORY.md",
+          "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/PROCESS.md",
+          "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+        },
+        {
+          "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+          "path": "docs/audit/reviews/AUD-TASK-17-002-02.json",
+          "blob": "b5fd78c306c8b8fbbb53902300706fa481d9c665"
+        },
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/FLUSH-GUARD-V2-HANDOFF.md",
+          "blob": "5419b5bd30e71a74a63846af05e10502d652ac21"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/decisions/ADR-0003.md",
+          "blob": "053033738a708133ee2726dfbc43a3a1c97a947e"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/schemas.json",
+          "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+        },
+        {
+          "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+          "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+          "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+        },
+        {
+          "path": "WORKSTREAMS.md",
+          "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+          "blob": "87a39a91ec1b94c2727b8e35d051427306e352ab"
+        },
+        {
+          "path": "hardware/BOARD-20261203.md",
+          "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+          "blob": "4dcf6cd7cd4fab251d975701991b0a0544618225"
+        },
+        {
+          "path": "research/boot/phase22/resume.json",
+          "commit": "46e8b21b9895b5c5c67a77c140766b51306d1765",
+          "blob": "74835fefa2ca712fd0d1b01a48e8cfc6694105ab"
+        },
+        {
+          "path": "research/boot/diag/resume.json",
+          "commit": "46e8b21b9895b5c5c67a77c140766b51306d1765",
+          "blob": "2f795a97330cac75e8603552ad3e2ee585e12026"
+        },
+        {
+          "path": "research/boot/diag/REPORT_DIAG7P.md",
+          "commit": "46e8b21b9895b5c5c67a77c140766b51306d1765",
+          "blob": "52a35bf73846473644faa80a148e091869845709"
+        },
+        {
+          "path": "emulator/resume.json",
+          "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+          "blob": "fdd692782d176468e32eaf3836381957b080f072"
+        },
+        {
+          "path": "tools/ghidra-jms56x/resume.json",
+          "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+          "blob": "669650da2ba1a2a1760090023ca32122031d8bd4"
+        },
+        {
+          "path": "release/handoffs/resume.json",
+          "commit": "8efdf5feae57eec82fd4cbaedd70163259e40cd7",
+          "blob": "5426853f47d1c10ab1689b5dfa69a289b4217804"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-CLASSIC-LEGACY5-006",
+      "revision": 1,
+      "checkpoint": "c498ef100b1e726d9d99acdbd94b663b8fe31ab8",
+      "role": "CLASSIC",
+      "pin": {
+        "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+        "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-006.json",
+        "blob": "27506a411797ffd4b37584ba9472ffe827a0aa8a"
+      },
+      "tests": [
+        {
+          "id": "CLASSIC-ALWAYS-ON-OBSERVATION-REVIEW-01",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "path": "research/recovery/classic/review_always_on_observations.py",
+              "commit": "c8137b18c2cc8245af535c2473da66b1b4d8aaf4",
+              "blob": "f3cab26428cfd806219939305002dd3b6cb89965"
+            },
+            {
+              "path": "research/recovery/classic/ALWAYS-ON-OBSERVATION-REVIEW-RESULT.json",
+              "commit": "0ebddd3b82d0f19cb745a4ed6191ca2209c15070",
+              "blob": "5013f664c5bf0beb73f403b6ba7f0dadce7d638e"
+            }
+          ],
+          "engine": "Persistent lab Python, source-only CLASSIC light runner.",
+          "oracle": "Same-author abstract truth-table and coverage assertions."
+        }
+      ],
+      "limits": [
+        "Synthetic abstract observation combinations only; no original firmware execution or physical observations supplied.",
+        "Proposed consistency schema does not authenticate evidence, verify physical bay identity, duration, causal relation, actual protection thresholds or distinguish warm reset from cold cycle.",
+        "Same-author truth-table assertions, not independent review or release qualification.",
+        "No firmware modification, hardware operation, private input transfer or formal blocker closure."
+      ],
+      "negatives": [
+        "Absent measurements remain insufficient; contradictions remain visible.",
+        "No real observations authenticated or physical qualification established."
+      ],
+      "dependencies": [
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "AGENTS.md",
+          "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/ROLES.md",
+          "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/roles.json",
+          "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/MEMORY.md",
+          "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/PROCESS.md",
+          "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+        },
+        {
+          "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+          "path": "docs/audit/reviews/AUD-TASK-17-002-02.json",
+          "blob": "b5fd78c306c8b8fbbb53902300706fa481d9c665"
+        },
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/FLUSH-GUARD-V2-HANDOFF.md",
+          "blob": "5419b5bd30e71a74a63846af05e10502d652ac21"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/decisions/ADR-0003.md",
+          "blob": "053033738a708133ee2726dfbc43a3a1c97a947e"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/schemas.json",
+          "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+        },
+        {
+          "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+          "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+          "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+        },
+        {
+          "path": "WORKSTREAMS.md",
+          "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+          "blob": "87a39a91ec1b94c2727b8e35d051427306e352ab"
+        },
+        {
+          "path": "hardware/BOARD-20261203.md",
+          "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+          "blob": "4dcf6cd7cd4fab251d975701991b0a0544618225"
+        },
+        {
+          "path": "research/boot/diag/REPORT_DIAG7P.md",
+          "commit": "46e8b21b9895b5c5c67a77c140766b51306d1765",
+          "blob": "52a35bf73846473644faa80a148e091869845709"
+        },
+        {
+          "path": "research/boot/phase22/resume.json",
+          "commit": "6d592eafe388f3672087ea07ebfb51b9a8cbfade",
+          "blob": "74835fefa2ca712fd0d1b01a48e8cfc6694105ab"
+        },
+        {
+          "path": "research/boot/diag/resume.json",
+          "commit": "6d592eafe388f3672087ea07ebfb51b9a8cbfade",
+          "blob": "7fd937738fe12abe27a4a08d002e8e405b9a609b"
+        },
+        {
+          "path": "emulator/resume.json",
+          "commit": "14c930d4513d2442855a1689e7b3cb3b7e649737",
+          "blob": "fdd692782d176468e32eaf3836381957b080f072"
+        },
+        {
+          "path": "tools/ghidra-jms56x/resume.json",
+          "commit": "6e7fb2c796eb13d427042e6a982abc4562034378",
+          "blob": "65b496ce2efb058fb1200bce43e09bb6d3ad6b9e"
+        },
+        {
+          "path": "release/handoffs/resume.json",
+          "commit": "8efdf5feae57eec82fd4cbaedd70163259e40cd7",
+          "blob": "5426853f47d1c10ab1689b5dfa69a289b4217804"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-CLASSIC-LEGACY5-007",
+      "revision": 1,
+      "checkpoint": "012a34bf61fdaa02255a7b0526f777b886076cb2",
+      "role": "CLASSIC",
+      "pin": {
+        "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+        "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-007.json",
+        "blob": "94e2df77be21b2e3d40223e3f0ea3dccec42edf3"
+      },
+      "tests": [
+        {
+          "id": "CLASSIC-ALWAYS-ON-SESSION-REVIEW-01",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "path": "research/recovery/classic/review_always_on_observations.py",
+              "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
+              "blob": "f3cab26428cfd806219939305002dd3b6cb89965"
+            },
+            {
+              "path": "research/recovery/classic/review_always_on_sessions.py",
+              "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
+              "blob": "d1403440b496093d970658cc8b82a1cfbc1a0b6e"
+            },
+            {
+              "path": "research/recovery/classic/ALWAYS-ON-DIAG050-SELECTED.json",
+              "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
+              "blob": "d69212401bd82349a4722cc6f642a75dbbe98d7f"
+            },
+            {
+              "path": "research/recovery/classic/ALWAYS-ON-SESSION-REVIEW-RESULT.json",
+              "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
+              "blob": "e25565bb4e9903350b084013b95ae1b93b99a17a"
+            }
+          ],
+          "engine": "Persistent lab Python, source-only CLASSIC light runner.",
+          "oracle": "Same-author targeted assertions for session and baseline consistency."
+        }
+      ],
+      "limits": [
+        "Source-only evidence consistency review, no new original execution or physical measurement.",
+        "Submitted image/identity/duration/continuity assertions are not authenticated; warm/cold event types are declared rather than independently proven.",
+        "DIAG050 selected summary transcribed from pinned report; raw owner report not accessed, no physical mapping or effective policy inferred.",
+        "Same-author targeted tests, not independent review or release qualification; existing formal blockers remain."
+      ],
+      "negatives": [
+        "A DIAG050 baseline report does not establish a physical observation in any of 12 slots.",
+        "Mixed image, mismatched identity and insufficient observation duration do not count as consistent evidence."
+      ],
+      "dependencies": [
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "AGENTS.md",
+          "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/ROLES.md",
+          "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/roles.json",
+          "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/MEMORY.md",
+          "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/PROCESS.md",
+          "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+        },
+        {
+          "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+          "path": "docs/audit/reviews/AUD-TASK-17-002-02.json",
+          "blob": "b5fd78c306c8b8fbbb53902300706fa481d9c665"
+        },
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/FLUSH-GUARD-V2-HANDOFF.md",
+          "blob": "5419b5bd30e71a74a63846af05e10502d652ac21"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/decisions/ADR-0003.md",
+          "blob": "053033738a708133ee2726dfbc43a3a1c97a947e"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/schemas.json",
+          "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+        },
+        {
+          "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+          "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+          "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+        },
+        {
+          "path": "WORKSTREAMS.md",
+          "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+          "blob": "87a39a91ec1b94c2727b8e35d051427306e352ab"
+        },
+        {
+          "path": "hardware/BOARD-20261203.md",
+          "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+          "blob": "4dcf6cd7cd4fab251d975701991b0a0544618225"
+        },
+        {
+          "path": "tools/ghidra-jms56x/resume.json",
+          "commit": "6e7fb2c796eb13d427042e6a982abc4562034378",
+          "blob": "65b496ce2efb058fb1200bce43e09bb6d3ad6b9e"
+        },
+        {
+          "path": "release/handoffs/resume.json",
+          "commit": "8efdf5feae57eec82fd4cbaedd70163259e40cd7",
+          "blob": "5426853f47d1c10ab1689b5dfa69a289b4217804"
+        },
+        {
+          "path": "research/boot/phase22/resume.json",
+          "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
+          "blob": "16cc6319c264d9cbd37df734c8d2eb94eb460b70"
+        },
+        {
+          "path": "research/boot/diag/resume.json",
+          "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
+          "blob": "7fd937738fe12abe27a4a08d002e8e405b9a609b"
+        },
+        {
+          "path": "research/boot/diag/REPORT_DIAG7P.md",
+          "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
+          "blob": "52a35bf73846473644faa80a148e091869845709"
+        },
+        {
+          "path": "emulator/resume.json",
+          "commit": "2cb917f3e5ebf025c4381315d995679f06cac422",
+          "blob": "1ea1b1c0d0ba298f5a67feff561a12e923ad1688"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-CLASSIC-LEGACY5-008",
+      "revision": 1,
+      "checkpoint": "476918036630f3a0f4e533a080cc181156ffa293",
+      "role": "CLASSIC",
+      "pin": {
+        "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+        "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-008.json",
+        "blob": "1d3c6d2a75737c814fe28a38706d6469889cc3f7"
+      },
+      "tests": [
+        {
+          "id": "CLASSIC-TEST-FILE-INTEGRITY-01",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "path": "research/recovery/classic/verify_test_file_integrity.py",
+              "commit": "476918036630f3a0f4e533a080cc181156ffa293",
+              "blob": "1f008fd1b26a39e949c073bc466f5fc7da7d5b8d"
+            },
+            {
+              "path": "research/recovery/classic/TEST-FILE-INTEGRITY-RESULT.json",
+              "commit": "476918036630f3a0f4e533a080cc181156ffa293",
+              "blob": "d0b2fe21817cad1ec03ab8b97a10c0e671cb6d75"
+            }
+          ],
+          "engine": "Persistent lab Python; temporary filesystem fixtures.",
+          "oracle": "Known generated bytes and expected SHA256/size/state assertions."
+        }
+      ],
+      "limits": [
+        "Host selected-file content comparison only; file match is not physical durability, correct bay, cache bypass or release proof.",
+        "Read may wake disk; not passive idle observation. Only stable test file and independently trusted baseline; concurrent replacement and cache semantics outside assurance.",
+        "Selftest writes only in temporary directory; no Windows test, real HDD or original execution. No hardware authorization or independent qualification."
+      ],
+      "negatives": [
+        "Actual temporary file corruption/truncation/extension detected.",
+        "Missing file inconclusive; matching file does not establish physical durability."
+      ],
+      "dependencies": [
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "AGENTS.md",
+          "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/ROLES.md",
+          "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/roles.json",
+          "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/MEMORY.md",
+          "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/PROCESS.md",
+          "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+        },
+        {
+          "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+          "path": "docs/audit/reviews/AUD-TASK-17-002-02.json",
+          "blob": "b5fd78c306c8b8fbbb53902300706fa481d9c665"
+        },
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/FLUSH-GUARD-V2-HANDOFF.md",
+          "blob": "5419b5bd30e71a74a63846af05e10502d652ac21"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/decisions/ADR-0003.md",
+          "blob": "053033738a708133ee2726dfbc43a3a1c97a947e"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/schemas.json",
+          "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+        },
+        {
+          "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+          "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+          "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+        },
+        {
+          "path": "WORKSTREAMS.md",
+          "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+          "blob": "87a39a91ec1b94c2727b8e35d051427306e352ab"
+        },
+        {
+          "path": "hardware/BOARD-20261203.md",
+          "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+          "blob": "4dcf6cd7cd4fab251d975701991b0a0544618225"
+        },
+        {
+          "path": "research/boot/diag/REPORT_DIAG7P.md",
+          "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
+          "blob": "52a35bf73846473644faa80a148e091869845709"
+        },
+        {
+          "path": "research/boot/phase22/resume.json",
+          "commit": "7e9ef1f7ee71326e45f8838812490e10eb9936c4",
+          "blob": "78c434206137374019596b6df2e6d59e10ee51c9"
+        },
+        {
+          "path": "research/boot/diag/resume.json",
+          "commit": "7e9ef1f7ee71326e45f8838812490e10eb9936c4",
+          "blob": "f8dcfc791bf37322c8572beaea7618f3e1518125"
+        },
+        {
+          "path": "emulator/resume.json",
+          "commit": "ba01f9b61600d0cea0a5a3139abcbb214f375a4d",
+          "blob": "048aa0267d1c35a0f0496e07720d5f24ae5cc06e"
+        },
+        {
+          "path": "tools/ghidra-jms56x/resume.json",
+          "commit": "84d5c0d0c979eda5b180cf8f3262b3acaad2a9ff",
+          "blob": "6a7fbba6e84e51a0e858665efd61afa9e099a0d8"
+        },
+        {
+          "path": "release/handoffs/resume.json",
+          "commit": "f6c50ad11434aaed4d3c19aa07167854bd828e05",
+          "blob": "e9c95870680e55a188c2942757d50b526984dbc8"
+        }
+      ]
+    }
+  ]
+}

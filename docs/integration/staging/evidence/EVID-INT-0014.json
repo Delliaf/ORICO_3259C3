@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "EVID-INT-0014",
+  "revision": 1,
+  "kind": "evidence",
+  "status": "observed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "category": "static_analysis",
+    "method": "INT intake of pinned author result envelopes/reports; not a new firmware execution.",
+    "scope": "INFRA independently ran Draft 2020-12 validation on 22 sampled records and six negative controls, plus two new INFRA records.",
+    "assumptions": [],
+    "limitations": [
+      "Different record pins may change; full semantic registry and recovery drill NOT RUN. No need to rerun unchanged validated records."
+    ],
+    "source": [
+      {
+        "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+        "path": "docs/infra/RESULT-INFRA-TASK-17-003-002.json",
+        "blob": "aa27fc23bc346e45c4fe2297e93224f844e3ade7"
+      },
+      {
+        "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+        "path": "docs/infra/TASK-17-003-EXECUTION.md",
+        "blob": "bf4451846dddafdc0f99408e1e1831e03b4497b3"
+      }
+    ],
+    "local_inputs": [],
+    "tools": {
+      "intake": "GitHub exact file read and source metadata comparison"
+    },
+    "test_runs": [],
+    "parent_evidence": [],
+    "model_ids": [],
+    "engine_ids": [
+      "jsonschema4.19.2"
+    ],
+    "oracle_ids": [
+      "pinned-main-schemas.json"
+    ],
+    "fixture_ids": [],
+    "hardware_validation": "not_applicable",
+    "result_sha256": null
+  },
+  "claims": [],
+  "evidence": [],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+      "path": "docs/infra/RESULT-INFRA-TASK-17-003-002.json",
+      "blob": "aa27fc23bc346e45c4fe2297e93224f844e3ade7"
+    },
+    {
+      "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+      "path": "docs/infra/TASK-17-003-EXECUTION.md",
+      "blob": "bf4451846dddafdc0f99408e1e1831e03b4497b3"
+    }
+  ],
+  "review": []
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "EVID-INT-0001",
+  "revision": 1,
+  "kind": "evidence",
+  "status": "observed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "category": "static_analysis",
+    "method": "Read prior INT provenance inventory and independent AUDIT pass; compare exact pinned fixture and report metadata.",
+    "scope": "Verified report/source lineage: common W05 IU fixture and Phase16 generated lift; independent AUDIT metadata review passed, not behavioral promotion.",
+    "assumptions": [],
+    "limitations": [
+      "Lift hash is author-reported; private original/lift not verified by INT. Metadata review only."
+    ],
+    "source": [
+      {
+        "commit": "26a00fb7e1c738403c8bc854ac674b5d18a7a23a",
+        "path": "docs/integration/F05-LINEAGE.json",
+        "blob": "e0d5277cfe137ff0cebf32c8d8a47f9f66dc1116"
+      },
+      {
+        "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+        "path": "docs/audit/reviews/AUD-TASK-17-002-01.json",
+        "blob": "cede4b568e44c0cc4ed19bced27ca417f555769e"
+      },
+      {
+        "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+        "path": "docs/audit/reviews/RESULT-AUDIT-TASK-17-002-01.json",
+        "blob": "32520f48229b860606a5dfb5cbb7e374314c8e07"
+      },
+      {
+        "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+        "path": "release/handoffs/2026-12-03-W08.29-flush-packed.md",
+        "blob": "cb08f29635807ddd96afdce18c381e9be0ef4486"
+      },
+      {
+        "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+        "path": "research/boot/phase22/REPORT_23J3W.md",
+        "blob": "10cee7bcda1304efe0b120669040430610e81919"
+      }
+    ],
+    "local_inputs": [],
+    "tools": {
+      "intake": "GitHub exact file read and source metadata comparison"
+    },
+    "test_runs": [],
+    "parent_evidence": [],
+    "model_ids": [
+      "phase16-lift-sha256:449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463"
+    ],
+    "engine_ids": [],
+    "oracle_ids": [],
+    "fixture_ids": [
+      "W05-IU-fixture-blob:f09decf67b262da591b5a5fecbed38b6d511f831"
+    ],
+    "hardware_validation": "not_applicable",
+    "result_sha256": null
+  },
+  "claims": [],
+  "evidence": [],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "26a00fb7e1c738403c8bc854ac674b5d18a7a23a",
+      "path": "docs/integration/F05-LINEAGE.json",
+      "blob": "e0d5277cfe137ff0cebf32c8d8a47f9f66dc1116"
+    },
+    {
+      "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-01.json",
+      "blob": "cede4b568e44c0cc4ed19bced27ca417f555769e"
+    },
+    {
+      "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+      "path": "docs/audit/reviews/RESULT-AUDIT-TASK-17-002-01.json",
+      "blob": "32520f48229b860606a5dfb5cbb7e374314c8e07"
+    },
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "release/handoffs/2026-12-03-W08.29-flush-packed.md",
+      "blob": "cb08f29635807ddd96afdce18c381e9be0ef4486"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/phase22/REPORT_23J3W.md",
+      "blob": "10cee7bcda1304efe0b120669040430610e81919"
+    }
+  ],
+  "review": [
+    "AUD-TASK-17-002-01@1"
+  ]
+}

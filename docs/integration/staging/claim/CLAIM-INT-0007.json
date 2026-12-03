@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "CLAIM-INT-0007",
+  "revision": 1,
+  "kind": "claim",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "proposition": "The seven registered target instances have independently reproduced source-only compile/link hashes at unchanged source pins; packed and target behavior qualification remain separate.",
+    "applicability": "INFRA exact source-only W08 compile, not export or profile approval.",
+    "alternatives": [],
+    "unknowns": [
+      "Full target/uCsim, CODE/ABI/IRQ noninterference, profile blockers"
+    ],
+    "resolution": null,
+    "invalidates": []
+  },
+  "claims": [],
+  "evidence": [
+    "EVID-INT-0011@1",
+    "EVID-INT-0010@1",
+    "EVID-INT-0007@1"
+  ],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+      "path": "docs/infra/RESULT-INFRA-TASK-17-003-002.json",
+      "blob": "aa27fc23bc346e45c4fe2297e93224f844e3ade7"
+    },
+    {
+      "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+      "path": "docs/infra/TASK-17-003-EXECUTION.md",
+      "blob": "bf4451846dddafdc0f99408e1e1831e03b4497b3"
+    },
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "patches/native/ci_compile.py",
+      "blob": "0e6dcc4dd6c91a81937b6187523357378cba6268"
+    },
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "release/handoffs/2026-12-03-W08.32-qualification-env.md",
+      "blob": "446ae0905409c730e722e0e3179b38770c4576e9"
+    }
+  ],
+  "review": []
+}

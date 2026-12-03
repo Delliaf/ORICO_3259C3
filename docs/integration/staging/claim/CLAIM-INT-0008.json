@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "CLAIM-INT-0008",
+  "revision": 1,
+  "kind": "claim",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "proposition": "DIAG 031 actual observation supersedes 7j's pending Windows031 field only; 040 read-only preflight not executed on Windows; standby advertisement is not actual rail or parking safety.",
+    "applicability": "Reported owner isolated observations and host-only tests.",
+    "alternatives": [],
+    "unknowns": [
+      "Current/changeable/default/saved response, setting acceptance/persistence/rollback, explicit owner consent for any subsequent experiment"
+    ],
+    "resolution": null,
+    "invalidates": []
+  },
+  "claims": [],
+  "evidence": [
+    "EVID-INT-0006@1"
+  ],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/diag/RESULT-DIAG-LEGACY1-7J.json",
+      "blob": "a877c659ee39b807aaf38a112d8a1faa3521e536"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/diag/RESULT-DIAG-LEGACY1-7K.json",
+      "blob": "492ab201afaf67f12daa4f8795ef790a96e09364"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/diag/REPORT_DIAG7K.md",
+      "blob": "c3b6cfca07639d6213ae7d70cc76be6399911a25"
+    }
+  ],
+  "review": []
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "CLAIM-INT-0009",
+  "revision": 1,
+  "kind": "claim",
+  "status": "observed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "proposition": "Source-only repeated compile, policy and schema results satisfy their exact test scopes; no general need to re-run unchanged evidence.",
+    "applicability": "INFRA report and 13+3 pin comparisons.",
+    "alternatives": [],
+    "unknowns": [
+      "Current changed records, semantic validation and recovery drill"
+    ],
+    "resolution": null,
+    "invalidates": []
+  },
+  "claims": [],
+  "evidence": [
+    "EVID-INT-0011@1",
+    "EVID-INT-0012@1",
+    "EVID-INT-0014@1"
+  ],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+      "path": "docs/infra/RESULT-INFRA-TASK-17-003-002.json",
+      "blob": "aa27fc23bc346e45c4fe2297e93224f844e3ade7"
+    },
+    {
+      "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+      "path": "docs/infra/TASK-17-003-EXECUTION.md",
+      "blob": "bf4451846dddafdc0f99408e1e1831e03b4497b3"
+    }
+  ],
+  "review": []
+}

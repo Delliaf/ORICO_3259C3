@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "EVID-INT-0008",
+  "revision": 1,
+  "kind": "evidence",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "category": "bounded_contract",
+    "method": "INT intake of pinned author result envelopes/reports; not a new firmware execution.",
+    "scope": "EMU host-only UART epoch/snapshot adapter validation at exact submitted checkpoint.",
+    "assumptions": [],
+    "limitations": [
+      "CPU/bus doubles, latest full native runner/import/boot mode6 NOT RUN; start tick is not unique session identity or physical IRQ/UART ownership proof."
+    ],
+    "source": [
+      {
+        "commit": "4a51d5c241f683bfeff8e4289d0fa41a94910ad2",
+        "path": "emulator/RESULT-EMU-LEGACY15-UART-EPOCH.json",
+        "blob": "06b448f62bcf73af9fe513c3fb41b597b0e701d3"
+      }
+    ],
+    "local_inputs": [],
+    "tools": {
+      "intake": "GitHub exact file read and source metadata comparison"
+    },
+    "test_runs": [],
+    "parent_evidence": [],
+    "model_ids": [],
+    "engine_ids": [
+      "CPython-adapter-doubles"
+    ],
+    "oracle_ids": [
+      "epoch-and-atomic-restore-assertions"
+    ],
+    "fixture_ids": [],
+    "hardware_validation": "not_run",
+    "result_sha256": null
+  },
+  "claims": [],
+  "evidence": [],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "4a51d5c241f683bfeff8e4289d0fa41a94910ad2",
+      "path": "emulator/RESULT-EMU-LEGACY15-UART-EPOCH.json",
+      "blob": "06b448f62bcf73af9fe513c3fb41b597b0e701d3"
+    }
+  ],
+  "review": []
+}

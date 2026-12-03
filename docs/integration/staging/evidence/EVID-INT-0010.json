@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "EVID-INT-0010",
+  "revision": 1,
+  "kind": "evidence",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "category": "bounded_contract",
+    "method": "INT intake of pinned author result envelopes/reports; not a new firmware execution.",
+    "scope": "W08.31/32 historical profile identity and owner-local qualifier orchestration; source-only regression.",
+    "assumptions": [],
+    "limitations": [
+      "Actual complete private-cache restoration, full qualifier, uCsim and Windows target scope NOT RUN; source-only fresh compiler is separate evidence."
+    ],
+    "source": [
+      {
+        "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+        "path": "release/handoffs/2026-12-03-W08.31-registered-builder.md",
+        "blob": "bcc826b601dae448b2a8aab6ec91ac88727477c6"
+      },
+      {
+        "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+        "path": "release/handoffs/2026-12-03-W08.32-qualification-env.md",
+        "blob": "446ae0905409c730e722e0e3179b38770c4576e9"
+      },
+      {
+        "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+        "path": "docs/infra/RESULT-INFRA-TASK-17-003-002.json",
+        "blob": "aa27fc23bc346e45c4fe2297e93224f844e3ade7"
+      }
+    ],
+    "local_inputs": [],
+    "tools": {
+      "intake": "GitHub exact file read and source metadata comparison"
+    },
+    "test_runs": [],
+    "parent_evidence": [],
+    "model_ids": [],
+    "engine_ids": [
+      "Python-builder",
+      "mocked-qualification-child"
+    ],
+    "oracle_ids": [
+      "registered-hash-and-fail-closed-contract"
+    ],
+    "fixture_ids": [],
+    "hardware_validation": "not_run",
+    "result_sha256": null
+  },
+  "claims": [],
+  "evidence": [],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "release/handoffs/2026-12-03-W08.31-registered-builder.md",
+      "blob": "bcc826b601dae448b2a8aab6ec91ac88727477c6"
+    },
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "release/handoffs/2026-12-03-W08.32-qualification-env.md",
+      "blob": "446ae0905409c730e722e0e3179b38770c4576e9"
+    },
+    {
+      "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+      "path": "docs/infra/RESULT-INFRA-TASK-17-003-002.json",
+      "blob": "aa27fc23bc346e45c4fe2297e93224f844e3ade7"
+    }
+  ],
+  "review": []
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "CLAIM-INT-0002",
+  "revision": 1,
+  "kind": "claim",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "proposition": "Original downstream retirement is a separate seeded observation; abstract lifecycle acceptance is an oracle candidate, not an actual firmware repair.",
+    "applicability": "CLASSIC submitted research only.",
+    "alternatives": [],
+    "unknowns": [
+      "Immutable identity/generation, IRQ, complete admission and delivery, v2 lifecycle"
+    ],
+    "resolution": null,
+    "invalidates": []
+  },
+  "claims": [],
+  "evidence": [
+    "EVID-INT-0003@1",
+    "EVID-INT-0004@1",
+    "EVID-INT-0002@1"
+  ],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-001.json",
+      "blob": "ecc17a5cd5d91e5e81a67efbe8a2c702f04c10fc"
+    },
+    {
+      "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-002.json",
+      "blob": "0833befb31e7dd9137e6a1ee178ade44ae920362"
+    },
+    {
+      "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-02.json",
+      "blob": "b5fd78c306c8b8fbbb53902300706fa481d9c665"
+    }
+  ],
+  "review": []
+}

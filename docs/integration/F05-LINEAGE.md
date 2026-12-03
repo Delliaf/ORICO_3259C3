@@ -1,0 +1,28 @@
+# INT TASK-17-001 — F05 lineage checkpoint 01
+2026-12-03. Baseline 105.1.0.7 project 0565, SHA256 6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f. Main 264ea87d55708a80ae27e805af9732f2f440b2c8. Scope: evidence inventory only; no code migration, accepted knowledge, release or hardware action. Prior inventory #17 comment 7377252323 retained; task reservation 7377519757 and claim 7377604000.
+
+## Exact source inventory
+Companion F05-LINEAGE.json records 17 Classic, 7 W08 and 10 W04/history file paths with exact tree commit/blob and selective inspection labels. Count is a scoped path inventory, not unique firmware code/coverage. Historical W05 fixture read back at cb653ea59233c19a43e9bf1862c21ef8d4356573 and current a1f210c429a2e0e5293a9a357fea3be1a623874f: same blob f09decf67b262da591b5a5fecbed38b6d511f831. This is direct connector evidence, not inference from matching report titles. Actual dependency/import and fixture-pinning lines read in W05 IU harness, v2 implementation/scope/lifecycle, W08 packed gate and latch probe. Reports read selectively; JSON result blobs enumerated, not recomputed. Source-only provenance review, no independent firmware execution.
+
+## Candidate propositions (local labels, not canonical IDs)
+| Label | Scope and evidence | Limitation |
+|---|---|---|
+| P1 | W04 original wait gate exists; W04 follow-up reports local result preservation conditional on prior error. | Does not establish end-to-end truthful host completion. |
+| P2 | W05 Phase16 original scheduler fixture reports 64 error/timeout no-prior cases with local false-success preparation; later amendment reaches scheduler-selected UASP staging in 128 no-prior cases, including 64 errors/timeouts. | Amendment's 128 is a subset of its 320 sessions; seeded admission, synthetic observations, no physical delivery. Manual BOT prefix remains distinct. |
+| P3 | W08.29 reproduces scoped staging on exact packed W2 overlay profiles (64 error/timeout cases per modified profile). | Same lift and same W05 fixture/oracle ancestry; four profiles are not four independent engines; no physical causation. |
+| P4 | W08.30 demonstrates sufficient local error-state intervention to change staged outcome in 192 cases across three profiles, preserving tested prior code. | Host-side intervention, not target code; wrong-owner case not corrected by intervention; no proof of placement or delivery. |
+| P5 | Classic v1 and v2 are detached guard experiments; v2 rejects changed selector in tested scoped success and improves local error-flag handling. | Neither is packed; v2 assumes stable command identity, not generation proof. Invalid logical owner still bypasses, previous error ownership unresolved. |
+| P6 | W08.31 rebuilds exact historical registered profiles according to author report. | Packaging identity is not F05 repair or full qualifier. Fresh SDCC/uCsim/full qualification/Windows NOT RUN per report. |
+
+## Dependency and duplicate accounting
+W04 bounded fragment probe is earlier evidence with different scope; do not infer independence from different author/tool. Phase16 lift hash in W05 and W08 reports identical. W08.29 source adapts the pinned W05 fixture; W08.30 imports W08.29 and adapts that fixture. Classic v2 imports v1 and adapts the earlier lifecycle and scope harnesses with checked source pins. v1/v2 local scope report includes a separate opcode VM, but shares inputs/expected assertions; independence of engine vs oracle requires AUDIT inspection. Repeated deterministic outputs and distinct packed variants are reproducibility/variant evidence, not independent proof. W08.29 original overlay run matches W05 IU report counts; do not add them as unique original cases. No aggregate test-count metric used. W04 wait-gate observation and W05 failure-lifetime counterexample are compatible, not mutually exclusive.
+
+## Historical negatives / closure questions for AUDIT
+- W04 did not demonstrate physical FLUSH failure. Earlier negative conclusion is scope-limited, not overturned by actual hardware evidence.
+- W05 v1 selector-change bypass and inconsistent prior flag/slot retained as historical counterexamples; v2 improves named synthetic cases, not arbitrary asynchronous ownership.
+- W08.29 historical packed profiles do not close F05; W08.30 state intervention is not an implemented repair. Wrong-owner fixture remains an explicit limitation.
+- Do not infer valid prior sense ownership from numeric slot bounds, or infer stable physical owner/generation from synthetic context. Require independent evidence for immutable command identity, freshness, error lifetime through retirement, true response delivery and safe target qualification.
+- Verify common fixture/model ancestry, exact source/result blob equality, negative controls and independent engine/oracle separately. Native strict/IRQ and hardware checks not performed by INT. Formal blocker IDs and acceptance belong to AUDIT (TASK-17-002).
+
+## Review and next
+All propositions proposed only; no canonical records or shared/ changes. Send to AUDIT and LEAD for scoped review. Next bounded step: inspect historical W04 probe and W05/W08 result JSON semantics, compare negative cases and actual independent reference coverage, incorporate AUDIT findings; then propose schema knowledge records only after coordination. Private original and lift availability not verified in INT session; no CI/ATL or hardware. PR36 INT review posted separately, 8/8 dependency/detail pins matched; freshness and recovery metadata amendments requested. Broader 146-source semantic inventory remains separate unfinished work; no claim complete.

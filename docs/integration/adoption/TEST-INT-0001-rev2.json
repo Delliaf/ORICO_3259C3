@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "TEST-INT-0001",
+  "revision": 2,
+  "kind": "test",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "id": "fresh-SDCC-7-modules",
+    "source": [
+      {
+        "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+        "path": "patches/native/ci_compile.py",
+        "blob": "0e6dcc4dd6c91a81937b6187523357378cba6268"
+      }
+    ],
+    "inputs": [],
+    "command": "python3 -I -B patches/native/ci_compile.py build --package-cache /workspace/infra-task17-003/debs",
+    "tool_versions": {
+      "SDCC": "4.5.0 #15242",
+      "python": "3.13.5"
+    },
+    "outcome": "pass",
+    "exit_code": 0,
+    "expected": "7 modules twice; match expected pinned code/report digests",
+    "actual": "7/7 exact matches, 14 fresh compile/link invocations",
+    "result_sha256": "6d7fb266d69a047ebbaff3db1f86e7f48d2dc385d91921d0a2cfd184e8da4e02",
+    "limitations": [
+      "No original, packing, full target image, physical or release proof",
+      "Two package SHA256 and 13 source Git blobs verified as provenance controls; direct download failed, cache route passed. No negative mutation tests reported for this compile run. Metadata correction only; no new execution."
+    ],
+    "oracle": "Pinned expected digests and repeat equality",
+    "engine": "Actual pinned SDCC mcs51 toolchain",
+    "negative_controls": []
+  },
+  "claims": [],
+  "evidence": [
+    "EVID-INT-0011@1"
+  ],
+  "dependencies": [],
+  "supersedes": "TEST-INT-0001@1",
+  "source": [
+    {
+      "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+      "path": "docs/infra/RESULT-INFRA-TASK-17-003-002.json",
+      "blob": "aa27fc23bc346e45c4fe2297e93224f844e3ade7"
+    },
+    {
+      "commit": "642addcdf323c014aff90af040cdec148e1e8802",
+      "path": "docs/integration/staging/test/TEST-INT-0001.json",
+      "blob": "8cf928ad626bd325b0d205329c33fe4b946eebbd"
+    },
+    {
+      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+      "path": "docs/audit/reviews/AUD-TASK-17-001-01.json",
+      "blob": "423d70bdd02898d1d67632decb17fac2399812f0"
+    }
+  ],
+  "review": [
+    "AUD-TASK-17-001-01@1"
+  ]
+}

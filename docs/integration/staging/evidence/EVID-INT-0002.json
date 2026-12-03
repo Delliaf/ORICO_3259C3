@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "EVID-INT-0002",
+  "revision": 1,
+  "kind": "evidence",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [],
+  "payload": {
+    "category": "synthetic_observation",
+    "method": "INT intake of pinned author result envelopes/reports; not a new firmware execution.",
+    "scope": "F05 stock/packed staging and detached guard research; W08.30 host state intervention only.",
+    "assumptions": [],
+    "limitations": [
+      "Synthetic admission/events, no physical delivery; no approved target placement; three formal blockers open."
+    ],
+    "source": [
+      {
+        "commit": "26a00fb7e1c738403c8bc854ac674b5d18a7a23a",
+        "path": "docs/integration/RESULT-INT-TASK-17-001-01.json",
+        "blob": "87b414dc925dcc3ecab69f27a5d7f32e642529cc"
+      },
+      {
+        "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+        "path": "docs/audit/reviews/AUD-TASK-17-002-02.json",
+        "blob": "b5fd78c306c8b8fbbb53902300706fa481d9c665"
+      },
+      {
+        "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+        "path": "release/handoffs/2026-12-03-W08.29-flush-packed.md",
+        "blob": "cb08f29635807ddd96afdce18c381e9be0ef4486"
+      },
+      {
+        "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+        "path": "release/handoffs/2026-12-03-W08.30-flush-latch.md",
+        "blob": "4cf7c1b7287a1a6a2ef131cd972a53a8a77918c8"
+      }
+    ],
+    "local_inputs": [],
+    "tools": {
+      "intake": "GitHub exact file read and source metadata comparison"
+    },
+    "test_runs": [],
+    "parent_evidence": [
+      "EVID-INT-0001@1"
+    ],
+    "model_ids": [
+      "phase16-lift-sha256:449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463"
+    ],
+    "engine_ids": [
+      "GCC-host-Phase16-C"
+    ],
+    "oracle_ids": [
+      "W05-authored-IU-assertions"
+    ],
+    "fixture_ids": [
+      "W05-IU-fixture-blob:f09decf67b262da591b5a5fecbed38b6d511f831"
+    ],
+    "hardware_validation": "not_run",
+    "result_sha256": null
+  },
+  "claims": [],
+  "evidence": [
+    "EVID-INT-0001@1"
+  ],
+  "dependencies": [],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "26a00fb7e1c738403c8bc854ac674b5d18a7a23a",
+      "path": "docs/integration/RESULT-INT-TASK-17-001-01.json",
+      "blob": "87b414dc925dcc3ecab69f27a5d7f32e642529cc"
+    },
+    {
+      "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-02.json",
+      "blob": "b5fd78c306c8b8fbbb53902300706fa481d9c665"
+    },
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "release/handoffs/2026-12-03-W08.29-flush-packed.md",
+      "blob": "cb08f29635807ddd96afdce18c381e9be0ef4486"
+    },
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "release/handoffs/2026-12-03-W08.30-flush-latch.md",
+      "blob": "4cf7c1b7287a1a6a2ef131cd972a53a8a77918c8"
+    }
+  ],
+  "review": []
+}

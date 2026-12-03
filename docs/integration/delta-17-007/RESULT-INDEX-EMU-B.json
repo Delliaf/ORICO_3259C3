@@ -1,0 +1,832 @@
+{
+  "scope": "Author result metadata and exact source lineage; no independent execution or promotion",
+  "rows": [
+    {
+      "id": "RESULT-EMU-LEGACY15-BOT-REFERENCE",
+      "revision": 1,
+      "checkpoint": "643e0a125685df993d443debf83a2f2358f94af0",
+      "role": "EMU",
+      "pin": {
+        "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+        "path": "emulator/RESULT-EMU-LEGACY15-BOT-REFERENCE.json",
+        "blob": "8b464f75a1ca9ca2daf6e173d1a3a83f88959668"
+      },
+      "tests": [
+        {
+          "id": "EMU-BOT-framing-recovery",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "643e0a125685df993d443debf83a2f2358f94af0",
+              "path": "emulator/storage/bot.py",
+              "blob": "0412137f93dfa59fb93a06f97516b115b5b02532"
+            },
+            {
+              "commit": "643e0a125685df993d443debf83a2f2358f94af0",
+              "path": "emulator/storage/scsi.py",
+              "blob": "8d085477c4eb5390302df3aa86c40e92aafa78aa"
+            },
+            {
+              "commit": "643e0a125685df993d443debf83a2f2358f94af0",
+              "path": "emulator/tests/test_bot.py",
+              "blob": "b634baa7f08e54eb81868833bd89351acddf55d5"
+            },
+            {
+              "commit": "643e0a125685df993d443debf83a2f2358f94af0",
+              "path": "emulator/docs/E2_BOT_REFERENCE.md",
+              "blob": "bcd59745edcb2d19547fe673eb8efb027eb74c71"
+            }
+          ],
+          "engine": "CPython virtual BOT/SCSI/DMA/ATA/media; temporary SQLite overlays",
+          "oracle": "Exact CBW/CSW tag/status/length, chunked data, actual modeled command results, complete snapshots, independent expected durable sectors after subprocess exit"
+        }
+      ],
+      "limits": [
+        "Bounded offline BOT framing reference over synchronous SCSI, not actual USB, endpoint behavior, all thirteen cases, UAS or original dispatcher.",
+        "In-memory composite restore only. Temporary SQLite file reopening tests process exit, not hardware power failure. Unexpected backend exception may leave backend uncertain.",
+        "Native core unchanged and previous full suite not repeated. No original/private input transferred."
+      ],
+      "negatives": [
+        "Invalid CBW and phase disagreement do not write media",
+        "Incomplete/oversized OUT and timeout do not commit data",
+        "Unexpected backend exception cannot become successful CSW",
+        "18 malformed snapshots refused atomically",
+        "Unflushed and incomplete payloads not durable across actual child exit"
+      ],
+      "dependencies": [
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "AGENTS.md",
+          "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/ROLES.md",
+          "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/roles.json",
+          "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/MEMORY.md",
+          "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/PROCESS.md",
+          "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/schemas.json",
+          "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+        },
+        {
+          "commit": "d5b7f33bb1767f717a793d81c4ccc604a91e0838",
+          "path": "docs/infra/TASK-17-005-ENVIRONMENT.md",
+          "blob": "14493396b8c30dcb3e801cd13963952cfc1dd865"
+        },
+        {
+          "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+          "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+          "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+        },
+        {
+          "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+          "path": "docs/infra/TASK-17-006-PERSISTENT-ENVIRONMENT.md",
+          "blob": "72cbfb1123cac54be57bf425ed7a2df67ee044fc"
+        },
+        {
+          "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+          "path": "emulator/hardware/device_machine.py",
+          "blob": "4426b273bf909a21fd7015c8b7e8ef7aa9e37ccb"
+        },
+        {
+          "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+          "path": "emulator/tests/test_device_machine.py",
+          "blob": "a9f62fbc781550bc9c8a87368a5d0ffb78f3447a"
+        },
+        {
+          "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+          "path": "emulator/runner.py",
+          "blob": "6ce12614a48dcdd834648cd7a85fb5c94f32f377"
+        },
+        {
+          "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+          "path": "emulator/hardware/bus.py",
+          "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+        },
+        {
+          "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+          "path": "emulator/hardware/irq.py",
+          "blob": "933ee82416b677d608897f1e1a3237ce1134a3ca"
+        },
+        {
+          "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+          "path": "emulator/tests/test_irq.py",
+          "blob": "94559ae8b60e0b11a744b55bd04633f2b9184fcc"
+        },
+        {
+          "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
+          "path": "research/boot/phase22/HANDOFF.md",
+          "blob": "113c47ca737295571d25cf3f1d17b780763fb580"
+        },
+        {
+          "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
+          "path": "research/boot/diag/HANDOFF.md",
+          "blob": "d064e546e1fc05e8c808f43b8ba88466d6a5c2e6"
+        },
+        {
+          "commit": "5795c1aac0f209a727d5d8768e9000d193924f48",
+          "path": "research/recovery/classic/HANDOFF.md",
+          "blob": "62d981c8d06a2009f7b9fd427d1a2133f8111e15"
+        },
+        {
+          "commit": "6e7fb2c796eb13d427042e6a982abc4562034378",
+          "path": "tools/ghidra-jms56x/HANDOFF.md",
+          "blob": "2abf2c3470a2b1d883785f0d30eb383c2a97f6da"
+        },
+        {
+          "commit": "8efdf5feae57eec82fd4cbaedd70163259e40cd7",
+          "path": "release/handoffs/resume.json",
+          "blob": "5426853f47d1c10ab1689b5dfa69a289b4217804"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/storage/dma.py",
+          "blob": "5f203649a6f0a109e5fc1c4499da9f1572b5861b"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/storage/scheduler.py",
+          "blob": "616b2371af2a0841e94e7f2486608391b640c77c"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/storage/ata.py",
+          "blob": "b9144d26a56bd74db5fa3022201abf6aff004d75"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/storage/media.py",
+          "blob": "2a4dacd3fe082ab541ff1f0c0c5d0b8a00693687"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/storage/file_media.py",
+          "blob": "34a74e347fc4bc9fbc458e1db952978d178493aa"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/tests/test_scsi.py",
+          "blob": "babef6c2d42858eec1f4ac21556dcb7fa7e5723e"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/tests/test_dma_replay.py",
+          "blob": "06860afbc2ae36e0b55e68efe9ab0e168eb23453"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/tests/test_dma.py",
+          "blob": "17d28056146ae18cd0b968e3528701414583ff3a"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/tests/test_scheduler.py",
+          "blob": "7a9b59d5b5852ca2f585f68ac597341f6740c19f"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/tests/test_ata.py",
+          "blob": "8b0d3af71a6feac706e3bc7da39416b422e54426"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/tests/test_media.py",
+          "blob": "adc5ec218bd942cedf168514471788ccd0817abc"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/tests/test_file_media.py",
+          "blob": "c9dc434a5a36df05bb54155a561b23d965708972"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-EMU-LEGACY15-HOST-QUEUE",
+      "revision": 1,
+      "checkpoint": "3c0820bb9a7176e969154acba02923333744edcf",
+      "role": "EMU",
+      "pin": {
+        "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+        "path": "emulator/RESULT-EMU-LEGACY15-HOST-QUEUE.json",
+        "blob": "7f8b271e4c0fd6829999f6ce8159e0d40f9c4f57"
+      },
+      "tests": [
+        {
+          "id": "EMU-host-queue-fault-replay",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "3c0820bb9a7176e969154acba02923333744edcf",
+              "path": "emulator/storage/host_queue.py",
+              "blob": "adeb1c425470dd64321dd8ec5174db243ae656ba"
+            },
+            {
+              "commit": "3c0820bb9a7176e969154acba02923333744edcf",
+              "path": "emulator/tests/test_host_queue.py",
+              "blob": "990494c55b03959f6ee0e54b7773d0ed1536f341"
+            },
+            {
+              "commit": "3c0820bb9a7176e969154acba02923333744edcf",
+              "path": "emulator/docs/E2_HOST_QUEUE.md",
+              "blob": "b66b9bf60f8c75e5711849fcd0b68ee19c209577"
+            }
+          ],
+          "engine": "CPython HostQueue over existing DMA/scheduler/ATA; temporary SQLite media",
+          "oracle": "Independent expected completion order, explicit errors/residual, snapshot equality and reopened virtual sector bytes"
+        }
+      ],
+      "limits": [
+        "Semantic host tasks only; no UAS wire, original firmware, physical mapping or hardware.",
+        "Shared DMA/ATA/media engine, not independent silicon oracle. Structural in-memory snapshots only; completed FUA provenance not independently authenticated. No cross-timeline generation proof.",
+        "Actual child os._exit(0) with temporary virtual media, not physical power loss. Native core unchanged; original mode6 NOT RUN."
+      ],
+      "negatives": [
+        "Duplicate live host tags and stale tickets refused",
+        "Invalid or offline submit leaves buffer and snapshot unchanged",
+        "Aborted, reset, disconnected and timed out pending write not successful",
+        "Seven malformed snapshots rejected without mutation",
+        "Read UNC and LBA range remain CHECK",
+        "Canceled and unflushed data not durable after child exit; peer FUA/flush preserved"
+      ],
+      "dependencies": [
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "AGENTS.md",
+          "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/ROLES.md",
+          "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/roles.json",
+          "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/MEMORY.md",
+          "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/PROCESS.md",
+          "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+        },
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/schemas.json",
+          "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+        },
+        {
+          "commit": "d5b7f33bb1767f717a793d81c4ccc604a91e0838",
+          "path": "docs/infra/TASK-17-005-ENVIRONMENT.md",
+          "blob": "14493396b8c30dcb3e801cd13963952cfc1dd865"
+        },
+        {
+          "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+          "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+          "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+        },
+        {
+          "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+          "path": "docs/infra/TASK-17-006-PERSISTENT-ENVIRONMENT.md",
+          "blob": "72cbfb1123cac54be57bf425ed7a2df67ee044fc"
+        },
+        {
+          "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+          "path": "emulator/tests/test_device_machine.py",
+          "blob": "a9f62fbc781550bc9c8a87368a5d0ffb78f3447a"
+        },
+        {
+          "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+          "path": "emulator/tests/test_irq.py",
+          "blob": "94559ae8b60e0b11a744b55bd04633f2b9184fcc"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/storage/dma.py",
+          "blob": "5f203649a6f0a109e5fc1c4499da9f1572b5861b"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/storage/scheduler.py",
+          "blob": "616b2371af2a0841e94e7f2486608391b640c77c"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/storage/ata.py",
+          "blob": "b9144d26a56bd74db5fa3022201abf6aff004d75"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/storage/media.py",
+          "blob": "2a4dacd3fe082ab541ff1f0c0c5d0b8a00693687"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/storage/file_media.py",
+          "blob": "34a74e347fc4bc9fbc458e1db952978d178493aa"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/tests/test_scsi.py",
+          "blob": "babef6c2d42858eec1f4ac21556dcb7fa7e5723e"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/tests/test_dma_replay.py",
+          "blob": "06860afbc2ae36e0b55e68efe9ab0e168eb23453"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/tests/test_dma.py",
+          "blob": "17d28056146ae18cd0b968e3528701414583ff3a"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/tests/test_scheduler.py",
+          "blob": "7a9b59d5b5852ca2f585f68ac597341f6740c19f"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/tests/test_ata.py",
+          "blob": "8b0d3af71a6feac706e3bc7da39416b422e54426"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/tests/test_media.py",
+          "blob": "adc5ec218bd942cedf168514471788ccd0817abc"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/tests/test_file_media.py",
+          "blob": "c9dc434a5a36df05bb54155a561b23d965708972"
+        },
+        {
+          "commit": "ce3ca870d40da30dcbdf8ddd33fe7ecc6541a749",
+          "path": "research/boot/phase22/resume.json",
+          "blob": "16cc6319c264d9cbd37df734c8d2eb94eb460b70"
+        },
+        {
+          "commit": "82696e704926a791026ee0d45847ccfe46f94820",
+          "path": "research/boot/diag/resume.json",
+          "blob": "da55f91e71805741109ef6b0bcbeee8ed607bdb5"
+        },
+        {
+          "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+          "path": "tools/ghidra-jms56x/resume.json",
+          "blob": "65b496ce2efb058fb1200bce43e09bb6d3ad6b9e"
+        },
+        {
+          "commit": "f723c600aca91ee83bb5283803a9903a31d88922",
+          "path": "research/recovery/classic/resume.json",
+          "blob": "675c0eb162a688e5d70854b86aa3a0bad0cb4f32"
+        },
+        {
+          "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+          "path": "release/handoffs/resume.json",
+          "blob": "5426853f47d1c10ab1689b5dfa69a289b4217804"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-EMU-LEGACY15-NATIVE-CALLER-STAGED",
+      "revision": 1,
+      "checkpoint": "078b328c171d53c2499f26cc2f7fb326916b9e3d",
+      "role": "EMU",
+      "pin": {
+        "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+        "path": "emulator/RESULT-EMU-LEGACY15-NATIVE-CALLER-STAGED.json",
+        "blob": "7cf8db011d6ca1d9a2a1502936c7d54a2fc64e87"
+      },
+      "tests": [
+        {
+          "id": "EMU-native-caller-staged",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "078b328c171d53c2499f26cc2f7fb326916b9e3d",
+              "path": "emulator/tools/w2_caller_native.py",
+              "blob": "a6e62915d0334b7585e97df973c3f56840454ca8"
+            },
+            {
+              "commit": "078b328c171d53c2499f26cc2f7fb326916b9e3d",
+              "path": "emulator/tests/test_w2_caller_native.py",
+              "blob": "fcf9a41224ca6a84cc29b63e0361c55c480b767c"
+            },
+            {
+              "commit": "078b328c171d53c2499f26cc2f7fb326916b9e3d",
+              "path": "emulator/docs/E4A_W2_CALLER_NATIVE.md",
+              "blob": "2720821b5f1f41968a7d7ded007469565f3239f3"
+            }
+          ],
+          "engine": "CPython / ABI15 native library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+          "oracle": "Explicit synthetic expectations; shared original Phase16 caller contract and historical report for staged differential"
+        },
+        {
+          "id": "EMU-original-caller-pending",
+          "outcome": "not_run",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "078b328c171d53c2499f26cc2f7fb326916b9e3d",
+              "path": "emulator/tools/w2_caller_native.py",
+              "blob": "a6e62915d0334b7585e97df973c3f56840454ca8"
+            },
+            {
+              "commit": "078b328c171d53c2499f26cc2f7fb326916b9e3d",
+              "path": "emulator/tests/test_w2_caller_native.py",
+              "blob": "fcf9a41224ca6a84cc29b63e0361c55c480b767c"
+            },
+            {
+              "commit": "078b328c171d53c2499f26cc2f7fb326916b9e3d",
+              "path": "emulator/docs/E4A_W2_CALLER_NATIVE.md",
+              "blob": "2720821b5f1f41968a7d7ded007469565f3239f3"
+            }
+          ],
+          "engine": "ABI15 native CPU runner (not run on original)",
+          "oracle": "Explicit synthetic expectations; shared original Phase16 caller contract and historical report for staged differential"
+        }
+      ],
+      "limits": [
+        "Actual original native caller and mode6 reset-to-return NOT RUN; private EMU input permission/provision pending #7389851456. Library search did not surface original ZIP.",
+        "Isolated synthetic entry, not continuous reset-origin integration; shared Phase16 oracle, native engine independently executes synthetic test only.",
+        "No physical IRQ/USB/ATA/DMA, ownership, firmware qualification or formal blocker closure; no private transfer."
+      ],
+      "negatives": [
+        "Wrong PC, value or direction traps",
+        "Denied access does not retire CPU instruction",
+        "Malformed snapshots and external events rejected",
+        "Wrong historical report hash and six mismatched summary fields rejected"
+      ],
+      "dependencies": [
+        {
+          "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+          "path": "emulator/tools/w2_caller_reference.py",
+          "blob": "67e755a366447e5ccc52de11b3c14f079a0865ca"
+        },
+        {
+          "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+          "path": "emulator/tools/w2_b575_return.py",
+          "blob": "3b1cdfff2aa5801d8131b8d0a3ac04719708de03"
+        },
+        {
+          "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+          "path": "emulator/tools/w2_boot_uart.py",
+          "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+        },
+        {
+          "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+          "path": "emulator/runner.py",
+          "blob": "6ce12614a48dcdd834648cd7a85fb5c94f32f377"
+        },
+        {
+          "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+          "path": "emulator/hardware/bus.py",
+          "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+        },
+        {
+          "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+          "path": "emulator/docs/results/E4A_W2_CALLER_REFERENCE.json",
+          "blob": "d4150ec53bc2ebe8f1a6c7a61fd981961562d3e6"
+        },
+        {
+          "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+          "path": "emulator/tests/test_w2_b575_return.py",
+          "blob": "4e29c8ab520910f5794865e48016f5c2056d47b3"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-EMU-LEGACY15-NATIVE-ORIGINAL",
+      "revision": 1,
+      "checkpoint": "f1ff67b95177469848aab2f2cc683953c4cdb667",
+      "role": "EMU",
+      "pin": {
+        "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+        "path": "emulator/RESULT-EMU-LEGACY15-NATIVE-ORIGINAL.json",
+        "blob": "70f92ec07f98eb05e746c57f7e41afa7318f9df6"
+      },
+      "tests": [
+        {
+          "id": "EMU-original-B575-mode6-actual",
+          "outcome": "pass",
+          "result_sha256": "dcfcd8863d579bdad12b0c310854b0fa434f9788d1b5b4bbe856a6496be42bc4",
+          "source": [
+            {
+              "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+              "path": "emulator/tools/w2_b575_return.py",
+              "blob": "3b1cdfff2aa5801d8131b8d0a3ac04719708de03"
+            },
+            {
+              "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+              "path": "emulator/tools/w2_caller_native.py",
+              "blob": "a6e62915d0334b7585e97df973c3f56840454ca8"
+            },
+            {
+              "commit": "f1ff67b95177469848aab2f2cc683953c4cdb667",
+              "path": "emulator/docs/results/E4A_W2_NATIVE_ORIGINAL.json",
+              "blob": "8f6bba0c6264ddb606e72aa70c7ee10499aeffff"
+            },
+            {
+              "commit": "f1ff67b95177469848aab2f2cc683953c4cdb667",
+              "path": "emulator/docs/E4A_W2_NATIVE_ORIGINAL.md",
+              "blob": "df422603a85b98601bf17475c23e182eab7b80d3"
+            }
+          ],
+          "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+          "oracle": "Existing B575 exact stack/UART/status/return assertions"
+        },
+        {
+          "id": "EMU-original-native-caller-smoke",
+          "outcome": "pass",
+          "result_sha256": "ee89a4982e8e437de7fce551ca17229c39ef8ff59a2b2344f7d2d221f51f99c2",
+          "source": [
+            {
+              "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+              "path": "emulator/tools/w2_b575_return.py",
+              "blob": "3b1cdfff2aa5801d8131b8d0a3ac04719708de03"
+            },
+            {
+              "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+              "path": "emulator/tools/w2_caller_native.py",
+              "blob": "a6e62915d0334b7585e97df973c3f56840454ca8"
+            },
+            {
+              "commit": "f1ff67b95177469848aab2f2cc683953c4cdb667",
+              "path": "emulator/docs/results/E4A_W2_NATIVE_ORIGINAL.json",
+              "blob": "8f6bba0c6264ddb606e72aa70c7ee10499aeffff"
+            },
+            {
+              "commit": "f1ff67b95177469848aab2f2cc683953c4cdb667",
+              "path": "emulator/docs/E4A_W2_NATIVE_ORIGINAL.md",
+              "blob": "df422603a85b98601bf17475c23e182eab7b80d3"
+            }
+          ],
+          "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+          "oracle": "Phase16 ordered contract, native CPU and exact callback/stack assertions"
+        },
+        {
+          "id": "EMU-original-native-caller-full",
+          "outcome": "pass",
+          "result_sha256": "a698276ec3377bd5492a7889ec7e380861e8aa6fb2df65c787ce175290956f26",
+          "source": [
+            {
+              "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+              "path": "emulator/tools/w2_b575_return.py",
+              "blob": "3b1cdfff2aa5801d8131b8d0a3ac04719708de03"
+            },
+            {
+              "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+              "path": "emulator/tools/w2_caller_native.py",
+              "blob": "a6e62915d0334b7585e97df973c3f56840454ca8"
+            },
+            {
+              "commit": "f1ff67b95177469848aab2f2cc683953c4cdb667",
+              "path": "emulator/docs/results/E4A_W2_NATIVE_ORIGINAL.json",
+              "blob": "8f6bba0c6264ddb606e72aa70c7ee10499aeffff"
+            },
+            {
+              "commit": "f1ff67b95177469848aab2f2cc683953c4cdb667",
+              "path": "emulator/docs/E4A_W2_NATIVE_ORIGINAL.md",
+              "blob": "df422603a85b98601bf17475c23e182eab7b80d3"
+            }
+          ],
+          "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+          "oracle": "Shared ordered Phase16 oracle and pinned independent engine matrix summary"
+        }
+      ],
+      "limits": [
+        "Actual reset-origin B575 and isolated native caller are separate executions, not a continuous reset-to-callback. Isolated caller starts with synthetic entry and IRAM/SFR state.",
+        "Shared Phase16 ordered oracle, distinct native machine engine; explicit input observations and UART timing hypotheses, no physical evidence.",
+        "No physical IRQ/USB/ATA/DMA, immutable ownership, hardware or release qualification; formal blockers unchanged. Full caller standalone run once, per-case exact terminal replay; full unchanged CPU regression not repeated."
+      ],
+      "negatives": [
+        "Old mode rejects second UART helper",
+        "Absent status traps",
+        "Withheld TI waits",
+        "Missing reads trap",
+        "Withheld TI waits",
+        "32 expected missing-read traps",
+        "8 withheld TI waits",
+        "Both logical views identical; exact per-case terminal replay"
+      ],
+      "dependencies": [
+        {
+          "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+          "path": "emulator/tools/w2_caller_reference.py",
+          "blob": "67e755a366447e5ccc52de11b3c14f079a0865ca"
+        },
+        {
+          "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+          "path": "emulator/tools/w2_b575_return.py",
+          "blob": "3b1cdfff2aa5801d8131b8d0a3ac04719708de03"
+        },
+        {
+          "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+          "path": "emulator/tools/w2_boot_uart.py",
+          "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+        },
+        {
+          "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+          "path": "emulator/runner.py",
+          "blob": "6ce12614a48dcdd834648cd7a85fb5c94f32f377"
+        },
+        {
+          "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+          "path": "emulator/hardware/bus.py",
+          "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+        },
+        {
+          "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+          "path": "emulator/docs/results/E4A_W2_CALLER_REFERENCE.json",
+          "blob": "d4150ec53bc2ebe8f1a6c7a61fd981961562d3e6"
+        },
+        {
+          "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+          "path": "emulator/tests/test_w2_b575_return.py",
+          "blob": "4e29c8ab520910f5794865e48016f5c2056d47b3"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-EMU-LEGACY15-CONTINUOUS-W2",
+      "revision": 1,
+      "checkpoint": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+      "role": "EMU",
+      "pin": {
+        "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+        "path": "emulator/RESULT-EMU-LEGACY15-CONTINUOUS-W2.json",
+        "blob": "3da0b915375cf3afde1229ad9daa438cc1faef80"
+      },
+      "tests": [
+        {
+          "id": "EMU-original-continuous-first-callback",
+          "outcome": "pass",
+          "result_sha256": "dca94634b164c98f003807a154050bee24861c252d097b8b44744e88fd4a4ccc",
+          "source": [
+            {
+              "commit": "3a21a26d00c5898c92f766d046b96aff72c28f19",
+              "path": "emulator/tools/w2_continuous.py",
+              "blob": "7d0f0ede2a27749c35acc951fe549431e7db8e07"
+            },
+            {
+              "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+              "path": "emulator/tools/w2_continuous_loop.py",
+              "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+            },
+            {
+              "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+              "path": "emulator/docs/results/E4A_W2_CONTINUOUS.json",
+              "blob": "4759c4183740388c0e8f033818642d02a7c357ae"
+            },
+            {
+              "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+              "path": "emulator/docs/E4A_W2_CONTINUOUS.md",
+              "blob": "92e0503ccf05822dcd5baeb716940450fedf97ca"
+            }
+          ],
+          "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+          "oracle": "Prior qualified startup and caller contracts; exact native callback frame and modeled observation assertions"
+        },
+        {
+          "id": "EMU-original-continuous-foreground-64",
+          "outcome": "pass",
+          "result_sha256": "049bec7523d8658f211b06d68974cb4642590d7248c7035939053c7b6aca673f",
+          "source": [
+            {
+              "commit": "3a21a26d00c5898c92f766d046b96aff72c28f19",
+              "path": "emulator/tools/w2_continuous.py",
+              "blob": "7d0f0ede2a27749c35acc951fe549431e7db8e07"
+            },
+            {
+              "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+              "path": "emulator/tools/w2_continuous_loop.py",
+              "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+            },
+            {
+              "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+              "path": "emulator/docs/results/E4A_W2_CONTINUOUS.json",
+              "blob": "4759c4183740388c0e8f033818642d02a7c357ae"
+            },
+            {
+              "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+              "path": "emulator/docs/E4A_W2_CONTINUOUS.md",
+              "blob": "92e0503ccf05822dcd5baeb716940450fedf97ca"
+            }
+          ],
+          "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+          "oracle": "Bounded historical Phase16 site set, inherited original startup modeled values and actual callback stack/return assertions"
+        },
+        {
+          "id": "EMU-continuous-targeted-source-regression",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "3a21a26d00c5898c92f766d046b96aff72c28f19",
+              "path": "emulator/tools/w2_continuous.py",
+              "blob": "7d0f0ede2a27749c35acc951fe549431e7db8e07"
+            },
+            {
+              "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+              "path": "emulator/tools/w2_continuous_loop.py",
+              "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+            },
+            {
+              "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+              "path": "emulator/docs/results/E4A_W2_CONTINUOUS.json",
+              "blob": "4759c4183740388c0e8f033818642d02a7c357ae"
+            },
+            {
+              "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+              "path": "emulator/docs/E4A_W2_CONTINUOUS.md",
+              "blob": "92e0503ccf05822dcd5baeb716940450fedf97ca"
+            }
+          ],
+          "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+          "oracle": "Existing source-only native and contract assertions"
+        }
+      ],
+      "limits": [
+        "Continuous original execution under explicit modeled startup observations and instruction-tick UART delivery; no physical timer/IRQ/USB/ATA/DMA, physical ownership or hardware qualification.",
+        "No additional read observations after first callback, bounded historical site set and modeled readback of actual prior writes. No universal register semantics or independent oracle; structural snapshot replay, not authentication.",
+        "Retained actual startup reaches C6AC/7F5D repeated foreground waiting, unlike historical synthetic-entry BECE/CDD5 path. Causal difference unresolved. No operational transport or release qualification; four formal blockers unchanged.",
+        "Full unchanged CPU regression and W01 Phase24B/C cross-engine comparison not repeated/run in this session."
+      ],
+      "negatives": [
+        "Exploratory first foreground run trapped at 863B/4FF8 due to earlier profile read-only selector; corrected only two documented foreground producer sites after transition. 64-turn zero-input exploration verified no supplemental zero seeds needed; removed them from final adapter.",
+        "Missing same-byte readback",
+        "Missing explicit 0002 observation",
+        "Selected omitted read traps after one callback returns",
+        "Malformed loop site count, inactive loop marker, altered 0002 byte rejected atomically",
+        "No assumed automatic readiness",
+        "Scope and profile-identity checks",
+        "Wrong site/value/direction and snapshot/differential rejection"
+      ],
+      "dependencies": [
+        {
+          "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+          "path": "emulator/tools/w2_caller_reference.py",
+          "blob": "67e755a366447e5ccc52de11b3c14f079a0865ca"
+        },
+        {
+          "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+          "path": "emulator/tools/w2_b575_return.py",
+          "blob": "3b1cdfff2aa5801d8131b8d0a3ac04719708de03"
+        },
+        {
+          "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+          "path": "emulator/tools/w2_boot_uart.py",
+          "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+        },
+        {
+          "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+          "path": "emulator/runner.py",
+          "blob": "6ce12614a48dcdd834648cd7a85fb5c94f32f377"
+        },
+        {
+          "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+          "path": "emulator/hardware/bus.py",
+          "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+        },
+        {
+          "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+          "path": "emulator/docs/results/E4A_W2_CALLER_REFERENCE.json",
+          "blob": "d4150ec53bc2ebe8f1a6c7a61fd981961562d3e6"
+        },
+        {
+          "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+          "path": "emulator/tests/test_w2_b575_return.py",
+          "blob": "4e29c8ab520910f5794865e48016f5c2056d47b3"
+        },
+        {
+          "commit": "0a47f898e03498d7b9441f8b1624534893aa1191",
+          "path": "emulator/tools/w2_loop_reference.py",
+          "blob": "c5104a319402e0f587f5091c281e55e424a85348"
+        }
+      ]
+    }
+  ]
+}

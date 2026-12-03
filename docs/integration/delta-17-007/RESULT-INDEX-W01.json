@@ -1,0 +1,984 @@
+{
+  "scope": "Author result metadata and exact source lineage; no independent execution or promotion",
+  "rows": [
+    {
+      "id": "RESULT-W01-LEGACY1-23J3X-TARGET",
+      "revision": 1,
+      "checkpoint": "f784d700d81d87c28939d70efd03a8b1ba287245",
+      "role": "W01",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/phase22/RESULT-W01-LEGACY1-23J3X-TARGET.json",
+        "blob": "ccd804ec919e33f04a7ef365dbb37b6e4658588e"
+      },
+      "tests": [
+        {
+          "id": "W01-23J3X-compile",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_complete23.c",
+              "blob": "52ad6561f6c71c0453b9b1ca4dc4e558cc66e65c"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_dispatch23.c",
+              "blob": "804d754ee00e61af3c506387c6b189b329a52524"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_extended23.c",
+              "blob": "1e9f33344d980b1ec1ce9c032ba02fe27b7679a4"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_pipeline23.c",
+              "blob": "8fe192af74c481a8e5af99267beb307d09d4e022"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_poll23.c",
+              "blob": "fd54e10c32ab69ed35961690ee1bc6f5ec1a8783"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_route23.c",
+              "blob": "22aa7504a1e5cf70365a85e1c53af722c56ff369"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_context_publish23.c",
+              "blob": "cd7d8c89c058d45290e9c7a9df620de00165d6f3"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_discovery_query23.c",
+              "blob": "d572d67230d969ca123658c1749c674a87ac64b2"
+            }
+          ],
+          "engine": "SDCC mcs51",
+          "oracle": "Compiler diagnostics and object existence"
+        },
+        {
+          "id": "W01-23J3X-small-link",
+          "outcome": "fail",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "f784d700d81d87c28939d70efd03a8b1ba287245",
+              "path": "research/boot/phase22/target_smoke23.c",
+              "blob": "0609ec7eed6623308999f22e6dfdca439554b8ba"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_complete23.c",
+              "blob": "52ad6561f6c71c0453b9b1ca4dc4e558cc66e65c"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_dispatch23.c",
+              "blob": "804d754ee00e61af3c506387c6b189b329a52524"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_extended23.c",
+              "blob": "1e9f33344d980b1ec1ce9c032ba02fe27b7679a4"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_pipeline23.c",
+              "blob": "8fe192af74c481a8e5af99267beb307d09d4e022"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_poll23.c",
+              "blob": "fd54e10c32ab69ed35961690ee1bc6f5ec1a8783"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_route23.c",
+              "blob": "22aa7504a1e5cf70365a85e1c53af722c56ff369"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_context_publish23.c",
+              "blob": "cd7d8c89c058d45290e9c7a9df620de00165d6f3"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_discovery_query23.c",
+              "blob": "d572d67230d969ca123658c1749c674a87ac64b2"
+            }
+          ],
+          "engine": "ASlink pinned SDCC libraries",
+          "oracle": "Linker allocation error"
+        },
+        {
+          "id": "W01-23J3X-host-target",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "f784d700d81d87c28939d70efd03a8b1ba287245",
+              "path": "research/boot/phase22/target_smoke23.c",
+              "blob": "0609ec7eed6623308999f22e6dfdca439554b8ba"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_complete23.c",
+              "blob": "52ad6561f6c71c0453b9b1ca4dc4e558cc66e65c"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_dispatch23.c",
+              "blob": "804d754ee00e61af3c506387c6b189b329a52524"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_extended23.c",
+              "blob": "1e9f33344d980b1ec1ce9c032ba02fe27b7679a4"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_pipeline23.c",
+              "blob": "8fe192af74c481a8e5af99267beb307d09d4e022"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_poll23.c",
+              "blob": "fd54e10c32ab69ed35961690ee1bc6f5ec1a8783"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_route23.c",
+              "blob": "22aa7504a1e5cf70365a85e1c53af722c56ff369"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_context_publish23.c",
+              "blob": "cd7d8c89c058d45290e9c7a9df620de00165d6f3"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_discovery_query23.c",
+              "blob": "d572d67230d969ca123658c1749c674a87ac64b2"
+            }
+          ],
+          "engine": "GCC native x86_64 vs SDCC machine code in independent s51 C52 simulator",
+          "oracle": "Harness expected-value assertions plus cross-build FNV32 ordered logical trace digest"
+        }
+      ],
+      "limits": [
+        "Source-only; synthetic flat XDATA and shadow state; no original code/image or device input transferred.",
+        "32-bit ordered trace digest comparison, not byte-by-byte trace proof or independent original oracle.",
+        "No original placement, stack peak, asynchronous IRQ, timing, real MMIO/DMA, masked ROM, actual ABI or deployable image qualification.",
+        "Initial harness lexical mistake fixed; initial compiler link used both system and pinned libs; final link uses nostdlib and explicit pinned libraries. Old s51 is not modern uCsim 0.8.15."
+      ],
+      "negatives": [
+        "Small-model joint link fails DSEG/OSEG even with exact pinned runtime libraries.",
+        "Wrong query selector target mutant detected with failure ID3."
+      ],
+      "dependencies": [
+        {
+          "commit": "69f2069dbd7d23d3b673ace086001abdfc42fdd6",
+          "path": "research/boot/diag/HANDOFF.md",
+          "blob": "ac1586dc880390de505fe8a849d0460a83e121db"
+        },
+        {
+          "commit": "fa91e34c11c5736a92b69d5e088dd8032ccd0ac3",
+          "path": "emulator/HANDOFF.md",
+          "blob": "25448e6a2aef904638a7d7e8700b49b214a2a111"
+        },
+        {
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/HANDOFF.md",
+          "blob": "452462b1cf5d45f9a6b193a10948fd9049ec1b56"
+        },
+        {
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "release/handoffs/resume.json",
+          "blob": "a919162d88993168a51d8f4d55f361cd12aaeae3"
+        },
+        {
+          "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+          "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+          "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+        },
+        {
+          "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+          "path": "docs/integration/adoption/CARRY-CONTRACT.md",
+          "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-W01-LEGACY1-23J3Y-TARGET",
+      "revision": 1,
+      "checkpoint": "4e4b402b4a75345e91041c54a4833a519086caab",
+      "role": "W01",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/phase22/RESULT-W01-LEGACY1-23J3Y-TARGET.json",
+        "blob": "d47c6847c12a50a78cc3b5680abe6a1439933983"
+      },
+      "tests": [
+        {
+          "id": "W01-23J3Y-stack",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "f784d700d81d87c28939d70efd03a8b1ba287245",
+              "path": "research/boot/phase22/target_smoke23.c",
+              "blob": "0609ec7eed6623308999f22e6dfdca439554b8ba"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_complete23.c",
+              "blob": "52ad6561f6c71c0453b9b1ca4dc4e558cc66e65c"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_dispatch23.c",
+              "blob": "804d754ee00e61af3c506387c6b189b329a52524"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_extended23.c",
+              "blob": "1e9f33344d980b1ec1ce9c032ba02fe27b7679a4"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_pipeline23.c",
+              "blob": "8fe192af74c481a8e5af99267beb307d09d4e022"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_poll23.c",
+              "blob": "fd54e10c32ab69ed35961690ee1bc6f5ec1a8783"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_route23.c",
+              "blob": "22aa7504a1e5cf70365a85e1c53af722c56ff369"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_context_publish23.c",
+              "blob": "cd7d8c89c058d45290e9c7a9df620de00165d6f3"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_discovery_query23.c",
+              "blob": "d572d67230d969ca123658c1749c674a87ac64b2"
+            }
+          ],
+          "engine": "SDCC machine code / s51 C52",
+          "oracle": "Existing synthetic expected-value harness and s51 measured stack statistics"
+        },
+        {
+          "id": "W01-23J3Y-exact-trace",
+          "outcome": "pass",
+          "result_sha256": "c6310194fa418e1fe4509eb2a88d0b0053727d318e40030911134045678b7982",
+          "source": [
+            {
+              "commit": "4e4b402b4a75345e91041c54a4833a519086caab",
+              "path": "research/boot/phase22/target_trace23.c",
+              "blob": "ab13a434e247b4e8d84b517311169431464ed5b3"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_complete23.c",
+              "blob": "52ad6561f6c71c0453b9b1ca4dc4e558cc66e65c"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_dispatch23.c",
+              "blob": "804d754ee00e61af3c506387c6b189b329a52524"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_extended23.c",
+              "blob": "1e9f33344d980b1ec1ce9c032ba02fe27b7679a4"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_pipeline23.c",
+              "blob": "8fe192af74c481a8e5af99267beb307d09d4e022"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_poll23.c",
+              "blob": "fd54e10c32ab69ed35961690ee1bc6f5ec1a8783"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_response_route23.c",
+              "blob": "22aa7504a1e5cf70365a85e1c53af722c56ff369"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_context_publish23.c",
+              "blob": "cd7d8c89c058d45290e9c7a9df620de00165d6f3"
+            },
+            {
+              "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+              "path": "research/boot/phase22/jm_w2_discovery_query23.c",
+              "blob": "d572d67230d969ca123658c1749c674a87ac64b2"
+            }
+          ],
+          "engine": "GCC native x86_64 vs SDCC code in independent s51 C52",
+          "oracle": "Full byte equality against host C trace and explicit harness assertions"
+        }
+      ],
+      "limits": [
+        "Same eight semantic C modules, synthetic C52 flat XDATA only; no independent original oracle.",
+        "Observed stack peak for bounded fixture only; not worst-case stack or actual IRQ/ROM/physical layout proof.",
+        "Instrumented trace buffer 20480 bytes at9000..DFFF not included in linker-reported 40 bytes. No new firmware image for deployment, original not transferred.",
+        "Previous target mutant evidence retained, not repeated; standalone extracted trace parser not independently run."
+      ],
+      "negatives": [
+        "Prior static-small link allocation failure retained; no new mutant rerun.",
+        "Stack-auto reduces static XRAM at cost of higher observed stack peak. No original IRAM fit proven."
+      ],
+      "dependencies": [
+        {
+          "commit": "fa0886d3f9f54d0a33294cf87d87fcde1de50f79",
+          "path": "research/boot/diag/HANDOFF.md",
+          "blob": "b5d15c13bffb3d759e4e85e9182bdd5f5827b121"
+        },
+        {
+          "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+          "path": "emulator/HANDOFF.md",
+          "blob": "299ee5e92cd3dba2b9e74a6ec93bfcd887fe18d2"
+        },
+        {
+          "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+          "path": "tools/ghidra-jms56x/HANDOFF.md",
+          "blob": "2a073fbf560d2e17405ae29858155feb45ce1238"
+        },
+        {
+          "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+          "path": "research/recovery/classic/HANDOFF.md",
+          "blob": "1059c230006414c7474ebbe61f06cff31eaedbc5"
+        },
+        {
+          "commit": "d01be9ed6f5ff4f6476921590b94a3bf2aff068c",
+          "path": "release/handoffs/resume.json",
+          "blob": "f8e39cdaa7061c826ecb57452f06d258430ae1d4"
+        },
+        {
+          "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+          "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+          "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+        },
+        {
+          "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+          "path": "docs/integration/adoption/CARRY-CONTRACT.md",
+          "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-W01-LEGACY1-23J3Z",
+      "revision": 1,
+      "checkpoint": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+      "role": "W01",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/phase22/RESULT-W01-LEGACY1-23J3Z.json",
+        "blob": "7ead35fecc86236b0aea4484f80863f2395b6b7f"
+      },
+      "tests": [
+        {
+          "id": "W01-23J3Z-mode",
+          "outcome": "pass",
+          "result_sha256": "770721ef0484b88cb28942869eb682becc4bcac3a52dbce200e82a6e8c308e03",
+          "source": [
+            {
+              "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+              "path": "research/boot/phase22/w2_discovery_mode23.py",
+              "blob": "d7a53744b3fe45ab322e5a7d79075545bdc24b57"
+            },
+            {
+              "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+              "path": "research/boot/phase22/w2_discovery_mode23.json",
+              "blob": "67ae4d2a773d5a540eace4b0753d310b05064fcb"
+            }
+          ],
+          "engine": "Owner-local Phase16 W2 generated C lift with locally generated AEA8 overlay",
+          "oracle": "Independent expected mode mapping and selected descriptor/stack/state assertions"
+        },
+        {
+          "id": "W01-23J3Z-admit",
+          "outcome": "pass",
+          "result_sha256": "9cca5ab7e4e2562e8b91d567cfe059070cbf248f8b434ab5a6be03c9f0d8852a",
+          "source": [
+            {
+              "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+              "path": "research/boot/phase22/w2_startup_admit23.py",
+              "blob": "92e1f2853d56aca0b5fce9d884dd19080d035971"
+            },
+            {
+              "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+              "path": "research/boot/phase22/w2_startup_admit23.json",
+              "blob": "b2b98b88988699badbd1f19286158120eea2917c"
+            }
+          ],
+          "engine": "Owner-local Phase16 W2 generated C lift",
+          "oracle": "Separately written expected bus trace and state assertions"
+        }
+      ],
+      "limits": [
+        "Owner-local generated reference and explicit synthetic status/timer/TI observations; not independent native execution or real peripheral delivery.",
+        "AEA8 literal-rooted local decode/reencode and actual stack continuation, not global reachability or exclusion of interior entries.",
+        "7F5D seeded event and counter; stops before C177/D883; no physical port mapping, IRQ/DMA/freshness, target layout, firmware or hardware proof.",
+        "No target stack optimization or compilation this phase; J3y evidence retained unchanged."
+      ],
+      "negatives": [
+        "252 unrecognized returned byte values preserve previous mode, not physical reachability evidence.",
+        "Counter3 special branch is not proven terminal retry limit.",
+        "Both deliberately incorrect expected oracles rejected."
+      ],
+      "dependencies": [
+        {
+          "commit": "fa24901d780eb66b23b65b3dc784c7716335c995",
+          "path": "research/boot/diag/HANDOFF.md",
+          "blob": "b5d15c13bffb3d759e4e85e9182bdd5f5827b121"
+        },
+        {
+          "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+          "path": "emulator/HANDOFF.md",
+          "blob": "7b6e93d1d17fe38dcd601cc1ee4fdc40da8d67f8"
+        },
+        {
+          "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+          "path": "tools/ghidra-jms56x/HANDOFF.md",
+          "blob": "2a073fbf560d2e17405ae29858155feb45ce1238"
+        },
+        {
+          "commit": "75f7fdf67dba93ba1392ba2196b0bf4fed2e1e90",
+          "path": "research/recovery/classic/HANDOFF.md",
+          "blob": "d1a34af94a254c460a64afb8ae27b3d47492a827"
+        },
+        {
+          "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
+          "path": "release/handoffs/resume.json",
+          "blob": "895cca4aadd944dfd1c4c1ba39b57bac2d24bc43"
+        },
+        {
+          "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+          "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+          "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+        },
+        {
+          "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+          "path": "docs/integration/adoption/CARRY-CONTRACT.md",
+          "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-W01-LEGACY1-24A",
+      "revision": 1,
+      "checkpoint": "6d592eafe388f3672087ea07ebfb51b9a8cbfade",
+      "role": "W01",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/phase22/RESULT-W01-LEGACY1-24A.json",
+        "blob": "38d1d6db927901e3ed8b0087f0af5bbba53a4e38"
+      },
+      "tests": [
+        {
+          "id": "W01-24A-discovery",
+          "outcome": "pass",
+          "result_sha256": "245819b41bf7c0047275d03c2ac5db65f017ffec8ffe301a72720b63f01c831f",
+          "source": [
+            {
+              "commit": "6d592eafe388f3672087ea07ebfb51b9a8cbfade",
+              "path": "research/boot/phase22/w2_discovery_connected24.py",
+              "blob": "d476c03ebb3b617dba22d91aacb8647d633bce5c"
+            },
+            {
+              "commit": "6d592eafe388f3672087ea07ebfb51b9a8cbfade",
+              "path": "research/boot/phase22/w2_discovery_connected24.json",
+              "blob": "a7dc1cf49ae3e5d05c7cc6a18a47d0e78cf9c67b"
+            }
+          ],
+          "engine": "Owner-local Phase16 W2 generated C lift with AEA8 locally redecoded/reencoded",
+          "oracle": "Separate expected context list from synthetic presence mask; descriptor and continuation assertions"
+        }
+      ],
+      "limits": [
+        "Same original-reference CPU/XDATA from seeded query1, explicit synthetic status/signature/timer/TI observations, not independent engine or actual scheduler/IRQ delivery.",
+        "880 nonempty paths stop before first B70E completion; 240 empty paths stop before 4B5D body. No double IDENTIFY or B1 in this suite.",
+        "No physical mapping, DMA/freshness or actual media acceptance proof. No target build, hardware or firmware change. Prior stack and formal audit gates retained."
+      ],
+      "negatives": [
+        "Wrong expected first context rejected.",
+        "Logical context selection established; physical port identity and data ownership unproven."
+      ],
+      "dependencies": [
+        {
+          "commit": "66c257e483afc7cf9022546efb241bc02b43134d",
+          "path": "research/boot/diag/HANDOFF.md",
+          "blob": "d064e546e1fc05e8c808f43b8ba88466d6a5c2e6"
+        },
+        {
+          "commit": "0d7f48801a328f9d41feb6833afd74c9a0440925",
+          "path": "emulator/HANDOFF.md",
+          "blob": "012de4696bbf5c715783edab777f0e8abedba6d6"
+        },
+        {
+          "commit": "c35c32d6d0b66fdddce3b3ef501e059d85afa6b1",
+          "path": "tools/ghidra-jms56x/HANDOFF.md",
+          "blob": "cd5f5161754e96a29aaeb9950f9a815604efacdf"
+        },
+        {
+          "commit": "241d7a72edce66323466e526e4e5782616f52701",
+          "path": "research/recovery/classic/HANDOFF.md",
+          "blob": "7d2a06c3396919cc0f664e776a3230ab19536043"
+        },
+        {
+          "commit": "8efdf5feae57eec82fd4cbaedd70163259e40cd7",
+          "path": "release/handoffs/resume.json",
+          "blob": "5426853f47d1c10ab1689b5dfa69a289b4217804"
+        },
+        {
+          "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+          "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+          "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+        },
+        {
+          "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+          "path": "docs/integration/adoption/CARRY-CONTRACT.md",
+          "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-W01-LEGACY1-24BC",
+      "revision": 1,
+      "checkpoint": "ce3ca870d40da30dcbdf8ddd33fe7ecc6541a749",
+      "role": "W01",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/phase22/RESULT-W01-LEGACY1-24BC.json",
+        "blob": "9f25efb593d786b48103f91dbb34b5cdb40cc1cc"
+      },
+      "tests": [
+        {
+          "id": "W01-24B-discovery-publication",
+          "outcome": "pass",
+          "result_sha256": "995b3bcb66c767f96eaae45af82a4ffa6543579b08d8959d850c9e94ed811c9b",
+          "source": [
+            {
+              "commit": "90b1c3d850dc68801bb622766a6993f5ca13823e",
+              "path": "research/boot/phase22/w2_discovery_b124.py",
+              "blob": "6e7ba0020eb783df8609d1bb43cd2b8f727adfa2"
+            },
+            {
+              "commit": "90b1c3d850dc68801bb622766a6993f5ca13823e",
+              "path": "research/boot/phase22/w2_discovery_b124.json",
+              "blob": "9b7d5dd289e799fb4e2c5f53d4c9925dca4efd39"
+            }
+          ],
+          "engine": "Owner-local Phase16 W2 generated C lift with AEA8 locally redecoded/reencoded",
+          "oracle": "Separate expected synthetic context list, capacity/flag fixtures and exact callback assertions"
+        },
+        {
+          "id": "W01-24C-startup-b1-rc16",
+          "outcome": "pass",
+          "result_sha256": "c2de65be9cf83c3403b13c29075fdbf88db20420425467ba182b1090e64b88ce",
+          "source": [
+            {
+              "commit": "ce3ca870d40da30dcbdf8ddd33fe7ecc6541a749",
+              "path": "research/boot/phase22/w2_start_to_b124.py",
+              "blob": "8b7157d69ae76c48d4af65047e7dc543125ad198"
+            },
+            {
+              "commit": "ce3ca870d40da30dcbdf8ddd33fe7ecc6541a749",
+              "path": "research/boot/phase22/w2_start_to_b124.json",
+              "blob": "3ae943e43c6ec33173ac67bdbcec235068b5c724"
+            }
+          ],
+          "engine": "Owner-local Phase16 W2 generated C lift with AEA8 locally redecoded/reencoded",
+          "oracle": "Separate expected per-context capacities and flag fixtures; exact staged operand assertions and supplied arithmetic readback"
+        }
+      ],
+      "limits": [
+        "Same original-reference CPU/XDATA from reset-clear plus seeded startup callback, not full reset; explicit synthetic status/signature/timer/TI and IDENTIFY data observations.",
+        "Original command ingress index extraction and post-admission B1/RC16 bodies explicitly invoked; not continuous real USB dispatch, hardware arithmetic or actual IRQ/DMA/freshness.",
+        "Sparse registration fixtures are not physical reachability evidence. RC16 mapped staging correct in tested scope; compact publication and B1 flag discrepancy do not by themselves prove wrong actual RC16.",
+        "No independent native/original engine, target compiler/stack update, hardware, private transfer or firmware change. Formal F03/F05 and release gates unchanged."
+      ],
+      "negatives": [
+        "Sparse fixtures reveal compact publication and B1 flag disagreement relative to mapped context, not physical reachability proof.",
+        "RC16 mapped staging correct in tested slice; do not infer RC16 failure from compact discrepancy; supplied arithmetic result.",
+        "Both targeted wrong-oracle controls rejected."
+      ],
+      "dependencies": [
+        {
+          "commit": "ce3ca870d40da30dcbdf8ddd33fe7ecc6541a749",
+          "path": "research/boot/diag/HANDOFF.md",
+          "blob": "153c7310acc5fdfac242165a26f56e8b108deb33"
+        },
+        {
+          "commit": "2cb917f3e5ebf025c4381315d995679f06cac422",
+          "path": "emulator/HANDOFF.md",
+          "blob": "c93d2bba8694fc9026ca8ddaab679b4a31ac77d5"
+        },
+        {
+          "commit": "6e7fb2c796eb13d427042e6a982abc4562034378",
+          "path": "tools/ghidra-jms56x/HANDOFF.md",
+          "blob": "2abf2c3470a2b1d883785f0d30eb383c2a97f6da"
+        },
+        {
+          "commit": "5795c1aac0f209a727d5d8768e9000d193924f48",
+          "path": "research/recovery/classic/HANDOFF.md",
+          "blob": "62d981c8d06a2009f7b9fd427d1a2133f8111e15"
+        },
+        {
+          "commit": "8efdf5feae57eec82fd4cbaedd70163259e40cd7",
+          "path": "release/handoffs/resume.json",
+          "blob": "5426853f47d1c10ab1689b5dfa69a289b4217804"
+        },
+        {
+          "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+          "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+          "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+        },
+        {
+          "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+          "path": "docs/integration/adoption/CARRY-CONTRACT.md",
+          "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-W01-LEGACY1-24DE",
+      "revision": 1,
+      "checkpoint": "496e63d7213d733f1b3821f4950a9e00576879f2",
+      "role": "W01",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/phase22/RESULT-W01-LEGACY1-24DE.json",
+        "blob": "d5f27656d4c97c643cb4a4246abeaa1b1a35a969"
+      },
+      "tests": [
+        {
+          "id": "W01-24D-inquiry",
+          "outcome": "pass",
+          "result_sha256": "8e7a972aa6fd3463642756caf810dfbc1427381502e77ed255630dfee661a977",
+          "source": [
+            {
+              "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+              "path": "research/boot/phase22/jm_w2_inquiry24.c",
+              "blob": "d2a41800e9f2d35205c09471d22f3f1dbbf9fb6b"
+            },
+            {
+              "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+              "path": "research/boot/phase22/w2_inquiry24_test.py",
+              "blob": "1d717a6c1cdf4ddbe95c1e9a20024dcf2e71c14d"
+            },
+            {
+              "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+              "path": "research/boot/phase22/w2_inquiry24.json",
+              "blob": "68654c69e8cd0eecc427779929cd981d36c5518b"
+            }
+          ],
+          "engine": "Owner-local Phase16 W2 generated C lift",
+          "oracle": "Semantic C differential or separate expected continuation/state assertions"
+        },
+        {
+          "id": "W01-24D-ingress",
+          "outcome": "pass",
+          "result_sha256": "d6bd30c657e027a552e86a257d2df761321225015a8b0550a0efa0ac5f2d6720",
+          "source": [
+            {
+              "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+              "path": "research/boot/phase22/jm_w2_ingress24.c",
+              "blob": "5cfa839835f9964ab95861321794587c60e2a96a"
+            },
+            {
+              "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+              "path": "research/boot/phase22/w2_ingress24_test.py",
+              "blob": "80dd6c3efa95a343d3af7db52da00af84db3cbb2"
+            },
+            {
+              "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+              "path": "research/boot/phase22/w2_ingress24.json",
+              "blob": "b35e429d6127935d8089ea2ea599d314dad71200"
+            }
+          ],
+          "engine": "Owner-local Phase16 W2 generated C lift",
+          "oracle": "Semantic C differential or separate expected continuation/state assertions"
+        },
+        {
+          "id": "W01-24E-route",
+          "outcome": "pass",
+          "result_sha256": "c68a47b2401abcd600948039da956ce6d8d2aff6554ba300223ebf11617759e1",
+          "source": [
+            {
+              "commit": "496e63d7213d733f1b3821f4950a9e00576879f2",
+              "path": "research/boot/phase22/w2_inquiry_route24.py",
+              "blob": "6c5ae7ac6c935521ab04709af2fcb6aecdaa3499"
+            },
+            {
+              "commit": "496e63d7213d733f1b3821f4950a9e00576879f2",
+              "path": "research/boot/phase22/w2_inquiry_route24.json",
+              "blob": "2e6ff0c36e89618b7093a4c074dfc37d9260a6e9"
+            }
+          ],
+          "engine": "Owner-local Phase16 W2 generated C lift",
+          "oracle": "Semantic C differential or separate expected continuation/state assertions"
+        },
+        {
+          "id": "W01-24E-SDCC",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+              "path": "research/boot/phase22/jm_w2_inquiry24.c",
+              "blob": "d2a41800e9f2d35205c09471d22f3f1dbbf9fb6b"
+            },
+            {
+              "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+              "path": "research/boot/phase22/jm_w2_ingress24.c",
+              "blob": "5cfa839835f9964ab95861321794587c60e2a96a"
+            },
+            {
+              "commit": "496e63d7213d733f1b3821f4950a9e00576879f2",
+              "path": "research/boot/phase22/target_compile24d.json",
+              "blob": "e08dbe41bddcf504bab1f074892f6c6f69912583"
+            }
+          ],
+          "engine": "SDCC mcs51",
+          "oracle": "Compiler diagnostics and exact source blob checks"
+        }
+      ],
+      "limits": [
+        "Stable selected CDB/flags and synthetic flat memory, no actual USB delivery, IRQ/DMA/freshness or physical mapping.",
+        "B1 only, no general inquiry page qualification; same-CPU route ends at data/status selection before endpoint transfer.",
+        "SDCC individual object compile, no target link/native execution or placement. Original-reference generated lift is not independent native oracle.",
+        "Original unmodified, no hardware or release. Formal F03/F05 gates unchanged."
+      ],
+      "negatives": [
+        "Isolated invalid B1 can set internal status4 with error; connected normal ingress clears length and selects status route, no transport completion proven.",
+        "Three wrong model/oracle controls rejected. Initial extra foreground turn expectation corrected.",
+        "GitHub API errors during publication; verified nonoverlap and retried with exact tree, preserved DIAG8a/b."
+      ],
+      "dependencies": [
+        {
+          "commit": "496e63d7213d733f1b3821f4950a9e00576879f2",
+          "path": "research/boot/diag/HANDOFF.md",
+          "blob": "e00c949c5a30cd44fd925da9805eb6c9347c65ac"
+        },
+        {
+          "commit": "ba01f9b61600d0cea0a5a3139abcbb214f375a4d",
+          "path": "emulator/HANDOFF.md",
+          "blob": "6fc40ff194df411818058f560f8a35baeb07dff7"
+        },
+        {
+          "commit": "84d5c0d0c979eda5b180cf8f3262b3acaad2a9ff",
+          "path": "tools/ghidra-jms56x/HANDOFF.md",
+          "blob": "e38885d61551209931b81945b5d9f79cf2e74c0c"
+        },
+        {
+          "commit": "7a01ed1e5776fd7ef8d0fce6436997e28eb0b615",
+          "path": "research/recovery/classic/HANDOFF.md",
+          "blob": "6f5348c1fe97af46ee39b2aa07e4ee557ca6cc97"
+        },
+        {
+          "commit": "f6c50ad11434aaed4d3c19aa07167854bd828e05",
+          "path": "release/handoffs/resume.json",
+          "blob": "e9c95870680e55a188c2942757d50b526984dbc8"
+        },
+        {
+          "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+          "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+          "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+        },
+        {
+          "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+          "path": "docs/integration/adoption/CARRY-CONTRACT.md",
+          "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-W01-LEGACY1-24FGH",
+      "revision": 1,
+      "checkpoint": "fdf238fb9dfb157f03be32967618db1969298927",
+      "role": "W01",
+      "pin": {
+        "commit": "6e20e2016c17ead1d07b3efc24f773429bc22bf1",
+        "path": "research/boot/phase22/RESULT-W01-LEGACY1-24FGH.json",
+        "blob": "ae97d3b549069b9981b13892f11e80b5c2530d95"
+      },
+      "tests": [
+        {
+          "id": "W01-24F-foreground",
+          "outcome": "pass",
+          "result_sha256": "ec73ea688a57d8dfa68a9f75e01aea1752b7b8a79be81676c042f3d0f9fb0fd9",
+          "source": [
+            {
+              "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+              "path": "research/boot/phase22/jm_w2_foreground24.c",
+              "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
+            },
+            {
+              "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+              "path": "research/boot/phase22/w2_foreground24_test.py",
+              "blob": "2ed65b7bceac46c79133aae988d48f124e714062"
+            },
+            {
+              "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+              "path": "research/boot/phase22/w2_foreground24.json",
+              "blob": "e0e15e9e619951f6b4fb55dc74fb0796f251f4d7"
+            }
+          ],
+          "engine": "Owner-local Phase16 W2 generated C reference",
+          "oracle": "Semantic C vs original ordered address/value traces and selected logical state"
+        },
+        {
+          "id": "W01-24G-status",
+          "outcome": "pass",
+          "result_sha256": "7b947c8034e4caaea5cdab1b63e5a7ee467da5fcf2c8a8284b53411142dea7fd",
+          "source": [
+            {
+              "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+              "path": "research/boot/phase22/jm_w2_foreground24.c",
+              "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
+            },
+            {
+              "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+              "path": "research/boot/phase22/jm_w2_status24.c",
+              "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
+            },
+            {
+              "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+              "path": "research/boot/phase22/w2_status24_test.py",
+              "blob": "94b0bee0a16ac6ace02b8b1bd3f5af3c2154e84d"
+            },
+            {
+              "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+              "path": "research/boot/phase22/w2_status24.json",
+              "blob": "d571a07aec4a55db865852cfe2af0ec607b4cbdb"
+            }
+          ],
+          "engine": "Owner-local Phase16 W2 generated C reference",
+          "oracle": "Semantic C vs original ordered address/value traces and selected logical state"
+        },
+        {
+          "id": "W01-24H-followup",
+          "outcome": "pass",
+          "result_sha256": "41714e6ee400df639005677b30c9e74935966a60c2cef5b25158fb7f23543114",
+          "source": [
+            {
+              "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+              "path": "research/boot/phase22/jm_w2_foreground24.c",
+              "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
+            },
+            {
+              "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+              "path": "research/boot/phase22/jm_w2_status24.c",
+              "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
+            },
+            {
+              "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+              "path": "research/boot/phase22/jm_w2_status_wait24.c",
+              "blob": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
+            },
+            {
+              "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+              "path": "research/boot/phase22/w2_status_wait24_test.py",
+              "blob": "d23756f773721ec250bfeb987a3c80ea7f74e678"
+            },
+            {
+              "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+              "path": "research/boot/phase22/w2_status_wait24.json",
+              "blob": "8070c6134e2394f2bdae864b292b02e22fade469"
+            }
+          ],
+          "engine": "Owner-local Phase16 W2 generated C reference",
+          "oracle": "Semantic C vs original ordered address/value traces and selected logical state"
+        },
+        {
+          "id": "W01-24FGH-compile",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+              "path": "research/boot/phase22/jm_w2_foreground24.c",
+              "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
+            },
+            {
+              "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+              "path": "research/boot/phase22/jm_w2_status24.c",
+              "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
+            },
+            {
+              "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+              "path": "research/boot/phase22/jm_w2_status_wait24.c",
+              "blob": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
+            }
+          ],
+          "engine": "SDCC mcs51",
+          "oracle": "Compiler diagnostics and generated object existence"
+        }
+      ],
+      "limits": [
+        "Logical original-equivalence reference comparisons, explicit synthetic stable memory, finite supplied readiness and poll observations; not independent original native engine or actual physical transport.",
+        "A58D sense/error fields independent; B974 samples pending state, not actual external acknowledgement. Stop before 551C; no final settlement or delivery proof.",
+        "No target joint link or execution, actual placement/ABI/IRQ/DMA proof, hardware, private transfer or firmware changes. Existing formal audit and release holds unchanged."
+      ],
+      "negatives": [
+        "Sense slot and error flag independently controlled; no claim pending register equals delivery.",
+        "Inverted status mapping and inverted followup state rejected.",
+        "No joint target link or actual delivery proof."
+      ],
+      "dependencies": [
+        {
+          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+          "path": "research/boot/diag/HANDOFF.md",
+          "blob": "4cadd90865195021633b2195e7258b38ac467faf"
+        },
+        {
+          "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+          "path": "emulator/HANDOFF.md",
+          "blob": "3d7b12f654a15f9b13d0a244976344d829becd3b"
+        },
+        {
+          "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+          "path": "tools/ghidra-jms56x/HANDOFF.md",
+          "blob": "45c020c49f83b00e4189ded1e4d54311058ef397"
+        },
+        {
+          "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+          "path": "research/recovery/classic/HANDOFF.md",
+          "blob": "8f1e9a695901fa1209d34d083aadf608eab7b30c"
+        },
+        {
+          "commit": "c6cf39af97c58457f6154df8fcb5028df4ee8229",
+          "path": "release/handoffs/resume.json",
+          "blob": "7f1ee4584f9acea44e867dd0ab2e031dc5538339"
+        },
+        {
+          "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+          "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+          "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+        },
+        {
+          "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+          "path": "docs/integration/adoption/CARRY-CONTRACT.md",
+          "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
+        }
+      ]
+    }
+  ]
+}

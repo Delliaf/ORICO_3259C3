@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "record_type": "knowledge",
+  "id": "MOD-INT-0009",
+  "revision": 1,
+  "kind": "module",
+  "status": "proposed",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "loci": [
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0x8E9B",
+      "end": "0x8F16",
+      "context": "author-reported bounded original query dispatcher; target not linked"
+    }
+  ],
+  "payload": {
+    "variant": "original",
+    "source": [
+      {
+        "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+        "path": "research/boot/phase22/jm_w2_discovery_query23.c",
+        "blob": "d572d67230d969ca123658c1749c674a87ac64b2"
+      }
+    ],
+    "original_ranges": [
+      {
+        "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+        "window": "W2",
+        "bank": "both",
+        "address_space": "CODE",
+        "start": "0x8E9B",
+        "end": "0x8F16",
+        "context": "author-reported bounded original query dispatcher; target not linked"
+      }
+    ],
+    "contracts": [],
+    "dependencies": [
+      "CLAIM-INT-0003@1"
+    ],
+    "stage": "host_only",
+    "tests": [
+      "TEST-INT-0003@1"
+    ],
+    "review": [],
+    "rollback": "Leave research source in place; no module migration until independent review and exact ABI/target constraints."
+  },
+  "claims": [],
+  "evidence": [
+    "EVID-INT-0005@1"
+  ],
+  "dependencies": [
+    "CLAIM-INT-0003@1"
+  ],
+  "supersedes": null,
+  "source": [
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/phase22/jm_w2_discovery_query23.c",
+      "blob": "d572d67230d969ca123658c1749c674a87ac64b2"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/phase22/RESULT-W01-LEGACY1-23J3W.json",
+      "blob": "2255141758fd5c315f89fa8f32a55dabf8f0ee65"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/phase22/REPORT_23J3W.md",
+      "blob": "10cee7bcda1304efe0b120669040430610e81919"
+    }
+  ],
+  "review": []
+}
