@@ -69,3 +69,7 @@ REPORT_23J3H.md, w2_rpm_index23.py/.json, reconstruction_registry23j3h.json. 433
 ## Phase23J.3i
 
 REPORT_23J3I.md, w2_context_finalize23.py/.json, reconstruction_registry23j3i.json. 2864 local original assertions,178072 reads/128088 writes/3171848 steps,15536 synthetic TI, two identical results and index-mask mutant rejected. 858E separate7CFC bit4/5/6 readback and UART transition flags;4BB2..4C3F publication loops;8DA3 state projection/status strings. CPU4C1A writes4B50+i, aliases XDATA4C00..03 at synthetic i176..179, source3FA6+context NOT ATA word217. No evidence actual valid count reaches alias. No ATL/CI changes/private upload, SDCC/native not run. Next4C42..4C8F,3450/3487 provenance,5DB6/DF45 and other RPM writers. No hardware/patch/merge/release.
+
+## Phase23J.3j
+
+REPORT_23J3J.md, jm_w2_response_dispatch23.c, w2_response_dispatch23_test.py/.json, reconstruction_registry23j3j.json. 19304 host logical C comparisons (17392 full dispatch/1552 delegated8E1F entry/360 finalize),16240 reads/20504 writes/510224 steps, two identical results, owner-offset mutant rejected. Response continuation54/55 distinct from SATA6C/6D; 5DB6 state/guard paths and99F9 staging; DF45/D16B clears owner slot only mode0/owner<15, clears state/flags thenDF5E. IRQ/SFR guard and8E1F body excluded, no physical USB completion. Local only, no ATL or new CI, SDCC/native not run. Next8E1F/A0C2 and response callbacks,4C42..4C8F and actual RPM bounds/provenance. No hardware/patch/merge/release.
