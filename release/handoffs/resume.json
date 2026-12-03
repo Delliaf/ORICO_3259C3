@@ -9,52 +9,47 @@
     8,
     17
   ],
-  "verified_checkpoint": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
-  "observed_head": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
+  "verified_checkpoint": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
+  "observed_head": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
   "owned_paths": [
     "patches/",
     "release/"
   ],
   "dependencies": [
     {
-      "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
-      "path": "patches/experiments/dependency-lock.json",
-      "blob": "a1d34ecbe61f25ecf9b398ad45ab9145906281d3"
-    },
-    {
-      "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
-      "path": "patches/experiments/restore_env.py",
-      "blob": "af43611ddfb94d0e8535de94993e0c2db729f8de"
-    },
-    {
-      "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
-      "path": "patches/qualification_guard.py",
-      "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
-    },
-    {
-      "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
+      "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
       "path": "patches/native/owner_pack.py",
       "blob": "027528719dc8731ec72596a10ad380c326548c21"
     },
     {
-      "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
-      "path": "patches/native/w1_init.c",
-      "blob": "8594f6280e09bb22994bef306efa99afc5ebe4f5"
-    },
-    {
-      "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
-      "path": "docs/infra/TASK-17-003-EXECUTION.md",
-      "blob": "bf4451846dddafdc0f99408e1e1831e03b4497b3"
-    },
-    {
-      "commit": "f784d700d81d87c28939d70efd03a8b1ba287245",
-      "path": "research/boot/phase22/REPORT_23J3X_TARGET.md",
-      "blob": "e80dc7b4f5e31f89822cd2bf17c56cfdadb5ec6d"
+      "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
+      "path": "patches/experiments/exp05_diag_recovery.py",
+      "blob": "401bfb7eb6d1caa1ff10e05000780c47ad06cfe5"
     },
     {
       "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
-      "path": "tools/ghidra-jms56x/W1_NESTED_CODE_READS.md",
-      "blob": "fb0e6195dcd3a85165e63ee3509213f7fd2b49a0"
+      "path": "tools/ghidra-jms56x/code_data_audit.py",
+      "blob": "c41c1d4342e5fafadf3b654d4e269aedc53a8977"
+    },
+    {
+      "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+      "path": "tools/ghidra-jms56x/code_data_crossview.py",
+      "blob": "e92e348d9060291965d74cecb6f276ae196999e5"
+    },
+    {
+      "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+      "path": "tools/ghidra-jms56x/pointer-witness-audit-results.json",
+      "blob": "feb8daadc98ca997fb351910bb2a53d8cd1c0c1c"
+    },
+    {
+      "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+      "path": "tools/ghidra-jms56x/w1-nested-code-reads-results.json",
+      "blob": "4bd093b68d8ab2464ed9db06c5bd37f9e67bbc5a"
+    },
+    {
+      "commit": "4e4b402b4a75345e91041c54a4833a519086caab",
+      "path": "research/boot/phase22/REPORT_23J3Y_TARGET.md",
+      "blob": "af5c76914566179526adb841d13d47f1e1b42292"
     },
     {
       "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
@@ -71,51 +66,42 @@
     {
       "label": "binaries_only.zip",
       "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
-      "availability": "unavailable",
-      "scope": "Owner-local; two original SPI images and header, verified reference test, raw SHA256 6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f. Never upload. Previously verified owner-local; NOT accessed or transferred to persistent source-only VM in W08.33."
+      "availability": "verified_local",
+      "scope": "Owner-local only, two matching raw copies/header verified."
     },
     {
       "label": "ORICO_W01_Complete_Research_Phase16_UNIFIED.zip",
       "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
-      "availability": "unavailable",
-      "scope": "Rehashed W08.32, no new replay; owner-local only. Previously verified owner-local; NOT accessed or transferred to persistent source-only VM in W08.33."
+      "availability": "verified_local",
+      "scope": "Owner-local only, exact archived W1 codec/decoder/listings."
     }
   ],
   "goal": "Deterministic owner-local Original, guarded Classic, incremental Hybrid, eventual independent Native; source-only target compile separated from original packing. Data integrity first.",
   "understanding": "Original 105.1.0.7 project0565, physical JMS561U owner-reported; exact 524288-byte SPI, both banks/windows, 10 outer and 2 inner checksums, config preserved. A verified packed hash is not hardware qualification. No speculative CODE padding, physical mapping, or ownership semantics.",
-  "current_state": "W08.34. Added real portable pinned dependency ZIP export/verify/import and same-host reproducible restoration; all253 dependencies and actual compiler/simulator recovered,10 negative controls rejected. W1 three candidate bodies combined in six orders across four register banks, 36864 calls per run, two matching runs;3 mutants rejected. No original-dependent full qualification; local transfer blocked by DNS. Formal audit/export holds unchanged.",
+  "current_state": "W08.35 actual owner-local independent report-only packed comparison: all ten exact registered identities, both windows/banks (40 comparisons), two identical runs. W1 conditional finite 2231/1358; W2 combined2455; zero finite intersections, E1/E2 separate synthetic witness intersection both banks. W1 latest nested observed four target addresses not included; all-path unknown. W01 J3y small stack-auto link now succeeds under changed flags; synthetic stack demand remains placement constraint. No actual full original-dependent qualification or modified export.",
   "active_tasks": [
     "Legacy issue #8 / PR10 W08 builder and image qualification; current lease continues, no formal TASK ID supplied."
   ],
   "completed": [
-    "W08.24 source-only compiler bundle interface and hash checks; W08.25/26 exact owner-local recovery and five profile packer; W08.27 bounded CODE data screen (756 finite addresses only).",
-    "W08.28 synthetic capacity/descriptor coherence counterexamples; W08.29 exact packed FLUSH regression (same fixture/lift); W08.30 conditional host-state error latch experiment, not target patch.",
-    "W08.31 unified ten-profile CLI, 12 test groups and original export/readback; W08.32 11 source-only groups and actual original verification, no modified image output.",
-    "W08.33 actual persistent lab and complete real dependency cache; new offline cache preparation and three negative controls.",
-    "W08.33 Carry candidate-only C52 all-bank normal-return probe; exact unpadded31 and padded34 digest; acknowledged INT bounded contract without denied-read/placement claims.",
-    "W08.33 exact formal audit hold enforced in registered and legacy unified CLI; 13 PASS/5 SKIP.",
-    "W08.34 portable source-only cache transport, actual clean imported-cache restoration and target smoke,10 negatives.",
-    "W08.34 W1 three-initializer standard-C52 composition, 36864 calls per run, six orders/all four banks, two matching summaries,3 mutations rejected."
+    "W08.31/32 ten registered offline profiles and hardened dependency/owner-local CLI; W08.33 exact source-only toolchain restore, Carry C52 probe, audit hold; W08.34 portable source-only cache verified and W1 synthetic all-order probe.",
+    "W08.35 exact packed finite CODE screen, 10 profiles and 40 bank views per run, 2 byte-identical reports; six positive/refusal controls."
   ],
   "unfinished": [
-    "Transfer verified source-only dependency ZIP to authorized owner-local Linux/WSL where original is available; local current DNS blocks Termalin link. Full original-dependent suite and Windows NOT RUN.",
-    "F05 owner/generation/truthful completion and independent engine/oracle, F03 current capacity/descriptor lifetime. All four formal audit blockers open.",
-    "Global CODE-as-data and actual target ABI/IRQ/stack/placement; Native incomplete. W01 different eight-module small joint linker allocation failure must inform future placement."
+    "Full original-dependent qualification owner-local; portable dependency archive remains on persistent server; prior local DNS prevented transfer.",
+    "W1 latest nested CODE observer four exact addresses unavailable in aggregate, all-path CODE/IRQ/actual placement unresolved.",
+    "F05 owner/generation/truthful completion and F03 capacity/descriptor lifetime. All four formal audit blockers open. Native target complete code/ROM/ABI still missing; W01 J3y stack-auto synthetic link result not physical free-space proof."
   ],
   "discarded_hypotheses": [
-    "Green generic CI is not full W08 qualification; digest recovery is not fresh compiler or attestation.",
-    "No assumption E2 fixes FLUSH, stale table is coherent, virtual E000 is free CODE, or finite MOVC screen proves global safety.",
-    "Historical full-suite PASS cannot lift formal audit blockers or authorize modified export; source-only C52 normal return is not global JMicron ABI.",
-    "A source-only standard C52 composition in six synthetic orders is not proof actual caller ordering or original-equivalence. Same-host ZIP digest not a guarantee of byte-identical compression across versions."
+    "Zero finite intersection is not a global CODE-as-data exclusion; E1/E2 synthetic witness not actual host reachability.",
+    "Historic full-suite PASS cannot lift audit/export hold; separate source-only successful compilation is not full target placement."
   ],
   "limitations": [
-    "No hardware, merge, release approval, modified image export, CI dispatch, ATL or private transfer. Full original-dependent suite NOT RUN.",
-    "Persistent VM is source-only; actual dependency ZIP is retained there, transfer into local container not completed; cross-host and Windows/WSL NOT RUN.",
-    "W1 candidate-only standard C52, IRQ off, single DPTR, re-seeded registers each call; no original/actual caller/ordered bus proof."
+    "No hardware, merge, release approval, modified image export, full qualifier, CI dispatch, ATL, private archive transfer. G3–G6 open.",
+    "Owner-local Python comparison; archived codec, prior CRC algebra and projected W2 static range metadata; not independent original CPU execution."
   ],
   "open_questions": [
-    "Authorized owner-local Linux/WSL tool transfer route; original-dependent qualifier with exact baseline/inputs.",
-    "W01/W05/INT/AUDIT verified current capacity/owner generation, actual error delivery, placement, CODE/IRQ and native dependencies."
+    "W1 nested exact targets owner-local reconciliation; new actual ownership/producer/IRQ evidence.",
+    "Authorized owner-local full-suite tool availability; no weakening of audit/export holds."
   ],
   "consumed_results": [
     "TASK-17-003@2",
@@ -124,97 +110,71 @@
   ],
   "tests": [
     {
-      "id": "W08.34-w1-c52-composition",
+      "id": "W08.35-packed-code-union",
       "source": [
         {
-          "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
-          "path": "patches/native/ucsim_w1_composition.py",
-          "blob": "7ec9c86795b40980d00027c52294613baa6c8d2e"
+          "commit": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
+          "path": "patches/native/packed_code_union.py",
+          "blob": "eb8dccdfdba09c6516dbe648a590a991cbaf2882"
         },
         {
-          "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
+          "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
           "path": "patches/native/owner_pack.py",
           "blob": "027528719dc8731ec72596a10ad380c326548c21"
         },
         {
-          "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
-          "path": "patches/native/w1_init.c",
-          "blob": "8594f6280e09bb22994bef306efa99afc5ebe4f5"
+          "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
+          "path": "patches/experiments/exp05_diag_recovery.py",
+          "blob": "401bfb7eb6d1caa1ff10e05000780c47ad06cfe5"
+        },
+        {
+          "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+          "path": "tools/ghidra-jms56x/code_data_audit.py",
+          "blob": "c41c1d4342e5fafadf3b654d4e269aedc53a8977"
+        },
+        {
+          "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+          "path": "tools/ghidra-jms56x/code_data_crossview.py",
+          "blob": "e92e348d9060291965d74cecb6f276ae196999e5"
+        },
+        {
+          "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+          "path": "tools/ghidra-jms56x/pointer-witness-audit-results.json",
+          "blob": "feb8daadc98ca997fb351910bb2a53d8cd1c0c1c"
         }
       ],
-      "inputs": [],
-      "command": "orico-run --heavy w08 python3 -B patches/native/ucsim_w1_composition.py ENV/toolchain/root/usr",
+      "inputs": [
+        {
+          "label": "binaries_only.zip",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner-local only, two matching raw copies/header verified."
+        },
+        {
+          "label": "ORICO_W01_Complete_Research_Phase16_UNIFIED.zip",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Owner-local only, exact archived W1 codec/decoder/listings."
+        }
+      ],
+      "command": "python3 -B patches/native/packed_code_union.py PRIVATE_BACKUP.zip PRIVATE_PHASE16.zip",
       "tool_versions": {
-        "python": "3.12.3",
-        "sdcc": "4.5.0 #15242",
-        "ucsim": "0.8.15"
+        "python": "3.13.5"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "36864 calls (6 orders,4 register banks,2 flag seeds,256 byte seeds,3 calls), 3 mutants rejected",
-      "actual": "Two complete runs with same summary, including from imported-cache clean restore; 36864 calls per run; E4/E4/E1 at 0/1/2 for three mutations",
-      "result_sha256": "af7364f3d4be8b09deff1c424dba2ec57c72c2dc50b4e72f553144e510950e18",
+      "expected": "All ten registered exact image hashes, 40 bank/window screens, exact finite unions 2231/1358/2455; detect synthetic E1/E2 intersections and positive-hit controls",
+      "actual": "Two full final owner-local runs byte-identical. All ten SHA/diff identities matched, all finite overlap counts zero. E1/E2 separate synthetic one-byte intersection in each W2 bank. W1 41 payload +4 checksum changes for W1-only/Joint; four actual-view finite positive-hit controls, synthetic payload/checksum control and unregistered diff rejection pass.",
+      "result_sha256": "19c0c8ec924a0c7ff2006be17322c8ec5b9e3fea3e69380afa7bccc1f5d874d3",
       "limitations": [
-        "Candidate-only synthetic C52, IRQ off, single DPTR, re-seeded caller registers each call; XRAM/cursor state persists in each sequence",
-        "No original differential, actual caller/order, ordered bus, physical or placement proof",
-        "No repeat compilation of seven unchanged registered modules"
+        "Uses exact archived decoder/codec and prior CRC algebra, no independent ISA or original execution proof",
+        "Uses pinned projected W2 static ranges; W1 latest nested four observed target addresses not included",
+        "All-path unknown, no target/physical placement or release; no binary exported"
       ],
-      "oracle": "Separate expected register/flag/value/stack and shared/neighbor data assertions",
-      "engine": "SDCC-compiled synthetic C52 harness executed on actual uCsim0.8.15",
+      "oracle": "Exact registered packed SHA/diff and checksums, finite set intersection and explicit changed/reserved accounting",
+      "engine": "Local Python independent report-only packing/checker on owner archives",
       "negative_controls": [
-        "One altered byte in each of three candidate views independently"
-      ]
-    },
-    {
-      "id": "W08.34-cache-transport",
-      "source": [
-        {
-          "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
-          "path": "patches/nas_build.py",
-          "blob": "26f3611051b4212a174e09953d55db88d5e3282a"
-        },
-        {
-          "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
-          "path": "patches/cache_transport.py",
-          "blob": "6e507ae825e1d3d00b9f6f8732d3ba1a4e1e85d8"
-        },
-        {
-          "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
-          "path": "patches/test_cache_transport_actual.py",
-          "blob": "30f991823b0a6d8ce837ad8ac3ac0d36e812e575"
-        },
-        {
-          "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
-          "path": "patches/experiments/dependency-lock.json",
-          "blob": "a1d34ecbe61f25ecf9b398ad45ab9145906281d3"
-        },
-        {
-          "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
-          "path": "patches/qualification_guard.py",
-          "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
-        }
-      ],
-      "inputs": [],
-      "command": "orico-run --heavy w08 python3 -B patches/test_cache_transport_actual.py VERIFIED_CACHE SCRATCH; actual nas_build.py cache-transport export/verify/import, restore-environment --cache, verify-environment",
-      "tool_versions": {
-        "python": "3.12.3",
-        "sdcc": "4.5.0 #15242",
-        "ucsim": "0.8.15"
-      },
-      "outcome": "pass",
-      "exit_code": 0,
-      "expected": "Two deterministic exports, 250 source paths/3 packages exact import, 10 negatives rejected, fresh environment restore and actual simulator smoke",
-      "actual": "Two identical ZIPs, 7549051 bytes SHA256 cb34a6ed2e4ef83e0029d54de596339207b4170a23059ff1d53339eaa03d376f; all ten controls rejected; fresh restored toolroot executed 36864-call W1 test successfully",
-      "result_sha256": "08fabdd948586db8f7d486584d02bc8ac7bd34d27b8e12756d2e5a3fae021aa7",
-      "limitations": [
-        "Same-host deterministic ZIP; content pins authoritative across versions",
-        "Actual transfer to current owner-local container failed DNS; cross-host and Windows NOT RUN",
-        "No private input, actual full original-dependent qualifier or release"
-      ],
-      "oracle": "Exact pinned member set, Git/SHA256 identity, archive readback and restored tool version/actual harness",
-      "engine": "Python stdlib ZIP and actual persistent Linux role runner",
-      "negative_controls": [
-        "Altered source/package, missing/extra/duplicate member, manifest tamper, symlink, traversal, existing export and import destinations"
+        "Four altered actual extracted views inside finite domains, synthetic payload/checksum hit, unregistered changed-byte rejection"
       ]
     }
   ],
@@ -223,29 +183,24 @@
     "BLK-AUD-TASK-17-002-02-01",
     "BLK-AUD-TASK-17-002-02-02",
     "BLK-AUD-TASK-17-002-02-03",
-    "Full original-dependent qualification owner-local only; current local DNS prevents source-only kit transfer; Native complete code/ROM/ABI missing; G3-G6 open."
+    "Full original-dependent qualification not run; current local transfer route previously unavailable; Native missing code/ROM/ABI."
   ],
-  "next_action": "Use persistent source-only lab via orico-run --heavy w08 for new source-only work; portable verified cache w08-34-dependency-cache.zip retained in assigned scratch. Owner-local route: copy only dependency ZIP; verify/import and restore exact W08 branch, keep private original local. Reconcile assigned detached worktree (tested deltas published, no reset). Consume genuine new source/owner/CODE/IRQ evidence; no unchanged compilation repeats. No modified export/hardware/private transfer.",
+  "next_action": "Consume genuinely new producer/owner and CODE/IRQ evidence; reconcile nested W1 observed target set owner-locally when reproducible. Source-only persistent toolchain/cache available; keep private originals local unless specific authorized route. No unchanged compilation repeats. Continue packed report-only qualification and source-only work, no modified export.",
   "details": [
     {
-      "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
-      "path": "release/handoffs/2026-12-03-W08.34-w1-and-portable-cache.md",
-      "blob": "561bd14db86484cdd29e39a7e98aabc6367a6d94"
+      "commit": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
+      "path": "release/handoffs/2026-12-03-W08.35-packed-code-union.md",
+      "blob": "420e6ce7168ea2bae99a32c62d4cc3ef5184af25"
     },
     {
-      "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
-      "path": "release/handoffs/2026-12-03-W08.34-cache-transport.json",
-      "blob": "4a70c1bcc70ec4472b59837bdcdea1bb6cdac6b2"
+      "commit": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
+      "path": "release/handoffs/2026-12-03-W08.35-packed-code-union.json",
+      "blob": "43d8e5d31195fc802a147aacf8811b1d04571c7a"
     },
     {
-      "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
-      "path": "release/handoffs/2026-12-03-W08.34-w1-composition.json",
-      "blob": "5951e639d3cf304c391bb9980531b378d5442e36"
-    },
-    {
-      "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
+      "commit": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
       "path": "patches/REGISTERED_BUILDER.md",
-      "blob": "86fb98080c07f3ff4c19fcb33bb7ec8c57a08ca1"
+      "blob": "9d76b1fa237b774145cc47c6e24cdb169e7b4b94"
     }
   ]
 }

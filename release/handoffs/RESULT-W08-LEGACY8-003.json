@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-W08-LEGACY8-003",
+  "revision": 1,
+  "task_id": "LEGACY-8",
+  "role": "W08",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W08-offline-builder",
+  "checkpoint": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
+  "source": [
+    {
+      "commit": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
+      "path": "patches/native/packed_code_union.py",
+      "blob": "eb8dccdfdba09c6516dbe648a590a991cbaf2882"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
+      "path": "patches/native/owner_pack.py",
+      "blob": "027528719dc8731ec72596a10ad380c326548c21"
+    },
+    {
+      "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
+      "path": "patches/experiments/exp05_diag_recovery.py",
+      "blob": "401bfb7eb6d1caa1ff10e05000780c47ad06cfe5"
+    },
+    {
+      "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+      "path": "tools/ghidra-jms56x/code_data_audit.py",
+      "blob": "c41c1d4342e5fafadf3b654d4e269aedc53a8977"
+    },
+    {
+      "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+      "path": "tools/ghidra-jms56x/code_data_crossview.py",
+      "blob": "e92e348d9060291965d74cecb6f276ae196999e5"
+    },
+    {
+      "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+      "path": "tools/ghidra-jms56x/pointer-witness-audit-results.json",
+      "blob": "feb8daadc98ca997fb351910bb2a53d8cd1c0c1c"
+    },
+    {
+      "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+      "path": "tools/ghidra-jms56x/w1-nested-code-reads-results.json",
+      "blob": "4bd093b68d8ab2464ed9db06c5bd37f9e67bbc5a"
+    },
+    {
+      "commit": "4e4b402b4a75345e91041c54a4833a519086caab",
+      "path": "research/boot/phase22/REPORT_23J3Y_TARGET.md",
+      "blob": "af5c76914566179526adb841d13d47f1e1b42292"
+    },
+    {
+      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+      "path": "docs/audit/reviews/AUD-TASK-17-001-03.json",
+      "blob": "386597a71f3e66b7d45fc45d8312b480b6e31ea1"
+    },
+    {
+      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-02-rev2.json",
+      "blob": "6a9f991e3357cc4c8e136b946d06357e2ed9a4da"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "binaries_only.zip",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Owner-local only, two matching raw copies/header verified."
+    },
+    {
+      "label": "ORICO_W01_Complete_Research_Phase16_UNIFIED.zip",
+      "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+      "availability": "verified_local",
+      "scope": "Owner-local only, exact archived W1 codec/decoder/listings."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W1",
+      "bank": "b0",
+      "address_space": "CODE",
+      "start": "0x0000",
+      "end": "0xADFF",
+      "context": "Decoded logical W1 finite comparison, inner checksum separately; not physical mapping"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W1",
+      "bank": "b1",
+      "address_space": "CODE",
+      "start": "0x0000",
+      "end": "0x27FF",
+      "context": "Decoded logical W1 finite comparison"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0x0000",
+      "end": "0xDF64",
+      "context": "Both logical W2 views, exact packed profile diffs vs bounded finite sets"
+    }
+  ],
+  "tests": [
+    {
+      "id": "W08.35-packed-code-union",
+      "source": [
+        {
+          "commit": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
+          "path": "patches/native/packed_code_union.py",
+          "blob": "eb8dccdfdba09c6516dbe648a590a991cbaf2882"
+        },
+        {
+          "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
+          "path": "patches/native/owner_pack.py",
+          "blob": "027528719dc8731ec72596a10ad380c326548c21"
+        },
+        {
+          "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
+          "path": "patches/experiments/exp05_diag_recovery.py",
+          "blob": "401bfb7eb6d1caa1ff10e05000780c47ad06cfe5"
+        },
+        {
+          "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+          "path": "tools/ghidra-jms56x/code_data_audit.py",
+          "blob": "c41c1d4342e5fafadf3b654d4e269aedc53a8977"
+        },
+        {
+          "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+          "path": "tools/ghidra-jms56x/code_data_crossview.py",
+          "blob": "e92e348d9060291965d74cecb6f276ae196999e5"
+        },
+        {
+          "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+          "path": "tools/ghidra-jms56x/pointer-witness-audit-results.json",
+          "blob": "feb8daadc98ca997fb351910bb2a53d8cd1c0c1c"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "binaries_only.zip",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner-local only, two matching raw copies/header verified."
+        },
+        {
+          "label": "ORICO_W01_Complete_Research_Phase16_UNIFIED.zip",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Owner-local only, exact archived W1 codec/decoder/listings."
+        }
+      ],
+      "command": "python3 -B patches/native/packed_code_union.py PRIVATE_BACKUP.zip PRIVATE_PHASE16.zip",
+      "tool_versions": {
+        "python": "3.13.5"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "All ten registered exact image hashes, 40 bank/window screens, exact finite unions 2231/1358/2455; detect synthetic E1/E2 intersections and positive-hit controls",
+      "actual": "Two full final owner-local runs byte-identical. All ten SHA/diff identities matched, all finite overlap counts zero. E1/E2 separate synthetic one-byte intersection in each W2 bank. W1 41 payload +4 checksum changes for W1-only/Joint; four actual-view finite positive-hit controls, synthetic payload/checksum control and unregistered diff rejection pass.",
+      "result_sha256": "19c0c8ec924a0c7ff2006be17322c8ec5b9e3fea3e69380afa7bccc1f5d874d3",
+      "limitations": [
+        "Uses exact archived decoder/codec and prior CRC algebra, no independent ISA or original execution proof",
+        "Uses pinned projected W2 static ranges; W1 latest nested four observed target addresses not included",
+        "All-path unknown, no target/physical placement or release; no binary exported"
+      ],
+      "oracle": "Exact registered packed SHA/diff and checksums, finite set intersection and explicit changed/reserved accounting",
+      "engine": "Local Python independent report-only packing/checker on owner archives",
+      "negative_controls": [
+        "Four altered actual extracted views inside finite domains, synthetic payload/checksum hit, unregistered changed-byte rejection"
+      ]
+    }
+  ],
+  "limitations": [
+    "Existing legacy #8 lease; all four formal audit blockers open",
+    "W1 nested latest four targets not included; all-path CODE unknown",
+    "No full original-dependent qualifier, hardware, modified export, private archive transfer or release"
+  ],
+  "negative_results": [
+    "E1/E2 each intersect separate ABFF synthetic witness in both banks; no real reachability established",
+    "Unregistered diff rejected; four actual-view positive controls detected"
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "GHIDRA",
+    "CLASSIC",
+    "W01"
+  ],
+  "handoff": {
+    "commit": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
+    "path": "release/handoffs/2026-12-03-W08.35-packed-code-union.md",
+    "blob": "420e6ce7168ea2bae99a32c62d4cc3ef5184af25"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
