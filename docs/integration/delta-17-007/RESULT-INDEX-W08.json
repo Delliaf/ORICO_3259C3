@@ -1,0 +1,680 @@
+{
+  "scope": "Author result metadata and exact source lineage; .38A/B/C consumed separately as handoffs; no independent execution or promotion",
+  "rows": [
+    {
+      "id": "RESULT-W08-LEGACY8-001",
+      "revision": 1,
+      "checkpoint": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+      "role": "W08",
+      "pin": {
+        "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+        "path": "release/handoffs/RESULT-W08-LEGACY8-001.json",
+        "blob": "69f0f799a274d00f2caecf06bf883baafc2ac291"
+      },
+      "tests": [
+        {
+          "id": "W08.33-cache-restore",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+              "path": "patches/qualification_guard.py",
+              "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
+            },
+            {
+              "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+              "path": "patches/prepare_cache.py",
+              "blob": "dafdd2ab450506ce2963bec8ac96448da8739921"
+            },
+            {
+              "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+              "path": "patches/experiments/dependency-lock.json",
+              "blob": "a1d34ecbe61f25ecf9b398ad45ab9145906281d3"
+            },
+            {
+              "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+              "path": "patches/experiments/restore_env.py",
+              "blob": "af43611ddfb94d0e8535de94993e0c2db729f8de"
+            }
+          ],
+          "engine": "Actual persistent Linux role runner, Python, dpkg-deb, SDCC/uCsim version commands",
+          "oracle": "Exact Git SHA1 blobs and package SHA256, versions"
+        },
+        {
+          "id": "W08.33-c52-carry",
+          "outcome": "pass",
+          "result_sha256": "906f08f4ce5a9b20ed4bf4f11d2edf1b52d4f73fcc2118866d030a6dcec277b9",
+          "source": [
+            {
+              "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+              "path": "patches/native/ucsim_carry_banks.py",
+              "blob": "67e672de91c50d27e4c37c6c8289c22b1005b9cd"
+            },
+            {
+              "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+              "path": "patches/native/owner_pack.py",
+              "blob": "027528719dc8731ec72596a10ad380c326548c21"
+            },
+            {
+              "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+              "path": "patches/native/carry_zero.c",
+              "blob": "f495e6943f25fdcbad1c2749ce3f4989512edea6"
+            }
+          ],
+          "engine": "Actual uCsim C52 with SDCC-compiled synthetic harness",
+          "oracle": "Separately written normal-return register/flag/value/stack/input sentinel checks"
+        },
+        {
+          "id": "W08.33-cli-audit-hold",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+              "path": "patches/qualification_guard.py",
+              "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
+            },
+            {
+              "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+              "path": "patches/registered_build.py",
+              "blob": "f69c043811ef1e618fdd119d267e2eb86a57b489"
+            },
+            {
+              "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+              "path": "patches/nas_build.py",
+              "blob": "3b478e1c44d9e085032c8df7c70a11bfa290c95a"
+            },
+            {
+              "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+              "path": "patches/test_registered_build.py",
+              "blob": "9a15669dd825dfb315ee7aa2793659f534f80fa2"
+            }
+          ],
+          "engine": "Python unittest actual subprocesses and explicit mocks",
+          "oracle": "CLI exit/message/no output; exact hash and explicit report state assertions"
+        }
+      ],
+      "limits": [
+        "Existing legacy #8 lease; no new formal task ID self-assigned.",
+        "All four formal F03/F05 blockers open; no source adoption/target or profile qualification.",
+        "No original on source-only server, full original-dependent suite and Windows/hardware NOT RUN.",
+        "No new firmware bytes, modified image export, merge, CI activation or private transfer; G3-G6 open."
+      ],
+      "negatives": [
+        "Uppercase W08 runner role refused exit64; lowercase w08 works.",
+        "Three cache negatives and two Carry mutations rejected; historical qualification PASS cannot authorize export."
+      ],
+      "dependencies": [
+        {
+          "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+          "path": "patches/experiments/dependency-lock.json",
+          "blob": "a1d34ecbe61f25ecf9b398ad45ab9145906281d3"
+        },
+        {
+          "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+          "path": "patches/experiments/restore_env.py",
+          "blob": "af43611ddfb94d0e8535de94993e0c2db729f8de"
+        },
+        {
+          "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+          "path": "patches/native/owner_pack.py",
+          "blob": "027528719dc8731ec72596a10ad380c326548c21"
+        },
+        {
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/native/carry_zero.c",
+          "blob": "f495e6943f25fdcbad1c2749ce3f4989512edea6"
+        },
+        {
+          "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+          "path": "docs/infra/TASK-17-003-EXECUTION.md",
+          "blob": "bf4451846dddafdc0f99408e1e1831e03b4497b3"
+        },
+        {
+          "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+          "path": "docs/integration/adoption/CARRY-CONTRACT.json",
+          "blob": "511dcf2cf969f69ccc6d33156bb9ee061f137ac7"
+        },
+        {
+          "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+          "path": "docs/audit/reviews/AUD-TASK-17-001-03.json",
+          "blob": "386597a71f3e66b7d45fc45d8312b480b6e31ea1"
+        },
+        {
+          "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+          "path": "docs/audit/reviews/AUD-TASK-17-002-02-rev2.json",
+          "blob": "6a9f991e3357cc4c8e136b946d06357e2ed9a4da"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-W08-LEGACY8-002",
+      "revision": 1,
+      "checkpoint": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
+      "role": "W08",
+      "pin": {
+        "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+        "path": "release/handoffs/RESULT-W08-LEGACY8-002.json",
+        "blob": "aee27f88eb4028f24a8fc0b5db8b3a5a8c9689eb"
+      },
+      "tests": [
+        {
+          "id": "W08.34-w1-c52-composition",
+          "outcome": "pass",
+          "result_sha256": "af7364f3d4be8b09deff1c424dba2ec57c72c2dc50b4e72f553144e510950e18",
+          "source": [
+            {
+              "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
+              "path": "patches/native/ucsim_w1_composition.py",
+              "blob": "7ec9c86795b40980d00027c52294613baa6c8d2e"
+            },
+            {
+              "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
+              "path": "patches/native/owner_pack.py",
+              "blob": "027528719dc8731ec72596a10ad380c326548c21"
+            },
+            {
+              "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
+              "path": "patches/native/w1_init.c",
+              "blob": "8594f6280e09bb22994bef306efa99afc5ebe4f5"
+            }
+          ],
+          "engine": "SDCC-compiled synthetic C52 harness executed on actual uCsim0.8.15",
+          "oracle": "Separate expected register/flag/value/stack and shared/neighbor data assertions"
+        },
+        {
+          "id": "W08.34-cache-transport",
+          "outcome": "pass",
+          "result_sha256": "08fabdd948586db8f7d486584d02bc8ac7bd34d27b8e12756d2e5a3fae021aa7",
+          "source": [
+            {
+              "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
+              "path": "patches/nas_build.py",
+              "blob": "26f3611051b4212a174e09953d55db88d5e3282a"
+            },
+            {
+              "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
+              "path": "patches/cache_transport.py",
+              "blob": "6e507ae825e1d3d00b9f6f8732d3ba1a4e1e85d8"
+            },
+            {
+              "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
+              "path": "patches/test_cache_transport_actual.py",
+              "blob": "30f991823b0a6d8ce837ad8ac3ac0d36e812e575"
+            },
+            {
+              "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
+              "path": "patches/experiments/dependency-lock.json",
+              "blob": "a1d34ecbe61f25ecf9b398ad45ab9145906281d3"
+            },
+            {
+              "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
+              "path": "patches/qualification_guard.py",
+              "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
+            }
+          ],
+          "engine": "Python stdlib ZIP and actual persistent Linux role runner",
+          "oracle": "Exact pinned member set, Git/SHA256 identity, archive readback and restored tool version/actual harness"
+        }
+      ],
+      "limits": [
+        "Existing legacy #8 lease, no new formal task ID self-assigned.",
+        "All four F03/F05 formal audit blockers open; no profile promotion or qualification.",
+        "Current local DNS prevents transfer of source-only kit; no original-dependent full qualifier run.",
+        "No modified firmware, private transfer, hardware, release, shared configuration or workflow change."
+      ],
+      "negatives": [
+        "Actual transfer into current local container failed DNS; portable cache itself verified on source-only VM.",
+        "Three W1 view mutants and ten cache controls rejected."
+      ],
+      "dependencies": [
+        {
+          "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
+          "path": "patches/experiments/dependency-lock.json",
+          "blob": "a1d34ecbe61f25ecf9b398ad45ab9145906281d3"
+        },
+        {
+          "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
+          "path": "patches/experiments/restore_env.py",
+          "blob": "af43611ddfb94d0e8535de94993e0c2db729f8de"
+        },
+        {
+          "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
+          "path": "patches/qualification_guard.py",
+          "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
+        },
+        {
+          "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
+          "path": "patches/native/owner_pack.py",
+          "blob": "027528719dc8731ec72596a10ad380c326548c21"
+        },
+        {
+          "commit": "5eaa727160c9eca3665eba2a3c14970e2d0204e0",
+          "path": "patches/native/w1_init.c",
+          "blob": "8594f6280e09bb22994bef306efa99afc5ebe4f5"
+        },
+        {
+          "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+          "path": "docs/infra/TASK-17-003-EXECUTION.md",
+          "blob": "bf4451846dddafdc0f99408e1e1831e03b4497b3"
+        },
+        {
+          "commit": "f784d700d81d87c28939d70efd03a8b1ba287245",
+          "path": "research/boot/phase22/REPORT_23J3X_TARGET.md",
+          "blob": "e80dc7b4f5e31f89822cd2bf17c56cfdadb5ec6d"
+        },
+        {
+          "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+          "path": "tools/ghidra-jms56x/W1_NESTED_CODE_READS.md",
+          "blob": "fb0e6195dcd3a85165e63ee3509213f7fd2b49a0"
+        },
+        {
+          "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+          "path": "docs/audit/reviews/AUD-TASK-17-001-03.json",
+          "blob": "386597a71f3e66b7d45fc45d8312b480b6e31ea1"
+        },
+        {
+          "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+          "path": "docs/audit/reviews/AUD-TASK-17-002-02-rev2.json",
+          "blob": "6a9f991e3357cc4c8e136b946d06357e2ed9a4da"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-W08-LEGACY8-003",
+      "revision": 1,
+      "checkpoint": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
+      "role": "W08",
+      "pin": {
+        "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+        "path": "release/handoffs/RESULT-W08-LEGACY8-003.json",
+        "blob": "13ae443b174d9c1ee347a69b5f6c5feef9f2b87d"
+      },
+      "tests": [
+        {
+          "id": "W08.35-packed-code-union",
+          "outcome": "pass",
+          "result_sha256": "19c0c8ec924a0c7ff2006be17322c8ec5b9e3fea3e69380afa7bccc1f5d874d3",
+          "source": [
+            {
+              "commit": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
+              "path": "patches/native/packed_code_union.py",
+              "blob": "eb8dccdfdba09c6516dbe648a590a991cbaf2882"
+            },
+            {
+              "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
+              "path": "patches/native/owner_pack.py",
+              "blob": "027528719dc8731ec72596a10ad380c326548c21"
+            },
+            {
+              "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
+              "path": "patches/experiments/exp05_diag_recovery.py",
+              "blob": "401bfb7eb6d1caa1ff10e05000780c47ad06cfe5"
+            },
+            {
+              "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+              "path": "tools/ghidra-jms56x/code_data_audit.py",
+              "blob": "c41c1d4342e5fafadf3b654d4e269aedc53a8977"
+            },
+            {
+              "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+              "path": "tools/ghidra-jms56x/code_data_crossview.py",
+              "blob": "e92e348d9060291965d74cecb6f276ae196999e5"
+            },
+            {
+              "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+              "path": "tools/ghidra-jms56x/pointer-witness-audit-results.json",
+              "blob": "feb8daadc98ca997fb351910bb2a53d8cd1c0c1c"
+            }
+          ],
+          "engine": "Local Python independent report-only packing/checker on owner archives",
+          "oracle": "Exact registered packed SHA/diff and checksums, finite set intersection and explicit changed/reserved accounting"
+        }
+      ],
+      "limits": [
+        "Existing legacy #8 lease; all four formal audit blockers open",
+        "W1 nested latest four targets not included; all-path CODE unknown",
+        "No full original-dependent qualifier, hardware, modified export, private archive transfer or release"
+      ],
+      "negatives": [
+        "E1/E2 each intersect separate ABFF synthetic witness in both banks; no real reachability established",
+        "Unregistered diff rejected; four actual-view positive controls detected"
+      ],
+      "dependencies": [
+        {
+          "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
+          "path": "patches/native/owner_pack.py",
+          "blob": "027528719dc8731ec72596a10ad380c326548c21"
+        },
+        {
+          "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
+          "path": "patches/experiments/exp05_diag_recovery.py",
+          "blob": "401bfb7eb6d1caa1ff10e05000780c47ad06cfe5"
+        },
+        {
+          "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+          "path": "tools/ghidra-jms56x/code_data_audit.py",
+          "blob": "c41c1d4342e5fafadf3b654d4e269aedc53a8977"
+        },
+        {
+          "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+          "path": "tools/ghidra-jms56x/code_data_crossview.py",
+          "blob": "e92e348d9060291965d74cecb6f276ae196999e5"
+        },
+        {
+          "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+          "path": "tools/ghidra-jms56x/pointer-witness-audit-results.json",
+          "blob": "feb8daadc98ca997fb351910bb2a53d8cd1c0c1c"
+        },
+        {
+          "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+          "path": "tools/ghidra-jms56x/w1-nested-code-reads-results.json",
+          "blob": "4bd093b68d8ab2464ed9db06c5bd37f9e67bbc5a"
+        },
+        {
+          "commit": "4e4b402b4a75345e91041c54a4833a519086caab",
+          "path": "research/boot/phase22/REPORT_23J3Y_TARGET.md",
+          "blob": "af5c76914566179526adb841d13d47f1e1b42292"
+        },
+        {
+          "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+          "path": "docs/audit/reviews/AUD-TASK-17-001-03.json",
+          "blob": "386597a71f3e66b7d45fc45d8312b480b6e31ea1"
+        },
+        {
+          "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+          "path": "docs/audit/reviews/AUD-TASK-17-002-02-rev2.json",
+          "blob": "6a9f991e3357cc4c8e136b946d06357e2ed9a4da"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-W08-LEGACY8-004",
+      "revision": 1,
+      "checkpoint": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+      "role": "W08",
+      "pin": {
+        "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+        "path": "release/handoffs/RESULT-W08-LEGACY8-004.json",
+        "blob": "c022918d9778254e6d1e57abd618f721b5d6c072"
+      },
+      "tests": [
+        {
+          "id": "W08.36-source-only",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+              "path": "patches/baseline_input.py",
+              "blob": "5ad3c563a495e8dc4632753420bbcfef5d62fc9d"
+            },
+            {
+              "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+              "path": "patches/profile_evidence.py",
+              "blob": "8ad5533cde1c3b8ca894e0b04e0cdcce5e7cf745"
+            },
+            {
+              "commit": "74529f7f993d61fedb94a2e5dfb1cfbeaa65b6aa",
+              "path": "patches/registered_build.py",
+              "blob": "2e26e0b76d95e49ce4fae7d5fd9088cd5d0874eb"
+            },
+            {
+              "commit": "74529f7f993d61fedb94a2e5dfb1cfbeaa65b6aa",
+              "path": "patches/test_registered_build.py",
+              "blob": "fd6f29d8f622b64193bd447b5fb5892b1715027e"
+            },
+            {
+              "commit": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
+              "path": "release/handoffs/2026-12-03-W08.35-packed-code-union.json",
+              "blob": "43d8e5d31195fc802a147aacf8811b1d04571c7a"
+            }
+          ],
+          "engine": "Python unittest and actual CLI subprocesses",
+          "oracle": "Exact pinned report identities and scope, fixture snapshot and CLI assertions"
+        },
+        {
+          "id": "W08.36-actual-input-parser",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+              "path": "patches/baseline_input.py",
+              "blob": "5ad3c563a495e8dc4632753420bbcfef5d62fc9d"
+            }
+          ],
+          "engine": "Local Python stdlib ZIP and hash",
+          "oracle": "Exact raw/archive SHA256 and independently read ZIP member equality"
+        },
+        {
+          "id": "W08.36-final-attestation-policy",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+              "path": "patches/registered_build.py",
+              "blob": "c50e34f559b05d8755108aa5703f8b44d6fafabd"
+            },
+            {
+              "commit": "a1898ddd3ebb4405f5fae87a471697b47c296754",
+              "path": "patches/test_registered_build.py",
+              "blob": "a1cccd33f20f37bd2f679a3d7c21a3a63990ab77"
+            }
+          ],
+          "engine": "Python unittest",
+          "oracle": "Explicit bool/type and gate assertions"
+        }
+      ],
+      "limits": [
+        "Existing legacy #8 lease, no new task ID; no firmware bytes changed.",
+        "Full original-dependent qualification NOT RUN, actual owner-local parser only, Windows/WSL NOT RUN.",
+        "All four F03/F05 formal audit blockers open; all modified export held. No placement, hardware, release or source adoption claim."
+      ],
+      "negatives": [
+        "Malformed ZIP and changed input refused; exact historical evidence mismatches refused.",
+        "Historical suite success cannot lift formal audit hold or imply fresh compile."
+      ],
+      "dependencies": [
+        {
+          "commit": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
+          "path": "release/handoffs/2026-12-03-W08.35-packed-code-union.json",
+          "blob": "43d8e5d31195fc802a147aacf8811b1d04571c7a"
+        },
+        {
+          "commit": "8efdf5feae57eec82fd4cbaedd70163259e40cd7",
+          "path": "patches/qualification_guard.py",
+          "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
+        },
+        {
+          "commit": "8efdf5feae57eec82fd4cbaedd70163259e40cd7",
+          "path": "patches/native/owner_pack.py",
+          "blob": "027528719dc8731ec72596a10ad380c326548c21"
+        },
+        {
+          "commit": "7a01ed1e5776fd7ef8d0fce6436997e28eb0b615",
+          "path": "research/recovery/classic/resume.json",
+          "blob": "fed779db1d02d1391005cf3ff2bbff1da4f1152b"
+        },
+        {
+          "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
+          "path": "research/boot/phase22/resume.json",
+          "blob": "16cc6319c264d9cbd37df734c8d2eb94eb460b70"
+        },
+        {
+          "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+          "path": "emulator/resume.json",
+          "blob": "1ea1b1c0d0ba298f5a67feff561a12e923ad1688"
+        },
+        {
+          "commit": "6e7fb2c796eb13d427042e6a982abc4562034378",
+          "path": "tools/ghidra-jms56x/resume.json",
+          "blob": "65b496ce2efb058fb1200bce43e09bb6d3ad6b9e"
+        }
+      ]
+    },
+    {
+      "id": "RESULT-W08-LEGACY8-005",
+      "revision": 1,
+      "checkpoint": "d8191b02415d583bf904d7f56bf1aade51041d04",
+      "role": "W08",
+      "pin": {
+        "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+        "path": "release/handoffs/RESULT-W08-LEGACY8-005.json",
+        "blob": "8b0780cdb4edc24480d76e9289d4d63477df4476"
+      },
+      "tests": [
+        {
+          "id": "W08.37-batch-source-only",
+          "outcome": "pass",
+          "result_sha256": null,
+          "source": [
+            {
+              "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+              "path": "patches/batch_build.py",
+              "blob": "f36d19eb78946ef0d1f579766db256e659a54e71"
+            },
+            {
+              "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+              "path": "patches/batch_inputs.py",
+              "blob": "ee1d12463a3434789dfd839b5ab5d78194e9224a"
+            },
+            {
+              "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+              "path": "patches/nas_build.py",
+              "blob": "3bb1e84968e04e9b83ec27c28e2aad54ba7c603e"
+            },
+            {
+              "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+              "path": "patches/test_registered_batch.py",
+              "blob": "8e076671fbae8bdc5ce6bc1ab84284ddebb12182"
+            },
+            {
+              "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+              "path": "patches/registered_build.py",
+              "blob": "d00fae005024e64e3cd1e85679e92bfe7a9f0698"
+            }
+          ],
+          "engine": "Python unittest and actual CLI subprocesses",
+          "oracle": "Exact fixture digests and byte counts, real registry schema and historical evidence, explicit negative controls"
+        },
+        {
+          "id": "W08.37-actual-preflight",
+          "outcome": "pass",
+          "result_sha256": "02353aab086a11109248c4b442f1688d52b10a12938781e6a0782a69bc7a0ae4",
+          "source": [
+            {
+              "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+              "path": "patches/batch_build.py",
+              "blob": "f36d19eb78946ef0d1f579766db256e659a54e71"
+            },
+            {
+              "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+              "path": "patches/batch_inputs.py",
+              "blob": "ee1d12463a3434789dfd839b5ab5d78194e9224a"
+            },
+            {
+              "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+              "path": "patches/nas_build.py",
+              "blob": "3bb1e84968e04e9b83ec27c28e2aad54ba7c603e"
+            },
+            {
+              "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+              "path": "release/handoffs/2026-12-03-W08.37-preflight.json",
+              "blob": "6b57fb0703348fb078b8ae3e685549c514e36195"
+            }
+          ],
+          "engine": "Actual persistent Linux role runner with Python/Git",
+          "oracle": "Exact Git blobs, module SHA256, canonical dependency lock"
+        },
+        {
+          "id": "W08.37-source-kit",
+          "outcome": "pass",
+          "result_sha256": "eea2aa5a0d75b5fb150cd94ba3656a2e0258f90b56422da290075d78dbaa423a",
+          "source": [
+            {
+              "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+              "path": "patches/batch_source_kit.py",
+              "blob": "216a87c3a1ce73d2fd05feba7b347d519b9a5745"
+            },
+            {
+              "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+              "path": "patches/batch_build.py",
+              "blob": "f36d19eb78946ef0d1f579766db256e659a54e71"
+            },
+            {
+              "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+              "path": "patches/batch_inputs.py",
+              "blob": "ee1d12463a3434789dfd839b5ab5d78194e9224a"
+            },
+            {
+              "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+              "path": "release/handoffs/2026-12-03-W08.37-preflight.json",
+              "blob": "6b57fb0703348fb078b8ae3e685549c514e36195"
+            }
+          ],
+          "engine": "Python tarfile/xz and actual persistent runner",
+          "oracle": "Explicit member inventory and exact trusted source bytes, SHA256, separate isolated CLI check"
+        }
+      ],
+      "limits": [
+        "Existing legacy #8 lease, no new task ID; no firmware bytes changed.",
+        "New actual original-dependent pack-all/verify-batch and full historical qualifier NOT RUN; source-only lab; no private transfer.",
+        "All four F03/F05 formal audit blockers open; all modified export held; no placement, hardware or release."
+      ],
+      "negatives": [
+        "Malformed/tampered reports and incomplete input dependencies refused.",
+        "Changed/extra/duplicate/missing/symlink kit entries and overwrite refused; local source download unavailable."
+      ],
+      "dependencies": [
+        {
+          "commit": "f6c50ad11434aaed4d3c19aa07167854bd828e05",
+          "path": "patches/baseline_input.py",
+          "blob": "5ad3c563a495e8dc4632753420bbcfef5d62fc9d"
+        },
+        {
+          "commit": "f6c50ad11434aaed4d3c19aa07167854bd828e05",
+          "path": "patches/profile_evidence.py",
+          "blob": "8ad5533cde1c3b8ca894e0b04e0cdcce5e7cf745"
+        },
+        {
+          "commit": "f6c50ad11434aaed4d3c19aa07167854bd828e05",
+          "path": "patches/qualification_guard.py",
+          "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
+        },
+        {
+          "commit": "f6c50ad11434aaed4d3c19aa07167854bd828e05",
+          "path": "patches/native/owner_pack.py",
+          "blob": "027528719dc8731ec72596a10ad380c326548c21"
+        },
+        {
+          "commit": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
+          "path": "release/handoffs/2026-12-03-W08.35-packed-code-union.json",
+          "blob": "43d8e5d31195fc802a147aacf8811b1d04571c7a"
+        },
+        {
+          "commit": "5bd651cf2106da9178ac39ab2eafde8345358499",
+          "path": "research/recovery/classic/resume.json",
+          "blob": "607ba0964b0bf9e989be9803d956dcf2f54fbc71"
+        },
+        {
+          "commit": "eb3da36ae5721facad1d2d8fd3f5b7b42272ef7a",
+          "path": "research/boot/phase22/resume.json",
+          "blob": "872db2cc2d83bfe1a824af847b86e7a9e87f7fc0"
+        },
+        {
+          "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+          "path": "emulator/resume.json",
+          "blob": "b1998c441685e25753a31f9b4c7c2e4d1f8f0a33"
+        },
+        {
+          "commit": "b929d0284275e4afb6a40a02085cb2023509f291",
+          "path": "tools/ghidra-jms56x/resume.json",
+          "blob": "6a7fbba6e84e51a0e858665efd61afa9e099a0d8"
+        }
+      ]
+    }
+  ]
+}
