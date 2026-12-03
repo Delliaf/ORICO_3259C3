@@ -151,3 +151,7 @@ REPORT_W1_RETURN.md / W1_RETURN_RESULTS.json / audit_w1_return.py. 768 local ses
 ## W2 inline constant and 16-bit selector ABI
 
 REPORT_W2_INLINE.md / W2_INLINE_RESULTS.json / audit_w2_inline.py. 17 actual5A62 caller sites; LCALL consumes return, copies4 inline CODE bytes to XDATA through 5A79 nested calls, jumps caller+7. 2176 cases. Actual5AB9 two inline tables18F3/5CEF, all65536 B:A keys each, six matches,131066 defaults; all local targets, stop before target. 133248 cases twice,7133413 instructions,1320934 CODE reads,8704 writes,283904 pushes/pops each. Model DPTR0, upper IRAM synthetic, IRQ/physical access unproven. No ATL/CI, hardware or release. Next remaining indexed tables/5AE6 ownership, ROM mapping and event correlation.
+
+## W2 indexed tables and literal callback provenance
+
+REPORT_W2_ROUTES.md / W2_ROUTE_RESULTS.json / audit_w2_routes.py. All9 indexed tables tested9216 local routes, 388 adjacent literal producer pairs across6 IRAM origins,8 actual5AE6 LCALL prefixes3984 cases, exact retained return frame. 13200 cases twice,97752 instructions. All13 classified W2 computed JMP sites now have bounded mechanism witnesses incl prior5AAD; dynamic origins/IRQ/global reachability/physical ROM unresolved. No ATL/CI, original local only. Independent native/Ghidra pending. No new hardware commands or release; next dynamic producer ownership and physical map/read-only trace feasibility.
