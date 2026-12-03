@@ -1,0 +1,72 @@
+{
+  "phase": "23J.3y",
+  "tested_checkout": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+  "parent": "f868fbc2f6f24b85f11188123ffa69e4ab557466",
+  "prior": "f784d700d81d87c28939d70efd03a8b1ba287245",
+  "compiler": "SDCC 4.5.0 #15242",
+  "simulator": "s51 0.6.4 C52",
+  "harness_blob": "0609ec7eed6623308999f22e6dfdca439554b8ba",
+  "trace_harness_blob": "ab13a434e247b4e8d84b517311169431464ed5b3",
+  "models": [
+    {
+      "model": "large static",
+      "code_bytes": 15696,
+      "xram_bytes": 261,
+      "initial_sp": 94,
+      "max_sp": 130,
+      "peak_stack_delta": 36,
+      "ticks": 17516712,
+      "instructions": 846283,
+      "ihx_sha256": "b59f2507ed34b0e188d94117a740f1388e0cb2534a8c97fd5f7565e2f7ee7a2d"
+    },
+    {
+      "model": "small stack-auto",
+      "code_bytes": 16597,
+      "xram_bytes": 37,
+      "initial_sp": 32,
+      "max_sp": 155,
+      "peak_stack_delta": 123,
+      "ticks": 14801184,
+      "instructions": 778680,
+      "ihx_sha256": "9e217355978d73a58aa722bb9de921651936ce33c937592a2130b5e9b1ec43d2"
+    },
+    {
+      "model": "large stack-auto",
+      "code_bytes": 17249,
+      "xram_bytes": 37,
+      "initial_sp": 32,
+      "max_sp": 156,
+      "peak_stack_delta": 124,
+      "ticks": 34274592,
+      "instructions": 2057359,
+      "ihx_sha256": "50c498d3a56f8745bde167ab014bda0b16e323037137f28c67fe5b23e13f2a35"
+    }
+  ],
+  "checks_per_model": 614,
+  "errors": 0,
+  "trace_fnv32": "faace100",
+  "exact_trace": {
+    "model": "small stack-auto instrumented",
+    "checks": 614,
+    "events": 1028,
+    "bytes": 4112,
+    "overflow": 0,
+    "sha256": "c6310194fa418e1fe4509eb2a88d0b0053727d318e40030911134045678b7982",
+    "code_bytes": 16722,
+    "xram_bytes_reported": 40,
+    "trace_buffer_bytes_reserved": 20480,
+    "trace_buffer_start": "0x9000",
+    "initial_sp": 32,
+    "max_sp": 155,
+    "peak_stack_delta": 123,
+    "ticks": 18355284,
+    "instructions": 959672,
+    "marker": "57 00 02 66 FA AC E1 00 10 10 00",
+    "ihx_sha256": "abb16ef5367daa014587cede9aaaf534b74008a0e6b13e68aecc8f7ee8187f0d"
+  },
+  "limitations": [
+    "Synthetic flat XDATA only; unchanged eight C modules; no independent original oracle.",
+    "Peak SP only for executed fixture, not worst-case stack or IRQ/ROM/physical layout proof.",
+    "Trace buffer occupies synthetic region9000..DFFF and is not included in linker reported 40 bytes. No private inputs transferred, no firmware deployment."
+  ]
+}

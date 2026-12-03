@@ -1,0 +1,102 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "views": [
+    {
+      "view": 0,
+      "literal_cases": 992,
+      "guard_cases": 4096,
+      "scheduler_cases": 240,
+      "pointers": [
+        [
+          "41",
+          "A51A",
+          36,
+          9,
+          42
+        ],
+        [
+          "54",
+          "A766",
+          30,
+          16,
+          18
+        ],
+        [
+          "56",
+          "A87C",
+          28,
+          15,
+          20
+        ],
+        [
+          "5E",
+          "AAA0",
+          4,
+          3,
+          2
+        ],
+        [
+          "4E",
+          "AB25",
+          6,
+          3,
+          2
+        ],
+        [
+          "14",
+          "ABFE",
+          15,
+          14,
+          2
+        ],
+        [
+          "50",
+          "ACCE",
+          1,
+          1,
+          2
+        ],
+        [
+          "3F",
+          "AD4B",
+          4,
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "view": 1,
+      "literal_cases": 288,
+      "guard_cases": 1024,
+      "scheduler_cases": 240,
+      "pointers": [
+        [
+          "1E",
+          "2403",
+          28,
+          9,
+          10
+        ],
+        [
+          "1A",
+          "275C",
+          8,
+          4,
+          2
+        ]
+      ]
+    }
+  ],
+  "pointer_columns": [
+    "iram_high",
+    "jump_pc",
+    "immediate_pairs",
+    "distinct_targets",
+    "unpaired_direct_refs"
+  ],
+  "total_cases_per_run": 6880,
+  "identical_runs": 2,
+  "local_result_sha256": "65a1d7eac636f5167686d400a276612fda4d5e98ef6fc0a300016e69acf68097",
+  "scope": "original local prefixes only, no target execution/IRQ/physical alias proof"
+}

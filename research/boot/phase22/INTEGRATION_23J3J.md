@@ -1,0 +1,2 @@
+# Parallel publication
+Test dependency e328a8f1914bc57ccca4f04ae03225e29cded948; new parent 45b06921311c8a23c21068c963bf6f39481974de changes only research/boot/diag/HANDOFF.md, REPORT_W1_RING.md, W1_RING_RESULTS.json, audit_w1_ring.py. Reviewed DIAG handoff: original W1 sentinel/node initialization, insertion/removal and scheduler prefix,1152 sessions, no actual target/RET/IRQ qualification. No changes to tested W01 files. Preserved parallel commit, no force push.

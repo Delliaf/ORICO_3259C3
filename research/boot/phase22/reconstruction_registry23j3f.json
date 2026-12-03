@@ -1,0 +1,41 @@
+{
+  "schema": "W01 incremental reconstruction registry",
+  "phase": "23J.3f",
+  "prior": "reconstruction_registry23j3e.json",
+  "blocks": [
+    {
+      "address": "CE0F/D0A7/D042/C922/C8FE/DDF8",
+      "contract": "taskfile preparation",
+      "comparisons": 720,
+      "sdcc": true,
+      "target_link": false,
+      "native": false,
+      "physical": false
+    },
+    {
+      "address": "DD9A/C27D",
+      "contract": "submit setup descriptor",
+      "comparisons": 192,
+      "sdcc": true,
+      "target_link": false,
+      "native": false,
+      "physical": false
+    },
+    {
+      "address": "B8D0/CC8E",
+      "contract": "non-data status and error handling",
+      "comparisons": 4608,
+      "sdcc": true,
+      "target_link": false,
+      "native": false,
+      "physical": false
+    }
+  ],
+  "open": [
+    "same CPU repeat IDENTIFY chain",
+    "physical DMA/IRQ",
+    "RPM producer and context mapping",
+    "5DB6/DF45",
+    "target ABI"
+  ]
+}

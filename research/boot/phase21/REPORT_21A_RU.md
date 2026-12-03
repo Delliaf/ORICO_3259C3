@@ -1,0 +1,11 @@
+# Phase 21A — Hardkernel SMART differential
+
+Parent Phase20 bf55f0f58cfb934c65ca7090841d1569f9879be6; target baseline SHA256 6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f. Resource pin 1c3b91a1f4e70e2ae8020f0b9eb01882ca414166. Main AGENTS/ARTIFACTS/WORKSTREAMS read. Five donor SHA256, ten bank inner checks and ten roundtrips verified. No resource merge or original bytes committed. Python 3.13.5, GCC 15.2.0, isolated ATL sandbox orico-w01-phase21. Shared temporal-dev-server stopped and untouched.
+
+## Evidence
+.2→.3 W1 raw 9742 differing bytes including checksum; W2 only four service-tail bytes; .3→.4 W1 identical, W2 58237 differences. These are not counts of changed instructions. The bounded relocation map and candidate CFG identify .2 A4E3 (caller BF95) and .3 A137 (caller BFAB), lengths 84 and 106. Both call 1B95 and helpers 1E2B/1E32. In old 1E2B first MOVX store then reads FD1A and adds 0x10; new 1E2B reads FD1A and builds base address. Both routines write SFR96 at F600+idx, E6 at F610+idx, 2 at F650+idx, SFR96 at F670+idx. New .3 inserts F011/F111 conditional: when F011=0 and F111!=0, FD1A=8 rather than (SFR96|8). These are exact instruction-level donor observations, not proven physical port mapping. Official release note makes it a high-priority candidate for SMART correction, not proof this is the only fix or root cause of ORICO incident.
+
+2634 old candidate instructions: 2434 exact,120 relocated direct targets,35 other differences,44 excluded,1 mapped address absent. 77 candidate call root entries recorded. CFG incomplete, heuristic roots and piecewise map; not a full function diff. 18432 comparisons per version against independent C trace model, all passed. Inputs: count 0..2, enabled 0/1, all SFR96 byte values, three E6 values and both 0/1 status flags, fixed selection; no asynchronous events or real MMIO. Repeat outputs byte-identical. See summary and CSV. No target firmware changes or physical validation.
+
+## Reproduction
+From isolated work directory, copy this directory's donor_diff.py and jm_donor_trace.c plus existing repository research/boot/window1_codec.py, research/boot/phase10/vm_w1.py and tools/audit.py (at parent). Provide owner-local jsm561_fws.zip matching manifest. Run python3 donor_diff.py /path/to/jsm561_fws.zip out21a. Generated CSV/JSON only; archive and decoded data remain local.

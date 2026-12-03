@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-W01-LEGACY1-23J3Z",
+  "revision": 1,
+  "task_id": "legacy-issue-1/Phase23J.3z (LEAD task ID pending)",
+  "role": "W01",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W01-mptool-deep",
+  "checkpoint": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+  "source": [
+    {
+      "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+      "path": "research/boot/phase22/w2_discovery_mode23.py",
+      "blob": "d7a53744b3fe45ab322e5a7d79075545bdc24b57"
+    },
+    {
+      "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+      "path": "research/boot/phase22/w2_discovery_mode23.json",
+      "blob": "67ae4d2a773d5a540eace4b0753d310b05064fcb"
+    },
+    {
+      "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+      "path": "research/boot/phase22/w2_startup_admit23.py",
+      "blob": "92e1f2853d56aca0b5fce9d884dd19080d035971"
+    },
+    {
+      "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+      "path": "research/boot/phase22/w2_startup_admit23.json",
+      "blob": "b2b98b88988699badbd1f19286158120eea2917c"
+    },
+    {
+      "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+      "path": "research/boot/phase22/REPORT_23J3Z.md",
+      "blob": "9eb6c710871bcca63ef469e07ec0f6f1be51d387"
+    },
+    {
+      "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+      "path": "research/boot/phase22/reconstruction_registry23j3z.json",
+      "blob": "f9e08801d9d813f5b1cb3b8599c95b62d3bef792"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "fa24901d780eb66b23b65b3dc784c7716335c995",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "b5d15c13bffb3d759e4e85e9182bdd5f5827b121"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/HANDOFF.md",
+      "blob": "7b6e93d1d17fe38dcd601cc1ee4fdc40da8d67f8"
+    },
+    {
+      "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+      "path": "tools/ghidra-jms56x/HANDOFF.md",
+      "blob": "2a073fbf560d2e17405ae29858155feb45ce1238"
+    },
+    {
+      "commit": "75f7fdf67dba93ba1392ba2196b0bf4fed2e1e90",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "d1a34af94a254c460a64afb8ae27b3d47492a827"
+    },
+    {
+      "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
+      "path": "release/handoffs/resume.json",
+      "blob": "895cca4aadd944dfd1c4c1ba39b57bac2d24bc43"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+      "path": "docs/integration/adoption/CARRY-CONTRACT.md",
+      "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner-local Phase16 unified research archive",
+      "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+      "availability": "verified_local",
+      "scope": "Private local only; extracted manifest rechecked; rehash on resume; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+    },
+    {
+      "label": "Two matching owner-local raw Flash copies",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "512 KiB each; never send to CI or development Git; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+    },
+    {
+      "label": "Generated W2 reference lift",
+      "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+      "availability": "verified_local",
+      "scope": "Private generated reference; not independent native execution; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+    }
+  ],
+  "claims": [],
+  "affected_loci": [
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xAEA8",
+      "end": "0xAEED",
+      "context": "Conditional continuation-rooted classification"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0x7F5D",
+      "end": "0x7FF4",
+      "context": "Bounded startup admission and timer path"
+    }
+  ],
+  "tests": [
+    {
+      "id": "W01-23J3Z-mode",
+      "source": [
+        {
+          "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+          "path": "research/boot/phase22/w2_discovery_mode23.py",
+          "blob": "d7a53744b3fe45ab322e5a7d79075545bdc24b57"
+        },
+        {
+          "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+          "path": "research/boot/phase22/w2_discovery_mode23.json",
+          "blob": "67ae4d2a773d5a540eace4b0753d310b05064fcb"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Private local only; extracted manifest rechecked; rehash on resume; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        },
+        {
+          "label": "Two matching owner-local raw Flash copies",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "512 KiB each; never send to CI or development Git; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        },
+        {
+          "label": "Generated W2 reference lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "verified_local",
+          "scope": "Private generated reference; not independent native execution; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        }
+      ],
+      "command": "python3 research/boot/phase22/w2_discovery_mode23.py /owner-local/phase16 /owner-local/verified_flash.bin (both matching backups)",
+      "tool_versions": {
+        "GCC": "14.2.0",
+        "Python": "3.13.5"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Reencode 32 newly classified instructions; exact actual continuation and mode selection for all returned byte values",
+      "actual": "4096 sessions,36864 turns,3710928 steps; two exact results; wrong mode oracle rejected",
+      "result_sha256": "770721ef0484b88cb28942869eb682becc4bcac3a52dbce200e82a6e8c308e03",
+      "limitations": [
+        "Owner-local generated reference and explicit synthetic status/timer/TI observations; not independent native execution or real peripheral delivery.",
+        "AEA8 literal-rooted local decode/reencode and actual stack continuation, not global reachability or exclusion of interior entries.",
+        "7F5D seeded event and counter; stops before C177/D883; no physical port mapping, IRQ/DMA/freshness, target layout, firmware or hardware proof.",
+        "No target stack optimization or compilation this phase; J3y evidence retained unchanged."
+      ],
+      "oracle": "Independent expected mode mapping and selected descriptor/stack/state assertions",
+      "engine": "Owner-local Phase16 W2 generated C lift with locally generated AEA8 overlay",
+      "negative_controls": [
+        "Input14 expected mode2 instead of14 rejected exit1."
+      ]
+    },
+    {
+      "id": "W01-23J3Z-admit",
+      "source": [
+        {
+          "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+          "path": "research/boot/phase22/w2_startup_admit23.py",
+          "blob": "92e1f2853d56aca0b5fce9d884dd19080d035971"
+        },
+        {
+          "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+          "path": "research/boot/phase22/w2_startup_admit23.json",
+          "blob": "b2b98b88988699badbd1f19286158120eea2917c"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Private local only; extracted manifest rechecked; rehash on resume; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        },
+        {
+          "label": "Two matching owner-local raw Flash copies",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "512 KiB each; never send to CI or development Git; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        },
+        {
+          "label": "Generated W2 reference lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "verified_local",
+          "scope": "Private generated reference; not independent native execution; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        }
+      ],
+      "command": "python3 research/boot/phase22/w2_startup_admit23.py /owner-local/phase16 /owner-local/verified_flash.bin (both matching backups)",
+      "tool_versions": {
+        "GCC": "14.2.0",
+        "Python": "3.13.5"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact ordered trace and selected final flags/continuations for startup event and timer scenarios",
+      "actual": "14208 cases,584816 steps; two exact results; wrong counter oracle rejected",
+      "result_sha256": "9cca5ab7e4e2562e8b91d567cfe059070cbf248f8b434ab5a6be03c9f0d8852a",
+      "limitations": [
+        "Owner-local generated reference and explicit synthetic status/timer/TI observations; not independent native execution or real peripheral delivery.",
+        "AEA8 literal-rooted local decode/reencode and actual stack continuation, not global reachability or exclusion of interior entries.",
+        "7F5D seeded event and counter; stops before C177/D883; no physical port mapping, IRQ/DMA/freshness, target layout, firmware or hardware proof.",
+        "No target stack optimization or compilation this phase; J3y evidence retained unchanged."
+      ],
+      "oracle": "Separately written expected bus trace and state assertions",
+      "engine": "Owner-local Phase16 W2 generated C lift",
+      "negative_controls": [
+        "Special counter condition4 instead of3 rejected exit1."
+      ]
+    }
+  ],
+  "limitations": [
+    "Owner-local generated reference and explicit synthetic status/timer/TI observations; not independent native execution or real peripheral delivery.",
+    "AEA8 literal-rooted local decode/reencode and actual stack continuation, not global reachability or exclusion of interior entries.",
+    "7F5D seeded event and counter; stops before C177/D883; no physical port mapping, IRQ/DMA/freshness, target layout, firmware or hardware proof.",
+    "No target stack optimization or compilation this phase; J3y evidence retained unchanged."
+  ],
+  "negative_results": [
+    "252 unrecognized returned byte values preserve previous mode, not physical reachability evidence.",
+    "Counter3 special branch is not proven terminal retry limit.",
+    "Both deliberately incorrect expected oracles rejected."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "EMU",
+    "GHIDRA",
+    "CLASSIC",
+    "W08",
+    "DIAG"
+  ],
+  "handoff": {
+    "commit": "48d038c5df3388548fa07d74e5c67503dfa2890e",
+    "path": "research/boot/phase22/HANDOFF.md",
+    "blob": "f1c0ef06c508f902a8a13bc683433a287647072d"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

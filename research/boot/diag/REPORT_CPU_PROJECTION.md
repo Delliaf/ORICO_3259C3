@@ -1,0 +1,14 @@
+# DIAG — CPU address-space and selected state projection verification
+
+2026-12-03, continuation of REPORT_ACCESS_SURVEY.md at 5d01daa. Original physical 0.2.1 backup SHA verified; no other input binaries. Separate bounded instruction interpreter, not an independent hardware model.
+
+## A — generic read helper 59F7
+Actual 59F7..5A0F instruction execution for all 256 type bytes x all 256 low pointer bytes x four register banks, high pointer fixed40:262144 cases. Kind0 reads indirect IRAM (including modeled upper IRAM distinct from direct SFR); kind1 uses MOVX DPTR; kindFE reaches MOVX @R1 and deliberately traps (physical page unresolved); all 253 other kinds read MOVC DPTR. Results IRAM1024/XDATA1024/paged trap1024/CODE259072. No XDATA writes. This is a calling-convention witness for Ghidra and emulator, NOT a host-controlled pointer. Direct kind39 assignments only 01/FF in the surveyed graph; no direct host API for kind0/FE or arbitrary CODE identified. No physical upper IRAM size or memory alias claim.
+
+## A — existing IRAM/XDATA projections
+W2 4C42..4C66 actually copies XDATA3450 to IRAM44 and 3510..3512 to IRAM4A..4C; 1024 synthetic cases (four banks x256 value seeds). Stops before7868. A8C3..A8CE copies selected index to351A and selected indirect IRAM byte to351B; 15360 cases (four banks x256 x indices0..14). Stops beforeA8CF; no proof all indices valid or runtime reachability. Callers5267 and54DD use masked 780D-derived selector and3518 respectively. B18F..B1C2 selected recovery path (mode0E, index0..14) copies indirect byte to3513 and sets3514=0; 15360 cases. Separate4096 guard cases all256 indices x four tested modes0/1/2/0E x four banks: index10h or non0E ->3513=0,3514=10; mode0E and selected index<15 -> mapped byte/0; remaining mode0E ->3514=FF,3513 unchanged. Stops before bit/continuation writes B1C3. This overlaps W05 earlier scope result, independent small model here; no physical port ownership or recovery success claim.
+Owner 0.2.1 W2 capture selected values:3450=01,3510..12=000000,3513/14=0000,3518..1B=00000000,34F5=0D. These are already available through confirmed USB XDATA, but cannot infer current IRAM44,4A..58 or mode from them without an event/time guarantee. No simultaneous capture of CPU state.
+
+## Reproduction
+    python audit_cpu_projection.py /owner-local/verified_flash.bin
+Python3.13.5, 297984 cases per run, twice byte-identical result SHA256 f25f3e2273adb9856c7cc187954bc6ee42e85a029a7b368dd3d336232bcfa986, exact tested source blob 06bf5a798f80ef68168a8081cb74741f14f9498d. Initial runs caught two local interpreter issues: MOVC log must use pre-read accumulator, ADD A,Rn opcode missing; corrected before two final exit0 runs. No new native/Ghidra/hardware execution, IRQ/dual-DPTR/physical SFR or unknown ROM model. This is separate from previous Phase10 VM. No image output, no firmware patch or new hardware command. Remain in existing DIAG scope. Parent 5d01daaeb3903d63c068387a4975c1a5e4642b0d.

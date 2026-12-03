@@ -1,0 +1,30 @@
+{
+  "schema": "W01 incremental reconstruction registry",
+  "phase": "23J.3r",
+  "prior": "reconstruction_registry23j3q.json",
+  "kind": "experimental_correction_policy_not_original_equivalence_or_firmware",
+  "source": "jm_rpm_policy23.c",
+  "word217_cases": 262144,
+  "lifecycle_cases": 20,
+  "mode_mapping_cases": 767,
+  "connected_reference_sessions": 320,
+  "shadow_vpd_pages": 576,
+  "original_false_nonrotating": 288,
+  "mutants_rejected": 3,
+  "host_sanitizers": "PASS",
+  "target": "NOT RUN",
+  "physical": "NOT RUN",
+  "open": [
+    "actual mapping and freshness",
+    "real invalidation/commit hooks",
+    "atomicity and IRQ/DMA",
+    "aggregate modes",
+    "target compile/link/placement",
+    "native patched image validation"
+  ],
+  "ownership": {
+    "classic": "W05",
+    "native": "W08",
+    "reconstruction": "W01"
+  }
+}

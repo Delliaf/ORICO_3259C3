@@ -1,0 +1,15 @@
+# Phase 23J.3j — response dispatch and finalization
+
+W01 #1 / PR14; tested dependency e328a8f1914bc57ccca4f04ae03225e29cded948, J3i. Prior reviewed dependency pins in REPORT_23J3I.md. Same local original Flash passes and generated lift hashes. Independent logical C module, not a byte-compatible target implementation.
+
+## Contracts
+- CPU5DB6 dispatches IRAM46 states1..11 via computed table; other values including0/9 use finish branch. Distinct continuation pair IRAM54/55, not SATA pair6C/6D.
+- States1/2 call D1CB: reject if XDATA0002.bit4 clear or any IRAM bits70/06/73/74 set. Reject sets350B bit5/6 respectively, IRAM41=2, continuationDF45. Do not equate state reset with successful command. If guard accepted but bit14 clear, delay7E21=32 and continuation81B0. State1 when bit14 set executes99F9 staging: XDATA7020/21=00/3A, length341C/1D to7025/24. Bit00 selects5043..40 and7022/23=00/58 then5051=15, or0103..00 (reread length) and7022/23=00/11 then007A=80. Final7026=1,7E1B=0A, callbackC37F. State2 selects7E1B=FA ->C5C0 or96 ->C5E8 according to bit00.
+- State3 writes7E21=14 ->C354. State4 writes7C20=0,7C0D=0D,7C0F=0C, then resumes or schedulesDF45 according to bit16. States5/6 resume if bit14 set, otherwise delayed81B0. States7/8 delegate to8E1F if bit14 set (stop at entry, no body model), otherwise delayed81B0. State10 delay64/50 according to bit0F ->CEED; state11 ->DDA4. Default finish uses bit16. Resume D44B reads342A/B into54/55, clears bit16 and IRAM46, writes3456=0. No continuation execution here.
+- DF45 jumps D16B. If IRAM42==0, CCAC clears XDATA3488+IRAM40 only for owner<15. DC01 clears IRAM46, XDATA3456/3508. Clear bits14/11/16, choose DF5E. Does not itself prove a GOOD USB response or release all hardware resources. Physical owner mapping unknown.
+- Original D49F/D713 guard calls execute in reference; C deliberately excludes IRQ/SFR guard semantics; comparison omits guard scratch/IE/E8/flag21. Original flat-DPTR reference is not a native independent core. No physical completion or timing.
+
+## Validation
+GCC14.2.0/Python3.13.5. Both identical W2 bank views, four register banks; every state0..255 plus selected guard/transport matrix for1..11; distinct owner and mode boundaries for DF45. 17392 completed dispatch,1552 delegated stop at8E1F,360 finalize. Total19304 C differential comparisons of exact XDATA order and final memory, continuation54/55 and selected state fields. 16240 reads,20504 writes,510224 reference steps; two exact results from matching Flash passes. Wrong owner-offset mutant (+1) rejected in DF45 at owner0. Result SHA256 5fc0409d1dc16b00f4d7d45a5be0cccc8821a18f164da3b30d7dfd59a9124ddf. Tested blobs 46fa6efe66b39336cd57690bfa82bc540ee9779d, 55eaa888efeff46564f06fa30684f647d897b3e9, 92f977d365e12d297806b4462751d9749f6d1be7.
+Reproduce: python3 research/boot/phase22/w2_response_dispatch23_test.py /owner-local/phase16 /owner-local/verified_flash.bin
+No ATL, no private upload, no new CI workflow/manual dispatch. SDCC/link/native/Ghidra replay not run. Next 8E1F/A0C2 branches, response callback execution and guard ABI, remaining4C42..4C8F, RPM producer valid bounds. No hardware/patch/merge/release.

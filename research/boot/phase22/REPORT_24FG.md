@@ -1,0 +1,18 @@
+# Phase 24F/G — foreground selection and status preparation
+
+W01 #1 / PR14; prior 24D/E technical checkpoint 496e63d7213d733f1b3821f4950a9e00576879f2. 24F source and test/result objects from prior local work now incorporated into branch. Actual local inputs present and both Flash SHA256 verified; 24G verifies baseline and W2 lift hashes on every run. Publication parent 3b20d8f9ff9b7ae986d17e6c67ad1afb1dd92fd2 includes intervening DIAG-only changes, preserved. No original transfer, hardware, firmware or deployment.
+
+## 24F
+Semantic C for foreground selection after actual no-op response callback and three read-only readiness gates. Historical local result 17408 comparisons, 421216 steps, 24624 reads,9216 writes; exact source/test/result blobs verified against owner-local files. Both matching backup runs and negative control recorded by preceding session, not rerun here. Current session actual SDCC4.5.0 compilation exit0; 9437 textual REL bytes. See exact test and result. This is post-callback selection only, not full scheduler or endpoint transfer.
+
+## 24G
+New original-equivalence C model for A58D in stable synthetic memory, using 24F gates. Both data readiness and status readiness required; any of three busy observations prevents preparation. Original admitted path builds 16-byte header with tag and error-dependent status (2 when IRAM42 nonzero, otherwise0); sense construction is independently controlled by logical sense slot, not equivalent to error flag. Nonzero sense builds 18-byte fixed-format payload from original CODE table through explicit read callback and supplied context bytes. Copies logical sense buffer, stages status in one of two existing paths, clears selected sense slot for logical<15, clears selected state bit, updates tag and command-slot bookkeeping and selects B974. Includes exact counter wrap in synthetic zero-count fixture; no physical reachability or proof of valid ownership. The original C-lift and model are compared through return from A58D, not through B974 or subsequent delivery. 935F busy poll only immediate-ready observation after engine start; other asynchronous behaviors not qualified. The C model assumes stable memory; original panic branch with length>64 not implemented as a reachable state of this scope. Code-table values read from verified original input locally, not committed. No inference of physical transport or complete ABI equivalence.
+
+Actual 2384 cases, 2304 admitted,80 readiness/busy waits, both code views, all four register banks, both direction paths, logical0/2/15, sense0/4/37, error0/1 independent, selected flags and phase observations. 172560 reads,424896 writes,2127184 translated steps per pass. Exact ordered XDATA addresses/values and selected state compared; strict missing reads rejected; both backup outputs byte-identical SHA256 7b947c8034e4caaea5cdab1b63e5a7ee467da5fcf2c8a8284b53411142dea7fd. Negative inversion of error-dependent status rejected at first differing ordered write (exit1). GCC14.2.0/Python3.13.5. Actual source-only compile SDCC4.5.0 exit0,15067 textual REL bytes. No linked target run or target ABI proof.
+
+## Reproduction
+```sh
+python3 research/boot/phase22/w2_foreground24_test.py /owner-local/phase16 /owner-local/verified_flash.bin
+python3 research/boot/phase22/w2_status24_test.py /owner-local/phase16 /owner-local/verified_flash.bin
+```
+For compile, copy exact source files to separate own role scratch using approved runner, pinned compiler and explicit pinned include paths as in 24E. No binaries exported. Next B974 acknowledgement/retirement and data path preparation 7FF5/CC0F, then bounded composition with actual foreground. Formal audit gates unchanged.

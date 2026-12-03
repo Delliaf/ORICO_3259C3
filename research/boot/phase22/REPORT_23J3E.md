@@ -1,0 +1,17 @@
+# Phase 23J.3e — same-CPU IDENTIFY callback-chain replay
+
+Dependency 0a7554e2dea39a9eb6fe71f2813ffa9666100a6a (J3d). Prior input and dependency pins in REPORT_23J3D.md and INTEGRATION_23J3D.md. Same local verified Phase16 and two DIAG021 raw flash inputs, GCC14.2.0/Python3.13.5. Generated W2 lift, not a native independent emulator. No hardware commands.
+
+## Experiment
+Preserve CPU, IRAM, SFR and XDATA across all turns of the original C452/A11D/B70E/BA82/B907/D883/5CCB chain. Host calls callback address actually published by previous turn after checking it against expected address, installs return sentinel and callback pair at each turn; this is not execution of actual scheduler. Explicit zero defaults for unseeded XDATA; independent fixture events for 7098 readiness, descriptor630F status, timers, transfer completion6387, staged IDENTIFY bytes, and UART TI. No physical DMA implementation. Both W2 code views, four PSW register-bank selections, synthetic context0/1, mode0E; state34=1 for initial branch and2 for others. Context-to-port mapping not proved.
+- All scenarios execute C452 and A11D; verify actual descriptor EC and owner6312, remaining count1. First B70E sees not-ready and retains callback.
+- 16 poll timeouts: timer7E2D=0 -> CBAD, error3414 bit1.
+- 16 ATA status failures: supplied630F=41 -> B70E accepts status copy, BA82 schedules CBAD, 3414 bit2.
+- 16 transfer timeouts: supplied630F=40 -> BA82 sets6387, B907 waits then timer7E19=0 -> CBAD,3414 bit3. No parser or UART TX in these three families.
+- 48 other scenarios: external staged-buffer fixture plus clear6387; actual B907/D883 transmit64/7C with two separately supplied TI events after polling, pop real callback5CCB. 16 initial state1 accepts synthetic word2=738C to CE0F with three new continuations (not executed). 16 state2 with selected observed header3600=22/3604..05=7800 rejects via18CF ->CBAD/3415.bit1. 16 state2 with synthetic word2=738C accepted by original18CF, actual190B..1BAF and1BB4 then5D3A ->4B5D, 3FA9+context=1 and exact count7814037168 propagated from36C8 to3E08+6*ctx and4CFE+120*ctx. Fixtures use measured count and word217=5400, not a full actual snapshot or actual accepted device transaction. No reads/writes of37B2..B3 or4C00..03 in the executed 5CCB path in any of these48 sessions. This excludes the tested successful parser chain as direct RPM cache producer under these conditions; not global proof. CF44 reset clear spans3000..4FEF (prior W01), but no nonzero RPM producer established.
+- No execution of terminal CBAD, selected next callback, whole firmware scheduler, physical data completion or host USB response.
+
+## Results
+96 original reference sessions/688 callback turns,6144 reads,108960 writes,377152 generated steps,96 explicitly injected TI events; two identical outputs from separate equal baseline flash inputs. Mutant withholding transfer-gate clear detected by assertion. Not new C differential cases; these are original chained assertions. Exact source blob05247e74f9b75137c2c37f3a4a775c421f2e5454, result7bd38c4c89e138ac6c7282a39bb77a2d1a8baf0b, result SHA256 f6d15acc4dc8b98c18c117004c000950e4952f4aa4888dde38cb4b5432d0f996.
+Reproduce: python3 research/boot/phase22/w2_identify_chain23.py /owner-local/phase16 /owner-local/verified_flash.bin
+Next: execute actual CE0F/D0A7/DD9A/C922/D042 transition sequence and return to second IDENTIFY, dynamic RPM writer survey, data continuation5DB6/DF45, independent native core. No patch/hardware/release.

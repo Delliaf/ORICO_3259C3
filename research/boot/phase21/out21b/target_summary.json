@@ -1,0 +1,70 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "scope": "bounded original instructions, fixed synthetic SFR/XDATA, no physical mapping; descriptors normalized only iInterface",
+  "target_w1_b0_context_write_cases": 196608,
+  "target_w1_b1_f011_f111_gpio_cases": 65536,
+  "target_w2_uas": [
+    {
+      "cpu": "573E",
+      "ep": [
+        [
+          1,
+          1024,
+          1,
+          true
+        ],
+        [
+          130,
+          1024,
+          2,
+          true
+        ],
+        [
+          131,
+          1024,
+          3,
+          true
+        ],
+        [
+          4,
+          1024,
+          4,
+          true
+        ]
+      ],
+      "normalized_sha256": "972c58c898a4ddee100e7030112271bdce903186e7001fd46c0dc320ef032cc0",
+      "span": 77
+    },
+    {
+      "cpu": "57AB",
+      "ep": [
+        [
+          1,
+          512,
+          1,
+          false
+        ],
+        [
+          130,
+          512,
+          2,
+          false
+        ],
+        [
+          131,
+          512,
+          3,
+          false
+        ],
+        [
+          4,
+          512,
+          4,
+          false
+        ]
+      ],
+      "normalized_sha256": "d0f7f9c6ac4711dc1008f185dd962782c451662028b8b9cd9890ff7b9e5259bf",
+      "span": 53
+    }
+  ]
+}

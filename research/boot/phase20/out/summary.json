@@ -1,0 +1,37 @@
+{
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "callback_pairs": 6,
+  "callback_sites": 9,
+  "cases": {
+    "callback_literal_candidate": 1020,
+    "exhaustive_switch_key": 131584,
+    "first_match": 1,
+    "inline_copy4": 476,
+    "negative_copy": 4,
+    "negative_lookup": 8,
+    "sense_index_fragment": 2304,
+    "switch_cross_bank": 204
+  },
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "contexts": {
+    "W1b0": 20911,
+    "W1b1": 4270,
+    "W2both": 29363
+  },
+  "inline_calls": 17,
+  "literal_pair_writes": 388,
+  "movc_origin_classes": {
+    "computed-sense-table": 9,
+    "dual-dptr-copy": 1,
+    "inline-runtime": 18,
+    "local-base-across-call": 2,
+    "local-literal-base": 25,
+    "register-pair": 7
+  },
+  "other_direct_pair_writes": 10,
+  "scope": "logical CODE, conditional selector0, synthetic XDATA, prior host C machine reference; no native SDCC/Ghidra/hardware execution or global target completeness",
+  "steps": 7169385,
+  "switch_entries": 47,
+  "switch_tables": 4,
+  "unique_literal_targets": 182
+}

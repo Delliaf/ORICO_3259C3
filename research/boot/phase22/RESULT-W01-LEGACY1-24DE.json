@@ -1,0 +1,493 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-W01-LEGACY1-24DE",
+  "revision": 1,
+  "task_id": "legacy-issue-1/Phase24D-E (LEAD task ID pending)",
+  "role": "W01",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W01-mptool-deep",
+  "checkpoint": "496e63d7213d733f1b3821f4950a9e00576879f2",
+  "source": [
+    {
+      "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+      "path": "research/boot/phase22/jm_w2_inquiry24.c",
+      "blob": "d2a41800e9f2d35205c09471d22f3f1dbbf9fb6b"
+    },
+    {
+      "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+      "path": "research/boot/phase22/w2_inquiry24_test.py",
+      "blob": "1d717a6c1cdf4ddbe95c1e9a20024dcf2e71c14d"
+    },
+    {
+      "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+      "path": "research/boot/phase22/w2_inquiry24.json",
+      "blob": "68654c69e8cd0eecc427779929cd981d36c5518b"
+    },
+    {
+      "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+      "path": "research/boot/phase22/jm_w2_ingress24.c",
+      "blob": "5cfa839835f9964ab95861321794587c60e2a96a"
+    },
+    {
+      "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+      "path": "research/boot/phase22/w2_ingress24_test.py",
+      "blob": "80dd6c3efa95a343d3af7db52da00af84db3cbb2"
+    },
+    {
+      "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+      "path": "research/boot/phase22/w2_ingress24.json",
+      "blob": "b35e429d6127935d8089ea2ea599d314dad71200"
+    },
+    {
+      "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+      "path": "research/boot/phase22/REPORT_24D.md",
+      "blob": "0896248e04ee7dabc07617c76c0a5644be2890d9"
+    },
+    {
+      "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+      "path": "research/boot/phase22/reconstruction_registry24d.json",
+      "blob": "d7d2cfe5515ed9ba003ade67d084d019ede35bd4"
+    },
+    {
+      "commit": "496e63d7213d733f1b3821f4950a9e00576879f2",
+      "path": "research/boot/phase22/w2_inquiry_route24.py",
+      "blob": "6c5ae7ac6c935521ab04709af2fcb6aecdaa3499"
+    },
+    {
+      "commit": "496e63d7213d733f1b3821f4950a9e00576879f2",
+      "path": "research/boot/phase22/w2_inquiry_route24.json",
+      "blob": "2e6ff0c36e89618b7093a4c074dfc37d9260a6e9"
+    },
+    {
+      "commit": "496e63d7213d733f1b3821f4950a9e00576879f2",
+      "path": "research/boot/phase22/REPORT_24E.md",
+      "blob": "27969dd828c1a599162e4afbf417e04994978074"
+    },
+    {
+      "commit": "496e63d7213d733f1b3821f4950a9e00576879f2",
+      "path": "research/boot/phase22/reconstruction_registry24e.json",
+      "blob": "37a2a343c47bc525ecf4a3c3fd9bcef1009c3179"
+    },
+    {
+      "commit": "496e63d7213d733f1b3821f4950a9e00576879f2",
+      "path": "research/boot/phase22/target_compile24d.json",
+      "blob": "e08dbe41bddcf504bab1f074892f6c6f69912583"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "496e63d7213d733f1b3821f4950a9e00576879f2",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "e00c949c5a30cd44fd925da9805eb6c9347c65ac"
+    },
+    {
+      "commit": "ba01f9b61600d0cea0a5a3139abcbb214f375a4d",
+      "path": "emulator/HANDOFF.md",
+      "blob": "6fc40ff194df411818058f560f8a35baeb07dff7"
+    },
+    {
+      "commit": "84d5c0d0c979eda5b180cf8f3262b3acaad2a9ff",
+      "path": "tools/ghidra-jms56x/HANDOFF.md",
+      "blob": "e38885d61551209931b81945b5d9f79cf2e74c0c"
+    },
+    {
+      "commit": "7a01ed1e5776fd7ef8d0fce6436997e28eb0b615",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "6f5348c1fe97af46ee39b2aa07e4ee557ca6cc97"
+    },
+    {
+      "commit": "f6c50ad11434aaed4d3c19aa07167854bd828e05",
+      "path": "release/handoffs/resume.json",
+      "blob": "e9c95870680e55a188c2942757d50b526984dbc8"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+      "path": "docs/integration/adoption/CARRY-CONTRACT.md",
+      "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner-local Phase16 unified research archive",
+      "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+      "availability": "verified_local",
+      "scope": "Private local only; extracted manifest rechecked; rehash on resume; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+    },
+    {
+      "label": "Two matching owner-local raw Flash copies",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "512 KiB each; never send to CI or development Git; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+    },
+    {
+      "label": "Generated W2 reference lift",
+      "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+      "availability": "verified_local",
+      "scope": "Private generated reference; not independent native execution; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+    }
+  ],
+  "claims": [],
+  "affected_loci": [
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0x55D1",
+      "end": "0x55D1",
+      "context": "Bounded original semantic source or connected original witness, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xC06E",
+      "end": "0xC06E",
+      "context": "Bounded original semantic source or connected original witness, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xD64C",
+      "end": "0xD64C",
+      "context": "Bounded original semantic source or connected original witness, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xD283",
+      "end": "0xD283",
+      "context": "Bounded original semantic source or connected original witness, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0x82D0",
+      "end": "0x82D0",
+      "context": "Bounded original semantic source or connected original witness, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0x1E99",
+      "end": "0x1E99",
+      "context": "Bounded original semantic source or connected original witness, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0x7710",
+      "end": "0x7710",
+      "context": "Bounded original semantic source or connected original witness, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0x7B0D",
+      "end": "0x7B0D",
+      "context": "Bounded original semantic source or connected original witness, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0x8AAE",
+      "end": "0x8AAE",
+      "context": "Bounded original semantic source or connected original witness, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0x48EA",
+      "end": "0x48EA",
+      "context": "Bounded original semantic source or connected original witness, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0x5DB6",
+      "end": "0x5DB6",
+      "context": "Bounded original semantic source or connected original witness, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xDF45",
+      "end": "0xDF45",
+      "context": "Bounded original semantic source or connected original witness, no firmware change"
+    }
+  ],
+  "tests": [
+    {
+      "id": "W01-24D-inquiry",
+      "source": [
+        {
+          "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+          "path": "research/boot/phase22/jm_w2_inquiry24.c",
+          "blob": "d2a41800e9f2d35205c09471d22f3f1dbbf9fb6b"
+        },
+        {
+          "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+          "path": "research/boot/phase22/w2_inquiry24_test.py",
+          "blob": "1d717a6c1cdf4ddbe95c1e9a20024dcf2e71c14d"
+        },
+        {
+          "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+          "path": "research/boot/phase22/w2_inquiry24.json",
+          "blob": "68654c69e8cd0eecc427779929cd981d36c5518b"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Private local only; extracted manifest rechecked; rehash on resume; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        },
+        {
+          "label": "Two matching owner-local raw Flash copies",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "512 KiB each; never send to CI or development Git; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        },
+        {
+          "label": "Generated W2 reference lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "verified_local",
+          "scope": "Private generated reference; not independent native execution; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        }
+      ],
+      "command": "python3 research/boot/phase22/w2_inquiry24_test.py /owner-local/phase16 /owner-local/verified_flash.bin (both copies)",
+      "tool_versions": {
+        "GCC": "14.2.0",
+        "Python": "3.13.5"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Bounded expected state and ordered reference comparisons; repeat exact",
+      "actual": "28640 exact comparisons,4034040 steps, identical reports",
+      "result_sha256": "8e7a972aa6fd3463642756caf810dfbc1427381502e77ed255630dfee661a977",
+      "limitations": [
+        "Stable selected CDB/flags and synthetic flat memory, no actual USB delivery, IRQ/DMA/freshness or physical mapping.",
+        "B1 only, no general inquiry page qualification; same-CPU route ends at data/status selection before endpoint transfer.",
+        "SDCC individual object compile, no target link/native execution or placement. Original-reference generated lift is not independent native oracle.",
+        "Original unmodified, no hardware or release. Formal F03/F05 gates unchanged."
+      ],
+      "oracle": "Semantic C differential or separate expected continuation/state assertions",
+      "engine": "Owner-local Phase16 W2 generated C lift",
+      "negative_controls": [
+        "Inverted clamp rejected exit1"
+      ]
+    },
+    {
+      "id": "W01-24D-ingress",
+      "source": [
+        {
+          "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+          "path": "research/boot/phase22/jm_w2_ingress24.c",
+          "blob": "5cfa839835f9964ab95861321794587c60e2a96a"
+        },
+        {
+          "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+          "path": "research/boot/phase22/w2_ingress24_test.py",
+          "blob": "80dd6c3efa95a343d3af7db52da00af84db3cbb2"
+        },
+        {
+          "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+          "path": "research/boot/phase22/w2_ingress24.json",
+          "blob": "b35e429d6127935d8089ea2ea599d314dad71200"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Private local only; extracted manifest rechecked; rehash on resume; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        },
+        {
+          "label": "Two matching owner-local raw Flash copies",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "512 KiB each; never send to CI or development Git; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        },
+        {
+          "label": "Generated W2 reference lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "verified_local",
+          "scope": "Private generated reference; not independent native execution; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        }
+      ],
+      "command": "python3 research/boot/phase22/w2_ingress24_test.py /owner-local/phase16 /owner-local/verified_flash.bin (both copies)",
+      "tool_versions": {
+        "GCC": "14.2.0",
+        "Python": "3.13.5"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Bounded expected state and ordered reference comparisons; repeat exact",
+      "actual": "1024 exact comparisons,177152 steps, identical reports",
+      "result_sha256": "d6bd30c657e027a552e86a257d2df761321225015a8b0550a0efa0ac5f2d6720",
+      "limitations": [
+        "Stable selected CDB/flags and synthetic flat memory, no actual USB delivery, IRQ/DMA/freshness or physical mapping.",
+        "B1 only, no general inquiry page qualification; same-CPU route ends at data/status selection before endpoint transfer.",
+        "SDCC individual object compile, no target link/native execution or placement. Original-reference generated lift is not independent native oracle.",
+        "Original unmodified, no hardware or release. Formal F03/F05 gates unchanged."
+      ],
+      "oracle": "Semantic C differential or separate expected continuation/state assertions",
+      "engine": "Owner-local Phase16 W2 generated C lift",
+      "negative_controls": [
+        "Identity map rejected exit1"
+      ]
+    },
+    {
+      "id": "W01-24E-route",
+      "source": [
+        {
+          "commit": "496e63d7213d733f1b3821f4950a9e00576879f2",
+          "path": "research/boot/phase22/w2_inquiry_route24.py",
+          "blob": "6c5ae7ac6c935521ab04709af2fcb6aecdaa3499"
+        },
+        {
+          "commit": "496e63d7213d733f1b3821f4950a9e00576879f2",
+          "path": "research/boot/phase22/w2_inquiry_route24.json",
+          "blob": "2e6ff0c36e89618b7093a4c074dfc37d9260a6e9"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Private local only; extracted manifest rechecked; rehash on resume; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        },
+        {
+          "label": "Two matching owner-local raw Flash copies",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "512 KiB each; never send to CI or development Git; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        },
+        {
+          "label": "Generated W2 reference lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "verified_local",
+          "scope": "Private generated reference; not independent native execution; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        }
+      ],
+      "command": "python3 research/boot/phase22/w2_inquiry_route24.py /owner-local/phase16 /owner-local/verified_flash.bin (both copies)",
+      "tool_versions": {
+        "GCC": "14.2.0",
+        "Python": "3.13.5"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Bounded expected state and ordered reference comparisons; repeat exact",
+      "actual": "1152 connected sessions,6912 turns,856192 steps, 192 data route/64 zero allocation/896 reject; exact repeat",
+      "result_sha256": "c68a47b2401abcd600948039da956ce6d8d2aff6554ba300223ebf11617759e1",
+      "limitations": [
+        "Stable selected CDB/flags and synthetic flat memory, no actual USB delivery, IRQ/DMA/freshness or physical mapping.",
+        "B1 only, no general inquiry page qualification; same-CPU route ends at data/status selection before endpoint transfer.",
+        "SDCC individual object compile, no target link/native execution or placement. Original-reference generated lift is not independent native oracle.",
+        "Original unmodified, no hardware or release. Formal F03/F05 gates unchanged."
+      ],
+      "oracle": "Semantic C differential or separate expected continuation/state assertions",
+      "engine": "Owner-local Phase16 W2 generated C lift",
+      "negative_controls": [
+        "Swapped transport direction expected route rejected exit1"
+      ]
+    },
+    {
+      "id": "W01-24E-SDCC",
+      "source": [
+        {
+          "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+          "path": "research/boot/phase22/jm_w2_inquiry24.c",
+          "blob": "d2a41800e9f2d35205c09471d22f3f1dbbf9fb6b"
+        },
+        {
+          "commit": "ef61d2ea293d8c4dbaefd5d5ebaa7f739a52fc75",
+          "path": "research/boot/phase22/jm_w2_ingress24.c",
+          "blob": "5cfa839835f9964ab95861321794587c60e2a96a"
+        },
+        {
+          "commit": "496e63d7213d733f1b3821f4950a9e00576879f2",
+          "path": "research/boot/phase22/target_compile24d.json",
+          "blob": "e08dbe41bddcf504bab1f074892f6c6f69912583"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --light w01; pinned SDCC4.5.0 --model-small -mmcs51 --std-c11 --opt-code-size --nostdinc -I pinned includes -c each source",
+      "tool_versions": {
+        "SDCC": "4.5.0 #15242"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Both exact modules compile",
+      "actual": "2/2 exit0, no diagnostics; REL lengths 9450/6709, hashes in target_compile24d.json",
+      "result_sha256": null,
+      "limitations": [
+        "Stable selected CDB/flags and synthetic flat memory, no actual USB delivery, IRQ/DMA/freshness or physical mapping.",
+        "B1 only, no general inquiry page qualification; same-CPU route ends at data/status selection before endpoint transfer.",
+        "SDCC individual object compile, no target link/native execution or placement. Original-reference generated lift is not independent native oracle.",
+        "Original unmodified, no hardware or release. Formal F03/F05 gates unchanged."
+      ],
+      "oracle": "Compiler diagnostics and exact source blob checks",
+      "engine": "SDCC mcs51",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Stable selected CDB/flags and synthetic flat memory, no actual USB delivery, IRQ/DMA/freshness or physical mapping.",
+    "B1 only, no general inquiry page qualification; same-CPU route ends at data/status selection before endpoint transfer.",
+    "SDCC individual object compile, no target link/native execution or placement. Original-reference generated lift is not independent native oracle.",
+    "Original unmodified, no hardware or release. Formal F03/F05 gates unchanged."
+  ],
+  "negative_results": [
+    "Isolated invalid B1 can set internal status4 with error; connected normal ingress clears length and selects status route, no transport completion proven.",
+    "Three wrong model/oracle controls rejected. Initial extra foreground turn expectation corrected.",
+    "GitHub API errors during publication; verified nonoverlap and retried with exact tree, preserved DIAG8a/b."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "EMU",
+    "GHIDRA",
+    "CLASSIC",
+    "W08",
+    "DIAG"
+  ],
+  "handoff": {
+    "commit": "496e63d7213d733f1b3821f4950a9e00576879f2",
+    "path": "research/boot/phase22/HANDOFF.md",
+    "blob": "b43a25db90a5c59f67a955dc3e5291aab1a733ac"
+  },
+  "requested_stage": "source",
+  "status": "submitted"
+}

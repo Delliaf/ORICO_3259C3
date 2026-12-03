@@ -1,0 +1,42 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "scope": "original node routines on one synthetic VM per session; explicit dispatcher prefix only, no target/RET/IRQ/hardware execution",
+  "views": [
+    {
+      "counts": {
+        "dispatch": 2016,
+        "init": 576,
+        "insert": 1728,
+        "producer": 576,
+        "reads": 29952,
+        "remove": 1728,
+        "remove_current": 576,
+        "remove_other": 1152,
+        "sessions": 576,
+        "writes": 27648
+      },
+      "handler": "ADA0",
+      "literal_node_count": 3,
+      "sentinel": "E7D9",
+      "view": 0
+    },
+    {
+      "counts": {
+        "dispatch": 2016,
+        "init": 576,
+        "insert": 1728,
+        "producer": 576,
+        "reads": 29952,
+        "remove": 1728,
+        "remove_current": 576,
+        "remove_other": 1152,
+        "sessions": 576,
+        "writes": 28800
+      },
+      "handler": "2615",
+      "literal_node_count": 4,
+      "sentinel": "D25B",
+      "view": 1
+    }
+  ]
+}

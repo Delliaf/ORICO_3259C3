@@ -1,0 +1,47 @@
+{
+  "checkpoint": "DIAG.7c",
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "environment": {
+    "python": "3.13.5",
+    "tk": "8.6",
+    "display": "Linux Xvfb"
+  },
+  "runs": [
+    {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    {
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "exit": 0
+    }
+  ],
+  "test_groups": [
+    "export",
+    "gui",
+    "native",
+    "reject",
+    "response",
+    "session",
+    "timing",
+    "uart"
+  ],
+  "cli": {
+    "fixed_pair": 0,
+    "reject_live": 2,
+    "reject_overwrite": 2
+  },
+  "catalog_sha256": "704f593cce46cac76aa386ae185d3cbdf8f16a32a7584af38c1b150de1f339d8",
+  "not_run": [
+    "Windows runtime",
+    "EXE packaging",
+    "fresh native export",
+    "full GUI interactions",
+    "hardware",
+    "live transport"
+  ]
+}

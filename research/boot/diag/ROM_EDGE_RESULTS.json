@@ -1,0 +1,51 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "views": {
+    "w1b0": {
+      "instructions": 20911,
+      "direct_edges": 5235,
+      "external_or_nonboundary": 0,
+      "computed_sites": 18,
+      "literal_sfr_pairs": 81,
+      "distinct_pair_targets": 58,
+      "direct_sfr_references": 178,
+      "paired_writer_consumer_cases": 2232,
+      "sfr_jump_consumers": [
+        "AB37",
+        "AB49",
+        "AB5B",
+        "AC2B",
+        "AC3A",
+        "AC49",
+        "AC58"
+      ]
+    },
+    "w1b1": {
+      "instructions": 4270,
+      "direct_edges": 1021,
+      "external_or_nonboundary": 0,
+      "computed_sites": 7,
+      "literal_sfr_pairs": 31,
+      "distinct_pair_targets": 20,
+      "direct_sfr_references": 72,
+      "paired_writer_consumer_cases": 472,
+      "sfr_jump_consumers": [
+        "2575",
+        "25F9",
+        "2613",
+        "2740"
+      ]
+    },
+    "w2": {
+      "instructions": 29363,
+      "direct_edges": 5225,
+      "external_or_nonboundary": 0,
+      "computed_sites": 13,
+      "literal_sfr_pairs": 0,
+      "direct_sfr_references": 0,
+      "paired_writer_consumer_cases": 0
+    }
+  },
+  "full_result_sha256": "925700b6e28e3f8f9a3d8d0eeb73c746c481f6a5995858316c7a3bb3a50d8627",
+  "scope": "classified instructions and local separate fragments, no ROM or hardware proof"
+}

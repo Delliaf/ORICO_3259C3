@@ -1,0 +1,16 @@
+space,address_or_range,bits,proposed_name,code_evidence,grade,hardware_confirmation,notes
+W2 XDATA,7280,5,USB3_IDDQ_CTRL,CC4F/CC5D/D0EA; vendor labels AFBB/AFCD; 13 JMS578 payloads,B,no,Code operations A; PHY semantics strong inference not HDD rail
+W2 XDATA,7072,0:1,USB_CTRL_7072,CC56/D0E3/D8C3; 561 and 567 candidate sequence,B,no,Exact RMW order A; individual bits unknown
+W2 XDATA,0002,4,VBUS_STATE_CANDIDATE,D903 and B899 labels; 561 W2 and MFG tests,B,no,Physical polarity unknown
+W1 XDATA,FB03/FB08,byte,GPIO_MUX_SELECTION_CANDIDATE,b0 844B/8451 b1 119E/11A4,B,no,Selection values 06/13 in test
+W1 XDATA,FB09,byte,GPIO9_SELECTION_CANDIDATE,b0 86D1=09 b1 15F5=03,B,no,Logical numbering not physical pin
+W1 XDATA,FA06/FA13,byte,GPIO_CONFIG_CANDIDATE,b0 8457/845D/8463/8468/84D6/84DC,B,no,Save clear restore
+W1 XDATA,FAA6/FAB3,byte,GPIO_SAMPLE_CANDIDATE,b0 84A7/84B4/84C1/84C7,B,no,GPIO-3/8 diagnostic
+W1 XDATA,FBFF,1:0,GMUX_BOND_STATUS,b0 8479 label 862D; 848D mask03 xor03,B,no,Bonding check; do not bypass
+W1 XDATA,FA00+index,byte,PAD_CONTROL_CANDIDATE,b0 A212/921A and GPIO check,B,no,Also used for LED; no rail/polarity claim
+W1 XDATA,EC86/ECA4,byte-indexed,LED_PAD_LOOKUP,b0 A212/9264/9F90/9F99,B,no,Runtime XRAM not proven EEPROM
+W1 XDATA,EBC6+SFR96,byte,LED_STATUS_TABLE,b0 A228/921A,B,no,Status1 ->08 otherwise09
+W1 XDATA,FC02,byte,EXEC_MODE_SELECTOR,b0 A6A8 and 6239/AAD1; b1 2297/2727/2354; 3 561 donors,B,no,Mode selection exact; no proof physical flash bank
+W1 XDATA,FC3C,byte,MODE_ASSOCIATED_CTRL,AD52/277E=80; 235A=60; 561 donors,C,no,Exact writes A; role unknown
+W1 XDATA,FC3D,byte,MODE_ASSOCIATED_CTRL,6233=87/22B7=CF; 561 donors,C,no,Exact writes A; role unknown
+W1 XDATA,F0F4/F1F4/F2F4/F3F4,byte,HOST_DEVICE_MODE_CANDIDATE,reset writes and b0 95D6/A114; phase3 labels,B,no,Physical HDD power not proved

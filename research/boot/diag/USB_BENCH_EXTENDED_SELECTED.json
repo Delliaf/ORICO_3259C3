@@ -1,0 +1,109 @@
+{
+  "schema": "orico.diag.hardware.extended.v1",
+  "source": "owner trial 0.2.0",
+  "provenance": "host observation, non-atomic, not reset default",
+  "scsi_good": 577,
+  "other_ok": 4,
+  "profile_identity_verified": false,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "source_hashes": {
+    "report": "79a27ab752f5c265fffddd2bb5dfb8cd076d21250ba722039f5bda2c6659503b",
+    "w2_ram": "8050432d3880f54066291b0e042fe984f26311927a057a3098c314a3675cedd1",
+    "d000_efff": "472f50a5f4602c40c142c6a7bec1630a72bf148b7a9b603d09e9d682a43f44a5",
+    "flash_pass1": "ff37d3babdddfc8bbd784b3f7267429939cec0e62b7458acf1154bcdfa7f9c8d",
+    "flash_pass2": "ff37d3babdddfc8bbd784b3f7267429939cec0e62b7458acf1154bcdfa7f9c8d"
+  },
+  "w2_ram": {
+    "unique_bytes": 7152,
+    "matched_rows": 224,
+    "passes": 2,
+    "differences": 0,
+    "zero": 6590,
+    "ff": 80,
+    "other": 482,
+    "prior_trial_changed_bytes": 2,
+    "changes": [
+      {
+        "address": "342C",
+        "old": "00",
+        "new": "FF"
+      },
+      {
+        "address": "342E",
+        "old": "EA",
+        "new": "E5"
+      }
+    ],
+    "selected_hex": {
+      "3470": "0c000100c7d820029f00a14013a1",
+      "3508": "02",
+      "3601": "03450078",
+      "34A5": "69010007",
+      "34F8": "0e00000000000000",
+      "4C6D": "0100001770"
+    },
+    "driver_call_ms": {
+      "min": 0.237,
+      "median": 0.314,
+      "max": 0.437
+    }
+  },
+  "d000_efff": {
+    "unique_bytes": 8192,
+    "matched_rows": 256,
+    "passes": 2,
+    "differences": 0,
+    "zero": 4317,
+    "ff": 25,
+    "other": 3850,
+    "baseline_exact_ranges": [
+      [
+        "1D000",
+        "1EFFF"
+      ],
+      [
+        "3D000",
+        "3EFFF"
+      ]
+    ],
+    "physical_alias_mechanism": "unknown",
+    "w1_runtime_ram_verified": false,
+    "driver_call_ms": {
+      "min": 0.241,
+      "median": 0.3185,
+      "max": 2.733
+    }
+  },
+  "flash": {
+    "bytes_per_file": 524288,
+    "matched_chunks": 32,
+    "chunk_size": 32768,
+    "unique_chunks_per_pass": 1,
+    "passes_equal": true,
+    "valid_complete_backup": false,
+    "first_chunk_matches_baseline": true,
+    "first_chunk_sha256": "a97a5ed6ab9dfdd5abf7edef72fb7d827f8b700ec6634ad7f63ed6e8e4a15a47",
+    "differing_bytes_from_baseline": 450166,
+    "root_cause": "FA address supplied in CDB[5:8] instead of [8:11]",
+    "driver_call_ms": {
+      "min": 21.231,
+      "median": 21.316,
+      "max": 21.403
+    }
+  },
+  "new_trial": {
+    "version": "0.2.1",
+    "expected_scsi": 589,
+    "synthetic_tests": 59,
+    "synthetic_repeat": 2,
+    "physical": "NOT RUN",
+    "original_cases": {
+      "correct_fa": 16,
+      "old_fa": 16,
+      "old_nonzero_address_lost": 15,
+      "fd_read_cases": 1280
+    },
+    "archive_sha256": "c2aac5669c0bc88b9da71daac3d2aa09d3ae03939d296d5d1f3c894014d153b6"
+  },
+  "raw_private_not_published": true
+}

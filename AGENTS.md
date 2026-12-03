@@ -1,0 +1,26 @@
+# AGENTS.md — ORICO firmware research
+
+## Mission and safety boundary
+Data integrity is the first priority, not throughput. Scope: owner-authorized ORICO 3259C3, project 0565, 105.1.0.7, baseline hash in firmware/baseline.json. Work offline by default. Never claim a build safe merely because it boots, CRC matches, or synthetic tests pass. No changes to the live enclosure, production HDDs, partitions, power, Windows drivers or firmware flashing unless the owner explicitly approves the particular operation. No destructive tests outside isolated sacrificial media. Never suppress ATA errors or return GOOD for failed operations. No automated flashing in CI.
+
+## Start every task
+1. Read README, STATUS, ROADMAP, docs/findings/INDEX, docs/architecture and docs/workflow. Read relevant original audit sections and linked issue.
+2. Check current main and existing branches/PRs/issues. Claim a bounded task in its GitHub issue; record scope, files, baseline SHA and dependencies. If another agent owns it, coordinate or pick a different task.
+3. Create branch research/<ID>-<slug>, fix/<ID>-<slug>, or docs/<ID>-<slug>. Use separate git worktrees; do not share mutable generated files. Do not force-push or rewrite main.
+4. Work on one subsystem or finding per change; use stable IDs from registry. New ID allocation is coordinated through issue and index. No speculative multi-subsystem patches.
+5. Record evidence with CPU/Flash address, exact bytes, code path, source and baseline hash. Separate observations, interpretations, hypotheses and external comparison. A signature is not proof of executed behavior. For corrections, append a dated amendment; do not erase history.
+6. Reproduce relevant tests; record command, tool version, inputs/hashes, expected/actual, exit status, limitations. If unavailable, say NOT RUN and why. Never claim hardware test results from simulated RAM.
+7. Update finding file or subsystem note, per-task handoff, CHANGELOG (or task-local entry for coordinator to merge), and STATUS/registry through coordinator. Open a PR linking the issue. Describe risk, affected byte ranges, validation, rollback, outstanding questions. Do not merge a firmware change without independent review and explicit release approval.
+
+## Evidence and IDs
+- F01–F08 are immutable audit finding IDs; new finding IDs F09+ coordinated centrally.
+- W01–W08 are workstreams, Txx hardware tests from audit; ADR-xxxx decisions; EXP-YYYYMMDD-<slug> experiments.
+- Evidence: A = exact bytes or reproducible local test (state what was actually tested), B = strong interpretation but unresolved hardware semantics, C = hypothesis/unknown. Hardware confirmation is a separate field. Do not silently upgrade status.
+- CPU addresses hex 0xNNNN, flash offsets 0xNNNNN, bank 0 offset +0x10000 and bank 1 +0x30000 for Window 2 only. Always state address space (CPU/IRAM/XRAM/MMIO/Flash), bank and version.
+- Treat original dump read-only; verify SHA-256, never overwrite. Store binaries, private serials, full SMART/Windows logs, credentials and generated images outside Git. Sanitise evidence, preserve useful LBA/status/timestamp without serials or personal paths. Do not upload proprietary images to a public service. Third-party sources require attribution, license review and pinned revision when actually imported.
+
+## Parallel ownership
+Each agent owns its workstream directory, issue and distinct branch. Coordinator owns root STATUS, ROADMAP, CHANGELOG, global indexes and shared symbol names. Submit proposed symbol changes in your local notes until merged. Before integration, rebase or merge updated main non-destructively, resolve semantic conflicts, and repeat affected tests. Do not interpret task reservation as a running background agent.
+
+## Definition of done
+Evidence indexed and reproducible; original data and code preserved; tests pass or blockers explicit; no unreviewed deployment; PR includes exact base SHA, changed paths, links to findings, risks, next step and handoff. Release gates in docs/validation.md apply even when user requests maximum speed. No untested patch may be labeled production-ready.

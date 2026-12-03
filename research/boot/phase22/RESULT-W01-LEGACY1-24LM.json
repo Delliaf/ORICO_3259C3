@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-W01-LEGACY1-24LM",
+  "revision": 1,
+  "task_id": "legacy-issue-1/Phase24L-M (LEAD task ID pending)",
+  "role": "W01",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W01-mptool-deep",
+  "checkpoint": "cc0aefeff485e3b943572bdc0aa0c65bb2a73d58",
+  "source": [
+    {
+      "commit": "cc0aefeff485e3b943572bdc0aa0c65bb2a73d58",
+      "path": "research/boot/phase22/jm_w2_data_prepare24.c",
+      "blob": "aa572fa279d7860bcdbaa71411983ba4e7743d17"
+    },
+    {
+      "commit": "cc0aefeff485e3b943572bdc0aa0c65bb2a73d58",
+      "path": "research/boot/phase22/jm_w2_buffer_followup24.c",
+      "blob": "83e9b81bddcc98d8a90a501a7f6379550872e5cd"
+    },
+    {
+      "commit": "cc0aefeff485e3b943572bdc0aa0c65bb2a73d58",
+      "path": "research/boot/phase22/w2_data_prepare24_test.py",
+      "blob": "dbe44cf6771a310d850680278e17c75fe18393c1"
+    },
+    {
+      "commit": "cc0aefeff485e3b943572bdc0aa0c65bb2a73d58",
+      "path": "research/boot/phase22/w2_buffer_followup24_test.py",
+      "blob": "3bc88b9cb4f65ca90a27094c0d5f1ac65c84fcda"
+    },
+    {
+      "commit": "cc0aefeff485e3b943572bdc0aa0c65bb2a73d58",
+      "path": "research/boot/phase22/w2_data_prepare24.json",
+      "blob": "0eb5f7a32d4d7a65ccd9788f09b8b7899ff8b8e6"
+    },
+    {
+      "commit": "cc0aefeff485e3b943572bdc0aa0c65bb2a73d58",
+      "path": "research/boot/phase22/w2_buffer_followup24.json",
+      "blob": "1f05ec2564c6d3446cb2da60583f27df81356490"
+    },
+    {
+      "commit": "cc0aefeff485e3b943572bdc0aa0c65bb2a73d58",
+      "path": "research/boot/phase22/REPORT_24LM.md",
+      "blob": "4576df069c3c852dc349bc46f0beb368356bf281"
+    },
+    {
+      "commit": "cc0aefeff485e3b943572bdc0aa0c65bb2a73d58",
+      "path": "research/boot/phase22/reconstruction_registry24lm.json",
+      "blob": "01bce97e4b260ceca355c80c38b3b2309fbd6469"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "cc0aefeff485e3b943572bdc0aa0c65bb2a73d58",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "399e85617a2c5963bde10b28d869d2e2bdf59371"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/HANDOFF.md",
+      "blob": "751a7c535af0fbc732a2c044be698472de755161"
+    },
+    {
+      "commit": "6ed85486e81fcaf219d1daf65a0b01eb2b8dfb76",
+      "path": "tools/ghidra-jms56x/HANDOFF.md",
+      "blob": "f9019a5741690754614174b67be3305b25d8e4b9"
+    },
+    {
+      "commit": "9642daeea67dca785d0b2577632afda9beacbe4c",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "12edd5b37eead2de80aa29315b5255b0230637bc"
+    },
+    {
+      "commit": "57690a25b7c37323f9ce8cd13b0b4083e0d2aeab",
+      "path": "release/handoffs/resume.json",
+      "blob": "4796f6e12a9f116206053126c1e683dff26ab5d1"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+      "path": "docs/integration/adoption/CARRY-CONTRACT.md",
+      "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner-local Phase16 unified research archive",
+      "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+      "availability": "verified_local",
+      "scope": "Private local only; extracted manifest rechecked; rehash on resume; historically verified; raw and lift rehashed during 24LM; no private transfer"
+    },
+    {
+      "label": "Two matching owner-local raw Flash copies",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "512 KiB each; never send to CI or development Git; historically verified; raw and lift rehashed during 24LM; no private transfer"
+    },
+    {
+      "label": "Generated W2 reference lift",
+      "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+      "availability": "verified_local",
+      "scope": "Private generated reference; not independent native execution; historically verified; raw and lift rehashed during 24LM; no private transfer"
+    }
+  ],
+  "claims": [],
+  "affected_loci": [
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0x7FF5",
+      "end": "0x7FF5",
+      "context": "Bounded original-reference semantic reconstruction, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xCC0F",
+      "end": "0xCC0F",
+      "context": "Bounded original-reference semantic reconstruction, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0x9530",
+      "end": "0x9530",
+      "context": "Bounded original-reference semantic reconstruction, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0x808A",
+      "end": "0x808A",
+      "context": "Bounded original-reference semantic reconstruction, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xB862",
+      "end": "0xB862",
+      "context": "Bounded original-reference semantic reconstruction, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xAEEE",
+      "end": "0xAEEE",
+      "context": "Bounded original-reference semantic reconstruction, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xB311",
+      "end": "0xB311",
+      "context": "Bounded original-reference semantic reconstruction, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0x9B39",
+      "end": "0x9B39",
+      "context": "Bounded original-reference semantic reconstruction, no firmware change"
+    }
+  ],
+  "tests": [
+    {
+      "id": "W01-24L-data-preparation",
+      "source": [
+        {
+          "commit": "cc0aefeff485e3b943572bdc0aa0c65bb2a73d58",
+          "path": "research/boot/phase22/jm_w2_data_prepare24.c",
+          "blob": "aa572fa279d7860bcdbaa71411983ba4e7743d17"
+        },
+        {
+          "commit": "cc0aefeff485e3b943572bdc0aa0c65bb2a73d58",
+          "path": "research/boot/phase22/w2_data_prepare24_test.py",
+          "blob": "dbe44cf6771a310d850680278e17c75fe18393c1"
+        },
+        {
+          "commit": "cc0aefeff485e3b943572bdc0aa0c65bb2a73d58",
+          "path": "research/boot/phase22/w2_data_prepare24.json",
+          "blob": "0eb5f7a32d4d7a65ccd9788f09b8b7899ff8b8e6"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Private local only; extracted manifest rechecked; rehash on resume; historically verified; rehash before original-dependent work; not accessed or transferred in 24K"
+        },
+        {
+          "label": "Two matching owner-local raw Flash copies",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "512 KiB each; never send to CI or development Git; historically verified; rehash before original-dependent work; not accessed or transferred in 24K"
+        },
+        {
+          "label": "Generated W2 reference lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "verified_local",
+          "scope": "Private generated reference; not independent native execution; historically verified; rehash before original-dependent work; not accessed or transferred in 24K"
+        }
+      ],
+      "command": "python3 research/boot/phase22/w2_data_prepare24_test.py /owner-local/phase16 /owner-local/verified_flash.bin (both matching backups, repeated final source)",
+      "tool_versions": {
+        "GCC": "14.2.0",
+        "Python": "3.13.5"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact ordered trace and state for status-byte domain, selected flags/readiness and directions",
+      "actual": "16384 scenarios,24576 turns,678080 steps; final source repeated both backups, exact reports.",
+      "result_sha256": "0836b3f54d4552e80625bd04e50829785e969e1faae1eb614cba088b28365a40",
+      "limitations": [
+        "Original generated C reference versus independent semantic C, not independent original machine-code engine; explicit stable fixture observations and finite readiness samples.",
+        "Full status byte domain for selected fixed other fields, not complete live state coverage. Buffered followup stops at status preparation; no actual DMA, external delivery, ownership/freshness or IRQ evidence.",
+        "Individual target compile only; no joint target execution, actual layout/ABI/worst-case stack, physical operation, firmware or release. No formal blocker closure."
+      ],
+      "oracle": "Semantic C vs original ordered address/value traces and selected logical CPU state",
+      "engine": "Owner-local Phase16 W2 generated C reference",
+      "negative_controls": [
+        "Pre-final source tag-byte order mutation rejected; final explicit initialization preserves exact results."
+      ]
+    },
+    {
+      "id": "W01-24M-buffer",
+      "source": [
+        {
+          "commit": "cc0aefeff485e3b943572bdc0aa0c65bb2a73d58",
+          "path": "research/boot/phase22/jm_w2_data_prepare24.c",
+          "blob": "aa572fa279d7860bcdbaa71411983ba4e7743d17"
+        },
+        {
+          "commit": "cc0aefeff485e3b943572bdc0aa0c65bb2a73d58",
+          "path": "research/boot/phase22/jm_w2_buffer_followup24.c",
+          "blob": "83e9b81bddcc98d8a90a501a7f6379550872e5cd"
+        },
+        {
+          "commit": "cc0aefeff485e3b943572bdc0aa0c65bb2a73d58",
+          "path": "research/boot/phase22/w2_buffer_followup24_test.py",
+          "blob": "3bc88b9cb4f65ca90a27094c0d5f1ac65c84fcda"
+        },
+        {
+          "commit": "cc0aefeff485e3b943572bdc0aa0c65bb2a73d58",
+          "path": "research/boot/phase22/w2_buffer_followup24.json",
+          "blob": "1f05ec2564c6d3446cb2da60583f27df81356490"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Private local only; extracted manifest rechecked; rehash on resume; historically verified; rehash before original-dependent work; not accessed or transferred in 24K"
+        },
+        {
+          "label": "Two matching owner-local raw Flash copies",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "512 KiB each; never send to CI or development Git; historically verified; rehash before original-dependent work; not accessed or transferred in 24K"
+        },
+        {
+          "label": "Generated W2 reference lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "verified_local",
+          "scope": "Private generated reference; not independent native execution; historically verified; rehash before original-dependent work; not accessed or transferred in 24K"
+        }
+      ],
+      "command": "python3 research/boot/phase22/w2_buffer_followup24_test.py /owner-local/phase16 /owner-local/verified_flash.bin (both matching backups, repeated final source)",
+      "tool_versions": {
+        "GCC": "14.2.0",
+        "Python": "3.13.5"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Connected buffered path, busy deferral and finite supplied ready sequence, exact trace/state",
+      "actual": "576 sessions,2304 turns,270864 steps; final source repeated both backups, exact reports.",
+      "result_sha256": "40feaf15d63d2663c2569a30d6a1561593792582a0ef26ae9919861315589bff",
+      "limitations": [
+        "Original generated C reference versus independent semantic C, not independent original machine-code engine; explicit stable fixture observations and finite readiness samples.",
+        "Full status byte domain for selected fixed other fields, not complete live state coverage. Buffered followup stops at status preparation; no actual DMA, external delivery, ownership/freshness or IRQ evidence.",
+        "Individual target compile only; no joint target execution, actual layout/ABI/worst-case stack, physical operation, firmware or release. No formal blocker closure."
+      ],
+      "oracle": "Semantic C vs original ordered address/value traces and selected logical CPU state",
+      "engine": "Owner-local Phase16 W2 generated C reference",
+      "negative_controls": [
+        "Swapped length bytes rejected; negative on pre-initialization source, unchanged final result."
+      ]
+    },
+    {
+      "id": "W01-24LM-compile",
+      "source": [
+        {
+          "commit": "cc0aefeff485e3b943572bdc0aa0c65bb2a73d58",
+          "path": "research/boot/phase22/jm_w2_data_prepare24.c",
+          "blob": "aa572fa279d7860bcdbaa71411983ba4e7743d17"
+        },
+        {
+          "commit": "cc0aefeff485e3b943572bdc0aa0c65bb2a73d58",
+          "path": "research/boot/phase22/jm_w2_buffer_followup24.c",
+          "blob": "83e9b81bddcc98d8a90a501a7f6379550872e5cd"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --light w01; pinned SDCC4.5.0 -mmcs51 --model-small --std-c11 --opt-code-size --nostdinc pinned include paths -c; explicit distinct output names",
+      "tool_versions": {
+        "SDCC": "4.5.0 #15242"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Both exact final C modules compile individually and named nonempty REL files exist",
+      "actual": "Final outputs17523 and4268 textual REL bytes; SHA256 5bb014442b056ea0b258001dfe1dbc3845d853a852180052e51af55b47a37dbc and27533f18b0b9e3d5a7bfd8629568cbb532965f1032c14e468b5dc5d5d8d2b281; earlier warning/name collision corrected.",
+      "result_sha256": null,
+      "limitations": [
+        "Original generated C reference versus independent semantic C, not independent original machine-code engine; explicit stable fixture observations and finite readiness samples.",
+        "Full status byte domain for selected fixed other fields, not complete live state coverage. Buffered followup stops at status preparation; no actual DMA, external delivery, ownership/freshness or IRQ evidence.",
+        "Individual target compile only; no joint target execution, actual layout/ABI/worst-case stack, physical operation, firmware or release. No formal blocker closure."
+      ],
+      "oracle": "Compiler diagnostics and exact named object verification",
+      "engine": "SDCC mcs51",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Original generated C reference versus independent semantic C, not independent original machine-code engine; explicit stable fixture observations and finite readiness samples.",
+    "Full status byte domain for selected fixed other fields, not complete live state coverage. Buffered followup stops at status preparation; no actual DMA, external delivery, ownership/freshness or IRQ evidence.",
+    "Individual target compile only; no joint target execution, actual layout/ABI/worst-case stack, physical operation, firmware or release. No formal blocker closure."
+  ],
+  "negative_results": [
+    "Incorrect tag byte order and swapped buffered length bytes detected.",
+    "Initial warning and output name collision corrected; exact final named objects exist.",
+    "No actual hardware completion or joint target execution."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "EMU",
+    "GHIDRA",
+    "CLASSIC",
+    "W08",
+    "DIAG"
+  ],
+  "handoff": {
+    "commit": "cc0aefeff485e3b943572bdc0aa0c65bb2a73d58",
+    "path": "research/boot/phase22/HANDOFF.md",
+    "blob": "2ddcd87d8e7386606dc0718ee001c68844004787"
+  },
+  "requested_stage": "source",
+  "status": "submitted"
+}

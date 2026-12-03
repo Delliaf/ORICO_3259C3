@@ -1,0 +1,36 @@
+--- a/orico_usb_trial.py
++++ b/orico_usb_trial.py
+@@ -2 +2 @@
+-"""ORICO JMS561U USB bench trial 0.2.2. Windows 11; standard library only.
++"""ORICO JMS561U USB bench trial 0.3.0. Windows 11; standard library only.
+@@ -18 +18 @@
+-VERSION = '0.2.2'
++VERSION = '0.3.0'
+@@ -23,0 +24 @@
++import foreground_diag as foreground
+@@ -56,0 +58 @@
++    if name in foreground.FIELDS:return foreground.command(name)
+@@ -119,0 +122 @@
++    if name in foreground.FIELDS:return foreground.decode(name,b)
+@@ -314 +317 @@
+-        if (operation in ('identity_e0','xd_config_identity') or operation in monitor.FIELDS or operation in bulk.FIELDS or operation in ext.FIELDS) and (vidpid(usb_id)!=(0x152d,0x0561) or target['bcdDevice']!='0007'):raise ValueError('E0/DF restricted to observed 152D:0561 revision 0007')
++        if (operation in ('identity_e0','xd_config_identity') or operation in monitor.FIELDS or operation in bulk.FIELDS or operation in ext.FIELDS or operation in foreground.FIELDS) and (vidpid(usb_id)!=(0x152d,0x0561) or target['bcdDevice']!='0007'):raise ValueError('E0/DF restricted to observed 152D:0561 revision 0007')
+@@ -415 +418 @@
+-def run_trial(path, connected=True, enable_monitor=False, enable_extended=False, port_compare=False):
++def run_trial(path, connected=True, enable_monitor=False, enable_extended=False, port_compare=False, foreground_test=False):
+@@ -422,0 +426,4 @@
++    if foreground_test:
++        if not port_compare or not connected: raise ValueError('foreground test requires connected single-spare bay mode')
++        r['trial_mode']='single_spare_bay_and_experimental_foreground'
++        r['blocked_tests']['MMIO']='five new fixed one-byte reads only after separate MMIO consent; unknown side effects'
+@@ -592 +599,6 @@
+-            r['state']=porttest.capture(scsi,r,save,time.sleep);return
++            r['state']=porttest.capture(scsi,r,save,time.sleep)
++            if r['state']!='complete' or not foreground_test:return
++            print('NEW MMIO: five one-byte reads 7054, 7E10, 7E08, 7E27, 5008. These can affect controller state or hang; physical side effects are unknown. No production disks. No retries. Enter skips.')
++            if input('Type MMIO to allow the five experimental reads: ').strip().upper()!='MMIO':
++                r['foreground_authorized']=False;save();return
++            r['foreground_authorized']=True;save();r['state']=foreground.capture(scsi,r,save);return
+@@ -658 +670 @@
+-    path=Path.cwd()/('ORICO_USB_REPORT_'+dt.datetime.now().strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:6]+'.json');run_trial(path,port_compare=True)
++    path=Path.cwd()/('ORICO_USB_REPORT_'+dt.datetime.now().strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:6]+'.json');run_trial(path,port_compare=True,foreground_test=True)
