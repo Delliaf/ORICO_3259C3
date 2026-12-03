@@ -223,3 +223,7 @@ REPORT_DIAG7U.md; four new groups,76 PASS/3 SKIP of79. Finalized power stage aft
 ## DIAG.7v — cross-stage policy observations
 
 REPORT_DIAG7V.md. Early/skip power captures now compare to full or scoped stopped standard batch; explicit capture scope, stage completion and missing evidence. Lab80 collected/77 PASS/3 SKIP. Owner-local exact host mock confirms 20 early stop shapes +1 skip; not importer end-to-end or real interrupted capture. No hardware/settings/private upload.
+
+## DIAG.7w — capture/event correlation
+
+REPORT_DIAG7W.md. New capture-events mode, 120s surrounding window, explicit provider/window coverage, estimated step ordinal only when timestamps consistent. 5 new groups,85 collected/82 PASS/3 SKIP. Synthetic only, actual event log unavailable; no live operation, physical conclusion, private upload or gate closure.
