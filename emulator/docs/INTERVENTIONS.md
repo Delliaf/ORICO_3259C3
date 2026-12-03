@@ -60,3 +60,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-AB39 native amendment
 - I08/I20: optional exact transfer setup and distinct external fresh eight-byte completion observation, no physical DMA implementation. Missing readback denies despite initialized RAM. Native matrix pending; actual exploratory AB85->7916 verified.
+
+## E4A-W2-D746-B93E amendment
+- I08/I20: exact ordered D746/B93E continuation, explicit7033 and70F5 after fresh prior transfer, retained missing-input traps. No physical register meaning claim.
