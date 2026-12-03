@@ -10,8 +10,8 @@
     6,
     17
   ],
-  "verified_checkpoint": "82696e704926a791026ee0d45847ccfe46f94820",
-  "observed_head": "82696e704926a791026ee0d45847ccfe46f94820",
+  "verified_checkpoint": "a3ffdc4113f350752b010fb3f0f961f1e32f599e",
+  "observed_head": "a3ffdc4113f350752b010fb3f0f961f1e32f599e",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -140,6 +140,11 @@
       "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
       "path": "research/boot/phase22/REPORT_24C.md",
       "blob": "6c83f550b42c9f956c09a852dc773a47bf21bafd"
+    },
+    {
+      "commit": "5707a98b04b0c164772608b5ffd4f4a811885ac4",
+      "path": "research/boot/phase22/jm_w2_identify23.c",
+      "blob": "f2b9970639f88902e7501e6bff5a0e206c6a7b9c"
     }
   ],
   "local_inputs": [
@@ -164,7 +169,7 @@
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
   "understanding": "Original 0565/105.1.0.7, W2 logical XDATA vs MMIO vs image view distinct. Published 021 exact Flash backup, 030 five new scoped observations. Owner-local inputs remain private. Current role DIAG; LEAD assigns tasks; INT/AUDIT independently review, INFRA owns lifecycle. W01 same branch separate paths, CAS fast-forward only.",
-  "current_state": "DIAG.7x/y/z: selected031/050 media comparison, original stock shared B0/B1/B2 nonzero predicate witness, integrated five-field signature. Actual report extraction matches five constants in both reports; prior031 candidate5400 vs B1=1 and first provisioning byte1. 91 collected/88 PASS/3 SKIP, both backup static results identical. No new hardware or settings.",
+  "current_state": "DIAG.8a/b: static stock geometry tail corroborates W01 word169 bit0 projection in mode0E, independent of word217. Actual exact media importer now directly qualified on031/050,14/14; strict provenance and conditional projection comparison;8 actual mutations rejected;93 collected/90 PASS/3 SKIP. No hardware changes.",
   "active_tasks": [
     "legacy #1 DIAG, PR14; no assigned new TASK ID"
   ],
@@ -181,12 +186,13 @@
     "Original cache/control read-page slices and selected response initializer checks; complete050 workbench summary and comparison, masks distinguished from settings",
     "Scoped partial importer, per-width evidence comparison and timing analysis; three published checkpoints",
     "Early finalized power stage importer including explicit skip; cross-stage policy comparison; selected Windows event temporal correlation; source-only regression and exact host mock shape check",
-    "Selected media coherence comparison and original shared B0/B1/B2 literal-store witness; integrated signature and candidate uncertainty"
+    "Selected media coherence comparison and original shared B0/B1/B2 literal-store witness; integrated signature and candidate uncertainty",
+    "Stock selected producer witness; direct actual media importer compatibility; independent historical rotation/provisioning comparison and strict selected request provenance"
   ],
   "unfinished": [
     "Fresh ATA ownership and boot/reconnect provenance, physical policy/cache/rail and actual persistence",
-    "Actual interrupted report and Windows event collector log; new module actual report end-to-end not qualified",
-    "GUI/EXE and exact private UART catalog qualification",
+    "Actual interrupted report and Windows event collector log; other modes actual end-to-end not qualified",
+    "GUI/EXE and exact private UART catalog",
     "Internal logs, physical bay mapping and actual timing origin"
   ],
   "discarded_hypotheses": [
@@ -195,9 +201,9 @@
     "Manual A/B cannot be treated as physical slot; no LUN=connector assumption."
   ],
   "limitations": [
-    "Selected standard metadata and historical candidate only; new media module synthetic fixtures, actual extraction performed independently and prior 031 verifier rerun. No fresh ATA or same-owner/device proof.",
-    "Static original selected literal stores, assumes zeroed page; B1 single-device branch, no full command execution or RC16 inference. Signature matching not running-code attestation or actual TRIM support.",
-    "No setting writes, new device commands, firmware change, private transfer or formal gate closure. GUI and private UART tests skipped."
+    "Stock selected static geometry tail only; no full original command/IRQ execution or actual runtime mode, input freshness, physical owner or actual TRIM support proven.",
+    "Real 031/050 selected importer tested locally with exact source hashes. Selected request/response fields only; no full-report authentication or actual hardware rerun.",
+    "No new hardware commands, setting writes, firmware or private transfers; GUI and two private UART tests skipped; audit/export gates retained."
   ],
   "open_questions": [
     "Which physical discovery event/selector maps to observed logical LUN? W01 J3w AEA8/first query unresolved.",
@@ -207,64 +213,17 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "DIAG7Z-media-regression",
+      "id": "DIAG8A-producer",
       "source": [
         {
-          "commit": "82696e704926a791026ee0d45847ccfe46f94820",
-          "path": "research/boot/diag/media_evidence.py",
-          "blob": "9975a63f678c5dd55eb4e86b4c898978d74800b3"
+          "commit": "a3ffdc4113f350752b010fb3f0f961f1e32f599e",
+          "path": "research/boot/diag/identify_policy_witness.py",
+          "blob": "d783892153a2d6e5f5a5d29818b057795be751ca"
         },
         {
-          "commit": "82696e704926a791026ee0d45847ccfe46f94820",
-          "path": "research/boot/diag/test_media_evidence.py",
-          "blob": "c38389da6b2496c4f3800ec4ee351d84d69b3d3a"
-        },
-        {
-          "commit": "82696e704926a791026ee0d45847ccfe46f94820",
-          "path": "research/boot/diag/orico_diagnostics.py",
-          "blob": "33925a7eb4a18e59a1fa50765508e1dd9554475c"
-        },
-        {
-          "commit": "82696e704926a791026ee0d45847ccfe46f94820",
-          "path": "research/boot/diag/REPORT_DIAG7Z.md",
-          "blob": "884caa8e797d61c677f05b0a74e7b94be03aed33"
-        }
-      ],
-      "inputs": [],
-      "command": "orico-run --heavy diag sh -c 'cd research/boot/diag && python3 -B -m unittest -v test_media_evidence && python3 -B -m unittest discover -q -s . -p \"test_*.py\"'",
-      "tool_versions": {
-        "python": "3.12.3",
-        "platform": "Ubuntu24.04"
-      },
-      "outcome": "pass",
-      "exit_code": 0,
-      "expected": "6 targeted and available regression groups pass",
-      "actual": "6/6;91 collected/88 PASS/3 SKIP; selected flags, mismatches, candidate uncertainty, five-field signature negative controls",
-      "result_sha256": null,
-      "limitations": [
-        "Selected standard metadata and historical candidate only; new media module synthetic fixtures, actual extraction performed independently and prior 031 verifier rerun. No fresh ATA or same-owner/device proof."
-      ],
-      "oracle": "Selected report shape and explicit fixture expectations",
-      "engine": "CPython unittest persistent lab",
-      "negative_controls": [
-        "raw/selected mismatch",
-        "missing or unstable candidate",
-        "one-field signature mismatches",
-        "redaction"
-      ]
-    },
-    {
-      "id": "DIAG7Y-original-static",
-      "source": [
-        {
-          "commit": "82696e704926a791026ee0d45847ccfe46f94820",
-          "path": "research/boot/diag/vpd_shared_policy_witness.py",
-          "blob": "2d300657f736f2af2495f584ef928464c1cd8cb7"
-        },
-        {
-          "commit": "82696e704926a791026ee0d45847ccfe46f94820",
-          "path": "research/boot/diag/REPORT_DIAG7Y.md",
-          "blob": "79cc0ef8f1e538a07b0db56a75967b0eeba8cad1"
+          "commit": "a3ffdc4113f350752b010fb3f0f961f1e32f599e",
+          "path": "research/boot/diag/REPORT_DIAG8A.md",
+          "blob": "35dfe6a08c8d1059fbcaa0dd0d42ccd0997e272a"
         }
       ],
       "inputs": [
@@ -275,41 +234,82 @@
           "scope": "Both exact stock images, local static VPD witness"
         }
       ],
-      "command": "python -B vpd_shared_policy_witness.py <owner-local exact baseline> (both backup copies); cmp results; changed baseline rejection",
+      "command": "python -B identify_policy_witness.py <owner-local exact baseline> (both backup copies)",
       "tool_versions": {
         "python": "local CPython3.13"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "6 span checks per image; common read and five literal response constants",
-      "actual": "Both exact stock inputs identical summary, mutated hash rejected",
-      "result_sha256": "776568f17af5135d8a9c41f572d8817eb3f3c88e91f8d131f733a9abd5ff7219",
+      "expected": "Stock geometry tail, mode and word169 bit branch checks on both banks",
+      "actual": "Both backups exact; identical summary; initial offset assertion corrected; modified input rejected",
+      "result_sha256": "0bb9a41634db6fc1ec3ee6373dac891985d0b0859b618fac155e277560ca43c1",
       "limitations": [
-        "Static original selected literal stores, assumes zeroed page; B1 single-device branch, no full command execution or RC16 inference. Signature matching not running-code attestation or actual TRIM support."
+        "Stock selected static geometry tail only; no full original command/IRQ execution or actual runtime mode, input freshness, physical owner or actual TRIM support proven."
       ],
-      "oracle": "Pinned original spans and selected literal-store effects",
-      "engine": "CPython bounded static witness",
+      "oracle": "Pinned original span and reviewed conditional branch",
+      "engine": "CPython static witness",
       "negative_controls": [
         "modified baseline rejected before inspection"
       ]
     },
     {
-      "id": "DIAG7XZ-actual-selected",
+      "id": "DIAG8B-media-regression",
       "source": [
         {
-          "commit": "82696e704926a791026ee0d45847ccfe46f94820",
-          "path": "research/boot/diag/REPORT_DIAG7X.md",
-          "blob": "08c33f40a372e0732f702d359c3cf28d8891048a"
+          "commit": "a3ffdc4113f350752b010fb3f0f961f1e32f599e",
+          "path": "research/boot/diag/media_evidence.py",
+          "blob": "2b22a4fa7adb7ba3263abed393350ff65900a5c7"
         },
         {
-          "commit": "82696e704926a791026ee0d45847ccfe46f94820",
-          "path": "research/boot/diag/REPORT_DIAG7Y.md",
-          "blob": "79cc0ef8f1e538a07b0db56a75967b0eeba8cad1"
+          "commit": "a3ffdc4113f350752b010fb3f0f961f1e32f599e",
+          "path": "research/boot/diag/test_media_evidence.py",
+          "blob": "8158051d56b509d5c8e3affd163e90d905fa4ba1"
         },
         {
-          "commit": "82696e704926a791026ee0d45847ccfe46f94820",
-          "path": "research/boot/diag/REPORT_DIAG7Z.md",
-          "blob": "884caa8e797d61c677f05b0a74e7b94be03aed33"
+          "commit": "a3ffdc4113f350752b010fb3f0f961f1e32f599e",
+          "path": "research/boot/diag/REPORT_DIAG8B.md",
+          "blob": "33b5a317895e785b4940f209db5717bf96f5c454"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy diag sh -c 'cd research/boot/diag && python3 -B -m unittest -v test_media_evidence && python3 -B -m unittest discover -q -s . -p \"test_*.py\"'",
+      "tool_versions": {
+        "python": "3.12.3",
+        "platform": "Ubuntu24.04"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "8 targeted and available regression groups",
+      "actual": "8/8;93 collected/90 PASS/3 SKIP;75 representative independent ATA rotation/word169/candidate combinations",
+      "result_sha256": null,
+      "limitations": [
+        "Synthetic fixture tests on lab; GUI and private UART skipped"
+      ],
+      "oracle": "Selected reported values and explicit expected conditions",
+      "engine": "CPython unittest persistent lab",
+      "negative_controls": [
+        "wrong recorded request name and CDB",
+        "invalid chronology and ordering",
+        "nonfinite, bool, negative duration"
+      ]
+    },
+    {
+      "id": "DIAG8B-actual-compare",
+      "source": [
+        {
+          "commit": "a3ffdc4113f350752b010fb3f0f961f1e32f599e",
+          "path": "research/boot/diag/media_evidence.py",
+          "blob": "2b22a4fa7adb7ba3263abed393350ff65900a5c7"
+        },
+        {
+          "commit": "a3ffdc4113f350752b010fb3f0f961f1e32f599e",
+          "path": "research/boot/diag/REPORT_DIAG8A.md",
+          "blob": "35dfe6a08c8d1059fbcaa0dd0d42ccd0997e272a"
+        },
+        {
+          "commit": "a3ffdc4113f350752b010fb3f0f961f1e32f599e",
+          "path": "research/boot/diag/REPORT_DIAG8B.md",
+          "blob": "33b5a317895e785b4940f209db5717bf96f5c454"
         }
       ],
       "inputs": [
@@ -326,43 +326,47 @@
           "scope": "Independent selected media extraction; not transferred"
         }
       ],
-      "command": "Owner-local independent Python selected numeric extraction and previous verify_report030 on version-adapted 031 with private pair; compare 5 fields to static witness",
+      "command": "Owner-local exact Git-hash checked media_evidence.compare on rehashed actual031/050; eight in-memory report mutations",
       "tool_versions": {
         "python": "local CPython3.13"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Historical media agreement and 5 selected literal constants in both actual reports",
-      "actual": "13 originally selected fields plus granularity equal; 5/5 signature per report; old031 private verifier 46 GOOD/24 blocks/two passes equal",
-      "result_sha256": null,
+      "expected": "Actual direct selected importer compatibility and stricter request checks",
+      "actual": "14/14 selected fields equal; both stock signatures true; 031 conditional projection agrees, 050 candidate unavailable;8 mutations rejected",
+      "result_sha256": "3f399f941a5e6e49c5c886a6237435e5cdacaf6ee9f6e3f450d7efa0bf4c5665",
       "limitations": [
-        "Selected standard metadata and historical candidate only; new media module synthetic fixtures, actual extraction performed independently and prior 031 verifier rerun. No fresh ATA or same-owner/device proof."
+        "Real 031/050 selected importer tested locally with exact source hashes. Selected request/response fields only; no full-report authentication or actual hardware rerun."
       ],
-      "oracle": "Retained raw VPD and decoded capacity fields, prior private verification and static witness",
-      "engine": "CPython local extraction",
-      "negative_controls": []
+      "oracle": "Rehashed real reports and exact published module",
+      "engine": "CPython local",
+      "negative_controls": [
+        "request name/CDB",
+        "duration",
+        "chronology per actual input"
+      ]
     }
   ],
   "blockers": [
     "Actual owner/context freshness and physical effect unproven; RC16 ownership and transport/IRQ boundaries remain with W01 and others.",
-    "Formal audit/export gates, GUI/UART/EXE and real event report remain."
+    "Formal audit/export gates and actual event log remain."
   ],
-  "next_action": "Prioritize independent scoped original metadata ownership/freshness and boot/reconnect evidence without duplicating W01. Use stock signature as conditional selected evidence, not actual path, same-device or TRIM proof. No new vendor commands, setting changes, firmware or private transfers.",
+  "next_action": "Use validated selected media evidence in existing comparison workflow; prioritize independent boot/reconnect and physical diagnostic evidence only with approved scope. No duplicate W01 sweeps, new vendor commands, setting changes, firmware or private transfers.",
   "details": [
     {
-      "commit": "82696e704926a791026ee0d45847ccfe46f94820",
+      "commit": "a3ffdc4113f350752b010fb3f0f961f1e32f599e",
       "path": "research/boot/diag/HANDOFF.md",
-      "blob": "8495693bb6a64cb4bddee8afef3c86a352df6d36"
+      "blob": "e00c949c5a30cd44fd925da9805eb6c9347c65ac"
     },
     {
-      "commit": "82696e704926a791026ee0d45847ccfe46f94820",
+      "commit": "a3ffdc4113f350752b010fb3f0f961f1e32f599e",
       "path": "research/boot/diag/CAPABILITIES_CURRENT.json",
-      "blob": "d64f14c5381a7d909685c86fc5debf636a4078c7"
+      "blob": "81cb35f22dbb561273e6cf16ae980c7fe7d05a00"
     },
     {
-      "commit": "82696e704926a791026ee0d45847ccfe46f94820",
-      "path": "research/boot/diag/REPORT_DIAG7Z.md",
-      "blob": "884caa8e797d61c677f05b0a74e7b94be03aed33"
+      "commit": "a3ffdc4113f350752b010fb3f0f961f1e32f599e",
+      "path": "research/boot/diag/REPORT_DIAG8B.md",
+      "blob": "33b5a317895e785b4940f209db5717bf96f5c454"
     }
   ]
 }
