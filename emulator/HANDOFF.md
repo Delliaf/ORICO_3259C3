@@ -72,3 +72,7 @@ Owner accelerated isolated bench priority; reuse bcf0c30 previous unfrozen progr
 
 ## E2 virtual per-LUN power lifecycle (2026-12-04)
 New exclusive HostQueue power-policy oracle with independent idle/wake, flush-before-standby, explicit disabled auto policy, safe manual stop, failure/quarantine and reset vs disconnect distinction. None disabled, not stock zero encoding. 6 new test groups/36 parameter combinations,32 malformed checkpoint controls,34/34 selected regression PASS. Source-only, no new original execution or physical mapping. See docs/E2_POWER_QUEUE.md and aggregate. Original W2 natural wait exit/actual W1/W2 handover/autonomous timer remain unresolved; EQ admission and four formal audit blockers unchanged. No firmware or hardware modification.
+
+
+## E4A/B joint original boot + virtual power policy (2026-12-04)
+New joint_power_witness combines existing actual logical W1/W2 boot schedule with exclusive PowerQueue. 4 cases twice exact,4 replays,2048 rounds,68 W1/14 W2 turns,24 model requests,0 firmware-origin requests,4 wake events,8 admission refusals,4 canceled writes,8 malformed checkpoint controls per matrix. CPU states match no-request control exactly. No new firmware state or physical link, no actual W2 wait exit. Earlier root freeze retained, timing explicitly abstract. See docs/E4A_JOINT_POWER.md and aggregate. EQ track and all audit/release gates unchanged. 34 selected prior power tests pass; no unchanged repetition.
