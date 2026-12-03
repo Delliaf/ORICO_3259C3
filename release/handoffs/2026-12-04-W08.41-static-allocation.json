@@ -1,0 +1,50 @@
+{
+  "fixture_sha256": "451ff1f19df706f41039312482b1e84a5e6a378288c26c432ff8c4fce0f0a74b",
+  "hardware_validated": false,
+  "image_exported": false,
+  "kind": "synthetic-static-allocation-comparison",
+  "models": {
+    "large": {
+      "cases": 8,
+      "code_bytes": 5611,
+      "code_span": 5616,
+      "executed": true,
+      "individual_compile_count": 4,
+      "link_exit_code": 0,
+      "link_map_summary": [
+        "Stack starts at: 0x21 (sp set to 0x20) with 223 bytes available.",
+        "EXTERNAL RAM     0xe100   0xe143      68     7936",
+        "ROM/EPROM/FLASH  0x0100   0x16ef    5616    24576"
+      ],
+      "ordered_events": 1920,
+      "stack_auto": false,
+      "trace_sha256": "d4a9034c67e7a4645782b06a5baeb23ea30fdbc96acab01355ff506b99020392"
+    },
+    "small": {
+      "cases": 8,
+      "code_bytes": 5066,
+      "code_span": 5071,
+      "executed": true,
+      "individual_compile_count": 4,
+      "link_exit_code": 0,
+      "link_map_summary": [
+        "Stack starts at: 0x3b (sp set to 0x3a) with 197 bytes available.",
+        "EXTERNAL RAM                           0     7936",
+        "ROM/EPROM/FLASH  0x0100   0x14ce    5071    24576"
+      ],
+      "ordered_events": 1920,
+      "stack_auto": false,
+      "trace_sha256": "d4a9034c67e7a4645782b06a5baeb23ea30fdbc96acab01355ff506b99020392"
+    }
+  },
+  "original_input_used": false,
+  "release_approved": false,
+  "schema": 1,
+  "scope": "static allocation compile/link and synthetic C52 execution; not a target memory map",
+  "source_blobs": {
+    "jm_w2_foreground24.c": "09b62c06a119bda9b7c3682829680be9ea329016",
+    "jm_w2_status24.c": "67da625465dc6a0dc9e539abe9a8b4d6479dde99",
+    "jm_w2_status_wait24.c": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
+  },
+  "target_placement_proven": false
+}
