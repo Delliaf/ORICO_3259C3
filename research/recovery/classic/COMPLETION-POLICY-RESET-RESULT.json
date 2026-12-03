@@ -1,0 +1,37 @@
+{
+  "scope": "standalone portable completion policy; source-only generic compile, no device integration",
+  "compiler_host": "GCC 13.3.0",
+  "compiler_generic": "SDCC 4.2.0",
+  "host_context_bytes": 40,
+  "host_token_bytes": 24,
+  "host_slot_bytes": 12,
+  "host_sizes_measured_at": "5ecd0ef086fc3143ef05838ce82f0d319d9e71ea",
+  "stages": [
+    {
+      "stage": "guarded reset lifetime",
+      "host_O0": "pass",
+      "host_O2": "pass",
+      "ubsan": true,
+      "generic_compile_exit": 1,
+      "reason": "struct by-value arguments and compound literals unsupported"
+    },
+    {
+      "stage": "pointer interface and explicit initialization",
+      "host_O0": "pass",
+      "host_O2": "pass",
+      "ubsan": true,
+      "generic_compile_exit": 0,
+      "negative_reset_control": "rejected"
+    }
+  ],
+  "source_blobs": {
+    "header": "5c3b0110d137a172e7d845073e0f015fbc1fe32f",
+    "implementation": "453c5bd2ecc96d6f359eac78baac99d180de59a2",
+    "test": "6c71947d76aa8046bc6670193b3e72ff3b634ad4"
+  },
+  "target_link": false,
+  "target_execution": false,
+  "original_replay": false,
+  "hardware_validated": false,
+  "release_approved": false
+}
