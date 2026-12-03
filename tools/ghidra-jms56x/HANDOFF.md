@@ -129,3 +129,6 @@ See [W1_RING_CONTINUOUS.md](W1_RING_CONTINUOUS.md). Original-derived sentinel/li
 
 ## 2026-12-03 — W1 nested frame concrete qualification
 See [W1_NESTED_REPLAY.md](W1_NESTED_REPLAY.md). Archived C lift all508 isolated-tier entries,16256 cases,16248 complete/8 checked MOVC range faults,896 nested cases all complete,8512 strict complete subset. Every active frame and nested depth checked, extra peak4. Two exact local runs. No new Ghidra/latest native core or physical ABI proof. No ATL or private CI input. Next register contracts and W2 computed targets.
+
+## 2026-12-03 — W2 complete archived computed-transfer mechanism qualification
+See [W2_COMPUTED_REPLAY.md](W2_COMPUTED_REPLAY.md). 13 W2 sites:9 arithmetic guarded tables18432 all byte/bank/DPS cases; four inline switch tables131584 exhaustive keys DPS0;17 inline copy sites1088 cases; dynamic trampoline2048 both-DPS fixtures. Total153152 completed/7279345 steps, two identical local runs. DPS1 trampoline uses DPTR1 not literal R2:R1. All38 archived W1/W2 candidate mechanisms classified, actual dynamic reachability remains unresolved. No ATL or private CI input. Next real caller origins, nested register ABI, IRQ/ROM and Ghidra/native cross-check.
