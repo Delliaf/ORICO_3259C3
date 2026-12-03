@@ -1,0 +1,76 @@
+{
+  "fresh_sdcc_run": false,
+  "full_w08_qualifier_run": false,
+  "hardware_validated": false,
+  "image_exported": false,
+  "joint_diag": {
+    "candidate_cases": 2560,
+    "capacity_freshness_proven": false,
+    "diag_source_blob": "76fdd9ccd85f0c52f8dba9e7afce2d91bbb8c8d7",
+    "host_completion_proven": false,
+    "image_sha256": "9c7c2fc197fa4736a3960abdde168f5a13628629eb639abc9578b10f9b858c50",
+    "observed_blocks": 7814037168,
+    "original_cases": 640,
+    "original_nonzero_beyond_observed": 336,
+    "physical_mapping_proven": false,
+    "results": {
+      "observed": {
+        "accepted": 176,
+        "accepted_beyond_observed": 0,
+        "rejected": 336,
+        "table_consulted": 448,
+        "zero": 128
+      },
+      "synthetic_smaller": {
+        "accepted": 160,
+        "accepted_beyond_observed": 0,
+        "rejected": 352,
+        "table_consulted": 448,
+        "zero": 128
+      },
+      "synthetic_stale_larger": {
+        "accepted": 192,
+        "accepted_beyond_observed": 16,
+        "rejected": 320,
+        "table_consulted": 448,
+        "zero": 128
+      },
+      "synthetic_zero": {
+        "accepted": 88,
+        "accepted_beyond_observed": 0,
+        "rejected": 424,
+        "table_consulted": 448,
+        "zero": 128
+      }
+    },
+    "scope": "exact joint packed W2 parser, abstract VM stack/carry, selector0, stable fixture; not a full session",
+    "unknown_context_fixture_traps": 48
+  },
+  "joint_report_sha256": "96e070fdb16bcda8a97183e5ece961ea96d956dd666e16373809bdfeceaf5d3b",
+  "owner_local_tests": 3,
+  "profiles": {
+    "classic-exp05": {
+      "changed_bytes": 418,
+      "sha256": "fdc8c3a37ca91f7629ea8bcb931160a8d6330113a18b540f67b78c49e3582e4f"
+    },
+    "hybrid-exp05": {
+      "changed_bytes": 680,
+      "sha256": "8085893d8bc479b86726979b8b515c8238fa3c901c01291ad0aac34824ad672f"
+    },
+    "joint-exp05": {
+      "changed_bytes": 729,
+      "sha256": "9c7c2fc197fa4736a3960abdde168f5a13628629eb639abc9578b10f9b858c50"
+    },
+    "original-reference": {
+      "changed_bytes": 0,
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f"
+    },
+    "w1-only": {
+      "changed_bytes": 61,
+      "sha256": "28d8c8134553b1d1d6a7e21eb538400828b03d34878009e51d64360bf8a05f3d"
+    }
+  },
+  "release_approved": false,
+  "schema": 1,
+  "source_only_tests": 4
+}
