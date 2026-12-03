@@ -10,7 +10,7 @@
     17
   ],
   "verified_checkpoint": "ab5938440a9a500949cce4e72b6360540f85beb1",
-  "observed_head": "e8839118a6595af4b2945ea18b6a462a5e554730",
+  "observed_head": "fb1ec9ad142bb9d96262727752614f6912c25be9",
   "owned_paths": [
     "tools/ghidra-jms56x/"
   ],
@@ -82,7 +82,7 @@
   ],
   "goal": "Deterministic exact W1/W2 import and context-sensitive Ghidra decompilation/ABI/CODE-data provenance, opaque unknowns and independent cross-tool validation.",
   "understanding": "JMS561U owner-reported physical identity; logical W1b0/b1 and identical W2 views are not proven physical map. Separate archival machine lift, Ghidra P-code, native CPU and hardware evidence. ADR-0003 accepted; LEAD owns operations, INFRA CI/ATL, INT canonical knowledge, AUDIT independent reviews.",
-  "current_state": "New conditional_review.py staged; actual W1b0 and W1b1 review files retained, 1 region/16 memberships/11 inline records, 12 exact ordinary refusals. W2 and final aggregate NOT RUN to completion; runner timeouts including light true. Source published, server checkout not resynchronized due runner timeout.",
+  "current_state": "New conditional_review.py staged; actual W1b0 and W1b1 review files retained, 1 region/16 memberships/11 inline records, 12 exact ordinary refusals. W2 and final aggregate NOT RUN to completion; runner timeouts including light true. Source published, server checkout not resynchronized due runner timeout. Owner priority is new region coverage; actual saved W2 plan comparison: 15 classified starts, 12 outside ordinary coverage (4 bounded model candidates, 5 observed callback entries, 3 pending continuations); ingress interval 39 starts, zero ordinary covered. See W2_COVERAGE_EXPANSION.md. No new C export.",
   "active_tasks": [
     "Legacy issue #20 / PR21, existing GHIDRA scope; no new LEAD task ID assigned."
   ],
@@ -101,6 +101,7 @@
     "New saved export verifier: 11/11 synthetic tests, 18/18 historical file pins, 3/3 CODE identity, 54544 P-code starts, 1190 C files, 32 refusal counts; second digest comparison 3/3. See SAVED_EXPORT_INTEGRITY.md."
   ],
   "unfinished": [
+    "Priority: expand W2 command-handling coverage using bounded W01 24D/24E/F/24G/24H evidence; 12 uncovered starts identified, overlap with conditional regions unknown. Start with four bounded candidates; defer optional tooling improvements.",
     "Finish partial conditional review: W2 output absent; reduce peak memory, streaming read/hash, synthetic negative controls and full exact aggregate verification. See CONDITIONAL_REVIEW_PARTIAL.md.",
     "13 conditional inline semantic graph regions and32 ordinary refused entries: explicit copy/switch continuations, six cross-engine complete W1 sites outside ordinary C; do not force unknown flow or discard helper effects.",
     "Broaden verified context-specific types/ABI beyond current65 target-storage candidates; 64 native SFR exclusions in two W1 sites, unknown input/clobber and dynamic banks; no blanket prototypes.",
@@ -422,8 +423,13 @@
     "Formal AUDIT blockers unchanged.",
     "Persistent runner timeout: first conditional review exceeded 60s, repeated calls including light true time out; SFTP responsive. INFRA diagnosis requested; no restart/lock bypass."
   ],
-  "next_action": "Reconcile untracked server conditional_review.py with published source; after INFRA restores runner, implement streaming verification and synthetic controls, complete W2 and full conditional review. Preserve all previous unresolved conditions; no repeated ordinary C export.",
+  "next_action": "After INFRA restores existing runner, prioritize newly covered regions and actual analysis/decompilation of bounded W2 command handling, plus unfinished conditional W2 coverage. Fix tooling only when it prevents concrete coverage growth. No duplicate full ordinary export or optional polish.",
   "details": [
+    {
+      "commit": "fb1ec9ad142bb9d96262727752614f6912c25be9",
+      "path": "tools/ghidra-jms56x/W2_COVERAGE_EXPANSION.md",
+      "blob": "67326e6a02adf7263283aa45e8eb103c3d9ba6b6"
+    },
     {
       "commit": "e8839118a6595af4b2945ea18b6a462a5e554730",
       "path": "tools/ghidra-jms56x/CONDITIONAL_REVIEW_PARTIAL.md",
