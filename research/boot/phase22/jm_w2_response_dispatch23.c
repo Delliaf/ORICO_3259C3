@@ -11,7 +11,7 @@ static void resume(jm_response *s){
 }
 static void finish(jm_response *s){if(s->flag22&0x40)resume(s);else s->next=0xdf45;}
 static uint8_t reject(jm_response *s){return !(R(2)&0x10)||(s->flag2e&9)||(s->flag20&0x40)||(s->flag2e&0x10);}
-static void stage(jm_response *s){
+void jm_response_stage1(jm_response *s){
     uint8_t hi,lo;
     W(0x7020,0);W(0x7021,0x3a);hi=R(0x341c);lo=R(0x341d);W(0x7025,hi);W(0x7024,lo);
     if(s->flag20&1){W(0x5043,0);W(0x5042,0);W(0x5041,hi);W(0x5040,lo);W(0x7022,0);W(0x7023,0x58);W(0x5051,0x15);}
@@ -25,7 +25,7 @@ uint8_t jm_response_dispatch(jm_response*s){
     case 1:case 2:
         if(reject(s)){W(0x350b,R(0x350b)|(s->state==1?0x20:0x40));s->status=2;s->next=0xdf45;return 0;}
         if(!(s->flag22&0x10)){delay(s);return 0;}
-        if(s->state==1){stage(s);s->next=0xc37f;}
+        if(s->state==1){jm_response_stage1(s);s->next=0xc37f;}
         else if(s->flag20&1){W(0x7e1b,0xfa);s->next=0xc5c0;}
         else{W(0x7e1b,0x96);s->next=0xc5e8;}return 0;
     case 3:W(0x7e21,0x14);s->next=0xc354;return 0;

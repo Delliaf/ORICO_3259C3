@@ -89,3 +89,7 @@ REPORT_23J3M.md, jm_w2_response_complete23.c, w2_response_complete23_test.py/.js
 ## Phase23J.3n
 
 REPORT_23J3N.md, jm_w2_context_publish23.c, w2_context_publish23_test.py/.json, reconstruction_registry23j3n.json. 3552 logical C comparisons,89912 reads/77896 writes/900992 steps, two identical results, widened source offset mutant rejected at98B4 index43. 4C42/7868/98B4/AF77/666A capacity publication and conditional engine copyback. No4C00..03 access in tested paths. Original 8-bit offset preserved. Local only, no ATL/manual CI/new workflow/private upload; target/native/physical not run. Next composed response chain, RPM writer and ABI integration. No hardware/patch/release.
+
+## Phase23J.3o
+
+REPORT_23J3O.md, jm_w2_response_pipeline23.c, w2_response_pipeline23_test.py/.json, reconstruction_registry23j3o.json. Four linked host C modules;704 same-CPU original comparisons across complete state1/2 sessions,3776 callback turns,4864 reads/8000 writes/83456 steps, two exact runs, skipped-guard mutant rejected. 81B0 delayed-ready does not recheck D1CB; initial state2 guard and rejection restore included. Staging function renamed/exported; prior19304 dispatcher comparisons rerun identical. Mode0 owner1, synthetic events; other states explicitly unsupported in pipeline, no physical USB/IRQ/scheduler proof. Local only, no ATL/manual CI/new workflow. Next state3..11 and paired callbacks, whole init linkage, IRQ and RPM provenance, target ABI. No hardware/patch/release.
