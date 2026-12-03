@@ -180,3 +180,7 @@ Report updated1d0c80895726c22ad77c0a8201298565edeb5917. Independent second320-se
 ## CLASSIC — two selected test files
 
 [TWO-TEST-FILES-HANDOFF.md](TWO-TEST-FILES-HANDOFF.md). Two linked source-only stages: 13 targeted checks and 8 subprocess CLI checks, each twice on persistent lab with identical summaries. Separate A/B outcomes; swapped contents, alias, corruption and missing-file controls. No selected-file content/mtime changes during verification in temporary fixtures. Windows and real HDD not tested; labels do not attest physical mapping, match is not physical durability. DIAG7u/v/w reviewed, actual Windows event evidence absent. No new original execution, firmware or hardware; retain formal blockers/export hold. Bounded utility extension complete.
+
+## CLASSIC F05 — portable completion policy
+
+[COMPLETION-POLICY-HANDOFF.md](COMPLETION-POLICY-HANDOFF.md). Implemented standalone C two-slot completion policy: immutable token, confirmed durable/failed outcome, cancellation, matching acknowledgement retirement, nonreused per-port generation. Corrected initial component cross-port generation alias; strict GCC13.3.0 O0/O2 + UBSan pass and old scheme negative control rejected. Exact final source/test/result blobs read back. Host only, serialized caller and externally unique epoch required; no actual device event origin, target ABI/placement, delivery or physical durability proof. No original/candidate execution or firmware changes. Four formal blockers/export hold unchanged. Independent review needed before any adoption.
