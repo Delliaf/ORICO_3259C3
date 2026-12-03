@@ -9,8 +9,8 @@
     15,
     17
   ],
-  "verified_checkpoint": "67a8fb89ed087a51b960f6249f93c99700267b17",
-  "observed_head": "67a8fb89ed087a51b960f6249f93c99700267b17",
+  "verified_checkpoint": "bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
+  "observed_head": "bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
   "owned_paths": [
     "emulator/"
   ],
@@ -116,47 +116,57 @@
       "blob": "895cca4aadd944dfd1c4c1ba39b57bac2d24bc43"
     },
     {
-      "commit": "5dde2bab251ec4cba7c017d955d0e463df196298",
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/hardware/device_machine.py",
+      "blob": "4426b273bf909a21fd7015c8b7e8ef7aa9e37ccb"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/tests/test_device_machine.py",
+      "blob": "a9f62fbc781550bc9c8a87368a5d0ffb78f3447a"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
       "path": "emulator/runner.py",
       "blob": "6ce12614a48dcdd834648cd7a85fb5c94f32f377"
     },
     {
-      "commit": "5dde2bab251ec4cba7c017d955d0e463df196298",
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
       "path": "emulator/hardware/bus.py",
       "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
     },
     {
-      "commit": "5dde2bab251ec4cba7c017d955d0e463df196298",
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
       "path": "emulator/hardware/irq.py",
       "blob": "933ee82416b677d608897f1e1a3237ce1134a3ca"
     },
     {
-      "commit": "5dde2bab251ec4cba7c017d955d0e463df196298",
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
       "path": "emulator/storage/dma.py",
       "blob": "5f203649a6f0a109e5fc1c4499da9f1572b5861b"
     },
     {
-      "commit": "5dde2bab251ec4cba7c017d955d0e463df196298",
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
       "path": "emulator/storage/scheduler.py",
       "blob": "616b2371af2a0841e94e7f2486608391b640c77c"
     },
     {
-      "commit": "5dde2bab251ec4cba7c017d955d0e463df196298",
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
       "path": "emulator/storage/ata.py",
       "blob": "b9144d26a56bd74db5fa3022201abf6aff004d75"
     },
     {
-      "commit": "5dde2bab251ec4cba7c017d955d0e463df196298",
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
       "path": "emulator/storage/media.py",
       "blob": "2a4dacd3fe082ab541ff1f0c0c5d0b8a00693687"
     },
     {
-      "commit": "5dde2bab251ec4cba7c017d955d0e463df196298",
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
       "path": "emulator/tests/test_irq.py",
       "blob": "94559ae8b60e0b11a744b55bd04633f2b9184fcc"
     },
     {
-      "commit": "5dde2bab251ec4cba7c017d955d0e463df196298",
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
       "path": "emulator/tests/test_dma_replay.py",
       "blob": "06860afbc2ae36e0b55e68efe9ab0e168eb23453"
     }
@@ -183,7 +193,7 @@
   ],
   "goal": "Strict virtual laboratory executing original and candidate firmware from reset through autonomous W1/W2 cooperation, dual media and actual command lifecycle; deterministic fault/persistence replay, unknowns fail closed.",
   "understanding": "Original owner-authorized JMS561U ORICO 105.1.0.7. Data integrity first. Native machine execution, Phase16 lifted reference, virtual media oracle and physical confirmation are distinct. Explicit observation hypotheses do not establish silicon semantics; no ready/default values or fake successful completion.",
-  "current_state": "Persistent source-only VM verified; prior native UART and DMA replay retained. New DeviceMachine composes actual single native CPU, synthetic per-port completion mailbox and IRQ, DMA/scheduler/both virtual HDDs, exact full in-memory snapshot/replay. Six new groups and 16 affected groups PASS. No original-dependent mode6, W1/W2 or actual physical transport proof; four formal blockers unchanged.",
+  "current_state": "Persistent source-only VM verified; prior single-CPU DeviceMachine retained. New DualMachine composes two actual native CPU contexts, explicit synthetic request doorbell, device IRQ acknowledgement, client receipt/ack, exact per-context clocks and composite in-memory replay. Seven new/23 affected groups PASS; 220 boundary replays. Original W1/W2 ownership, mode6 reset-origin and physical transport not qualified. Four formal blockers unchanged.",
   "active_tasks": [
     "#15 existing E4A original W2 native mode6/caller qualification and W1/W2 integration"
   ],
@@ -195,12 +205,13 @@
     "New 3098 local retry reference cases, original threshold and retained wait behavior, two identical reports at c006a31fb72eef2a8ab6b50989aeea5d4b5ad6cd",
     "Persistent source-only VM cross-chat access confirmed; exact new test 176 native synthetic fixtures, 3 groups PASS at 6de0e062d920c8e9016cbf32a9fd86519962a4c7",
     "Composite DMA ownership and two-media replay implemented and tested on persistent VM at f61c269088fcc535ab8af09e9b9237b40a8c4fdc",
-    "Native synthetic CPU/device composition and whole-machine replay implemented and verified at 67a8fb89ed087a51b960f6249f93c99700267b17"
+    "Native synthetic CPU/device composition and whole-machine replay implemented and verified at 67a8fb89ed087a51b960f6249f93c99700267b17",
+    "Dual native synthetic request/response composition and whole-machine replay implemented and verified at bb5be4357f4f3555fea153c136d9a0a88d1b77cc"
   ],
   "unfinished": [
-    "Original native mode6 reset-to-return and actual caller/whole-loop integration; original private inputs and exact checkout must be combined in authorized owner-local environment.",
-    "9644/917E/AA50 continuation, actual timer/IRQ producers, W1/W2 cooperation, physical USB/ATA/DMA and fault/persistence ownership.",
-    "Two native CPU contexts with explicit bounded inter-context event contract, actual original ownership and timing remain unresolved."
+    "Original native mode6 reset-to-return and original caller/whole-loop integration; combine exact source with authorized private original inputs.",
+    "Actual W1/W2 ownership, 9644/917E/AA50 continuation, physical timer/IRQ producers, real USB/ATA/DMA and fault/persistence ownership.",
+    "Bounded host protocol reference and integration against accepted original ingress evidence; current DualMachine only fixed abstract plans."
   ],
   "discarded_hypotheses": [
     "Non-atomic DIAG register capture is not reset seed or physical ready proof.",
@@ -215,7 +226,8 @@
     "No original mode6, native whole-loop, physical or firmware qualification; no new CI, lifecycle, hardware or private transfer.",
     "Existing formal F03/F05 ownership blockers unchanged.",
     "DMA composite snapshots are in-memory only; scheduler is exclusively owned by adapter. No cross-timeline external completion acceptance or physical generation claim.",
-    "DeviceMachine has one CPU and synthetic mailbox/IRQ clock; no claim original W1/W2, physical IRQ mapping or host protocol. Exclusive in-memory replay only."
+    "DeviceMachine has one CPU and synthetic mailbox/IRQ clock; no claim original W1/W2, physical IRQ mapping or host protocol. Exclusive in-memory replay only.",
+    "DualMachine source-only synthetic per-port fixed command plans, separate native CPU contexts, alternating schedule, no proof of original W1/W2 ABI or real transport."
   ],
   "open_questions": [
     "Physical timer/IRQ/DMA producer, inter-window ownership and real ingress.",
@@ -505,14 +517,80 @@
         "Eight malformed composite states rejected, including CPU failure after DMA restore",
         "Foreground acknowledgement traps without device clock advancement"
       ]
+    },
+    {
+      "id": "EMU-dual-native-machine",
+      "source": [
+        {
+          "commit": "bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
+          "path": "emulator/hardware/dual_machine.py",
+          "blob": "08fbed9a07ea848c6ec5c0c221ec2bdb8c5d453d"
+        },
+        {
+          "commit": "bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
+          "path": "emulator/tests/test_dual_machine.py",
+          "blob": "8d79102c22c9bb08cc0df6a3eaadc3736b16803c"
+        },
+        {
+          "commit": "bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
+          "path": "emulator/docs/E2_DUAL_NATIVE_MACHINE.md",
+          "blob": "9424b51379cfc942309c927552c5f3d9efdc7b12"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy emulator python3 -B -m unittest emulator.tests.test_dual_machine emulator.tests.test_device_machine emulator.tests.test_irq emulator.tests.test_dma_replay -v",
+      "tool_versions": {
+        "python": "3.12.3",
+        "native_library_sha256": "f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Two actual native contexts, client issue/device acknowledgement/client acknowledgement lifecycle, exact composite replay and refusal of invalid transitions.",
+      "actual": "23/23 affected groups PASS in 0.618s (7 new). 12 disconnect,4 repeated-command,6 rejection/UNC/timeout,2 withheld-ack cases,220 every-boundary exact single-step replays,12 invalid snapshot checks,3 client transition traps and overlapping-plan refusal.",
+      "result_sha256": null,
+      "limitations": [
+        "Synthetic fixed immutable plans, mailbox map, deterministic alternating clock and vectors; not original W1/W2 cooperation or physical bus.",
+        "No wire transport, full SCSI, real device access, or original firmware loaded. In-memory structural snapshot only.",
+        "Native core unchanged; no duplicate full prior regression. Eleven unchanged dependencies checked at parent."
+      ],
+      "oracle": "Native registers and PC, exact accepted serial/error, device contents, per-actor clocks and complete composite state replay",
+      "engine": "Two native ABI15 CPU sessions plus CPython device/IRQ/DMA/scheduler and virtual media",
+      "negative_controls": [
+        "12 disconnect cases retain failed-write data integrity and healthy port progress",
+        "6 rejection/UNC/timeout cases distinguish admission from actual completion and preserve failed read buffer",
+        "Withheld device or client acknowledgement retains ownership",
+        "12 malformed states, including two timing mismatches, rejected atomically",
+        "3 illegal native client doorbells trap without retirement",
+        "Overlapping plans refused"
+      ]
     }
   ],
   "blockers": [
     "Source-only infrastructure access resolved; remaining original-dependent native execution needs authorized owner-local exact source environment, no private upload.",
     "Physical IRQ/timer/USB/ATA/DMA and immutable ownership unresolved; all four formal F03/F05 AUDIT blockers unchanged."
   ],
-  "next_action": "Continue source-only bounded dual-native-context composition with explicit event routing and synchronized snapshot; no invented physical inter-window registers or inferred delivery. Original native mode6 and original caller-loop on permitted owner-local source route. Use orico-run emulator role; detached fa91e34 contains exact published UART/DMA/device-machine deltas, reconcile with INFRA as needed without forced reset. No repeated unchanged native suite, private transfer, hardware operations or shared configuration.",
+  "next_action": "Prefer actual original-dependent native qualification in permitted owner-local environment and consume new original ownership evidence. Source-only host protocol oracle/adapter can be developed separately with explicit boundary; no fabricated physical mappings. Use orico-run emulator role; reconcile detached checkout with INFRA without reset; published source deltas exact. No repeated unchanged native suite, private transfer, hardware operations or shared configuration.",
   "details": [
+    {
+      "commit": "bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
+      "path": "emulator/HANDOFF.md",
+      "blob": "012de4696bbf5c715783edab777f0e8abedba6d6"
+    },
+    {
+      "commit": "bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
+      "path": "emulator/hardware/dual_machine.py",
+      "blob": "08fbed9a07ea848c6ec5c0c221ec2bdb8c5d453d"
+    },
+    {
+      "commit": "bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
+      "path": "emulator/tests/test_dual_machine.py",
+      "blob": "8d79102c22c9bb08cc0df6a3eaadc3736b16803c"
+    },
+    {
+      "commit": "bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
+      "path": "emulator/docs/E2_DUAL_NATIVE_MACHINE.md",
+      "blob": "9424b51379cfc942309c927552c5f3d9efdc7b12"
+    },
     {
       "commit": "67a8fb89ed087a51b960f6249f93c99700267b17",
       "path": "emulator/HANDOFF.md",

@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-EMU-LEGACY15-DUAL-NATIVE-MACHINE",
+  "revision": 1,
+  "task_id": "legacy-issue-15/E2-DUAL-NATIVE-MACHINE (LEAD task ID pending)",
+  "role": "EMU",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/emulator",
+  "checkpoint": "bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
+  "source": [
+    {
+      "commit": "bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
+      "path": "emulator/hardware/dual_machine.py",
+      "blob": "08fbed9a07ea848c6ec5c0c221ec2bdb8c5d453d"
+    },
+    {
+      "commit": "bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
+      "path": "emulator/tests/test_dual_machine.py",
+      "blob": "8d79102c22c9bb08cc0df6a3eaadc3736b16803c"
+    },
+    {
+      "commit": "bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
+      "path": "emulator/docs/E2_DUAL_NATIVE_MACHINE.md",
+      "blob": "9424b51379cfc942309c927552c5f3d9efdc7b12"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/ROLES.md",
+      "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/roles.json",
+      "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/MEMORY.md",
+      "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "d5b7f33bb1767f717a793d81c4ccc604a91e0838",
+      "path": "docs/infra/TASK-17-005-ENVIRONMENT.md",
+      "blob": "14493396b8c30dcb3e801cd13963952cfc1dd865"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/TASK-17-006-PERSISTENT-ENVIRONMENT.md",
+      "blob": "72cbfb1123cac54be57bf425ed7a2df67ee044fc"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/storage/file_media.py",
+      "blob": "34a74e347fc4bc9fbc458e1db952978d178493aa"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/tests/test_dma.py",
+      "blob": "17d28056146ae18cd0b968e3528701414583ff3a"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/tests/test_scheduler.py",
+      "blob": "7a9b59d5b5852ca2f585f68ac597341f6740c19f"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/tests/test_ata.py",
+      "blob": "8b0d3af71a6feac706e3bc7da39416b422e54426"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/tests/test_media.py",
+      "blob": "adc5ec218bd942cedf168514471788ccd0817abc"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/tests/test_file_media.py",
+      "blob": "c9dc434a5a36df05bb54155a561b23d965708972"
+    },
+    {
+      "commit": "fa24901d780eb66b23b65b3dc784c7716335c995",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "b5d15c13bffb3d759e4e85e9182bdd5f5827b121"
+    },
+    {
+      "commit": "fa24901d780eb66b23b65b3dc784c7716335c995",
+      "path": "research/boot/phase22/HANDOFF.md",
+      "blob": "7e56d5ed43604579e6f2e3a01334cce973738caa"
+    },
+    {
+      "commit": "75f7fdf67dba93ba1392ba2196b0bf4fed2e1e90",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "d1a34af94a254c460a64afb8ae27b3d47492a827"
+    },
+    {
+      "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+      "path": "tools/ghidra-jms56x/HANDOFF.md",
+      "blob": "2a073fbf560d2e17405ae29858155feb45ce1238"
+    },
+    {
+      "commit": "e7d55802989d1583c0d0296f18cf5ff0333e4853",
+      "path": "release/handoffs/resume.json",
+      "blob": "895cca4aadd944dfd1c4c1ba39b57bac2d24bc43"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/hardware/device_machine.py",
+      "blob": "4426b273bf909a21fd7015c8b7e8ef7aa9e37ccb"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/tests/test_device_machine.py",
+      "blob": "a9f62fbc781550bc9c8a87368a5d0ffb78f3447a"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/runner.py",
+      "blob": "6ce12614a48dcdd834648cd7a85fb5c94f32f377"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/hardware/bus.py",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/hardware/irq.py",
+      "blob": "933ee82416b677d608897f1e1a3237ce1134a3ca"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/storage/dma.py",
+      "blob": "5f203649a6f0a109e5fc1c4499da9f1572b5861b"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/storage/scheduler.py",
+      "blob": "616b2371af2a0841e94e7f2486608391b640c77c"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/storage/ata.py",
+      "blob": "b9144d26a56bd74db5fa3022201abf6aff004d75"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/storage/media.py",
+      "blob": "2a4dacd3fe082ab541ff1f0c0c5d0b8a00693687"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/tests/test_irq.py",
+      "blob": "94559ae8b60e0b11a744b55bd04633f2b9184fcc"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/tests/test_dma_replay.py",
+      "blob": "06860afbc2ae36e0b55e68efe9ab0e168eb23453"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "EMU-dual-native-machine",
+      "source": [
+        {
+          "commit": "bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
+          "path": "emulator/hardware/dual_machine.py",
+          "blob": "08fbed9a07ea848c6ec5c0c221ec2bdb8c5d453d"
+        },
+        {
+          "commit": "bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
+          "path": "emulator/tests/test_dual_machine.py",
+          "blob": "8d79102c22c9bb08cc0df6a3eaadc3736b16803c"
+        },
+        {
+          "commit": "bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
+          "path": "emulator/docs/E2_DUAL_NATIVE_MACHINE.md",
+          "blob": "9424b51379cfc942309c927552c5f3d9efdc7b12"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy emulator python3 -B -m unittest emulator.tests.test_dual_machine emulator.tests.test_device_machine emulator.tests.test_irq emulator.tests.test_dma_replay -v",
+      "tool_versions": {
+        "python": "3.12.3",
+        "native_library_sha256": "f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Two actual native contexts, client issue/device acknowledgement/client acknowledgement lifecycle, exact composite replay and refusal of invalid transitions.",
+      "actual": "23/23 affected groups PASS in 0.618s (7 new). 12 disconnect,4 repeated-command,6 rejection/UNC/timeout,2 withheld-ack cases,220 every-boundary exact single-step replays,12 invalid snapshot checks,3 client transition traps and overlapping-plan refusal.",
+      "result_sha256": null,
+      "limitations": [
+        "Synthetic fixed immutable plans, mailbox map, deterministic alternating clock and vectors; not original W1/W2 cooperation or physical bus.",
+        "No wire transport, full SCSI, real device access, or original firmware loaded. In-memory structural snapshot only.",
+        "Native core unchanged; no duplicate full prior regression. Eleven unchanged dependencies checked at parent."
+      ],
+      "oracle": "Native registers and PC, exact accepted serial/error, device contents, per-actor clocks and complete composite state replay",
+      "engine": "Two native ABI15 CPU sessions plus CPython device/IRQ/DMA/scheduler and virtual media",
+      "negative_controls": [
+        "12 disconnect cases retain failed-write data integrity and healthy port progress",
+        "6 rejection/UNC/timeout cases distinguish admission from actual completion and preserve failed read buffer",
+        "Withheld device or client acknowledgement retains ownership",
+        "12 malformed states, including two timing mismatches, rejected atomically",
+        "3 illegal native client doorbells trap without retirement",
+        "Overlapping plans refused"
+      ]
+    }
+  ],
+  "limitations": [
+    "Synthetic fixed immutable plans, mailbox map, deterministic alternating clock and vectors; not original W1/W2 cooperation or physical bus.",
+    "No wire transport, full SCSI, real device access, or original firmware loaded. In-memory structural snapshot only.",
+    "Native core unchanged; no duplicate full prior regression. Eleven unchanged dependencies checked at parent."
+  ],
+  "negative_results": [
+    "12 disconnect cases retain failed-write data integrity and healthy port progress",
+    "6 rejection/UNC/timeout cases distinguish admission from actual completion and preserve failed read buffer",
+    "Withheld device or client acknowledgement retains ownership",
+    "12 malformed states, including two timing mismatches, rejected atomically",
+    "3 illegal native client doorbells trap without retirement",
+    "Overlapping plans refused"
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "CLASSIC",
+    "INFRA"
+  ],
+  "handoff": {
+    "commit": "bb5be4357f4f3555fea153c136d9a0a88d1b77cc",
+    "path": "emulator/HANDOFF.md",
+    "blob": "012de4696bbf5c715783edab777f0e8abedba6d6"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
