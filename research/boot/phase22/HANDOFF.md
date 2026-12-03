@@ -57,3 +57,7 @@ REPORT_23J3E.md, w2_identify_chain23.py/.json, reconstruction_registry23j3e.json
 ## Phase23J.3f
 
 REPORT_23J3F.md, jm_w2_identify_setup23.c, w2_identify_setup23_test.py/.json, reconstruction_registry23j3f.json. 5520 host comparisons,53904 reads/106800 writes/686736 reference steps, two exact runs, wrong343B status mutant rejected. Original CE0F/D0A7/D042/C922/C8FE taskfiles ->DD9A/C27D ->B8D0/CC8E. Setup poll7098.bit0 and343A, not IDENTIFY bit5/343B; errors3414 bits5/6. SDCC exact source REL PASS, target/native/Ghidra not run. ATL own stale dirty worktree left unchanged; host isolated owner-local fallback. Next same CPU setup sequence and repeat IDENTIFY, RPM writer,5DB6/DF45. No hardware/patch/merge/release.
+
+## Phase23J.3g
+
+REPORT_23J3G.md, w2_identify_repeat23.py/.json, reconstruction_registry23j3g.json. 160 original same-CPU sessions/3840 callback turns,384 setup commands,64 second IDENTIFY,31616 reads/288304 writes/1104288 steps,736 synthetic TI, twice identical and one rejected mutant. Both initial routes CE0F/D0A7 ->D042 EF/02 (nominal enable write cache) ->C922 B0/D8 ->repeat C452. 32 valid second parser,32 invalid,96 setup faults; CBAD body not executed. Opposing status bytes verify distinct completion gate. No4C00..03 accesses entire tested chain. External events/driver, not hardware/scheduler/native or new C differential. Next RPM dynamic writer survey,4B5D/C8FE and5DB6/DF45. No hardware/patch/merge/release.
