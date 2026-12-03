@@ -49,7 +49,7 @@ static unsigned startup_direct(const struct step *t,unsigned a,unsigned write,ui
             if (a==0x87 && v==0x80 && pc==(mode==1?0xa7e3u:0x26a6u)) return 1;
         }
     }
-    if ((mode==3 || mode==4) && write) {
+    if ((mode==3 || mode==4 || mode==5) && write) {
         if (op==0x75 && ((pc==0xa968&&a==0xe8&&v==2) ||
                           (pc==0xa96b&&a==0x89&&v==0x21) ||
                           (pc==0xa96e&&a==0x8d&&v==0xf2) ||
@@ -58,11 +58,23 @@ static unsigned startup_direct(const struct step *t,unsigned a,unsigned write,ui
         if (pc==0xa971 && op==0xf5 && a==0x8b && v==0) return 1;
     }
     /* W2 foreground UART observation, separately opted in. No automatic TI. */
-    if (mode==4) {
+    if (mode==4 || mode==5) {
         if (!write && a==0x98 && ((pc==0xdcd9 && op==0xe5) ||
                                     (pc==0xdcde && op==0x53))) return 1;
         if (write && a==0x98 && pc==0xdcde && op==0x53 && v==0x50) return 1;
         if (write && a==0x99 && pc==0xdce1 && op==0x8f && direct_get(&t->s,0x98)==0x50) return 1;
+    }
+    /* AB00 bounded dual-pointer copy. Alternate DPTR is used only for the
+     * observed read/increment at AB11/AB12. No generic SFR map. */
+    if (mode==5) {
+        unsigned dps=direct_get(&t->s,0x86);
+        if (write && dps==0 &&
+            ((pc==0xab08&&op==0x8e&&a==0x85)||(pc==0xab0a&&op==0x8f&&a==0x84)||
+             (pc==0xab0c&&op==0x75&&a==0x86&&v==0))) return 1;
+        if (a==0x86 && pc==0xab0f && op==0x05 && dps==0)
+            return !write || v==1;
+        if (a==0x86 && pc==0xab13 && op==0x15 && dps==1)
+            return !write || v==0;
     }
     return 0;
 }
@@ -72,7 +84,7 @@ static unsigned startup_bit(const struct step *t,unsigned b,unsigned v) {
         (pc==0x9d03||pc==0x9d14||pc==0xa60a||pc==0xa613||pc==0xa963)) return 1;
     if ((mode==1&&pc==0xa7e6)||(mode==2&&pc==0x26a9))
         return op==0xd2&&b==0x8e&&v==1;
-    if (mode==3 || mode==4)
+    if (mode==3 || mode==4 || mode==5)
         return (pc==0xa979&&op==0xd2&&b==0x99&&v==1) ||
                (pc==0xa97b&&op==0xd2&&b==0x8e&&v==1) ||
                (pc==0xa97d&&op==0xc2&&b==0x88&&v==0) ||
@@ -129,7 +141,8 @@ static void bwr(struct step *t,unsigned b,unsigned v) {
 }
 /* Phase15 w2_cpu.h: fixed pair hypothesis, NOT a silicon specification. */
 static unsigned dp_base(const struct step *t) {
-    return 0x82u+(t->profile!=EMU_FLAT?2u*direct_get(&t->s,0x86):0u);
+    return 0x82u+((t->profile!=EMU_FLAT || (t->startup_latches==5 &&
+                    (t->f.pc==0xab11 || t->f.pc==0xab12)))?2u*direct_get(&t->s,0x86):0u);
 }
 static uint16_t selected_dp(const struct step *t) {
     unsigned a=dp_base(t); return (uint16_t)(direct_get(&t->s,a)|((unsigned)direct_get(&t->s,a+1)<<8));
@@ -154,11 +167,19 @@ void emu_init(w1_cpu *s,const uint8_t *bytes,size_t size) {
 }
 enum emu_reason emu_step_mapped_startup(w1_cpu *s,struct emu_fault *out,enum emu_profile profile,unsigned irq_active,const uint8_t *map,unsigned ie_enabled,unsigned taskfile_latch,unsigned service_readback,unsigned service_queue,unsigned service_dispatch,unsigned service_integrity,unsigned service_gate,unsigned service_deferred,unsigned service_event,unsigned startup_latches) {
     if (!s || !out || (profile<EMU_FLAT || profile>EMU_PAGE_96_HYPOTHESIS)) return EMU_BAD_ARGUMENT;
-    struct step t={0}; t.s=*s; t.f.pc=s->pc; t.profile=profile; t.map=map; t.ie_enabled=ie_enabled; t.taskfile_latch=taskfile_latch==0xaa||taskfile_latch==0xba?taskfile_latch:0; t.service_readback=service_readback==0xab||service_readback==0xbb?service_readback:0; t.service_queue=!!service_queue; t.service_dispatch=t.service_queue && !!service_dispatch; t.service_integrity=t.service_readback && profile==EMU_FLAT && !!service_integrity; t.service_gate=t.service_integrity && !!service_gate; t.service_deferred=t.service_gate && t.service_dispatch && !!service_deferred; t.service_event=t.service_deferred && !!service_event; t.startup_latches=profile==EMU_FLAT && ie_enabled && startup_latches<=4?startup_latches:0;
+    struct step t={0}; t.s=*s; t.f.pc=s->pc; t.profile=profile; t.map=map; t.ie_enabled=ie_enabled; t.taskfile_latch=taskfile_latch==0xaa||taskfile_latch==0xba?taskfile_latch:0; t.service_readback=service_readback==0xab||service_readback==0xbb?service_readback:0; t.service_queue=!!service_queue; t.service_dispatch=t.service_queue && !!service_dispatch; t.service_integrity=t.service_readback && profile==EMU_FLAT && !!service_integrity; t.service_gate=t.service_integrity && !!service_gate; t.service_deferred=t.service_gate && t.service_dispatch && !!service_deferred; t.service_event=t.service_deferred && !!service_event; t.startup_latches=profile==EMU_FLAT && ie_enabled && startup_latches<=5?startup_latches:0;
     if (profile!=EMU_FLAT && direct_get(s,0x86)>1) { fail(&t,EMU_SFR,EMU_SFR_SPACE,0x86,0); goto done; }
     unsigned op=next(&t), lo=op&15, hi=op>>4;
     if (t.f.reason) goto done;
     t.f.opcode=(uint8_t)op; t.f.opcode_valid=1;
+    if (t.startup_latches==5) {
+        unsigned dps=direct_get(s,0x86), pc=s->pc;
+        unsigned active=(pc==0xab11&&op==0xe0)||(pc==0xab12&&op==0xa3)||(pc==0xab13&&op==0x15);
+        if (dps>1 || (dps==1 && !active) ||
+            (dps==0 && (pc==0xab11 || pc==0xab12 || pc==0xab13))) {
+            fail(&t,EMU_SFR,EMU_SFR_SPACE,0x86,0);goto done;
+        }
+    }
     uint8_t a=direct_get(s,0xe0), b=0, v=0, off=0;
     unsigned cy=bit_get(s,0xd7), d=0, x=0;
     uint16_t target=0;

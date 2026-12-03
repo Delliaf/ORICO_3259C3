@@ -104,3 +104,6 @@ Request fde5830c54a14808ab59c26922b92271 completed exit0. 54 reset-origin native
 
 ## E4A-W2-SECOND-BLOCK
 - 16 native cases/replays through D3E2 and96FA, six actual798B returns, explicit independent1024-byte readback and status, strict AB08 and missing-observation/busy controls.
+
+## E4A-W2-CONFIG-COPY
+- Additive ABI15 mode5 exact AB00 dual DPTR. 8 native cases/replays,4 mid-copy replays,136 original copied bytes/config0, both config paths798B. Full140 Python/598884 C PASS; see docs/E4A_W2_CONFIG_COPY.md.

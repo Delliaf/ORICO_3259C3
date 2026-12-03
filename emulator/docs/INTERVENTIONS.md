@@ -75,3 +75,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-SECOND-BLOCK amendment
 - I08/I20: second image-slice readback candidate under D3E2 address/count contract, separate full-block event and716F status; no physical NOR/DMA assumption or implicit fresh RAM. AB08 DPS remains strict.
+
+## E4A-W2-CONFIG-COPY amendment
+- I08/I20: optional exact AB00 second-pointer selection, original config consumer reads freshly delivered block, no synthetic copy; no broad SFR, IRQ, physical DMA or silicon semantics. Legacy mode4 and missing-copy traps retained.

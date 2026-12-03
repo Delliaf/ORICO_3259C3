@@ -29,7 +29,7 @@ class UartBoot:
     No output byte contents retained in report. No PC/stack assignment.
     """
     def __init__(self,cpu,bus,completion_ticks):
-        if cpu.bus is not bus or cpu.startup_latches!='w2-uart' or cpu.irq is not None:
+        if cpu.bus is not bus or cpu.startup_latches not in ('w2-uart','w2-copy') or cpu.irq is not None:
             raise ValueError('explicit W2 UART boot CPU required')
         if completion_ticks is not None and (type(completion_ticks) is not int or not 1<=completion_ticks<=1000):
             raise ValueError('explicit positive completion ticks or None required')

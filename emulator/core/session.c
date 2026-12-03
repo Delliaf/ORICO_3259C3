@@ -10,7 +10,7 @@
 struct session { w1_cpu cpu; enum emu_profile profile; unsigned ie_enabled, taskfile_latch, service_readback, service_queue, service_dispatch, service_integrity, service_gate, service_deferred, service_event, startup_latches; uint8_t map[65536]; uint8_t code[]; };
 API unsigned emu_session_abi(void) { return 15; }
 /* Additive profile discovery: older ABI15 libraries fail closed for w2-uart. */
-API unsigned emu_session_startup_profiles(void) { return 4; }
+API unsigned emu_session_startup_profiles(void) { return 5; }
 API void *emu_session_create(const uint8_t *code,size_t size,uint16_t pc,const uint8_t *map) {
     if (!code || !size || size>65536) return NULL;
     if (map && size!=65536) return NULL;
