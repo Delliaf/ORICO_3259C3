@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "record_type": "resume",
+  "role": "CLASSIC",
+  "instruction_version": "ADR-0003 / Governance v1.0 at main264ea87d",
+  "branch": "research/W05-incident-20261201",
+  "pr": 11,
+  "issues": [
+    5,
+    4,
+    8,
+    17
+  ],
+  "verified_checkpoint": "7606a65dad5f8a38cc5fc46f93ec411b1a7cf17c",
+  "observed_head": "7606a65dad5f8a38cc5fc46f93ec411b1a7cf17c",
+  "owned_paths": [
+    "research/recovery/classic/"
+  ],
+  "dependencies": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/ROLES.md",
+      "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/roles.json",
+      "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/MEMORY.md",
+      "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-02.json",
+      "blob": "b5fd78c306c8b8fbbb53902300706fa481d9c665"
+    },
+    {
+      "commit": "ca94f5b553adaf668ec1c02b9c9960d2ad02045b",
+      "path": "research/boot/phase22/resume.json",
+      "blob": "688499096371128f5d9cbd34b6c0dfc7c8cb65b0"
+    },
+    {
+      "commit": "1c92fa283275854ec9dbf404c6a8d8a06a62aaef",
+      "path": "emulator/HANDOFF.md",
+      "blob": "ccc62dff32bfbf320194df358e3038703713f55e"
+    },
+    {
+      "commit": "e505d86ba85b197606e73c9a4ef68ad0a4d35a93",
+      "path": "tools/ghidra-jms56x/resume.json",
+      "blob": "48b39cb82f2ae221b890a8b1e6bf41c889d57961"
+    },
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "release/handoffs/resume.json",
+      "blob": "a919162d88993168a51d8f4d55f361cd12aaeae3"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/FLUSH-GUARD-V2-HANDOFF.md",
+      "blob": "5419b5bd30e71a74a63846af05e10502d652ac21"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner-local original backup ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Private local only; two matching images rehashed, no transfer."
+    },
+    {
+      "label": "Two matching raw original SPI images",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "512 KiB each, both W2 views equal."
+    },
+    {
+      "label": "Phase16 unified research archive",
+      "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+      "availability": "verified_local",
+      "scope": "Private; extracted manifest checked."
+    },
+    {
+      "label": "Archived W2 generated C lift",
+      "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+      "availability": "verified_local",
+      "scope": "Private generated reference, shared lineage."
+    },
+    {
+      "label": "Archived fragment opcode VM",
+      "sha256": "814ff9bf97790a4d59a6b0d961480fb1e86f9b7c89acb8a20df93ce772f94c3e",
+      "availability": "verified_local",
+      "scope": "Separate opcode mechanism, same original and archive; abstract stack."
+    }
+  ],
+  "goal": "Smallest safe original-based NAS Edition Classic for owner JMS561U/project0565/105.1.0.7. Data integrity first. Preserve explicit STOP/FLUSH/parking/protection; truthful errors, correct identity, independent recovery, Always On and coherent cache/UNMAP. W08 packs; AUDIT reviews; OWNER release.",
+  "understanding": "Original R1/R2 and E1/E2 remain research candidates only. F05 original FLUSH can stage GOOD after explicit failed/timeout observations. Detached V2 156-byte virtual helper +6 branch bytes, 6432 bounded scenarios at a1f210c; E000 is NOT physical placement. New original post-IU test finds counter indexed by sampled780D, not saved logical40. Identity, lifetime and real physical transport unproven.",
+  "current_state": "F05 v2 qualified only in prior synthetic fixtures; latest downstream original test passed. New formal AUDIT blockers all open. No new firmware image, candidate promotion, hardware, ATL or manual CI. Main ADR-0003 read; LEAD activation acknowledged.",
+  "active_tasks": [
+    "Legacy issue #5/PR11 CLASSIC current F05 owner-specific error/retirement, no new TASK ID assigned; retain existing lease. Other Classic readiness rows remain open."
+  ],
+  "completed": [
+    "See CLASSIC-READINESS.md and HANDOFF.md for historical qualified R1/R2/E1/E2, RW admission/wake, cache and W1 selector tests.",
+    "V2 detached original-lift/opcode guard and scheduler fixture, 6432 prior scenarios; now 4096 original post-IU retirement sessions with exact repeated report and negative oracle."
+  ],
+  "unfinished": [
+    "Trace immutable host tag/logical/ATA identity and generation from 551C/55D1 through B69E/B974; real IRQ/DMA and counter producer/ownership; busy50E2 drain.",
+    "Independent native/Ghidra and target CODE-as-data/ABI/layout; W04 sense policy; W08 joint qualification and authorized physical delivery/durability.",
+    "Fresh RPM and physical bay provenance; physical rail wiring, cache negotiation/state, peer recovery, FUA and UNMAP."
+  ],
+  "discarded_hypotheses": [
+    "Do not globally suppress D695, reset, STOP/FLUSH, or set mode0E; no guessed rail or fixed RPM/TRIM inference.",
+    "EF/82 alone does not ensure WCE coherence; E2 RW patch does not close F05.",
+    "V2 virtual E000 is not free CODE; bounded sense index is not ownership; current/returned selector equality is not generation proof.",
+    "Synthetic counter mismatch/underflow and local GOOD staging do not establish actual physical conflict or cause of incident."
+  ],
+  "limitations": [
+    "Starts after seeded IU staging; explicit B974 calls/readbacks, not complete admission-to-retirement or hardware delivery.",
+    "No actual IRQ/physical index ownership, stale generation, or counter semantics proof; zero and mismatch cases synthetic.",
+    "Archived lift/opcode VM and separate ordered oracle, shared original/Phase16 lineage; not new independent native/Ghidra/AUDIT qualification.",
+    "Busy 50E2 path, v2 in this matrix, target packing/placement and hardware NOT RUN. No firmware/manifests changed."
+  ],
+  "open_questions": [
+    "Real host tag and queue-generation producers, actual IRQ admission, counter semantics and index stability; actual response delivery and durable media behavior.",
+    "Verified physical bay mapping, fresh accepted IDENTIFY, GPIO rail semantics, complete CODE/ROM/ABI."
+  ],
+  "consumed_results": [],
+  "tests": [
+    {
+      "id": "CLASSIC-F05-RETIREMENT-LOCAL-01",
+      "source": [
+        {
+          "commit": "7606a65dad5f8a38cc5fc46f93ec411b1a7cf17c",
+          "path": "research/recovery/classic/test_f05_retirement_phase16.py",
+          "blob": "868881a478f82ffe714433cde6e78991a836cf59"
+        },
+        {
+          "commit": "7606a65dad5f8a38cc5fc46f93ec411b1a7cf17c",
+          "path": "research/recovery/classic/F05-RETIREMENT-RESULT.json",
+          "blob": "25feb35c452182eef2de6432e2afd85a2048edba"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private local only; two matching images rehashed, no transfer."
+        },
+        {
+          "label": "Two matching raw original SPI images",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "512 KiB each, both W2 views equal."
+        },
+        {
+          "label": "Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Private; extracted manifest checked."
+        },
+        {
+          "label": "Archived W2 generated C lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "verified_local",
+          "scope": "Private generated reference, shared lineage."
+        },
+        {
+          "label": "Archived fragment opcode VM",
+          "sha256": "814ff9bf97790a4d59a6b0d961480fb1e86f9b7c89acb8a20df93ce772f94c3e",
+          "availability": "verified_local",
+          "scope": "Separate opcode mechanism, same original and archive; abstract stack."
+        }
+      ],
+      "command": "python3 research/recovery/classic/test_f05_retirement_phase16.py PRIVATE/binaries_only.zip PRIVATE/phase16 (twice); repeat with --wrong-owner-oracle expecting exit1",
+      "tool_versions": {
+        "Python": "3.13.5",
+        "GCC": "14.2.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Strict ordered XDATA oracle and opcode VM vs original C lift; same selected final state and exact repeated report; intentionally wrong oracle rejected.",
+      "actual": "4096 sessions/12288 turns,433152 steps,44032 reads/59392 writes; 3584 synthetic index mismatches,2048 selected-zero wraps; error flag/IU unchanged. Exact repeat; negative oracle exit1 owner0/observed1.",
+      "result_sha256": "97af7e3b91cc4a6c83a1e6ca09fe655cec0464ca24878eaaab9e881cdaef8e24",
+      "limitations": [
+        "Starts after seeded IU staging; explicit B974 calls/readbacks, not complete admission-to-retirement or hardware delivery.",
+        "No actual IRQ/physical index ownership, stale generation, or counter semantics proof; zero and mismatch cases synthetic.",
+        "Archived lift/opcode VM and separate ordered oracle, shared original/Phase16 lineage; not new independent native/Ghidra/AUDIT qualification.",
+        "Busy 50E2 path, v2 in this matrix, target packing/placement and hardware NOT RUN. No firmware/manifests changed."
+      ],
+      "oracle": "Explicit ordered XDATA events and selected state assertions independently written from classified code; separate VM comparison.",
+      "engine": "Archived original W2 C lift, local GCC; Phase10 opcode fragment VM, both logical bank views.",
+      "negative_controls": [
+        "Wrong oracle indexes41E3 using saved IRAM40 instead of observed780D index: rejected exit1. No fresh machine-code mutation."
+      ]
+    },
+    {
+      "id": "CLASSIC-F05-NATIVE-TARGET-HARDWARE",
+      "source": [],
+      "inputs": [],
+      "command": "Independent strict native/Ghidra, target and authorized hardware qualification: not invoked.",
+      "tool_versions": {},
+      "outcome": "not_run",
+      "exit_code": null,
+      "expected": "Independent ownership, generation, error retention, ABI/layout and physical qualification.",
+      "actual": "Not executed; formal AUDIT blockers remain open.",
+      "result_sha256": null,
+      "limitations": [
+        "No approved target placement, qualified independent native/IRQ environment or particular hardware authorization."
+      ],
+      "oracle": "Independent engine/oracle and authorized physical evidence required.",
+      "engine": "Not exercised",
+      "negative_controls": []
+    }
+  ],
+  "blockers": [
+    "BLK-AUD-TASK-17-002-02-01: critical truthful completion/affected profile qualification; AUDIT closure required.",
+    "BLK-AUD-TASK-17-002-02-02: critical v2 target, immutable owner/generation, classification, ABI/layout; AUDIT closure required.",
+    "BLK-AUD-TASK-17-002-02-03: material independent engine/oracle evidence; AUDIT closure required.",
+    "Physical bay/rail polarity, actual power and durability, accepted fresh RPM mapping, UNMAP descriptor coherence, cache state and peer isolation remain unresolved; G2 partial/G3–G6 open."
+  ],
+  "next_action": "Read live heads, LEAD task queue and AUDIT review; rehash private inputs. Continue bounded actual 551C/55D1 admission and41E3..EA/780D/780C writer provenance with explicit event and wrong-generation negative controls. Coordinate EMU/GHIDRA independent replay, W01 owner provenance and W08 placement with LEAD; no hardware or ATL lifecycle. Do not close AUDIT blockers yourself.",
+  "details": [
+    {
+      "commit": "7606a65dad5f8a38cc5fc46f93ec411b1a7cf17c",
+      "path": "research/recovery/classic/test_f05_retirement_phase16.py",
+      "blob": "868881a478f82ffe714433cde6e78991a836cf59"
+    },
+    {
+      "commit": "7606a65dad5f8a38cc5fc46f93ec411b1a7cf17c",
+      "path": "research/recovery/classic/F05-RETIREMENT-RESULT.json",
+      "blob": "25feb35c452182eef2de6432e2afd85a2048edba"
+    },
+    {
+      "commit": "7606a65dad5f8a38cc5fc46f93ec411b1a7cf17c",
+      "path": "research/recovery/classic/F05-RETIREMENT-HANDOFF.md",
+      "blob": "a84d946f9106070d210b36a137b1b3b82f242350"
+    },
+    {
+      "commit": "7606a65dad5f8a38cc5fc46f93ec411b1a7cf17c",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "845d6cec8c3c05273e5a8d6774235e9dcc14f3fd"
+    },
+    {
+      "commit": "7606a65dad5f8a38cc5fc46f93ec411b1a7cf17c",
+      "path": "research/recovery/classic/CLASSIC-READINESS.md",
+      "blob": "e504a9739586789eef0b1319903425bc2c82b3b3"
+    }
+  ]
+}
