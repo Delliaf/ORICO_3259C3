@@ -191,3 +191,5 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 - 2026-12-04 E4A W2 reconnect/tail original native coverage: opt-in strict SFR8D DD2C/DDCB and E8 0031, 002E/0036/0038 branch;1024/1024 original cases twice exact,512 reconnect/timer prefix;216 Python groups and598884 C CPU checks PASS. No physical hardware semantics.
 
 - 2026-12-04 E4A original W2 callback producer and nested reconnect dispatch: six original IRAM pointer writer suffixes, original 5AE6→D2DB→BB21→6A76 with optional DE40→DF58 nested RET. 768 cases twice exact, 223 Python groups/598884 CPU checks pass. Four unforced boot contexts×64 turns did not reach reconnect; physical event admission remains unknown.
+
+- 2026-12-04 E4A original W2 7702/DADF/C746 software transition: produced XDATA7E20=5A and IRAM pointerC746, original status000F=1 path at714E clears bit72 then next real 5AE6 dispatch installs D2DB; status0 counterexample.1024 cases twice exact,230 Python tests/598884 C CPU checks PASS; no physical status/IRQ qualification.
