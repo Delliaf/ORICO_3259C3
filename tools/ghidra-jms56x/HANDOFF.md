@@ -168,3 +168,6 @@ See LOCAL_REGRESSION.md. qualify_local.py pins36 files/16 historical private reg
 
 ## 2026-12-03 — full registered replay sweep / ADR-0003
 All16 private registered matrices rerun separately, exact stdout/report gate PASS (7 W1/9 W2), one grouped timeout resolved by isolated W2 computed replay. Report local-regression-sweep-results.json and LOCAL_REGRESSION.md. Same engine/oracle, not independent Ghidra/native/hardware validation. Governance accepted, same GHIDRA task/branch; compact resume next. No ATL/private CI input/firmware change.
+
+## 2026-12-03 — W1 nested CODE read qualification
+See W1_NESTED_CODE_READS.md. Same 16256 original-derived nested C-lift contexts and historical reports matched; independent read-value/range oracle, 56 successful MOVC reads/4 distinct bytes (3 candidate-code/1 lookup candidate),8 out-of-decoded-extent strict faults, no checksum-tail reads or actual executed-byte intersections in tested matrix. W1b1 no MOVC here. Two exact local runs and 8 synthetic checks; same engine, not independent Ghidra/native/hardware. No ATL/private CI input/firmware change. New dependencies J3v/DIAG7i, EMU epoch, CLASSIC capture/retirement, W08.32 reviewed. Next independent engine and conditional CODE-data reconciliation; global TOP stays.
