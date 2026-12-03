@@ -50,25 +50,35 @@ def catalog():
         rows[name] = {'sha256': digest, 'changed_bytes': count,
                       'modules': [p.transfer.MODULES[i][0] for i in indices],
                       'functional_exp05': classic, 'manifest_required': False,
-                      'output_policy': 'reference' if name == 'original-reference' else 'full-qualifier-only' if name in ('classic-exp05', 'hybrid-exp05') else 'report-only'}
+                      'output_policy': 'reference' if name == 'original-reference' else 'report-only'}
     for name, (filename, blob, digest, count) in W05.items():
         rows[name] = {'sha256': digest, 'changed_bytes': count, 'modules': [],
                       'functional_exp05': False, 'manifest_required': True,
                       'manifest': filename, 'manifest_blob': blob, 'source_commit': W05_COMMIT,
-                      'output_policy': 'existing-checked-classic-only'}
+                      'output_policy': 'report-only'}
     for name, row in rows.items():
         row.update(release_approved=False, hardware_validated=False,
                    build_status='registered-experimental' if name != 'original-reference' else 'registered-reference',
                    blockers=list(BLOCKERS) if name != 'original-reference' else ['physical backup and restore not qualified'])
+        row['formal_blockers'] = guard.formal_blockers(name)
+        row['qualification_disposition'] = 'blocked-open-audit' if row['formal_blockers'] else 'not-qualified'
         if name in ('classic-e1', 'classic-e2'):
             row['blockers'].append('conditional CODE read intersection ABFF')
     modules = [{'name': name, 'window': window, 'banks': list(banks), 'start': f'0x{addr:04X}',
                 'reserved_size': size, 'linked_size': linked, 'sha256': digest,
                 'original_span_sha256': p.ORIGINAL[i][0], 'source_commit': p.transfer.PIN,
-                'compiled_identity': 'historical-digest-pinned', 'fresh_compile': 'not-run',
+                'compiled_identity': 'historical-digest-pinned', 'fresh_compile': 'verified-at-INFRA-TASK-17-003-pin',
+                'this_invocation_fresh_compile': False,
                 'allowed_profiles': [k for k, v in rows.items() if name in v['modules']],
                 'code_data_and_irq_proven': False} for i, (name, window, banks, addr, size, linked, digest) in enumerate(p.transfer.MODULES)]
     return {'schema': 1, 'baseline_sha256': p.legacy.SHA, 'profiles': rows, 'modules': modules,
+            'compiler_evidence': {'commit':'6f28a1244f525da1062fafe5ecd4341f71e0deb6',
+               'path':'docs/infra/TASK-17-003-EXECUTION.md','blob':'bf4451846dddafdc0f99408e1e1831e03b4497b3',
+               'source_commit':'981c6cbc454f03fcb9bb526ab9ed8182e044f0b5',
+               'scope':'seven exact historical source-only modules compiled twice; not packed qualification'},
+            'audit_export_hold': {'review_commit':guard.AUDIT_REVIEW_COMMIT,'review_pins':guard.AUDIT_REVIEW_PINS,
+               'open_blockers':[guard.F03_BLOCKER,*guard.F05_PACKED,guard.F05_PROTOTYPE],
+               'scope':'affected objects remain blocked; all modified unified CLI exports withheld pending applicable review, not a finding against every untested profile'},
             'nas-native': {'state': 'blocked', 'blockers': list(NATIVE_BLOCKERS), 'output_created': False}}
 
 
@@ -122,6 +132,9 @@ def build(raw, name, directory=None, bundle_path=None):
         image, report = p.build(raw, name, bundle, origin=origin)
     report['blockers'] = catalog()['profiles'][name]['blockers']
     report['output_policy'] = catalog()['profiles'][name]['output_policy']
+    report['formal_blockers'] = guard.formal_blockers(name)
+    report['qualification_disposition'] = 'blocked-open-audit' if report['formal_blockers'] else 'not-qualified'
+    report['export_gate_passed'] = name == 'original-reference'
     report['rollback'] = {'sha256': p.legacy.SHA, 'file_level_only': True, 'physical_restore_proven': False}
     return image, report
 
@@ -155,12 +168,14 @@ def write_file(path, data):
 def output(path, image, report, *, binary=False, qualification=None):
     """New directory, exclusive files, verified readback; clean own files on failure."""
     dest = destination(path)
-    require(not binary or report['profile'] == 'original-reference' or report.get('export_gate_passed') is True, 'experimental image export requires fresh applicable qualifier')
-    require(not binary or report['output_policy'] != 'report-only', 'profile remains report-only')
+    if binary:
+        guard.require_export(report['profile'])
+        require(report['output_policy'] == 'reference' and len(image)==0x80000 and p.legacy.sha(image)==p.legacy.SHA,
+                'reference export must match the exact original baseline')
     out = {**report, 'image_exported': binary}
     content = {}
     if binary:
-        name = 'ORIGINAL_REFERENCE.bin' if report['profile'] == 'original-reference' else 'EXPERIMENTAL_NOT_APPROVED.bin'
+        name = 'ORIGINAL_REFERENCE.bin'
         content[name] = image
         content['SHA256SUMS.txt'] = (p.legacy.sha(image) + '  ' + name + '\n').encode('ascii')
     if qualification is not None:
@@ -219,10 +234,10 @@ def qualify(name, baseline, env, image, report):
     result = json.loads(run.stdout)
     validate_full(name, result, p.legacy.sha(image))
     # Do not echo original expected bytes from the legacy full report in this summary.
-    report.update(packed_image_full_qualification='completed-historical-suite', qualification_fresh_compile=True,
+    report.update(packed_image_full_qualification='blocked-open-audit', historical_suite_completed=True, qualification_fresh_compile=True,
                   full_qualifier_report_sha256=p.legacy.sha(run.stdout.encode('utf-8')),
-                  export_gate_passed=name != 'joint-exp05', dependency_snapshot_rebuilt=True, qualification_scope='existing full pinned EXP05 wrapper; no physical qualification')
-    report['gates']['G2'] = 'partial'
+                  export_gate_passed=False, dependency_snapshot_rebuilt=True, qualification_scope='historical pinned EXP05 suite only; formal F03/F05 blockers remain open')
+    report['gates']['G2'] = 'blocked'
     return report, run.stdout.encode('utf-8')
 
 
@@ -261,7 +276,7 @@ def main(argv=None):
             group.add_argument('--report-dir', type=Path)
             group.add_argument('--experimental-output-dir', type=Path)
         if command == 'qualify-registered':
-            b.add_argument('--environment-root', type=Path, required=True)
+            b.add_argument('--environment-root', type=Path, required=True, help='historical suite, report-only while audit blockers remain open')
         elif command == 'pack':
             b.add_argument('--phase16', type=Path, help='optional bounded Joint EXP05 DIAG replay')
     a = ap.parse_args(argv)
@@ -276,6 +291,8 @@ def main(argv=None):
             if getattr(a,'profile',None) == 'nas-native':
                 raise ValueError('standalone Native blocked: ' + '; '.join(NATIVE_BLOCKERS))
             guard.owner_local()
+            if getattr(a,'experimental_output_dir',None):
+                guard.require_export(a.profile)
             if a.command == 'qualify-registered':
                 full_command(a.profile, a.baseline, a.environment_root)
                 require(a.environment_root.is_dir(), 'restored environment directory missing')
@@ -285,8 +302,6 @@ def main(argv=None):
                 binary = getattr(a, 'experimental_output_dir', None)
                 report_dir = getattr(a, 'report_dir', None)
                 if binary or report_dir: destination(binary or report_dir)
-                if binary:
-                    require(a.profile == 'original-reference' or (a.command == 'qualify-registered' and a.profile in ('classic-exp05','hybrid-exp05')), 'export policy: Original Reference or freshly qualified Classic/Hybrid EXP05 only; W05 use existing checked-classic, W1/joint report-only')
                 image, result = build(raw, a.profile, getattr(a,'manifest_dir',None), getattr(a,'bundle',None))
                 result['input'] = inp
                 if a.command == 'verify-image': result['verification'] = verify_image(a.image, image)

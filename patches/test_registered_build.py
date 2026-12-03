@@ -25,7 +25,12 @@ class SourceOnly(unittest.TestCase):
         self.assertEqual(len({r['sha256'] for r in c['profiles'].values()}),10)
         self.assertTrue(all(not r['release_approved'] for r in c['profiles'].values()))
         self.assertEqual(c['nas-native']['state'],'blocked')
-        self.assertEqual(c['profiles']['joint-exp05']['output_policy'],'report-only')
+        self.assertTrue(all(r['output_policy']=='report-only' for n,r in c['profiles'].items() if n!='original-reference'))
+        self.assertEqual(c['profiles']['original-reference']['output_policy'],'reference')
+        self.assertEqual(set(c['profiles']['joint-exp05']['formal_blockers']),set(b.guard.F05_PACKED)|{b.guard.F03_BLOCKER})
+        self.assertEqual(c['profiles']['classic-e2']['formal_blockers'],list(b.guard.F05_PACKED))
+        self.assertTrue(all(m['fresh_compile']=='verified-at-INFRA-TASK-17-003-pin' and not m['this_invocation_fresh_compile'] for m in c['modules']))
+        self.assertEqual(len(c['audit_export_hold']['open_blockers']),4)
 
     def test_source_bundle(self):
         codes=b.p.transfer.verify_bundle(b.p.recovered_bundle())
@@ -39,17 +44,20 @@ class SourceOnly(unittest.TestCase):
             path=Path(d)/b.W05['classic-e2'][0];path.write_text('{}')
             with self.assertRaises(ValueError): b.load_manifest('classic-e2',Path(d))
 
+    @patch.object(b.p.legacy,'SHA',b.p.legacy.sha(bytes(0x80000)))
     def test_output_policy_and_exclusivity(self):
         with tempfile.TemporaryDirectory() as d:
-            root=Path(d);dest=root/'ref';report=reference_report();data=b'example-only'
+            root=Path(d);dest=root/'ref';report=reference_report();data=bytes(0x80000)
             result=b.output(dest,data,report,binary=True)
             self.assertTrue(result['image_exported']);self.assertEqual((dest/'ORIGINAL_REFERENCE.bin').read_bytes(),data)
             self.assertFalse(report['image_exported']);self.assertEqual(json.loads((dest/'report.json').read_text()),result)
             self.assertEqual((dest/'SHA256SUMS.txt').read_text(),b.p.legacy.sha(data)+'  ORIGINAL_REFERENCE.bin\n')
             with self.assertRaises(ValueError): b.output(dest,b'other',report,binary=True)
             self.assertEqual((dest/'ORIGINAL_REFERENCE.bin').read_bytes(),data)
-            for profile in ('classic-exp05','joint-exp05'):
-                r={**report,'profile':profile,'output_policy':'report-only' if profile=='joint-exp05' else 'full-qualifier-only'}
+            with self.assertRaises(ValueError): b.output(root/'wrong-reference',b'wrong',report,binary=True)
+            self.assertFalse((root/'wrong-reference').exists())
+            for profile in (name for name in b.PROFILES if name!='original-reference'):
+                r={**report,'profile':profile,'output_policy':'full-qualifier-only','export_gate_passed':True}
                 with self.assertRaises(ValueError): b.output(root/profile,data,r,binary=True)
                 self.assertFalse((root/profile).exists())
             r={**report,'profile':'joint-exp05','output_policy':'report-only','export_gate_passed':True}
@@ -57,6 +65,7 @@ class SourceOnly(unittest.TestCase):
             b.output(root/'report',data,r);self.assertEqual({x.name for x in (root/'report').iterdir()},{'report.json'})
             with self.assertRaises(ValueError): b.destination(b.ROOT/'new-output')
 
+    @patch.object(b.p.legacy,'SHA',b.p.legacy.sha(bytes(0x80000)))
     def test_output_failure_cleanup(self):
         with tempfile.TemporaryDirectory() as d:
             dest=Path(d)/'result'; real=b.write_file
@@ -64,7 +73,7 @@ class SourceOnly(unittest.TestCase):
                 if path.name=='report.json': raise OSError('injected write failure')
                 real(path,data)
             with patch.object(b,'write_file',side_effect=fail):
-                with self.assertRaises(OSError): b.output(dest,b'example-only',reference_report(),binary=True)
+                with self.assertRaises(OSError): b.output(dest,bytes(0x80000),reference_report(),binary=True)
             self.assertFalse(dest.exists())
 
     def test_qualifier_contract(self):
@@ -96,6 +105,7 @@ class SourceOnly(unittest.TestCase):
         # Legacy syntax remains present; this doesn't execute historical suites.
         self.assertIn('evaluate-exp02',subprocess.run([*cli,'--help'],capture_output=True,text=True,check=True).stdout)
         self.assertIn('build',subprocess.run([*cli,'compile-modules','--help'],capture_output=True,text=True,check=True).stdout)
+        self.assertIn('--fetch-missing',subprocess.run([*cli,'prepare-cache','--help'],capture_output=True,text=True,check=True).stdout)
 
 
     def test_dependency_cache(self):
@@ -175,6 +185,35 @@ class SourceOnly(unittest.TestCase):
             with patch.object(b.guard,'BASELINE',hashlib.sha256(data).hexdigest()), patch.object(b.guard,'preflight',return_value={}), patch.object(b.guard.subprocess,'run',return_value=subprocess.CompletedProcess([],1,'','fixture failure')) as run, patch.dict(os.environ,{'GITHUB_ACTIONS':'false','GITHUB_RUN_ID':''}):
                 with self.assertRaisesRegex(ValueError,'fixture failure'):b.guard.run_full(factory,'fixture',data,cache)
                 self.assertEqual(run.call_count,1)
+
+    def test_audit_export_hold_cli(self):
+        cli=[sys.executable,'-B',str(b.HERE/'nas_build.py')]
+        env={**os.environ,'GITHUB_ACTIONS':'false','GITHUB_RUN_ID':''}
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);dest=root/'forbidden';missing=root/'must-not-read'
+            runs=[['pack',name,str(missing)] for name in b.PROFILES if name!='original-reference']
+            runs += [['qualify-registered',name,str(missing),'--environment-root',str(missing)] for name in ('classic-exp05','hybrid-exp05','joint-exp05')]
+            runs += [['nas-classic',str(missing)],['nas-hybrid',str(missing)]]
+            for args in runs:
+                run=subprocess.run([*cli,*args,'--experimental-output-dir',str(dest)],env=env,capture_output=True,text=True)
+                self.assertNotEqual(run.returncode,0)
+                self.assertIn('modified image export blocked pending formal F03/F05 review',run.stderr)
+                self.assertFalse(dest.exists())
+
+    def test_historical_success_cannot_lift_audit(self):
+        image=b'synthetic historical report fixture'
+        digest=b.p.legacy.sha(image)
+        row={'profile':'exp05','reproducible_repack':True,'release_approved':False,'hardware_validated':False,
+             'structural':{'output_sha256':digest,'configuration_preserved':True,'crc_after':{'outer':[0]*10,'inner':[0]*2}}}
+        row.update({k:{'synthetic_fixture':True} for k in ('qualification','historical_abi14','current_emulator','placement_regression')})
+        result={'profiles':{'nas-classic':row},'release_approved':False,'hardware_validated':False}
+        with patch.object(b.p.legacy,'load',return_value=b'fixture'),patch.object(b.guard,'run_full',return_value=subprocess.CompletedProcess([],0,json.dumps(result),'')):
+            report,private=b.qualify('classic-exp05',Path('input'),Path('env'),image,{'gates':{'G2':'not-run'}})
+        self.assertTrue(report['historical_suite_completed'])
+        self.assertEqual(report['packed_image_full_qualification'],'blocked-open-audit')
+        self.assertEqual(report['gates']['G2'],'blocked')
+        self.assertFalse(report['export_gate_passed'])
+        self.assertEqual(b.p.legacy.sha(private),report['full_qualifier_report_sha256'])
 
 
 @unittest.skipUnless(BASELINE,'owner-local original unavailable')

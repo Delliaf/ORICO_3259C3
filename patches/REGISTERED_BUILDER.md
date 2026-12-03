@@ -1,4 +1,4 @@
-# Registered NAS Edition builder — W08.32
+# Registered NAS Edition builder — W08.33
 
 **Research only. Do not flash.** A successful build establishes exact file identity and structural validity, not hardware safety. Native remains blocked until complete target code, ROM, placement and ABI are known. This is a new front end to the existing tools, not a second packer.
 
@@ -24,14 +24,14 @@ On Linux replace py -3 with python3 and use normal absolute paths. All output di
 | Profile | Total SPI diff | Input beyond original | Export in registered interface |
 |---|---:|---|---|
 | original-reference | 0 | none | original only |
-| classic-exp02 | 42 | pinned W05 manifest | use existing checked-Classic path |
-| classic-r1 | 44 | pinned W05 manifest | use existing checked-Classic path |
-| classic-r2 | 50 | pinned W05 manifest | use existing checked-Classic path |
-| classic-e1 | 84 | pinned W05 manifest | use existing checked-Classic path |
-| classic-e2 | 90 | pinned W05 manifest | use existing checked-Classic path |
-| classic-exp05 | 418 | none | only after fresh full registered qualifier |
+| classic-exp02 | 42 | pinned W05 manifest | report-only (audit hold) |
+| classic-r1 | 44 | pinned W05 manifest | report-only (audit hold) |
+| classic-r2 | 50 | pinned W05 manifest | report-only (audit hold) |
+| classic-e1 | 84 | pinned W05 manifest | report-only (audit hold) |
+| classic-e2 | 90 | pinned W05 manifest | report-only (audit hold) |
+| classic-exp05 | 418 | none | report-only (audit hold) |
 | w1-only | 61 | 3 W1 modules | report-only |
-| hybrid-exp05 | 680 | 4 W2 modules | only after fresh full registered qualifier |
+| hybrid-exp05 | 680 | 4 W2 modules | report-only (audit hold) |
 | joint-exp05 | 729 | 7 W1/W2 modules | report-only |
 | nas-native | — | missing complete target code/ABI | blocked |
 
@@ -49,7 +49,7 @@ Only the corresponding exact file is accepted; no hand editing. All registered p
 
 ## Stage A — compile separately (Linux amd64, source-only)
 
-The historical recovered module bytes are the default for registered Hybrid packing. This does **not** establish fresh compilation or CI attestation. Optionally compile using the existing source-only entrypoint (coordinator-approved CI or owner-local Linux):
+The historical recovered module bytes are the default for registered Hybrid packing. INFRA TASK-17-003 independently compiled all seven exact source-pinned modules twice and matched every expected padded hash. This establishes source-only reproduction at those pins, not a fresh compile in the current invocation or CI attestation. Do not repeat unchanged compilation merely to increase counts. Optionally compile using the existing source-only entrypoint (coordinator-approved CI or owner-local Linux):
 
 ```sh
 python3 patches/nas_build.py compile-modules build --package-cache /owner-local/verified-debs --output /owner-local/modules.json
@@ -59,22 +59,23 @@ python3 patches/nas_build.py pack hybrid-exp05 /owner-local/binaries_only.zip --
 
 The compiler entry also supports --download-packages, but never accepts the original. The bundle contains only the seven pinned reconstructed modules and metadata. No automatic transfer or upload. Source and package pins and actual code hashes are checked by the existing ci_compile.py. No changed workflow is required for local invocation.
 
-## Stage C — full qualification (Linux amd64)
+## Stage C — historical qualification suite (Linux amd64; report-only)
 
-Restore the existing 250-source/3-package environment with the cache or authorized gh interface. Then verify the exact cache and run the existing full qualifier through the registered CLI:
+Prepare the existing 250-source/3-package cache. `prepare-cache` deduplicates the 76 unique pinned Git objects and prefers local Git, then an explicitly supplied source cache. Missing source/package downloads require `--fetch-missing`; only pinned URLs and hashes are used. Existing package-cache directories are read-only inputs. Actual persistent W08 lab restoration passed with SDCC 4.5.0 #15242 and uCsim 0.8.15. Keep private original work owner-local; the persistent Termalin host is source-only. Commands for an authorized owner-local Linux environment:
 
 ```sh
+python3 patches/nas_build.py prepare-cache /owner-local/dependency-cache --source-cache /owner-local/existing-cache --package-cache /owner-local/verified-debs
 python3 patches/nas_build.py restore-environment /owner-local/w08-env --cache /owner-local/dependency-cache
 python3 patches/nas_build.py verify-environment /owner-local/w08-env
 python3 patches/nas_build.py qualify-registered joint-exp05 /owner-local/binaries_only.zip --environment-root /owner-local/w08-env --report-dir /owner-local/joint-qualified-report
-python3 patches/nas_build.py qualify-registered hybrid-exp05 /owner-local/binaries_only.zip --environment-root /owner-local/w08-env --experimental-output-dir /owner-local/hybrid-research-output
+python3 patches/nas_build.py qualify-registered hybrid-exp05 /owner-local/binaries_only.zip --environment-root /owner-local/w08-env --report-dir /owner-local/hybrid-research-report
 ```
 
 The W08.32 preflight checks the exact pinned restore helper and lock, then all 250 source and three package digests. Qualification reconstructs a new temporary environment from those cache files, never executes the old extracted tree, and runs on a private fixed raw baseline copy. A second hash check occurs in the existing restore helper. The temporary root is removed on exit; the parent report retains original ZIP input evidence, while the child sees a raw copy. The host and source checkout must still be trusted. This is not a security sandbox. GitHub Actions private-input commands through nas_build.py and registered_build.py are refused before input loading; existing lower-level standalone tools remain subject to the same owner-local policy. Source-only commands are still allowed.
 
-The full registered path is implemented for Classic EXP05, W2 Hybrid EXP05 and Joint EXP05. The subprocess must actually succeed, include all mandatory stage reports and match the registered SPI digest; no cached PASS is accepted. Joint stays report-only. An allowed output is named EXPERIMENTAL_NOT_APPROVED.bin and accompanied by hashes/report. PRIVATE_qualification.json is an owner-local full report potentially containing original bytes; never commit or upload it. This wrapper's full live SDCC/uCsim qualification has not yet been run in the current environment. G2 stays partial, G3–G6 open even after the existing historical suite passes.
+The historical registered suite is implemented for Classic EXP05, W2 Hybrid EXP05 and Joint EXP05. It must actually succeed, include all mandatory stage reports and match the registered SPI digest; no cached PASS is accepted. **Even historical success cannot lift formal audit blockers or permit a modified image export.** `historical_suite_completed` is separate from `packed_image_full_qualification=blocked-open-audit`, G2 blocked and export false. PRIVATE_qualification.json is an owner-local report potentially containing original bytes; never commit or upload it. Full actual original-dependent suite still NOT RUN. The four formal F03/F05 review blockers remain open. The detached F05 v2 prototype is not a registered profile. All nine modified registered profiles and modified legacy CLI export requests are held report-only conservatively, without claiming that every untested variant has independently failed review. Only the exact original can be exported through the unified interface.
 
-For W05 registered manifests, existing nas-classic with --manifest and --emulator-root invokes checked Classic and may generate explicitly experimental output under its existing policy. Keep profile-specific W05 qualifiers separate. The legacy nas-hybrid --module command retains arbitrary subsets of the existing registered W2 module registry and its original mandatory tests. No W1 report-only promotion. Legacy commands retain prior behavior.
+W05 profile-specific and legacy selectable W2 Hybrid research commands remain available for in-memory evaluation, with their original test requirements. Do not use standalone historical lower-level tools to circumvent the unified CLI export hold. No automatic qualification or physical release.
 
 ## Tests
 
@@ -83,7 +84,7 @@ py -3 patches/nas_build.py selftest
 py -3 patches/nas_build.py selftest --baseline "D:\ORICO\binaries_only.zip" --manifest-dir "..\orico-w05\research\recovery\classic" --phase16 "D:\ORICO\ORICO_W01_Complete_Research_Phase16_UNIFIED.zip"
 ```
 
-The default runs eleven source-only groups; five private-input groups are skipped intentionally. Supplying all three paths enables all sixteen groups. The cache and snapshot tests use synthetic files and explicitly mocked child processes; they do not prove actual toolchain restoration. CI must use the default without any original. Source-only report/qualification failure fixtures are tests of the control contract, not execution of the full target qualifier. Optional pack joint-exp05 --phase16 PATH runs the bounded DIAG replay (stale capacity counterexample remains); no binary output.
+The default runs thirteen source-only groups; five private-input groups are skipped intentionally. Supplying all three paths enables all eighteen groups. The cache and snapshot unit tests use synthetic files and explicitly mocked child processes. Real cache preparation/restoration was separately executed on the persistent source-only lab. Source-only C52 Carry test (new synthetic harness, no original) can be run on the restored toolchain with `python3 -B patches/native/ucsim_carry_banks.py /path/to/w08-env/toolchain/root/usr`; two entries, four register banks, two flag seeds, 16640 normal-return cases, two rejected branch mutations. CI must use the default without any original. Source-only report/qualification failure fixtures are tests of the control contract, not execution of the full target qualifier. Optional pack joint-exp05 --phase16 PATH runs the bounded DIAG replay (stale capacity counterexample remains); no binary output.
 
 ## Release boundary
 

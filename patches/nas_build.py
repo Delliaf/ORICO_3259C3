@@ -20,9 +20,11 @@ def main():
             return subprocess.run([sys.executable,"-B",str(HERE/"registered_build.py"),*sys.argv[1:]]).returncode
         if command=="compile-modules":
             return subprocess.run([sys.executable,"-I","-B",str(HERE/"native/ci_compile.py"),*sys.argv[2:]]).returncode
+        if command=="prepare-cache":
+            return subprocess.run([sys.executable,"-B",str(HERE/"prepare_cache.py"),*sys.argv[2:]]).returncode
         if command=="restore-environment":
             return subprocess.run([sys.executable,"-B",str(HERE/"experiments/restore_env.py"),*sys.argv[2:]]).returncode
-    p=argparse.ArgumentParser(description=__doc__,epilog="Registered commands: profiles, doctor, check-input, pack, verify-image, qualify-registered, compile-modules, restore-environment, verify-environment, selftest. Run COMMAND --help for details.")
+    p=argparse.ArgumentParser(description=__doc__,epilog="Registered commands: profiles, doctor, check-input, pack, verify-image, qualify-registered, compile-modules, prepare-cache, restore-environment, verify-environment, selftest. Run COMMAND --help for details.")
     p.add_argument("mode",choices=("original-reference","nas-classic","nas-hybrid","nas-native","evaluate-f01","evaluate-exp02"))
     p.add_argument("baseline",type=Path)
     p.add_argument("--manifest",type=Path)
@@ -38,6 +40,9 @@ def main():
     a=p.parse_args()
     try: guard.owner_local()
     except ValueError as exc: p.error(str(exc))
+    if a.experimental_output_dir is not None:
+        try: guard.require_export(a.mode)
+        except ValueError as exc: p.error(str(exc))
     args=[sys.executable]
     if (a.experimental_f03 or a.experimental_f03_end or a.experimental_f03_capacity) and a.mode!="evaluate-exp02":
         p.error("--experimental-f03 is report-only in evaluate-exp02")

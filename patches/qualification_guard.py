@@ -12,6 +12,29 @@ ROOT = HERE.parent
 LOCK_BLOB = 'a1d34ecbe61f25ecf9b398ad45ab9145906281d3'
 RESTORE_BLOB = 'af43611ddfb94d0e8535de94993e0c2db729f8de'
 BASELINE = '6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f'
+AUDIT_REVIEW_COMMIT = 'd86e4365ce8b4a7714d7d32d870fe25380fc8e3c'
+AUDIT_REVIEW_PINS = {
+    'docs/audit/reviews/AUD-TASK-17-001-03.json':'386597a71f3e66b7d45fc45d8312b480b6e31ea1',
+    'docs/audit/reviews/AUD-TASK-17-002-02-rev2.json':'6a9f991e3357cc4c8e136b946d06357e2ed9a4da',
+}
+F03_BLOCKER = 'BLK-AUD-TASK-17-001-03-01'
+F05_PACKED = ('BLK-AUD-TASK-17-002-02-01','BLK-AUD-TASK-17-002-02-03')
+F05_PROTOTYPE = 'BLK-AUD-TASK-17-002-02-02'
+
+
+def formal_blockers(profile):
+    # Explicit known affected/dependent variants, not a finding of failure for
+    # every untested historical profile. Detached v2 is not a registered profile.
+    ids = list(F05_PACKED) if profile in ('classic-exp05','hybrid-exp05','joint-exp05','classic-e2') else []
+    if profile in ('classic-exp05','hybrid-exp05','joint-exp05'): ids.append(F03_BLOCKER)
+    return ids
+
+
+def require_export(profile):
+    # Conservative common CLI hold while formal blockers remain open.
+    # No cached historical test result or arbitrary report can lift this hold.
+    require(profile == 'original-reference',
+            'modified image export blocked pending formal F03/F05 review; report-only research remains available')
 
 
 def require(ok, message):
