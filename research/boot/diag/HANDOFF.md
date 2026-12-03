@@ -143,3 +143,7 @@ REPORT_W1_CALLBACKS.md / W1_CALLBACK_RESULTS.json / audit_w1_callbacks.py. 160 l
 ## W1 actual ring node producers and list mutation
 
 REPORT_W1_RING.md / W1_RING_RESULTS.json / audit_w1_ring.py. Six-byte BE callback/next/prev nodes; actual A5D4/2475 sentinel self-links E7D9/D25B, A7E9/10C1 callback initialization. 97D7/1F59 insert before current,9483/1E82 unlink, if current then cursor=previous; actual dispatcher prefix on same VM. 1152 sessions twice,3456 inserts/removes,4032 dispatch prefixes,59904 reads/56448 writes. Explicit stack clear between prefixes; actual target/RET/IRQ/invalid topology not qualified. No ATL/CI, original local only. Next actual caller lifecycle and stack/IRQ integration, W2 computed dispatch/physical ROM unresolved. No hardware/release.
+
+## W1 continuous dispatch, selected handlers and actual modeled RET
+
+REPORT_W1_RETURN.md / W1_RETURN_RESULTS.json / audit_w1_return.py. 768 local sessions twice,4032 complete dispatch/handler/RET turns,152256 steps,8064 push/pop bytes each; IRAM-backed stack, no manual clear. Prepared actual node pairs, B0 guarded returns and B1 forced27B5; B1 sentinel2615 increments BE16 D259/5A once per visit. SP60/7D/7F/FD, upper IRAM assumed, IRQ/other handlers/physical mapping unknown. Ghidra1365e78 wider overlap tests separate. No ATL/CI, hardware or release. Next W2 dynamic dispatch and actual IRQ ownership, remaining CPU/ROM access boundaries.
