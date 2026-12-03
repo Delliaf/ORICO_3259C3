@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-W08-LEGACY8-006",
+  "revision": 1,
+  "task_id": "LEGACY-8",
+  "role": "W08",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W08-offline-builder",
+  "checkpoint": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+  "source": [
+    {
+      "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+      "path": "patches/native/standby_scope_review.py",
+      "blob": "11e2d714e0a8495c52b7d50681aad8a131befcc0"
+    },
+    {
+      "commit": "0f932277720918f679b5350272527df2c258e520",
+      "path": "patches/batch_build.py",
+      "blob": "f36d19eb78946ef0d1f579766db256e659a54e71"
+    },
+    {
+      "commit": "0f932277720918f679b5350272527df2c258e520",
+      "path": "patches/batch_inputs.py",
+      "blob": "ee1d12463a3434789dfd839b5ab5d78194e9224a"
+    },
+    {
+      "commit": "0f932277720918f679b5350272527df2c258e520",
+      "path": "patches/nas_build.py",
+      "blob": "3bb1e84968e04e9b83ec27c28e2aad54ba7c603e"
+    },
+    {
+      "commit": "0f932277720918f679b5350272527df2c258e520",
+      "path": "patches/registered_build.py",
+      "blob": "d00fae005024e64e3cd1e85679e92bfe7a9f0698"
+    },
+    {
+      "commit": "0f932277720918f679b5350272527df2c258e520",
+      "path": "patches/qualification_guard.py",
+      "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "0f932277720918f679b5350272527df2c258e520",
+      "path": "patches/native/packed_code_union.py",
+      "blob": "eb8dccdfdba09c6516dbe648a590a991cbaf2882"
+    },
+    {
+      "commit": "ec6b4e205eb795174db6a33f14a978bf7c7ed5ac",
+      "path": "research/recovery/classic/no-auto-standby.json",
+      "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+    },
+    {
+      "commit": "ec6b4e205eb795174db6a33f14a978bf7c7ed5ac",
+      "path": "research/recovery/classic/FIRST-TRIAL-SCOPE-REVIEW.md",
+      "blob": "94074ab5391a214379387ba425aa08198ff76de1"
+    },
+    {
+      "commit": "0f932277720918f679b5350272527df2c258e520",
+      "path": "release/handoffs/2026-12-02-W08.6-exp02-w03.md",
+      "blob": "a197025765cae5ba655658390e310944f2ef5398"
+    },
+    {
+      "commit": "180577c7829fa25e7e8b33f2dc6643418116b7ab",
+      "path": "release/handoffs/2026-12-04-W08.38A-actual-batch.md",
+      "blob": "61fe9db029a321866a92f2d8674885ce3c73474d"
+    },
+    {
+      "commit": "c6cf39af97c58457f6154df8fcb5028df4ee8229",
+      "path": "release/handoffs/2026-12-04-W08.38B-standby-review.md",
+      "blob": "b25eb9d09742100d7b605ac64f28b7d7cdd18466"
+    },
+    {
+      "commit": "c6cf39af97c58457f6154df8fcb5028df4ee8229",
+      "path": "patches/native/standby_review.py",
+      "blob": "6472044e70f525b1558bca3fda2a09ebad639c8b"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "binaries_only.zip",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Owner explicitly authorized W08 private-server processing. Exact existing archive, both raw copies/header verified; private W08 scratch mode0700, file0600; no new publication."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "W08.38A-actual-batch",
+      "source": [
+        {
+          "commit": "0f932277720918f679b5350272527df2c258e520",
+          "path": "patches/batch_build.py",
+          "blob": "f36d19eb78946ef0d1f579766db256e659a54e71"
+        },
+        {
+          "commit": "0f932277720918f679b5350272527df2c258e520",
+          "path": "patches/batch_inputs.py",
+          "blob": "ee1d12463a3434789dfd839b5ab5d78194e9224a"
+        },
+        {
+          "commit": "0f932277720918f679b5350272527df2c258e520",
+          "path": "patches/nas_build.py",
+          "blob": "3bb1e84968e04e9b83ec27c28e2aad54ba7c603e"
+        },
+        {
+          "commit": "0f932277720918f679b5350272527df2c258e520",
+          "path": "patches/registered_build.py",
+          "blob": "d00fae005024e64e3cd1e85679e92bfe7a9f0698"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "binaries_only.zip",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner explicitly authorized W08 private-server processing. Exact existing archive, both raw copies/header verified; private W08 scratch mode0700, file0600; no new publication."
+        }
+      ],
+      "command": "orico-run --heavy w08: nas_build.py pack-all PRIVATE_BACKUP.zip --manifest-dir VERIFIED_MANIFESTS --report NEW_REPORT.json; verify-batch; inspect-batch",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "All ten exact registered packed identities and diff counts; reconstructed canonical report identical; no image output",
+      "actual": "10/10 twice on actual original, report 38253 bytes byte-identical; exact output stdout/readback; all gates retained.",
+      "result_sha256": "bf301d1934dbb3f0b372757cd90c6f6c03341bef45df3c1f1395d614ee28c354",
+      "limitations": [
+        "Actual structural packing, not target qualification or hardware; inspect-batch separately only declaration check."
+      ],
+      "oracle": "Pinned profile hashes, independently counted raw differences, outer/inner checksums, preserved configuration and exact report comparison",
+      "engine": "Actual persistent W08 lab Python registered builder",
+      "negative_controls": []
+    },
+    {
+      "id": "W08.38C-actual-joint-historical",
+      "source": [
+        {
+          "commit": "0f932277720918f679b5350272527df2c258e520",
+          "path": "patches/registered_build.py",
+          "blob": "d00fae005024e64e3cd1e85679e92bfe7a9f0698"
+        },
+        {
+          "commit": "0f932277720918f679b5350272527df2c258e520",
+          "path": "patches/qualification_guard.py",
+          "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "binaries_only.zip",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner explicitly authorized W08 private-server processing. Exact existing archive, both raw copies/header verified; private W08 scratch mode0700, file0600; no new publication."
+        }
+      ],
+      "command": "orico-run --heavy w08 python3 -B patches/nas_build.py qualify-registered joint-exp05 PRIVATE_BACKUP.zip --environment-root VERIFIED_CACHE --report-dir NEW_PRIVATE_REPORT_DIR",
+      "tool_versions": {
+        "python": "3.12.3",
+        "sdcc": "4.5.0 #15242",
+        "ucsim": "0.8.15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Fresh pinned environment, all three historical stages exact joint SHA, historical_suite_completed true, G2 blocked and export false",
+      "actual": "Exit0; all cross_window/historical/current stage identities/checksums matched; startup8, C09B16, foreground24, ABI9/14 equal; uCsim768+768. Private report170268 bytes digest verified. G2 blocked.",
+      "result_sha256": "d7c8100c92010190459ba34e2d26f9a57cc82162e6fc783d3ff8318c3e6f73ff",
+      "limitations": [
+        "Historical pinned suite only; no new compiler attestation or formal F03/F05 closure, actual transport/physical/release evidence absent. Other full qualifiers not rerun."
+      ],
+      "oracle": "Exact registered packed SHA and historical stage assertions, actual pinned simulator and emulator tests",
+      "engine": "Actual restored historical suite on persistent private W08 lab",
+      "negative_controls": []
+    },
+    {
+      "id": "W08.38C-standby-server",
+      "source": [
+        {
+          "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+          "path": "patches/native/standby_scope_review.py",
+          "blob": "11e2d714e0a8495c52b7d50681aad8a131befcc0"
+        },
+        {
+          "commit": "0f932277720918f679b5350272527df2c258e520",
+          "path": "patches/native/packed_code_union.py",
+          "blob": "eb8dccdfdba09c6516dbe648a590a991cbaf2882"
+        },
+        {
+          "commit": "ec6b4e205eb795174db6a33f14a978bf7c7ed5ac",
+          "path": "research/recovery/classic/no-auto-standby.json",
+          "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "binaries_only.zip",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner explicitly authorized W08 private-server processing. Exact existing archive, both raw copies/header verified; private W08 scratch mode0700, file0600; no new publication."
+        }
+      ],
+      "command": "orico-run --heavy w08 python3 -B patches/native/standby_scope_review.py PRIVATE_BACKUP.zip EXACT_STANDALONE_MANIFEST.json",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact historical standalone SHA, 38 changes (6 payload/32 metadata), independent packed identity, zero finite/synthetic overlaps",
+      "actual": "PASS exact digest, both W2 views, W1/config preserved, finite2455/bank no overlaps, two controls refused. Concurrent local W08.38B agrees; no behavioral rerun.",
+      "result_sha256": "621469592ca13611a0b22f9cbb1e28c25e020c1bf43785450c542178fcf2ee77",
+      "limitations": [
+        "Static bounded review, prior shared CRC algebra; concurrent local evidence separately sourced. No all-path, full G2, physical restore or trial approval. Not a new profile."
+      ],
+      "oracle": "Exact manifest and original pin, registered packer and independent prior CRC packing, finite CODE domain",
+      "engine": "Actual persistent W08 lab Python",
+      "negative_controls": [
+        "Changed manifest and wrong baseline refused"
+      ]
+    }
+  ],
+  "limitations": [
+    "Existing legacy #8 lease; all four formal audit blockers open; no modified export or physical/release qualification.",
+    "Actual ten-profile batch and actual historical Joint wrapper completed, not full G2. Other full registered qualifiers not run this stage.",
+    "Concurrent W08.38B local report preserved; server corroboration overlaps its static scope, not independent full execution. No new firmware code."
+  ],
+  "negative_results": [
+    "Wrong standalone manifest/baseline rejected; no image output.",
+    "Concurrent branch update detected before publication; appended distinct report after verifying ancestor and unchanged resume."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "CLASSIC",
+    "INFRA"
+  ],
+  "handoff": {
+    "commit": "76cf58fccd6dc28eaa415a79d7c213f2db230f63",
+    "path": "release/handoffs/2026-12-04-W08.38C-joint-and-standby-server.md",
+    "blob": "a607f48b227852923fbb381ef3b876a2be9594a3"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
