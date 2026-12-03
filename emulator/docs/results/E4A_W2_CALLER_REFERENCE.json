@@ -1,0 +1,19 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "callback_targets": {
+    "C6AC": 7176,
+    "DB06": 1032
+  },
+  "cases": 8248,
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "hardware_validated": false,
+  "matrix_sha256": "8af0ebea1847a89cb64280ad00e3be2e259636f9b6a4b329002d4c039bae1f3a",
+  "outcomes": {
+    "callback": 8208,
+    "missing": 32,
+    "wait": 8
+  },
+  "reference_archive_sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+  "scope": "independent synthetic caller 7C5C to first actual computed callback; no full loop/native reset proof",
+  "steps": 1235000
+}

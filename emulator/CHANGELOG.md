@@ -130,3 +130,6 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 
 ## E4A-W2-B575-RETURN recovered source
 - Additive exact DCEF ABI15 mode6 recovered from previously compiled scope; new explicit status and native matrix/tests staged NOT RUN. Independent reference evidence separate. See docs/E4A_W2_B575_RETURN.md.
+
+## E4A-W2-CALLER-REFERENCE
+- Owner-local independent synthetic 7C5C caller matrix:8248 cases/1235000 steps,7176 C6AC and1032 DB06 computed entries,32 missing input,8 TI waits. Two whole reports exact; actual first callback frame verified. No native return or whole-loop qualification. See docs/E4A_W2_CALLER_REFERENCE.md.

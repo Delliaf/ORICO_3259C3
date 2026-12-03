@@ -99,3 +99,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-B575-RETURN staged amendment
 - I08/I20: optional exact DCEF UART second helper, explicit instruction-delay completion and7CFF observation. Native return adapter/tests staged, not qualified; old profile remains strict. No physical link/mode or transport inference.
+
+## E4A-W2-CALLER-REFERENCE amendment
+- I08/I20: bounded independent caller fragment, synthetic SP/register inputs and explicit 7E25 readback/0002/7054/7058 observations. Actual indirect callback and UART branch; no callback body completion, no hardware provenance, no native adapter qualification, no I09/I13 intervention reduction.
