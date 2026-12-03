@@ -177,3 +177,5 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 - 2026-12-03 E4A original native B575 mode6 30/30 twice; isolated caller184/184 twice; full8248/8248 differential exact Phase16 match. Owner-approved private server input; continuous integration and hardware remain unqualified.
 
 - 2026-12-03 E4A continuous original native reset-to-callback14/14 twice, foreground12/12 twice (512 turns,1024 callback returns per matrix), prior boot observations preserved; no physical startup/ownership qualification. Targeted13 tests PASS.
+
+- 2026-12-03 E4A original waiting audit8/8 twice and joint W1/W2 logical boot lab16/16 twice;48 virtual host requests and0 firmware requests per matrix,64 malformed snapshot controls,22 targeted tests PASS. No forced readiness or physical channel.

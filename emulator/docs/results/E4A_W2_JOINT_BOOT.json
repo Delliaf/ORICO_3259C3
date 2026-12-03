@@ -1,0 +1,46 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "abi": 15,
+  "hardware_validated": false,
+  "waiting_audit": {
+    "runs": 2,
+    "cases_per_run": 8,
+    "early_returns_per_run": 128,
+    "turns_per_case": 16,
+    "observed_producer_changes_per_case": 1,
+    "identical_reports": true,
+    "report_sha256": "06208002c8eee42946b245874d43f23d3690fe5f80bd60d8df8f79ca56f5b11f",
+    "matrix_sha256": "5bbb518b5d269cd397328f7a3fb5add774f138bd8aedb966a665f23e63d367d6",
+    "exit_condition_qualified": false
+  },
+  "joint_lab": {
+    "runs": 2,
+    "cases_per_run": 16,
+    "replays_per_run": 16,
+    "foreground_rounds_per_case": 512,
+    "total_foreground_rounds_per_matrix": 8192,
+    "w1_turns_per_matrix": 272,
+    "w2_turns_per_matrix": 56,
+    "virtual_host_requests_per_matrix": 48,
+    "actual_firmware_requests": 0,
+    "snapshot_negative_controls_per_matrix": 64,
+    "identical_reports": true,
+    "report_sha256": "034d253963f8b040545ccddf5d2bdfd7e0312bcc5442005575de27b36fe0d96b",
+    "matrix_sha256": "d78f73a06eff9143f3b275322d7430dc03442ee803e6acbea4847b2245910e30",
+    "cpu_state_matches_idle_control": true,
+    "peer_durable": true,
+    "aborted_write_absent": true
+  },
+  "regression": {
+    "passed": 22,
+    "failed": 0,
+    "seconds": 2.797,
+    "initial_attempt": "Timeout; repeated successfully using appropriate light role runner."
+  },
+  "limitations": [
+    "Actual original logical W1b0/W2 boot contexts use existing explicit startup observation models, not proven physical CPU mapping or hardware timing.",
+    "Joint scheduler freezes earlier-arriving context at its boot barrier. Host queue traffic is isolated from original CPU buses; zero firmware requests or actual inter-window messages. No actual operational transport or guard release.",
+    "In-memory trusted checkpoint composition only. A partial failed CPU round is not a qualified recoverable checkpoint.",
+    "No physical IRQ/timer/DMA, ownership, firmware/release or formal audit closure."
+  ]
+}
