@@ -9,32 +9,32 @@
     8,
     17
   ],
-  "verified_checkpoint": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
-  "observed_head": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+  "verified_checkpoint": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
+  "observed_head": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
   "owned_paths": [
     "patches/",
     "release/"
   ],
   "dependencies": [
     {
-      "commit": "43336ee12c8bea96cc5342aad4467ab68f6f470a",
-      "path": "docs/integration/delta-17-007/HANDOFF.md",
-      "blob": "a850c6960634fd17756c8890dbfae64a260d4552"
+      "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+      "path": "research/boot/phase22/jm_w2_foreground24.c",
+      "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
     },
     {
-      "commit": "3d080ccf3ec4a5d41fa98ad2a4bf706b37c2d67d",
-      "path": "docs/audit/reviews/AUD-TASK-17-008-02.json",
-      "blob": "79bc445f0515cd99633e3310e22bf3eb4cdd2548"
+      "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+      "path": "research/boot/phase22/jm_w2_status24.c",
+      "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
     },
     {
-      "commit": "7a6a4c9f53b54dbecf1264444df707298e1bcf0e",
-      "path": "release/handoffs/2026-12-04-W08.39-exp05-historical.md",
-      "blob": "66705a59e5d2b00e9d0588a059b06017e0325876"
+      "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+      "path": "research/boot/phase22/jm_w2_status_wait24.c",
+      "blob": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
     },
     {
-      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
-      "path": "patches/experiments/dependency-lock.json",
-      "blob": "a1d34ecbe61f25ecf9b398ad45ab9145906281d3"
+      "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+      "path": "research/boot/phase22/REPORT_24H.md",
+      "blob": "0320c377c8e54b692cd84697b919701dea303873"
     }
   ],
   "local_inputs": [
@@ -47,7 +47,7 @@
   ],
   "goal": "Deterministic owner-local Original, guarded Classic, incremental Hybrid, eventual independent Native; source-only target compile separated from original packing. Data integrity first.",
   "understanding": "Original 105.1.0.7 project0565, physical JMS561U owner-reported; exact 524288-byte SPI, both banks/windows, 10 outer and 2 inner checksums, config preserved. A verified packed hash is not hardware qualification. No speculative CODE padding, physical mapping, or ownership semantics.",
-  "current_state": "W08.40 two linked implementation stages: exact 86-file historical source lock and fresh isolated snapshot; actual 250+3 dependency restore and both entry imports, source-only 20 PASS/5 intentional SKIP. Common stricter historical contract applied to new and saved reports, all3 prior actual reports valid with snapshot not-recorded, five new negative controls refused. Full new isolated wrapper end-to-end NOT RUN; prior actual EXP05 historical runs retained. INT delta consumed, four formal blockers open, no firmware change/output.",
+  "current_state": "W08.41 connected exact W01 24F/G/H semantic modules, source-only synthetic C52 fixture. GCC O0/O2 and Small/Large stack-auto, then Small/Large static all same exact 1920-event trace. Eight cases each, one negative expectation rejected. Static allocation smaller whole fixture code, internal RAM/XRAM tradeoff measured by link maps; no measured stack peak or target placement, original equivalence or final delivery proof. No source adoption or firmware output. All jobs finished.",
   "active_tasks": [
     "Legacy issue #8 / PR10 W08 builder and image qualification; current lease continues, no formal TASK ID supplied."
   ],
@@ -58,7 +58,8 @@
     "W08.37 batch orchestration, real pinned dependency preflight and isolated reproducible batch-only source kit; three implementation commits.",
     "W08.38 actual authorized private batch and historical Joint qualification; concurrent local standalone review reconciled with server corroboration. Infrastructure original-input blocker resolved.",
     "W08.39 actual Classic and Hybrid historical runs on original, exact three-profile report inventory with eight negative controls; new standalone AUDIT disposition consumed.",
-    "W08.40 pinned exact historical source identity and fresh isolated execution snapshot, shared explicit report contract, actual restore/CLI smoke, source-only and actual saved-report checks; two implementation commits."
+    "W08.40 pinned exact historical source identity and fresh isolated execution snapshot, shared explicit report contract, actual restore/CLI smoke, source-only and actual saved-report checks; two implementation commits.",
+    "W08.41 three linked W01 semantic modules, verified host/C52 composition and static allocation comparison; source and reports committed."
   ],
   "unfinished": [
     "F03 descriptor/capacity freshness and F05 ownership/truthful completion independent closure; actual boot/reconnect, IRQ/CODE/transport and placement evidence; Native complete code/ROM/ABI missing.",
@@ -71,8 +72,7 @@
   ],
   "limitations": [
     "No hardware, merge, release approval, modified image export, new private transfer, CI dispatch, ATL, other role access or shared config changes.",
-    "New wrapper tested with mocked subprocess contract and actual isolated restore/import smoke, not actual end-to-end full original execution. Prior actual reports not retroactively attested.",
-    "Historical snapshot assumes trusted host/checkout. Batch-only source kit is limited, not full historical selftest environment."
+    "Synthetic same-source cross-compiler comparison only, explicit state bridge, stop before settlement, no IRQ or reentrancy qualification. No target placement or measured stack high-water."
   ],
   "open_questions": [
     "W1 nested exact targets owner-local reconciliation; new actual ownership/producer/IRQ evidence.",
@@ -85,164 +85,106 @@
   ],
   "tests": [
     {
-      "id": "W08.40-source-snapshot",
+      "id": "W08.41-connected",
       "source": [
         {
-          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
-          "path": "patches/historical_snapshot.py",
-          "blob": "f1acdb9c80eff61904a90ff7de2b9f89a35bbed1"
+          "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
+          "path": "patches/native/w2_connected_fixture.c",
+          "blob": "222c0bdf1a3aa040d1cd534213a6a8b2afe3cb08"
         },
         {
-          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
-          "path": "patches/historical-source-lock.json",
-          "blob": "bf1a6b5cee6c43856fc49110c4ef99b218686847"
+          "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
+          "path": "patches/native/w2_connected_fixture.py",
+          "blob": "dec4315d77f20e973b6d7494434f60a8cc4e4522"
         },
         {
-          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
-          "path": "patches/qualification_guard.py",
-          "blob": "6fe3ef7909768c97ad090982c9c14fbb8f2e2ea3"
+          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+          "path": "research/boot/phase22/jm_w2_foreground24.c",
+          "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
         },
         {
-          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
-          "path": "patches/nas_build.py",
-          "blob": "2aacb51ab3410fcaaca9913c3cc2b1eede4f49d1"
+          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+          "path": "research/boot/phase22/jm_w2_status24.c",
+          "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
         },
         {
-          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
-          "path": "patches/test_registered_snapshot.py",
-          "blob": "f979f2441532abf1f8f4e3e1beb2d8da429ebeec"
+          "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+          "path": "research/boot/phase22/jm_w2_status_wait24.c",
+          "blob": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
         }
       ],
       "inputs": [],
-      "command": "orico-run --light w08 python3 -B patches/nas_build.py verify-historical-sources; actual fresh snapshot stage, restore_env.py --cache VERIFIED_CACHE, qualify.py --help and cross_complete.py --help; verify readback",
+      "command": "orico-run --heavy w08 python3 -B patches/native/w2_connected_fixture.py SOURCE_DIR TOOLROOT",
       "tool_versions": {
-        "python": "3.12.3"
+        "gcc": "13.3.0",
+        "sdcc": "4.5.0 #15242",
+        "ucsim": "0.8.15"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "86 exact source files, actual isolated restore 250 source paths/3 packages, both entry imports, unchanged snapshot",
-      "actual": "86 files 489712 bytes checked against exact historical Git tree; actual isolated restore and two CLI import checks exit0; all staged sources unchanged.",
-      "result_sha256": "ddb37e7b47f29d3c0d45b825c422e37eeba5756bd0741384297f3713be76f310",
+      "expected": "Eight synthetic connected scenarios and ordered trace equality on GCC O0/O2 and standard C52 Small/Large stack-auto",
+      "actual": "All four executions matched 1920 ordered events (600 reads,1244 writes,12 synthetic CODE reads,64 markers). Wrong expectation failed at first case marker E5.",
+      "result_sha256": "8a98af2a283e531bc432eddf2d6b9512acd6c8dff40d4933683512e147569f61",
       "limitations": [
-        "Source lock digest, not a runtime result digest or execution attestation.",
-        "No original input, actual full historical run under changed wrapper NOT RUN; trusted checkout not hostile isolation."
+        "Same semantic source in both engines, not independent original equivalence; synthetic memory, IRQ off, no actual caller/transport or placement."
       ],
-      "oracle": "Exact pinned Git blobs and SHA256; isolated import, restoration and readback",
-      "engine": "Actual persistent W08 lab Python and pinned restore helper",
+      "oracle": "Explicit fixture assertions and GCC O0/O2 trace comparison",
+      "engine": "GCC UBSan and standard C52 uCsim",
       "negative_controls": [
-        "Changed/missing/redirected source, altered lock, extra files, wrong entry point and existing destination refused in source-only test"
+        "Wrong expected status value stops at case0"
       ]
     },
     {
-      "id": "W08.40-source-only",
+      "id": "W08.41-static-allocation",
       "source": [
         {
-          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
-          "path": "patches/historical_snapshot.py",
-          "blob": "f1acdb9c80eff61904a90ff7de2b9f89a35bbed1"
+          "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
+          "path": "patches/native/w2_static_allocation.py",
+          "blob": "7fd105ef842b468219ad89023f4df9a77c9b8071"
         },
         {
-          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
-          "path": "patches/historical-source-lock.json",
-          "blob": "bf1a6b5cee6c43856fc49110c4ef99b218686847"
+          "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
+          "path": "patches/native/w2_connected_fixture.c",
+          "blob": "222c0bdf1a3aa040d1cd534213a6a8b2afe3cb08"
         },
         {
-          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
-          "path": "patches/qualification_guard.py",
-          "blob": "6fe3ef7909768c97ad090982c9c14fbb8f2e2ea3"
+          "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
+          "path": "patches/native/w2_connected_fixture.py",
+          "blob": "dec4315d77f20e973b6d7494434f60a8cc4e4522"
         },
         {
-          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
-          "path": "patches/nas_build.py",
-          "blob": "2aacb51ab3410fcaaca9913c3cc2b1eede4f49d1"
+          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+          "path": "research/boot/phase22/jm_w2_foreground24.c",
+          "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
         },
         {
-          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
-          "path": "patches/test_registered_snapshot.py",
-          "blob": "f979f2441532abf1f8f4e3e1beb2d8da429ebeec"
+          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+          "path": "research/boot/phase22/jm_w2_status24.c",
+          "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
         },
         {
-          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
-          "path": "patches/historical_contract.py",
-          "blob": "2361eb2acfcfb590710fd9bddf6128b092ad478e"
-        },
-        {
-          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
-          "path": "patches/registered_build.py",
-          "blob": "a9a73b8c415b61172b3cbcb1e22f80a5a6fcf6ee"
-        },
-        {
-          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
-          "path": "patches/qualification_inventory.py",
-          "blob": "a413bcbe8a91f23ecffcceceda87f64eb864152d"
-        },
-        {
-          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
-          "path": "patches/test_registered_build.py",
-          "blob": "4713f9bf0198d701ee6f07ba7613220e1227da81"
+          "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+          "path": "research/boot/phase22/jm_w2_status_wait24.c",
+          "blob": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
         }
       ],
       "inputs": [],
-      "command": "orico-run --heavy w08 sh -c 'GITHUB_ACTIONS=true GITHUB_RUN_ID=fixture ORICO_BASELINE=must-not-read python3 -B patches/nas_build.py selftest'",
+      "command": "orico-run --heavy w08 python3 -B patches/native/w2_static_allocation.py SOURCE_DIR TOOLROOT",
       "tool_versions": {
-        "python": "3.12.3"
+        "sdcc": "4.5.0 #15242",
+        "ucsim": "0.8.15"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "20 source-only PASS and five intentional private-input skips",
-      "actual": "Final 25 total in 6.513s, 20 PASS/5 SKIP. Stage A 25 total in 6.060s same counts. Mock process contract verifies source paths, cwd, cleanup, snapshot required on success.",
-      "result_sha256": null,
+      "expected": "Compare static allocation, execute both linked fixtures, match prior host trace",
+      "actual": "Small/Large without stack-auto link and execute eight cases each, same 1920 ordered events. Code bytes 5066/5611 vs 6015/6262. Link stack capacities 197/223 vs 223/223; allocated XRAM 0/68 vs 0/6, excluding fixture arrays.",
+      "result_sha256": "3d9878cdc95f674f507b23a9f1f623a61df6a37dd8405e27376d8c58cf273ac5",
       "limitations": [
-        "Synthetic process and report declarations, not new actual firmware execution or hosted CI."
+        "Whole fixture footprint; no worst-case measured stack, target memory map, reentrancy, IRQ or physical qualification. No production model selected."
       ],
-      "oracle": "Explicit path/inventory, report and gate assertions",
-      "engine": "Python unittest and actual source-only CLI subprocesses",
-      "negative_controls": [
-        "Incomplete historical sections and missing snapshot refused; restore failure prevents qualification"
-      ]
-    },
-    {
-      "id": "W08.40-common-report-contract",
-      "source": [
-        {
-          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
-          "path": "patches/historical_contract.py",
-          "blob": "2361eb2acfcfb590710fd9bddf6128b092ad478e"
-        },
-        {
-          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
-          "path": "patches/registered_build.py",
-          "blob": "a9a73b8c415b61172b3cbcb1e22f80a5a6fcf6ee"
-        },
-        {
-          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
-          "path": "patches/qualification_inventory.py",
-          "blob": "a413bcbe8a91f23ecffcceceda87f64eb864152d"
-        },
-        {
-          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
-          "path": "release/handoffs/2026-12-04-W08.40-inventory.json",
-          "blob": "622f0439b4b1515914beeb90b694e3548f33f21e"
-        }
-      ],
-      "inputs": [],
-      "command": "orico-run --light w08 python3 -B patches/qualification_inventory.py BATCH.json --classic-exp05 CLASSIC_DIR --hybrid-exp05 HYBRID_DIR --joint-exp05 JOINT_DIR; in-memory metadata negatives",
-      "tool_versions": {
-        "python": "3.12.3"
-      },
-      "outcome": "pass",
-      "exit_code": 0,
-      "expected": "All three prior actual report sets validate, no retroactive snapshot; five new negative controls rejected",
-      "actual": "3/3 exact existing report sets validated, all source snapshot status not-recorded. 5/5 negative controls refused, four with updated detail hash. Synthetic matching snapshot declaration positive only. Original reports unchanged.",
-      "result_sha256": "83681945f745e4e74f6752feadca5b2576fd31c811538aa35e689a5cfa0e35b0",
-      "limitations": [
-        "Saved report validation only; not independent execution authenticity or new historical firmware execution."
-      ],
-      "oracle": "Explicit nested historical evidence and exact stored report/batch identities",
-      "engine": "Actual Python saved report validator on role-local files",
-      "negative_controls": [
-        "Joint startup missing equality, missing original W1 cases, declared output, Hybrid missing module inventory, incorrect snapshot count"
-      ]
+      "oracle": "Exact prior host trace SHA256 and fixture assertions",
+      "engine": "SDCC and standard C52 uCsim",
+      "negative_controls": []
     }
   ],
   "blockers": [
@@ -252,22 +194,22 @@
     "BLK-AUD-TASK-17-002-02-03",
     "Full G2, actual physical restore/transport, global CODE/IRQ and Native placement/ROM/ABI unqualified; private input available now."
   ],
-  "next_action": "Consume genuinely new connected ownership/settlement/target and independent oracle evidence from W01/EMU/CLASSIC/GHIDRA/INT/AUDIT; continue bounded W08 qualification. Full isolated wrapper end-to-end only as materially justified. No unchanged EXP05 repeats, modified output/hardware, or source identity as qualification claim. Assigned W08 checkout detached with tested deltas retained; no reset, avoid parallel resume edits.",
+  "next_action": "Consume new independently reviewed settlement/ownership contracts and target ABI evidence from W01/EMU/INT/AUDIT before extending integration. No repeated identical fixture matrices. Preserve four formal blockers and no modified output/hardware. W08 isolated source inputs in assigned scratch, all tasks finished, avoid parallel resume edits.",
   "details": [
     {
-      "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
-      "path": "release/handoffs/2026-12-04-W08.40-source-and-report-contract.md",
-      "blob": "fdc1d39eb00d153d8fd26f3e4f64cdd665964e80"
+      "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
+      "path": "release/handoffs/2026-12-04-W08.41-connected-and-allocation.md",
+      "blob": "028ab02158b3191c6d9cbdff6f5dd85dcfba8ad2"
     },
     {
-      "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
-      "path": "release/handoffs/2026-12-04-W08.40-inventory.json",
-      "blob": "622f0439b4b1515914beeb90b694e3548f33f21e"
+      "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
+      "path": "release/handoffs/2026-12-04-W08.41-connected.json",
+      "blob": "7af007556cb419dd6b18b2897b6a10f4fb20e0ef"
     },
     {
-      "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
-      "path": "patches/REGISTERED_BUILDER.md",
-      "blob": "e5e1e503ade5b7615890ec112b38110eda2f3eb7"
+      "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
+      "path": "release/handoffs/2026-12-04-W08.41-static-allocation.json",
+      "blob": "cb575f448b4dbe1aec6a48966f28b34ca633a81b"
     }
   ]
 }
