@@ -123,3 +123,7 @@ REPORT_ACCESS_SURVEY.md and ACCESS_SURVEY_RESULTS.json; 54544 verified candidate
 ## CPU projection and generic pointer independent bounded execution
 
 REPORT_CPU_PROJECTION.md, CPU_PROJECTION_RESULTS.json, audit_cpu_projection.py; 297984 original local cases twice. 59F7 kind0 IRAM,1 XDATA,FE paged unknown trap, remaining CODE, not host-selectable proven. 4C42 copies3450->44,3510..12->4A..4C; A8C3 maps selected IRAM to351B, B18F maps to3513 with guards. Physical XDATA3450=01/3510..12=000000/3513..14=0000/3518..1B=00000000/34F5=0D; no simultaneous CPU state or causal proof. No new live command, ROM mapping or firmware modification. Need native/Ghidra comparison and remaining vendor-carrier boundaries.
+
+## FF fixed CODE/status responses and producer audit
+
+REPORT_FF_STATUS.md / FF_RESULTS.json / audit_ff.py. Actual28D1 fixed7 CODE bytes,3463->3A12,constant1, low length (0 clear256),290D one-byte3465, separate2907 clear; 863C config projection to3463/7CD8, C9D4 sets3465/35FC=2 and continuation. 76559 local cases twice incl exhaustive state/selector routing and explicit paired dispatch; no downstream hardware or generic CODE/CPU/ROM access. ATL ready own clean DIAG probe; no lifecycle. Next 3C and read-only management, event correlation with IDENTIFY W01. No new live commands/release.
