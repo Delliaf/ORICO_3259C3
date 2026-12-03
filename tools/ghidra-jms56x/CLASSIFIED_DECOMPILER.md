@@ -1,0 +1,14 @@
+# Unified classified-view decompiler
+
+GHIDRA PR21/#20. Source baseline 7974fa58a34d9340e341ecfcba72c66e5c8e964a. Exact synthetic integration executed using Ghidra12.2 PUBLIC/JDK25 on persistent lab via orico-run --heavy ghidra; all three views imported, exported and decompiled. Independent raw edge multiset, exact classified instruction inventory and C body/file inventory passed. Fixture has 16 instruction boundaries, seven candidate entries, three accepted C regions (six distinct instructions, seven memberships, one shared tail), four explicitly refused entries (unknown entry, two special exits, unknown call). All three C values 1,2,3 checked against fixture independently; 9/9 actual C regions complete; 48 synthetic instruction export instances; W1 134 P-code ops per view, W2 144, 15 raw edges per view. No original transferred. Source hashes: Java 7d1fb74e6e4265259a15d5ba94240e9ca67a135469b1ffd90fea65c2d48d64cc; Python c9005e9b932dae4086b27d16c03b74dbb4c84164c9ef9b3e38ce0dfa0ebe074d. Synthetic summary SHA256 b5da2facc26b04e5b61570056c252ebe63b36a933b9e9ecff520059f80534749. Logs SHA256 W1b0 039f200dd4e17690a15455620d238db9c320c1b992724359b30931698004c086, W1b1 0d1232fdea3070f6212b297d57582dc4c00a132ecf90e6a06f87d7ce9ef7a50a, W2 d3a03d948515c1a9ad8842e85856198c35ff9285c6c53c25b4ff307245c67275. No raw original or output published.
+
+Original plan preparation (owner-local only, previous turn): exact baseline two copies, inner W1 checks, lossless classified W1 and re-decoded W2. 54544 classified instruction starts; 1190 candidate C regions. Previous draft codec permutation error resolved by using hash-pinned archive codec. Actual complete original Ghidra execution NOT RUN; counts are candidate plan, not completed C. No source/target/hardware or physical mapping proof. Ordinary C is research pseudocode with unverified default ABI; never compile it as replacement firmware. Unclassified bytes are not free space. Raw CFG retains machine encoded call fallthrough, not verified inline continuation or computed target. Special calls refused conservatively; callers of other opaque helpers may still be structural C candidates, not proven normal return.
+
+    python3 -B classified_decompiler.py --synthetic --ghidra "$GHIDRA_HOME" --out NEW_SYNTHETIC_OUT
+
+Owner-local only (no remote transfer or Actions):
+
+    python3 -B classified_decompiler.py --archive PRIVATE_PHASE16.zip --backup PRIVATE_BACKUP.zip --out NEW_PRIVATE_OUT
+    python3 -B classified_decompiler.py --archive PRIVATE_PHASE16.zip --backup PRIVATE_BACKUP.zip --ghidra LOCAL_GHIDRA --out NEW_PRIVATE_OUT --view w2
+
+Omit --view for all three. Requires installed W1/W2 ALU profiles. Generated CODE/P-code/C, plans and logs are private. Actual original import must be qualified on permitted local toolchain; report individual failures and do not claim complete C on structural success marker alone.

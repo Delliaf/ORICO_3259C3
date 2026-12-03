@@ -177,3 +177,6 @@ See CARRY_REVIEW_AND_API_PROBE.md. Accepted INT Carry docs consistent within nor
 
 ## 2026-12-03 — actual Ghidra transaction qualification on persistent lab
 See ANNOTATION_TRANSACTION_QUALIFICATION.md. Actual cross-chat access via lowercase orico-run ghidra; INFRA historical nested rollback failure explained by GhidraScript outer transaction, corrected production and synthetic probe to headless-only independent transaction with active-transaction refusal. Real Ghidra12.2/JDK25 synthetic commit/rollback PASS, actual unmodified original identity gate rejection PASS, model21/21, log parser14/14, 36 pins matched (16 historical originals not rerun). No private transfer or positive original annotation; source-only VM. No ATL or shared infra change. Next owner-local originals and independent native, source-only new fixtures.
+
+## Unified classified-view decompiler
+ClassifiedDecompile.java and classified_decompiler.py: actual complete synthetic wrapper PASS on all3 profiles,9/9 C with correct return values; original local plan54544 instructions/1190 candidates, original full Ghidra NOT RUN. See CLASSIFIED_DECOMPILER.md. No original transfer, hardware or firmware change. Next special-flow separation and original local qualification.
