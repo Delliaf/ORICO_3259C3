@@ -1,0 +1,286 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "classified_instruction_boundaries": 29363,
+  "direct_clear_sites": [
+    "5D06",
+    "5D51",
+    "5D97",
+    "8EC2",
+    "8EDE",
+    "8F06",
+    "9BE2",
+    "A414",
+    "AD47",
+    "B758",
+    "B843",
+    "BA63",
+    "BE01",
+    "BF43",
+    "C1BE",
+    "C318",
+    "C46B",
+    "CCEE",
+    "CD0C",
+    "D1B3",
+    "D7CE"
+  ],
+  "direct_count_operand_sites": [
+    {
+      "operation": "INC 0x45",
+      "pc": "BE63"
+    },
+    {
+      "operation": "MOV A,0x45",
+      "pc": "BE65"
+    },
+    {
+      "operation": "MOV 0x45,#0x03",
+      "pc": "BE6C"
+    },
+    {
+      "operation": "DEC 0x45",
+      "pc": "BE9C"
+    },
+    {
+      "operation": "MOV 0x45,A",
+      "pc": "D696"
+    },
+    {
+      "operation": "MOV A,0x45",
+      "pc": "D883"
+    }
+  ],
+  "direct_pop_sites": [
+    "D887"
+  ],
+  "direct_push_sites": [
+    {
+      "call": "5D0D",
+      "conditional_literal_targets": [
+        "C452"
+      ]
+    },
+    {
+      "call": "5D14",
+      "conditional_literal_targets": [
+        "C922"
+      ]
+    },
+    {
+      "call": "5D1B",
+      "conditional_literal_targets": [
+        "D042"
+      ]
+    },
+    {
+      "call": "5D6E",
+      "conditional_literal_targets": [
+        "4B5D",
+        "A332",
+        "D333"
+      ]
+    },
+    {
+      "call": "5D9E",
+      "conditional_literal_targets": [
+        "C452"
+      ]
+    },
+    {
+      "call": "5DA5",
+      "conditional_literal_targets": [
+        "C922"
+      ]
+    },
+    {
+      "call": "5DAC",
+      "conditional_literal_targets": [
+        "D042"
+      ]
+    },
+    {
+      "call": "8EC9",
+      "conditional_literal_targets": [
+        "D6CB"
+      ]
+    },
+    {
+      "call": "8EE5",
+      "conditional_literal_targets": [
+        "D6CB"
+      ]
+    },
+    {
+      "call": "8F0D",
+      "conditional_literal_targets": [
+        "BA16"
+      ]
+    },
+    {
+      "call": "9BE9",
+      "conditional_literal_targets": [
+        "BA16"
+      ]
+    },
+    {
+      "call": "9BF0",
+      "conditional_literal_targets": [
+        "DB61"
+      ]
+    },
+    {
+      "call": "A428",
+      "conditional_literal_targets": [
+        "AA9E",
+        "D19B"
+      ]
+    },
+    {
+      "call": "A42F",
+      "conditional_literal_targets": [
+        "DB61"
+      ]
+    },
+    {
+      "call": "B75F",
+      "conditional_literal_targets": [
+        "B748"
+      ]
+    },
+    {
+      "call": "B766",
+      "conditional_literal_targets": [
+        "C329"
+      ]
+    },
+    {
+      "call": "B76D",
+      "conditional_literal_targets": [
+        "D38B"
+      ]
+    },
+    {
+      "call": "B84A",
+      "conditional_literal_targets": [
+        "BF2C"
+      ]
+    },
+    {
+      "call": "B851",
+      "conditional_literal_targets": [
+        "C329"
+      ]
+    },
+    {
+      "call": "BA6A",
+      "conditional_literal_targets": [
+        "C329"
+      ]
+    },
+    {
+      "call": "BA71",
+      "conditional_literal_targets": [
+        "D38B"
+      ]
+    },
+    {
+      "call": "BA78",
+      "conditional_literal_targets": [
+        "D375"
+      ]
+    },
+    {
+      "call": "BE08",
+      "conditional_literal_targets": [
+        "CD24"
+      ]
+    },
+    {
+      "call": "BF4A",
+      "conditional_literal_targets": [
+        "D1B3"
+      ]
+    },
+    {
+      "call": "BF51",
+      "conditional_literal_targets": [
+        "D375"
+      ]
+    },
+    {
+      "call": "C1C5",
+      "conditional_literal_targets": [
+        "C2FE"
+      ]
+    },
+    {
+      "call": "C31F",
+      "conditional_literal_targets": [
+        "DB54"
+      ]
+    },
+    {
+      "call": "C472",
+      "conditional_literal_targets": [
+        "5CCB"
+      ]
+    },
+    {
+      "call": "CCF5",
+      "conditional_literal_targets": [
+        "B748"
+      ]
+    },
+    {
+      "call": "CCFC",
+      "conditional_literal_targets": [
+        "C329"
+      ]
+    },
+    {
+      "call": "CD13",
+      "conditional_literal_targets": [
+        "BA4C"
+      ]
+    },
+    {
+      "call": "CD1A",
+      "conditional_literal_targets": [
+        "C329"
+      ]
+    },
+    {
+      "call": "D1BA",
+      "conditional_literal_targets": [
+        "B82A"
+      ]
+    },
+    {
+      "call": "D1C1",
+      "conditional_literal_targets": [
+        "C329"
+      ]
+    },
+    {
+      "call": "D7D5",
+      "conditional_literal_targets": [
+        "9C76"
+      ]
+    }
+  ],
+  "direct_targets_outside_inventory": 0,
+  "literal_stack_dptr_sites": [
+    "BE41",
+    "BE4E",
+    "BE5B",
+    "BE70",
+    "BE80",
+    "BE88",
+    "BE8F",
+    "D698"
+  ],
+  "orphan_candidates": 410,
+  "primary": 28953,
+  "scope": "conditional static inventory, literal inputs including two local joins, not all-path reachability or indirect/alias closure",
+  "w01_pin": "be1911a5b38cbee2285ccfd412b58954469e9133"
+}
