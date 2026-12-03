@@ -111,3 +111,6 @@ W1ABIAnnotate.java actual both banks243/13 entries,921/46 contexts annotated, se
 
 ## 2026-12-03 — W1 callback pair ordering, local-only
 See [W1_CALLBACK_ORDER.md](W1_CALLBACK_ORDER.md). Exact private baseline and both W1 inner checks, archived classification verified. 112 literal producers/11 consumer prefixes; 52386 explicit ordering scenarios,32972 mixed distinct from both endpoints,16904 not classified instruction starts. Serial controls clean;11 synthetic checks, two identical actual local runs. No scheduler, IRQ reachability, physical or Mask ROM proof. No ATL invocation or CI infrastructure change. Next actual IRQ/EA arbitration, nested ABI and Ghidra regression with private inputs excluded from Actions.
+
+## 2026-12-03 — W1 actual callback wrapper gates, local-only
+See [W1_CALLBACK_GUARDS.md](W1_CALLBACK_GUARDS.md). 21696 bounded original local opcode cases/170016 steps,15840 jump/5760 RET/96 zero-error boundaries, two identical runs. B0 B pair guarded by EA5B, A pair uses FDA3->97, B1 A pair checks zero and bit47->97. All tested IE unchanged; no direct classified targets to wrapper entries/second reads/second writes. External IRQ arbitration and physical mapping unknown. No ATL or new workflows, original Ghidra/native comparison NOT RUN. Next IRQ/vector ownership and nested ABI.
