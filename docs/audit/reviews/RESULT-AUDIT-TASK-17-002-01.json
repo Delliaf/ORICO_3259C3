@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-AUDIT-TASK-17-002-01",
+  "revision": 1,
+  "task_id": "TASK-17-002",
+  "role": "AUDIT",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "docs/audit-f05-20261203",
+  "checkpoint": "ebbe28525b446d4e8da615025b708ef4112ff6b6",
+  "source": [
+    {
+      "commit": "ebbe28525b446d4e8da615025b708ef4112ff6b6",
+      "path": "docs/audit/reviews/TASK-17-002-F05.md",
+      "blob": "feae336d5492233794ed139e7a183d4e975032fc"
+    },
+    {
+      "commit": "ebbe28525b446d4e8da615025b708ef4112ff6b6",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-01.json",
+      "blob": "cede4b568e44c0cc4ed19bced27ca417f555769e"
+    },
+    {
+      "commit": "ebbe28525b446d4e8da615025b708ef4112ff6b6",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-02.json",
+      "blob": "b5fd78c306c8b8fbbb53902300706fa481d9c665"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "452462b1cf5d45f9a6b193a10948fd9049ec1b56"
+    },
+    {
+      "commit": "f62edd880cbc55e852e3224b82326a917271af55",
+      "path": "release/handoffs/2026-12-03-W08.31-registered-builder.md",
+      "blob": "bcc826b601dae448b2a8aab6ec91ac88727477c6"
+    },
+    {
+      "commit": "7054865681ff33fa59e364786c3957a1742c7557",
+      "path": "research/write/probe.py",
+      "blob": "303afdcac330794681bf944cd8633397daf9a54e"
+    },
+    {
+      "commit": "7054865681ff33fa59e364786c3957a1742c7557",
+      "path": "research/write/next_probe.py",
+      "blob": "32328d01eecff2d6d63e9d837815a4c96b2f53c2"
+    },
+    {
+      "commit": "cb653ea59233c19a43e9bf1862c21ef8d4356573",
+      "path": "research/recovery/classic/test_flush_lifecycle_iu_phase16.py",
+      "blob": "f09decf67b262da591b5a5fecbed38b6d511f831"
+    },
+    {
+      "commit": "cb653ea59233c19a43e9bf1862c21ef8d4356573",
+      "path": "research/recovery/classic/FLUSH-LIFECYCLE-IU-PHASE16-RESULT.json",
+      "blob": "a8e89b02d9e84528f15d0f3e4db69c76fe3f2d88"
+    },
+    {
+      "commit": "469e5a9f6fd52543cf04aaca67ea2619e2d37d5d",
+      "path": "patches/native/flush_packed_gate.py",
+      "blob": "faf3592c786174ca1c4d038d7d32ed80517cff02"
+    },
+    {
+      "commit": "469e5a9f6fd52543cf04aaca67ea2619e2d37d5d",
+      "path": "release/handoffs/2026-12-03-W08.29-flush-packed.json",
+      "blob": "ed6b47778c9377c2f3818a0586d432b934d32845"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/test_flush_guard_v2_lifecycle.py",
+      "blob": "15d12a1e6d599309151947752a76a2a678d9854e"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/FLUSH-GUARD-V2-HANDOFF.md",
+      "blob": "5419b5bd30e71a74a63846af05e10502d652ac21"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/FLUSH-GUARD-V2-RESULT.json",
+      "blob": "f9fc558aa31e86d3c25a1b4ed85acb4625fbf15e"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/FLUSH-GUARD-V2-SCOPE-RESULT.json",
+      "blob": "700b928ccd217adef4ee01f2d3e4712687ff58ec"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/FLUSH-GUARD-V2-LIFECYCLE-RESULT.json",
+      "blob": "703d8570997ddf441369fecd9d5bfbdd36f7df5d"
+    },
+    {
+      "commit": "f62edd880cbc55e852e3224b82326a917271af55",
+      "path": "release/handoffs/2026-12-03-W08.30-flush-latch.md",
+      "blob": "4cf7c1b7287a1a6a2ef131cd972a53a8a77918c8"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner original SPI (baseline SHA-256; reported, not rehashed here)",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "unavailable",
+      "scope": "not mounted in local AUDIT environment"
+    },
+    {
+      "label": "Generated Phase16 C lift (reported SHA-256)",
+      "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+      "availability": "unavailable",
+      "scope": "not mounted in local AUDIT environment"
+    }
+  ],
+  "claims": [
+    "AUD-TASK-17-002-01@1",
+    "AUD-TASK-17-002-02@1"
+  ],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "AUD17-002-METADATA-01",
+      "source": [
+        {
+          "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+          "path": "docs/management/PROCESS.md",
+          "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+        },
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/HANDOFF.md",
+          "blob": "452462b1cf5d45f9a6b193a10948fd9049ec1b56"
+        },
+        {
+          "commit": "f62edd880cbc55e852e3224b82326a917271af55",
+          "path": "release/handoffs/2026-12-03-W08.31-registered-builder.md",
+          "blob": "bcc826b601dae448b2a8aab6ec91ac88727477c6"
+        },
+        {
+          "commit": "7054865681ff33fa59e364786c3957a1742c7557",
+          "path": "research/write/probe.py",
+          "blob": "303afdcac330794681bf944cd8633397daf9a54e"
+        },
+        {
+          "commit": "7054865681ff33fa59e364786c3957a1742c7557",
+          "path": "research/write/next_probe.py",
+          "blob": "32328d01eecff2d6d63e9d837815a4c96b2f53c2"
+        },
+        {
+          "commit": "cb653ea59233c19a43e9bf1862c21ef8d4356573",
+          "path": "research/recovery/classic/test_flush_lifecycle_iu_phase16.py",
+          "blob": "f09decf67b262da591b5a5fecbed38b6d511f831"
+        },
+        {
+          "commit": "cb653ea59233c19a43e9bf1862c21ef8d4356573",
+          "path": "research/recovery/classic/FLUSH-LIFECYCLE-IU-PHASE16-RESULT.json",
+          "blob": "a8e89b02d9e84528f15d0f3e4db69c76fe3f2d88"
+        },
+        {
+          "commit": "469e5a9f6fd52543cf04aaca67ea2619e2d37d5d",
+          "path": "patches/native/flush_packed_gate.py",
+          "blob": "faf3592c786174ca1c4d038d7d32ed80517cff02"
+        },
+        {
+          "commit": "469e5a9f6fd52543cf04aaca67ea2619e2d37d5d",
+          "path": "release/handoffs/2026-12-03-W08.29-flush-packed.json",
+          "blob": "ed6b47778c9377c2f3818a0586d432b934d32845"
+        },
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/test_flush_guard_v2_lifecycle.py",
+          "blob": "15d12a1e6d599309151947752a76a2a678d9854e"
+        },
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/FLUSH-GUARD-V2-HANDOFF.md",
+          "blob": "5419b5bd30e71a74a63846af05e10502d652ac21"
+        },
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/FLUSH-GUARD-V2-RESULT.json",
+          "blob": "f9fc558aa31e86d3c25a1b4ed85acb4625fbf15e"
+        },
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/FLUSH-GUARD-V2-SCOPE-RESULT.json",
+          "blob": "700b928ccd217adef4ee01f2d3e4712687ff58ec"
+        },
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/FLUSH-GUARD-V2-LIFECYCLE-RESULT.json",
+          "blob": "703d8570997ddf441369fecd9d5bfbdd36f7df5d"
+        },
+        {
+          "commit": "f62edd880cbc55e852e3224b82326a917271af55",
+          "path": "release/handoffs/2026-12-03-W08.30-flush-latch.md",
+          "blob": "4cf7c1b7287a1a6a2ef131cd972a53a8a77918c8"
+        }
+      ],
+      "inputs": [],
+      "command": "Fetch 15 exact commit/path pairs with GitHub fetch_file; compare returned blob SHAs, parse the five archived JSON result files, compare fixture references and scenario maps, sum totals, inspect the three harness source files; see TASK-17-002-F05.md.",
+      "tool_versions": {
+        "github_connector": "current connected session",
+        "javascript": "tool runtime; version unavailable"
+      },
+      "outcome": "pass",
+      "exit_code": null,
+      "expected": "All ten source/metadata consistency assertions true.",
+      "actual": "10/10 assertions true; 15 GitHub-reported blob SHAs equal expected pins.",
+      "result_sha256": null,
+      "limitations": [
+        "No local recomputation of Git blob hash from raw bytes",
+        "No execution of firmware or author tests",
+        "No independent hardware or semantic oracle"
+      ],
+      "oracle": "Independently specified provenance and arithmetic comparisons; no firmware oracle",
+      "engine": "GitHub connector and JavaScript metadata comparisons",
+      "negative_controls": []
+    },
+    {
+      "id": "AUD17-002-NATIVE-01",
+      "source": [
+        {
+          "commit": "cb653ea59233c19a43e9bf1862c21ef8d4356573",
+          "path": "research/recovery/classic/test_flush_lifecycle_iu_phase16.py",
+          "blob": "f09decf67b262da591b5a5fecbed38b6d511f831"
+        },
+        {
+          "commit": "469e5a9f6fd52543cf04aaca67ea2619e2d37d5d",
+          "path": "patches/native/flush_packed_gate.py",
+          "blob": "faf3592c786174ca1c4d038d7d32ed80517cff02"
+        },
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/test_flush_guard_v2_lifecycle.py",
+          "blob": "15d12a1e6d599309151947752a76a2a678d9854e"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner original SPI (baseline SHA-256; reported, not rehashed here)",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "unavailable",
+          "scope": "not mounted in local AUDIT environment"
+        },
+        {
+          "label": "Generated Phase16 C lift (reported SHA-256)",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "unavailable",
+          "scope": "not mounted in local AUDIT environment"
+        }
+      ],
+      "command": "Independent native F05 replay; exact runner and invocation not established in this session.",
+      "tool_versions": {},
+      "outcome": "not_run",
+      "exit_code": null,
+      "expected": "Independent verification of truthful completion and owner-specific error retention under a justified oracle.",
+      "actual": "Not executed: required local owner inputs and independently qualified runner unavailable.",
+      "result_sha256": null,
+      "limitations": [
+        "No independent machine execution",
+        "No validated owner/generation contract"
+      ],
+      "oracle": "Independent contract oracle required; not yet supplied",
+      "engine": "Independent native engine required; not executed",
+      "negative_controls": []
+    },
+    {
+      "id": "AUD17-002-TARGET-01",
+      "source": [
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/test_flush_guard_v2_lifecycle.py",
+          "blob": "15d12a1e6d599309151947752a76a2a678d9854e"
+        },
+        {
+          "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+          "path": "research/recovery/classic/FLUSH-GUARD-V2-HANDOFF.md",
+          "blob": "5419b5bd30e71a74a63846af05e10502d652ac21"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner original SPI (baseline SHA-256; reported, not rehashed here)",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "unavailable",
+          "scope": "not mounted in local AUDIT environment"
+        },
+        {
+          "label": "Generated Phase16 C lift (reported SHA-256)",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "unavailable",
+          "scope": "not mounted in local AUDIT environment"
+        }
+      ],
+      "command": "Target build, link and exact image qualification; no invocation performed.",
+      "tool_versions": {},
+      "outcome": "not_run",
+      "exit_code": null,
+      "expected": "Qualified target layout and ABI with affected regressions.",
+      "actual": "Not executed; virtual prototype is not a qualified target artifact.",
+      "result_sha256": null,
+      "limitations": [
+        "No target build or placement proof"
+      ],
+      "oracle": "Independent ABI/layout and behavior checks required",
+      "engine": "Target toolchain not exercised",
+      "negative_controls": []
+    },
+    {
+      "id": "AUD17-002-PHYSICAL-01",
+      "source": [
+        {
+          "commit": "cb653ea59233c19a43e9bf1862c21ef8d4356573",
+          "path": "research/recovery/classic/FLUSH-LIFECYCLE-IU-PHASE16-RESULT.json",
+          "blob": "a8e89b02d9e84528f15d0f3e4db69c76fe3f2d88"
+        },
+        {
+          "commit": "469e5a9f6fd52543cf04aaca67ea2619e2d37d5d",
+          "path": "release/handoffs/2026-12-03-W08.29-flush-packed.json",
+          "blob": "ed6b47778c9377c2f3818a0586d432b934d32845"
+        }
+      ],
+      "inputs": [],
+      "command": "G4/G5 physical test; not authorized or run.",
+      "tool_versions": {},
+      "outcome": "not_run",
+      "exit_code": null,
+      "expected": "Authorized isolated verification of physical delivery, error retention and durability.",
+      "actual": "No physical test performed.",
+      "result_sha256": null,
+      "limitations": [
+        "No hardware consent or access",
+        "No physical conclusion"
+      ],
+      "oracle": "Independent media and host observations required",
+      "engine": "Physical hardware not exercised",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Only provenance and metadata comparisons independently executed. Native, target, hardware NOT RUN.",
+    "Review aliases anchored in companion report; no INT registry promotion.",
+    "Structural subset schema check only, no full Draft 2020-12 or semantic registry validator."
+  ],
+  "negative_results": [
+    "Shared fixture/lift is not independent proof.",
+    "F05 qualification blocked; virtual v2 not target-qualified."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "CLASSIC",
+    "W08",
+    "EMU"
+  ],
+  "handoff": {
+    "commit": "ebbe28525b446d4e8da615025b708ef4112ff6b6",
+    "path": "docs/audit/reviews/TASK-17-002-F05.md",
+    "blob": "feae336d5492233794ed139e7a183d4e975032fc"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
