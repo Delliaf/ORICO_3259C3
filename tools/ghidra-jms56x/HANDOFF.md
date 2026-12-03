@@ -105,3 +105,6 @@ See [W1_ABI_CONTRACTS.md](W1_ABI_CONTRACTS.md). 243/13 entries,921/46 qualified 
 
 ## 2026-12-03 — W1 individual ABI mask replay complete
 Ghidra both W1 views3868 cases/1021164 mask comparisons PASS; strict native3164 completed/825804 comparisons,704 SFR faults excluded. Bank1 184 cases,164 native completed,20 SFR96 faults. Corrected positive/negative SP mask control at146F passed/rejected as expected. Partial masks only, no full-state or physical ABI proof. Exact hashes in W1_ABI_CONTRACTS.md. Next annotated entry-specific ABI and DIAG projection/callback checks.
+
+## 2026-12-03 — W1 qualified entry ABI annotation importer
+W1ABIAnnotate.java actual both banks243/13 entries,921/46 contexts annotated, second application unchanged, CODE/function count unchanged, modified contract hash rejected. Conditional comments only, no unqualified signatures. Exact source SHA in W1_ABI_CONTRACTS.md. Latest W01/DIAG95c2b8d, W05ae5968a, W08b216c48, emulator65d4c3c reviewed. Next actual callback/CPU projection, nested ABI and W2 shared exporter regression. No hardware/firmware, lifecycle or release changes.
