@@ -9,8 +9,8 @@
     15,
     17
   ],
-  "verified_checkpoint": "078b328c171d53c2499f26cc2f7fb326916b9e3d",
-  "observed_head": "078b328c171d53c2499f26cc2f7fb326916b9e3d",
+  "verified_checkpoint": "f1ff67b95177469848aab2f2cc683953c4cdb667",
+  "observed_head": "f1ff67b95177469848aab2f2cc683953c4cdb667",
   "owned_paths": [
     "emulator/"
   ],
@@ -241,13 +241,13 @@
       "label": "Owner original raw pair",
       "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
       "availability": "verified_local",
-      "scope": "Both raw 524288-byte images rehashed identical, used locally in reference."
+      "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
     },
     {
       "label": "Owner backup ZIP",
       "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
       "availability": "verified_local",
-      "scope": "Owner-local archive rehashed; used for current reference."
+      "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
     },
     {
       "label": "Phase16 archive",
@@ -258,7 +258,7 @@
   ],
   "goal": "Strict virtual laboratory executing original and candidate firmware from reset through autonomous W1/W2 cooperation, dual media and actual command lifecycle; deterministic fault/persistence replay, unknowns fail closed.",
   "understanding": "Original owner-authorized JMS561U ORICO 105.1.0.7. Data integrity first. Native machine execution, Phase16 lifted reference, virtual media oracle and physical confirmation are distinct. Explicit observation hypotheses do not establish silicon semantics; no ready/default values or fake successful completion.",
-  "current_state": "Native isolated W2 caller strict ordered adapter and pinned historical comparator staged in two linked checkpoints 4be3713/078b328. Actual synthetic native tests final7/7 PASS, full8248-case plan enumerated only; original input absent in current environment. No reply to EMU route request #7389851456 observed; Library search no exact archive. Native original mode6 and original caller remain NOT RUN. No audit blocker closure.",
+  "current_state": "Owner explicitly authorized original processing on permanent server (#17 comment7391499786); input blocker resolved. Private EMU original verified. Actual B575 native reset-origin 30 cases/30 replays twice, identical; isolated caller184/184 twice exact; full8248/8248 differential all six fields match Phase16,1235000 instructions. No continuous reset-to-callback, physical qualification or audit closure.",
   "active_tasks": [
     "#15 existing E4A original W2 native mode6/caller qualification and W1/W2 integration"
   ],
@@ -275,14 +275,14 @@
     "Bounded SCSI command reference and data integrity replay implemented and verified at 14c930d4513d2442855a1689e7b3cb3b7e649737",
     "BOT framing at 79c2231, recovery/replay and file-backed durability at 643e0a125685df993d443debf83a2f2358f94af0; final50 affected groups PASS.",
     "Asynchronous semantic host queue + two-file abrupt exit at 04e6222/3c0820b; final56/56 affected groups PASS.",
-    "Staged native W2 caller ordered bus, 184/8248-case plan and exact Phase16 summary differential;7/7 affected tests PASS at 078b328."
+    "Staged native W2 caller ordered bus, 184/8248-case plan and exact Phase16 summary differential;7/7 affected tests PASS at 078b328.",
+    "Actual original native B575 and isolated caller qualified at f1ff67b; two B575 runs, two smoke runs and full8248-case matrix exact to Phase16."
   ],
   "unfinished": [
-    "Original native mode6 reset-to-return and original caller/whole-loop integration; combine exact source with authorized private original inputs.",
     "Actual W1/W2 ownership, 9644/917E/AA50 continuation, physical timer/IRQ producers, real USB/ATA/DMA and fault/persistence ownership; Phase24A only bounded original reference through IDENTIFY descriptor.",
     "BOT full disagreement matrix/endpoint behavior and UAS, actual original firmware ingress; current BOT/SCSI reference is synchronous and separate from native contexts.",
     "Actual UAS IU/streams/management and original ingress not implemented; HostQueue semantic oracle only.",
-    "Run original native caller smoke and full pinned differential after exact original B575 mode6 two runs; integrate actual reset-origin state, not synthetic seeds."
+    "Continuous original reset-to-callback without reseeding actual state; native whole-loop and W01 Phase24B/C cross-engine differential."
   ],
   "discarded_hypotheses": [
     "Non-atomic DIAG register capture is not reset seed or physical ready proof.",
@@ -306,7 +306,10 @@
     "Actual child os._exit(0) with temporary virtual media, not physical power loss. Native core unchanged; original mode6 NOT RUN.",
     "Actual original native caller and mode6 reset-to-return NOT RUN; private EMU input permission/provision pending #7389851456. Library search did not surface original ZIP.",
     "Isolated synthetic entry, not continuous reset-origin integration; shared Phase16 oracle, native engine independently executes synthetic test only.",
-    "No physical IRQ/USB/ATA/DMA, ownership, firmware qualification or formal blocker closure; no private transfer."
+    "No physical IRQ/USB/ATA/DMA, ownership, firmware qualification or formal blocker closure; no private transfer.",
+    "Actual reset-origin B575 and isolated native caller are separate executions, not a continuous reset-to-callback. Isolated caller starts with synthetic entry and IRAM/SFR state.",
+    "Shared Phase16 ordered oracle, distinct native machine engine; explicit input observations and UART timing hypotheses, no physical evidence.",
+    "No physical IRQ/USB/ATA/DMA, immutable ownership, hardware or release qualification; formal blockers unchanged. Full caller standalone run once, per-case exact terminal replay; full unchanged CPU regression not repeated."
   ],
   "open_questions": [
     "Physical timer/IRQ/DMA producer, inter-window ownership and real ingress.",
@@ -863,13 +866,192 @@
       "negative_controls": [
         "Missing reads and withheld UART completion, exact native terminal replay (staged)"
       ]
+    },
+    {
+      "source": [
+        {
+          "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+          "path": "emulator/tools/w2_b575_return.py",
+          "blob": "3b1cdfff2aa5801d8131b8d0a3ac04719708de03"
+        },
+        {
+          "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+          "path": "emulator/tools/w2_caller_native.py",
+          "blob": "a6e62915d0334b7585e97df973c3f56840454ca8"
+        },
+        {
+          "commit": "f1ff67b95177469848aab2f2cc683953c4cdb667",
+          "path": "emulator/docs/results/E4A_W2_NATIVE_ORIGINAL.json",
+          "blob": "8f6bba0c6264ddb606e72aa70c7ee10499aeffff"
+        },
+        {
+          "commit": "f1ff67b95177469848aab2f2cc683953c4cdb667",
+          "path": "emulator/docs/E4A_W2_NATIVE_ORIGINAL.md",
+          "blob": "df422603a85b98601bf17475c23e182eab7b80d3"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+        },
+        {
+          "label": "Owner original raw pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Actual reset-origin B575 and isolated native caller are separate executions, not a continuous reset-to-callback. Isolated caller starts with synthetic entry and IRAM/SFR state.",
+        "Shared Phase16 ordered oracle, distinct native machine engine; explicit input observations and UART timing hypotheses, no physical evidence.",
+        "No physical IRQ/USB/ATA/DMA, immutable ownership, hardware or release qualification; formal blockers unchanged. Full caller standalone run once, per-case exact terminal replay; full unchanged CPU regression not repeated."
+      ],
+      "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+      "id": "EMU-original-B575-mode6-actual",
+      "command": "orico-run --heavy emulator python3 -B -m emulator.tools.w2_b575_return <verified-private-zip> --out <new-private-report>; repeat and cmp",
+      "expected": "30 cases across both views and exact terminal replay, explicit old mode/missing status/withheld TI controls; exact two reports.",
+      "actual": "30 cases and30 replays each of two runs; exit0 twice, cmp PASS. 24 returns,4 expected traps,2 waits,1232096 retired instructions per matrix.",
+      "result_sha256": "dcfcd8863d579bdad12b0c310854b0fa434f9788d1b5b4bbe856a6496be42bc4",
+      "oracle": "Existing B575 exact stack/UART/status/return assertions",
+      "negative_controls": [
+        "Old mode rejects second UART helper",
+        "Absent status traps",
+        "Withheld TI waits"
+      ]
+    },
+    {
+      "source": [
+        {
+          "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+          "path": "emulator/tools/w2_b575_return.py",
+          "blob": "3b1cdfff2aa5801d8131b8d0a3ac04719708de03"
+        },
+        {
+          "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+          "path": "emulator/tools/w2_caller_native.py",
+          "blob": "a6e62915d0334b7585e97df973c3f56840454ca8"
+        },
+        {
+          "commit": "f1ff67b95177469848aab2f2cc683953c4cdb667",
+          "path": "emulator/docs/results/E4A_W2_NATIVE_ORIGINAL.json",
+          "blob": "8f6bba0c6264ddb606e72aa70c7ee10499aeffff"
+        },
+        {
+          "commit": "f1ff67b95177469848aab2f2cc683953c4cdb667",
+          "path": "emulator/docs/E4A_W2_NATIVE_ORIGINAL.md",
+          "blob": "df422603a85b98601bf17475c23e182eab7b80d3"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+        },
+        {
+          "label": "Owner original raw pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Actual reset-origin B575 and isolated native caller are separate executions, not a continuous reset-to-callback. Isolated caller starts with synthetic entry and IRAM/SFR state.",
+        "Shared Phase16 ordered oracle, distinct native machine engine; explicit input observations and UART timing hypotheses, no physical evidence.",
+        "No physical IRQ/USB/ATA/DMA, immutable ownership, hardware or release qualification; formal blockers unchanged. Full caller standalone run once, per-case exact terminal replay; full unchanged CPU regression not repeated."
+      ],
+      "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+      "id": "EMU-original-native-caller-smoke",
+      "command": "orico-run --heavy emulator python3 -B -m emulator.tools.w2_caller_native <verified-private-zip> --out <new-private-report>; repeat and cmp",
+      "expected": "184 cases, exact terminal replay and two identical standalone reports",
+      "actual": "184 cases and184 replays twice, exit0 twice, cmp PASS;144 callbacks,32 missing,8 waits;30440 instructions per matrix",
+      "result_sha256": "ee89a4982e8e437de7fce551ca17229c39ef8ff59a2b2344f7d2d221f51f99c2",
+      "oracle": "Phase16 ordered contract, native CPU and exact callback/stack assertions",
+      "negative_controls": [
+        "Missing reads trap",
+        "Withheld TI waits"
+      ]
+    },
+    {
+      "source": [
+        {
+          "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+          "path": "emulator/tools/w2_b575_return.py",
+          "blob": "3b1cdfff2aa5801d8131b8d0a3ac04719708de03"
+        },
+        {
+          "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+          "path": "emulator/tools/w2_caller_native.py",
+          "blob": "a6e62915d0334b7585e97df973c3f56840454ca8"
+        },
+        {
+          "commit": "f1ff67b95177469848aab2f2cc683953c4cdb667",
+          "path": "emulator/docs/results/E4A_W2_NATIVE_ORIGINAL.json",
+          "blob": "8f6bba0c6264ddb606e72aa70c7ee10499aeffff"
+        },
+        {
+          "commit": "f1ff67b95177469848aab2f2cc683953c4cdb667",
+          "path": "emulator/docs/E4A_W2_NATIVE_ORIGINAL.md",
+          "blob": "df422603a85b98601bf17475c23e182eab7b80d3"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+        },
+        {
+          "label": "Owner original raw pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Actual reset-origin B575 and isolated native caller are separate executions, not a continuous reset-to-callback. Isolated caller starts with synthetic entry and IRAM/SFR state.",
+        "Shared Phase16 ordered oracle, distinct native machine engine; explicit input observations and UART timing hypotheses, no physical evidence.",
+        "No physical IRQ/USB/ATA/DMA, immutable ownership, hardware or release qualification; formal blockers unchanged. Full caller standalone run once, per-case exact terminal replay; full unchanged CPU regression not repeated."
+      ],
+      "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+      "id": "EMU-original-native-caller-full",
+      "command": "orico-run --heavy emulator python3 -B -m emulator.tools.w2_caller_native <verified-private-zip> --full --reference emulator/docs/results/E4A_W2_CALLER_REFERENCE.json --out <new-private-report>",
+      "expected": "8248 actual original isolated cases and exact terminal replays; all six fields equal pinned Phase16 report",
+      "actual": "8248 cases/8248 replays, exit0;1235000 instructions;7176 C6AC/1032 DB06/32 missing/8 waits; all six fields match, empty differential differences; whole matrix SHA256 8af0ebea1847a89cb64280ad00e3be2e259636f9b6a4b329002d4c039bae1f3a",
+      "result_sha256": "a698276ec3377bd5492a7889ec7e380861e8aa6fb2df65c787ce175290956f26",
+      "oracle": "Shared ordered Phase16 oracle and pinned independent engine matrix summary",
+      "negative_controls": [
+        "32 expected missing-read traps",
+        "8 withheld TI waits",
+        "Both logical views identical; exact per-case terminal replay"
+      ]
     }
   ],
   "blockers": [
-    "EMU-specific authorized original-input/source route requested in #17 comment7389851456; do not read/copy GHIDRA private scratch. Persistent source-only VM works, detached checkout remains reconciled by exact blob matching only.",
-    "Physical IRQ/timer/USB/ATA/DMA and immutable ownership unresolved; all four formal F03/F05 AUDIT blockers unchanged."
+    "Physical IRQ/timer/USB/ATA/DMA and immutable ownership unresolved; all four formal F03/F05 AUDIT blockers unchanged.",
+    "Exact checkout remains detached with published source deltas; relevant source blobs matched. Private original input access now resolved under owner permission."
   ],
-  "next_action": "Obtain explicit approved EMU-private input route from INFRA/LEAD #7389851456 or original owner ZIP in authorized local environment. Execute original B575 return twice, then isolated native caller 184-case smoke twice, full 8248-case differential if bounded resources permit; preserve actual mismatches. Then integrate original reset-origin caller, W01 Phase24B/C. Do not copy GHIDRA private scratch or repeat unchanged source-only regressions.",
+  "next_action": "Reuse verified private EMU scratch /srv/orico-lab/scratch/emulator/original.Cxv3MI/binaries_only.zip and existing role runner; reports b575-1/2.json, caller-smoke-1/2.json, caller-full-1.json retained privately. Compose actual B575 return state and caller without reseeding CPU/IRAM/SFR; preserve explicit bus observations and UART epochs; qualify actual continuous first callback and original whole-loop, then W01 Phase24B/C independent native replay. Do not repeat unchanged qualified matrices without material need. No live hardware, release or AUDIT closure.",
   "details": [
     {
       "commit": "643e0a125685df993d443debf83a2f2358f94af0",
@@ -1040,6 +1222,31 @@
       "commit": "078b328c171d53c2499f26cc2f7fb326916b9e3d",
       "path": "emulator/docs/E4A_W2_CALLER_NATIVE.md",
       "blob": "2720821b5f1f41968a7d7ded007469565f3239f3"
+    },
+    {
+      "commit": "f1ff67b95177469848aab2f2cc683953c4cdb667",
+      "path": "emulator/HANDOFF.md",
+      "blob": "3b27d989a071dc791d90a79f94778559cde74e26"
+    },
+    {
+      "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+      "path": "emulator/tools/w2_b575_return.py",
+      "blob": "3b1cdfff2aa5801d8131b8d0a3ac04719708de03"
+    },
+    {
+      "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+      "path": "emulator/tools/w2_caller_native.py",
+      "blob": "a6e62915d0334b7585e97df973c3f56840454ca8"
+    },
+    {
+      "commit": "f1ff67b95177469848aab2f2cc683953c4cdb667",
+      "path": "emulator/docs/results/E4A_W2_NATIVE_ORIGINAL.json",
+      "blob": "8f6bba0c6264ddb606e72aa70c7ee10499aeffff"
+    },
+    {
+      "commit": "f1ff67b95177469848aab2f2cc683953c4cdb667",
+      "path": "emulator/docs/E4A_W2_NATIVE_ORIGINAL.md",
+      "blob": "df422603a85b98601bf17475c23e182eab7b80d3"
     }
   ]
 }
