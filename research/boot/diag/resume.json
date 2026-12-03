@@ -10,8 +10,8 @@
     6,
     17
   ],
-  "verified_checkpoint": "440b33db9a04ffce4e44a69ba6f01325cc44f89a",
-  "observed_head": "440b33db9a04ffce4e44a69ba6f01325cc44f89a",
+  "verified_checkpoint": "8404e81809880ec12c42331a652552c5c93e5709",
+  "observed_head": "8404e81809880ec12c42331a652552c5c93e5709",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -125,6 +125,11 @@
       "commit": "201d08d58867b6ef3420ace7279cce21aa3d8eb2",
       "path": "research/recovery/classic/EXP02-PARKING-HANDOFF.md",
       "blob": "913cb4e07762a43226b86bd27c232951279c605e"
+    },
+    {
+      "commit": "6d6e192e7609645414c230b0c514aaff434a1fc5",
+      "path": "research/recovery/classic/ALWAYS-ON-RELOAD-HANDOFF.md",
+      "blob": "bb962b302b12bef41fd81e665f6dded6d35ec3ca"
     }
   ],
   "local_inputs": [
@@ -143,7 +148,7 @@
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
   "understanding": "Original 0565/105.1.0.7, W2 logical XDATA vs MMIO vs image view distinct. Published 021 exact Flash backup, 030 five new scoped observations. Owner-local inputs remain private. Current role DIAG; LEAD assigns tasks; INT/AUDIT independently review, INFRA owns lifecycle. W01 same branch separate paths, CAS fast-forward only.",
-  "current_state": "DIAG.7p: actual050 complete,51 SCSI,35 GOOD and16 expected 05/24/00 rejects,13 ~2s. All20 selected width comparisons equal; Standby current/saved6000, default18000, changeability bit1/maskFFFFFFFF, WCE current/default/saved true and changeable. Original six spans per bank verified on both owner-local backups, bounded selector20 cases/image and cache read/staging anchor evidence. No setting changed.",
+  "current_state": "DIAG.7q: 22016 original bounded read-builder/initializer cases per exact image, both identical; original accepted sequential DBD1 response clear255 and cache/control masks explained. Complete050 batch workbench mode, 5 new groups,60 PASS/3 SKIP of63; actual owner report policy summary verified. CLASSIC new reload readback/runtime disagreement consumed; no setting changed.",
   "active_tasks": [
     "legacy #1 DIAG, PR14; no assigned new TASK ID"
   ],
@@ -156,13 +161,14 @@
     "Windows storage timeline importer, bounded grouping, multiple-removal and signed timeout gap, selected event collector source, regression",
     "13 standard SCSI decoders, SMART JSON and crosschecks, 12 new workbench groups",
     "050 broad standard metadata batch, 37 new forms, complete/skip/stop regression and exact source delta",
-    "Actual 050 report consistency verifier and 14 mutated reports rejected; original static mode selector and cache/power flags correlated against actual baseline"
+    "Actual 050 report consistency verifier and 14 mutated reports rejected; original static mode selector and cache/power flags correlated against actual baseline",
+    "Original cache/control read-page slices and selected response initializer checks; complete050 workbench summary and comparison, masks distinguished from settings"
   ],
   "unfinished": [
-    "Integrate complete050 import into workbench and add partial report importer; original setter commit/persistence/rollback and actual ATA state remain unresolved",
+    "Partial050 report parser and further effective runtime/reload provenance; actual setting commit/persistence/rollback and physical effect not established",
     "Actual Windows event collector and incident report",
     "GUI/EXE and exact private UART catalog qualification",
-    "Physical connector mapping, persistent failure/context lifetime, internal logs/CPU/ROM unresolved"
+    "Physical connector mapping, persistent failure/context lifetime, internal log/CPU/ROM unresolved"
   ],
   "discarded_hypotheses": [
     "020 equal Flash files were repeated first block, invalid; 021 corrected.",
@@ -170,10 +176,10 @@
     "Manual A/B cannot be treated as physical slot; no LUN=connector assumption."
   ],
   "limitations": [
-    "Actual 050 complete owner report: 51 requests,35 GOOD,16 expected rejects; report consistency not independent silicon or authenticity attestation.",
-    "Six original spans in both banks and bounded selector model, no full downstream firmware execution; setting staging is not commit, persistence or ATA effect.",
-    "13 of16 rejects ~2s; firmware/driver source of delay unproven. Current/saved raw mode page digests not independently recalculated; selected 20 width comparisons only.",
-    "No new hardware operation, settings write, firmware image or release. GUI/EXE and private UART tests still open; all F05 and audit blockers retained."
+    "Original bounded selected read-builder slices and conditional sequential DBD1 path, abstracted template helper; no full native CPU, asynchronous/IRQ or all-path proof. Identical backup replays are not independent engines.",
+    "Physical050 selected report consistency only, masks not actual settings, width disagreement becomes unresolved; no raw mode-page digest authentication, physical cache, spindle, NVRAM or same-device proof.",
+    "CLASSIC reload C-lift evidence conditional, not actual power cycle; shared runtime flag not isolated idle switch.",
+    "Partial050, GUI/Tk, exact private UART catalog and Windows EXE still open. No private transfer, new hardware or setting write, release or blocker closure."
   ],
   "open_questions": [
     "Which physical discovery event/selector maps to observed logical LUN? W01 J3w AEA8/first query unresolved.",
@@ -183,70 +189,17 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "DIAG7P-owner050",
+      "id": "DIAG7Q-cache-slice",
       "source": [
         {
-          "commit": "440b33db9a04ffce4e44a69ba6f01325cc44f89a",
-          "path": "research/boot/diag/verify_report050.py",
-          "blob": "0bbe40ad51d496995362999f50e3201dbc1db528"
+          "commit": "8404e81809880ec12c42331a652552c5c93e5709",
+          "path": "research/boot/diag/mode_read_semantics.py",
+          "blob": "7e422a2a1a7922db64aef3ce79ce414c87efde11"
         },
         {
-          "commit": "440b33db9a04ffce4e44a69ba6f01325cc44f89a",
-          "path": "research/boot/diag/REPORT_DIAG7P.md",
-          "blob": "52a35bf73846473644faa80a148e091869845709"
-        }
-      ],
-      "inputs": [
-        {
-          "label": "Owner-local 050 JSON",
-          "sha256": "70361798da27754015e29ef161779f5937d7cc69a5375d283be7cbaa8ac0352f",
-          "availability": "verified_local",
-          "scope": "completed physical report, offline verification only, not transferred"
-        }
-      ],
-      "command": "python verify_report050.py <owner-local completed050.json>; 14 in-memory single-field mutations",
-      "tool_versions": {
-        "python": "3.13.5"
-      },
-      "outcome": "pass",
-      "exit_code": 0,
-      "expected": "51 scoped ordered requests, report consistency and 20 selected width comparisons",
-      "actual": "51/51 complete,35 GOOD,16 expected rejection,20/20 comparisons equal; 14 mutants rejected",
-      "result_sha256": "c6ebae5a40b4f916429d993228bc79f5a8e05222adc4abf410fe72f561b668f1",
-      "limitations": [
-        "Complete-only report, selected data, no authenticated raw mode bytes or physical causality"
-      ],
-      "oracle": "Exact 050 closed report contract and redundant summaries",
-      "engine": "CPython offline",
-      "negative_controls": [
-        "address",
-        "timer",
-        "sense",
-        "duration",
-        "status type",
-        "page length",
-        "WCE type",
-        "request identity",
-        "timestamp",
-        "batch state",
-        "write proposal",
-        "physical bay",
-        "consent",
-        "revision"
-      ]
-    },
-    {
-      "id": "DIAG7P-mode-original",
-      "source": [
-        {
-          "commit": "440b33db9a04ffce4e44a69ba6f01325cc44f89a",
-          "path": "research/boot/diag/mode_firmware_witness.py",
-          "blob": "695ae24160d057fa310e2b2799294ab2b942ddce"
-        },
-        {
-          "commit": "440b33db9a04ffce4e44a69ba6f01325cc44f89a",
-          "path": "research/boot/diag/REPORT_DIAG7P.md",
-          "blob": "52a35bf73846473644faa80a148e091869845709"
+          "commit": "8404e81809880ec12c42331a652552c5c93e5709",
+          "path": "research/boot/diag/REPORT_DIAG7Q.md",
+          "blob": "206f83b8a7d06212079bbaf19fd1b913dd62eb46"
         }
       ],
       "inputs": [
@@ -257,46 +210,167 @@
           "scope": "two exact 524288-byte images, original-dependent analysis local only"
         }
       ],
-      "command": "python mode_firmware_witness.py <owner-local exact baseline> (each pass); compare outputs; one modified-image rejection",
+      "command": "python mode_read_semantics.py <owner-local exact baseline> (both backup copies); compare results",
       "tool_versions": {
         "python": "3.13.5"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "six pinned routine spans per bank, five tested page selectors in both paths and both banks, constants and static cache anchors",
-      "actual": "12 span hashes and20 bounded cases per image, both identical results; modified baseline rejected",
-      "result_sha256": "fa4e11f18b1d6d05ae6dcdc789c0362a1de0d6fd9bc4bcdfa89a135f37e53c9a",
+      "expected": "17408 selected cache and2048 control branch cases per original input",
+      "actual": "19456 cases per input, both exact output matches; initial wrong control oracle corrected before final pass",
+      "result_sha256": "67765b106dd884b7f086cf920fc9bf7c7ba252b28b21a823976bb45911ddfd39",
       "limitations": [
-        "Both original copies identical, not independent engine; downstream gates and setter commit not executed"
+        "Original bounded selected read-builder slices and conditional sequential DBD1 path, abstracted template helper; no full native CPU, asynchronous/IRQ or all-path proof. Identical backup replays are not independent engines."
       ],
-      "oracle": "Exact baseline and bounded original comparison instructions",
-      "engine": "CPython static witness",
+      "oracle": "Selected original instruction slice and independent branch/value expectations",
+      "engine": "CPython bounded local interpreter with abstracted copy contract",
       "negative_controls": [
-        "modified baseline rejected before analysis"
+        "incorrect OR effect detected in memory both banks",
+        "modified input rejected before analysis"
+      ]
+    },
+    {
+      "id": "DIAG7Q-initializer",
+      "source": [
+        {
+          "commit": "8404e81809880ec12c42331a652552c5c93e5709",
+          "path": "research/boot/diag/mode_init_witness.py",
+          "blob": "3f908a748c8875742c83501e097b43694ddeae93"
+        },
+        {
+          "commit": "8404e81809880ec12c42331a652552c5c93e5709",
+          "path": "research/boot/diag/mode_read_semantics.py",
+          "blob": "7e422a2a1a7922db64aef3ce79ce414c87efde11"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local exact original physical backup pass1 and pass2",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "two exact 524288-byte images, original-dependent analysis local only"
+        }
+      ],
+      "command": "python mode_init_witness.py <owner-local exact baseline> (both backup copies); compare results",
+      "tool_versions": {
+        "python": "3.13.5"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "12 exact span checks,512 fill and2048 combined initialized mask cases",
+      "actual": "2560 cases per input, both output matches; changed fill count rejected in both banks",
+      "result_sha256": "0ccaa79da59597c2d0a3618d43cf386db6dabc31b23a5bcecc07dc77b9d3723a",
+      "limitations": [
+        "Original bounded selected read-builder slices and conditional sequential DBD1 path, abstracted template helper; no full native CPU, asynchronous/IRQ or all-path proof. Identical backup replays are not independent engines."
+      ],
+      "oracle": "Original caller/fill anchors, conditional DBD1 path and selected initialized mask expectations",
+      "engine": "CPython static witness and synthetic state",
+      "negative_controls": [
+        "changed fill count",
+        "modified input hash"
+      ]
+    },
+    {
+      "id": "DIAG7Q-actual-policy",
+      "source": [
+        {
+          "commit": "8404e81809880ec12c42331a652552c5c93e5709",
+          "path": "research/boot/diag/batch_policy.py",
+          "blob": "4fe165ae4ce0b7aff650b8840f44276b96e93260"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local 050 JSON",
+          "sha256": "70361798da27754015e29ef161779f5937d7cc69a5375d283be7cbaa8ac0352f",
+          "availability": "verified_local",
+          "scope": "completed physical report, offline verification only, not transferred"
+        }
+      ],
+      "command": "batch_policy.summarize(actual050); compare report to self; in-memory width disagreement",
+      "tool_versions": {
+        "python": "3.13.5"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "selected fields match actual complete report, width disagreement unresolved",
+      "actual": "51 requests,35 GOOD,16 expected rejection; current/saved agree, default timer differs; self compare no changes; width mutation unresolved",
+      "result_sha256": "a0004dfb159459d9f23329003f7529d52ce27330a1f209745c4845e7adc4a18d",
+      "limitations": [
+        "Physical050 selected report consistency only, masks not actual settings, width disagreement becomes unresolved; no raw mode-page digest authentication, physical cache, spindle, NVRAM or same-device proof."
+      ],
+      "oracle": "Existing verified complete050 report contract and selected comparisons",
+      "engine": "CPython offline local",
+      "negative_controls": [
+        "in-memory width disagreement suppresses WCE changeability"
+      ]
+    },
+    {
+      "id": "DIAG7Q-lab-workbench",
+      "source": [
+        {
+          "commit": "8404e81809880ec12c42331a652552c5c93e5709",
+          "path": "research/boot/diag/batch_policy.py",
+          "blob": "4fe165ae4ce0b7aff650b8840f44276b96e93260"
+        },
+        {
+          "commit": "8404e81809880ec12c42331a652552c5c93e5709",
+          "path": "research/boot/diag/test_batch_policy.py",
+          "blob": "3145edd238b2cc3cbc4788bf2952d306a6f1c7a3"
+        },
+        {
+          "commit": "8404e81809880ec12c42331a652552c5c93e5709",
+          "path": "research/boot/diag/orico_diagnostics.py",
+          "blob": "0e5885e420145d80682b23051b62fc1b74e2c023"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy diag sh -c 'cd research/boot/diag && python3 -B -m unittest -v test_batch_policy && python3 -B -m unittest discover -q -s . -p \"test_*.py\"'",
+      "tool_versions": {
+        "python": "3.12.3",
+        "platform": "Ubuntu24.04"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "5 targeted groups and all available regression groups",
+      "actual": "5/5 targeted;63 collected,60 PASS,3 SKIP",
+      "result_sha256": null,
+      "limitations": [
+        "Synthetic source-only fixtures; GUI and two UART catalog tests skipped"
+      ],
+      "oracle": "Full synthetic 050 fixture, mask semantics, disagreement and comparison expectations",
+      "engine": "CPython unittest persistent lab",
+      "negative_controls": [
+        "wrong version/consent/state",
+        "missing row",
+        "write flag",
+        "width disagreement",
+        "different logical address",
+        "private marker"
       ]
     }
   ],
   "blockers": [
-    "Setter commit/persistence/physical effect and separate write approval unresolved; physical ATA cache not proven.",
-    "050 running firmware identity not attested by report; two-second reject timing origin unproven.",
-    "GUI/UART/Windows/EXE remaining; existing CLASSIC and other formal audit blockers retained."
+    "Saved readback and effective runtime can diverge in original modeled reload; actual NVRAM and power-cycle effect unproven, separate write approval unresolved.",
+    "No original full autonomous boot/IRQ/physical rail/cache qualification.",
+    "GUI/UART/Windows/EXE still open; formal CLASSIC F03/F05 and export blockers retained."
   ],
-  "next_action": "Continue owner-local original mode-policy commit/rollback research and integrate complete050 import into workbench. Use actual selected mode support to avoid repeated rejected forms. No new hardware operation or setting change without specific approval, no private transfer, no broad vendor queries, preserve parking/flush and all audit/release gates.",
+  "next_action": "Continue safe original-only and source-only work: partial report import, effective runtime/reload provenance, device error/event correlation. Do not equate reported saved values with physical state; no repeated rejected forms or hardware writes, firmware or private transfers without specific authorization. Preserve explicit stop, flush and protections.",
   "details": [
     {
-      "commit": "440b33db9a04ffce4e44a69ba6f01325cc44f89a",
+      "commit": "8404e81809880ec12c42331a652552c5c93e5709",
       "path": "research/boot/diag/HANDOFF.md",
-      "blob": "be9505f71118f635f72eb5fa7bc24a7b5465ba48"
+      "blob": "d064e546e1fc05e8c808f43b8ba88466d6a5c2e6"
     },
     {
-      "commit": "440b33db9a04ffce4e44a69ba6f01325cc44f89a",
+      "commit": "8404e81809880ec12c42331a652552c5c93e5709",
       "path": "research/boot/diag/CAPABILITIES_CURRENT.json",
-      "blob": "29a946fc5f2b1add14c537645acf7830ddbc5eef"
+      "blob": "e5112055adf7600ab4a4207766748650c676c630"
     },
     {
-      "commit": "440b33db9a04ffce4e44a69ba6f01325cc44f89a",
-      "path": "research/boot/diag/REPORT_DIAG7P.md",
-      "blob": "52a35bf73846473644faa80a148e091869845709"
+      "commit": "8404e81809880ec12c42331a652552c5c93e5709",
+      "path": "research/boot/diag/REPORT_DIAG7Q.md",
+      "blob": "206f83b8a7d06212079bbaf19fd1b913dd62eb46"
     }
   ]
 }
