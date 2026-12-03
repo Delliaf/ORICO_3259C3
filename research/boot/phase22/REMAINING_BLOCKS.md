@@ -40,3 +40,7 @@ Integrated original mode1 RW registration/descriptor/completion/retirement; eigh
 ## Phase23H update
 
 Alternate bit00=0 receive AB86 and local RW/TUR through B974 and deferred5215 reproduced. C prefix compared, remainder original assertion tests. E8/IE difference, response0068/1480, explicit slot/status/readiness. Actual slot producer/IRQ, physical semantics, target ABI, native/SDCC still open. ATL stopped, local GCC fallback. W05 recovery scope preflight consumed; no duplicate patch. See REPORT_23H.md.
+
+## Phase23I update
+
+RC10/16 response construction reconstructed; table producers, physical LUN, arithmetic freshness and actual data transmission open. RC16 local provisioning flags zero; exponent and PMI validation observations are conditional, not physical failures. See REPORT_23I.md. No target link/native proof.
