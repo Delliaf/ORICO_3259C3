@@ -5,6 +5,8 @@ independent oracle. Original input is accepted only through verify_baseline.
 No device access, implicit MMIO, reset-to-loop or hardware claims.
 """
 import argparse
+from collections import Counter
+import hashlib
 from dataclasses import dataclass, replace
 import itertools
 import json
@@ -201,23 +203,58 @@ def cases(full=False):
             yield psw,CallerInputs(*args)
 
 
+REFERENCE_SHA256='5afe5aca6933bb006fac0e1ac30f9d818380ed6a6ce5b83d158ff77a07b69917'
+REFERENCE_FIELDS=('baseline_sha256','cases','outcomes','callback_targets','steps','matrix_sha256')
+
+
+def matrix_summary(rows):
+    if len(rows)!=2 or rows[0]!=rows[1]:
+        raise ValueError('logical views differ')
+    outcomes=Counter(r[7] for bank in rows for r in bank)
+    targets=Counter(f'{r[8]:04X}' for bank in rows for r in bank if r[7]=='callback')
+    return {'baseline_sha256':BASELINE,'cases':sum(map(len,rows)),
+            'outcomes':dict(outcomes),'callback_targets':dict(targets),
+            'steps':sum(r[9] for bank in rows for r in bank),
+            'matrix_sha256':digest(rows)}
+
+
+def read_reference(path):
+    raw=Path(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest()!=REFERENCE_SHA256:
+        raise ValueError('pinned caller reference report mismatch')
+    return json.loads(raw)
+
+
+def compare_reference(actual,reference):
+    differences={k:{'native':actual.get(k),'reference':reference.get(k)}
+                 for k in REFERENCE_FIELDS if actual.get(k)!=reference.get(k)}
+    return {'reference_sha256':REFERENCE_SHA256,'match':not differences,
+            'differences':differences,'scope':'isolated shared-oracle differential'}
+
+
 def compare(raw,full=False):
     im=parse(raw,BASELINE);matrix=tuple(cases(full))
     rows=[[run_case(im,b,psw,inputs) for psw,inputs in matrix] for b in (0,1)]
-    assert rows[0]==rows[1]
-    return {'baseline_sha256':BASELINE,'abi':15,'full':full,'cases':2*len(matrix),
-            'replays':2*len(matrix),'matrix_sha256':digest(rows),
-            'scope':'isolated native caller; shared ordered oracle; no reset origin',
-            'hardware_validated':False,'rows':rows[0]}
+    return dict(matrix_summary(rows),abi=15,full=full,replays=2*len(matrix),
+                scope='isolated native caller; shared ordered oracle; no reset origin',
+                hardware_validated=False,rows=rows[0])
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('image',type=Path)
     p.add_argument('--out',required=True,type=Path);p.add_argument('--full',action='store_true')
-    a=p.parse_args();r=compare(verify_baseline(a.image),a.full)
-    with a.out.open('x') as f:json.dump(r,f,sort_keys=True,indent=2);f.write('\n')
+    p.add_argument('--reference',type=Path,help='pinned Phase16 report; requires --full')
+    a=p.parse_args()
+    if a.reference is not None and not a.full:p.error('--reference requires --full')
+    ref=read_reference(a.reference) if a.reference is not None else None
+    # Reserve the report before expensive runs; never replace an existing report.
+    with a.out.open('x') as f:
+        r=compare(verify_baseline(a.image),a.full)
+        if ref is not None:r['differential']=compare_reference(r,ref)
+        json.dump(r,f,sort_keys=True,indent=2);f.write('\n')
     print('Native isolated caller:',r['cases'],'cases /',r['replays'],'replays')
+    return 2 if ref is not None and not r['differential']['match'] else 0
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':raise SystemExit(main())
 

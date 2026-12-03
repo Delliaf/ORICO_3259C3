@@ -68,3 +68,29 @@ class CallerNativeTests(TestCase):
                     with self.assertRaises(ValueError):fn(*args)
                     self.assertEqual(c.snapshot(),s)
 
+
+    def test_pinned_reference_and_differential(self):
+        from pathlib import Path
+        import tempfile
+        from emulator.tools.w2_caller_native import read_reference,compare_reference,matrix_summary,REFERENCE_FIELDS
+        ref=read_reference(Path(__file__).resolve().parents[1]/'docs/results/E4A_W2_CALLER_REFERENCE.json')
+        self.assertEqual(ref['cases'],8248)
+        self.assertTrue(compare_reference(ref,ref)['match'])
+        for key in REFERENCE_FIELDS:
+            bad=dict(ref);bad[key]=None
+            outcome=compare_reference(bad,ref)
+            self.assertFalse(outcome['match'])
+            self.assertEqual(tuple(outcome['differences']),(key,))
+        with tempfile.TemporaryDirectory() as td:
+            p=Path(td)/'wrong.json';p.write_text('{}')
+            with self.assertRaises(ValueError):read_reference(p)
+        row=(0,True,16,0,0,False,2,'callback',0xc6ac,123,0,'synthetic')
+        wait=(0,True,0,0,16,False,None,'wait',0xdcd9,512,1,'synthetic')
+        bank=[row,wait]
+        summary=matrix_summary([bank,bank])
+        self.assertEqual(summary['cases'],4)
+        self.assertEqual(summary['steps'],1270)
+        self.assertEqual(summary['outcomes'],{'callback':2,'wait':2})
+        self.assertEqual(summary['callback_targets'],{'C6AC':2})
+        with self.assertRaises(ValueError):matrix_summary([bank,[row]])
+
