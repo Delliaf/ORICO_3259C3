@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-CLASSIC-LEGACY5-017",
+  "revision": 1,
+  "task_id": "legacy-issue-5/CLASSIC exact standalone reconnect ABI15 differential (LEAD task ID pending)",
+  "role": "CLASSIC",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W05-incident-20261201",
+  "checkpoint": "fea5f85fc6ba9e9c06c8a8798ac4ba62fd614884",
+  "source": [
+    {
+      "path": "research/recovery/classic/qualify_standalone_reconnect.py",
+      "commit": "bdea20955b7b3cdb4e9ffbb628240d2175cf07dd",
+      "blob": "ee24ee345ff8953fea6b812bbfeb7aaa552383f8"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-RECONNECT-ABI15-RESULT.json",
+      "commit": "95e98aa767313ec9816484639722557c8a6e6610",
+      "blob": "023024e50dce2badd765f57fa6c087ee2734c2db"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-RECONNECT-ABI15-HANDOFF.md",
+      "commit": "2f128cf2fcda597ad96b81e9eef280c9296d9d9b",
+      "blob": "ae087ddb5d12cbbe334b76a27373e35ab40b6570"
+    },
+    {
+      "path": "research/recovery/classic/no-auto-standby.json",
+      "commit": "9642daeea67dca785d0b2577632afda9beacbe4c",
+      "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/ROLES.md",
+      "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/roles.json",
+      "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/MEMORY.md",
+      "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-02.json",
+      "blob": "b5fd78c306c8b8fbbb53902300706fa481d9c665"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/FLUSH-GUARD-V2-HANDOFF.md",
+      "blob": "5419b5bd30e71a74a63846af05e10502d652ac21"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/decisions/ADR-0003.md",
+      "blob": "053033738a708133ee2726dfbc43a3a1c97a947e"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "path": "WORKSTREAMS.md",
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "blob": "87a39a91ec1b94c2727b8e35d051427306e352ab"
+    },
+    {
+      "path": "hardware/BOARD-20261203.md",
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "blob": "4dcf6cd7cd4fab251d975701991b0a0544618225"
+    },
+    {
+      "path": "research/boot/diag/REPORT_DIAG7P.md",
+      "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
+      "blob": "52a35bf73846473644faa80a148e091869845709"
+    },
+    {
+      "path": "research/boot/phase22/resume.json",
+      "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+      "blob": "872db2cc2d83bfe1a824af847b86e7a9e87f7fc0"
+    },
+    {
+      "path": "docs/decisions/ADR-0004.md",
+      "commit": "1411a89ed153d358072c39c924c39515efe7da15",
+      "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
+    },
+    {
+      "path": "docs/audit/reviews/TASK-17-008-STANDALONE-DELTA.md",
+      "commit": "3d080ccf3ec4a5d41fa98ad2a4bf706b37c2d67d",
+      "blob": "b0b5d7447605a93876c90361e35cbc99ab9b11bc"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.38B-standby-review.md",
+      "commit": "c6cf39af97c58457f6154df8fcb5028df4ee8229",
+      "blob": "b25eb9d09742100d7b605ac64f28b7d7cdd18466"
+    },
+    {
+      "path": "tools/ghidra-jms56x/resume.json",
+      "commit": "69c49b165c27cd6efb736fe0b6630ffdc9807caf",
+      "blob": "1d0716b9c5f98ce31cac6d2bb31290e46fdac576"
+    },
+    {
+      "path": "emulator/core/cpu.h",
+      "commit": "917e974a935a9f75fccd585964f6d9bc52c4983c",
+      "blob": "87929a58e9bbd87c2827284aa2f7998097512e91"
+    },
+    {
+      "path": "emulator/core/w1_cpu.h",
+      "commit": "917e974a935a9f75fccd585964f6d9bc52c4983c",
+      "blob": "6531553378c6b952ba20e4a86b016140fcd49eb8"
+    },
+    {
+      "path": "patches/builder.py",
+      "commit": "7805e305a3bab3e14348d3484688572f5a25137f",
+      "blob": "59f5ece201417b64e4ed181304eb1e9fff249def"
+    },
+    {
+      "path": "patches/builder_v2.py",
+      "commit": "7805e305a3bab3e14348d3484688572f5a25137f",
+      "blob": "abb340ea567dbd5ed0c45f7fca2dd67ed900d729"
+    },
+    {
+      "path": "patches/window1_codec.py",
+      "commit": "7805e305a3bab3e14348d3484688572f5a25137f",
+      "blob": "b5acec43035105cb99af4f02c80df14c85ee09f3"
+    },
+    {
+      "path": "research/boot/diag/resume.json",
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "blob": "fb7fdc4f242514dc9cc019ceee75c83c324791e3"
+    },
+    {
+      "path": "emulator/tools/w2_reconnect_native.py",
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "blob": "7a6336d44b5a77b36f58b592da9163e314f26fea"
+    },
+    {
+      "path": "emulator/core/cpu.c",
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "path": "emulator/core/session.c",
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "path": "emulator/runner.py",
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "path": "research/boot/diag/native_reconnect_8p.py",
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "blob": "4b0a7bf2a12ae3a775542d04e5a9aa649f11b8cc"
+    },
+    {
+      "path": "release/handoffs/resume.json",
+      "commit": "8478508b1a934ec34f3ba98c230f5f8242515bbe",
+      "blob": "12d7e05d8e24f183f9b0fdcdcf3539734c8a26b0"
+    },
+    {
+      "path": "emulator/resume.json",
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "blob": "f57379a08c2389fec0a1eb296c5280f76ea7677f"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner-local original backup ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "unverified",
+      "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+    },
+    {
+      "label": "Two matching raw original SPI images",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "unverified",
+      "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+    },
+    {
+      "label": "Phase16 unified research archive",
+      "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+      "availability": "unverified",
+      "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+    },
+    {
+      "label": "Archived W2 generated C lift",
+      "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+      "availability": "unverified",
+      "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+    },
+    {
+      "label": "Archived fragment opcode VM",
+      "sha256": "814ff9bf97790a4d59a6b0d961480fb1e86f9b7c89acb8a20df93ce772f94c3e",
+      "availability": "unverified",
+      "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "CLASSIC-STANDALONE-RECONNECT-ABI15-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/qualify_standalone_reconnect.py",
+          "commit": "bdea20955b7b3cdb4e9ffbb628240d2175cf07dd",
+          "blob": "ee24ee345ff8953fea6b812bbfeb7aaa552383f8"
+        },
+        {
+          "path": "research/recovery/classic/STANDALONE-RECONNECT-ABI15-RESULT.json",
+          "commit": "95e98aa767313ec9816484639722557c8a6e6610",
+          "blob": "023024e50dce2badd765f57fa6c087ee2734c2db"
+        },
+        {
+          "path": "research/recovery/classic/STANDALONE-RECONNECT-ABI15-HANDOFF.md",
+          "commit": "2f128cf2fcda597ad96b81e9eef280c9296d9d9b",
+          "blob": "ae087ddb5d12cbbe334b76a27373e35ab40b6570"
+        },
+        {
+          "path": "research/recovery/classic/no-auto-standby.json",
+          "commit": "9642daeea67dca785d0b2577632afda9beacbe4c",
+          "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "unverified",
+          "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+        },
+        {
+          "label": "Two matching raw original SPI images",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "unverified",
+          "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+        },
+        {
+          "label": "Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "unverified",
+          "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+        },
+        {
+          "label": "Archived W2 generated C lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "unverified",
+          "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+        },
+        {
+          "label": "Archived fragment opcode VM",
+          "sha256": "814ff9bf97790a4d59a6b0d961480fb1e86f9b7c89acb8a20df93ce772f94c3e",
+          "availability": "unverified",
+          "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+        }
+      ],
+      "command": "source-pinned isolated ABI15 build from twelve EMU source blobs, run qualify_standalone_reconnect.py --private-root <CLASSIC owner-private source> --emu-root <isolated exact EMU source>; two full original/candidate matrices and four negative controls",
+      "tool_versions": {
+        "Python": "3.12.3",
+        "GCC": "13.3.0",
+        "CPU": "EMU native ABI15 w2-reconnect exact site-limited"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact alternate paths unchanged; full reconnect body/outcome unchanged with only runtime-derived early timer instruction-count difference; wrong reported-bit oracle rejected.",
+      "actual": "1024 pairs per pass, two identical passes;512 alternate equal,256 reconnect runtime-disabled delta1,256 reconnect runtime-enabled delta8,128 reported-disabled/runtime-enabled rearmed,0 other returned-field mismatches; four negative controls rejected. Matrix SHA256 77a7b751b1f85713fd668ed853dea392afa8ad624be4d62bfb52e1746a053aff; report JSON SHA256 f595741eb621c67bc1df749ee7bbb43e8595e0cb30069ae6baa3537030f09f79.",
+      "result_sha256": "f595741eb621c67bc1df749ee7bbb43e8595e0cb30069ae6baa3537030f09f79",
+      "limitations": [
+        "Actual original and exact standalone candidate W2 CPU under pinned ABI15 native emulator; independently selected startup/reconnect state and synthetic UART/XDATA/SFR byte-retention observations.",
+        "No continuous reset-to-USB reconnect, spontaneous scheduler/timer, IRQ/rail semantics, ATA completion or physical head parking/flush proven.",
+        "All resulting returned fields except instruction-step counts agree in selected 1024 scenarios, not every internal CPU byte across all possible states.",
+        "Two runs use the same ABI15 native CPU and same expectation oracle, not two independent engines. Historic preservation matrices must not be double-counted.",
+        "OWNER SPI read/write treated as an offline-development assumption, not completed physical programmer restore. Four formal audit blockers, W08 modified export hold, EQ/G0-G3 and hardware admission unchanged."
+      ],
+      "oracle": "Exact original/candidate same-state path and originally published EMU ABI15 expected peripheral/IRAM/SFR assertions; explicit candidate-only timer delta based on internal runtime, with negative controls.",
+      "engine": "Freshly compiled pinned ABI15 EMU native C in isolated private CLASSIC temporary source directory.",
+      "negative_controls": [
+        "Unmodified stock as candidate rejected when runtime disabled.",
+        "Unmodified stock as candidate rejected when runtime enabled.",
+        "Wrong oracle using reported enabled rather than runtime state rejected.",
+        "Wrong oracle using reported disabled rather than runtime state rejected."
+      ]
+    }
+  ],
+  "limitations": [
+    "Actual original and exact standalone candidate W2 CPU under pinned ABI15 native emulator; independently selected startup/reconnect state and synthetic UART/XDATA/SFR byte-retention observations.",
+    "No continuous reset-to-USB reconnect, spontaneous scheduler/timer, IRQ/rail semantics, ATA completion or physical head parking/flush proven.",
+    "All resulting returned fields except instruction-step counts agree in selected 1024 scenarios, not every internal CPU byte across all possible states.",
+    "Two runs use the same ABI15 native CPU and same expectation oracle, not two independent engines. Historic preservation matrices must not be double-counted.",
+    "OWNER SPI read/write treated as an offline-development assumption, not completed physical programmer restore. Four formal audit blockers, W08 modified export hold, EQ/G0-G3 and hardware admission unchanged."
+  ],
+  "negative_results": [
+    "Sampling only runtime0 had initially suggested all reconnect cases skip one instruction: exhaustive check corrected to 256x delta1 and256x delta8.",
+    "No unexpected difference in returned ABI15 fields beyond selected timer instruction steps; no autonomous/physical behavior established.",
+    "No completed physical SPI restore; no firmware export or G3/EQ admission."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "EMU",
+    "DIAG",
+    "W08"
+  ],
+  "handoff": {
+    "path": "research/recovery/classic/HANDOFF.md",
+    "commit": "fea5f85fc6ba9e9c06c8a8798ac4ba62fd614884",
+    "blob": "617845e00b590b5683bb644b6499eb63e9fe81b1"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
