@@ -99,3 +99,6 @@ See [W1_SHARED_REGIONS.md](W1_SHARED_REGIONS.md). Actual Ghidra W1 graph regener
 
 ## 2026-12-03 — W1 shared-tail structural export complete
 See [W1_SHARED_REGIONS.md](W1_SHARED_REGIONS.md). Actual Ghidra both W1 banks:161/34 completed C regions,0 failures; independent structural verifier exact call/memory/CFG rows, CODE unchanged. 728 total W1 candidate C entries incl historical ordinary exports,10126 unique body instructions across views, six rejected. No semantic ABI or physical proof, no fresh W2 exporter regression. Next per-entry ABI and DIAG CPU projection. No hardware/firmware, lifecycle or release.
+
+## 2026-12-03 — W1 individual conditional ABI masks
+See [W1_ABI_CONTRACTS.md](W1_ABI_CONTRACTS.md). 243/13 entries,921/46 qualified contexts,51/6 refused,11973/598 rows, deterministic twice,13 synthetic checks. New vector builder, bank0 native3000 pass/684 strict SFR traps. Ghidra bank0 and both bank1 replays pending. No C parameter/physical ABI proof; next replays and annotations.
