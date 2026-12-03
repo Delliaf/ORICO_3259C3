@@ -247,3 +247,7 @@ REPORT_DIAG8A.md. Exact original selected geometry tail corroborates W01 word169
 ## DIAG.8b — separate ATA rotation and provisioning evidence
 
 REPORT_DIAG8B.md. Historical conditional projection comparison and strict selected request identity/chronology. Actual 031/050 new module directly PASS,14/14, 8 actual-report mutations rejected. 8 targeted groups,93 collected/90 PASS/3 SKIP. No runtime/freshness/owner/physical TRIM proof, new hardware, firmware or private transfer. Two linked 8a/b checkpoints; previous actual importer gap closed.
+
+## DIAG.8c — selected stock RC16 response layout
+
+REPORT_DIAG8C.md. Exact stock local witness both backups, 4 span checks/image, selected zero fill32 and post-clear fields2..11; W01 earlier780 zero-tail cases consumed, not rerun. Actual030/031/050 decoded RC16 three zero metadata values each match; no physical geometry/provisioning or runtime claim. No new hardware/writes/firmware/private transfer. Continue cross-source geometry comparison.
