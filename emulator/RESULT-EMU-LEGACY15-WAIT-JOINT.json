@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-EMU-LEGACY15-WAIT-JOINT",
+  "revision": 1,
+  "task_id": "legacy-issue-15/E4A-wait-joint (LEAD task ID pending)",
+  "role": "EMU",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/emulator",
+  "checkpoint": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+  "source": [
+    {
+      "commit": "4b2ace14f2fe0e195b2c32bec826f63c24877f8c",
+      "path": "emulator/tools/w2_wait_audit.py",
+      "blob": "f40ca9eeb12e7ab52995d44b22c5744fefa4dddd"
+    },
+    {
+      "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+      "path": "emulator/tools/joint_boot_lab.py",
+      "blob": "12570261770c2c06d0ff0382570c183c42a88714"
+    },
+    {
+      "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+      "path": "emulator/docs/results/E4A_W2_JOINT_BOOT.json",
+      "blob": "1daa1a8bd00dba008a637d0a1c92227a38a538ca"
+    },
+    {
+      "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+      "path": "emulator/docs/E4A_W2_JOINT_BOOT.md",
+      "blob": "c73161bf59e82bb74496aaca2efce3894620b261"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/tools/w2_caller_reference.py",
+      "blob": "67e755a366447e5ccc52de11b3c14f079a0865ca"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/tools/w2_b575_return.py",
+      "blob": "3b1cdfff2aa5801d8131b8d0a3ac04719708de03"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/tools/w2_boot_uart.py",
+      "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/runner.py",
+      "blob": "6ce12614a48dcdd834648cd7a85fb5c94f32f377"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/hardware/bus.py",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/docs/results/E4A_W2_CALLER_REFERENCE.json",
+      "blob": "d4150ec53bc2ebe8f1a6c7a61fd981961562d3e6"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/tests/test_w2_b575_return.py",
+      "blob": "4e29c8ab520910f5794865e48016f5c2056d47b3"
+    },
+    {
+      "commit": "0a47f898e03498d7b9441f8b1624534893aa1191",
+      "path": "emulator/tools/w2_loop_reference.py",
+      "blob": "c5104a319402e0f587f5091c281e55e424a85348"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/tools/startup.py",
+      "blob": "8fe4954619a1406ef669734007e9cf7521227bf6"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/tools/w2_continuous_loop.py",
+      "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/tools/w2_boot_uart.py",
+      "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/storage/host_queue.py",
+      "blob": "adeb1c425470dd64321dd8ec5174db243ae656ba"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/storage/dma.py",
+      "blob": "5f203649a6f0a109e5fc1c4499da9f1572b5861b"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/storage/scheduler.py",
+      "blob": "616b2371af2a0841e94e7f2486608391b640c77c"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/storage/ata.py",
+      "blob": "b9144d26a56bd74db5fa3022201abf6aff004d75"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/storage/media.py",
+      "blob": "2a4dacd3fe082ab541ff1f0c0c5d0b8a00693687"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/core/cpu.c",
+      "blob": "9d415598e8aec1af21f6a8b890dcf1ed4c6e3820"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/core/session.c",
+      "blob": "096b63efaf87b523e173a117f401b8eeb53f2ecc"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/runner.py",
+      "blob": "6ce12614a48dcdd834648cd7a85fb5c94f32f377"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner backup ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+    },
+    {
+      "label": "Owner original raw pair",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "source": [
+        {
+          "commit": "4b2ace14f2fe0e195b2c32bec826f63c24877f8c",
+          "path": "emulator/tools/w2_wait_audit.py",
+          "blob": "f40ca9eeb12e7ab52995d44b22c5744fefa4dddd"
+        },
+        {
+          "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+          "path": "emulator/tools/joint_boot_lab.py",
+          "blob": "12570261770c2c06d0ff0382570c183c42a88714"
+        },
+        {
+          "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+          "path": "emulator/docs/results/E4A_W2_JOINT_BOOT.json",
+          "blob": "1daa1a8bd00dba008a637d0a1c92227a38a538ca"
+        },
+        {
+          "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+          "path": "emulator/docs/E4A_W2_JOINT_BOOT.md",
+          "blob": "c73161bf59e82bb74496aaca2efce3894620b261"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+        },
+        {
+          "label": "Owner original raw pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Waiting branch provenance observed, actual exit/clearing producer and autonomous event admission unresolved; no forced readiness.",
+        "Joint original logical W1b0/W2 contexts under pre-existing explicit modeled observations, earlier arrival freeze and round ordering are laboratory choices. No physical CPU independence, hardware clock or inter-window channel evidence.",
+        "Peripheral traffic isolated harness input only, zero firmware-origin requests. In-memory trusted snapshot consistency, no qualified partial-round recovery. No operational transport, physical IRQ/timer/DMA, immutable ownership, hardware or release qualification; four formal blockers unchanged.",
+        "Full unchanged CPU regression and W01 independent native comparison not run; initial targeted regression command timeout, successful subsequent run 22/22."
+      ],
+      "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+      "id": "EMU-original-W2-wait-provenance",
+      "command": "orico-run --heavy emulator python3 -B -m emulator.tools.w2_wait_audit <verified-private-zip> --out <new-private-report>; repeat and cmp",
+      "expected": "Observe startup guard transition and actual early return without new observations or state changes; repeat exact",
+      "actual": "8 cases twice, 16 turns per case,128 early returns per matrix; one original startup transition per case, two instructions with no intervening XDATA access per return, exit0 twice and cmp PASS.",
+      "result_sha256": "06208002c8eee42946b245874d43f23d3690fe5f80bd60d8df8f79ca56f5b11f",
+      "oracle": "Original native branch and read-only state observation; retained startup model",
+      "negative_controls": [
+        "No new external readiness or CPU reseed; no exit claimed."
+      ]
+    },
+    {
+      "source": [
+        {
+          "commit": "4b2ace14f2fe0e195b2c32bec826f63c24877f8c",
+          "path": "emulator/tools/w2_wait_audit.py",
+          "blob": "f40ca9eeb12e7ab52995d44b22c5744fefa4dddd"
+        },
+        {
+          "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+          "path": "emulator/tools/joint_boot_lab.py",
+          "blob": "12570261770c2c06d0ff0382570c183c42a88714"
+        },
+        {
+          "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+          "path": "emulator/docs/results/E4A_W2_JOINT_BOOT.json",
+          "blob": "1daa1a8bd00dba008a637d0a1c92227a38a538ca"
+        },
+        {
+          "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+          "path": "emulator/docs/E4A_W2_JOINT_BOOT.md",
+          "blob": "c73161bf59e82bb74496aaca2efce3894620b261"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+        },
+        {
+          "label": "Owner original raw pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Waiting branch provenance observed, actual exit/clearing producer and autonomous event admission unresolved; no forced readiness.",
+        "Joint original logical W1b0/W2 contexts under pre-existing explicit modeled observations, earlier arrival freeze and round ordering are laboratory choices. No physical CPU independence, hardware clock or inter-window channel evidence.",
+        "Peripheral traffic isolated harness input only, zero firmware-origin requests. In-memory trusted snapshot consistency, no qualified partial-round recovery. No operational transport, physical IRQ/timer/DMA, immutable ownership, hardware or release qualification; four formal blockers unchanged.",
+        "Full unchanged CPU regression and W01 independent native comparison not run; initial targeted regression command timeout, successful subsequent run 22/22."
+      ],
+      "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+      "id": "EMU-joint-original-boot-virtual-storage",
+      "command": "orico-run --heavy emulator python3 -B -m emulator.tools.joint_boot_lab <verified-private-zip> --out <new-private-report>; repeat and cmp",
+      "expected": "Both original logical contexts reach foreground; virtual victim cancellation and peer FUA/read durability; CPU states match idle control; exact trusted composite replay; malformed identity/clocks rejected",
+      "actual": "16 cases and16 exact replays twice, exit0 twice cmp PASS;8192 rounds,272 W1/56 W2 turns,48 virtual host requests,0 firmware requests,64 malformed checkpoints rejected per matrix. Idle CPU control matches exactly; peer committed data preserved, canceled data absent.",
+      "result_sha256": "034d253963f8b040545ccddf5d2bdfd7e0312bcc5442005575de27b36fe0d96b",
+      "oracle": "Original W1Boot and W2 LoopBus, explicit virtual host storage oracle; no inferred inter-window routing",
+      "negative_controls": [
+        "No-request control identical CPU state",
+        "Disconnected victim returns no status, no false write",
+        "Identity/round/W1 clock/device clock mismatches rejected"
+      ]
+    },
+    {
+      "source": [
+        {
+          "commit": "4b2ace14f2fe0e195b2c32bec826f63c24877f8c",
+          "path": "emulator/tools/w2_wait_audit.py",
+          "blob": "f40ca9eeb12e7ab52995d44b22c5744fefa4dddd"
+        },
+        {
+          "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+          "path": "emulator/tools/joint_boot_lab.py",
+          "blob": "12570261770c2c06d0ff0382570c183c42a88714"
+        },
+        {
+          "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+          "path": "emulator/docs/results/E4A_W2_JOINT_BOOT.json",
+          "blob": "1daa1a8bd00dba008a637d0a1c92227a38a538ca"
+        },
+        {
+          "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+          "path": "emulator/docs/E4A_W2_JOINT_BOOT.md",
+          "blob": "c73161bf59e82bb74496aaca2efce3894620b261"
+        }
+      ],
+      "inputs": [],
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Waiting branch provenance observed, actual exit/clearing producer and autonomous event admission unresolved; no forced readiness.",
+        "Joint original logical W1b0/W2 contexts under pre-existing explicit modeled observations, earlier arrival freeze and round ordering are laboratory choices. No physical CPU independence, hardware clock or inter-window channel evidence.",
+        "Peripheral traffic isolated harness input only, zero firmware-origin requests. In-memory trusted snapshot consistency, no qualified partial-round recovery. No operational transport, physical IRQ/timer/DMA, immutable ownership, hardware or release qualification; four formal blockers unchanged.",
+        "Full unchanged CPU regression and W01 independent native comparison not run; initial targeted regression command timeout, successful subsequent run 22/22."
+      ],
+      "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+      "id": "EMU-joint-targeted-regression",
+      "command": "orico-run --light emulator python3 -B -m unittest -v emulator.tests.test_startup emulator.tests.test_host_queue emulator.tests.test_dual_machine emulator.tests.test_device_machine",
+      "expected": "22 existing selected tests pass",
+      "actual": "First command timed out; repeat light runner22/22 PASS in2.797s",
+      "result_sha256": null,
+      "oracle": "Existing source-only native and model assertions",
+      "negative_controls": [
+        "Ownership, timeout, invalid state and disconnect controls"
+      ]
+    }
+  ],
+  "limitations": [
+    "Waiting branch provenance observed, actual exit/clearing producer and autonomous event admission unresolved; no forced readiness.",
+    "Joint original logical W1b0/W2 contexts under pre-existing explicit modeled observations, earlier arrival freeze and round ordering are laboratory choices. No physical CPU independence, hardware clock or inter-window channel evidence.",
+    "Peripheral traffic isolated harness input only, zero firmware-origin requests. In-memory trusted snapshot consistency, no qualified partial-round recovery. No operational transport, physical IRQ/timer/DMA, immutable ownership, hardware or release qualification; four formal blockers unchanged.",
+    "Full unchanged CPU regression and W01 independent native comparison not run; initial targeted regression command timeout, successful subsequent run 22/22."
+  ],
+  "negative_results": [
+    "No new external readiness or CPU reseed; no exit claimed.",
+    "No-request control identical CPU state",
+    "Disconnected victim returns no status, no false write",
+    "Identity/round/W1 clock/device clock mismatches rejected",
+    "Ownership, timeout, invalid state and disconnect controls"
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "CLASSIC",
+    "DIAG",
+    "W01",
+    "GHIDRA"
+  ],
+  "handoff": {
+    "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+    "path": "emulator/HANDOFF.md",
+    "blob": "fe24a0c18abdcc7b8c7a3544517c97183a04bdce"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

@@ -9,8 +9,8 @@
     15,
     17
   ],
-  "verified_checkpoint": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
-  "observed_head": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
+  "verified_checkpoint": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+  "observed_head": "9b39edad1cdfe326ed80abe703092d2249a7d555",
   "owned_paths": [
     "emulator/"
   ],
@@ -258,7 +258,7 @@
   ],
   "goal": "Strict virtual laboratory executing original and candidate firmware from reset through autonomous W1/W2 cooperation, dual media and actual command lifecycle; deterministic fault/persistence replay, unknowns fail closed.",
   "understanding": "Original owner-authorized JMS561U ORICO 105.1.0.7. Data integrity first. Native machine execution, Phase16 lifted reference, virtual media oracle and physical confirmation are distinct. Explicit observation hypotheses do not establish silicon semantics; no ready/default values or fake successful completion.",
-  "current_state": "Continuous original W2 native reset-to-first callback and64-turn foreground qualified under explicit modeled observations, first14/14 twice, linked12/12 twice with512 complete turns/1024 returns per matrix,36 malformed snapshot controls, no new read observations after first callback. Both logical views agree; 13 prior targeted tests PASS. Actual root remains C6AC/7F5D unlike isolated reference path; no transport readiness, physical evidence or formal blocker closure.",
+  "current_state": "User prioritizes waiting exit and actual W1/W2/peripheral interaction. Read-only original W2 waiting provenance8 cases twice exact,128 early returns per matrix; one observed original startup transition retained, exit not qualified. Joint native W1b0/W2 original boot and foreground with isolated virtual HostQueue16 cases/16 replays twice exact;8192 rounds,272 W1/56 W2 turns,48 virtual host requests,0 firmware requests,64 malformed snapshots rejected. Idle control exact CPU state, model peer durability and canceled write absence. Targeted22 tests PASS after initial command timeout. No actual inter-window or physical transport, no formal blocker closure.",
   "active_tasks": [
     "#15 existing E4A original W2 native mode6/caller qualification and W1/W2 integration"
   ],
@@ -277,13 +277,15 @@
     "Asynchronous semantic host queue + two-file abrupt exit at 04e6222/3c0820b; final56/56 affected groups PASS.",
     "Staged native W2 caller ordered bus, 184/8248-case plan and exact Phase16 summary differential;7/7 affected tests PASS at 078b328.",
     "Actual original native B575 and isolated caller qualified at f1ff67b; two B575 runs, two smoke runs and full8248-case matrix exact to Phase16.",
-    "Continuous original native first callback at 3a21a26 and 64-turn foreground at 5e64173; two byte-identical runs each, exact terminal replay. No caller CPU reseed or supplemental loop reads."
+    "Continuous original native first callback at 3a21a26 and 64-turn foreground at 5e64173; two byte-identical runs each, exact terminal replay. No caller CPU reseed or supplemental loop reads.",
+    "Original waiting provenance audit at 4b2ace1 and joint original boot/isolated virtual media lab at 9b39eda; two exact repeated matrices each;22 selected tests PASS."
   ],
   "unfinished": [
     "Actual W1/W2 ownership, 9644/917E/AA50 continuation, physical timer/IRQ producers, real USB/ATA/DMA and fault/persistence ownership; Phase24A only bounded original reference through IDENTIFY descriptor.",
     "BOT full disagreement matrix/endpoint behavior and UAS, actual original firmware ingress; current BOT/SCSI reference is synchronous and separate from native contexts.",
     "Actual UAS IU/streams/management and original ingress not implemented; HostQueue semantic oracle only.",
-    "Explain actual retained startup waiting conditions vs isolated Phase16 reference using bounded ordinary initialization evidence; do not infer physical readiness. Independent native W01 Phase24B/C cross-engine comparison remains pending."
+    "Explain actual retained startup waiting conditions vs isolated Phase16 reference using bounded ordinary initialization evidence; do not infer physical readiness. Independent native W01 Phase24B/C cross-engine comparison remains pending.",
+    "Correlate actual waiting condition with ordinary original initialization and autonomous admission; verify natural producer, no forced state. Joint scheduler ready for evidence-driven actual interface; zero firmware requests currently; verify inter-window handover and actual peripheral event provenance before routing."
   ],
   "discarded_hypotheses": [
     "Non-atomic DIAG register capture is not reset seed or physical ready proof.",
@@ -314,7 +316,11 @@
     "Continuous original execution under explicit modeled startup observations and instruction-tick UART delivery; no physical timer/IRQ/USB/ATA/DMA, physical ownership or hardware qualification.",
     "No additional read observations after first callback, bounded historical site set and modeled readback of actual prior writes. No universal register semantics or independent oracle; structural snapshot replay, not authentication.",
     "Retained actual startup reaches C6AC/7F5D repeated foreground waiting, unlike historical synthetic-entry BECE/CDD5 path. Causal difference unresolved. No operational transport or release qualification; four formal blockers unchanged.",
-    "Full unchanged CPU regression and W01 Phase24B/C cross-engine comparison not repeated/run in this session."
+    "Full unchanged CPU regression and W01 Phase24B/C cross-engine comparison not repeated/run in this session.",
+    "Waiting branch provenance observed, actual exit/clearing producer and autonomous event admission unresolved; no forced readiness.",
+    "Joint original logical W1b0/W2 contexts under pre-existing explicit modeled observations, earlier arrival freeze and round ordering are laboratory choices. No physical CPU independence, hardware clock or inter-window channel evidence.",
+    "Peripheral traffic isolated harness input only, zero firmware-origin requests. In-memory trusted snapshot consistency, no qualified partial-round recovery. No operational transport, physical IRQ/timer/DMA, immutable ownership, hardware or release qualification; four formal blockers unchanged.",
+    "Full unchanged CPU regression and W01 independent native comparison not run; initial targeted regression command timeout, successful subsequent run 22/22."
   ],
   "open_questions": [
     "Physical timer/IRQ/DMA producer, inter-window ownership and real ingress.",
@@ -1218,13 +1224,179 @@
         "Scope and profile-identity checks",
         "Wrong site/value/direction and snapshot/differential rejection"
       ]
+    },
+    {
+      "source": [
+        {
+          "commit": "4b2ace14f2fe0e195b2c32bec826f63c24877f8c",
+          "path": "emulator/tools/w2_wait_audit.py",
+          "blob": "f40ca9eeb12e7ab52995d44b22c5744fefa4dddd"
+        },
+        {
+          "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+          "path": "emulator/tools/joint_boot_lab.py",
+          "blob": "12570261770c2c06d0ff0382570c183c42a88714"
+        },
+        {
+          "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+          "path": "emulator/docs/results/E4A_W2_JOINT_BOOT.json",
+          "blob": "1daa1a8bd00dba008a637d0a1c92227a38a538ca"
+        },
+        {
+          "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+          "path": "emulator/docs/E4A_W2_JOINT_BOOT.md",
+          "blob": "c73161bf59e82bb74496aaca2efce3894620b261"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+        },
+        {
+          "label": "Owner original raw pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Waiting branch provenance observed, actual exit/clearing producer and autonomous event admission unresolved; no forced readiness.",
+        "Joint original logical W1b0/W2 contexts under pre-existing explicit modeled observations, earlier arrival freeze and round ordering are laboratory choices. No physical CPU independence, hardware clock or inter-window channel evidence.",
+        "Peripheral traffic isolated harness input only, zero firmware-origin requests. In-memory trusted snapshot consistency, no qualified partial-round recovery. No operational transport, physical IRQ/timer/DMA, immutable ownership, hardware or release qualification; four formal blockers unchanged.",
+        "Full unchanged CPU regression and W01 independent native comparison not run; initial targeted regression command timeout, successful subsequent run 22/22."
+      ],
+      "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+      "id": "EMU-original-W2-wait-provenance",
+      "command": "orico-run --heavy emulator python3 -B -m emulator.tools.w2_wait_audit <verified-private-zip> --out <new-private-report>; repeat and cmp",
+      "expected": "Observe startup guard transition and actual early return without new observations or state changes; repeat exact",
+      "actual": "8 cases twice, 16 turns per case,128 early returns per matrix; one original startup transition per case, two instructions with no intervening XDATA access per return, exit0 twice and cmp PASS.",
+      "result_sha256": "06208002c8eee42946b245874d43f23d3690fe5f80bd60d8df8f79ca56f5b11f",
+      "oracle": "Original native branch and read-only state observation; retained startup model",
+      "negative_controls": [
+        "No new external readiness or CPU reseed; no exit claimed."
+      ]
+    },
+    {
+      "source": [
+        {
+          "commit": "4b2ace14f2fe0e195b2c32bec826f63c24877f8c",
+          "path": "emulator/tools/w2_wait_audit.py",
+          "blob": "f40ca9eeb12e7ab52995d44b22c5744fefa4dddd"
+        },
+        {
+          "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+          "path": "emulator/tools/joint_boot_lab.py",
+          "blob": "12570261770c2c06d0ff0382570c183c42a88714"
+        },
+        {
+          "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+          "path": "emulator/docs/results/E4A_W2_JOINT_BOOT.json",
+          "blob": "1daa1a8bd00dba008a637d0a1c92227a38a538ca"
+        },
+        {
+          "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+          "path": "emulator/docs/E4A_W2_JOINT_BOOT.md",
+          "blob": "c73161bf59e82bb74496aaca2efce3894620b261"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+        },
+        {
+          "label": "Owner original raw pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Waiting branch provenance observed, actual exit/clearing producer and autonomous event admission unresolved; no forced readiness.",
+        "Joint original logical W1b0/W2 contexts under pre-existing explicit modeled observations, earlier arrival freeze and round ordering are laboratory choices. No physical CPU independence, hardware clock or inter-window channel evidence.",
+        "Peripheral traffic isolated harness input only, zero firmware-origin requests. In-memory trusted snapshot consistency, no qualified partial-round recovery. No operational transport, physical IRQ/timer/DMA, immutable ownership, hardware or release qualification; four formal blockers unchanged.",
+        "Full unchanged CPU regression and W01 independent native comparison not run; initial targeted regression command timeout, successful subsequent run 22/22."
+      ],
+      "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+      "id": "EMU-joint-original-boot-virtual-storage",
+      "command": "orico-run --heavy emulator python3 -B -m emulator.tools.joint_boot_lab <verified-private-zip> --out <new-private-report>; repeat and cmp",
+      "expected": "Both original logical contexts reach foreground; virtual victim cancellation and peer FUA/read durability; CPU states match idle control; exact trusted composite replay; malformed identity/clocks rejected",
+      "actual": "16 cases and16 exact replays twice, exit0 twice cmp PASS;8192 rounds,272 W1/56 W2 turns,48 virtual host requests,0 firmware requests,64 malformed checkpoints rejected per matrix. Idle CPU control matches exactly; peer committed data preserved, canceled data absent.",
+      "result_sha256": "034d253963f8b040545ccddf5d2bdfd7e0312bcc5442005575de27b36fe0d96b",
+      "oracle": "Original W1Boot and W2 LoopBus, explicit virtual host storage oracle; no inferred inter-window routing",
+      "negative_controls": [
+        "No-request control identical CPU state",
+        "Disconnected victim returns no status, no false write",
+        "Identity/round/W1 clock/device clock mismatches rejected"
+      ]
+    },
+    {
+      "source": [
+        {
+          "commit": "4b2ace14f2fe0e195b2c32bec826f63c24877f8c",
+          "path": "emulator/tools/w2_wait_audit.py",
+          "blob": "f40ca9eeb12e7ab52995d44b22c5744fefa4dddd"
+        },
+        {
+          "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+          "path": "emulator/tools/joint_boot_lab.py",
+          "blob": "12570261770c2c06d0ff0382570c183c42a88714"
+        },
+        {
+          "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+          "path": "emulator/docs/results/E4A_W2_JOINT_BOOT.json",
+          "blob": "1daa1a8bd00dba008a637d0a1c92227a38a538ca"
+        },
+        {
+          "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+          "path": "emulator/docs/E4A_W2_JOINT_BOOT.md",
+          "blob": "c73161bf59e82bb74496aaca2efce3894620b261"
+        }
+      ],
+      "inputs": [],
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Waiting branch provenance observed, actual exit/clearing producer and autonomous event admission unresolved; no forced readiness.",
+        "Joint original logical W1b0/W2 contexts under pre-existing explicit modeled observations, earlier arrival freeze and round ordering are laboratory choices. No physical CPU independence, hardware clock or inter-window channel evidence.",
+        "Peripheral traffic isolated harness input only, zero firmware-origin requests. In-memory trusted snapshot consistency, no qualified partial-round recovery. No operational transport, physical IRQ/timer/DMA, immutable ownership, hardware or release qualification; four formal blockers unchanged.",
+        "Full unchanged CPU regression and W01 independent native comparison not run; initial targeted regression command timeout, successful subsequent run 22/22."
+      ],
+      "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+      "id": "EMU-joint-targeted-regression",
+      "command": "orico-run --light emulator python3 -B -m unittest -v emulator.tests.test_startup emulator.tests.test_host_queue emulator.tests.test_dual_machine emulator.tests.test_device_machine",
+      "expected": "22 existing selected tests pass",
+      "actual": "First command timed out; repeat light runner22/22 PASS in2.797s",
+      "result_sha256": null,
+      "oracle": "Existing source-only native and model assertions",
+      "negative_controls": [
+        "Ownership, timeout, invalid state and disconnect controls"
+      ]
     }
   ],
   "blockers": [
-    "Physical IRQ/timer/USB/ATA/DMA and immutable ownership unresolved; all four formal F03/F05 AUDIT blockers unchanged.",
-    "Continuous foreground observed repeated waiting under modeled observations, no operational transport readiness. Exact checkout remains detached with published source deltas; existing owner-private input available."
+    "Natural wait exit/producer, physical IRQ/timer/USB/ATA/DMA and immutable ownership unresolved; all four formal F03/F05 AUDIT blockers unchanged.",
+    "Joint actual original logical boot is not physical inter-window routing; virtual host traffic explicitly isolated. No operational transport readiness. Exact checkout remains detached with published source deltas; owner-private original input available."
   ],
-  "next_action": "Reuse verified private EMU scratch /srv/orico-lab/scratch/emulator/original.Cxv3MI/binaries_only.zip; reports continuous-1/2.json and loop-64-1/2.json retained privately. Compare actual retained boot state vs bounded isolated reference with ordinary initialization evidence; correlate W01/DIAG, avoid invented readiness. Next native independent W01 Phase24B/C comparison. No live hardware, release or AUDIT closure.",
+  "next_action": "Reuse verified private EMU scratch /srv/orico-lab/scratch/emulator/original.Cxv3MI/binaries_only.zip. Private reports wait-audit-1/2.json and joint-boot-expanded-1/2.json retained. Prioritize original waiting exit producer and ordinary event admission correlation with W01 latest 24F/G/H checkpoint fdf238f and DIAG8g/h cf867f2; no speculative state updates. Then qualify evidence-driven inter-window/peripheral interface in joint boot lab. W01 independent native comparison remains pending. No live hardware, release or AUDIT closure.",
   "details": [
     {
       "commit": "643e0a125685df993d443debf83a2f2358f94af0",
@@ -1445,6 +1617,31 @@
       "commit": "5e64173cb9fc12fd1cf37936e5af49a759ab7ce2",
       "path": "emulator/docs/E4A_W2_CONTINUOUS.md",
       "blob": "92e0503ccf05822dcd5baeb716940450fedf97ca"
+    },
+    {
+      "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+      "path": "emulator/HANDOFF.md",
+      "blob": "fe24a0c18abdcc7b8c7a3544517c97183a04bdce"
+    },
+    {
+      "commit": "4b2ace14f2fe0e195b2c32bec826f63c24877f8c",
+      "path": "emulator/tools/w2_wait_audit.py",
+      "blob": "f40ca9eeb12e7ab52995d44b22c5744fefa4dddd"
+    },
+    {
+      "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+      "path": "emulator/tools/joint_boot_lab.py",
+      "blob": "12570261770c2c06d0ff0382570c183c42a88714"
+    },
+    {
+      "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+      "path": "emulator/docs/results/E4A_W2_JOINT_BOOT.json",
+      "blob": "1daa1a8bd00dba008a637d0a1c92227a38a538ca"
+    },
+    {
+      "commit": "9b39edad1cdfe326ed80abe703092d2249a7d555",
+      "path": "emulator/docs/E4A_W2_JOINT_BOOT.md",
+      "blob": "c73161bf59e82bb74496aaca2efce3894620b261"
     }
   ]
 }
