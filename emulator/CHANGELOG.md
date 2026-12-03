@@ -187,3 +187,5 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 - 2026-12-04 E2 explicit virtual per-LUN power lifecycle oracle,6 new groups/36 parameter combinations,34/34 targeted tests PASS; no original firmware semantics or hardware qualification.
 
 - 2026-12-04 E4A/B joint original logical boot plus virtual power oracle,4 cases twice exact; explicit wake and reset/peer persistence, actual CPU state matches idle control; no firmware-origin traffic or physical routing.
+
+- 2026-12-04 E4A W2 reconnect/tail original native coverage: opt-in strict SFR8D DD2C/DDCB and E8 0031, 002E/0036/0038 branch;1024/1024 original cases twice exact,512 reconnect/timer prefix;216 Python groups and598884 C CPU checks PASS. No physical hardware semantics.

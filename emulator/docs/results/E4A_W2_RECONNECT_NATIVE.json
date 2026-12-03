@@ -1,0 +1,66 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "original_archive_sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+  "abi": 15,
+  "profile": "w2-reconnect",
+  "runs": 2,
+  "cases_per_run": 1024,
+  "views": 2,
+  "reconnect_per_run": 512,
+  "alternate_per_run": 512,
+  "post_reconnect_timer_checks_per_run": 512,
+  "native_retired_instructions_per_run": 35456,
+  "serial_observations_per_run": 1536,
+  "reported_disabled_runtime_rearmed_per_run": 128,
+  "sites_per_run": {
+    "0xdd2c": 256,
+    "0xddcb": 256,
+    "0x002e": 512,
+    "0x0031": 256,
+    "0x0036": 256,
+    "0x0038": 512
+  },
+  "matrix_sha256": "913a7cc5d0478b679112c28dafc75eacd382bf1fae6f2dbd8cd7a3ea47a00966",
+  "report_sha256": "938d3d2c66ab8a2a3e8063eecc7f72d2f9a6d3e52fb4351b85a4c61446935f23",
+  "identical_reports": true,
+  "regression": {
+    "python_test_groups_passed": 216,
+    "python_duration_seconds": 31.736,
+    "c_cpu_groups_passed": 18,
+    "c_cpu_step_trap_checks": 598884,
+    "opcode_classifications": 256
+  },
+  "new_profile_scope": {
+    "allowed_immediate_writes": [
+      {
+        "pc": "0xDD2C",
+        "sfr": "0x8D",
+        "value": "0xF9"
+      },
+      {
+        "pc": "0xDDCB",
+        "sfr": "0x8D",
+        "value": "0xF2"
+      },
+      {
+        "pc": "0x0031",
+        "sfr": "0xE8",
+        "value": "0x03"
+      }
+    ],
+    "inherits": "existing w2-return W2 startup profile with strict existing sites",
+    "negative_controls": [
+      "legacy profiles refuse new sites",
+      "wrong PC/value/opcode refused atomically",
+      "unmodeled SFR read refused",
+      "cross-profile snapshot rejected"
+    ],
+    "hardware_validated": false
+  },
+  "limitations": [
+    "Explicit synthetic entry and initial CPU/bus state are inherited from DIAG8o, not actual continuous reset-to-reconnect or physical stimulus.",
+    "New SFR writes are modeled byte retention only, not timer/baud/power/rail side effects; 0036/0038 IE architectural writes do not establish live IRQ.",
+    "Timer prefix is invoked separately using retained CPU context, not autonomous event dispatch.",
+    "Shared reference observations and CPU source; no independent physical oracle; all audit/EQ/release gates unchanged."
+  ]
+}
