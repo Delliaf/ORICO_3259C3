@@ -53,3 +53,7 @@ REPORT_23J3D.md, jm_w2_identify_dispatch23.c, w2_identify_dispatch23_test.py/.js
 ## Phase23J.3e
 
 REPORT_23J3E.md, w2_identify_chain23.py/.json, reconstruction_registry23j3e.json. Same CPU original chained reference96 sessions/688 turns,6144 reads/108960 writes/377152 steps,96 external TI, twice exact and one rejected mutation. Explicit host callback driver and synthetic peripheral events. 16 each poll/status/transfer failure CBAD;16 initial state1 ->CE0F,16 observed-header reject ->CBAD,16 synthetic accepted state2 ->4B5D with observed capacity and TRIM propagation. No parser37B2/3 or4C00..03 access in 48 reaching5CCB. Not new C differential, native, physical DMA/scheduler or USB success. Next CE0F/D0A7/DD9A/C922/D042 and second IDENTIFY, RPM producer survey and5DB6/DF45. No hardware/patch/merge/release.
+
+## Phase23J.3f
+
+REPORT_23J3F.md, jm_w2_identify_setup23.c, w2_identify_setup23_test.py/.json, reconstruction_registry23j3f.json. 5520 host comparisons,53904 reads/106800 writes/686736 reference steps, two exact runs, wrong343B status mutant rejected. Original CE0F/D0A7/D042/C922/C8FE taskfiles ->DD9A/C27D ->B8D0/CC8E. Setup poll7098.bit0 and343A, not IDENTIFY bit5/343B; errors3414 bits5/6. SDCC exact source REL PASS, target/native/Ghidra not run. ATL own stale dirty worktree left unchanged; host isolated owner-local fallback. Next same CPU setup sequence and repeat IDENTIFY, RPM writer,5DB6/DF45. No hardware/patch/merge/release.
