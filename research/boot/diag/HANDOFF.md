@@ -103,3 +103,7 @@ See USB_BENCH_E0_DF_MONITOR.md. Hardware 0.1.5 E0=0565 and 0.1.6 fixed DF XDATA3
 ## Owner USB bench 0.1.8 and proposed RAM capture
 
 See USB_BENCH_RAM_MONITOR.md. 61/61 SCSI GOOD, all ten monitor rounds. 4C00..07 zero, 3FA9..AC=01000000, 3F10..13 zero, 4C6D..71=0100001770, 34F4..F7=000D0001, 3459=0. Error slots/cursor/queue summary zero and saved context mask1 across ten active samples. Not passive or atomic. Proposed 0.1.9 7152-byte two-pass bounded startup-clear candidate capture excluding response staging; 51 mock tests twice, hardware pending. Raw private payload local only. No arbitrary read qualification, firmware or release.
+
+## Owner USB bench 0.1.9 — actual two-pass RAM capture
+
+See USB_BENCH_RAM_CAPTURE.md and USB_BENCH_RAM_SELECTED.json. 285/285 GOOD, 224/224 private rows matched report, 7152 unique bytes/pass identical, no missing planned ranges. Actual3000 records0..3 DF/8A/8A/8A, slot metadata41F3, periodic3FE4+8*i status pattern, 6 capacity LE64 matches, stale sense05/24/00 with header status0/length0, context34F8=0E. Not atomic/reset defaults/producer or completion proof. Raw private capture withheld (identifier-like strings and CDB/LBA contents); sanitized selected fixture available for all streams. No other hardware access or release.
