@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-CLASSIC-LEGACY5-010",
+  "revision": 1,
+  "task_id": "legacy-issue-5/CLASSIC F05 portable completion policy (LEAD task ID pending)",
+  "role": "CLASSIC",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W05-incident-20261201",
+  "checkpoint": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+  "source": [
+    {
+      "path": "research/recovery/classic/completion_policy.h",
+      "commit": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+      "blob": "a8f452e4002dc3d1bf4aa5613d22925487769b7c"
+    },
+    {
+      "path": "research/recovery/classic/completion_policy.c",
+      "commit": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+      "blob": "b2826b078ea6dae6252a204be19b76c168ca4248"
+    },
+    {
+      "path": "research/recovery/classic/test_completion_policy.c",
+      "commit": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+      "blob": "b00b3b743d31ec272c1f8d7b4c5bdaf3f3ae1590"
+    },
+    {
+      "path": "research/recovery/classic/COMPLETION-POLICY-RESULT.json",
+      "commit": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+      "blob": "ee3ce9412431f863a1c23db41335c13645a549f6"
+    },
+    {
+      "path": "research/recovery/classic/COMPLETION-POLICY-HANDOFF.md",
+      "commit": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+      "blob": "0d15eb1d71f79bf90d246998d8b63159c9a8c9f7"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/ROLES.md",
+      "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/roles.json",
+      "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/MEMORY.md",
+      "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-02.json",
+      "blob": "b5fd78c306c8b8fbbb53902300706fa481d9c665"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/FLUSH-GUARD-V2-HANDOFF.md",
+      "blob": "5419b5bd30e71a74a63846af05e10502d652ac21"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/decisions/ADR-0003.md",
+      "blob": "053033738a708133ee2726dfbc43a3a1c97a947e"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "path": "WORKSTREAMS.md",
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "blob": "87a39a91ec1b94c2727b8e35d051427306e352ab"
+    },
+    {
+      "path": "hardware/BOARD-20261203.md",
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "blob": "4dcf6cd7cd4fab251d975701991b0a0544618225"
+    },
+    {
+      "path": "research/boot/diag/REPORT_DIAG7P.md",
+      "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
+      "blob": "52a35bf73846473644faa80a148e091869845709"
+    },
+    {
+      "path": "tools/ghidra-jms56x/resume.json",
+      "commit": "84d5c0d0c979eda5b180cf8f3262b3acaad2a9ff",
+      "blob": "6a7fbba6e84e51a0e858665efd61afa9e099a0d8"
+    },
+    {
+      "path": "release/handoffs/resume.json",
+      "commit": "f6c50ad11434aaed4d3c19aa07167854bd828e05",
+      "blob": "e9c95870680e55a188c2942757d50b526984dbc8"
+    },
+    {
+      "path": "research/boot/phase22/resume.json",
+      "commit": "5707a98b04b0c164772608b5ffd4f4a811885ac4",
+      "blob": "78c434206137374019596b6df2e6d59e10ee51c9"
+    },
+    {
+      "path": "research/boot/diag/resume.json",
+      "commit": "5707a98b04b0c164772608b5ffd4f4a811885ac4",
+      "blob": "76640ed645d9e0d746faa1d1571e21a82df7ac20"
+    },
+    {
+      "path": "emulator/resume.json",
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "blob": "1ea74354a5491716d34f13d43d76a2c3ab60a28b"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "CLASSIC-F05-PORTABLE-C-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/completion_policy.h",
+          "commit": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+          "blob": "a8f452e4002dc3d1bf4aa5613d22925487769b7c"
+        },
+        {
+          "path": "research/recovery/classic/completion_policy.c",
+          "commit": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+          "blob": "b2826b078ea6dae6252a204be19b76c168ca4248"
+        },
+        {
+          "path": "research/recovery/classic/test_completion_policy.c",
+          "commit": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+          "blob": "b00b3b743d31ec272c1f8d7b4c5bdaf3f3ae1590"
+        },
+        {
+          "path": "research/recovery/classic/COMPLETION-POLICY-RESULT.json",
+          "commit": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+          "blob": "ee3ce9412431f863a1c23db41335c13645a549f6"
+        }
+      ],
+      "inputs": [],
+      "command": "gcc -std=c11 -O0/-O2 -Wall -Wextra -Werror -pedantic -fsanitize=undefined -fno-sanitize-recover=all completion_policy.c test_completion_policy.c (compile and execute both in temporary directory); negative control restores increment-by-one",
+      "tool_versions": {
+        "GCC": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Preserve identity/error/peer state, reject unknown and stale completion, cancel and retire correctly; prevent generation alias and wrap.",
+      "actual": "Both final builds and executions exit0; previous equal per-port generation scheme rejected at generation-separation assertion.",
+      "result_sha256": null,
+      "limitations": [
+        "Portable standalone C, not integrated original firmware or target compilation.",
+        "Serialized caller and truthful event provenance, externally fresh epoch and quiescent initialization required; actual IRQ, transport acknowledgement, persistence and physical ownership unresolved.",
+        "Fixed two logical slots; target ABI, stack, capacity, placement and UAS concurrency not qualified.",
+        "Same-author tests, not independent review; all formal audit blockers and modified export hold retained."
+      ],
+      "oracle": "Same-author targeted lifecycle assertions and regression for initial generation alias.",
+      "engine": "Persistent lab GCC host executable, source-only CLASSIC light runner.",
+      "negative_controls": [
+        "Restored equal per-port generation numbering rejected; wrong epoch/tag/generation/port, duplicate retirement and exhaustion rejected in positive suite."
+      ]
+    }
+  ],
+  "limitations": [
+    "Portable standalone C, not integrated original firmware or target compilation.",
+    "Serialized caller and truthful event provenance, externally fresh epoch and quiescent initialization required; actual IRQ, transport acknowledgement, persistence and physical ownership unresolved.",
+    "Fixed two logical slots; target ABI, stack, capacity, placement and UAS concurrency not qualified.",
+    "Same-author tests, not independent review; all formal audit blockers and modified export hold retained."
+  ],
+  "negative_results": [
+    "Initial new component generation alias corrected; negative control fails as expected.",
+    "Actual original/target/hardware lifecycle not proven."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "EMU",
+    "W08"
+  ],
+  "handoff": {
+    "path": "research/recovery/classic/HANDOFF.md",
+    "commit": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+    "blob": "95d7740d165a954cb061e48ccebf035a66a89fdb"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
