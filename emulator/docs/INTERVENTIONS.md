@@ -123,3 +123,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-UART-NATIVE-COMPOSITION amendment
 - I08/I20: source-only native synthetic fixture qualification of existing UART observation and replay contract, not original boot or new physical event semantics. No I09/I13 reduction.
+
+## E2-DMA-COMPOSITE-REPLAY amendment
+- Synthetic host-side DMA ownership and in-memory replay only. No new firmware execution or physical DMA/IRQ producer. Existing interventions and native/physical blockers remain. Reject multi-file rollback; serial replay restricted to same modeled timeline.

@@ -9,8 +9,9 @@ This does not model real DMA timing, PRD encoding or cache coherence.
 from dataclasses import dataclass, replace
 from .ata import (Request,READ,READ_DMA,READ_EXT,READ_DMA_EXT,WRITE,WRITE_DMA,
     WRITE_EXT,WRITE_DMA_EXT,WRITE_DMA_FUA_EXT,IDENTIFY,DSM,SMART,no_link)
-from .scheduler import Scheduler,QueueRejected,READ_FPDMA,WRITE_FPDMA,bounded
-from .media import SECTOR,MAX_TRANSFER
+from .scheduler import (Scheduler,SchedulerState,Queued,Completion,QueueRejected,
+    READ_FPDMA,WRITE_FPDMA,MAX_TICK,bounded)
+from .media import Media,SECTOR,MAX_TRANSFER
 
 INBOUND=(READ,READ_DMA,READ_EXT,READ_DMA_EXT,READ_FPDMA,IDENTIFY)
 OUTBOUND=(WRITE,WRITE_DMA,WRITE_EXT,WRITE_DMA_EXT,WRITE_DMA_FUA_EXT,WRITE_FPDMA,DSM)
@@ -32,6 +33,13 @@ class Transfer:
     tag:int
     spans:tuple
     inbound:bool
+    request:Request
+
+@dataclass(frozen=True)
+class DmaState:
+    scheduler:SchedulerState
+    memory:bytes
+    transfers:tuple
 
 def overlaps(a,b):
     return a.address<b.address+b.length and b.address<a.address+a.length
@@ -95,11 +103,16 @@ class DmaAdapter:
             raise ValueError('DMA request payload must come only from host memory')
         if type(spans) is not tuple or len(spans)>MAX_DESCRIPTORS:
             raise ValueError('bounded immutable descriptor tuple required')
+        bounded(port,0,1,'port');bounded(tag,0,31,'tag')
+        if (port,tag) in self._transfers:
+            raise QueueRejected('tag-in-use')
         if not spans:
             # Non-data operations can pass the same command barrier.
             if request.opcode in (*INBOUND,*OUTBOUND) or (request.opcode==SMART and request.feature==0xd0):
                 raise ValueError('DMA descriptors required')
-            return self.scheduler.submit(port,tag,request,**timing)
+            serial=self.scheduler.submit(port,tag,request,**timing)
+            self._transfers[(port,tag)]=Transfer(serial,port,tag,(),False,request)
+            return serial
         inbound,length=self._shape(request)
         checked=[]
         for s in spans:
@@ -115,16 +128,17 @@ class DmaAdapter:
             data=b''.join(self.read_memory(s.address,s.length) for s in checked)
             request=replace(request,data=data)
         serial=self.scheduler.submit(port,tag,request,**timing)
-        self._transfers[(port,tag)]=Transfer(serial,port,tag,tuple(checked),inbound)
+        self._transfers[(port,tag)]=Transfer(serial,port,tag,tuple(checked),inbound,request)
         return serial
 
     def take(self,port,tag,serial):
+        bounded(port,0,1,'port');bounded(tag,0,31,'tag')
+        bounded(serial,0,MAX_TICK-1,'serial')
+        t=self._transfers.get((port,tag))
+        if t is None or t.serial!=serial:
+            raise QueueRejected('completion-not-found')
         c=self.scheduler.take(port,tag,serial)
-        t=self._transfers.pop((port,tag),None)
-        if t is None:
-            return c
-        if t.serial!=serial:
-            raise RuntimeError('DMA ownership invariant broken')
+        del self._transfers[(port,tag)]
         if t.inbound and c.result.ok:
             if len(c.result.data)!=sum(s.length for s in t.spans):
                 return replace(c,result=no_link('dma-transfer-length'))
@@ -134,6 +148,92 @@ class DmaAdapter:
                 offset+=s.length
             return replace(c,result=replace(c.result,data=b''))
         return c
+
+    def _memory_only(self):
+        # A two-file rollback cannot be atomic; never try it via this adapter.
+        if any(p is not None and type(p.media) is not Media for p in self.scheduler.ports.ports):
+            raise ValueError('DMA snapshot/replay requires in-memory media')
+
+    def _validate_state(self,state):
+        self._memory_only()
+        if not isinstance(state,DmaState) or not isinstance(state.scheduler,SchedulerState):
+            raise ValueError('invalid DMA snapshot')
+        if type(state.memory) is not bytes or len(state.memory)!=self.memory_size:
+            raise ValueError('DMA buffer identity mismatch')
+        if type(state.transfers) is not tuple:
+            raise ValueError('immutable DMA ownership required')
+        qstate=state.scheduler
+        if type(qstate.pending) is not tuple or type(qstate.completed) is not tuple:
+            raise ValueError('invalid scheduler queues')
+        queues={}
+        for entry in (*qstate.pending,*qstate.completed):
+            if not isinstance(entry,(Queued,Completion)):
+                raise ValueError('invalid scheduler entry')
+            bounded(entry.port,0,1,'port');bounded(entry.tag,0,31,'tag')
+            bounded(entry.serial,0,MAX_TICK-1,'serial')
+            key=(entry.port,entry.tag)
+            if key in queues:raise ValueError('duplicate scheduler owner')
+            queues[key]=entry
+        owners={};reserved=[]
+        for t in state.transfers:
+            if not isinstance(t,Transfer) or not isinstance(t.request,Request) or type(t.inbound) is not bool:
+                raise ValueError('invalid DMA transfer')
+            bounded(t.port,0,1,'port');bounded(t.tag,0,31,'tag')
+            bounded(t.serial,0,MAX_TICK-1,'serial')
+            key=(t.port,t.tag);entry=queues.get(key)
+            if key in owners or entry is None or entry.serial!=t.serial:
+                raise ValueError('DMA ownership mismatch')
+            if type(t.spans) is not tuple or len(t.spans)>MAX_DESCRIPTORS:
+                raise ValueError('invalid DMA descriptors')
+            if t.spans:
+                inbound,length=self._shape(t.request)
+                if inbound!=t.inbound:
+                    raise ValueError('DMA direction mismatch')
+                for span in t.spans:
+                    if not isinstance(span,Span):
+                        raise ValueError('invalid DMA span')
+                    self._span(span.address,span.length)
+                    if any(overlaps(span,r) for r in reserved):
+                        raise ValueError('overlapping DMA ownership')
+                    reserved.append(span)
+                if sum(x.length for x in t.spans)!=length:
+                    raise ValueError('DMA length mismatch')
+                captured=b''.join(state.memory[x.address:x.address+x.length] for x in t.spans)
+                if t.request.data!=(b'' if inbound else captured):
+                    raise ValueError('DMA captured payload mismatch')
+            else:
+                length=0
+                op=t.request.opcode
+                if t.inbound or t.request.data or op in (*INBOUND,*OUTBOUND) or (op==SMART and t.request.feature==0xd0):
+                    raise ValueError('missing DMA descriptors')
+            if isinstance(entry,Queued) and entry.request!=t.request:
+                raise ValueError('DMA pending request mismatch')
+            if isinstance(entry,Completion):
+                from .ata import Result
+                if not isinstance(entry.result,Result):
+                    raise ValueError('invalid DMA completion')
+                if entry.result.ok and len(entry.result.data)!=(length if t.inbound else 0):
+                    raise ValueError('DMA completed payload length mismatch')
+            owners[key]=t
+        if owners.keys()!=queues.keys():
+            raise ValueError('unowned scheduler entry')
+        return owners
+
+    def snapshot(self):
+        self._memory_only()
+        state=DmaState(self.scheduler.snapshot(),bytes(self._memory),
+                       tuple(sorted(self._transfers.values(),key=lambda t:t.serial)))
+        self._validate_state(state)
+        return state
+
+    def restore(self,state):
+        # Validate DMA first, then scheduler validates all in-memory devices
+        # and queues before mutating. No persistent media rollback is allowed.
+        owners=self._validate_state(state)
+        memory=bytearray(state.memory)
+        self.scheduler.restore(state.scheduler)
+        self._memory=memory
+        self._transfers=owners
 
     def advance(self,ticks=1):
         return self.scheduler.advance(ticks)

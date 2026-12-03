@@ -154,3 +154,6 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 
 ## E4A-W2-UART-NATIVE-COMPOSITION
 - Actual persistent-server native synthetic UART composition:176 fixtures,3 groups PASS, full and due-boundary replay, no original input. See docs/E4A_W2_UART_NATIVE_COMPOSITION.md.
+
+## E2-DMA-COMPOSITE-REPLAY
+- Composite DMA/scheduler/media replay with explicit ownership ledger and in-memory-only restore. 16 disconnect/replay cases,18 invalid snapshot controls,37 affected tests PASS. See docs/E2_DMA_COMPOSITE_REPLAY.md.
