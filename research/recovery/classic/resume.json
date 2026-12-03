@@ -11,8 +11,8 @@
     8,
     17
   ],
-  "verified_checkpoint": "97167f3d8110e5166ab1ac18b00c65a387778fb6",
-  "observed_head": "97167f3d8110e5166ab1ac18b00c65a387778fb6",
+  "verified_checkpoint": "2998fa79adf8d4895dd4037cc469564112180543",
+  "observed_head": "2998fa79adf8d4895dd4037cc469564112180543",
   "owned_paths": [
     "research/recovery/classic/"
   ],
@@ -287,14 +287,14 @@
     {
       "label": "Owner-local original backup ZIP",
       "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
-      "availability": "unverified",
-      "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+      "availability": "verified_local",
+      "scope": "Actual owner ZIP and matching pair rehashed from isolated CLASSIC private scratch for 019/020 in-memory source comparison; NOT a physical external programmer restore."
     },
     {
       "label": "Two matching raw original SPI images",
       "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
-      "availability": "unverified",
-      "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+      "availability": "verified_local",
+      "scope": "Actual owner ZIP and matching pair rehashed from isolated CLASSIC private scratch for 019/020 in-memory source comparison; NOT a physical external programmer restore."
     },
     {
       "label": "Phase16 unified research archive",
@@ -316,8 +316,8 @@
     }
   ],
   "goal": "Smallest safe original-based NAS Edition Classic for owner JMS561U/project0565/105.1.0.7. Data integrity first. Preserve explicit STOP/FLUSH/parking/protection; truthful errors, correct identity, independent recovery, Always On and coherent cache/UNMAP. W08 packs; AUDIT reviews; OWNER release.",
-  "understanding": "Standalone F07 changes W2 CPU 6A99 20 1A 03 to 02 6B 37 in both banks (6 payload, 32 metadata). 019 proves source-produced native pre-edit chain equivalence but return register delta at 7CDD under runtime enabled (DPL/DPH/PSW P/ACC) rather than full caller ABI preservation. Need independently establish whether original caller reads these registers and if safety relevant. Original stock itself is not a physical oracle. SPI read/write assumed for offline work, not demonstrated programmer restore. F03/F05 and export/EQ gates remain.",
-  "current_state": "019 exact standalone F07 original-source-produced ABI15: 64 stock/candidate pairs per matrix, two internal and two external identical complete runs; 32 runtime0 one-instruction bypass and full SFR equality at dispatcher return, 32 runtime1 eight-instruction bypass and divergent DPL/DPH/PSW-parity/ACC at 7CDD. IRAM/modeled XDATA/UART equal; three negative controls. Original 7702/DADF/7E20/C746, 714E and manually selected D2DB/BB21/6A76/DF58 connected in one CPU to F07. Only synthetic XDATA/selected scheduler; no physical admission or release.",
+  "understanding": "Standalone F07 changes W2 CPU 6A99 20 1A 03 to 02 6B 37 in both banks (6 payload,32 metadata). 019 proved real 7CDD DPL/DPH/PSW-parity/ACC residual divergence under runtime1, and 020 proves original 7CDD bit10-clear 5901 and bit10-set 5AE6 overwrite these before next selected read/jump, with full native CPU/IRAM/MMIO convergence across 128 new cases. This local result does not establish global IRQ/ROM caller safety, actual peripheral timing or full Classic. F03/F05 and export/EQ gates remain.",
+  "current_state": "020 exact original caller after 019 F07 source-produced native chain: 128 original/candidate pairs per new caller matrix, 2 internal passes x2 identical separate invocations. 64 runtime1 pairs retain SFR82/83/D0/E0 difference at 7CDD but 128/128 pairs converge full SFR/IRAM, modeled XDATA and UART by PC5905 (5901 MOV DPTR/MOVX A completed) or PC5AEB (5AE6 R2/R1-based DPTR and CLR A); exact next JNZ/JMP PC agrees 128/128. 3 negative oracles, two original W2 views, 4 register banks. 019 local mismatch must not be erased, but its tested caller liveness question is narrowly answered. Natural IRQ/USB producer and physical qualification unknown, image unchanged.",
   "active_tasks": [
     "Legacy issue #5/PR11 CLASSIC; owner prioritizes Always On; existing F05 ownership and other Classic safety dependencies retained. No new TASK ID."
   ],
@@ -337,14 +337,15 @@
     "Connected selected W2 foreground-to-idle and full tail return native exact standalone differential (1024 pairs twice) with no-bypass negative control.",
     "Pinned ABI15 exact original/candidate W2 reconnect + timer-prefix differential with 1024 pairs x2, 4 negative reported-state/candidate controls.",
     "018: separate narrow declared-observation reviewer and isolated subprocess regression, exact GitHub sources verified; no repeated firmware matrices.",
-    "019 new exact original-generated W2 callback through candidate F07 and dispatcher return: 64 native stock/candidate pairs per pass, 4 matching complete passes (2 invocations x 2 internal), 3 negative controls, concrete four-register SFR divergence in runtime-enabled half; schema-valid result and owned source/report."
+    "019 new exact original-generated W2 callback through candidate F07 and dispatcher return: 64 native stock/candidate pairs per pass, 4 matching complete passes (2 invocations x 2 internal), 3 negative controls, concrete four-register SFR divergence in runtime-enabled half; schema-valid result and owned source/report.",
+    "020 native original 7CDD two-way caller liveness and actual next-PC branch check: 128 original/candidate pairs per matrix, 2 internal passes × 2 identical CLI invocations, 3 negative oracles; all full state converges at first helper/callback frontier, no new image."
   ],
   "unfinished": [
     "Actual cold boot and autonomous reset/reconnect event admission; independent original/candidate compatibility, CODE/ABI placement and W08 qualification.",
     "Physical per-bay rails, polarity and protection, nonvolatile commit, safe actual rollback/parking/flush. Actual DIAG050 read-only report is now available but not physical rail or persistence proof.",
     "F05 owner/generation and error retention; F03 coherency; RPM, cache, FUA, peer recovery.",
     "Independent review of portable completion policy, real event provenance and target ABI/capacity/integration.",
-    "Determine original consumer liveness and preservation requirement for SFR DPL/DPH/PSW-parity/ACC after 6B43 -> 7CDD, including stack/regbank, original dispatcher and caller contract; source-only finding, not an AUDIT blocker closure."
+    "020 narrowed 019 7CDD SFR mismatch for BOTH studied original caller branches to verified reconvergence; still require ordinary uninterrupted ingress and possible intervening IRQ/ROM/liveness, all explicit protection and cross-window preservation."
   ],
   "discarded_hypotheses": [
     "Do not globally suppress D695, reset, STOP/FLUSH, or set mode0E; no guessed rail or fixed RPM/TRIM inference.",
@@ -363,11 +364,13 @@
     "Does not authenticate identity, equivalent observation conditions, elapsed physical time, actual standby, rail, parking or data durability.",
     "No new G2 firmware evidence; all four formal AUDIT blockers, EQ admission and W08 export hold unchanged.",
     "Tests are same-author repeats on Python 3.12.3, not independent review; Windows not executed.",
-    "019 same native engine/oracle and manually selected 7702/7CCF turns; 64 cases do not prove autonomous producer, physical timer or safety of register divergence."
+    "019 same native engine/oracle and manually selected 7702/7CCF turns; 64 cases do not prove autonomous producer, physical timer or safety of register divergence.",
+    "020 covers original 7CDD JNB two software branches only to native 5905/5AEB and next opcode; synthetic XDATA3400 00/01 and manual scheduling, no physical or global ABI proof."
   ],
   "open_questions": [
     "Real host tag and queue-generation producers, actual IRQ admission, counter semantics and index stability; actual response delivery and durable media behavior.",
-    "Verified physical bay mapping, fresh accepted IDENTIFY, GPIO rail semantics, complete CODE/ROM/ABI."
+    "Verified physical bay mapping, fresh accepted IDENTIFY, GPIO rail semantics, complete CODE/ROM/ABI.",
+    "Find ordinary original event, W2 turn and IRQ admission to 7702/7CCF; assess any preemption before 5905/5AEB and genuine XDATA3400 first-helper provenance."
   ],
   "consumed_results": [],
   "tests": [
@@ -496,6 +499,64 @@
         "Wrong XDATA0002=0 is rejected at original CPU6AA2 access rather than inferred as known hardware state.",
         "False oracle expecting full SFR equality is refuted at 7CDD for runtime-enabled cases."
       ]
+    },
+    {
+      "id": "CLASSIC-STANDALONE-CALLER-LIVENESS-ABI15-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/qualify_standalone_caller_liveness.py",
+          "commit": "14070b266f46726da9b6b8c3330b9e5117a1767b",
+          "blob": "ba2be389ba3303a4a724a47af70b14016c65b95f"
+        },
+        {
+          "path": "research/recovery/classic/STANDALONE-CALLER-LIVENESS-ABI15-RESULT.json",
+          "commit": "ae392205fdcf1d997a64c1179b29ad5ee1eacb89",
+          "blob": "e1b928e88f6f28b97016c8f16d28ca503f4bebfc"
+        },
+        {
+          "path": "research/recovery/classic/STANDALONE-CALLER-LIVENESS-ABI15-HANDOFF.md",
+          "commit": "7330d15e7eb5cc2ddee8980b62314b55feaf7f25",
+          "blob": "4e9589985306d3d3436f7637e1d9182368038764"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "orico-run --heavy classic python3 research/recovery/classic/qualify_standalone_caller_liveness.py --private-root <authorized CLASSIC owner-source> --emu-root <pinned EMU ef74883 source checkout> (2 separate complete invocations, 2 internal passes each)",
+      "tool_versions": {
+        "Python": "3.12.3",
+        "CPU": "EMU native ABI15 original W2 CODE",
+        "emulator_head": "ef74883c9febd9d6a8fac320f840cd75593b11ab"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Bounded actual original JNB software bit0x10 helper/callback paths from F07 return: compare full CPU+IRAM+modeled XDATA before first real register use and verify next JNZ/JMP PC, with fail-closed synthetic read.",
+      "actual": "128 paired stock/candidate cases per new caller matrix; both original 7CDD branches, two bank views, 4 register banks, runtime0/1, helper byte0/1 and BB21 signal0/1. 64 runtime1 pairs retain four-SFR difference at 7CDD, but 128/128 pairs converge full SFR/IRAM, modeled XDATA and UART by PC5905 or PC5AEB; next actual JNZ or JMP PC equal in all pairs. Two identical internal full passes and two separate byte-identical complete CLI invocations, 3 negative controls. Matrix SHA256 7d83a5a4332efd9b40a4de228948d5729c3c60cff274aa8d688822e6d3b5cc05; report SHA256 8b8ca76a0b74f7eb26c55d01983e3b0d853bbc70e6daf30d207ec4ec7dea4981.",
+      "result_sha256": "8b8ca76a0b74f7eb26c55d01983e3b0d853bbc70e6daf30d207ec4ec7dea4981",
+      "limitations": [
+        "Native W2 source-produced 7702/DADF to manually selected 7CCF dispatcher turns; no naturally delivered event or real hardware, no inter-window W1/W2 or IRQ preemption.",
+        "First original helper MOVX read at 3400 is explicitly synthetic 00/01. Both paths examined only to 5905 or 5AEB plus next JNZ/JMP; no full downstream helper, ROM or async caller proof.",
+        "Same pinned native CPU ABI15 engine and same-author source/oracle; repeated passes and paired original CODE do not equal an independent second engine.",
+        "No physical SPI restore, no export/flash, no full G2/release; four formal AUDIT blockers and W08 export hold remain."
+      ],
+      "oracle": "Exact original source bytes JNB 7CDD, 5901 MOV DPTR/MOVX A, 5AE6 MOV DPH,R2 / MOV DPL,R1 / CLR A; original native CPU and exact allowed site-value MMIO; explicit software bit10 choice. Neither physical XDATA3400 nor IRQ source is inferred.",
+      "engine": "Native EMU ABI15 on pinned original source ef74883, same engine for stock/candidate, strict synthetic XDATA bus",
+      "negative_controls": [
+        "False oracle demanding full SFR equality at 7CDD for runtime1 rejected by exact native divergence.",
+        "Deliberately incorrect claimed MMIO read value at original 5904 fails closed instead of silently substituting data.",
+        "False oracle expecting 5904 read on bit10=1 computed-dispatch path rejected; no such read on that original path."
+      ]
     }
   ],
   "blockers": [
@@ -505,10 +566,25 @@
     "Physical bay/rail polarity, actual power and durability, accepted fresh RPM mapping, UNMAP descriptor coherence, cache state and peer isolation remain unresolved; G2 partial/G3–G6 open.",
     "BLK-AUD-TASK-17-001-03-01: F03 descriptor/capacity coherence; formal AUDIT closure required.",
     "W06 physical board mapping and isolated measurement not authorized/established; actual DIAG050 read-only evidence reconciled but not rail or nonvolatile proof.",
-    "NEW scoped technical qualification gap (not new formal AUDIT blocker): 019 return SFR0x82/0x83/0xD0/0xE0 non-equivalence in 32 source-produced runtime-enabled cases; caller liveness unknown, physical consequences unproven."
+    "019 scoped 7CDD four-SFR difference remains factual, but 020 proves native reconvergence at both selected first-consumer frontiers. Global IRQ/ROM/original caller liveness still unqualified; NOT a new formal AUDIT blocker or release clearance."
   ],
-  "next_action": "Prioritize original exact CODE/stack consumer-liveness proof of DPL/DPH/PSW P/ACC after 6B43 -> 7CDD and any caller-dependent behavior; coordinate with GHIDRA/W01/EMU without duplicate 015–019 matrices. If live, design minimally sufficient candidate register-preserving remedy under new separately reviewed manifest, W08 provenance and AUDIT scope; do not modify/promote historical EQ candidate. Also find natural producer of XDATA000F status and 7702/7CCF admission. EQ1/EQ2 restore and G0/G3 remain physical gating, not offline blocker.",
+  "next_action": "Investigate independently evidenced natural W2 scheduler/caller/IRQ ingress to 7702 and 7CCF and source of XDATA000F (W01/GHIDRA/EMU/DIAG); prioritize a new substantive original protection/STOP/FLUSH preservation trace if matching original source and native bus provenance exist. Do not duplicate unchanged 015–020 matrices or overextend synthetic helper. Leave historical F07 candidate unchanged, no W08 export or EQ admission. G0/G3 and four AUDIT blockers unchanged.",
   "details": [
+    {
+      "path": "research/recovery/classic/qualify_standalone_caller_liveness.py",
+      "commit": "14070b266f46726da9b6b8c3330b9e5117a1767b",
+      "blob": "ba2be389ba3303a4a724a47af70b14016c65b95f"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-CALLER-LIVENESS-ABI15-RESULT.json",
+      "commit": "ae392205fdcf1d997a64c1179b29ad5ee1eacb89",
+      "blob": "e1b928e88f6f28b97016c8f16d28ca503f4bebfc"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-CALLER-LIVENESS-ABI15-HANDOFF.md",
+      "commit": "7330d15e7eb5cc2ddee8980b62314b55feaf7f25",
+      "blob": "4e9589985306d3d3436f7637e1d9182368038764"
+    },
     {
       "path": "research/recovery/classic/qualify_standalone_source_chain.py",
       "commit": "69c65f408fbc4fbb68993ac211d87e8fb35f5430",
