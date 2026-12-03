@@ -63,9 +63,15 @@ def verify_one(batch,name,summary_data,detail_data):
             and all(summary[k] is False for k in FALSE),'historical scope mismatch')
     require(summary['qualification_compile_attestation']=='not-attested-by-wrapper','compile attestation mismatch')
     reg.validate_full(name,detail,summary['sha256'])
+    # Old reports deliberately do not acquire a new source snapshot assertion.
+    source_status='not-recorded'
+    if 'qualification_source_snapshot' in summary:
+        import historical_snapshot as historical
+        require(summary['qualification_source_snapshot']==historical.summary(),'historical source declaration mismatch')
+        source_status='matches-current-pin-declaration'
     row={'sha256':summary['sha256'],'changed_bytes':summary['changed_bytes'],
          'summary_sha256':sha(summary_data),'detail_sha256':sha(detail_data),'detail_size':len(detail_data),
-         'G2':'blocked','historical_suite_completed':True}
+         'G2':'blocked','historical_suite_completed':True,'historical_source_snapshot_status':source_status}
     if name!='joint-exp05':
         mode='nas-classic' if name=='classic-exp05' else 'nas-hybrid'
         r=detail['profiles'][mode];q=r['qualification']

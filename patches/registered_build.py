@@ -215,23 +215,10 @@ def full_command(name, baseline, env):
 
 
 def validate_full(name, result, digest):
-    require(result['release_approved'] is False and result['hardware_validated'] is False, 'invalid qualifier approval')
-    if name == 'joint-exp05':
-        require(result['experiment'] == 'W08_cross_complete' and result['image_sha256'] == digest and
-                result['historical_gates_completed'] is True and result['image_exported'] is False and
-                set(result['stages']) == {'cross_window', 'historical', 'current'}, 'incomplete joint qualification')
-        reports = list(result['stages'].values())
-    else:
-        mode = 'nas-classic' if name == 'classic-exp05' else 'nas-hybrid'
-        require(set(result['profiles']) == {mode}, 'wrong qualification profile')
-        row = result['profiles'][mode]
-        require(row['profile'] == 'exp05' and row['reproducible_repack'] is True and all(type(row[k]) is dict and bool(row[k]) for k in ('qualification','historical_abi14','current_emulator','placement_regression')), 'incomplete EXP05 qualification')
-        reports = [row]
-    for row in reports:
-        s = row['structural']
-        require(s['output_sha256'] == digest and s['configuration_preserved'] is True and
-                len(s['crc_after']['outer']) == 10 and len(s['crc_after']['inner']) == 2 and
-                row['release_approved'] is False and row['hardware_validated'] is False, 'qualifier identity/checksums')
+    import historical_contract as contract
+    require(name in ('classic-exp05','hybrid-exp05','joint-exp05'),'unsupported historical profile')
+    modules=[p.transfer.MODULES[i][0] for i in p.PROFILES[name][0]]
+    contract.validate(name,result,digest,modules)
 
 
 def qualify(name, raw, env, image, report):
@@ -240,12 +227,14 @@ def qualify(name, raw, env, image, report):
     require(run.returncode == 0, 'full qualifier failed: ' + run.stderr.strip()[-1500:])
     result = json.loads(run.stdout)
     validate_full(name, result, p.legacy.sha(image))
+    import historical_snapshot as historical
+    require(getattr(run,'historical_source_snapshot',None)==historical.summary(),'historical source snapshot missing/mismatch')
     # Do not echo original expected bytes from the legacy full report in this summary.
     report.update(packed_image_full_qualification='blocked-open-audit', historical_suite_completed=True, qualification_fresh_compile=False, qualification_compile_attestation='not-attested-by-wrapper',
                   full_qualifier_report_sha256=p.legacy.sha(run.stdout.encode('utf-8')),
                   export_gate_passed=False, dependency_snapshot_rebuilt=True, qualification_scope='historical pinned EXP05 suite only; formal F03/F05 blockers remain open')
     report['gates']['G2'] = 'blocked'
-    report['qualification_source_snapshot'] = getattr(run,'historical_source_snapshot',None)
+    report['qualification_source_snapshot'] = run.historical_source_snapshot
     return report, run.stdout.encode('utf-8')
 
 

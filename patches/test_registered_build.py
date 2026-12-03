@@ -19,6 +19,24 @@ def reference_report():
     return {'profile': 'original-reference', 'output_policy': 'reference', 'release_approved': False, 'image_exported': False}
 
 
+
+def historical_fixture(digest):
+    # Synthetic declaration only. No original, historical execution or physical evidence.
+    negative={'release_approved':False,'hardware_validated':False}
+    row={**negative,'mode':'nas-classic','profile':'exp05','reproducible_repack':True,
+         'research_only':True,'standalone_native':False,'local_output_requested':False,
+         'structural':{'output_sha256':digest,'configuration_preserved':True,'crc_after':{'outer':[0]*10,'inner':[0]*2}},
+         'qualification':{**negative,'image_exported':False,'in_memory_image_sha256':digest,'configuration_preserved':True,
+                          'outer_crc_count':10,'inner_checksum_count':2,'selected_native_modules':[],
+                          'status':'hypothesis-not-approved','parking_regression':{'repeat_native_reports_identical':True},
+                          'session_regression':{'identical_results':True},
+                          'w03_regression':{'synthetic_capacity_check_passed':True,'capacity_table_freshness_proven':False},
+                          'w04_regression':{'full_state_bus_match':True,'physical_durability_proven':False}},
+         'historical_abi14':{'identical_results':True},'current_emulator':{'identical_results':True},
+         'placement_regression':{'state_match_except_steps':True,'caller_negative_view_rejected':True}}
+    return {**negative,'schema':1,'native':{'state':'blocked','standalone_native':False,'output_created':False},
+            'profiles':{'nas-classic':row}}
+
 class SourceOnly(unittest.TestCase):
     def test_catalog(self):
         c=b.catalog(); self.assertEqual(len(c['profiles']),10); self.assertEqual(len(c['modules']),7)
@@ -78,16 +96,15 @@ class SourceOnly(unittest.TestCase):
 
     def test_qualifier_contract(self):
         digest=b.p.PROFILES['classic-exp05'][2]
-        row={'profile':'exp05','reproducible_repack':True,'release_approved':False,'hardware_validated':False,
-             'structural':{'output_sha256':digest,'configuration_preserved':True,'crc_after':{'outer':[0]*10,'inner':[0]*2}}}
-        row.update({k:{'synthetic_fixture':True} for k in ('qualification','historical_abi14','current_emulator','placement_regression')})
-        r={'profiles':{'nas-classic':row},'release_approved':False,'hardware_validated':False}
+        r=historical_fixture(digest)
         b.validate_full('classic-exp05',r,digest)
         for mutate in (lambda x:x.update(release_approved=True),lambda x:x['profiles']['nas-classic'].update(qualification={}),
                        lambda x:x['profiles']['nas-classic']['structural'].update(output_sha256='0'*64),
-                       lambda x:x['profiles']['nas-classic']['structural']['crc_after'].update(inner=[])):
+                       lambda x:x['profiles']['nas-classic']['structural']['crc_after'].update(inner=[]),
+                       lambda x:x['profiles']['nas-classic'].update(historical_abi14={'identical_results':False}),
+                       lambda x:x['profiles']['nas-classic']['qualification'].update(image_exported=True)):
             bad=copy.deepcopy(r);mutate(bad)
-            with self.assertRaises(ValueError):b.validate_full('classic-exp05',bad,digest)
+            with self.assertRaises((ValueError,KeyError)):b.validate_full('classic-exp05',bad,digest)
         self.assertIn('cross_complete.py',b.full_command('joint-exp05',Path('input'),Path('env'))[2])
         with self.assertRaises(ValueError):b.full_command('classic-e2',Path('input'),Path('env'))
         # Failure cannot be turned into a successful qualification by stdout.
@@ -209,12 +226,15 @@ class SourceOnly(unittest.TestCase):
     def test_historical_success_cannot_lift_audit(self):
         image=b'synthetic historical report fixture'
         digest=b.p.legacy.sha(image)
-        row={'profile':'exp05','reproducible_repack':True,'release_approved':False,'hardware_validated':False,
-             'structural':{'output_sha256':digest,'configuration_preserved':True,'crc_after':{'outer':[0]*10,'inner':[0]*2}}}
-        row.update({k:{'synthetic_fixture':True} for k in ('qualification','historical_abi14','current_emulator','placement_regression')})
-        result={'profiles':{'nas-classic':row},'release_approved':False,'hardware_validated':False}
-        with patch.object(b.guard,'run_full',return_value=subprocess.CompletedProcess([],0,json.dumps(result),'')):
+        import historical_snapshot as h
+        result=historical_fixture(digest)
+        fake=subprocess.CompletedProcess([],0,json.dumps(result),'')
+        with patch.object(b.guard,'run_full',return_value=fake):
+            with self.assertRaisesRegex(ValueError,'source snapshot missing'):
+                b.qualify('classic-exp05',b'fixture',Path('env'),image,{'gates':{'G2':'not-run'}})
+            fake.historical_source_snapshot=h.summary()
             report,private=b.qualify('classic-exp05',b'fixture',Path('env'),image,{'gates':{'G2':'not-run'}})
+        self.assertEqual(report['qualification_source_snapshot'],h.summary())
         self.assertTrue(report['historical_suite_completed'])
         self.assertIs(report['qualification_fresh_compile'],False)
         self.assertEqual(report['qualification_compile_attestation'],'not-attested-by-wrapper')
