@@ -82,7 +82,7 @@ class SourceOnly(unittest.TestCase):
         self.assertIn('cross_complete.py',b.full_command('joint-exp05',Path('input'),Path('env'))[2])
         with self.assertRaises(ValueError):b.full_command('classic-e2',Path('input'),Path('env'))
         # Failure cannot be turned into a successful qualification by stdout.
-        with patch.object(b.subprocess,'run',return_value=subprocess.CompletedProcess([],1,json.dumps(r),'injected failure')):
+        with patch.object(b.p.legacy,'load',return_value=b'fixture'), patch.object(b.guard,'run_full',return_value=subprocess.CompletedProcess([],1,json.dumps(r),'injected failure')):
             with self.assertRaisesRegex(ValueError,'injected failure'):b.qualify('classic-exp05',Path('input'),Path('env'),b'not-an-image',{})
 
     def test_cli_dispatch(self):
@@ -96,6 +96,85 @@ class SourceOnly(unittest.TestCase):
         # Legacy syntax remains present; this doesn't execute historical suites.
         self.assertIn('evaluate-exp02',subprocess.run([*cli,'--help'],capture_output=True,text=True,check=True).stdout)
         self.assertIn('build',subprocess.run([*cli,'compile-modules','--help'],capture_output=True,text=True,check=True).stdout)
+
+
+    def test_dependency_cache(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);lock={'sources':[],'packages':[]}
+            for k,n in (('sources',250),('packages',3)):
+                for i in range(n):
+                    rel=f'{k}/{i}';path=root/rel;path.parent.mkdir(exist_ok=True)
+                    data=rel.encode();path.write_bytes(data)
+                    lock[k].append({'path':rel,**({'sha':b.guard.blob(data)} if k=='sources' else {'sha256':hashlib.sha256(data).hexdigest()})})
+            good=b.guard.verify_cache(root,lock)
+            self.assertEqual((good['verified_sources'],good['verified_packages']),(250,3))
+            self.assertFalse(good['existing_extracted_toolchain_trusted'])
+            (root/'environment.json').write_text('{"verified_sources":250,"verified_packages":3}')
+            (root/'sources/249').write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError,'hash mismatch'):b.guard.verify_cache(root,lock)
+            (root/'sources/249').write_bytes(b'sources/249')
+            (root/'packages/2').unlink()
+            with self.assertRaisesRegex(ValueError,'missing'):b.guard.verify_cache(root,lock)
+            (root/'packages/2').write_bytes(b'wrong')
+            with self.assertRaisesRegex(ValueError,'hash mismatch'):b.guard.verify_cache(root,lock)
+            (root/'packages/2').write_bytes(b'packages/2')
+            bad=copy.deepcopy(lock);bad['sources'].append(bad['sources'][0])
+            with self.assertRaisesRegex(ValueError,'duplicate'):b.guard.verify_cache(root,bad)
+            bad=copy.deepcopy(lock);bad['sources'][0]['path']='../outside'
+            with self.assertRaisesRegex(ValueError,'invalid'):b.guard.verify_cache(root,bad)
+            try:
+                (root/'sources/249').unlink();(root/'sources/249').symlink_to(root/'sources/248')
+            except OSError:
+                pass  # symlink creation may be denied on Windows
+            else:
+                with self.assertRaisesRegex(ValueError,'redirected'):b.guard.verify_cache(root,lock)
+
+    def test_pin_mismatch(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'lock';path.write_bytes(b'known fixture')
+            self.assertEqual(b.guard.read_pinned(path,b.guard.blob(b'known fixture')),b'known fixture')
+            path.write_bytes(b'modified fixture')
+            with self.assertRaisesRegex(ValueError,'source pin mismatch'):b.guard.read_pinned(path,b.guard.blob(b'known fixture'))
+
+    def test_ci_refusals(self):
+        cli=[sys.executable,'-B',str(b.HERE/'nas_build.py')]
+        env={**os.environ,'GITHUB_ACTIONS':'true','ORICO_BASELINE':'must-not-read'}
+        for args in (['check-input','must-not-read'],['pack','original-reference','must-not-read'],
+                     ['verify-image','original-reference','must-not-read','must-not-read'],
+                     ['qualify-registered','joint-exp05','must-not-read','--environment-root','missing'],
+                     ['selftest','--baseline','must-not-read'],['original-reference','must-not-read']):
+            result=subprocess.run([*cli,*args],env=env,capture_output=True,text=True)
+            self.assertNotEqual(result.returncode,0);self.assertIn('owner-local inputs forbidden',result.stderr)
+        self.assertEqual(subprocess.run([*cli,'profiles'],env=env,capture_output=True).returncode,0)
+        self.assertEqual(subprocess.run([*cli,'compile-modules','--help'],env=env,capture_output=True).returncode,0)
+        with self.assertRaises(ValueError):b.guard.owner_local({'GITHUB_RUN_ID':'123'})
+        b.guard.owner_local({'CI':'true'})  # generic local harness marker is not GitHub Actions
+
+    def test_fresh_snapshot_contract(self):
+        import hashlib
+        data=bytes(0x80000);calls=[];paths=[]
+        with tempfile.TemporaryDirectory() as d:
+            cache=Path(d);(cache/'environment.json').write_text('untrusted metadata')
+            def factory(name,raw,restored):
+                self.assertEqual(raw.read_bytes(),data);self.assertTrue(restored.is_dir())
+                self.assertNotEqual(restored,cache);paths.extend((raw,restored));return ['qualifier-fixture',str(raw),str(restored)]
+            def child(args,**kw):
+                self.assertNotIn('PYTHONPATH',kw['env']);self.assertNotIn('ORICO_BASELINE',kw['env'])
+                calls.append(args)
+                if len(calls)==1:
+                    self.assertEqual(args[-2:],["--cache",str(cache.resolve())]);Path(args[-3]).mkdir()
+                    return subprocess.CompletedProcess(args,0,json.dumps({'verified_sources':250,'verified_packages':3,'original_downloaded':False}),'')
+                return subprocess.CompletedProcess(args,0,'fixture result','')
+            # Explicit mock of restore and qualifier processes; actual cache hash test is separate.
+            with patch.object(b.guard,'BASELINE',hashlib.sha256(data).hexdigest()), patch.object(b.guard,'preflight',return_value={}), patch.object(b.guard.subprocess,'run',side_effect=child), patch.dict(os.environ,{'PYTHONPATH':'untrusted','ORICO_BASELINE':'untrusted','GITHUB_ACTIONS':'false','GITHUB_RUN_ID':''}):
+                result=b.guard.run_full(factory,'fixture',data,cache)
+            self.assertEqual(result.stdout,'fixture result');self.assertEqual(len(calls),2)
+            self.assertTrue(all(not path.exists() for path in paths))
+            # Restore failure must prevent invoking the qualifier or returning a success report.
+            with patch.object(b.guard,'BASELINE',hashlib.sha256(data).hexdigest()), patch.object(b.guard,'preflight',return_value={}), patch.object(b.guard.subprocess,'run',return_value=subprocess.CompletedProcess([],1,'','fixture failure')) as run, patch.dict(os.environ,{'GITHUB_ACTIONS':'false','GITHUB_RUN_ID':''}):
+                with self.assertRaisesRegex(ValueError,'fixture failure'):b.guard.run_full(factory,'fixture',data,cache)
+                self.assertEqual(run.call_count,1)
 
 
 @unittest.skipUnless(BASELINE,'owner-local original unavailable')

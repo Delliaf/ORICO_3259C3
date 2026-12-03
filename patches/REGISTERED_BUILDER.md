@@ -1,4 +1,4 @@
-# Registered NAS Edition builder — W08.31
+# Registered NAS Edition builder — W08.32
 
 **Research only. Do not flash.** A successful build establishes exact file identity and structural validity, not hardware safety. Native remains blocked until complete target code, ROM, placement and ABI are known. This is a new front end to the existing tools, not a second packer.
 
@@ -61,13 +61,16 @@ The compiler entry also supports --download-packages, but never accepts the orig
 
 ## Stage C — full qualification (Linux amd64)
 
-Restore the existing 250-source/3-package environment with the cache or authorized gh interface. Then run the existing full qualifier through the registered CLI:
+Restore the existing 250-source/3-package environment with the cache or authorized gh interface. Then verify the exact cache and run the existing full qualifier through the registered CLI:
 
 ```sh
 python3 patches/nas_build.py restore-environment /owner-local/w08-env --cache /owner-local/dependency-cache
+python3 patches/nas_build.py verify-environment /owner-local/w08-env
 python3 patches/nas_build.py qualify-registered joint-exp05 /owner-local/binaries_only.zip --environment-root /owner-local/w08-env --report-dir /owner-local/joint-qualified-report
 python3 patches/nas_build.py qualify-registered hybrid-exp05 /owner-local/binaries_only.zip --environment-root /owner-local/w08-env --experimental-output-dir /owner-local/hybrid-research-output
 ```
+
+The W08.32 preflight checks the exact pinned restore helper and lock, then all 250 source and three package digests. Qualification reconstructs a new temporary environment from those cache files, never executes the old extracted tree, and runs on a private fixed raw baseline copy. A second hash check occurs in the existing restore helper. The temporary root is removed on exit; the parent report retains original ZIP input evidence, while the child sees a raw copy. The host and source checkout must still be trusted. This is not a security sandbox. GitHub Actions private-input commands through nas_build.py and registered_build.py are refused before input loading; existing lower-level standalone tools remain subject to the same owner-local policy. Source-only commands are still allowed.
 
 The full registered path is implemented for Classic EXP05, W2 Hybrid EXP05 and Joint EXP05. The subprocess must actually succeed, include all mandatory stage reports and match the registered SPI digest; no cached PASS is accepted. Joint stays report-only. An allowed output is named EXPERIMENTAL_NOT_APPROVED.bin and accompanied by hashes/report. PRIVATE_qualification.json is an owner-local full report potentially containing original bytes; never commit or upload it. This wrapper's full live SDCC/uCsim qualification has not yet been run in the current environment. G2 stays partial, G3–G6 open even after the existing historical suite passes.
 
@@ -80,7 +83,7 @@ py -3 patches/nas_build.py selftest
 py -3 patches/nas_build.py selftest --baseline "D:\ORICO\binaries_only.zip" --manifest-dir "..\orico-w05\research\recovery\classic" --phase16 "D:\ORICO\ORICO_W01_Complete_Research_Phase16_UNIFIED.zip"
 ```
 
-The default runs seven source-only groups; five private-input groups are skipped intentionally. Supplying all three paths enables all twelve groups. CI must use the default without any original. Source-only report/qualification failure fixtures are tests of the control contract, not execution of the full target qualifier. Optional pack joint-exp05 --phase16 PATH runs the bounded DIAG replay (stale capacity counterexample remains); no binary output.
+The default runs eleven source-only groups; five private-input groups are skipped intentionally. Supplying all three paths enables all sixteen groups. The cache and snapshot tests use synthetic files and explicitly mocked child processes; they do not prove actual toolchain restoration. CI must use the default without any original. Source-only report/qualification failure fixtures are tests of the control contract, not execution of the full target qualifier. Optional pack joint-exp05 --phase16 PATH runs the bounded DIAG replay (stale capacity counterexample remains); no binary output.
 
 ## Release boundary
 

@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import zipfile
+import qualification_guard as guard
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -29,7 +30,7 @@ W05 = {
     'classic-e2': ('classic-exp02-r1-error-latch.json', '48c8aece28d0d0adc36215d9d68e8240009ce70c', '50ea61e565d2e8254dd19248fcd10e4d38a24051a568a2ca826529add0211ee3', 90),
 }
 PROFILES = tuple(p.PROFILES) + tuple(W05)
-COMMANDS = ('profiles', 'doctor', 'check-input', 'pack', 'verify-image', 'qualify-registered', 'compile-modules', 'restore-environment', 'selftest')
+COMMANDS = ('profiles', 'doctor', 'check-input', 'pack', 'verify-image', 'qualify-registered', 'compile-modules', 'restore-environment', 'verify-environment', 'selftest')
 BLOCKERS = ('physical RPM/context mapping', 'capacity freshness and immutable checked descriptor',
             'FLUSH status/owner lifetime and recovery', 'CODE-as-data, entry reachability and IRQ/stack ABI',
             'physical recovery, hardware, soak and independent release review')
@@ -213,19 +214,20 @@ def validate_full(name, result, digest):
 
 def qualify(name, baseline, env, image, report):
     # The existing full wrapper owns all mandatory tests. Never accept a saved JSON as evidence.
-    run = subprocess.run(full_command(name, baseline, env), capture_output=True, text=True)
+    run = guard.run_full(full_command, name, p.legacy.load(baseline), env)
     require(run.returncode == 0, 'full qualifier failed: ' + run.stderr.strip()[-1500:])
     result = json.loads(run.stdout)
     validate_full(name, result, p.legacy.sha(image))
     # Do not echo original expected bytes from the legacy full report in this summary.
     report.update(packed_image_full_qualification='completed-historical-suite', qualification_fresh_compile=True,
                   full_qualifier_report_sha256=p.legacy.sha(run.stdout.encode('utf-8')),
-                  export_gate_passed=name != 'joint-exp05', qualification_scope='existing full pinned EXP05 wrapper; no physical qualification')
+                  export_gate_passed=name != 'joint-exp05', dependency_snapshot_rebuilt=True, qualification_scope='existing full pinned EXP05 wrapper; no physical qualification')
     report['gates']['G2'] = 'partial'
     return report, run.stdout.encode('utf-8')
 
 
 def selftest(a):
+    if a.baseline or a.manifest_dir or a.phase16: guard.owner_local()
     require(a.baseline is not None or not (a.manifest_dir or a.phase16), 'owner-local test dependencies require --baseline')
     env = {k:v for k,v in os.environ.items() if not k.startswith('ORICO_')}
     for key, path in (('ORICO_BASELINE',a.baseline),('ORICO_W05_MANIFEST_DIR',a.manifest_dir),('ORICO_PHASE16',a.phase16)):
@@ -242,6 +244,8 @@ def main(argv=None):
     sub.add_parser('doctor', help='local tool availability (not qualification)')
     test = sub.add_parser('selftest', help='source-only tests unless explicit owner-local inputs are supplied')
     test.add_argument('--baseline', type=Path); test.add_argument('--manifest-dir', type=Path); test.add_argument('--phase16', type=Path)
+    preflight = sub.add_parser('verify-environment', help='verify all pinned source/package cache files without executing them')
+    preflight.add_argument('environment', type=Path)
     check = sub.add_parser('check-input'); check.add_argument('baseline', type=Path)
     for command in ('pack', 'verify-image', 'qualify-registered'):
         b = sub.add_parser(command)
@@ -264,10 +268,12 @@ def main(argv=None):
     try:
         if a.command == 'selftest': return selftest(a)
         if a.command == 'profiles': result = catalog()
+        elif a.command == 'verify-environment': result = guard.preflight(a.environment)
         elif a.command == 'doctor':
             result = {'python': sys.version.split()[0], 'tools': {x: shutil.which(x) is not None for x in ('gcc','sdcc','ucsim_51','dpkg-deb','gh')},
                       'offline_pack_requires_only_python': True, 'compiler_qualified': False, 'release_approved': False}
         else:
+            guard.owner_local()
             if getattr(a,'profile',None) == 'nas-native':
                 raise ValueError('standalone Native blocked: ' + '; '.join(NATIVE_BLOCKERS))
             if a.command == 'qualify-registered':

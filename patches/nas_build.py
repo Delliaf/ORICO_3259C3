@@ -8,9 +8,10 @@ import sys
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 import builder
+import qualification_guard as guard
 
 # Preserve the legacy CLI while exposing owner-local packing and CI-safe stages.
-REGISTERED=("profiles","doctor","check-input","pack","verify-image","qualify-registered","selftest")
+REGISTERED=("profiles","doctor","check-input","pack","verify-image","qualify-registered","verify-environment","selftest")
 
 def main():
     if len(sys.argv)>1:
@@ -21,7 +22,7 @@ def main():
             return subprocess.run([sys.executable,"-I","-B",str(HERE/"native/ci_compile.py"),*sys.argv[2:]]).returncode
         if command=="restore-environment":
             return subprocess.run([sys.executable,"-B",str(HERE/"experiments/restore_env.py"),*sys.argv[2:]]).returncode
-    p=argparse.ArgumentParser(description=__doc__,epilog="Registered commands: profiles, doctor, check-input, pack, verify-image, qualify-registered, compile-modules, restore-environment, selftest. Run COMMAND --help for details.")
+    p=argparse.ArgumentParser(description=__doc__,epilog="Registered commands: profiles, doctor, check-input, pack, verify-image, qualify-registered, compile-modules, restore-environment, verify-environment, selftest. Run COMMAND --help for details.")
     p.add_argument("mode",choices=("original-reference","nas-classic","nas-hybrid","nas-native","evaluate-f01","evaluate-exp02"))
     p.add_argument("baseline",type=Path)
     p.add_argument("--manifest",type=Path)
@@ -35,6 +36,8 @@ def main():
     p.add_argument("--module",action="append",help="repeat to select registered Native modules")
     p.add_argument("--experimental-output-dir",type=Path)
     a=p.parse_args()
+    try: guard.owner_local()
+    except ValueError as exc: p.error(str(exc))
     args=[sys.executable]
     if (a.experimental_f03 or a.experimental_f03_end or a.experimental_f03_capacity) and a.mode!="evaluate-exp02":
         p.error("--experimental-f03 is report-only in evaluate-exp02")
