@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "record_type": "resume",
+  "role": "GHIDRA",
+  "instruction_version": "1.0",
+  "branch": "research/W07-ghidra-jms56x",
+  "pr": 21,
+  "issues": [
+    20,
+    17
+  ],
+  "verified_checkpoint": "16d4ed515ebeb30eff49b1b79c569ff4d3b7eff4",
+  "observed_head": "16d4ed515ebeb30eff49b1b79c569ff4d3b7eff4",
+  "owned_paths": [
+    "tools/ghidra-jms56x/"
+  ],
+  "dependencies": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "003d1386f322f94898df982597512a9675756547",
+      "path": "research/boot/phase22/HANDOFF.md",
+      "blob": "6eeb132653cc2cb93417536a125570740760fb4a"
+    },
+    {
+      "commit": "003d1386f322f94898df982597512a9675756547",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "573567c4ad70cf78ab84e3376c8896503a94c3f6"
+    },
+    {
+      "commit": "991ea2f0a464f8ee50b95cd734def4ec8795521e",
+      "path": "emulator/HANDOFF.md",
+      "blob": "7d11b62ccf8ccde48843e6a667283a8c9b3db32e"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "452462b1cf5d45f9a6b193a10948fd9049ec1b56"
+    },
+    {
+      "commit": "f62edd880cbc55e852e3224b82326a917271af55",
+      "path": "release/handoffs/2026-12-03-W08.31-registered-builder.md",
+      "blob": "bcc826b601dae448b2a8aab6ec91ac88727477c6"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner Phase16 unified research archive",
+      "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+      "availability": "verified_local",
+      "scope": "Private local archive; reverify on resume; no CI transfer."
+    },
+    {
+      "label": "Owner two-copy SPI backup ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Private local read-only original; no CI transfer."
+    }
+  ],
+  "goal": "Deterministic exact W1/W2 import and context-sensitive Ghidra decompilation/ABI/CODE-data provenance, opaque unknowns and independent cross-tool validation.",
+  "understanding": "JMS561U owner-reported physical identity; logical W1b0/b1 and identical W2 views are not proven physical map. Separate archival machine lift, Ghidra P-code, native CPU and hardware evidence. ADR-0003 accepted; LEAD owns operations, INFRA CI/ATL, INT canonical knowledge, AUDIT independent reviews.",
+  "current_state": "Full registered 16-series local exact-report replay PASS at verified checkpoint. All source unchanged from 502d320. W2 annotation importer Java test-double qualified only; actual Ghidra absent, JDK21 available. Source-only CI proposal pending INFRA. Previous technical handoffs retained.",
+  "active_tasks": [
+    "Legacy issue #20 / PR21, existing GHIDRA scope; no new LEAD task ID assigned."
+  ],
+  "completed": [
+    "Historical W1/W2 ALU profiles, imports, shared-entry decompilation and bounded ABI cross-engine checks: see HANDOFF.md.",
+    "38 classified computed transfer mechanisms, dynamic targets not globally solved.",
+    "W2 four main direct IRQ closure: 379 instructions,82 conditional edges,7 nested helpers; bounded IRQ only.",
+    "Conditional UART and copy ABI; 23 W2 model-only evidence anchors; Java test double 19 cases at 386c1eb.",
+    "Pinned local runner 36 files/16 series; full current exact replay 16/16."
+  ],
+  "unfinished": [
+    "Actual W2EvidenceAnnotate.java Ghidra12.2/JDK25 import/idempotency/rejection/rollback.",
+    "Independent latest native cross-engine qualification of recent W1/W2 contracts; not same archived lift.",
+    "Global CODE-as-data provenance, computed target ownership, nested register ABI, Mask ROM and physical IRQ/window mapping; W2 shared-decompile regression after generalization.",
+    "No actual hardware or target/release qualification; preserve all gates."
+  ],
+  "discarded_hypotheses": [
+    "Do not infer Bank1 exclusively IRQ-owned: orphan C96A formatter.",
+    "Synthetic Bank1 copy/UART corruption is not a demonstrated real race.",
+    "A read-only sampled projection is not a reset value or physical CODE identity.",
+    "Archived C lift reproduction is not independent native/Ghidra or physical proof."
+  ],
+  "limitations": [
+    "Actual local Ghidra unavailable; assigned ATL stopped, no lifecycle authority.",
+    "Global W2 CODE domains remain TOP.",
+    "Private ZIPs verified this session, must rehash on resume; no original upload."
+  ],
+  "open_questions": [
+    "Real IRQ admission and event ownership, UART TI generation, reset initial state, dynamic producer reachability, actual ROM ABI and physical mapping."
+  ],
+  "consumed_results": [],
+  "tests": [
+    {
+      "id": "GHIDRA-LOCAL-SWEEP-20261203",
+      "source": [
+        {
+          "commit": "502d3201f9bb08a4de5e0432493036f583b38acd",
+          "path": "tools/ghidra-jms56x/qualify_local.py",
+          "blob": "0f25e5ab59d0800175378b5b69d768ccefabf13f"
+        },
+        {
+          "commit": "16d4ed515ebeb30eff49b1b79c569ff4d3b7eff4",
+          "path": "tools/ghidra-jms56x/local-regression-sweep-results.json",
+          "blob": "bff33bbd8f479beb77ea5a3d43bf2aa9a62cee51"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Private local archive; reverify on resume; no CI transfer."
+        },
+        {
+          "label": "Owner two-copy SPI backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private local read-only original; no CI transfer."
+        }
+      ],
+      "command": "From tools/ghidra-jms56x, run python3 -B qualify_local.py --case CASE --archive PRIVATE_PHASE16.zip --backup PRIVATE_BACKUP.zip for each of the 16 registered cases separately. Final W2 computed replay used --timeout 36.",
+      "tool_versions": {
+        "python": "3.13.5",
+        "gcc": "14.2.0",
+        "java_available": "21.0.12.1"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "All sixteen individual invocations return exit 0 and exact committed aggregate stdout, empty stderr.",
+      "actual": "16/16 exact matches, 7 W1 and 9 W2. Earlier grouped timeout was resolved by isolated replay; no new claim from interrupted attempt.",
+      "result_sha256": "7945d6b5a7dc8d76c5bf302d9bf51b62c8c2a5d981588e1b3364ef5771780eda",
+      "limitations": [
+        "Same historical engines and reference reports, not independent engine or oracle.",
+        "No fresh actual Ghidra/latest native/hardware or target execution.",
+        "Not all historical W07 tests are registered."
+      ],
+      "oracle": "Exact committed aggregate report bytes for each case; per-case original historical assertions reused.",
+      "engine": "Python local models and archived machine-code C lifts compiled locally; no new native/Ghidra engine.",
+      "negative_controls": [
+        "Historical negative controls run where included by registered scripts; separate runner-negative and Java test-double groups were not rerun in this sweep."
+      ]
+    }
+  ],
+  "blockers": [
+    "Local Ghidra12.2/JDK25 unavailable; INFRA-controlled route needed, no invented formal AUDIT blocker ID.",
+    "No proof physical delivery or current owner/state generation; affected claims remain conditional."
+  ],
+  "next_action": "Confirm with INFRA permitted isolated toolchain route; qualify actual W2 annotation first/repeat/bad-hash/rollback with synthetic inputs or owner-local verified originals as appropriate, then independent native comparisons. If unavailable, work on source-only validation and provenance without rerunning identical full sweep unnecessarily.",
+  "details": [
+    {
+      "commit": "16d4ed515ebeb30eff49b1b79c569ff4d3b7eff4",
+      "path": "tools/ghidra-jms56x/HANDOFF.md",
+      "blob": "eb609ce6b781b2308bd074a6ba3ddb1e939bd164"
+    },
+    {
+      "commit": "16d4ed515ebeb30eff49b1b79c569ff4d3b7eff4",
+      "path": "tools/ghidra-jms56x/LOCAL_REGRESSION.md",
+      "blob": "382f471f1246493b07da1d84b79465580c430344"
+    },
+    {
+      "commit": "16d4ed515ebeb30eff49b1b79c569ff4d3b7eff4",
+      "path": "tools/ghidra-jms56x/local-regression-sweep-results.json",
+      "blob": "bff33bbd8f479beb77ea5a3d43bf2aa9a62cee51"
+    },
+    {
+      "commit": "502d3201f9bb08a4de5e0432493036f583b38acd",
+      "path": "tools/ghidra-jms56x/qualify_local.py",
+      "blob": "0f25e5ab59d0800175378b5b69d768ccefabf13f"
+    }
+  ]
+}
