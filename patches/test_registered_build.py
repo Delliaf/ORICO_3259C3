@@ -265,6 +265,35 @@ class SourceOnly(unittest.TestCase):
                 b.qualify('classic-exp05',raw,Path('cache'),image,report)
         self.assertIs(child.call_args.args[2],raw)
 
+    def test_exact_packed_evidence_binding(self):
+        c=b.catalog();rows=c['profiles']
+        actual=b.evidence.load(rows)
+        self.assertEqual(len(actual),10)
+        for name,e in actual.items():
+            self.assertEqual(e['profile_sha256'],rows[name]['sha256'])
+            self.assertEqual(e['finite_changed_overlap'],0)
+            self.assertEqual(e['synthetic_changed_overlap'],2 if name in ('classic-e1','classic-e2') else 0)
+            self.assertFalse(e['executed_this_invocation'])
+            self.assertFalse(e['all_path_code_data_proven'])
+            self.assertFalse(e['W1_nested_new_targets_included'])
+            self.assertFalse(e['placement_approved'])
+            report={'sha256':rows[name]['sha256'],'changed_bytes':rows[name]['changed_bytes']}
+            b.evidence.attach(report,e);self.assertEqual(report['code_data_evidence'],e)
+            report['sha256']='0'*64
+            with self.assertRaises(ValueError):b.evidence.attach(report,e)
+        bad=copy.deepcopy(rows);bad['classic-e2']['changed_bytes']+=1
+        with self.assertRaisesRegex(ValueError,'profile identity mismatch'):b.evidence.load(bad)
+        bad=copy.deepcopy(rows);del bad['classic-e2']
+        with self.assertRaisesRegex(ValueError,'profile inventory mismatch'):b.evidence.load(bad)
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'evidence.json'
+            with self.assertRaisesRegex(ValueError,'missing'):b.evidence.load(rows,path)
+            data=(b.evidence.ROOT/b.evidence.REL).read_bytes()
+            path.write_bytes(data+b'\n')
+            with self.assertRaisesRegex(ValueError,'evidence mismatch'):b.evidence.load(rows,path)
+            path.write_bytes(data)
+            self.assertEqual(b.evidence.load(rows,path),actual)
+
 
 @unittest.skipUnless(BASELINE,'owner-local original unavailable')
 class RealProfiles(unittest.TestCase):

@@ -11,6 +11,7 @@ import sys
 import zipfile
 import qualification_guard as guard
 import baseline_input as inputs
+import profile_evidence as evidence
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -57,14 +58,16 @@ def catalog():
                       'functional_exp05': False, 'manifest_required': True,
                       'manifest': filename, 'manifest_blob': blob, 'source_commit': W05_COMMIT,
                       'output_policy': 'report-only'}
+    code_evidence = evidence.load(rows)
     for name, row in rows.items():
+        row['code_data_evidence'] = code_evidence[name]
         row.update(release_approved=False, hardware_validated=False,
                    build_status='registered-experimental' if name != 'original-reference' else 'registered-reference',
                    blockers=list(BLOCKERS) if name != 'original-reference' else ['physical backup and restore not qualified'])
         row['formal_blockers'] = guard.formal_blockers(name)
         row['qualification_disposition'] = 'blocked-open-audit' if row['formal_blockers'] else 'not-qualified'
         if name in ('classic-e1', 'classic-e2'):
-            row['blockers'].append('conditional CODE read intersection ABFF')
+            row['blockers'].append('synthetic CODE read intersection ABFF; actual reachability unproven')
     modules = [{'name': name, 'window': window, 'banks': list(banks), 'start': f'0x{addr:04X}',
                 'reserved_size': size, 'linked_size': linked, 'sha256': digest,
                 'original_span_sha256': p.ORIGINAL[i][0], 'source_commit': p.transfer.PIN,
@@ -130,8 +133,10 @@ def build(raw, name, directory=None, bundle_path=None):
         bundle = p.transfer.read_bundle(bundle_path) if bundle_path else p.recovered_bundle() if indices else None
         origin = 'external-verified-bytes' if bundle_path else 'historical-digest-recovery' if indices else 'none'
         image, report = p.build(raw, name, bundle, origin=origin)
-    report['blockers'] = catalog()['profiles'][name]['blockers']
-    report['output_policy'] = catalog()['profiles'][name]['output_policy']
+    row = catalog()['profiles'][name]
+    evidence.attach(report, row['code_data_evidence'])
+    report['blockers'] = row['blockers']
+    report['output_policy'] = row['output_policy']
     report['formal_blockers'] = guard.formal_blockers(name)
     report['qualification_disposition'] = 'blocked-open-audit' if report['formal_blockers'] else 'not-qualified'
     report['export_gate_passed'] = name == 'original-reference'
