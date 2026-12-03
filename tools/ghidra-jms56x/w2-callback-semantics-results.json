@@ -1,0 +1,25 @@
+{
+  "cases": 896,
+  "entries": 7,
+  "full_iram_bytes_per_case": 256,
+  "generated_c_trace_sha256": "114b66399d416ced9ec41eb65423f3e9b17f801ebd5d6d79186ce4fb50eccea1",
+  "limitations": [
+    "The generated C source is decompiler pseudocode with manually bound IRAM globals; not firmware-target compiled or linked",
+    "No proof of runtime callback entry, physical IRQ, transport, timing or backend effects",
+    "Only seven selected short C bodies, explicit finite fixtures; no claim other candidate C is equivalent"
+  ],
+  "machine_steps": 3136,
+  "native_ghidra_trace_sha256": "f76cbdb99420044cb4baa8aa2e4806edd4effb472984202c13fc1738d3023add",
+  "native_repeat_byte_exact": true,
+  "negative_controls_rejected": [
+    "native_wrong_iram_oracle",
+    "generated_c_wrong_iram_oracle",
+    "ghidra_wrong_iram_oracle"
+  ],
+  "original_code_sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+  "original_emulator_core_commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+  "original_native_ghidra_byte_exact": true,
+  "qualified_contract": "Seven short callback pointer/bit setter candidates, exact full IRAM, CPU ACC/B/PSW/SP and two DPTR/DPS; C scope only IRAM writes",
+  "scope": "original machine-level native and Ghidra 8051 exact replay; selected Ghidra C IRAM mapping only",
+  "selected_generated_c_iram_byte_exact": true
+}
