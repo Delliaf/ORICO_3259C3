@@ -1,0 +1,74 @@
+{
+  "abi": 15,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "original_archive_sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+  "hardware_validated": false,
+  "artifact_kind": "bounded original W2 synthetic chain and independent normal reset coverage",
+  "producer_sites": [
+    "0x4A48",
+    "0xB8C9",
+    "0xC75D",
+    "0xC787",
+    "0xCE04",
+    "0xDD89"
+  ],
+  "producer_tail_classes": {
+    "ret": 5,
+    "uart_jump": 1
+  },
+  "chain": [
+    "original producer 68/69=D2DB",
+    "7CCF copies pair; 5AE6 dispatches D2DB",
+    "D2DB updates pair 68/69=BB21",
+    "second 7CCF/5AE6 dispatches BB21",
+    "BB21 updates pair 68/69=6A76",
+    "third 7CCF/5AE6 enters 6A76 (optional)",
+    "optional original DE40 writes 58/59=DF58, clears software bit0C; 6A76/5AE6 dispatches DF58 RET to 6A83"
+  ],
+  "matrix": {
+    "runs": 2,
+    "cases_per_run": 768,
+    "views": 2,
+    "register_banks": 4,
+    "pointer_initial_states": 2,
+    "software_bit_modes": 2,
+    "explicit_signal_states": 2,
+    "nested_selection_modes": 2,
+    "original_two_callback_completions_per_run": 1536,
+    "original_nested_df58_returns_per_run": 384,
+    "same_case_replays_per_run": 768,
+    "computed_6a76_entries_per_run": 768,
+    "matrix_sha256": "3f826fd71ebbc8ad6a8320a50ffa12c5577bed4aa5e75041688f3953ed64427a",
+    "report_sha256": "acb26d75dc3fda147c22ec458e229cd36b1a3ba32ee912118a7e44721520be0c",
+    "identical": true
+  },
+  "normal_boot_control": {
+    "runs_per_matrix": 4,
+    "views": 2,
+    "configurations": 2,
+    "completed_turns": 256,
+    "producer_site_executions": 0,
+    "d2db_bb21_6a76_executions": 0,
+    "per_logical_view_profile_dispatch_targets": {
+      "0xC6AC": 64,
+      "0x8618": 1,
+      "0x7F5D": 63
+    },
+    "boot_matrix_sha256": "2de65fa530b2f600c46a2fc7ff9cf901baabb12bec8f7f69fdc712cbdc1b3479"
+  },
+  "native_engine_sha256": "62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13",
+  "regression": {
+    "python_test_groups": 223,
+    "python_duration_seconds": 37.947,
+    "c_cpu_test_groups": 18,
+    "c_cpu_step_trap_checks": 598884,
+    "opcode_classifications": 256
+  },
+  "restrictions": [
+    "Partial caller/scheduler entry is manually selected; not naturally admitted from original reset or external event",
+    "XDATA 0000,7071,7203 are strictly site/value-scoped synthetic observations from prior reviewed fixture; explicit TI on DCD9; not physical USB/ATA/IRQ or clock",
+    "Unseeded 6A76 body is stopped before execution; optional DE40 producer is also manually invoked before main producer, and only the bounded DF58 RET path is qualified",
+    "Normal reset four-case observation proves absence of sampled reconnect producers only in the selected 64-turn windows, not general unreachability",
+    "No firmware binary, private archive, device, transfer or hardware operation; G0-G6/EQ and F03/F05 review blockers remain"
+  ]
+}
