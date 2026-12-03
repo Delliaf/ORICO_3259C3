@@ -144,3 +144,6 @@ See [W2_IRQ_FRAMES.md](W2_IRQ_FRAMES.md). All8 classified vector entries,13 fixt
 
 ## 2026-12-03 — W2 IRQ event/nested frame contracts
 See [W2_IRQ_EVENTS.md](W2_IRQ_EVENTS.md). 14592 explicit synthetic IRQ contexts,13256 RETI completions/1336 withheld TI waits,658224 visits,59408 reads/44640 writes/3392 UART bytes. Seven nested helpers, max stack11 incl injected frame,6628 DPS1 clobbers and4016 bank1 R6/R7 changes in completed cases. Two exact local runs, no physical delivery/timing or all-path proof. No ATL/private CI input. Next precise branch coverage, guard ownership and fail-closed annotations.
+
+## 2026-12-03 — W2 copy/IRQ composed boundary witness
+See [W2_COPY_IRQ_BOUNDARY.md](W2_COPY_IRQ_BOUNDARY.md). 1536 sessions,576 injected/576 EA-denied/384 controls,1037040 visits/132608 copied bytes; exact three EA-visible boundaries with initial IE85, none mid-copy. 72 conditional bank1 pre-mask counterexamples (vectors03/13/3B): changed R6/R7 source and payload, no post-restore or nonbank1 payload change. No physical IRQ admission, caller bank1 reachability or timing proof; no patch. Two exact local runs, no ATL/private CI input. Next actual caller bank/EA ownership, UART producer, independent engines and annotations.
