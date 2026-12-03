@@ -84,3 +84,6 @@ See [POINTER_WITNESSES.md](POINTER_WITNESSES.md). Actual native dual-DPTR origin
 
 ## 2026-12-03 — restored ATL / generic pointer address spaces native checkpoint
 See [GENERIC_POINTER_CONTRACT.md](GENERIC_POINTER_CONTRACT.md). Live DIAG43d0507, W05 c76d02a, W08 b216c48, emulator fdb452a read. Native original59F7 all256 kinds/banks/DPS plus boundary cases2208 PASS,17088 retired steps,48 each IRAM/XDATA/paged fault,2064 CODE. DPS1 reads selected pair1 despite literal pair0 writes; FE page remains unknown. Actual Ghidra comparison NOT yet complete. No physical or all-path claim.
+
+## 2026-12-03 — generic pointer exact cross-engine result
+Actual Ghidra P-code2208 cases/17088 retired steps/588868 checks PASS; cmp matches native full emitted relevant-state and event trace exactly, SHA e020891b... . FE pre-instruction boundary in Ghidra, atomic page rejection in native. All kinds and both DPS; no hardware/IRQ or global CODE proof. Next actual caller-prefix matrix.

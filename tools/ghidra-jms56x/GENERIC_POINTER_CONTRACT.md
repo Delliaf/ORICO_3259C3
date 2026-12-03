@@ -11,3 +11,12 @@ Native actual run PASS: 2208 cases, 48 IRAM /48 XDATA /48 paged boundaries /2064
     python3 generic_pointer_native.py PRIVATE_W2.bin PINNED_NATIVE_CORE PRIVATE_NATIVE.tsv
 
 Next compare exact Ghidra state/event rows, separate FE stop from native trap, then actual pointer producer/consumer contracts. No firmware, hardware, lifecycle, sibling, merge or release actions.
+
+## Ghidra independent execution and exact comparison
+
+Actual Ghidra12.2 ALU profile, JDK25.0.5.1; GenericPointerReplay.java SHA256 c9a427566e84cd280054adcb68509d655972ce2e5f4565f074d43da69e556176. Native and Ghidra completed identical 2208 local cases,17088 retired steps,48 IRAM/48 XDATA/48 FE boundary/2064 CODE. Ghidra588868 checks, import and process exit0, cmp exit0. Complete emitted relevant-state/IRAM/event rows identical, trace SHA256 e020891b26b486738a1d1d7084542f6074bd766d8f935da349f85eeb916c9883. FE is a pre-instruction stop in Ghidra, atomic rejected page access in native; not equivalent fault execution. Both use explicit experimental CPU semantics, no actual silicon or IRQ proof. No generated trace committed. All43 global CODE domains retain TOP; no new release gate clearance.
+
+    analyzeHeadless PRIVATE_PROJECTS generic-pointer -import PRIVATE_W2.bin -loader BinaryLoader -processor 8051:BE:16:JMS56x-W2-alu-experimental -cspec default -noanalysis -max-cpu 1 -scriptPath W07_TOOL_DIR -postScript GenericPointerReplay.java PRIVATE_GHIDRA.tsv -deleteProject
+    cmp PRIVATE_NATIVE.tsv PRIVATE_GHIDRA.tsv
+
+Next actual original caller prefixes, producer/consumer and shared tails.
