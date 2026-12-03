@@ -136,3 +136,6 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 
 ## E4A-W2-LOOP-REFERENCE
 - Continuous independent Phase16 C reference synthetic B575 -> actual7C5C -> 64 turns of 7C6F. 742 cases,512 complete sessions,32768 turns,65536 callback entries and actual returns,222 missing-input traps,8 UART waits;3689404 translated steps. Two exact reports, both views, all four PSW banks. Explicit events separate from CPU writes, no automatic readiness. See docs/E4A_W2_LOOP_REFERENCE.md.
+
+## E4A-W2-IRQ-LOOP-REFERENCE
+- Original vector43 producer and foreground consumer composed on one synthetic B575-origin CPU, conditional IRQ admission with actual EA gate;1298 cases/20608 complete turns/40334 returns,98 actual exit from D53F via DE37,900 RETI completions,10 missing inputs. Two exact reports. No physical admission or native reset qualification. See docs/E4A_W2_IRQ_LOOP_REFERENCE.md.

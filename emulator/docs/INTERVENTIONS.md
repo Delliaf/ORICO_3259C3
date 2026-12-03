@@ -105,3 +105,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E4A-W2-LOOP-REFERENCE amendment
 - I08/I20: independent bounded synthetic caller and explicit initial observations, frozen PC/op/address scope and three separately controlled external register updates. Actual callback return, replacement and stack preservation through repeated loop turns; no manual callback/PC/SP assignments after entry. No reduction of native reset/physical ingress I09/I13 interventions claimed. Unknown producer/IRQ/transport remain unresolved.
+
+## E4A-W2-IRQ-LOOP-REFERENCE amendment
+- I08/I20: bounded explicit vector0043 delivery hypothesis only at loop boundary with EA enabled, original frame pushed and actual RETI; status7CE0/7CD0/7CFC observations and prior experimental7E27/7E10 event. 35B2 producer and IRAM10 clear executed by original code, not host injection. No claim physical delivery/enable/priority or reduction in native I09/I13; no arbitrary state or callback assignment.
