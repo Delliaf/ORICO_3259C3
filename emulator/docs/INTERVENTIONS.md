@@ -132,3 +132,6 @@ Current measurable delta: previous partial W1 initialization replaced on booted 
 
 ## E2-DUAL-NATIVE-MACHINE amendment
 - Source-only dual native contexts with synthetic doorbell/response, alternating schedule, fixed abstract request plans. No original W1/W2 execution or physical bus, IRQ, ingress attribution. No I09/I13 intervention reduction or F03/F05 closure.
+
+## E2-SCSI-REFERENCE amendment
+- Synthetic host-command oracle only, not original CPU ingress, USB transfer residue or physical LUN attribution; no I09/I13 reduction or F03/F05 closure.

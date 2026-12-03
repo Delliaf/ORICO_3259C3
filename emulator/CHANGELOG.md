@@ -163,3 +163,6 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 
 ## E2-DUAL-NATIVE-MACHINE
 - Two actual native contexts, explicit synthetic client request/ack channel and whole-machine replay. 7 new groups,23 affected groups PASS,220 per-boundary replays; original inter-window mapping not established. See docs/E2_DUAL_NATIVE_MACHINE.md.
+
+## E2-SCSI-REFERENCE
+- Restricted SCSI CDB reference over explicit virtual DMA and two LUN routes, idle snapshots and error isolation. 6 new groups,43 affected tests PASS. See docs/E2_SCSI_REFERENCE.md.
