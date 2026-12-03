@@ -305,7 +305,7 @@
       "address_space": "Windows SCSI address",
       "original_handler": "Existing host IOCTL_SCSI_GET_ADDRESS",
       "request_response": "Automatic logical address; mismatch stop; no physical inference",
-      "physical_status": "0.3.0 all SCSI 2:0:0:0; 0.3.1 mocked only",
+      "physical_status": "0.3.1 physical Windows session 46/46 GOOD, automatic logical LUN0; same observed address 2:0:0:0 and identical 030/031 response contract.",
       "limitations": "No physical bay, disk identity or immutable context generation proof",
       "consumers": [
         "W01",
@@ -314,6 +314,27 @@
       ],
       "evidence": [
         "REPORT_DIAG7J.md"
+      ],
+      "live_authorized": false
+    },
+    {
+      "id": "power_setting_preflight",
+      "purpose": "Read all four Power Condition page controls before considering a scoped standby-setting change",
+      "address_space": "standard SCSI mode page 0x1A",
+      "original_handler": "CLASSIC EXP02-R2 handoff original page-control parser and builder",
+      "request_response": "INQUIRY + MODE SENSE(10) current/changeable/default/saved, strict page bounds; no MODE SELECT",
+      "physical_status": "current page observed; 040 full page-control set NOT RUN",
+      "limitations": "Advertised mask/PS not proof setter commit, persistence, real standby or rail effect; isolated spare only; no write permission.",
+      "consumers": [
+        "LEAD",
+        "AUDIT",
+        "INT",
+        "CLASSIC",
+        "W01",
+        "W08"
+      ],
+      "evidence": [
+        "REPORT_DIAG7K.md"
       ],
       "live_authorized": false
     }

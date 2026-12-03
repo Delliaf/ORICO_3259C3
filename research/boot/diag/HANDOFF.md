@@ -179,3 +179,7 @@ REPORT_DIAG7I.md and trial030/ source delta. Five new fixed DF/FD one-byte MMIO 
 ## DIAG.7j — 0.3.0 physical result and auto LUN
 
 REPORT_DIAG7J.md; trial031/. 46/46 GOOD, 7054=FB and four other new MMIO bytes zero; 768 bytes/pass, two identical passes; all address2:0:0:0, manual B uncertain. 0.3.1 auto logical address, 70/70 local tests, selftest PASS, five mutated report copies rejected. Actual Windows031 NOT RUN. No new operations, hardware repetition unnecessary. ADR-0003 role scope and LEAD adopted; preserve W01 branch changes, legacy #1. See compact resume and result record at next metadata checkpoint.
+
+## DIAG.7k — physical 031 and power preflight 040
+
+REPORT_DIAG7K.md and trial040 source. Actual031 Windows success: 46 responses and 1536 sampled RAM bytes exactly equal to030, automatic LUN0; physical slot still unknown. New focused040 default INQUIRY + four standard MODE SENSE power controls, no new vendor/read sweep or write. 75/75 local test groups PASS, selftest PASS, five offline comparison mutants rejected, exact host delta replay. Current enable1/timer6000; nominal 10min but actual standby/rail behavior unproven. Await one preflight JSON and separate scoped review/OWNER approval before any setting change. No persistent write or firmware, no ATL/CI, actual040 Windows NOT RUN.
