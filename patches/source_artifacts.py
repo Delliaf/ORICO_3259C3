@@ -198,10 +198,138 @@ def inspect(root, pipeline_pin, native_pin=None, standalone_pin=None):
         require(native_pin is None, 'native report not declared')
         link_requirements=None
 
+    native_component_count=len(n['objects']) if native_pin else 0
+    if 'w01_w2_relocatable_extension' in p:
+        require(native_pin is not None, 'W01 extension requires 24LM baseline')
+        ext_ref=p['w01_w2_relocatable_extension']
+        require(ext_ref['replaces_24lm'] is False
+                and all(ext_ref[k] is False for k in (
+                    'linked_into_original_firmware','real_hal_binding_proven',
+                    'target_placement_proven')), 'extension falsely promoted')
+        m=report('w01_24nop_objects.json',ext_ref['manifest_sha256'])
+        require(m['schema']==1 and m['kind']=='w01-w2-target-relocatable-extension'
+                and m['source_set']=='24nop'
+                and m['w01_source_commit']==ext_ref['source_commit']==native.EXTENSION_COMMIT
+                and m['source_git_blobs']=={
+                    native.SOURCE_PREFIX+k:v for k,v in native.EXTENSION_SOURCES.items()}
+                and m['compiler_source_commit']==reg.p.transfer.PIN
+                and m['toolchain_package_sha256']==p['compiler_package_sha256']
+                and m['target']=='mcs51' and m['model']=='small'
+                and m['stack_auto'] is False
+                and m['real_sdcc_compilation_per_source']==2
+                and m['module_count']==ext_ref['module_count']==3
+                and set(m['objects'])==set(native.EXTENSION_SOURCES)
+                and m['independent_w01_rel_sha256']==native.EXTENSION_REL_SHA256
+                and m['baseline_eight_modules_replaced'] is False
+                and m['archive_name']==native.SOURCE_SETS['24nop'][2]
+                and m['required_unbound_hardware_api']==list(native.SOURCE_SETS['24nop'][3])
+                and m['required_sdcc_runtime_symbols']==list(native.SOURCE_SETS['24nop'][4])
+                and all(m[k] is False for k in (
+                    'hal_and_rom_abi_binding_verified','target_placement_verified',
+                    'standalone_firmware_built','runtime_complete',
+                    'original_input_used','hardware_validated',
+                    'release_approved','image_exported')), 'W01 extension identity or scope mismatch')
+        arc=read(m['archive_name'],native.MAX_LIB,ext_ref['archive_sha256'])
+        require(len(arc)==m['archive_bytes'] and sha(arc)==m['archive_sha256'],
+                'extension archive identity mismatch')
+        rows_ext={}
+        alloc_ext={}
+        for source,row in sorted(m['objects'].items()):
+            member=Path(source).with_suffix('.rel').name
+            raw=read('w01_24nop_'+member,native.MAX_OBJECT,row['rel_sha256'])
+            defs,refs=native.symbols(raw,member)
+            require(row['source_blob']==native.EXTENSION_SOURCES[source]
+                    and len(raw)==row['rel_bytes']
+                    and row['rel_sha256']==native.EXTENSION_REL_SHA256[source]
+                    and row['defined_symbols']==sorted(defs)
+                    and row['referenced_symbols']==sorted(refs),
+                    'extension object identity/symbol mismatch: '+member)
+            rows_ext[source]={'defines':defs,'references':refs}
+            alloc_ext[source]=relocatable_area_requirements(raw,overlay=True)
+        require(m['archive_members']==[
+                    Path(k).with_suffix('.rel').name for k in sorted(rows_ext)]
+                and native.validate_symbol_contract(
+                    rows_ext,native.SOURCE_SETS['24nop'][3],
+                    native.SOURCE_SETS['24nop'][4])==m['unresolved_symbols']
+                ==ext_ref['unresolved_symbols'], 'extension symbol or member contract drift')
+        require(not(set(rows_ext)&set(rows))
+                and native.validate_symbol_contract({**rows,**rows_ext})
+                ==p['w01_w2_relocatable_components']['unresolved_symbols'],
+                'combined Native linker imports changed')
+        native_component_count+=len(rows_ext)
+        link_requirements['per_object'].update(alloc_ext)
+        link_requirements['sum_unlinked_code_area_bytes']+=sum(
+            a['code_area_bytes'] for a in alloc_ext.values())
+        link_requirements['sum_unlinked_direct_data_area_bytes']+=sum(
+            a['direct_data_area_bytes'] for a in alloc_ext.values())
+        link_requirements['sum_unlinked_bit_area_bits']+=sum(
+            a['bit_area_bits'] for a in alloc_ext.values())
+        link_requirements['sum_unlinked_overlay_declared_bytes']=sum(
+            a['overlay_area_declared_bytes'] for a in alloc_ext.values())
+        link_requirements['scope']='11 unlinked object area declarations including 24NOP overlay; no qualified target map or frame sharing'
+        pre_ref=p['native_prelink']
+        pre=report('native_prelink.json',pre_ref['report_sha256'],256*1024)
+        require(pre['schema']==1 and pre['kind']=='native-prelink-input-inventory'
+                and pre['source_module_count']==native_component_count==11
+                and pre_ref['source_module_count']==11
+                and pre['all_archive_member_bytes_verified'] is True
+                and pre['unresolved_before_link']==native.validate_symbol_contract(
+                    {**rows,**rows_ext})
+                and pre['unbound_hal_symbols']==list(native.EXPECTED_HAL)
+                and pre['target_link_attempted'] is pre_ref['actual_link_attempted']
+                and pre_ref['qualified_target_link'] is False
+                and pre_ref['native_image_exported'] is False
+                and all(pre[k] is False for k in (
+                    'original_input_used','full_target_firmware_built',
+                    'full_G2_qualification','hardware_validated',
+                    'image_exported','release_approved','target_placement_verified',
+                    'hal_binding_verified'))
+                and sorted(pre['runtime_provider_evidence']['direct_provider_symbols'])
+                   ==pre_ref['runtime_provider_symbols']==sorted(native.EXPECTED_SDCC_RUNTIME),
+                'Native combined prelink scope mismatch')
+        groups=pre['groups']
+        require(len(groups)==2,'Native prelink source group count drift')
+        for idx,(manifest,ref) in enumerate(((n,p['w01_w2_relocatable_components']),
+                                             (m,ext_ref))):
+            g=groups[idx]
+            expected={
+                k:manifest['objects'][k]['rel_sha256'] for k in manifest['objects']}
+            require(g['manifest_sha256']==(
+                native_pin if idx==0 else ext_ref['manifest_sha256'])
+                and g['archive_sha256']==ref['archive_sha256']
+                and g['source_set']==('24lm' if idx==0 else '24nop')
+                and g['source_commit']==manifest['w01_source_commit']
+                and {k:v['rel_sha256'] for k,v in g['objects'].items()}==expected,
+                'Native prelink object/group digest disagreement')
+        decl=pre['unlinked_area_declarations']
+        require(decl['code_bytes_sum']==link_requirements['sum_unlinked_code_area_bytes']
+                and decl['direct_data_bytes_sum']==link_requirements['sum_unlinked_direct_data_area_bytes']
+                and decl['bit_area_bits_sum']==link_requirements['sum_unlinked_bit_area_bits']
+                and decl['overlay_bytes_sum']==link_requirements['sum_unlinked_overlay_declared_bytes'],
+                'prelink allocation requirements mismatch')
+        if pre_ref['actual_link_attempted'] is True:
+            d=pre['provisional_link_diagnostic']
+            require(d['actual_sdcc_link_executed'] is True
+                    and d['link_exit_code']==1 and d['link_completed'] is False
+                    and d['qualified_target_layout'] is False
+                    and d['qualified_hal_binding'] is False
+                    and d['intermediate_images_retained'] is False
+                    and d['firmware_image_exported'] is False
+                    and d['unresolved_hardware_symbols']==sorted(native.EXPECTED_HAL)
+                    and sorted(d['runtime_definitions_resolved_by_linker'])==sorted(
+                        native.EXPECTED_SDCC_RUNTIME)
+                    and all(v['map_definition_seen'] is True for v in
+                            d['runtime_definitions_resolved_by_linker'].values()),
+                    'provisional linker diagnostic incorrectly promoted')
+        else:
+            require('provisional_link_diagnostic' not in pre,
+                    'unregistered linker diagnostic')
+    else:
+        require('native_prelink' not in p,'unregistered native prelink pointer')
     require({x.name for x in root.iterdir()} == set(files), 'unexpected artifact directory entries')
     return {'kind':'saved-source-build-identity-review','files_sha256':files,
             'registered_profile_count':len(b['profiles']),
-            'native_component_count':len(n['objects']) if native_pin else 0,
+            'native_component_count':native_component_count,
             'standalone_present':standalone_pin is not None,
             'native_link_input_requirements':link_requirements,
             'fresh_compiler_executed':False,'original_input_used':False,

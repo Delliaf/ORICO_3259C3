@@ -48,8 +48,12 @@ def compile_from_pinned_packages(packages,work):
             name:digest(body) for name,body in codes.items()},'compiled module identity mismatch')
     return output,summary
 
-def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None,w01_sources=None):
+def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None,w01_sources=None,w01_extension_sources=None,probe_native_link=False):
     guard.owner_local()
+    require(w01_extension_sources is None or w01_sources is not None,
+            'Native extension requires pinned base W01 sources')
+    require(not probe_native_link or w01_extension_sources is not None,
+            'Native linker probe requires both source sets')
     dest=reg.destination(report_dir)
     require(manifests.is_dir() and packages.is_dir(),'missing manifests or pinned compiler packages')
     # Cheap preflight, then one immutable input snapshot. Both checks precede
@@ -74,6 +78,8 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
         sys.path.insert(0,str(HERE/'native'))
         import w01_object_build as native_build
         native_build.source_bytes(w01_sources)
+        if w01_extension_sources is not None:
+            native_build.source_bytes(w01_extension_sources,'24nop')
     raw,original=reg.load_input(baseline)
     if standalone_manifest is not None:
         standalone=standby_tool.review(raw,manifest)
@@ -106,6 +112,46 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
                     native_manifest['target_placement_verified'] is False and
                     native_manifest['hal_and_rom_abi_binding_verified'] is False,
                     'unqualified W01 component manifest')
+        extension_files={}
+        extension_manifest=None
+        prelink_report=None
+        prelink_bytes=None
+        if w01_extension_sources is not None:
+            extension_files,extension_manifest=native_build.build(
+                w01_extension_sources,packages,source_set='24nop')
+            require(extension_manifest['module_count']==3
+                    and extension_manifest['source_set']=='24nop'
+                    and extension_manifest['baseline_eight_modules_replaced'] is False
+                    and extension_manifest['standalone_firmware_built'] is False
+                    and extension_manifest['target_placement_verified'] is False
+                    and extension_manifest['hal_and_rom_abi_binding_verified'] is False,
+                    'unqualified 24NOP source extension')
+            # Assemble independently verified component-only directories for
+            # the real archive/member/runtime check and optional SDCC link.
+            # These paths remain transient; no image leaves the build staging.
+            import native_inputs
+            base_group=work/'native-24lm-components'
+            extra_group=work/'native-24nop-components'
+            for root,files,manifest in (
+                 (base_group,native_files,native_manifest),
+                 (extra_group,extension_files,extension_manifest)):
+                root.mkdir()
+                for filename,body in files.items():
+                    (root/filename).write_bytes(body)
+                (root/'w01_objects.json').write_bytes(batch.canonical(manifest))
+            prelink_report=native_inputs.prepare(
+                base_group,digest(batch.canonical(native_manifest)),
+                extra_group,digest(batch.canonical(extension_manifest)),
+                packages.resolve(),probe_link=probe_native_link)
+            require(prelink_report['source_module_count']==11
+                    and prelink_report['all_archive_member_bytes_verified'] is True
+                    and prelink_report['target_link_attempted'] is probe_native_link
+                    and prelink_report['full_target_firmware_built'] is False
+                    and prelink_report['image_exported'] is False
+                    and (not probe_native_link or
+                         prelink_report['provisional_link_diagnostic']['link_completed'] is False),
+                    'not a qualified Native prelink inspection')
+            prelink_bytes=batch.canonical(prelink_report)
         compiler_bytes=batch.canonical(compiler)
         attestation={'schema':1,'kind':'compiled-registered-batch','baseline_sha256':guard.BASELINE,
                      'input_sha256':original['input_file_sha256'],
@@ -141,6 +187,24 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
                 'linked_into_original_firmware':False,
                 'real_hal_binding_proven':False,
                 'target_placement_proven':False}
+        if extension_manifest is not None:
+            attestation['w01_w2_relocatable_extension']={
+                'source_commit':extension_manifest['w01_source_commit'],
+                'module_count':extension_manifest['module_count'],
+                'manifest_sha256':digest(batch.canonical(extension_manifest)),
+                'archive_sha256':extension_manifest['archive_sha256'],
+                'unresolved_symbols':extension_manifest['unresolved_symbols'],
+                'replaces_24lm':False,
+                'linked_into_original_firmware':False,
+                'real_hal_binding_proven':False,
+                'target_placement_proven':False}
+            attestation['native_prelink']={
+                'report_sha256':digest(prelink_bytes),
+                'source_module_count':11,
+                'runtime_provider_symbols':sorted(prelink_report['runtime_provider_evidence']['direct_provider_symbols']),
+                'actual_link_attempted':probe_native_link,
+                'qualified_target_link':False,
+                'native_image_exported':False}
         payload={'modules.json':compiled_bytes,
                  'compiler.json':compiler_bytes,
                  'batch.json':batch_bytes,
@@ -154,6 +218,12 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
             # avoid clashes with legacy generated source/target objects.
             payload.update({name if name==native_manifest['archive_name'] else 'w01_'+name:data
                             for name,data in native_files.items()})
+        if extension_manifest is not None:
+            payload['w01_24nop_objects.json']=batch.canonical(extension_manifest)
+            payload['native_prelink.json']=prelink_bytes
+            payload.update({name if name==extension_manifest['archive_name']
+                            else 'w01_24nop_'+name:data
+                            for name,data in extension_files.items()})
         dest.mkdir(mode=0o700,exist_ok=False)
         created=[]
         try:
@@ -192,9 +262,13 @@ def main(argv=None):
     p.add_argument('--report-dir',type=Path,required=True)
     p.add_argument('--standalone-manifest',type=Path,help='pinned W05 No Auto Standby report-only feature candidate')
     p.add_argument('--w01-sources-dir',type=Path,help='eight exact W01 semantic C modules compiled to linkable .rel/.lib (not yet firmware)')
+    p.add_argument('--w01-extension-sources-dir',type=Path,
+                   help='three additional pinned Phase24NOP modules, requires --w01-sources-dir')
+    p.add_argument('--probe-native-link',action='store_true',
+                   help='actual incomplete SDCC linker diagnostic; requires both W01 source sets; no image export')
     a=p.parse_args(argv)
     try:
-        result=run_pipeline(a.baseline,a.manifest_dir,a.package_cache,a.report_dir,a.standalone_manifest,a.w01_sources_dir)
+        result=run_pipeline(a.baseline,a.manifest_dir,a.package_cache,a.report_dir,a.standalone_manifest,a.w01_sources_dir,a.w01_extension_sources_dir,a.probe_native_link)
         print(json.dumps(result,sort_keys=True,indent=2))
     except (OSError,ValueError,TypeError,KeyError,RuntimeError,subprocess.SubprocessError,json.JSONDecodeError) as e:
         print('FAIL: '+str(e),file=sys.stderr)

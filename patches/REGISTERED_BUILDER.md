@@ -252,3 +252,16 @@ against its separately saved bytes and reports actual runtime-library symbol
 providers and unlinked area declarations. The 24NOP overlay declarations
 remain unqualified for final allocation/reentrancy. No new combined image
 profile, HAL/ROM binding, link map, modified firmware or release permission.
+
+## W08.49 — unified Native 24LM + 24NOP source stage
+
+The original build-source command now accepts the pinned eight-module W01
+24LM source set via --w01-sources-dir and the separate three-module W01
+24NOP set via --w01-extension-sources-dir. The optional --probe-native-link
+runs a true but incomplete pinned SDCC linker stage with four genuine
+unresolved HAL imports. All new outputs have exact manifest and symbol
+integrity, and the saved report verifier remains independent of the original.
+The legacy build-source mode is unchanged. No Native image, physical
+qualification, export or release is implied.
+
+See release/handoffs/2026-12-04-W08.49-unified-native-source-build.md.
