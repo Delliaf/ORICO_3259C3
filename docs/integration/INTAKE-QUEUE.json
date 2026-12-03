@@ -1,0 +1,1106 @@
+{
+  "format": "INT intake and review routing, not authoritative task state",
+  "date": "2026-12-03",
+  "governance": "TASK-17-001@2 reviewing; LEAD #7378814543 and #7378828324 permit continuing non-promoting inventory; broader OWNER direction, no new TASK ID or unauthorized promotion",
+  "scope": "All formal RESULT envelopes located at the sampled active refs, all role resume/handoff pointers, current issue/PR catalog and latest relevant open-issue comments. Historical full source and comment content not exhaustively examined.",
+  "roles": [
+    {
+      "role": "W01",
+      "state": {
+        "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+        "path": "research/boot/phase22/resume.json",
+        "blob": "6f66c5e702397de5030348ba5ea4ba7eb8736b95"
+      },
+      "issue": 1,
+      "pr": 14,
+      "scope": "J3w"
+    },
+    {
+      "role": "DIAG",
+      "state": {
+        "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+        "path": "research/boot/diag/resume.json",
+        "blob": "53f97301833425b40e9c93d1d4fbbf44d6bb90fd"
+      },
+      "issue": 1,
+      "pr": 14,
+      "scope": "7k"
+    },
+    {
+      "role": "CLASSIC",
+      "state": {
+        "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+        "path": "research/recovery/classic/resume.json",
+        "blob": "e9d7c5b9533847eb05d8161bea21e5de865f6120"
+      },
+      "issue": 5,
+      "pr": 11,
+      "scope": "retirement and abstract lifecycle"
+    },
+    {
+      "role": "GHIDRA",
+      "state": {
+        "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+        "path": "tools/ghidra-jms56x/resume.json",
+        "blob": "493cacc439ec0dfea08c7269340f4ccfb85fbdac"
+      },
+      "issue": 20,
+      "pr": 21,
+      "scope": "16-series repeat and CODE observer"
+    },
+    {
+      "role": "EMU",
+      "state": {
+        "commit": "4a51d5c241f683bfeff8e4289d0fa41a94910ad2",
+        "path": "emulator/resume.json",
+        "blob": "11f7c8e86d0bd227233847af50c782187c39aff8"
+      },
+      "issue": 15,
+      "pr": 16,
+      "scope": "UART epoch host-only"
+    },
+    {
+      "role": "W08",
+      "state": {
+        "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+        "path": "release/handoffs/resume.json",
+        "blob": "a919162d88993168a51d8f4d55f361cd12aaeae3"
+      },
+      "issue": 8,
+      "pr": 10,
+      "scope": "W08.32, fresh compiler delta in INFRA"
+    },
+    {
+      "role": "AUDIT",
+      "state": {
+        "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+        "path": "docs/management/state/AUDIT.json",
+        "blob": "b17bd20061867ab5c2989dbb15f1186979e89132"
+      },
+      "issue": 17,
+      "pr": 38,
+      "scope": "F05 metadata pass, three scoped open blockers"
+    },
+    {
+      "role": "INFRA",
+      "state": {
+        "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+        "path": "docs/management/state/INFRA.json",
+        "blob": "1be8a643777933c7229e9a03c92272a08c952073"
+      },
+      "issue": 17,
+      "pr": 34,
+      "scope": "TASK-17-003 accepted delivery, actual source-only compiler"
+    },
+    {
+      "role": "LEAD",
+      "state": {
+        "commit": "b0455e395eac9fad212d57fd93871831bb8e0db6",
+        "path": "docs/management/state/LEAD.json",
+        "blob": "a44438aa39d1242e593820ab6b123bd379e8c051"
+      },
+      "issue": 17,
+      "pr": 36,
+      "scope": "activation snapshot; latest task revisions in issue"
+    },
+    {
+      "role": "ARCH",
+      "state": {
+        "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+        "path": "docs/architect/HANDOFF.md",
+        "blob": "7b98a3aa41052633df6d14c0acd09fc30394526a"
+      },
+      "issue": 17,
+      "pr": 35,
+      "scope": "strategic handoff, no routine work"
+    },
+    {
+      "role": "INT",
+      "state": {
+        "commit": "26a00fb7e1c738403c8bc854ac674b5d18a7a23a",
+        "path": "docs/management/state/INT.json",
+        "blob": "bc4ac7993b69cdcfeaa5cd742d6f876859228f6c"
+      },
+      "issue": 17,
+      "pr": 37,
+      "scope": "prior resume; current checkpoint update follows"
+    }
+  ],
+  "incoming": [
+    {
+      "id": "RESULT-W01-LEGACY1-23J3V@1",
+      "source": {
+        "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+        "path": "research/boot/phase22/RESULT-W01-LEGACY1-23J3V.json",
+        "blob": "5dfba141ff19f32c92f707221bcbd506103db823"
+      },
+      "disposition": "retained_bounded_reference",
+      "staged": "EVID-INT-0005@1",
+      "note": "J3v not re-run; retain negative bad-status fixture; J3w extends distinct query boundary."
+    },
+    {
+      "id": "RESULT-W01-LEGACY1-23J3W@1",
+      "source": {
+        "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+        "path": "research/boot/phase22/RESULT-W01-LEGACY1-23J3W.json",
+        "blob": "2255141758fd5c315f89fa8f32a55dabf8f0ee65"
+      },
+      "disposition": "host_source_candidate",
+      "staged": "MOD-INT-0009@1",
+      "note": "Independent C initial query candidate, connected original remainder distinct; no target or mapping."
+    },
+    {
+      "id": "RESULT-DIAG-LEGACY1-7J@1",
+      "source": {
+        "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+        "path": "research/boot/diag/RESULT-DIAG-LEGACY1-7J.json",
+        "blob": "a877c659ee39b807aaf38a112d8a1faa3521e536"
+      },
+      "disposition": "retained_observation",
+      "staged": "EVID-INT-0006@1",
+      "note": "030 physical result retained; 031 pending field resolved by 7k only."
+    },
+    {
+      "id": "RESULT-DIAG-LEGACY1-7K@1",
+      "source": {
+        "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+        "path": "research/boot/diag/RESULT-DIAG-LEGACY1-7K.json",
+        "blob": "492ab201afaf67f12daa4f8795ef790a96e09364"
+      },
+      "disposition": "bounded_observation_candidate",
+      "staged": "CLAIM-INT-0008@1",
+      "note": "031 actual success; 040 host-only; no repeat unchanged 030/031 or setting change."
+    },
+    {
+      "id": "RESULT-CLASSIC-LEGACY5-001@1",
+      "source": {
+        "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+        "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-001.json",
+        "blob": "ecc17a5cd5d91e5e81a67efbe8a2c702f04c10fc"
+      },
+      "disposition": "bounded_research",
+      "staged": "EVID-INT-0003@1",
+      "note": "Downstream retirement result retained; no v2 replay, physical delivery, complete ownership."
+    },
+    {
+      "id": "RESULT-CLASSIC-LEGACY5-002@1",
+      "source": {
+        "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+        "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-002.json",
+        "blob": "0833befb31e7dd9137e6a1ee178ade44ae920362"
+      },
+      "disposition": "oracle_candidate_only",
+      "staged": "EVID-INT-0004@1",
+      "note": "Abstract acceptance policy useful; no actual firmware test, no independent oracle yet."
+    },
+    {
+      "id": "RESULT-GHIDRA-legacy20-001@1",
+      "source": {
+        "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+        "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-001.json",
+        "blob": "5b7802f2a0e099b38ace9b30798a285f6bbb0a60"
+      },
+      "disposition": "historical_reproduction_complete",
+      "staged": "EVID-INT-0007@1",
+      "note": "16/16 exact repeats; no duplicate sweep on unchanged inputs."
+    },
+    {
+      "id": "RESULT-GHIDRA-legacy20-002@1",
+      "source": {
+        "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+        "path": "tools/ghidra-jms56x/RESULT-GHIDRA-legacy20-002.json",
+        "blob": "d71ecd2990907b12328f71be83adb2be949870a6"
+      },
+      "disposition": "bounded_CODE_observation",
+      "staged": "CLAIM-INT-0005@1",
+      "note": "Finite W1 observer; no global free-space exclusion."
+    },
+    {
+      "id": "RESULT-EMU-LEGACY15-UART-EPOCH@1",
+      "source": {
+        "commit": "4a51d5c241f683bfeff8e4289d0fa41a94910ad2",
+        "path": "emulator/RESULT-EMU-LEGACY15-UART-EPOCH.json",
+        "blob": "06b448f62bcf73af9fe513c3fb41b597b0e701d3"
+      },
+      "disposition": "host_only_evidence",
+      "staged": "CLAIM-INT-0006@1",
+      "note": "Isolated tests retained; actual native current checkout/mode6 pending."
+    },
+    {
+      "id": "RESULT-INFRA-TASK-17-003-001@1",
+      "source": {
+        "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+        "path": "docs/infra/RESULT-INFRA-TASK-17-003-001.json",
+        "blob": "a3fb5a96c243c39e1a1cb5de58f4934e510754a3"
+      },
+      "disposition": "historical_plan",
+      "staged": "EVID-INT-0014@1",
+      "note": "PR36 pin review already done; execution delta in 002; workflow implementation remains separate."
+    },
+    {
+      "id": "RESULT-INFRA-TASK-17-003-002@1",
+      "source": {
+        "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+        "path": "docs/infra/RESULT-INFRA-TASK-17-003-002.json",
+        "blob": "aa27fc23bc346e45c4fe2297e93224f844e3ade7"
+      },
+      "disposition": "consume_exact_source_only",
+      "staged": "EVID-INT-0011@1",
+      "note": "Accepted task delivery by LEAD, compiler/link 7x2, 13 unchanged source pins and 3 RPM pins; no repeat compile for unchanged exact pins."
+    },
+    {
+      "id": "RESULT-AUDIT-TASK-17-002-01@1",
+      "source": {
+        "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+        "path": "docs/audit/reviews/RESULT-AUDIT-TASK-17-002-01.json",
+        "blob": "32520f48229b860606a5dfb5cbb7e374314c8e07"
+      },
+      "disposition": "metadata_review_consumed",
+      "staged": "EVID-INT-0001@1",
+      "note": "Metadata pass, three formal blockers remain; do not request duplicate review."
+    },
+    {
+      "id": "RESULT-INT-TASK-17-001-01@1",
+      "source": {
+        "commit": "26a00fb7e1c738403c8bc854ac674b5d18a7a23a",
+        "path": "docs/integration/RESULT-INT-TASK-17-001-01.json",
+        "blob": "87b414dc925dcc3ecab69f27a5d7f32e642529cc"
+      },
+      "disposition": "prior_int_checkpoint",
+      "staged": "CLAIM-INT-0001@1",
+      "note": "Task reviewing rev2, no promotion; lineage integrated into staging."
+    }
+  ],
+  "legacy_W08": {
+    "source": {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "release/handoffs/2026-12-03-W08.32-qualification-env.md",
+      "blob": "446ae0905409c730e722e0e3179b38770c4576e9"
+    },
+    "disposition": "handoff_consumed_no_formal_RESULT_at_sampled_head",
+    "staged": [
+      "EVID-INT-0010@1",
+      "CLAIM-INT-0007@1"
+    ]
+  },
+  "reviews": {
+    "metadata": {
+      "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-01.json",
+      "blob": "cede4b568e44c0cc4ed19bced27ca417f555769e"
+    },
+    "blocked": {
+      "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-02.json",
+      "blob": "b5fd78c306c8b8fbbb53902300706fa481d9c665"
+    }
+  },
+  "branches": [
+    {
+      "branch": "docs/W01-4pda-reference-20261202",
+      "head": "91f9461f4a1b8c680699c9f0cadd9769c3805c0e"
+    },
+    {
+      "branch": "docs/W01-cloudshell2-donor-intake-20261202",
+      "head": "0b7c81daf523ac1ded0680735ec0264cc48aa792"
+    },
+    {
+      "branch": "docs/W01-cloudshell2-reference-20261202",
+      "head": "f13c56e170ca6ef20752a9c10a46729d9dd7d37e"
+    },
+    {
+      "branch": "docs/W01-ixbt-reference-20261202",
+      "head": "f9871f0cab0fe6a6f14773d505fa2e5f72925712"
+    },
+    {
+      "branch": "docs/W07-infrastructure-20261203",
+      "head": "d8c9678e7f5ad26e2ec06b338d3a1c68c0bce056"
+    },
+    {
+      "branch": "docs/architect-onboarding-20261203",
+      "head": "984fe031de400fafffe76c53684eea1bcb7b6082"
+    },
+    {
+      "branch": "docs/audit-f05-20261203",
+      "head": "d45d2741aadaa395e822f693bda569d4b4da49f1"
+    },
+    {
+      "branch": "docs/coordination-20261202",
+      "head": "8b83b6d7241d16a58d0598db19ca3a43b9cf9d39"
+    },
+    {
+      "branch": "docs/coordination-ci-20261202",
+      "head": "3a5e461a88916381aad9f3e3cac6e6db2fcf8aa8"
+    },
+    {
+      "branch": "docs/coordination-cleanup-20261203",
+      "head": "807349b945ed0410e7ddcc391571d850db2bfbac"
+    },
+    {
+      "branch": "docs/infra-recovery-20261203",
+      "head": "6f28a1244f525da1062fafe5ecd4341f71e0deb6"
+    },
+    {
+      "branch": "docs/integration-f05-lineage-20261203",
+      "head": "94d38d6371beb36f3465c211534808a6a2fedf29"
+    },
+    {
+      "branch": "docs/lead-activation-20261203",
+      "head": "b0455e395eac9fad212d57fd93871831bb8e0db6"
+    },
+    {
+      "branch": "docs/resource-index-20261202",
+      "head": "623d540f5035e2d8532dc79b3848154f5bf9a630"
+    },
+    {
+      "branch": "docs/resource-index-final-20261202",
+      "head": "91fa036ee73c5d2773e345c3dfcc39e8a8afe499"
+    },
+    {
+      "branch": "docs/resource-index-intake2-20261202",
+      "head": "6c29bcc7449224a73c57c7d178c2dc20fae210d6"
+    },
+    {
+      "branch": "docs/resource-index-mptool-163-20261202",
+      "head": "924fbcb8c249d5c273dd0bc586045bc195dc197b"
+    },
+    {
+      "branch": "integration/research-20261202-ci",
+      "head": "20a73b1b75cfb9785ccb2449f51d65ba08436272"
+    },
+    {
+      "branch": "integration/research-20261202",
+      "head": "25aa29d593bcc987ba6a8fe3330e6b1c16c05a67"
+    },
+    {
+      "branch": "main",
+      "head": "264ea87d55708a80ae27e805af9732f2f440b2c8"
+    },
+    {
+      "branch": "research/W01-mptool-deep",
+      "head": "545fd2f642801f2ed9ef6265773432dd569aa29f"
+    },
+    {
+      "branch": "research/W01-mptool-window1",
+      "head": "b99a1e95cc0ae7896105dedc4115851a827bcb62"
+    },
+    {
+      "branch": "research/W02-identity-matrix",
+      "head": "f96adee94ecadf98b7c0583657082099d9b72eba"
+    },
+    {
+      "branch": "research/W04-write-trace",
+      "head": "7054865681ff33fa59e364786c3957a1742c7557"
+    },
+    {
+      "branch": "research/W05-incident-20261201",
+      "head": "46c4bbc90d59c324648a69b79e4d373b7407a654"
+    },
+    {
+      "branch": "research/W07-ghidra-jms56x",
+      "head": "84a6effa1644bb1a8d2471f6710d1f8f7454f523"
+    },
+    {
+      "branch": "research/W08-offline-builder",
+      "head": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5"
+    },
+    {
+      "branch": "research/emulator",
+      "head": "4a51d5c241f683bfeff8e4289d0fa41a94910ad2"
+    },
+    {
+      "branch": "resources/intake-20261202",
+      "head": "02e86fadfa8a4565642de6768beb4f3325f31f56"
+    }
+  ],
+  "issues": [
+    {
+      "number": 38,
+      "state": "open",
+      "kind": "pull_request",
+      "title": "AUDIT: F05 independent lineage review and scoped blockers (TASK-17-002)"
+    },
+    {
+      "number": 37,
+      "state": "open",
+      "kind": "pull_request",
+      "title": "INT TASK-17-001: F05 evidence lineage and durable recovery state"
+    },
+    {
+      "number": 36,
+      "state": "open",
+      "kind": "pull_request",
+      "title": "LEAD: operational activation brief and recovery state"
+    },
+    {
+      "number": 35,
+      "state": "closed",
+      "kind": "pull_request",
+      "title": "ORICO: architecture of durable governance, knowledge and canonical firmware reconstruction (ADR-0003)"
+    },
+    {
+      "number": 34,
+      "state": "open",
+      "kind": "pull_request",
+      "title": "Infrastructure: ATL recovery and isolated worktree checkpoint"
+    },
+    {
+      "number": 33,
+      "state": "closed",
+      "kind": "pull_request",
+      "title": "docs(coord): reconcile current workstreams and archived research"
+    },
+    {
+      "number": 32,
+      "state": "closed",
+      "kind": "pull_request",
+      "title": "docs(coord): pin final MPTool resource intake"
+    },
+    {
+      "number": 31,
+      "state": "closed",
+      "kind": "pull_request",
+      "title": "docs(coord): index latest owner resource archive"
+    },
+    {
+      "number": 30,
+      "state": "closed",
+      "kind": "pull_request",
+      "title": "docs(coord): index additional third-party reference intake"
+    },
+    {
+      "number": 29,
+      "state": "closed",
+      "kind": "pull_request",
+      "title": "docs(coord): index isolated reference archive"
+    },
+    {
+      "number": 28,
+      "state": "closed",
+      "kind": "pull_request",
+      "title": "docs(references): verified Hardkernel donor intake and differential evidence"
+    },
+    {
+      "number": 27,
+      "state": "closed",
+      "kind": "pull_request",
+      "title": "docs(references): official CloudShell2 JMS561 failure history and donor tools"
+    },
+    {
+      "number": 26,
+      "state": "closed",
+      "kind": "issue",
+      "title": "[Reference] Hardkernel CloudShell2 JMS561 revision history, SMART failure and RAID manager"
+    },
+    {
+      "number": 25,
+      "state": "closed",
+      "kind": "pull_request",
+      "title": "docs(references): 4PDA JMS56x evidence and comparative tooling"
+    },
+    {
+      "number": 24,
+      "state": "closed",
+      "kind": "issue",
+      "title": "[Research reference] 4PDA dual-bay JMS56x reports and comparative firmware tooling"
+    },
+    {
+      "number": 23,
+      "state": "closed",
+      "kind": "pull_request",
+      "title": "docs(references): iXBT JMS56x research evidence and tool leads"
+    },
+    {
+      "number": 22,
+      "state": "closed",
+      "kind": "issue",
+      "title": "[Research reference] iXBT USB-SATA forum evidence and donor-tool leads"
+    },
+    {
+      "number": 21,
+      "state": "open",
+      "kind": "pull_request",
+      "title": "[W07/tooling] Ghidra JMS56x experimental W2 processor and verified SPI importer"
+    },
+    {
+      "number": 20,
+      "state": "open",
+      "kind": "issue",
+      "title": "[W07/tooling] Experimental JMS56x Ghidra processor profile"
+    },
+    {
+      "number": 19,
+      "state": "closed",
+      "kind": "pull_request",
+      "title": "ci(coord): read-only live index and integration checks"
+    },
+    {
+      "number": 18,
+      "state": "closed",
+      "kind": "pull_request",
+      "title": "docs(coord): synchronize research checkpoints and shared evidence"
+    },
+    {
+      "number": 17,
+      "state": "open",
+      "kind": "issue",
+      "title": "[COORD] Cross-stream synchronization and reproducible research integration"
+    },
+    {
+      "number": 16,
+      "state": "open",
+      "kind": "pull_request",
+      "title": "[W07/emulator] ORICO virtual laboratory — original logical W1 startup and service loop"
+    },
+    {
+      "number": 15,
+      "state": "open",
+      "kind": "issue",
+      "title": "[W07/emulator] Offline JMS56x virtual laboratory — SPI intake and CPU boundary"
+    },
+    {
+      "number": 14,
+      "state": "open",
+      "kind": "pull_request",
+      "title": "[W01] Recover Window1 scrambling and inner checksum"
+    },
+    {
+      "number": 13,
+      "state": "closed",
+      "kind": "pull_request",
+      "title": "W01: MPTool evidence, Window1 measurements and Always On requirement"
+    },
+    {
+      "number": 12,
+      "state": "closed",
+      "kind": "pull_request",
+      "title": "W02: mixed HDD/SSD matrix, LUN indexing and vendor tooling leads"
+    },
+    {
+      "number": 11,
+      "state": "open",
+      "kind": "pull_request",
+      "title": "W05: actual E: read timeout and dual-LUN removal incident"
+    },
+    {
+      "number": 10,
+      "state": "open",
+      "kind": "pull_request",
+      "title": "W08: offline image builder, dual CRC verification and guarded manifests"
+    },
+    {
+      "number": 9,
+      "state": "closed",
+      "kind": "pull_request",
+      "title": "W04: verify FLUSH completion gate and trace cache/FUA flags"
+    },
+    {
+      "number": 8,
+      "state": "open",
+      "kind": "issue",
+      "title": "[W08] Patch integration, validation and release gates"
+    },
+    {
+      "number": 7,
+      "state": "open",
+      "kind": "issue",
+      "title": "[W07] Offline analyzer, evidence index and reproducibility"
+    },
+    {
+      "number": 6,
+      "state": "open",
+      "kind": "issue",
+      "title": "[W06] Physical flash and isolated validation rig"
+    },
+    {
+      "number": 5,
+      "state": "open",
+      "kind": "issue",
+      "title": "[W05] USB disconnect and per-disk recovery (F07/F08)"
+    },
+    {
+      "number": 4,
+      "state": "open",
+      "kind": "issue",
+      "title": "[W04] Write durability: cache, FLUSH, FUA and NCQ (F04–F06)"
+    },
+    {
+      "number": 3,
+      "state": "open",
+      "kind": "issue",
+      "title": "[W03] UNMAP / TRIM validation and target safety (F02/F03)"
+    },
+    {
+      "number": 2,
+      "state": "open",
+      "kind": "issue",
+      "title": "[W02] HDD/SSD identification and LUN mapping (F01/F02)"
+    },
+    {
+      "number": 1,
+      "state": "open",
+      "kind": "issue",
+      "title": "[W01] SPI banks, boot selection and recovery map"
+    }
+  ],
+  "open_prs": [
+    {
+      "number": 38,
+      "head": "docs/audit-f05-20261203",
+      "head_sha": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+      "base_sha": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "draft": true,
+      "title": "AUDIT: F05 independent lineage review and scoped blockers (TASK-17-002)"
+    },
+    {
+      "number": 37,
+      "head": "docs/integration-f05-lineage-20261203",
+      "head_sha": "94d38d6371beb36f3465c211534808a6a2fedf29",
+      "base_sha": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "draft": true,
+      "title": "INT TASK-17-001: F05 evidence lineage and durable recovery state"
+    },
+    {
+      "number": 36,
+      "head": "docs/lead-activation-20261203",
+      "head_sha": "b0455e395eac9fad212d57fd93871831bb8e0db6",
+      "base_sha": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "draft": false,
+      "title": "LEAD: operational activation brief and recovery state"
+    },
+    {
+      "number": 34,
+      "head": "docs/infra-recovery-20261203",
+      "head_sha": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+      "base_sha": "af824d57fcc004bfb7fdcfd5e55e2f842b1e840e",
+      "draft": true,
+      "title": "Infrastructure: ATL recovery and isolated worktree checkpoint"
+    },
+    {
+      "number": 21,
+      "head": "research/W07-ghidra-jms56x",
+      "head_sha": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+      "base_sha": "94af7033f4e7c4a4a05e7f4e1439631f050a8617",
+      "draft": true,
+      "title": "[W07/tooling] Ghidra JMS56x experimental W2 processor and verified SPI importer"
+    },
+    {
+      "number": 16,
+      "head": "research/emulator",
+      "head_sha": "4a51d5c241f683bfeff8e4289d0fa41a94910ad2",
+      "base_sha": "db5264c15f0b27717d10fb68461862c2f5b2a668",
+      "draft": true,
+      "title": "[W07/emulator] ORICO virtual laboratory — original logical W1 startup and service loop"
+    },
+    {
+      "number": 14,
+      "head": "research/W01-mptool-deep",
+      "head_sha": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "base_sha": "db5264c15f0b27717d10fb68461862c2f5b2a668",
+      "draft": true,
+      "title": "[W01] Recover Window1 scrambling and inner checksum"
+    },
+    {
+      "number": 11,
+      "head": "research/W05-incident-20261201",
+      "head_sha": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+      "base_sha": "db5264c15f0b27717d10fb68461862c2f5b2a668",
+      "draft": true,
+      "title": "W05: actual E: read timeout and dual-LUN removal incident"
+    },
+    {
+      "number": 10,
+      "head": "research/W08-offline-builder",
+      "head_sha": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "base_sha": "db5264c15f0b27717d10fb68461862c2f5b2a668",
+      "draft": true,
+      "title": "W08: offline image builder, dual CRC verification and guarded manifests"
+    }
+  ],
+  "delta_after_sample": [],
+  "reconciled": [
+    {
+      "topic": "W04 vs F05",
+      "disposition": "Local wait gate/preservation and later loss before staging coexist; scoped AUDIT metadata pass, not physical proof."
+    },
+    {
+      "topic": "Classic V1/V2 vs downstream",
+      "disposition": "V2 improvement upstream does not cover seeded downstream ownership; abstract oracle does not prove execution."
+    },
+    {
+      "topic": "W08 compiler pending vs INFRA actual",
+      "disposition": "Fresh compiler/link completed at exact same 13 source blobs; prior NOT RUN remains historical, full qualifier/uCsim not run."
+    },
+    {
+      "topic": "W01 RPM vs DIAG",
+      "disposition": "Cached identity and reported nonrotating page do not establish physical map/current generation; separate original semantics and NAS policy."
+    },
+    {
+      "topic": "DIAG 7j/7k",
+      "disposition": "031 pending changed to actual scoped success; 040 remains NOT RUN; logical address not bay."
+    },
+    {
+      "topic": "GHIDRA historical sweep vs tool access",
+      "disposition": "All 16 repeats completed, current real tool/native qualification remains unavailable. Finite CODE data not global free-space proof."
+    },
+    {
+      "topic": "W08 capacity",
+      "disposition": "Stable arithmetic and explicit mutation counterexamples have different conditions; no physical interleaving claim."
+    },
+    {
+      "topic": "EMU UART",
+      "disposition": "Isolated epoch tests complete, native current checkpoint not qualified; no conflict."
+    },
+    {
+      "topic": "LEAD queue snapshot",
+      "disposition": "PR36 is historical activation; current task revisions #7378814543/5516/6405 govern, do not edit LEAD-owned state."
+    }
+  ],
+  "audit_queue": [
+    {
+      "key": "F05-closure",
+      "priority": "P0",
+      "state": "waiting_new_evidence",
+      "formal_blockers": [
+        "BLK-AUD-TASK-17-002-02-01",
+        "BLK-AUD-TASK-17-002-02-02",
+        "BLK-AUD-TASK-17-002-02-03"
+      ],
+      "evidence": [
+        "CLAIM-INT-0001@1",
+        "CLAIM-INT-0002@1"
+      ],
+      "owners": [
+        "CLASSIC",
+        "W01",
+        "EMU",
+        "GHIDRA",
+        "W08"
+      ],
+      "needed": "New exact independent original/candidate lifecycle evidence with separate oracle, immutable owner/generation, error retention and real completion/retirement; target layout/ABI/CODE/IRQ and authorized physical gates when appropriate.",
+      "review_trigger": "Material new evidence meeting specific blocker closure conditions; no re-review of unchanged lineage metadata."
+    },
+    {
+      "key": "F03-coherence",
+      "priority": "P0",
+      "state": "critical_risk_pending_actual_producer_evidence",
+      "formal_blockers": [],
+      "evidence": [
+        "CLAIM-INT-0004@1"
+      ],
+      "owners": [
+        "W01",
+        "CLASSIC",
+        "W08",
+        "EMU"
+      ],
+      "needed": "Authoritative current capacity/owner generation, actual producer/consumer and descriptor lifetime, independent validation of stable checked range through commit; not another explicit synthetic table swap.",
+      "review_trigger": "Concrete new coherence evidence or defined affected candidate promotion; not a new formal AUDIT blocker assigned by INT."
+    },
+    {
+      "key": "carry-source-pilot",
+      "priority": "P1",
+      "state": "ready_for_scoped_source_contract_review_when_LEAD_reserves_promotion",
+      "formal_blockers": [],
+      "evidence": [
+        "ABI-INT-0001@1",
+        "ABI-INT-0002@1",
+        "MOD-INT-0003@1",
+        "MOD-INT-0004@1",
+        "TEST-INT-0001@1"
+      ],
+      "owners": [
+        "INT",
+        "W08",
+        "GHIDRA"
+      ],
+      "needed": "Review pinned historic original ABI/caller and candidate differential lineage, exact source and link hashes; preserve two placements and one source identity. For target adoption require actual composition/CODE-as-data/IRQ and affected regressions.",
+      "review_trigger": "One defined narrow source/contract adoption review after LEAD reserves scope; do not repeat already executed identical compiler run."
+    },
+    {
+      "key": "identity-capacity",
+      "priority": "P1",
+      "state": "host_candidates_staged_mapping_pending",
+      "formal_blockers": [],
+      "evidence": [
+        "CLAIM-INT-0003@1",
+        "MOD-INT-0008@1",
+        "MOD-INT-0009@1"
+      ],
+      "owners": [
+        "W01",
+        "DIAG",
+        "CLASSIC",
+        "W08"
+      ],
+      "needed": "Actual admission and current owner/generation, physical selector mapping, fresh identity; independently review host-only semantic and NAS policy separately when adoption is proposed.",
+      "review_trigger": "Specific host-only/source promotion or hardware mapping evidence. Do not review every reconstruction increment."
+    },
+    {
+      "key": "CODE-ABI-composition",
+      "priority": "P1",
+      "state": "target_gate_pending",
+      "formal_blockers": [],
+      "evidence": [
+        "CLAIM-INT-0005@1",
+        "CLAIM-INT-0007@1"
+      ],
+      "owners": [
+        "GHIDRA",
+        "EMU",
+        "W08"
+      ],
+      "needed": "Exact target affected CODE-data domains, entry/return, stack/bank/IRQ and placement constraints; actual qualified environment. Preserve unknown domains, do not repeat historical sweep.",
+      "review_trigger": "Defined target composition review, concrete material new contradiction or closure witness."
+    },
+    {
+      "key": "standby-parking",
+      "priority": "P1",
+      "state": "no_setting_change_authorized",
+      "formal_blockers": [],
+      "evidence": [
+        "CLAIM-INT-0008@1"
+      ],
+      "owners": [
+        "DIAG",
+        "CLASSIC",
+        "LEAD",
+        "OWNER"
+      ],
+      "needed": "Read-only 040 controls if specifically approved; establish original setter acceptance/commit/persistence/rollback and preserve flush/explicit stop/parking; actual physical effect only via separately authorized isolated test.",
+      "review_trigger": "Specific proposed setting change or release qualification; no routine ARCH escalation."
+    }
+  ],
+  "role_needs": [
+    {
+      "role": "W01",
+      "needed": "Current original admission/immutable logical owner/generation and authoritative capacity producer; link discovery and identity freshness to consumers; AEA8/remaining continuations only where dependency requires.",
+      "avoid": "No J3v/J3w or J3r standalone re-run on unchanged pins."
+    },
+    {
+      "role": "DIAG",
+      "needed": "Keep physical 030/031 scoped observation; provide 040 read-only result only with explicit operation consent and new meaningful observation/mapping evidence; no setter test without separate approval.",
+      "avoid": "No repeat 030/031 unchanged; no raw reports in GitHub."
+    },
+    {
+      "role": "CLASSIC",
+      "needed": "Use existing abstract acceptance contract and original retirement counterexample to specify actual owner/generation/error lifetime evidence and independent candidate validation; preserve protective paths.",
+      "avoid": "No repeat abstract 1600/64000 or downstream seeded matrix without changed scope."
+    },
+    {
+      "role": "EMU",
+      "needed": "Actual current native runner regression and reset-origin mode6 continuation, then independently specified lifecycle/ownership checks for F05 and capacity; coordinate permitted checkout with INFRA.",
+      "avoid": "No re-run isolated UART mocks merely to count tests."
+    },
+    {
+      "role": "GHIDRA",
+      "needed": "Actual qualified Ghidra/JDK25/native route; targeted ABI/CODE data/entry/IRQ evidence for narrow pilot and affected ownership paths.",
+      "avoid": "Do not repeat 16 historical series or treat finite reads as global exclusion."
+    },
+    {
+      "role": "W08",
+      "needed": "Consume actual INFRA source-only compile evidence on 13 unchanged blobs; maintain target module hash/placement and profile separation; actual full owner-local qualifier when prerequisites/permission met.",
+      "avoid": "No duplicate fresh compiler request for same pins; no blocked profile promotion or export."
+    },
+    {
+      "role": "INFRA",
+      "needed": "Provide permitted reproducible native EMU and real GHIDRA environment, minimal existing CI reconciliation only with LEAD; full validation of new staging delta can be batched in existing tooling.",
+      "avoid": "No repeat 22 validated samples or fresh compile unless pins changed; no new workflow or unauthorized resource."
+    },
+    {
+      "role": "AUDIT",
+      "needed": "Consume existing F05 metadata pass and three blocker conditions, review only new closure evidence or defined adoption review.",
+      "avoid": "No duplicate F05 metadata audit."
+    },
+    {
+      "role": "LEAD",
+      "needed": "Register this intake/checkpoint and exact role pointers, acknowledge staged-only scope; reserve narrow adoption task if appropriate and consolidate environment dependencies.",
+      "avoid": "No need to interrupt ongoing research."
+    },
+    {
+      "role": "ARCH",
+      "needed": "No strategic decision required on present evidence.",
+      "avoid": "No routine escalation."
+    },
+    {
+      "role": "OWNER/W06",
+      "needed": "Physical recovery/durability/parking and setting operations only with separate specific authorization and safe isolated setup.",
+      "avoid": "No device action in INT scope."
+    }
+  ],
+  "staged_tree_readback": {
+    "commit": "94d38d6371beb36f3465c211534808a6a2fedf29",
+    "count": 41,
+    "records": [
+      {
+        "path": "docs/integration/staging/abi/ABI-INT-0001.json",
+        "blob": "0c35ef22005d545d3790343811632cb3f4249e4b"
+      },
+      {
+        "path": "docs/integration/staging/abi/ABI-INT-0002.json",
+        "blob": "e6c462bdecb4c68f13bd574a91a439a34d2d6152"
+      },
+      {
+        "path": "docs/integration/staging/claim/CLAIM-INT-0001.json",
+        "blob": "34dd242af6a09d99bb397813a3f9c75fc5d4c715"
+      },
+      {
+        "path": "docs/integration/staging/claim/CLAIM-INT-0002.json",
+        "blob": "dd3158391b0de0e879ef46b1f343a087a2b69fcd"
+      },
+      {
+        "path": "docs/integration/staging/claim/CLAIM-INT-0003.json",
+        "blob": "907609916b381daa1418208edff4a5b54bd281a7"
+      },
+      {
+        "path": "docs/integration/staging/claim/CLAIM-INT-0004.json",
+        "blob": "fbce77b40f998e4e8fd2eb82b0ee37c562f57fad"
+      },
+      {
+        "path": "docs/integration/staging/claim/CLAIM-INT-0005.json",
+        "blob": "1ba2f719fea6bfc584c2d85ba46726eacd920e0b"
+      },
+      {
+        "path": "docs/integration/staging/claim/CLAIM-INT-0006.json",
+        "blob": "423cde244cd55a846d08c95dbc024ca3eb5276aa"
+      },
+      {
+        "path": "docs/integration/staging/claim/CLAIM-INT-0007.json",
+        "blob": "9766c583256cdadb410c41c2bc55b89c50baf4b7"
+      },
+      {
+        "path": "docs/integration/staging/claim/CLAIM-INT-0008.json",
+        "blob": "4e2ab4aeaeea000a50665539b67424c05a9ff234"
+      },
+      {
+        "path": "docs/integration/staging/claim/CLAIM-INT-0009.json",
+        "blob": "a32da51fb7f2a53feb47dc56ea3f8f4c64c4a1b7"
+      },
+      {
+        "path": "docs/integration/staging/entry/EP-INT-0001.json",
+        "blob": "1b20a1917c0dc54bea78fc0d5202199f9a8351c5"
+      },
+      {
+        "path": "docs/integration/staging/entry/EP-INT-0002.json",
+        "blob": "d80b846fd74a126f6d2b5edf17fd7db2853e9ea4"
+      },
+      {
+        "path": "docs/integration/staging/evidence/EVID-INT-0001.json",
+        "blob": "9a6715512ff72e9fe20f1bad9f2a74d7e8f73d1b"
+      },
+      {
+        "path": "docs/integration/staging/evidence/EVID-INT-0002.json",
+        "blob": "b72812b52bf31cbf16743f957a108deef08f7362"
+      },
+      {
+        "path": "docs/integration/staging/evidence/EVID-INT-0003.json",
+        "blob": "fb3662ce0bc882e72b9bb7050e523567def0e91a"
+      },
+      {
+        "path": "docs/integration/staging/evidence/EVID-INT-0004.json",
+        "blob": "46566a591c8578efc87f4a66d0e50e1f29d75a23"
+      },
+      {
+        "path": "docs/integration/staging/evidence/EVID-INT-0005.json",
+        "blob": "6c0d757a5418a504ba16c0520b29e1299af6dd6e"
+      },
+      {
+        "path": "docs/integration/staging/evidence/EVID-INT-0006.json",
+        "blob": "7d68a079321056e35155d940de0135c7a9a3f9c4"
+      },
+      {
+        "path": "docs/integration/staging/evidence/EVID-INT-0007.json",
+        "blob": "9f6e81dcdc3db276d8a646f2929da0d3394e6298"
+      },
+      {
+        "path": "docs/integration/staging/evidence/EVID-INT-0008.json",
+        "blob": "e5ad25a786109d7d160f5c728c16e852a31dddb7"
+      },
+      {
+        "path": "docs/integration/staging/evidence/EVID-INT-0009.json",
+        "blob": "d627ecb9b6f5f6953c0626608f78c69fa6313377"
+      },
+      {
+        "path": "docs/integration/staging/evidence/EVID-INT-0010.json",
+        "blob": "3c06e22a913f6c1d0817ac501375afb6bb993202"
+      },
+      {
+        "path": "docs/integration/staging/evidence/EVID-INT-0011.json",
+        "blob": "cbddf79b31770ccb0274caed10a0cc88b94a35c8"
+      },
+      {
+        "path": "docs/integration/staging/evidence/EVID-INT-0012.json",
+        "blob": "81dd5bb1b05f5bf5a1f47e88809a46c036b4af08"
+      },
+      {
+        "path": "docs/integration/staging/evidence/EVID-INT-0013.json",
+        "blob": "0e74dc98b7601cf1c1a63121f2392d822f1073b0"
+      },
+      {
+        "path": "docs/integration/staging/evidence/EVID-INT-0014.json",
+        "blob": "f4ef1f2134fd4ab6de82ada22f83bd169321bdb6"
+      },
+      {
+        "path": "docs/integration/staging/function/FN-INT-0001.json",
+        "blob": "4e0e0a67f078d14e090928c512245bb0a2fdd7f3"
+      },
+      {
+        "path": "docs/integration/staging/function/FN-INT-0002.json",
+        "blob": "366c94bef2fa1dbd73fe41cb6241ed5d7cf78681"
+      },
+      {
+        "path": "docs/integration/staging/module/MOD-INT-0001.json",
+        "blob": "c06d79963ffd19265c4b78e13ea11befaa3fab27"
+      },
+      {
+        "path": "docs/integration/staging/module/MOD-INT-0002.json",
+        "blob": "689ac5c522d79ab6a6576a3ba7e71cdbaab5335a"
+      },
+      {
+        "path": "docs/integration/staging/module/MOD-INT-0003.json",
+        "blob": "0af1bb97d28c392b0c8bd741ce91dfbff38ecd61"
+      },
+      {
+        "path": "docs/integration/staging/module/MOD-INT-0004.json",
+        "blob": "d90f25e8c5715ac171875d0e11ed22507f37c198"
+      },
+      {
+        "path": "docs/integration/staging/module/MOD-INT-0005.json",
+        "blob": "86220f2249e2cb97acfb29214db3fdb6e4abc8e9"
+      },
+      {
+        "path": "docs/integration/staging/module/MOD-INT-0006.json",
+        "blob": "a6f020e832486c26ac9ac54e27d3770d51afbc33"
+      },
+      {
+        "path": "docs/integration/staging/module/MOD-INT-0007.json",
+        "blob": "68fba96f61407d0e6bf757729966928836a4ddd7"
+      },
+      {
+        "path": "docs/integration/staging/module/MOD-INT-0008.json",
+        "blob": "3bf082ef20465c77985c568086c2d950950614e9"
+      },
+      {
+        "path": "docs/integration/staging/module/MOD-INT-0009.json",
+        "blob": "9b03b1b4012bc818a23510f86e9d5331826dfc77"
+      },
+      {
+        "path": "docs/integration/staging/test/TEST-INT-0001.json",
+        "blob": "8cf928ad626bd325b0d205329c33fe4b946eebbd"
+      },
+      {
+        "path": "docs/integration/staging/test/TEST-INT-0002.json",
+        "blob": "0363491e4433a585d29e9073eedb7b3531ada767"
+      },
+      {
+        "path": "docs/integration/staging/test/TEST-INT-0003.json",
+        "blob": "9ddce44070c164dd676d3314ea4cddd1665946d8"
+      }
+    ]
+  },
+  "limitations": [
+    "No current formal canonical promotion or source relocation; no shared/ changes.",
+    "Intake of reports/RESULT and source metadata, not independent firmware execution.",
+    "Metadata/semantic subset validation only for new staging; broader source body classification, historical issue/PR full contents, private inputs and physical qualification incomplete."
+  ]
+}
