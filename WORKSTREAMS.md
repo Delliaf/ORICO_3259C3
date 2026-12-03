@@ -1,16 +1,20 @@
 # Workstream synchronization — current checkpoint 2026-12-03
 
-Coordinator [#17](https://github.com/Delliaf/ORICO_3259C3/issues/17). [Current checkpoint inventory](coordination/current.json) is a dated index of reviewed handoffs, **not an integrated source tree or release**. The historical [integration manifest](coordination/manifest.json) remains unchanged for reproducibility. Use live PR heads before each task; do not reset/rebase or change scope solely because the index changed.
+Coordinator [#17](https://github.com/Delliaf/ORICO_3259C3/issues/17). [Current checkpoint inventory](coordination/current.json) is a dated index of observed handoffs, **not an integrated source tree or release**. The historical [integration manifest](coordination/manifest.json) remains unchanged for reproducibility. Use live PR heads before each task; do not reset/rebase or change scope solely because the index changed.
 
-| Active stream | Issue / PR | Reviewed head | Checkpoint / next |
+| Active stream | Issue / PR | Observed head | Checkpoint / next |
 |---|---|---|---|
-| W08 | #8 / [#10](https://github.com/Delliaf/ORICO_3259C3/pull/10) | [2864602a4a84](https://github.com/Delliaf/ORICO_3259C3/commit/2864602a4a844fe493950ebdee853c184c2d10ac) | W08.15. Establish reachable CODE-as-data ranges; qualify linked helpers and EXP05 independently; no combined release. |
-| W05 | #5 / [#11](https://github.com/Delliaf/ORICO_3259C3/pull/11) | [afe753527e59](https://github.com/Delliaf/ORICO_3259C3/commit/afe753527e59cbefafbf0458211ff3a7acc4f2b2) | ABI15 abort ownership; R1 unchanged. Prove tag/context ownership, complete response and recovery path; retain errors and isolate ports. |
-| W01 + DIAG | #1 / [#14](https://github.com/Delliaf/ORICO_3259C3/pull/14) | [84ed3d5dc1eb](https://github.com/Delliaf/ORICO_3259C3/commit/84ed3d5dc1eb173b3c223112f867d2959d1cd829) | Phase23D / DIAG.2i. Actual W2 queue, foreground and ATA descriptor paths; 54D0/bit23, C013 boot, IRQ bit7B, ABD3 and CODE-pointer source ranges. DIAG: clock/pinmux, management carrier and offline adapters. |
-| W07/emulator | #15 / [#16](https://github.com/Delliaf/ORICO_3259C3/pull/16) | [46f0959e5d10](https://github.com/Delliaf/ORICO_3259C3/commit/46f0959e5d10329efa74ee113bb912de3888a92c) | E4A-W2-C013 / ABI15. Continue W2 D0C0 through strict MMIO boundaries, BAB8/C09B and 240B; real ingress, handover, concurrent two-port behavior. |
-| W07/Ghidra | #20 / [#21](https://github.com/Delliaf/ORICO_3259C3/pull/21) | [ed7c0b1eacfd](https://github.com/Delliaf/ORICO_3259C3/commit/ed7c0b1eacfdb84e2cc23238d9442cf0eaa988b0) | W1 RAID descriptor/transfer contracts. EC1A/AD44, W2 C013/240B, per-function ABI and W01 classification; CODE-pointer provenance. |
+| W08 | #8 / [#10](https://github.com/Delliaf/ORICO_3259C3/pull/10) | [981c6cbc454f](https://github.com/Delliaf/ORICO_3259C3/commit/981c6cbc454f03fcb9bb526ab9ed8182e044f0b5) | W08.32. Retain seven exact source-only compile results; continue builder reliability, profile separation and scoped qualification as prerequisites permit. |
+| W05 | #5 / [#11](https://github.com/Delliaf/ORICO_3259C3/pull/11) | [46c4bbc90d59](https://github.com/Delliaf/ORICO_3259C3/commit/46c4bbc90d59c324648a69b79e4d373b7407a654) | F05 acceptance contract; bounded evidence. Prioritize data integrity and safe recovery evidence, use shared dependency results; no affected promotion until audit blockers close. |
+| W01 + DIAG | #1 / [#14](https://github.com/Delliaf/ORICO_3259C3/pull/14) | [545fd2f64280](https://github.com/Delliaf/ORICO_3259C3/commit/545fd2f642801f2ed9ef6265773432dd569aa29f) | W01 J3w / DIAG 7k. Prioritize shared data-integrity and identity evidence; DIAG preserve bounded observations and only propose specifically authorized checks. |
+| W07/emulator | #15 / [#16](https://github.com/Delliaf/ORICO_3259C3/pull/16) | [4a51d5c241f6](https://github.com/Delliaf/ORICO_3259C3/commit/4a51d5c241f683bfeff8e4289d0fa41a94910ad2) | UART epoch; native qualification pending. Coordinate permitted reproducible environment once with INFRA; independent validation within defined scope, no duplicate historical work. |
+| W07/Ghidra | #20 / [#21](https://github.com/Delliaf/ORICO_3259C3/pull/21) | [84a6effa1644](https://github.com/Delliaf/ORICO_3259C3/commit/84a6effa1644bb1a8d2471f6710d1f8f7454f523) | Bounded CODE observation; historical replay complete. Use prior evidence, target missing contract/coverage evidence; coordinate qualified tool availability with INFRA. |
 
 W01 and DIAG share PR14 but retain separate owned paths. W05 Classic, W08 Native/Hybrid, emulator and Ghidra continue on existing branches. No combined qualification; CODE-as-data reads can expose modified instructions; no hardware/release approval.
+
+
+## Operational coordination after ADR-0003
+See [CURRENT_BRIEF](docs/architect/CURRENT_BRIEF.md) and [#17](https://github.com/Delliaf/ORICO_3259C3/issues/17) for accepted review deliveries, two ready follow-up tasks and the four scoped blockers. INT/AUDIT do not gate routine research. INFRA coordinates shared tooling once. No global waiting, no target/profile promotion implied. Previous index is preserved at [8b14fbff2c18](https://github.com/Delliaf/ORICO_3259C3/blob/8b14fbff2c18f6a0a738ad2eaafa80e5a4ce239b/WORKSTREAMS.md).
 
 ## Accepted historical research in main
 
@@ -18,7 +22,7 @@ W01 and DIAG share PR14 but retain separate owned paths. W05 Classic, W08 Native
 - PR #12 (W02), merge f8809bc15bbe: 900 bounded checks PASS. Technical issue #2 remains open.
 - PR #13 (W01 early), merge c55a090a2404: 10 decoder rejections and 3 byte spans reproduced. Technical issue #1 remains open.
 
-Reference intake issues #22/#24/#26 completed; their reports and archive pins remain accessible. W02 #2, W03 #3, W04 #4, W06 #6, common tools #7, coordinator #17 remain open. No new task reservation implied. W06 [board identification](hardware/BOARD-20261203.md): owner reports physical JMS561U, likely 512KiB SPI; exact electrical wiring unknown; photographs/bench deferred.
+Reference intake issues #22/#24/#26 completed; their reports and archive pins remain accessible. W02 #2, W03 #3, W04 #4, W06 #6, common tools #7, coordinator #17 remain open. No new technical task reservation implied. See CURRENT_BRIEF for management task reservations. W06 [board identification](hardware/BOARD-20261203.md): owner reports physical JMS561U, likely 512KiB SPI; exact electrical wiring unknown; photographs/bench deferred.
 
 ## Branch policy
 
