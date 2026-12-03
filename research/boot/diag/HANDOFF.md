@@ -131,3 +131,7 @@ REPORT_FF_STATUS.md / FF_RESULTS.json / audit_ff.py. Actual28D1 fixed7 CODE byte
 ## READ BUFFER local response/address/counter
 
 REPORT_READ_BUFFER.md / READ_BUFFER_RESULTS.json / audit_3c.py. 73481 original local scenarios twice:1064 fixed response,1143 conditional high address +2,118A short nonzero or1024-byte staging clear,1243 all65536 remaining counter values. 70Bx hardware transfer remains unknown, no direct CPU/ROM access or new live command. 3C separate from DF FA confirmed backup. Next unresolved ROM/address-space mapping and actual transfer boundaries, W01 event correlation. No release.
+
+## Direct flow closure and SFR callback audit
+
+REPORT_ROM_EDGES.md / ROM_EDGE_RESULTS.json / audit_rom_edges.py. 11481 direct branch/call targets inside same classified view; 38 computed JMP. 112 literal W1 A2/A3,B2/B3 pairs all known local addresses,11 consumer prefixes;2704 paired local tests twice, no physical SFR/IRQ/ROM claim. Owner021 ATA IDENTIFY candidate word217=5400, word169=1, cached4C00..07 zero independently matched current W01, non-atomic provenance unresolved. Next remaining computed and stack targets, physical CODE mapping, event correlation, no new live commands/release.
