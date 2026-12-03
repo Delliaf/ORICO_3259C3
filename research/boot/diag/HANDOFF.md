@@ -305,3 +305,7 @@ REPORT_DIAG8P.md: Strict native CPU 0/512 reconnect -> only SFR0x8D exact writes
 ## DIAG.8q — native original callback dispatch provenance
 
 REPORT_DIAG8Q.md: six D2DB literal writers and BB21 alternate setter, original 7C7B suffix via XDATA2 bit4 and 7CD0/5AE6 dynamic jump. 56/56 distinct positive paths, D2DB 48/48 returns and selects BB21; separately invoked next suffix 48/48 uses BB21. 2096 positive original instructions;8 strict bit4=0 paths stopped at unmodeled XDATA7054 PC7C85; wrong-oracle fails. Verified original both W2 views and exact repeated JSON SHA. Reset-to-setter/IRQ/real link not established; no hardware/release gate changes.
+
+## DIAG.8r — original callback shadow, cancel, and foreground gate
+
+REPORT_DIAG8R.md: actual W2 DCA2 saves IRAM callback into XDATA3422/23 and sets bit15, D2DB/DA0E restores on set; DD40 cancels. 288 save/cancel scenarios pass; original 7CB0 caller24/24; conditional original 7C7B gate64/64 (16 saved,48 skipped); chained 7C7B→staged original 4A48→D2DB→next selected callback64/64. Byte-identical repeat, two wrong-oracle traps. Crucially XDATA7058=0x14 is synthetic and source, reset, physical persistence and hardware IRQ admission unproven. No release/gate effect.
