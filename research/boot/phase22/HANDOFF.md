@@ -49,3 +49,7 @@ REPORT_23J3C.md, jm_w2_identify_context23.c, w2_identify_context23_test.py/.json
 ## Phase23J.3d
 
 REPORT_23J3D.md, jm_w2_identify_dispatch23.c, w2_identify_dispatch23_test.py/.json, reconstruction_registry23j3d.json. 1856 local comparisons,5504 reads/6176 writes/54720 original translation steps,768 explicit TI events, two identical runs and one rejected mutant. 5D06/97/25/33/3A callback suffixes, D695/BE41 stack clear/push, C8FE selection and distinct TX waits. SDCC4.5.0 exact source REL PASS, no target link/native. ATL ready own stale dirty CSV worktree left unchanged; host tests verified isolated owner-local archive. 4C04..07 also used by other command paths; RPM producer4C00..03 unproven. Next continuous callback chain, DMA/IRQ, RPM and5DB6/DF45. No hardware/patch/merge/release.
+
+## Phase23J.3e
+
+REPORT_23J3E.md, w2_identify_chain23.py/.json, reconstruction_registry23j3e.json. Same CPU original chained reference96 sessions/688 turns,6144 reads/108960 writes/377152 steps,96 external TI, twice exact and one rejected mutation. Explicit host callback driver and synthetic peripheral events. 16 each poll/status/transfer failure CBAD;16 initial state1 ->CE0F,16 observed-header reject ->CBAD,16 synthetic accepted state2 ->4B5D with observed capacity and TRIM propagation. No parser37B2/3 or4C00..03 access in 48 reaching5CCB. Not new C differential, native, physical DMA/scheduler or USB success. Next CE0F/D0A7/DD9A/C922/D042 and second IDENTIFY, RPM producer survey and5DB6/DF45. No hardware/patch/merge/release.
