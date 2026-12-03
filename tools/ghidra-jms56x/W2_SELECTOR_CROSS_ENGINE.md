@@ -16,3 +16,13 @@ Two exact successful native runs: W2_SELECTOR_NATIVE_PASS cases=544 steps=136072
     PRIVATE_NATIVE_RUN PRIVATE_W2.bin PRIVATE_TRACE.tsv
 
 Next qualify exact same cases in Ghidra and compare complete emitted state/ordered traces, then assess further selector/ABI provenance.
+
+## Independent Ghidra result
+
+Ghidra 12.2 / JDK25.0.5.1 restored ALU profile, actual original W2 P-code. Same 544 local caller cases as pinned native checkpoint: W2_SELECTOR_GHIDRA_PASS cases=544 steps=136072 code=23250 xdata=416 uart=832 checks=184496. Headless exit0, import succeeded, independent cmp exit0. All emitted rows byte-identical across engines (including 139264 compared IRAM bytes, ACC/B/PSW/SP/DPTR0/DPTR1/DPS/IE/SCON/SBUF, branch target, step count, ordered observed CODE/MOVX/UART events). SHA256 0465fd7a22dce1db1dae8d690b5b90eabcec0babe0c94a9902ca4faea4fa722f. Both engines match their table oracle. One actual Ghidra run, two native runs. This compares only captured relevant state; no full SFR/XRAM dump, IRQ, bus timing, physical UART or reset proof. 512 direct cases vary bank/SP/IE over keys, not Cartesian. 32 post-PIO starts use all13 named keys plus three defaults and two SP/IE choices. No assertion about actual target branch effects after computed jump. Native flat mode4 DPS0, Ghidra dynamic ALU DPS0, no claim of dual-DPTR UART equivalence outside DPS0.
+
+Tested Java SHA256 6735bc310ba12aaa20fb14ff974b0296958f472e7e1949240f4e1a4f749b23ec. Reproduction wrapper test_w2_selector_cross_engine.sh SHA256 4518f3d4b5fda953a54ad9fa5ace5d0949c7051897bd2afac88bffb612cd983c; shell syntax checked, equivalent component commands and final cmp actually executed; unified wrapper not separately rerun. Set JAVA_HOME to assigned JDK and install ALU profiles in own toolchain before invocation.
+
+    sh test_w2_selector_cross_engine.sh GHIDRA PRIVATE_W2.bin PINNED_NATIVE_CORE NEW_PRIVATE_OUT
+
+Next independent pointer producer/consumer prefix tests and W1 shared tails; all-path CODE-as-data domains remain TOP. No firmware, hardware, lifecycle, sibling, merge or release operations.
