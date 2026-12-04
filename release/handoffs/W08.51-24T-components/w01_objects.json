@@ -1,0 +1,63 @@
+{
+  "archive_bytes": 2492,
+  "archive_members": [
+    "jm_w2_short_control24.rel"
+  ],
+  "archive_name": "w01_semantic_w2_24t.lib",
+  "archive_sha256": "462ae5636d637d994446ccff9fc93d579a2e4b22a1d9c83cf04de1bfd5995753",
+  "baseline_eight_modules_replaced": false,
+  "compiler_source_commit": "31bbf4a7bef5fabf02982e8b9f9a73f63079d542",
+  "compiler_version": "SDCC : mcs51/z80/z180/r2k/r2ka/r3ka/sm83/tlcs90/ez80_z80/z80n/r800/ds390/TININative/ds400/hc08/s08/stm8/pdk13/pdk14/pdk15/mos6502/mos65c02/f8 TD- 4.5.0 #15242 (Linux)\npublished under GNU General Public License (GPL)",
+  "hal_and_rom_abi_binding_verified": false,
+  "hardware_validated": false,
+  "image_exported": false,
+  "independent_w01_rel_sha256": {
+    "jm_w2_short_control24.c": "418c66ae69892ad73449ba0a5cad2ab1417061cf895231bb12b234b79b5b6b3b"
+  },
+  "kind": "w01-w2-target-relocatable-extension",
+  "model": "small",
+  "module_count": 1,
+  "objects": {
+    "jm_w2_short_control24.c": {
+      "defined_symbols": [
+        ".__.ABS.",
+        "_jm_short_final_enable",
+        "_jm_short_submit_preset"
+      ],
+      "referenced_symbols": [
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "rel_bytes": 2204,
+      "rel_sha256": "418c66ae69892ad73449ba0a5cad2ab1417061cf895231bb12b234b79b5b6b3b",
+      "source_blob": "797201c9436b386a5dbb8553d214993aae976858"
+    }
+  },
+  "original_input_used": false,
+  "real_sdcc_compilation_per_source": 2,
+  "release_approved": false,
+  "required_sdcc_runtime_symbols": [],
+  "required_unbound_hardware_api": [
+    "_jm_xwrite",
+    "_jm_xwrite_PARM_2"
+  ],
+  "runtime_complete": false,
+  "schema": 1,
+  "source_git_blobs": {
+    "research/boot/phase22/jm_w2_short_control24.c": "797201c9436b386a5dbb8553d214993aae976858"
+  },
+  "source_set": "24t",
+  "stack_auto": false,
+  "standalone_firmware_built": false,
+  "target": "mcs51",
+  "target_placement_verified": false,
+  "toolchain_package_sha256": {
+    "sdcc-libraries_4.5.0+dfsg-1_all.deb": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+    "sdcc_4.5.0+dfsg-1_amd64.deb": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3"
+  },
+  "unresolved_symbols": [
+    "_jm_xwrite",
+    "_jm_xwrite_PARM_2"
+  ],
+  "w01_source_commit": "10ffd16594d3f4c91dd4a3e72dd4b72f9e4d2f86"
+}
