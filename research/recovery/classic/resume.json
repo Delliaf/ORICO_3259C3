@@ -11,8 +11,8 @@
     8,
     17
   ],
-  "verified_checkpoint": "b929b85271abc3fcd52cd704fcc5d9f2efa8b47f",
-  "observed_head": "b929b85271abc3fcd52cd704fcc5d9f2efa8b47f",
+  "verified_checkpoint": "0274a1cdec35c8c6b611967c0a3de8bcd59343f3",
+  "observed_head": "0274a1cdec35c8c6b611967c0a3de8bcd59343f3",
   "owned_paths": [
     "research/recovery/classic/"
   ],
@@ -356,8 +356,8 @@
     }
   ],
   "goal": "Smallest safe original-based NAS Edition Classic for owner JMS561U/project0565/105.1.0.7. Data integrity first. Preserve explicit STOP/FLUSH/parking/protection; truthful errors, correct identity, independent recovery, Always On and coherent cache/UNMAP. W08 packs; AUDIT reviews; OWNER release.",
-  "understanding": "Standalone F07 changes W2 CPU6A99 20 1A 03→02 6B 37 in both banks (6 payload,32 metadata). 019 proves source-produced synthetic-gated execution through F07; 020 proves bounded 7CDD original caller register reconvergence after transient DPL/DPH/PSW-parity/ACC divergence. 021 ORIGINAL RESET 64 native model foreground turns never reaches F07 and both images match there. Real timer/idle hours, interrupts, hardware bus/rails/parking and independence not modeled. Historical exact candidate exists, but first physical installation requires EQ1 external backup/EQ2 restore success and separate EQ3 scope/AUDIT/owner consent. No ETA derived. Do not mix with full NAS Edition target and W08 Native linker gaps.",
-  "current_state": "CLASSIC 021 tested the exact pinned original (6d2282...) vs exact historical F07 candidate (03dc...) FROM NATIVE RESET on both W2 views and two original LoopBus startup tuples: 4 paired CPU sessions,64 actual original native foreground turns PER IMAGE per case,256 turns/image, two internal and two external identical repeat reports. Full PC,IRAM,SFR,XDATA value/map trace and UART equal in all four paired contexts; natural CPU code enables EA84 and software bit10 as DIAG8x reports. Crucially NONE of the 4 contexts visits F07 PC6A99,7702/DADF/C746 or D2DB/BB21. Thus this is early non-activation/invariance evidence, not proof automatic physical spindle stop is prevented. Existing 019 source-produced F07 and 020 caller convergence remain separately bounded; real USB/IRQ/idle admission unknown. EQ0 paper READY; EQ1/2 NOT ADMITTED; EQ3 BLOCKED; all four AUDIT formal blockers OPEN.",
+  "understanding": "Standalone F07 changes W2 CPU6A99 20 1A 03→02 6B 37 in both banks (6 payload,32 metadata). 019 proves source-produced synthetic-gated execution through F07; 020 proves bounded 7CDD original caller register reconvergence after transient DPL/DPH/PSW-parity/ACC divergence. 021 ORIGINAL RESET 64 native model foreground turns never reaches F07 and both images match there. Real timer/idle hours, interrupts, hardware bus/rails/parking and independence not modeled. Historical exact candidate exists, but first physical installation requires EQ1 external backup/EQ2 restore success and separate EQ3 scope/AUDIT/owner consent. No ETA derived. Do not mix with full NAS Edition target and W08 Native linker gaps. Owner first-trial priority now HDD/SSD only. Existing EXP01 identity manifest exact dry-run verified, may remove 0001 SSD while leaving 0000 unknown. Correct per-port RPM from ATA IDENTIFY word217 not yet proven; no forced RPM/hardcoded HDD. W08 export held, EQ1/2 NOT ADMITTED EQ3 BLOCKED.",
+  "current_state": "Owner explicitly requests earliest trial with HDD rather than SSD identification; CLASSIC priority changed to isolated identity-only first experimental profile, no F07/r1/E2. Existing identity.json F01/F02 4 CODE byte exact image in-memory rebuild under current isolated lab from verified owner-original ZIP and pinned W08 builder; SHA256 e46835f9dbc0776f5f86a9dc5b039014429ac87c1c6c9bdc891a36f799a43bf9, size524288, 36 total byte differences (4 W2 CODE+32 metadata), 10 outer+2 inner checksums, config preserved. Critical caveat F01/F02 may change B1=0001 SSD -> B1=0000 rotation unknown, not guaranteed Win11 HDD; actual selected original RPM cache4C00 all zero and live accepted Word217 source not integrated. First physical try requires stock EQ1 external backup and admitted EQ2 stock restore/readback before candidate EQ3, not entire NAS Edition. No binary exported, no physical operations, no gate waiver.",
   "active_tasks": [
     "Legacy issue #5/PR11 CLASSIC; owner prioritizes Always On; existing F05 ownership and other Classic safety dependencies retained. No new TASK ID."
   ],
@@ -379,7 +379,8 @@
     "018: separate narrow declared-observation reviewer and isolated subprocess regression, exact GitHub sources verified; no repeated firmware matrices.",
     "019 new exact original-generated W2 callback through candidate F07 and dispatcher return: 64 native stock/candidate pairs per pass, 4 matching complete passes (2 invocations x 2 internal), 3 negative controls, concrete four-register SFR divergence in runtime-enabled half; schema-valid result and owned source/report.",
     "020 native original 7CDD two-way caller liveness and actual next-PC branch check: 128 original/candidate pairs per matrix, 2 internal passes × 2 identical CLI invocations, 3 negative oracles; all full state converges at first helper/callback frontier, no new image.",
-    "021 source-only native stock vs historical exact F07 candidate original reset W2 ordinary foreground: 4 paired contexts × 64 turns each image, two internal full passes × two exact external invocations, full PC/IRAM/SFR/XDATA/UART equality, zero 6A99 hits; targeted no-activation result and first-flash prerequisite boundaries documented without another fake long-duration idle clock."
+    "021 source-only native stock vs historical exact F07 candidate original reset W2 ordinary foreground: 4 paired contexts × 64 turns each image, two internal full passes × two exact external invocations, full PC/IRAM/SFR/XDATA/UART equality, zero 6A99 hits; targeted no-activation result and first-flash prerequisite boundaries documented without another fake long-duration idle clock.",
+    "Owner-directed HDD/SSD-only first-flash preflight: verified deterministic exact existing EXP01 identity profile with original owner source, W08 pinned builder, output SHA e46835f9..., 4 W2 CODE bytes+32 metadata, no export; published IDENTITY-ONLY-FIRST-TRIAL-PREFLIGHT-20261204.md and documented actual B1 unknown limitation."
   ],
   "unfinished": [
     "Actual cold boot and autonomous reset/reconnect event admission; independent original/candidate compatibility, CODE/ABI placement and W08 qualification.",
@@ -387,7 +388,8 @@
     "F05 owner/generation and error retention; F03 coherency; RPM, cache, FUA, peer recovery.",
     "Independent review of portable completion policy, real event provenance and target ABI/capacity/integration.",
     "020 narrowed 019 7CDD SFR mismatch for BOTH studied original caller branches to verified reconvergence; still require ordinary uninterrupted ingress and possible intervening IRQ/ROM/liveness, all explicit protection and cross-window preservation.",
-    "Physical actual stock idle mechanism and naturally produced F07 producer/trigger; cannot infer edit efficacy from 64 instruction-turn native boot where no 6A99 hit. Requires independent evidence or separately permitted physical stage later."
+    "Physical actual stock idle mechanism and naturally produced F07 producer/trigger; cannot infer edit efficacy from 64 instruction-turn native boot where no 6A99 hit. Requires independent evidence or separately permitted physical stage later.",
+    "Minimal identity-only experimental first physical application is NOT ready: no independent external SPI backup/restore (EQ1/2) and no qualified guaranteed HDD B1 producer. Before first candidate EQ3 obtain stage-specific LEAD/AUDIT/W08 OWNER approval. Do not equate media unknown with Windows HDD."
   ],
   "discarded_hypotheses": [
     "Do not globally suppress D695, reset, STOP/FLUSH, or set mode0E; no guessed rail or fixed RPM/TRIM inference.",
@@ -408,13 +410,15 @@
     "Tests are same-author repeats on Python 3.12.3, not independent review; Windows not executed.",
     "019 same native engine/oracle and manually selected 7702/7CCF turns; 64 cases do not prove autonomous producer, physical timer or safety of register divergence.",
     "020 covers original 7CDD JNB two software branches only to native 5905/5AEB and next opcode; synthetic XDATA3400 00/01 and manual scheduling, no physical or global ABI proof.",
-    "021 native original W2 64 foreground turns are model instruction cycles, NOT wall-clock idle, physical disk spindle stop or a natural USB/IRQ admission to F07. Matching states there is non-activation evidence, not full G2 qualification."
+    "021 native original W2 64 foreground turns are model instruction cycles, NOT wall-clock idle, physical disk spindle stop or a natural USB/IRQ admission to F07. Matching states there is non-activation evidence, not full G2 qualification.",
+    "Existing exact F01/F02 dry-run identity image only suppresses B1=0001 false-SSD in scoped fixtures; may leave 0000 unknown and cannot guarantee Windows MediaType=HDD. Separate G3 stock restore and physical experiment not yet run."
   ],
   "open_questions": [
     "Real host tag and queue-generation producers, actual IRQ admission, counter semantics and index stability; actual response delivery and durable media behavior.",
     "Verified physical bay mapping, fresh accepted IDENTIFY, GPIO rail semantics, complete CODE/ROM/ABI.",
     "Find ordinary original event, W2 turn and IRQ admission to 7702/7CCF; assess any preemption before 5905/5AEB and genuine XDATA3400 first-helper provenance.",
-    "How and when original physical idle event reaches CPU6A99, since original 64-turn native W2 reset foreground in 021 never visits it; is there an independently measured status/timer/IRQ path?"
+    "How and when original physical idle event reaches CPU6A99, since original 64-turn native W2 reset foreground in 021 never visits it; is there an independently measured status/timer/IRQ path?",
+    "Owner wants first flash to ensure Win11 HDD rather than SSD: demonstrate real physical selected IDENTIFY word217 and SCSI B1 correct nonzero RPM per bay, or prove that B1=0000 suffices for Windows under actual driver; do NOT claim from current original source alone."
   ],
   "consumed_results": [],
   "tests": [
@@ -668,8 +672,13 @@
     "W06 physical board mapping and isolated measurement not authorized/established; actual DIAG050 read-only evidence reconciled but not rail or nonvolatile proof.",
     "019 scoped 7CDD four-SFR difference remains factual, but 020 proves native reconvergence at both selected first-consumer frontiers. Global IRQ/ROM/original caller liveness still unqualified; NOT a new formal AUDIT blocker or release clearance."
   ],
-  "next_action": "Prioritize exact natural W2 idle/interrupt entry into original F07 at 6A99 (status000F physical provenance, dynamic dispatch/producer, W1/W2 cooperation), consume DIAG.8x native automatic EA84/bit10 and EMU status000F inventory as distinct original evidence. Distinguish no-hit native normal foreground (021) from 019 manually selected producer and 020 bounded caller reconvergence. No longer assume more virtual 64-turn repeats simulate HDD inactivity; seek independently established interrupt/status/time contract before testing timer. For FIRST FLASH the critical path is LEAD/DIAG/AUDIT/OWNER electrical EQ1 admission and matching external stock backup, separately permitted EQ2 stock restore/full readback, followed by reviewed EQ3 modified candidate admission/export; do not initiate physical operations or modified exports. Four AUDIT blockers unchanged; full Native NAS Edition linker separate.",
+  "next_action": "Highest owner priority: first single-purpose HDD/SSD identity correction, not No Auto Standby. W01/W02/GHIDRA trace actual staged per-physical-port ATA IDENTIFY word217 validity/freshness to RPM cache4C00 and SCSI VPD B1, prove good HDD vs SSD vs empty/invalid LUN and Windows MediaType before proposing stronger new manifest. Existing F01/F02 can be bounded preflash experiment only (B1=0000 unknown, not guaranteed HDD). Coordinate independent EQ1 electrical/programmer backup and EQ2 stock recovery through DIAG/LEAD/AUDIT/OWNER; no modified output/physical flash without EQ3. All four formal AUDIT blockers OPEN, W08 export hold OPEN. Preserve PR11 owned path and separate wider NAS Edition.",
   "details": [
+    {
+      "path": "research/recovery/classic/IDENTITY-ONLY-FIRST-TRIAL-PREFLIGHT-20261204.md",
+      "commit": "c088dee4c452be179bcb745d5596f7df6814f75d",
+      "blob": "fda7b2196bcaab797d7b2477089cba2e8951814e"
+    },
     {
       "path": "research/recovery/classic/qualify_standalone_natural_boot.py",
       "commit": "1478143f90b4821467c684d1529010fe305aab16",
