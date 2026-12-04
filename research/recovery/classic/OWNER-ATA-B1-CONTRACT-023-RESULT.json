@@ -1,0 +1,141 @@
+{
+  "actual_ata_identify_word217_bytes_dump_received": false,
+  "actual_unmodified_w2_code": [
+    {
+      "bank": 0,
+      "original_anchor_bytes": {
+        "0x20AD": "6008",
+        "0x20B7": "e540",
+        "0x20D2": "904c02",
+        "0x20DA": "904c00"
+      }
+    },
+    {
+      "bank": 1,
+      "original_anchor_bytes": {
+        "0x20AD": "6008",
+        "0x20B7": "e540",
+        "0x20D2": "904c02",
+        "0x20DA": "904c00"
+      }
+    }
+  ],
+  "candidate_firmware_executed": false,
+  "candidate_producer_implemented": false,
+  "disk_model": "WDC WD40EFAX-68JH4N1",
+  "driver_windows_media_type_after_candidate": null,
+  "firmware_exported": false,
+  "flashed_device": false,
+  "hypothetical_validity_oracle_cases": [
+    {
+      "ata_trim_available": false,
+      "ata_word217": "0x0000",
+      "valid_rotation_encoding_or_special": "0000"
+    },
+    {
+      "ata_trim_available": true,
+      "ata_word217": "0x0000",
+      "valid_rotation_encoding_or_special": "0000"
+    },
+    {
+      "ata_trim_available": false,
+      "ata_word217": "0x0001",
+      "valid_rotation_encoding_or_special": "0001"
+    },
+    {
+      "ata_trim_available": true,
+      "ata_word217": "0x0001",
+      "valid_rotation_encoding_or_special": "0001"
+    },
+    {
+      "ata_trim_available": false,
+      "ata_word217": "0x0002",
+      "valid_rotation_encoding_or_special": null
+    },
+    {
+      "ata_trim_available": true,
+      "ata_word217": "0x0002",
+      "valid_rotation_encoding_or_special": null
+    },
+    {
+      "ata_trim_available": false,
+      "ata_word217": "0x0400",
+      "valid_rotation_encoding_or_special": null
+    },
+    {
+      "ata_trim_available": true,
+      "ata_word217": "0x0400",
+      "valid_rotation_encoding_or_special": null
+    },
+    {
+      "ata_trim_available": false,
+      "ata_word217": "0x0401",
+      "valid_rotation_encoding_or_special": "0401"
+    },
+    {
+      "ata_trim_available": true,
+      "ata_word217": "0x0401",
+      "valid_rotation_encoding_or_special": "0401"
+    },
+    {
+      "ata_trim_available": false,
+      "ata_word217": "0x1518",
+      "valid_rotation_encoding_or_special": "1518"
+    },
+    {
+      "ata_trim_available": true,
+      "ata_word217": "0x1518",
+      "valid_rotation_encoding_or_special": "1518"
+    },
+    {
+      "ata_trim_available": false,
+      "ata_word217": "0x1C20",
+      "valid_rotation_encoding_or_special": "1c20"
+    },
+    {
+      "ata_trim_available": true,
+      "ata_word217": "0x1C20",
+      "valid_rotation_encoding_or_special": "1c20"
+    },
+    {
+      "ata_trim_available": false,
+      "ata_word217": "0xFFFE",
+      "valid_rotation_encoding_or_special": "fffe"
+    },
+    {
+      "ata_trim_available": true,
+      "ata_word217": "0xFFFE",
+      "valid_rotation_encoding_or_special": "fffe"
+    },
+    {
+      "ata_trim_available": false,
+      "ata_word217": "0xFFFF",
+      "valid_rotation_encoding_or_special": null
+    },
+    {
+      "ata_trim_available": true,
+      "ata_word217": "0xFFFF",
+      "valid_rotation_encoding_or_special": null
+    }
+  ],
+  "limits": [
+    "smartctl reports ATA rotation rate; raw ATA IDENTIFY 512-byte words were not captured in this user output",
+    "original PC20AD/20B7/20D2/20DA anchors show branch and consumers, not producer of valid per-physical-port cached word217",
+    "18 synthetic semantic oracle cases test specification, not original firmware execution",
+    "do not hardcode 5400RPM globally: validate actual selected and freshly accepted ATA Word217 and per-LUN ownership",
+    "real Windows HDD classification after candidate and independent physical restore gates remain unproven"
+  ],
+  "model_family": "Western Digital Red (SMR)",
+  "original_per_bay_rpm_cache_producer_verified": false,
+  "owner_ata_nominal_rotation_rpm": 5400,
+  "owner_ata_trim_available": true,
+  "owner_existing_scsivpd_b1_nominal_rotation": "0x0001",
+  "owner_expected_scsi_nominal_rotation_bytes": "1518",
+  "physical_hdd_bytes": 4000787030016,
+  "reported_vs_expected_equal": false,
+  "schema": "classic.ata-b1-owner-crosslayer.v1",
+  "source": "sanitized owner supplied smartctl -i -d sat /dev/pd1 + actual sg_raw VPD B1",
+  "source_is_real_hardware": true,
+  "stock_code_anchors_verified": 8,
+  "test_cases": 18
+}
