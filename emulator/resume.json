@@ -9,8 +9,8 @@
     15,
     17
   ],
-  "verified_checkpoint": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
-  "observed_head": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+  "verified_checkpoint": "16d62d98900b50637a5f277b4309237c7ff78d5b",
+  "observed_head": "16d62d98900b50637a5f277b4309237c7ff78d5b",
   "owned_paths": [
     "emulator/"
   ],
@@ -429,6 +429,36 @@
       "commit": "ab9d10e89b28c0c5bfbcb5dff546f24ee82f8c69",
       "path": "research/boot/diag/REPORT_DIAG8Z.md",
       "blob": "90c165d37237800dd513722f355af7c46b065cac"
+    },
+    {
+      "commit": "16d62d98900b50637a5f277b4309237c7ff78d5b",
+      "path": "emulator/runner.py",
+      "blob": "423592973ab3d317b5252fb00bfd0cffb6e88e59"
+    },
+    {
+      "commit": "16d62d98900b50637a5f277b4309237c7ff78d5b",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "16d62d98900b50637a5f277b4309237c7ff78d5b",
+      "path": "emulator/core/session.c",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "commit": "16d62d98900b50637a5f277b4309237c7ff78d5b",
+      "path": "emulator/tools/w2_continuous_loop.py",
+      "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+    },
+    {
+      "commit": "16d62d98900b50637a5f277b4309237c7ff78d5b",
+      "path": "emulator/tools/w2_boot_uart.py",
+      "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+    },
+    {
+      "commit": "16d62d98900b50637a5f277b4309237c7ff78d5b",
+      "path": "emulator/tools/w2_same_cpu_irq_full.py",
+      "blob": "90f9fe91aafdd9fca50d4290562b56bec54994d8"
     }
   ],
   "local_inputs": [
@@ -453,7 +483,7 @@
   ],
   "goal": "Strict virtual laboratory executing original and candidate firmware from reset through autonomous W1/W2 cooperation, dual media and actual command lifecycle; deterministic fault/persistence replay, unknowns fail closed.",
   "understanding": "Original owner-authorized JMS561U ORICO 105.1.0.7. Data integrity first. Native machine execution, Phase16 lifted reference, virtual media oracle and physical confirmation are distinct. Explicit observation hypotheses do not establish silicon semantics; no ready/default values or fake successful completion.",
-  "current_state": "EMU original W2 new continuous-reset auxiliary IRQ/ACK stage: SAME original native CPU from PC0000 through original 8663 SETB EA IE04→84, natural 7CDD callback 7F5D, 1 or 2 deliberately requested virtual vector43 ISR/RETI, original 8784 second XDATA7CFC read and 878A write01, then original 7F5D/D903. Independent ordinary-byte and W1C counterfactual XDATA7CE0 and 7CFC semantics. 96 native original reset cases per process,120 native RETI,72 original 7CFC writes,96 D903 entries,3954624 original boot+8000 postboot instructions,1876 exact MMIO sites,96 exact CPU/IRQ+bus replays; two entire reports byte-identical SHA256 3361f1f977d4d4cc6dbd1e2dee9f11a7c97e69feed71071d325b6ed38f6efeb7. Natural original IRAM34/47=00/00, so original 8795 software flag triplet 0/96. Full253 Python and598884 C CPU checks PASS, legacy original single-IRQ native row still identical. No silicon IRQ/status semantics or W1/W2 actual transfer validated.",
+  "current_state": "EMU W2 original auxiliary source reached through two independently verified direct LCALL858E parents (4BAF/C7E2) in44 staged native cases (36 original 7CFC writes,8 nonzero C7DC bypass), plus original conditional producer from staged PC7686 bit7D-clear native 7697 writes XDATA7E20=05, IRAM68/69=C7DC, manually original instruction start PC7CD0 leads real 5AE6 computed C7DC; without clear bypasses858E, with separate explicitly hypothetical external clear executes original858E/8593. Native source 24 cases,16 producer writes,8 modeled clear positive,8 nonclear bypass,8 bit7D-high DEEC alternatives. Two separate complete reports per matrix byte-identical parent SHA256 dfc6eacaeb9393674cd8b88ea4fe8c3cdec3d230967a4a75eede3a61f0da7e70, producer SHA256 65309b000c0a0f0f59592f39184f9403f3146e0d2c41b358b1542e6a112fd12f. Four real original reset prefixes (164776 native steps) naturally execute7CD0/7CDA twice each (8 visits) but none enter staged parents/producers, strict bus does not know 7E20/7CFC. Previous '7CCF' is call operand, real start7CD0. Full267 Python+598884 C CPU checks PASS. No real IRQ/physical event, ROM/W1W2, firmware/EQ/release gates closed.",
   "active_tasks": [
     "#15 existing E4A original W2 native mode6/caller qualification and W1/W2 integration"
   ],
@@ -483,7 +513,8 @@
     "Original W2 XDATA000F bit4 shadow lifecycle: 7702/DADF/C746→70A1/DD40/DCA2→B7F2/DB7B→4A48/D2DB/DA0E restored C746; 64 native scenarios twice exact, 64 in-process replays, 7808 original steps and 960 strict XDATA sites/run; wrong shadow-loss and restore-loss oracles exit1; full236 Python/598884 C PASS; technical 77ea93e446039944cd41a174cd65932ddb03122c.",
     "Original W2 000F producer inventory across13 Ghidra-backed literal DPTR sites + DB7B iterated writer. Distinct original writes 01/20/FF verified; 320 original-native cases under explicit RAM-mirror vs W1C counterfactual,320 exact replays/two identical reports, full243 Python and598884 native C checks. Technical 926a1e3a3c0e01e600fa8c7c9fb894cadfa86e91.",
     "Original same-CPU native W2 reset through software IE enable and explicit synthetic vector43 native IRQ/RETI/7F5D/D903; 64 cases per run two byte-identical complete reports SHA256 2fbb6d0e67ba1606f94cdb69c6a4f8f82790b50dd5142ac59ac034680596dedd; original boot2636416 plus postboot3176 instructions/656 XDATA sites,16 D903; full247 Python/598884 C PASS; technical 8a3f7a748ee630066c9640dc69cf4e638291688f.",
-    "Original same-CpuSession W2 reset through 8784/878A XDATA7CFC auxiliary path, 1 or 2 deliberately issued virtual IRQ43, original RETI and 7F5D/D903 in96 fresh cases per process;120 ISR/RETI,72 original aux writes,0 software flag triplet due original IRAM34/47=00/00; two full identical reports SHA256 3361f1f977d4d4cc6dbd1e2dee9f11a7c97e69feed71071d325b6ed38f6efeb7; full253 Python/598884 C pass; technical 2b22c2f9657bc438c29ba937c00324eb032088e1, report docs 1bb4084ee3e6fef04c46e0836bd848be0f97b0be."
+    "Original same-CpuSession W2 reset through 8784/878A XDATA7CFC auxiliary path, 1 or 2 deliberately issued virtual IRQ43, original RETI and 7F5D/D903 in96 fresh cases per process;120 ISR/RETI,72 original aux writes,0 software flag triplet due original IRAM34/47=00/00; two full identical reports SHA256 3361f1f977d4d4cc6dbd1e2dee9f11a7c97e69feed71071d325b6ed38f6efeb7; full253 Python/598884 C pass; technical 2b22c2f9657bc438c29ba937c00324eb032088e1, report docs 1bb4084ee3e6fef04c46e0836bd848be0f97b0be.",
+    "Original native W2 direct software source graph: PC4BAF/C7E2 LCALL858E, staged original PC7686 source writes7E20=05 and IRAM68/69=C7DC, valid native dispatcher PC7CD0→7CDA→5AE6→C7DC; missing physical clear gates original858E writer, 44 direct parent cases+4 true reset prefixes+24 producer/dispatcher cases, two byte-identical private original reports each,4 negative original oracles rejected,267 Python/598884 C native CPU PASS; source 95941f7615b5bf455cfa8bc5d6e6158bc7d2e374, docs 16d62d98900b50637a5f277b4309237c7ff78d5b."
   ],
   "unfinished": [
     "Actual W1/W2 ownership, 9644/917E/AA50 continuation, physical timer/IRQ producers, real USB/ATA/DMA and fault/persistence ownership; Phase24A only bounded original reference through IDENTIFY descriptor.",
@@ -502,7 +533,9 @@
     "Correlate actual vector43 / IE bit2 physical source and real 7CE0/7CD0/7CD4/7CFC semantics with DIAG/W01/GHIDRA; continue original code beyond bounded 7FD0/7FA7/7F81 only with exact hardware ownership evidence.",
     "Previous XDATA000F bit4 producer and naturally admitted PC7702/4A48 paths remain unresolved and independent from virtual vector43 status7CE0; no inferred link from distinct registers.",
     "Corroborate normal original predecessor and actual entry into 858E→8593 XDATA7CFC writer without manually assigning PC; source is literal-known but no natural interrupt producer in these reset profiles.",
-    "Find independently measured JMS561U peripheral vector43/IE-bit2 source and true 7CE0/7CFC read/write semantics; model-led second IRQ is explicit, never automatically silicon-driven. Continue actual W1/W2 data transport/ownership only after evidence."
+    "Find independently measured JMS561U peripheral vector43/IE-bit2 source and true 7CE0/7CFC read/write semantics; model-led second IRQ is explicit, never automatically silicon-driven. Continue actual W1/W2 data transport/ownership only after evidence.",
+    "Determine original natural predecessor/IRQ/ROM admission to 7686, 4B91 and C7DC and independent physical source clearing original XDATA7E20 after original producer writes05; do not claim physical IRQ or status from modeled explicit event.",
+    "Ghidra/DIAG compare original 7CD0 instruction boundary with earlier experimental 7CCF claims: 7CCF is LCALL5AE6 operand at7CCD; newly pinned valid source stage 7CD0, original 7CDA LCALL5AE6. Maintain strict instruction alignment."
   ],
   "discarded_hypotheses": [
     "Non-atomic DIAG register capture is not reset seed or physical ready proof.",
@@ -582,7 +615,13 @@
     "The original reset-derived IRAM34=00 and IRAM47=00 in both tested natural W2 profiles, so original ISR PC8795 software bit 7D/7C/75 change is not naturally reached in these specific 96 cases.",
     "Original PC858E literal software XDATA7CFC=01 writer is independently CODE-pinned, but normal predecessor admission is unknown and not forced in this new continuous-reset execution.",
     "The exact W2/IRQ code and virtual MMIO site whitelist do not establish true W1/W2 shared memory, peripheral synchronization, USB/SATA/ATA transport, physical HDD power or data persistence.",
-    "Original baseline unchanged and no live device command, flash candidate export, physical EQ test, F03/F05 finding closure or G0-G6 release gate admission."
+    "Original baseline unchanged and no live device command, flash candidate export, physical EQ test, F03/F05 finding closure or G0-G6 release gate admission.",
+    "Lexical two direct LCALL858E sites 4BAF/C7E2 and their finite native callers verified, but no indirect or ROM callers excluded.",
+    "Four source-original reset prefixes visit genuine instruction PC7CD0 and original LCALL5AE6 PC7CDA twice per profile, but none reaches 7686,7692,4B91,C7DC or858E in the finite prefix. XDATA7E20 and7CFC are explicitly unknown in that original boot bus; no physical zero/5A value inferred.",
+    "Native source gate PC7686 and PC4B91/C7DC parent starts are manually staged for the respective tests. PC7CD0 after original producer is the only manually selected scheduler PC; PC7CCF is a byte of the preceding LCALL, NOT an instruction boundary.",
+    "Original 7697 writes XDATA7E20=05 and selects pointer C7DC in the bit7D-clear path. Native callback then bypasses 858E until the harness explicitly injects a hypothetical XDATA7E20 clear event. A real hardware producer is unknown.",
+    "Counterfactual external status clearing is logged as a separate test-only bus event and is NOT observed silicon, ISR, clock, USB/SATA or W1/W2 cooperation.",
+    "Original W2 flash bytes remain untouched. No firmware image, hardware command, physical bench testing, ATA/UAS/BOT, HDD power/parking, F03/F05, G0–G6/EQ/release admission."
   ],
   "open_questions": [
     "Physical timer/IRQ/DMA producer, inter-window ownership and real ingress.",
@@ -3161,13 +3200,227 @@
       "negative_controls": [
         "Original valid legacy result must remain identical with default auxiliary00 and ordinary register model"
       ]
+    },
+    {
+      "source": [
+        {
+          "commit": "95941f7615b5bf455cfa8bc5d6e6158bc7d2e374",
+          "path": "emulator/tools/w2_aux_parent_ingress.py",
+          "blob": "2e913e954dd8d196841e392f123b139cbda363d7"
+        },
+        {
+          "commit": "95941f7615b5bf455cfa8bc5d6e6158bc7d2e374",
+          "path": "emulator/tests/test_w2_aux_parent_ingress.py",
+          "blob": "9eabaee06f390124661c0254a4d88d9f83a7b6b6"
+        },
+        {
+          "commit": "95941f7615b5bf455cfa8bc5d6e6158bc7d2e374",
+          "path": "emulator/tools/w2_aux_producer_dispatch.py",
+          "blob": "0a5b7a671ca183f40cbcb5ec688d95f8c809004a"
+        },
+        {
+          "commit": "95941f7615b5bf455cfa8bc5d6e6158bc7d2e374",
+          "path": "emulator/tests/test_w2_aux_producer_dispatch.py",
+          "blob": "0d6c47490f12310ac6bf70b3f1d1513db2c991d2"
+        },
+        {
+          "commit": "16d62d98900b50637a5f277b4309237c7ff78d5b",
+          "path": "emulator/docs/E4A_W2_AUX_PRODUCER_INGRESS.md",
+          "blob": "b2fc485d7455ba9d25095534863921d950d54004"
+        },
+        {
+          "commit": "16d62d98900b50637a5f277b4309237c7ff78d5b",
+          "path": "emulator/docs/results/E4A_W2_AUX_PRODUCER_INGRESS.json",
+          "blob": "1b3ab59ff7d4d68fcb5ac31fc55c09b1f08b6add"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner private original backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private read-only owner ZIP on trusted server; only original 512KiB matching SPI backups parsed by EMU; never uploaded to GitHub or CI"
+        },
+        {
+          "label": "Owner original image pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two identical original SPI images passed original header and CRC; source of both unchanged W2 views"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native_cpu_abi": 15,
+        "host_library_sha256": "62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Lexical two direct LCALL858E sites 4BAF/C7E2 and their finite native callers verified, but no indirect or ROM callers excluded.",
+        "Four source-original reset prefixes visit genuine instruction PC7CD0 and original LCALL5AE6 PC7CDA twice per profile, but none reaches 7686,7692,4B91,C7DC or858E in the finite prefix. XDATA7E20 and7CFC are explicitly unknown in that original boot bus; no physical zero/5A value inferred.",
+        "Native source gate PC7686 and PC4B91/C7DC parent starts are manually staged for the respective tests. PC7CD0 after original producer is the only manually selected scheduler PC; PC7CCF is a byte of the preceding LCALL, NOT an instruction boundary.",
+        "Original 7697 writes XDATA7E20=05 and selects pointer C7DC in the bit7D-clear path. Native callback then bypasses 858E until the harness explicitly injects a hypothetical XDATA7E20 clear event. A real hardware producer is unknown.",
+        "Counterfactual external status clearing is logged as a separate test-only bus event and is NOT observed silicon, ISR, clock, USB/SATA or W1/W2 cooperation.",
+        "Original W2 flash bytes remain untouched. No firmware image, hardware command, physical bench testing, ATA/UAS/BOT, HDD power/parking, F03/F05, G0–G6/EQ/release admission."
+      ],
+      "id": "EMU-original-W2-two-858E-parents-plus-stock-7CD0-prefix",
+      "command": "orico-run --heavy emulator bash -lc 'python3 -B -m emulator.tools.w2_aux_parent_ingress <verified owner-private original ZIP> --out <new private-a>; repeat to <new private-b>; cmp; run --wrong-guard-oracle and --wrong-parent-oracle separately, expecting nonzero'",
+      "expected": "Two original direct LCALL858E parents 4BAF/C7E2 execute source through 8593 conditional XDATA7CFC=01 or real nonzero guard bypass. Four stock CPU reset prefixes naturally visit PC7CD0/7CDA without any caller/producers or observed XDATA7E20; strict XDATA and 8051 original stack byte provenance.",
+      "actual": "44 native staged parent cases with548 original retired instructions,36 original writes7CFC=01,8 C7DC guard bypass,44 exact native CPU/XDATA replays; four separate native reset prefixes164776 original steps,8 real visits each to7CD0 and7CDA,0 producer/parent visits and no known XDATA7E20/7CFC; full two reports byte-identical SHA256 dfc6eacaeb9393674cd8b88ea4fe8c3cdec3d230967a4a75eede3a61f0da7e70, matrix e6231829606abb0f200ef0291edad4c5e230d58daab8bb99d580a8fbb15faa4c; both wrong original oracles rejected with nonzero exit.",
+      "result_sha256": "dfc6eacaeb9393674cd8b88ea4fe8c3cdec3d230967a4a75eede3a61f0da7e70",
+      "oracle": "Unmodified two logical owner W2 CODE views; original native 8051 LCALL return stack, exact per-PC MMIO trace; no independent silicon status source",
+      "engine": "ABI15 original 8051 native CPU, source-specific ParentBus and LoopBus/UartBoot",
+      "negative_controls": [
+        "Wrong physical source XDATA7E20=5A entering 858E rejected",
+        "Wrong original4B91 zero branch skipping XDATA3417 rejected",
+        "XDATA7E20 unmeasured during four bounded native reset prefixes, cannot infer value from separate stage"
+      ]
+    },
+    {
+      "source": [
+        {
+          "commit": "95941f7615b5bf455cfa8bc5d6e6158bc7d2e374",
+          "path": "emulator/tools/w2_aux_parent_ingress.py",
+          "blob": "2e913e954dd8d196841e392f123b139cbda363d7"
+        },
+        {
+          "commit": "95941f7615b5bf455cfa8bc5d6e6158bc7d2e374",
+          "path": "emulator/tests/test_w2_aux_parent_ingress.py",
+          "blob": "9eabaee06f390124661c0254a4d88d9f83a7b6b6"
+        },
+        {
+          "commit": "95941f7615b5bf455cfa8bc5d6e6158bc7d2e374",
+          "path": "emulator/tools/w2_aux_producer_dispatch.py",
+          "blob": "0a5b7a671ca183f40cbcb5ec688d95f8c809004a"
+        },
+        {
+          "commit": "95941f7615b5bf455cfa8bc5d6e6158bc7d2e374",
+          "path": "emulator/tests/test_w2_aux_producer_dispatch.py",
+          "blob": "0d6c47490f12310ac6bf70b3f1d1513db2c991d2"
+        },
+        {
+          "commit": "16d62d98900b50637a5f277b4309237c7ff78d5b",
+          "path": "emulator/docs/E4A_W2_AUX_PRODUCER_INGRESS.md",
+          "blob": "b2fc485d7455ba9d25095534863921d950d54004"
+        },
+        {
+          "commit": "16d62d98900b50637a5f277b4309237c7ff78d5b",
+          "path": "emulator/docs/results/E4A_W2_AUX_PRODUCER_INGRESS.json",
+          "blob": "1b3ab59ff7d4d68fcb5ac31fc55c09b1f08b6add"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner private original backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private read-only owner ZIP on trusted server; only original 512KiB matching SPI backups parsed by EMU; never uploaded to GitHub or CI"
+        },
+        {
+          "label": "Owner original image pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two identical original SPI images passed original header and CRC; source of both unchanged W2 views"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native_cpu_abi": 15,
+        "host_library_sha256": "62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Lexical two direct LCALL858E sites 4BAF/C7E2 and their finite native callers verified, but no indirect or ROM callers excluded.",
+        "Four source-original reset prefixes visit genuine instruction PC7CD0 and original LCALL5AE6 PC7CDA twice per profile, but none reaches 7686,7692,4B91,C7DC or858E in the finite prefix. XDATA7E20 and7CFC are explicitly unknown in that original boot bus; no physical zero/5A value inferred.",
+        "Native source gate PC7686 and PC4B91/C7DC parent starts are manually staged for the respective tests. PC7CD0 after original producer is the only manually selected scheduler PC; PC7CCF is a byte of the preceding LCALL, NOT an instruction boundary.",
+        "Original 7697 writes XDATA7E20=05 and selects pointer C7DC in the bit7D-clear path. Native callback then bypasses 858E until the harness explicitly injects a hypothetical XDATA7E20 clear event. A real hardware producer is unknown.",
+        "Counterfactual external status clearing is logged as a separate test-only bus event and is NOT observed silicon, ISR, clock, USB/SATA or W1/W2 cooperation.",
+        "Original W2 flash bytes remain untouched. No firmware image, hardware command, physical bench testing, ATA/UAS/BOT, HDD power/parking, F03/F05, G0–G6/EQ/release admission."
+      ],
+      "id": "EMU-original-W2-native-7686-producer-7CD0-computed-dispatch",
+      "command": "orico-run --heavy emulator bash -lc 'python3 -B -m emulator.tools.w2_aux_producer_dispatch <verified owner-private original ZIP> --out <new private-a>; repeat to <new private-b>; cmp; run --wrong-automatic-oracle and --wrong-no-clear-oracle separately, expecting nonzero'",
+      "expected": "Original PC7686 JNB bit7D native producer path sets XDATA7E20=05 and IRAM68:69=C7DC; explicitly selected valid original instruction PC7CD0 runs real LCALL5AE6 and computed C7DC; original 7E20 nonzero must bypass 858E, separately logged hypothetical external clear permits native 858E→8593. Original bit7D-high path selects DEEC and does not write status.",
+      "actual": "24 source-original native cases with352 native 8051 retired steps,16 original 7697 status05 writes,16 native C7DC computed callback entries,8 no-clear bypass,8 explicitly modeled-clear original858E/8593 writes,8 other DEEC pointer cases and24 exact same CPU/XDATA snapshot replays; two independent reports identical SHA25665309b000c0a0f0f59592f39184f9403f3146e0d2c41b358b1542e6a112fd12f, matrix e2c44bb9e49a574aae90b2a577b976b03e96044264f26c2fc83dd309fd03c599; two incorrect native oracles rejected.",
+      "result_sha256": "65309b000c0a0f0f59592f39184f9403f3146e0d2c41b358b1542e6a112fd12f",
+      "oracle": "Exact unmodified original source MOVX at7697, original C7DC callback PC and return stack, test-labeled external event; no native reset ingress or physical clears proven",
+      "engine": "ABI15 same original W2 native CPU across deliberately selected producer PC7686 and valid original dispatcher PC7CD0",
+      "negative_controls": [
+        "Wrong original unmodified 7E20=05 automatically enters 858E rejected",
+        "Wrong explicitly logged status clear cannot enable original branch rejected",
+        "Original correct instruction start PC7CD0 required; PC7CCF is last byte of preceding original LCALL"
+      ]
+    },
+    {
+      "source": [
+        {
+          "commit": "95941f7615b5bf455cfa8bc5d6e6158bc7d2e374",
+          "path": "emulator/tools/w2_aux_parent_ingress.py",
+          "blob": "2e913e954dd8d196841e392f123b139cbda363d7"
+        },
+        {
+          "commit": "95941f7615b5bf455cfa8bc5d6e6158bc7d2e374",
+          "path": "emulator/tests/test_w2_aux_parent_ingress.py",
+          "blob": "9eabaee06f390124661c0254a4d88d9f83a7b6b6"
+        },
+        {
+          "commit": "95941f7615b5bf455cfa8bc5d6e6158bc7d2e374",
+          "path": "emulator/tools/w2_aux_producer_dispatch.py",
+          "blob": "0a5b7a671ca183f40cbcb5ec688d95f8c809004a"
+        },
+        {
+          "commit": "95941f7615b5bf455cfa8bc5d6e6158bc7d2e374",
+          "path": "emulator/tests/test_w2_aux_producer_dispatch.py",
+          "blob": "0d6c47490f12310ac6bf70b3f1d1513db2c991d2"
+        },
+        {
+          "commit": "16d62d98900b50637a5f277b4309237c7ff78d5b",
+          "path": "emulator/docs/E4A_W2_AUX_PRODUCER_INGRESS.md",
+          "blob": "b2fc485d7455ba9d25095534863921d950d54004"
+        },
+        {
+          "commit": "16d62d98900b50637a5f277b4309237c7ff78d5b",
+          "path": "emulator/docs/results/E4A_W2_AUX_PRODUCER_INGRESS.json",
+          "blob": "1b3ab59ff7d4d68fcb5ac31fc55c09b1f08b6add"
+        }
+      ],
+      "inputs": [],
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native_cpu_abi": 15,
+        "host_library_sha256": "62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Lexical two direct LCALL858E sites 4BAF/C7E2 and their finite native callers verified, but no indirect or ROM callers excluded.",
+        "Four source-original reset prefixes visit genuine instruction PC7CD0 and original LCALL5AE6 PC7CDA twice per profile, but none reaches 7686,7692,4B91,C7DC or858E in the finite prefix. XDATA7E20 and7CFC are explicitly unknown in that original boot bus; no physical zero/5A value inferred.",
+        "Native source gate PC7686 and PC4B91/C7DC parent starts are manually staged for the respective tests. PC7CD0 after original producer is the only manually selected scheduler PC; PC7CCF is a byte of the preceding LCALL, NOT an instruction boundary.",
+        "Original 7697 writes XDATA7E20=05 and selects pointer C7DC in the bit7D-clear path. Native callback then bypasses 858E until the harness explicitly injects a hypothetical XDATA7E20 clear event. A real hardware producer is unknown.",
+        "Counterfactual external status clearing is logged as a separate test-only bus event and is NOT observed silicon, ISR, clock, USB/SATA or W1/W2 cooperation.",
+        "Original W2 flash bytes remain untouched. No firmware image, hardware command, physical bench testing, ATA/UAS/BOT, HDD power/parking, F03/F05, G0–G6/EQ/release admission."
+      ],
+      "id": "EMU-original-W2-parents-regression-C-native",
+      "command": "orico-run --heavy emulator bash -lc 'python3 -B -m unittest discover -s emulator/tests -q; cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic emulator/core/cpu.c emulator/tests/test_cpu.c -o emulator/build/test_cpu; emulator/build/test_cpu'",
+      "expected": "All previous EMU tests and14 new fail-closed synthetic test groups pass, host native C CPU unchanged and complete CPU edge cases preserved.",
+      "actual": "267/267 Python unittest PASS in33.819s including14 new groups; unchanged C CPU18 groups/598884 native step/trap checks PASS including256 opcode classifications.",
+      "result_sha256": null,
+      "oracle": "Source-only fail-closed site whitelist, source byte pins, forged snapshots and complete existing native C instruction/CPU regression",
+      "engine": "Python unittest + unchanged native C CPU",
+      "negative_controls": [
+        "14 source-only wrong site/address/operation/original-value, forged snapshot/event, mutation and source-regression tests PASS",
+        "No revised CPU executable or inferred physical MMIO semantics"
+      ]
     }
   ],
   "blockers": [
     "Physical vector43 request source, timing, priority and XDATA7CE0/7CD0/7CD4/7CFC semantics unqualified; the same native CPU result proves software execution under a synthetic request, not real silicon IRQ.",
     "Actual original W1/W2 transport, ROM ABI, SCSI/BOT/UAS/ATA/DMA and persistent HDD power/parking, F03/F05 G0-G6 EQ release/physical-test blockers unchanged."
   ],
-  "next_action": "Resume EMU from research/emulator source 2b22c2f9657bc438c29ba937c00324eb032088e1 docs 1bb4084ee3e6fef04c46e0836bd848be0f97b0be, owner original unchanged. Two private reports same-cpu-irq-aux-ack-a/b.json byte-identical SHA256 3361f1f977d4d4cc6dbd1e2dee9f11a7c97e69feed71071d325b6ed38f6efeb7. Prioritize original PC858E upstream callgraph and live 7CE0/7CFC/IRQ source against independently verified DIAG/W01/GHIDRA; do not conflate XDATA000F or7058 or claim W1C silicon. Preserve F03/F05/G0-G6/EQ release and physical safety gates.",
+  "next_action": "EMU research/emulator source 95941f7615b5bf455cfa8bc5d6e6158bc7d2e374 docs 16d62d98900b50637a5f277b4309237c7ff78d5b original private reports aux-parent-c/d.json SHA dfc6eacaeb9393674cd8b88ea4fe8c3cdec3d230967a4a75eede3a61f0da7e70 and aux-producer-c/d.json SHA65309b000c0a0f0f59592f39184f9403f3146e0d2c41b358b1542e6a112fd12f. Prioritize actual source/clock for 7E20 clear and natural PC7686, 4B91 upstream; pin GHIDRA/DIAG source events before physical claims. Do not mix 7E20/7CFC/7CE0/000F/7058 statuses. No hardware/flash operation.",
   "details": [
     {
       "commit": "643e0a125685df993d443debf83a2f2358f94af0",
@@ -3718,6 +3971,41 @@
       "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
       "path": "emulator/HANDOFF.md",
       "blob": "1dd387e1776fc542d3db267c8ad2ff7e9fd2deeb"
+    },
+    {
+      "commit": "95941f7615b5bf455cfa8bc5d6e6158bc7d2e374",
+      "path": "emulator/tools/w2_aux_parent_ingress.py",
+      "blob": "2e913e954dd8d196841e392f123b139cbda363d7"
+    },
+    {
+      "commit": "95941f7615b5bf455cfa8bc5d6e6158bc7d2e374",
+      "path": "emulator/tests/test_w2_aux_parent_ingress.py",
+      "blob": "9eabaee06f390124661c0254a4d88d9f83a7b6b6"
+    },
+    {
+      "commit": "95941f7615b5bf455cfa8bc5d6e6158bc7d2e374",
+      "path": "emulator/tools/w2_aux_producer_dispatch.py",
+      "blob": "0a5b7a671ca183f40cbcb5ec688d95f8c809004a"
+    },
+    {
+      "commit": "95941f7615b5bf455cfa8bc5d6e6158bc7d2e374",
+      "path": "emulator/tests/test_w2_aux_producer_dispatch.py",
+      "blob": "0d6c47490f12310ac6bf70b3f1d1513db2c991d2"
+    },
+    {
+      "commit": "16d62d98900b50637a5f277b4309237c7ff78d5b",
+      "path": "emulator/docs/E4A_W2_AUX_PRODUCER_INGRESS.md",
+      "blob": "b2fc485d7455ba9d25095534863921d950d54004"
+    },
+    {
+      "commit": "16d62d98900b50637a5f277b4309237c7ff78d5b",
+      "path": "emulator/docs/results/E4A_W2_AUX_PRODUCER_INGRESS.json",
+      "blob": "1b3ab59ff7d4d68fcb5ac31fc55c09b1f08b6add"
+    },
+    {
+      "commit": "16d62d98900b50637a5f277b4309237c7ff78d5b",
+      "path": "emulator/HANDOFF.md",
+      "blob": "2f9fb5825e1a1c22b4e3d61c3949a3e47380d25b"
     }
   ]
 }
