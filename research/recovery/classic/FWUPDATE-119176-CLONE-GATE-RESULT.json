@@ -1,0 +1,44 @@
+{
+  "checked_dll_sha256": "667b4c24788f397b354bfc6b51dd78a65b39033f3003392962cbdf9e4f3f40d3",
+  "checked_exe_sha256": "1b35ac4362b83debc7892702ca3183264811248a04d774d21c0680de7e51bfd6",
+  "checked_updater_zip_sha256": "000d8bc3d8299a3a9569e6b1f25a16d632494646680819492ece6e09d3227c4b",
+  "direct_host_tool_offline_evidence": {
+    "clone_guard_equal_CRC_rejected_va": "0x100140D4..0x1001410C",
+    "clone_updater_export": "JM_56x_Clone_FWUpdateProgramming",
+    "host_ini_clone_flag_export": "JM_SetCloneProduct",
+    "normal_guard_unequal_CRC_rejected_va": "0x10011EBE..0x10011ED6"
+  },
+  "image_profiles": [
+    {
+      "clone_updater_specific_clone_reject": false,
+      "footers_differ": true,
+      "full_spi_bytes": 524288,
+      "fw0_footer": "0x28E8D2E7",
+      "fw1_footer": "0xD4CF9AB1",
+      "name": "actual_original_512KiB",
+      "normal_updater_specific_clone_reject": true
+    },
+    {
+      "clone_updater_specific_clone_reject": false,
+      "footers_differ": true,
+      "full_spi_bytes": 524288,
+      "fw0_footer": "0xD80833C3",
+      "fw1_footer": "0x242F7B95",
+      "name": "EXP01_F01F02_512KiB",
+      "normal_updater_specific_clone_reject": true
+    }
+  ],
+  "ini_option_to_select_clone_product": 1,
+  "ini_original_clone_product": 0,
+  "limitations": [
+    "Only this one specific CRC equality/inequality guard was statically checked; no Windows GUI execution or actual flash",
+    "The original source image is a 512KiB full SPI dump, not a proven vendor USB-updater package",
+    "Switching INI CloneProduct from 0 to 1 is a host-tool mode selection, not guaranteed final binary acceptance or board compatibility",
+    "Never modify either footer to trick normal update path; the two footer words differ in authentic original too",
+    "Correct Windows HDD requires real 5400RPM B1=0x1518, not merely F01/F02 unknown=0x0000",
+    "No owner HDD or bridge firmware was written during analysis"
+  ],
+  "original_project_header_hex": "010030353635030305054a4d6963726f6e204a4d53353635",
+  "schema": "orico.classic.hostfw.clone_gate.v1",
+  "updater_version": "FwUpdateTool_v1_19_17_6"
+}
