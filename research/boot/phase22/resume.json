@@ -9,19 +9,19 @@
     1,
     17
   ],
-  "verified_checkpoint": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
-  "observed_head": "ab9d10e89b28c0c5bfbcb5dff546f24ee82f8c69",
+  "verified_checkpoint": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+  "observed_head": "1203dcee3580abd167d14764e01c25a203c88521",
   "owned_paths": [
     "research/boot/ except research/boot/diag/"
   ],
   "dependencies": [
     {
-      "commit": "ab9d10e89b28c0c5bfbcb5dff546f24ee82f8c69",
+      "commit": "1203dcee3580abd167d14764e01c25a203c88521",
       "path": "research/boot/diag/HANDOFF.md",
-      "blob": "b11f546a66e3d33bc4cec0628a181e375bdc33d8"
+      "blob": "05c8660c2284dccbfcf617816294034f5f250c5a"
     },
     {
-      "commit": "8a3f7a748ee630066c9640dc69cf4e638291688f",
+      "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
       "path": "emulator/HANDOFF.md",
       "blob": "3222daa7343e8c31d3073d802d89591411b89003"
     },
@@ -31,14 +31,14 @@
       "blob": "8f24588062ed940ec03e3b359008170f8174dc49"
     },
     {
-      "commit": "4fe9b525cbea2e85f946220e48a8343bc24d2ef3",
+      "commit": "737ecf574fdf338c35787b0feb22a404ce4c411d",
       "path": "research/recovery/classic/HANDOFF.md",
-      "blob": "c92b2f7a139989488b71bceb2b5b7f8587179333"
+      "blob": "9c0649d27c3eaf1b18fec354704abba57658e4db"
     },
     {
-      "commit": "0a485f005d094575940cbcf8af2c0e4e9d16a768",
+      "commit": "74ef46d4b8c349762f0e2c873dd76e19ca80a920",
       "path": "release/handoffs/resume.json",
-      "blob": "de7e5124396acb2c4e5cc9b4dcd983db2a94144c"
+      "blob": "001223ae406a96b5b36d72df87a3d686bd750421"
     },
     {
       "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
@@ -56,24 +56,24 @@
       "label": "Owner-local Phase16 unified research archive",
       "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
       "availability": "verified_local",
-      "scope": "Private local only; extracted manifest rechecked; rehash on resume; original raw and lift hashes revalidated during 24Q/R local runs on both backups; not transferred"
+      "scope": "Private local only; extracted manifest rechecked; rehash on resume; original raw and lift hashes revalidated during 24W/X owner-local paired original runs; not transferred"
     },
     {
       "label": "Two matching owner-local raw Flash copies",
       "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
       "availability": "verified_local",
-      "scope": "512 KiB each; never send to CI or development Git; original raw and lift hashes revalidated during 24Q/R local runs on both backups; not transferred"
+      "scope": "512 KiB each; never send to CI or development Git; original raw and lift hashes revalidated during 24W/X owner-local paired original runs; not transferred"
     },
     {
       "label": "Generated W2 reference lift",
       "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
       "availability": "verified_local",
-      "scope": "Private generated reference; not independent native execution; original raw and lift hashes revalidated during 24Q/R local runs on both backups; not transferred"
+      "scope": "Private generated reference; not independent native execution; original raw and lift hashes revalidated during 24W/X owner-local paired original runs; not transferred"
     }
   ],
   "goal": "Faithful reconstruction of original JMS561U/0565 105.1.0.7 W1/W2, including original faults, through semantic C/ASM, HAL, scheduler, ROM ABI and qualified target build. Correction experiments separate; W05/CLASSIC and W08 own placement and image changes.",
   "understanding": "Original W2 views match; machine lift is not independent semantic source. W1 codec/inner checksums previously verified. Context discovery selector and stored context differ; actual physical mapping not proven. J3q connected reset-clear->double IDENTIFY->capacity->B1 showed zero RPM writes after reset in tested chain; TRIM override explains conditional false SSD. J3r separate experimental corrected RPM policy, not patched firmware.",
-  "current_state": "Phase24T-U new full original 673B primary/6756 D4B3 path 1536 original-reference cases and 256 two-command same-CPU sessions, bit0B re-arm and IE/E8 restoration verified under explicit fresh input. Static 7 D4B3 direct and 7 adjacent D724 sites, 5 D4C7 callsites, 2 explicit bit0B ops. Phase24V third B2EA direct D4B3 stage 768 original cases with distinct 342C source and fixed 0F header, 384 first-entry snapshots restored. All three original tests both flash copies exact; four dynamic mutants and two static oracle controls rejected. New short and B2EA C modules individually compile SDCC small/large. No actual IRQ/hardware or joint target.",
+  "current_state": "Phase24W complete: all 4 remaining ordinary direct D4B3 callers C27D/CC8E/D211/D5ED each verified 768 same-CPU cases; 3072 exact total,442368 steps, two matching original backups, 2 byte-oracle mutations detected. CRITICAL CC8E AB00 dual-DPTR reverse copy6300→342C (initial wrong direction rejected), then 6312→343C before D3CD zero. C27D inverse342C→6300 and dynamic3513 header. Phase24X 384 persistent CPU/XDATA two-command sessions,768 calls,145536 original steps; both backups exact and latch re-arms without state reseed. Exact semantic C compiles SDCC4.5 individual small/large. All7 ordinary lexical direct D4B3 sites now have bounded original-reference paths; actual parent IRQ/USB/DMA ownership unknown. DIAG8AA advanced 858E/7CFC/E8 parent-provenance research independently; no asserted equivalence to W01 D4B3 owner.",
   "active_tasks": [
     "Legacy issue #1 / PR14 reconstruction; formal TASK sequence reserved by LEAD, not assigned here."
   ],
@@ -101,13 +101,14 @@
     "24T full primary673B bit02-clear ->6756 D4B3 -> DC55 -> D724, exact source model and two backup replays with negative controls.",
     "24T two consecutive original commands, short then long, persistent CPU/IRAM21/IE/E8, explicit fresh input,512 first-entry latch/rearm cycles.",
     "24U ordinary static seven D4B3 and seven D724 lexical candidate pairs; five D4C7 sites; explicit 0B set/clear limited source inventory.",
-    "24V B2EA third direct D4B3 callsite, 12-byte distinct342C descriptor, fixed0F header,768 exact comparisons and negative controls."
+    "24V B2EA third direct D4B3 callsite, 12-byte distinct342C descriptor, fixed0F header,768 exact comparisons and negative controls.",
+    "24W all remaining four direct D4B3 handlers original-reference bounded (3072 cases), reverse CC8E dual-DPTR copy found and corrected; two mutations rejected; SDCC small/large exact compile.",
+    "24X connected C27D↔CC8E reverse buffer roundtrip 384 sessions/768 calls with retained CPU/IE/E8/XDATA and exact two-backup results."
   ],
   "unfinished": [
-    "Complete four untested original D4B3 direct caller contexts C27D CC8E D211 D5ED, including exceptional unwind and source ownership.",
-    "Correlate DIAG8X-Z natural IE/ISR event provenance and EMU same-CPU IRQ with D4B3 latch on original combined trace; no assumed hardware source.",
-    "Qualify D4C7 dynamic callers beyond isolated effect and prove actual USB/DMA settlement/ack/freshness before any release inference.",
-    "Joint target placement, ROM/ABI/IRQ/HAL/worst-case stack, independent original native equivalence and hardware gates."
+    "Trace natural parent-caller provenance from seven direct D4B3 entries, especially C27D vs CC8E buffer producer/consumer and 3513/6312 owner fields. Independent original IRQ/transport event source unresolved.",
+    "Classify real indirect/ROM/IRQ D4B3 and D4C7 producers; compare DIAG8X-Z/EMU same-CPU IRQ without equating synthetic sites.",
+    "Independent native-original replay, actual memory/IRQ/DMA/USB/hardware, target joint placement/ABI/worst-case stack, F03/F05, formal G0-G6 and export approval."
   ],
   "discarded_hypotheses": [
     "TRIM alone determines disk type (J3q/J3r).",
@@ -117,11 +118,11 @@
     "Discovery limit is always a fixed constant or cleared on unsuccessful query (J3w)."
   ],
   "limitations": [
-    "Original stock W2 generated C lift versus hand-authored semantic C in explicitly seeded stable memory; no independent original native engine or silicon hardware operation.",
-    "Phase24T 673B primary and Phase24V B2EA source/descriptor semantics are bounded slices, not full SCSI/DMA/USB delivery or actual nested IRQ handling.",
-    "Two-turn test retains original CPU/IRAM21/IE/E8 between commands but injects fresh synthetic descriptors/port/mapped input and a function-call sentinel; not physical event producer or genuine transport.",
-    "Static seven D4B3 and five D4C7 caller inventory is ordinary literal disassembly only, not indirect/ROM/hardware or dynamic completeness. Four direct D4B3 caller paths remain.",
-    "No target joint image/stack/ROM/IRQ ABI qualification. Only new module individual SDCC small/large compiles. F03/F05 and G0-G6/export/hardware gates unchanged."
+    "Original stock W2 generated C lift vs independently authored bounded C with seeded synthetic XDATA/IRAM/SFR, not native independent original instruction engine or silicon hardware.",
+    "All seven lexical ordinary direct D4B3 callsites have bounded isolated witnesses; no proof of indirect/ROM/hardware or natural dynamic caller coverage.",
+    "CC8E uses reversed AB00 dual-DPTR 6300→342C, captures prior6312 before D3CD zeros; tested stable memory only. Second command injects entry PC and return sentinel, no actual event producer.",
+    "Observed IE/E8 restoration after D724 for synthetic fresh latch; physical interrupt nesting, register ownership, USB/DMA completion/freshness and release not qualified.",
+    "Only individual SDCC small/large target source compiles, not joint target link or actual production ABI/stack/placement. F03/F05 and export holds remain."
   ],
   "open_questions": [
     "Physical context/bay/LUN mapping and fresh IDENTIFY ownership.",
@@ -924,6 +925,162 @@
       "oracle": "Exact source Git blob and compiler exit/object digest",
       "engine": "SDCC mcs51 source-only on assigned w01 scratch",
       "negative_controls": []
+    },
+    {
+      "id": "W01-24W-four-remaining-direct-callers",
+      "source": [
+        {
+          "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+          "path": "research/boot/phase22/jm_w2_four_callers24.c",
+          "blob": "f375b456140778b8ff50d516220c2baa93851115"
+        },
+        {
+          "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+          "path": "research/boot/phase22/w2_four_callers24_test.py",
+          "blob": "b8881327505b1f7b73d38e57ab996adf43f7fd37"
+        },
+        {
+          "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+          "path": "research/boot/phase22/w2_four_callers24.json",
+          "blob": "60593d3f3d646e8ec70e4097fb8682914e153e01"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Private local only; extracted manifest rechecked; rehash on resume; original raw and lift hashes revalidated during 24W/X owner-local paired original runs; not transferred"
+        },
+        {
+          "label": "Two matching owner-local raw Flash copies",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "512 KiB each; never send to CI or development Git; original raw and lift hashes revalidated during 24W/X owner-local paired original runs; not transferred"
+        },
+        {
+          "label": "Generated W2 reference lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "verified_local",
+          "scope": "Private generated reference; not independent native execution; original raw and lift hashes revalidated during 24W/X owner-local paired original runs; not transferred"
+        }
+      ],
+      "command": "python3 research/boot/phase22/w2_four_callers24_test.py /owner-local/phase16 /owner-local/verified_flash.bin (both copies); test --wrong-owner and --wrong-order negative flags",
+      "tool_versions": {
+        "GCC": "14.2.0",
+        "Python": "3.13.5"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "3072 exact same-CPU original call paths, exact ordered XDATA and IE/E8 state across all four remaining D4B3 direct callsites; wrong byte controls rejected",
+      "actual": "768 each C27D/CC8E/D211/D5ED; 442368 translated original steps,23040 reads/76032 writes; fresh1536 IE/E8 restored; both original backup reports exact. CC8E copies6300->342C, not inverse.",
+      "result_sha256": "2481b672167d49c2431d062c2b0f7c0bfcd36064c84b1e77cd8609376369dbdf",
+      "limitations": [
+        "Original stock W2 generated C lift vs independently authored bounded C with seeded synthetic XDATA/IRAM/SFR, not native independent original instruction engine or silicon hardware.",
+        "All seven lexical ordinary direct D4B3 callsites have bounded isolated witnesses; no proof of indirect/ROM/hardware or natural dynamic caller coverage.",
+        "CC8E uses reversed AB00 dual-DPTR 6300→342C, captures prior6312 before D3CD zeros; tested stable memory only. Second command injects entry PC and return sentinel, no actual event producer.",
+        "Observed IE/E8 restoration after D724 for synthetic fresh latch; physical interrupt nesting, register ownership, USB/DMA completion/freshness and release not qualified.",
+        "Only individual SDCC small/large target source compiles, not joint target link or actual production ABI/stack/placement. F03/F05 and export holds remain."
+      ],
+      "oracle": "Same-CPU W2 stock generated original C lift vs hand-authored semantic C; full ordered address/value trace+selected IRAM/SFR, selected memory fixtures",
+      "engine": "owner-local original W2 generated C reference",
+      "negative_controls": [
+        "Incorrect C27D 6312 header owner bit flip rejected exit1",
+        "Incorrect CC8E 343C readback byte rejected exit1",
+        "Initial wrong CC8E AB00 direction failed first memory read and corrected before positive runs"
+      ]
+    },
+    {
+      "id": "W01-24X-two-command-reverse-roundtrip",
+      "source": [
+        {
+          "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+          "path": "research/boot/phase22/jm_w2_four_callers24.c",
+          "blob": "f375b456140778b8ff50d516220c2baa93851115"
+        },
+        {
+          "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+          "path": "research/boot/phase22/w2_four_callers_roundtrip24_test.py",
+          "blob": "b68707d6506daa024a6e60bd78a8e40998ec242e"
+        },
+        {
+          "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+          "path": "research/boot/phase22/w2_four_callers_roundtrip24.json",
+          "blob": "cf267c1e588f65a3f9bacb1a06cc73cb9dc44e85"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Private local only; extracted manifest rechecked; rehash on resume; original raw and lift hashes revalidated during 24W/X owner-local paired original runs; not transferred"
+        },
+        {
+          "label": "Two matching owner-local raw Flash copies",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "512 KiB each; never send to CI or development Git; original raw and lift hashes revalidated during 24W/X owner-local paired original runs; not transferred"
+        },
+        {
+          "label": "Generated W2 reference lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "verified_local",
+          "scope": "Private generated reference; not independent native execution; original raw and lift hashes revalidated during 24W/X owner-local paired original runs; not transferred"
+        }
+      ],
+      "command": "python3 research/boot/phase22/w2_four_callers_roundtrip24_test.py /owner-local/phase16 /owner-local/verified_flash.bin (both copies)",
+      "tool_versions": {
+        "GCC": "14.2.0",
+        "Python": "3.13.5"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Both C27D->CC8E and CC8E->C27D preserve original CPU/XDATA across two function-call events, exact ordered trace, natural latch restore/re-arm",
+      "actual": "384 paired sessions/768 calls,145536 translated original steps,11520 reads/20736 writes; both backups exact; staging buffers and echoed prior header fields satisfy roundtrip oracle",
+      "result_sha256": "7253c82bf58cb140b69c158fa249b52794cfe5c76bc44a38fd4b1c4dab86190f",
+      "limitations": [
+        "Original stock W2 generated C lift vs independently authored bounded C with seeded synthetic XDATA/IRAM/SFR, not native independent original instruction engine or silicon hardware.",
+        "All seven lexical ordinary direct D4B3 callsites have bounded isolated witnesses; no proof of indirect/ROM/hardware or natural dynamic caller coverage.",
+        "CC8E uses reversed AB00 dual-DPTR 6300→342C, captures prior6312 before D3CD zeros; tested stable memory only. Second command injects entry PC and return sentinel, no actual event producer.",
+        "Observed IE/E8 restoration after D724 for synthetic fresh latch; physical interrupt nesting, register ownership, USB/DMA completion/freshness and release not qualified.",
+        "Only individual SDCC small/large target source compiles, not joint target link or actual production ABI/stack/placement. F03/F05 and export holds remain."
+      ],
+      "oracle": "Stock generated original W2 lift vs independent C with no state/XDATA reseed between two explicit call events; ordered trace and final memory",
+      "engine": "owner-local original W2 generated C reference",
+      "negative_controls": [
+        "Inherited wrong CC8E destination direction failed primary 24W before corrected model"
+      ]
+    },
+    {
+      "id": "W01-24W-individual-target-compile",
+      "source": [
+        {
+          "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+          "path": "research/boot/phase22/jm_w2_four_callers24.c",
+          "blob": "f375b456140778b8ff50d516220c2baa93851115"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --light w01; pinned SDCC4.5.0 #15242 -mmcs51 --model-small/large --std-c11 --opt-code-size --nostdinc with pinned includes -c jm_w2_four_callers24.c -o w01_24w_$model.rel",
+      "tool_versions": {
+        "SDCC": "4.5.0 #15242"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact tested C Git blob compiles independently under both small and large models",
+      "actual": "Both exit0, no diagnostic output; textual REL sizes4650/4783, SHA256 e16abead5bd29e2701682ccf313268e6a30da60d657da827bcf6f013fa915e63 /20f44edc21f9756c3744c800ac4127b0e0021c6ee1725f2e3d80466ee488adc6",
+      "result_sha256": null,
+      "limitations": [
+        "Original stock W2 generated C lift vs independently authored bounded C with seeded synthetic XDATA/IRAM/SFR, not native independent original instruction engine or silicon hardware.",
+        "All seven lexical ordinary direct D4B3 callsites have bounded isolated witnesses; no proof of indirect/ROM/hardware or natural dynamic caller coverage.",
+        "CC8E uses reversed AB00 dual-DPTR 6300→342C, captures prior6312 before D3CD zeros; tested stable memory only. Second command injects entry PC and return sentinel, no actual event producer.",
+        "Observed IE/E8 restoration after D724 for synthetic fresh latch; physical interrupt nesting, register ownership, USB/DMA completion/freshness and release not qualified.",
+        "Only individual SDCC small/large target source compiles, not joint target link or actual production ABI/stack/placement. F03/F05 and export holds remain."
+      ],
+      "oracle": "Exact owner-tested C blob checked by git hash-object on server; compiler exit and output SHA256",
+      "engine": "SDCC mcs51 source-only assigned w01 scratch",
+      "negative_controls": []
     }
   ],
   "blockers": [
@@ -932,7 +1089,7 @@
     "Independent original native replay of these semantic modules not performed.",
     "F03/F05 formal blockers and release gates unchanged."
   ],
-  "next_action": "Investigate remaining C27D/CC8E/D211/D5ED direct D4B3 original paths using bounded same-CPU original call/return, their exceptional jumps to D724 and actual register-state provenance. Cross-check DIAG8X-Z natural IRQ and EMU original native without equating different status bytes; avoid rerunning unchanged suites and do not infer physical/IRQ/DMA/hardware qualification. Continue source-only C/HAL and independent native cross-check as evidence allows.",
+  "next_action": "Investigate natural parent-call and event admission for C27D/CC8E reverse buffer roundtrip, ownership of XDATA6300 and 342C / 3513 /6312, and D4C7 caller graph. Cross-check newly independent EMU same-CPU IRQ/DIAG X7CFC evidence without asserting physical source. Add bounded original parent-call witnesses and target semantic wiring if meaningful; avoid redundant matrices, no hardware or firmware.",
   "details": [
     {
       "commit": "e74cc4b8474f59edc3b0e91dd4e47cccf4205dae",
@@ -1078,6 +1235,46 @@
       "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
       "path": "research/boot/phase22/HANDOFF.md",
       "blob": "ea69774cc150f893fc19780219378ae0ef96f906"
+    },
+    {
+      "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+      "path": "research/boot/phase22/jm_w2_four_callers24.c",
+      "blob": "f375b456140778b8ff50d516220c2baa93851115"
+    },
+    {
+      "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+      "path": "research/boot/phase22/w2_four_callers24_test.py",
+      "blob": "b8881327505b1f7b73d38e57ab996adf43f7fd37"
+    },
+    {
+      "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+      "path": "research/boot/phase22/w2_four_callers24.json",
+      "blob": "60593d3f3d646e8ec70e4097fb8682914e153e01"
+    },
+    {
+      "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+      "path": "research/boot/phase22/w2_four_callers_roundtrip24_test.py",
+      "blob": "b68707d6506daa024a6e60bd78a8e40998ec242e"
+    },
+    {
+      "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+      "path": "research/boot/phase22/w2_four_callers_roundtrip24.json",
+      "blob": "cf267c1e588f65a3f9bacb1a06cc73cb9dc44e85"
+    },
+    {
+      "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+      "path": "research/boot/phase22/REPORT_24WX.md",
+      "blob": "e20079ffbcfe94c7b590f844dfa7a3620890c1f9"
+    },
+    {
+      "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+      "path": "research/boot/phase22/reconstruction_registry24wx.json",
+      "blob": "0bdea8a757e0f85e457cf520ef2bce308239be02"
+    },
+    {
+      "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+      "path": "research/boot/phase22/HANDOFF.md",
+      "blob": "d6017ba5446534d5a9379b694a47ff77186f1531"
     }
   ]
 }
