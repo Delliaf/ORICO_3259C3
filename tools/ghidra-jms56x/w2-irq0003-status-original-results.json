@@ -1,0 +1,110 @@
+{
+  "CPU_registers_stack_and_full_256_IRAM_same_across_two_XDATA_models": true,
+  "RAM_mirror_native_and_original_Ghidra_trace_sha256": "173c5195ea6b761e8c682caddadb2213b7763e38c941dedf989218cfb53a74bc",
+  "all_native_two_model_trace_sha256": "9f36f64c92b3656a607c25c3967039fca7c8bd82512955c6a3cf1a41063727da",
+  "cfg_all_classified_edges": 32317,
+  "cfg_cut_counts": {
+    "control_barrier_or_return": 2149,
+    "limit_branch_forks": 24,
+    "limit_steps": 1,
+    "overwritten_by_new_literal_DPTR": 3495,
+    "unknown_DPTR_or_DPSEL_writer": 364
+  },
+  "cfg_mutants_detected": [
+    "977D A3->00 loses effective000F 977E read, retains effective000E read",
+    "97AC F0->00 removes effective000F writer"
+  ],
+  "cfg_original_candidate_states": 24011,
+  "cfg_original_literal_DPTR_roots": 4169,
+  "cfg_original_pcode_candidate_reached_instructions": 5560,
+  "cfg_original_pcode_dptr_write_sites": 6249,
+  "cfg_possible_original_000f_reads": [
+    "4AFD",
+    "4B0D",
+    "712F",
+    "7147",
+    "7158",
+    "9156",
+    "9169",
+    "977E",
+    "B36C",
+    "B378",
+    "B7F5",
+    "B7FF"
+  ],
+  "cfg_possible_original_000f_source_roots": 17,
+  "cfg_possible_original_000f_writes": [
+    "714D",
+    "916F",
+    "97AC",
+    "CEA1",
+    "DB86"
+  ],
+  "cfg_private_provenance_sha256": "6b73a12032454dad9fbfa4939cadd22cee658a087dff66e575cc9953ec1a11eb",
+  "cfg_unique_software_xdata_targets": 974,
+  "conflicting_other_EMU_archive_code_length_bytes": 65520,
+  "counterfactual_status_models_differ_after_97AC_cases": 16,
+  "counterfactual_status_models_same_cases": 80,
+  "dependency_pins": {
+    "GHIDRA_parent": "fd66b235a4cf38e2ad8e8c0402bb08410c77f6e4",
+    "observed_EMU_head": "6d72e43f32a6208863150f9d0f86091536621997",
+    "observed_W01_head": "5482b3596e422eb8a8d724661c5faacd80a18b64"
+  },
+  "independent_original_Ghidra_RAM_mirror_cases": 96,
+  "limitations": [
+    "Original vector PC0003 selected by test and interrupted caller PC/stack seeded; no physical IRQ/IE source or full ISR and RETI admission inferred.",
+    "Original tested original ISR prologue saves ACC/B/DPH/DPL/PSW and selects bank1, but stops before DE95/CE9C/DCE4 and unqualified 97B4 tail.",
+    "Ghidra independently validates RAM mirror only, native W1C model remains counterfactual, actual physical XDATA000F and 000E semantics unknown.",
+    "Original 57189-byte W2 Ghidra logical CODE window only and conservative CFG may-provenance; dynamic DPTR aliases through calls, ROM, SFR, or IRQ may be missed.",
+    "No flashed firmware, real USB/SATA/power/disk or target C ABI/release qualification."
+  ],
+  "mutants_original_CFG_and_architecture_oracle_rejected": [
+    "977D INC DPTR->NOP and matching original P-code stop: 977E loses 000F alias",
+    "97AC MOVX store->NOP: selected 000F write disappears",
+    "original native 977E IRAM33 expected-value inverted",
+    "original Ghidra 977E IRAM33 expected-value inverted"
+  ],
+  "negative_controls_rejected": [
+    "native wrong shadow IRAM33 expected byte",
+    "Ghidra wrong shadow IRAM33 expected byte"
+  ],
+  "old_and_latest_native_emu_full_state_equal": true,
+  "old_native_repeat_exact": true,
+  "original_8051_PC_and_prologue_stack_actually_executed": true,
+  "original_CPU_RAM_mirror_native_vs_Ghidra_full_state_equal": true,
+  "original_Ghidra_full_mirror_exact_trace_SHA256": "173c5195ea6b761e8c682caddadb2213b7763e38c941dedf989218cfb53a74bc",
+  "original_Ghidra_machine_steps": 1776,
+  "original_cfg_sha256": "372f4f528955a3ae7cdea985d9bfdd18f0c04b91960293589680bef6765259b8",
+  "original_code_sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+  "original_conditional_000f_write_site": "97AC",
+  "original_conditional_97AC_write_count_native": 32,
+  "original_dynamic_977E_read_count_native": 192,
+  "original_dynamic_effective_000f_read_site": "977E",
+  "original_hardware_IRQ_source": "unproved",
+  "original_irq_handler_address": "976A",
+  "original_irq_return_RETI_executed": false,
+  "original_irq_vector_address": "0003",
+  "original_native_machine_steps_total": 3552,
+  "original_native_total_cases": 192,
+  "original_pcode_sha256": "26c6b679c8a9324b2a7d45d05354db1888867d5096b32e6ea7c5b57c5510d05b",
+  "original_vector_0003_entry_is_synthetic": true,
+  "owner_original_status_candidates": [
+    "00",
+    "01",
+    "10",
+    "20",
+    "11",
+    "FF"
+  ],
+  "private_test_output_dir": "irq0003-cfg-proof.h82rwT/results",
+  "scope": "original W2 vector0003 LJMP976A: actual original push register prologue, literal000E read, A3 increment selected DPTR then dynamic 977E XDATA000F read, conditional original 97AC write",
+  "source_original_code_window_bytes": 57189,
+  "source_qualifier": "Actual original W2 CPU vector 0003 LJMP976A and 976A original PUSH/DPS handling executed, but interrupt request, interrupted PC and SP explicitly supplied as synthetic fixture; no natural silicon source.",
+  "structural_classified_review_unchanged": {
+    "remaining": 745,
+    "reviewed": 53799,
+    "total": 54544
+  },
+  "target_ABI": "No generated C source equivalence claimed; source original PSW/SP/DPTR effects require target ABI review",
+  "target_C_source_compiled": false
+}
