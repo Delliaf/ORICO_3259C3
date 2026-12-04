@@ -262,6 +262,34 @@ class CpuSession:
         if self.irq is not None:
             self.irq.restore(snapshot.irq)
 
+    def bind_w2_postboot_irq_lab(self, irq):
+        """Late synthetic IRQ binding to SAME original boot CPU; no CPU-state edits.
+
+        This is a source-specific virtual IRQ admission, NOT a silicon IRQ map.
+        Older w2-return constructor restrictions remain unchanged.
+        """
+        from .hardware.irq import Interrupts
+        if not isinstance(irq, Interrupts) or len(irq.sources)!=1:
+            raise ValueError('single explicit IRQ controller required')
+        src=irq.sources[0]
+        if (src.name!='synthetic-vector43' or src.vector!=0x43 or src.priority!=0 or
+            irq.pending or irq.active or irq.masked):
+            raise ValueError('only pristine virtual vector43 admitted')
+        if (self.irq is not None or self.ie_map!=() or self.profile!='flat' or
+            self.startup_latches!='w2-return' or self.pc!=0x7cdd):
+            raise ValueError('only original W2 postboot callback gate admitted')
+        st=self.state()
+        if (st['sfr'][0x28]!=0x84 or st['sfr'][1]!=0x6f or
+            not st['iram'][0x22]&1 or st['iram'][0x6c:0x6e]!=bytes((0x7f,0x5d))):
+            raise ValueError('native original IE/callback prerequisite absent')
+        baseline=(self.pc,st['iram'],st['sfr'])
+        self.irq=irq
+        self.ie_map=((src.name,2),)
+        after=self.state()
+        if (after['pc'],after['iram'],after['sfr'])!=baseline:
+            raise RuntimeError('postboot IRQ binding mutated native CPU')
+        return baseline
+
     def reset(self, policy):
         """Apply an explicit synthetic reset; CODE identity remains unchanged."""
         from .hardware.reset import reset_snapshot
