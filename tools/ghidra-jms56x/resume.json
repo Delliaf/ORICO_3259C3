@@ -9,8 +9,8 @@
     20,
     17
   ],
-  "verified_checkpoint": "734f60e681b3421759ecfd1a7448c6160a4ac754",
-  "observed_head": "734f60e681b3421759ecfd1a7448c6160a4ac754",
+  "verified_checkpoint": "12790c65ecf483b69adec57e041490ab4ad2347a",
+  "observed_head": "12790c65ecf483b69adec57e041490ab4ad2347a",
   "owned_paths": [
     "tools/ghidra-jms56x/"
   ],
@@ -82,7 +82,7 @@
   ],
   "goal": "Deterministic exact W1/W2 import and context-sensitive Ghidra decompilation/ABI/CODE-data provenance, opaque unknowns and independent cross-tool validation.",
   "understanding": "JMS561U owner-reported physical identity; logical W1b0/b1 and identical W2 views are not proven physical map. Separate archival machine lift, Ghidra P-code, native CPU and hardware evidence. ADR-0003 accepted; LEAD owns operations, INFRA CI/ATL, INT canonical knowledge, AUDIT independent reviews.",
-  "current_state": "Original W2 DECoded CFG and DPTR source expansion on pinned 57,189-byte CPU CODE/complete 343054 P-code ops and32317 original CFG edges:4169 original literal DPTR roots,6249 P-code DPTR/DPS writer sites,24011 bounded reachable CFG abstract states,5710 root-site-target-operation records/974 candidate XDATA targets. New original effective XDATA000F read at 977E via 9777 MOV DPTR000E + 977D INC DPTR; total12 potential 000F reads vs prior11 immediate, original five known 000F writes unchanged. Two coherent in-memory original instruction/P-code source mutants detected. Actual original W2 PC0003 LJMP976A source with five original register PUSH, DPTR000E read, INC DPTR, 977E original000F read, status01 original 97AC write01 and CLR bit72:192 original native cases/3552 steps,96 actual independent original Ghidra12.2 P-code mirror cases/1776 steps, full PC/ACC/B/PSW/SP/both DPTRs/DPS/256 IRAM/XDATA exact SHA256 173c5195ea6b761e8c682caddadb2213b7763e38c941dedf989218cfb53a74bc, current EMU and native repeat identical, four total CFG/CPU negative controls detected. Actual original ISR 97CE epilogue path under synthetic status0, stop BEFORE 97D8 RETI:64 old native/current EMU/Ghidra cases/1408 steps full state exact SHA256 4c4f101475fa7e0a07538c23d810fda6e141ecbaa0b8275ff289ffa1e59f0b30; DPS0 32 preserves both DPTR, synthetic DPS1 32 original ISR restores DPTR0 but leaves DPTR1 changed to000F. This is CONDITIONAL target ABI hazard, NOT evidence normal W2 ingress permits DPS1, NOT physical IRQ or real XDATA000F semantics. Separate tested matrices native256/4960 original steps and Ghidra160/3184. Structural classified review UNCHANGED 53799/54544 (98.63%),745 original classified starts remain, no target emitted C or physical release qualification.",
+  "current_state": "Original W2 independent Ghidra12.2 P-code and old/current native model: all six explicit SFR86/DPS writers in pinned57,189-byte original CODE/343054 P-code ops confined to AB00/AB1C dual-DPTR copy routines; original CFG 172+15=187 direct LCALL sources. 256 synthetic actual original AB00/AB1C PC-source cases,9504 machine steps per engine,3360 DPS1-active CPU instruction boundaries all with original EA cleared,256 original EA restores,128 original XDATA copies +128 original CODE-to-XDATA MOVC copies, complete original PC/ACC/B/PSW/SP/DPTR0/1/DPS/IE/256 IRAM/full synthetic XDATA byte identical SHA256 24f07fa094f1ec2c61cc7548923de401c2ae382e2ba65b984821642c109d0ec9, two intentional XDATA oracle mutants rejected and native repeat exact. Original routines forcibly set DPS0 and overwrite CY with entry EA even when input DPS1, but guard masks EA during DPS1, reducing prior synthetic IRQ0003 DPS1 ABI hazard only for these two original writers. SECOND original six explicit SFR E8 writer P-code sites; D713 and D724 distinct with19 and2 genuine original direct CALL sources, IE0/EA gate bits. 256 original native old/current/Ghidra cases/896 original steps per engine with exact full pre-E8 trace SHA256 432f0ee7459c534fce7ea717b0aebd40185262f088d560e7fa798ccbf72f1134:128 original gate-clear RET,128 true strict native atomic EMU_SFR E8 refusals D71E/D72F (no state changes), independent Ghidra original-P-code pre-E8 match, 128 generic Ghidra SFR shadow copies AFTER comparison only as intentionally NOT-hardware-qualified model; two wrong IE controls rejected. W01/DIAG source strict E8 frontier independently corroborated. Native per engine 512 separate fixtures and10400 retired original instructions; Ghidra independent likewise512 prefrontier fixtures/10400 retired original instructions. Static classified coverage unchanged53799/54544 (98.63%),745 original starts remain. Unknown actual physical SFR E8 semantics, natural IRQ/IE/DPS/ROM owner, source C ABI and physical NAS Edition release.",
   "active_tasks": [
     "Legacy issue #20 / PR21, existing GHIDRA scope; no new LEAD task ID assigned."
   ],
@@ -123,15 +123,17 @@
     "ORIGINAL_W2_B7F2_MODEL: ORIGINAL B7F2 bit4 gate -> genuine B7F9 LCALL DB7B -> original DB7B four FF writes -> DB87 RET to B7FC -> B7FF reread -> B800 conditional branch. 128 native old/current fixtures/1728 instructions/96 LCALL plus64 independent Ghidra RAM mirror fixtures/864 instructions/48 genuine LCALL byte-identical trace SHA256 ecb15ceb4355bb4accba2b64e244f32356ea446bb5231774525534c0b67ae599. In48/64 paired initial states native RAM mirror ends B829 while W1C counterfactual ends B803 before UART; in16 no initial bit4 and both stop B829 without nested call. Two wrong XDATA oracle mutants rejected and native repeat identical. Not a real MMIO measurement.",
     "ORIGINAL_W2_CFG_DPTR_EXPANSION: independent actual P-code/CFG byte pins, original 4169 literal-DPTR roots,6249 original P-code DPTR/DPS writer starts, 24011 bounded states,5710 original MAY root/site/target/operation records and974 candidate XDATA targets, exact 12 original effective000F read sites including 977E from000E+INC; five known software000F writer sites retained; two coherent source mutants rejected. 3012 original MOVX writer starts overall; calls/dynamic/ROM/SFR/IRQ alias completeness not claimed.",
     "ORIGINAL_W2_IRQ0003_STATUS: actual original W2 CPU0003 LJMP976A and original five-register PUSH, original DPTR000E -> 977D A3 INC -> 977E 000F read into33, status01 original 97AC write01/97AD CLR72 before opaque 97B1; native old/latest192 cases/3552 original steps, original Ghidra RAM mirror96/1776 full state SHA256 173c5195ea6b761e8c682caddadb2213b7763e38c941dedf989218cfb53a74bc,192 dynamic 977E reads/32 software writes native, two wrong IRAM controls rejected, native repeat deterministic.",
-    "ORIGINAL_W2_IRQ0003_RETI_FRONTIER_ABI: actual original status0 ISR 97CE POP PSW/DPL/DPH/B/ACC bounded to PC97D8 BEFORE unsupported RETI;64 original native old/current and Ghidra12.2 RAM mirror cases/1408 instructions full architecture SHA256 4c4f101475fa7e0a07538c23d810fda6e141ecbaa0b8275ff289ffa1e59f0b30. Under synthetic DPS1 original DPTR1 remains000F although DPTR0 restored1234 in32 cases; DPS0 normal both preserved32. Two incorrect saved-register oracles rejected. Actual hardware IRQ/DPS1 ingress not proven."
+    "ORIGINAL_W2_IRQ0003_RETI_FRONTIER_ABI: actual original status0 ISR 97CE POP PSW/DPL/DPH/B/ACC bounded to PC97D8 BEFORE unsupported RETI;64 original native old/current and Ghidra12.2 RAM mirror cases/1408 instructions full architecture SHA256 4c4f101475fa7e0a07538c23d810fda6e141ecbaa0b8275ff289ffa1e59f0b30. Under synthetic DPS1 original DPTR1 remains000F although DPTR0 restored1234 in32 cases; DPS0 normal both preserved32. Two incorrect saved-register oracles rejected. Actual hardware IRQ/DPS1 ingress not proven.",
+    "ORIGINAL_W2_AB00_AB1C_EA_GUARD: exact six original classified DPS SFR86 writes AB0C/AB0F/AB13 and AB28/AB2B/AB30, 172+15 direct caller sites; actual original MOV C,EA/CLR EA/INC DPS1/DEC DPS0/RESTORE EA/RET. Native old/latest + actual Ghidra P-code256 synthetic original fixtures/9504 original steps per engine,3360 DPS1-active boundaries all original EA=0, 256 genuine EA restored, complete CPU/256IRAM/XDATA SHA256 24f07fa094f1ec2c61cc7548923de401c2ae382e2ba65b984821642c109d0ec9, two wrong value oracles rejected, native repeat exact. Terminal DPS forced0, CY mirrors entry EA, actual normal IRQ eligibility not proven.",
+    "ORIGINAL_W2_D713_D724_E8: distinct original IE0/EA gates to original SFR E8 write at D71E or D72F, all six original E8 P-code SFR COPY writer sites pinned,19+2 genuine direct CALL sources.256 native old/current and actual Ghidra12.2 original P-code pre-E8 sessions/896 original steps per independent engine;128 real gate-clear RET,128 original strict native E8 EMU_SFR atomic refusals, complete original architectural pre-E8 trace SHA256 432f0ee7459c534fce7ea717b0aebd40185262f088d560e7fa798ccbf72f1134, two wrong IE controls rejected. Post-comparison128 generic Ghidra E8 shadow writes explicitly UNQUALIFIED silicon semantics; strict native trap not hardware firmware crash."
   ],
   "unfinished": [
-    "New original effective000F read977E and conditional writer97AC are executed after original vector0003 and 976A prologue under SYNTHETIC interrupt request, interrupted PC and SP. No physical silicon IRQ producer, interrupt priority/eligibility binding, bus timing/ownership or real status000F/000E values proven.",
-    "Original 97CE five POP restored only DPTR0 in all fixture DPS cases, and synthetic DPS1 leaves DPTR1 modified to000F. Is DPS1 admissible at genuine ISR ingress? Need W01/DIAG/EMU IE/DPS provenance, stack ownership and target hardware evidence before claiming any bug or C replacement ABI.",
-    "Replayed ISR zero-status path halts BEFORE 97D8 RETI because manually chosen original vector PC is not a real active IRQ context; no actual native/Ghidra interrupt controller completion evidence for this test.",
-    "CFG DPTR expansion is a bounded selected-literal constant MAY-flow scan; some branch paths may be infeasible, and original call/ROM/indirect/SFR82/83/R1/R2 and interrupt-created DPTR sources are conservatively stopped/unknown, not alias-complete. 3012 original classified MOVX writes remain potentially unknown.",
-    "Ghidra pinned original logical W2 CODE window 57189 bytes vs separately cited EMU archive logical view 65520 bytes; out-of-window absence claims not justified. Physical XDATA000F RAM-vs-W1C semantics still unknown.",
-    "No generated target C semantics or full original mask ROM ABI recovered; previous 7702/DADF ACC/DPTR/PSW source C gap persists. Structural 53799/54544, 745 original classified starts unreviewed. All formal AUDIT F03/F05 and G0-G6/EQ physical/release blockers stay open."
+    "Only six explicit original SFR86 DPS writer P-code sites in bounded W2 Ghidra CODE window, both AB00/AB1C mask EA during DPS1. This reduces prior synthetic ISR DPS1 hazard from these two routines but does NOT prove normal W2 hardware IRQ always enters with DPS0: ROM/other ISR/dynamic DPS writes, unknown interrupt timing and actual physical source remain open.",
+    "Original AB00/AB1C preserve entry EA but force DPS0 and overwrite CY and both DPTR pointers; caller-side source C ABI contract and real entry states not proven. The previously executed original IRQ0003 DPS1 pre-RETI DPTR1 change remains a conditional observation, not a production device bug.",
+    "Actual SFR E8 semantics are UNKNOWN. Original D713/D724 source IE0/EA effects proved only up to native strict atomic E8 refusal; Ghidra generic SFR shadow E8 COPY is not silicon/IRQ completion proof. Follow-on D721/D732 bit clear and RET cannot be claimed as qualified on hardware without peripheral oracle.",
+    "Original ISR 97D8 RETI and real natural IE IRQ admission were not exercised in synthetic GHIDRA PC-vector tests. W01/DIAG/EMU independent native sessions cover other requested virtual IRQs but not physical silicon source mapping. XDATA000F/7CFC/7CE0 and register E8 semantics not measured.",
+    "Original logical W2 Ghidra CODE only 57189 bytes vs separately cited EMU archive logical65520 bytes; calls/ROM/indirect and dynamic DPTR/DPS aliases not exhaustive. Classified starts53799/54544 (98.63%),745 remain.",
+    "No generated C source target ABI equivalence, Mask ROM or full original hardware model qualified; all formal AUDIT F03/F05 and G0-G6/EQ physical/release blockers stay open."
   ],
   "discarded_hypotheses": [
     "Do not infer Bank1 exclusively IRQ-owned: orphan C96A formatter.",
@@ -1609,14 +1611,202 @@
       "oracle": "Exact pinned original W2 CODE 0003/976A/977D/977E/97CE/97D8 byte stream and independent older/current native CPU vs actual Ghidra12.2 P-code full architectural and IRAM trace, wrong saved DPH0 controls.",
       "engine": "Original W2 native CPU old/latest and actual Ghidra12.2 original P-code (both stop before RETI; no hardware IRQ context)",
       "negative_controls": []
+    },
+    {
+      "id": "GHIDRA-W2-ORIGINAL-AB00-AB1C-EA-MASKED-DUAL-DPTR",
+      "source": [
+        {
+          "commit": "a78798e2bb193c76df0e60e5c6b263a6f40689b2",
+          "path": "tools/ghidra-jms56x/original_w2_dps_ea_guard_inventory.py",
+          "blob": "c67f546e50893da06f333787a04946ace7f868f8"
+        },
+        {
+          "commit": "a78798e2bb193c76df0e60e5c6b263a6f40689b2",
+          "path": "tools/ghidra-jms56x/original_w2_ab_dps_critical_native.c",
+          "blob": "281717153b9620e3578bb6c6170af139d6943701"
+        },
+        {
+          "commit": "a78798e2bb193c76df0e60e5c6b263a6f40689b2",
+          "path": "tools/ghidra-jms56x/OriginalW2ABDualDPTRCriticalReplay.java",
+          "blob": "152e358c2caa44a7c69c2e4f1c1ac5afe4828575"
+        },
+        {
+          "commit": "a78798e2bb193c76df0e60e5c6b263a6f40689b2",
+          "path": "tools/ghidra-jms56x/test_original_w2_ab_dps_critical.sh",
+          "blob": "14f47e037567defbeacb233d709274b0f92914a0"
+        },
+        {
+          "commit": "a78798e2bb193c76df0e60e5c6b263a6f40689b2",
+          "path": "tools/ghidra-jms56x/w2-ab-dps-static-original-results.json",
+          "blob": "c77c423d54ba0ad6187b1e5b5c06998cd72e5b40"
+        },
+        {
+          "commit": "a78798e2bb193c76df0e60e5c6b263a6f40689b2",
+          "path": "tools/ghidra-jms56x/w2-ab-dps-critical-original-results.json",
+          "blob": "882869a3161b66e25654be9726b23976731a5f07"
+        },
+        {
+          "commit": "a78798e2bb193c76df0e60e5c6b263a6f40689b2",
+          "path": "tools/ghidra-jms56x/W2_AB00_AB1C_DUAL_DPTR_EA_GUARD.md",
+          "blob": "0ebaa98b013341b69ea5702ef7ae3d2f9c5a946d"
+        }
+      ],
+      "inputs": [],
+      "command": "Owner-isolated orico-run --heavy ghidra sh test_original_w2_ab_dps_critical.sh GHIDRA_ROOT ORIGINAL_PRIVATE_GHIDRA_SCRATCH PINNED_OLDER_EMU_CORE PINNED_CURRENT_EMU_CORE NEW_PRIVATE_OUTPUT; original W2 SHA, P-code/CFG complete pins, all six DPS explicit source sites and 187 original direct caller edges, older/current strict GCC native and actual original Ghidra12.2 P-code, all CPU/PSW/SP/both DPTRs/DPS/IE/EA and full256 IRAM plus 512 XDATA buffer compare, old native repeat and two wrong-XDATA value oracles.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3",
+        "gcc": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Original W2 AB00 and AB1C mask EA before making DPS1, copy synthetic XDATA/actual original CODE bytes by original MOVX/MOVC through dual DPTRs, lower DPS0 then restore original EA and RET, while preserving all source machine effects including PSW carry changes.",
+      "actual": "Six explicit original DPS writer P-code sites in two original code functions; 172 direct original LCALL AB00,15 direct original LCALL AB1C. 256 identical old/latest native and independent actual Ghidra12.2 original-P-code sessions, 9504 original instructions retired per engine,3360 checked instruction boundaries with DPS1 and EA=0,256 original EA restores,128 original XDATA-to-XDATA copies plus128 original CODE-to-XDATA copies, full original CPU/256 IRAM/512 XDATA bytes byte-exact SHA256 24f07fa094f1ec2c61cc7548923de401c2ae382e2ba65b984821642c109d0ec9; two intentionally wrong copied-byte controls rejected, repeated source census and old native exact. End DPS0 even for synthetic DPS1 input, CY overwritten with incoming EA.",
+      "result_sha256": "e10be4aaf8694576952283f230e554f2623fbfc93ffcf624c76fb82c7f3bcfeb",
+      "limitations": [
+        "Only bounded original Ghidra CODE logical57189 bytes; all six explicit P-code DPS writers here, not ROM/hardware/dynamic control completeness. Source entry PC, IE/EA and buffer data synthetic, no normal IRQ/physical source. Other original DPS1 ISR eligibility and caller ABI unproven, no source C/target firmware/physical medium qualified."
+      ],
+      "oracle": "Exact original private W2 CODE, complete Ghidra12.2 P-code/CFG source hashes, all six original DPS instructions, independent older/current native 8051 engines and actual Ghidra original 8051 P-code with strict EA/DPS-window and full state comparisons and wrong-XDATA controls.",
+      "engine": "Older native original W2 CPU, current EMU native original W2 CPU, independent actual Ghidra12.2 original 8051 P-code, read-only exact original source inventory",
+      "negative_controls": []
+    },
+    {
+      "id": "GHIDRA-W2-ORIGINAL-D713-D724-SFR-E8-FRONTIER-MODEL-BOUNDARY",
+      "source": [
+        {
+          "commit": "12790c65ecf483b69adec57e041490ab4ad2347a",
+          "path": "tools/ghidra-jms56x/original_w2_e8_ie_static_inventory.py",
+          "blob": "230bdf2aa22126dfe723db33333f3cbb47c0f11a"
+        },
+        {
+          "commit": "12790c65ecf483b69adec57e041490ab4ad2347a",
+          "path": "tools/ghidra-jms56x/original_w2_d713_d724_e8_native.c",
+          "blob": "d481f98ae579ab5d3e8fe1a01b56814ce626177a"
+        },
+        {
+          "commit": "12790c65ecf483b69adec57e041490ab4ad2347a",
+          "path": "tools/ghidra-jms56x/OriginalW2D713D724E8FrontierReplay.java",
+          "blob": "7551073d498e8a3cdb8e43909aaa94f422b93124"
+        },
+        {
+          "commit": "12790c65ecf483b69adec57e041490ab4ad2347a",
+          "path": "tools/ghidra-jms56x/test_original_w2_d713_d724_e8.sh",
+          "blob": "f52c621dc3ac066eb78abf7b2a0ad952e990546a"
+        },
+        {
+          "commit": "12790c65ecf483b69adec57e041490ab4ad2347a",
+          "path": "tools/ghidra-jms56x/w2-e8-ie-static-original-results.json",
+          "blob": "fbd355c66ce8c77efc2b34fb40d411b22ad4b4fd"
+        },
+        {
+          "commit": "12790c65ecf483b69adec57e041490ab4ad2347a",
+          "path": "tools/ghidra-jms56x/w2-d713-d724-e8-original-results.json",
+          "blob": "38174fc0242950b864317fc1723d2ce97fe4dd49"
+        },
+        {
+          "commit": "12790c65ecf483b69adec57e041490ab4ad2347a",
+          "path": "tools/ghidra-jms56x/W2_D713_D724_E8_ORIGINAL_FRONTIER.md",
+          "blob": "e711a3b53fdd9df315f02d906afe9595b09d300d"
+        }
+      ],
+      "inputs": [],
+      "command": "Owner-isolated orico-run --heavy ghidra sh test_original_w2_d713_d724_e8.sh GHIDRA_ROOT ORIGINAL_PRIVATE_GHIDRA_SCRATCH PINNED_OLDER_EMU_CORE PINNED_CURRENT_EMU_CORE NEW_PRIVATE_OUTPUT; six original E8 SFR P-code/byte writer source pins and 19+2 direct callers, actual original IE0/EA gate effects until exact D71E/D72F frontier, old/latest native strict atomic EMU_SFR E8 refusal vs independent original Ghidra actual P-code matching pretrap full state, Ghidra one-step generic SFR shadow-only model after trace, native repeat and two wrong IE expected controls.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3",
+        "gcc": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Original D713 and D724 are distinct standalone gated IE/EA functions. Gate clear returns, gate set reaches unmodeled SFR E8 after original IE0/EA writes. Native CPU must atomically refuse unknown E8 without changing CPU; Ghidra matches PRE-E8 and any generic E8 byte shadow afterward is model-only, not physical hardware evidence.",
+      "actual": "All six original SFR E8 P-code COPY writer sites pinned, original D713 19 direct callers and D724 two distinct.256 native old/current and original Ghidra P-code identical pre-E8/RET cases,896 retired original machine instructions per engine;128 actual original gate-clear RET,128 exact native atomic unmodeled E8 refusals at D71E/D72F, Ghidra independently confirms matching pre-E8 original ACC/B/PSW/SP/DPTR0/1/DPS/IE/256 IRAM/SFR E8 SHA256 432f0ee7459c534fce7ea717b0aebd40185262f088d560e7fa798ccbf72f1134. Ghidra after comparison performs128 generic SFR E8 COPY shadow changes that CANNOT be promoted to silicon evidence; two wrong IE oracles rejected, native repeat byte exact.",
+      "result_sha256": "dc4b76a8376d2c6bde88be705360f50d8573616416a8c62271f6ebcc4fdd5e51",
+      "limitations": [
+        "Original source PC and flags/IE inputs synthetic; 128 native strict E8 refusals reflect unsupported emulator peripheral, NOT physical firmware crashes. Ghidra postfrontier shadow writes are generic P-code NOT hardware semantics, cannot use to claim IRQ completion/bit clear. Six writer inventory fixed W2 window, unknown mask ROM/real SFR E8 and IRQ physical source, no target C firmware or disk/power qualification."
+      ],
+      "oracle": "Owner-original W2 CODE bytes at D713/D724/D71E/D72F and all6 E8 SFR P-code records pinned; old/current strict native 8051 exact CPU-state nonmutation on EMU_SFR refusal, actual Ghidra12.2 independent original P-code pre-E8 trace and deliberately incorrect IE expected state controls.",
+      "engine": "Older native original W2 CPU, current EMU native original W2 CPU, independent Ghidra12.2 original 8051 P-code with explicitly unqualified postfrontier SFR shadow exploration",
+      "negative_controls": []
     }
   ],
   "blockers": [
     "Technical special-flow/unknown ABI and physical/ROM constraints remain; no environment blocker. Strict SFR native excluded two W1 sites; not passed.",
     "Formal AUDIT blockers unchanged."
   ],
-  "next_action": "Independently recover original DPS/IE and stack state at real 0003->976A interrupt admission from W01/DIAG/EMU, determine whether DPS1 ABI hazard is realistically reachable; extend CFG dataflow beyond original literal DPTR to actual verified SFR82/83 and R1/R2-derived address sources while marking call/ROM/indirect boundaries. Do NOT infer physical XDATA000F semantics, IRQ source, safe firmware or production hardware behavior from synthetic fixtures.",
+  "next_action": "Independently qualify true normal reset/IRQ entry DPS and IE-state for original W2 at vector0003 and vector43 with explicit owner observations, especially whether SFR E8 effects gate real sources; in GHIDRA use actual pinned original Ghidra P-code/CFG to expand verified R1/R2 and direct SFR82/83 dynamic DPTR source/target provenance beyond existing conditional MAY scan without assuming hardware. Never treat Ghidra SFR E8 generic shadow as physical firmware behavior. No flash/media experiments.",
   "details": [
+    {
+      "commit": "a78798e2bb193c76df0e60e5c6b263a6f40689b2",
+      "path": "tools/ghidra-jms56x/original_w2_dps_ea_guard_inventory.py",
+      "blob": "c67f546e50893da06f333787a04946ace7f868f8"
+    },
+    {
+      "commit": "a78798e2bb193c76df0e60e5c6b263a6f40689b2",
+      "path": "tools/ghidra-jms56x/original_w2_ab_dps_critical_native.c",
+      "blob": "281717153b9620e3578bb6c6170af139d6943701"
+    },
+    {
+      "commit": "a78798e2bb193c76df0e60e5c6b263a6f40689b2",
+      "path": "tools/ghidra-jms56x/OriginalW2ABDualDPTRCriticalReplay.java",
+      "blob": "152e358c2caa44a7c69c2e4f1c1ac5afe4828575"
+    },
+    {
+      "commit": "a78798e2bb193c76df0e60e5c6b263a6f40689b2",
+      "path": "tools/ghidra-jms56x/test_original_w2_ab_dps_critical.sh",
+      "blob": "14f47e037567defbeacb233d709274b0f92914a0"
+    },
+    {
+      "commit": "a78798e2bb193c76df0e60e5c6b263a6f40689b2",
+      "path": "tools/ghidra-jms56x/w2-ab-dps-static-original-results.json",
+      "blob": "c77c423d54ba0ad6187b1e5b5c06998cd72e5b40"
+    },
+    {
+      "commit": "a78798e2bb193c76df0e60e5c6b263a6f40689b2",
+      "path": "tools/ghidra-jms56x/w2-ab-dps-critical-original-results.json",
+      "blob": "882869a3161b66e25654be9726b23976731a5f07"
+    },
+    {
+      "commit": "a78798e2bb193c76df0e60e5c6b263a6f40689b2",
+      "path": "tools/ghidra-jms56x/W2_AB00_AB1C_DUAL_DPTR_EA_GUARD.md",
+      "blob": "0ebaa98b013341b69ea5702ef7ae3d2f9c5a946d"
+    },
+    {
+      "commit": "12790c65ecf483b69adec57e041490ab4ad2347a",
+      "path": "tools/ghidra-jms56x/original_w2_e8_ie_static_inventory.py",
+      "blob": "230bdf2aa22126dfe723db33333f3cbb47c0f11a"
+    },
+    {
+      "commit": "12790c65ecf483b69adec57e041490ab4ad2347a",
+      "path": "tools/ghidra-jms56x/original_w2_d713_d724_e8_native.c",
+      "blob": "d481f98ae579ab5d3e8fe1a01b56814ce626177a"
+    },
+    {
+      "commit": "12790c65ecf483b69adec57e041490ab4ad2347a",
+      "path": "tools/ghidra-jms56x/OriginalW2D713D724E8FrontierReplay.java",
+      "blob": "7551073d498e8a3cdb8e43909aaa94f422b93124"
+    },
+    {
+      "commit": "12790c65ecf483b69adec57e041490ab4ad2347a",
+      "path": "tools/ghidra-jms56x/test_original_w2_d713_d724_e8.sh",
+      "blob": "f52c621dc3ac066eb78abf7b2a0ad952e990546a"
+    },
+    {
+      "commit": "12790c65ecf483b69adec57e041490ab4ad2347a",
+      "path": "tools/ghidra-jms56x/w2-e8-ie-static-original-results.json",
+      "blob": "fbd355c66ce8c77efc2b34fb40d411b22ad4b4fd"
+    },
+    {
+      "commit": "12790c65ecf483b69adec57e041490ab4ad2347a",
+      "path": "tools/ghidra-jms56x/w2-d713-d724-e8-original-results.json",
+      "blob": "38174fc0242950b864317fc1723d2ce97fe4dd49"
+    },
+    {
+      "commit": "12790c65ecf483b69adec57e041490ab4ad2347a",
+      "path": "tools/ghidra-jms56x/W2_D713_D724_E8_ORIGINAL_FRONTIER.md",
+      "blob": "e711a3b53fdd9df315f02d906afe9595b09d300d"
+    },
     {
       "commit": "734f60e681b3421759ecfd1a7448c6160a4ac754",
       "path": "tools/ghidra-jms56x/original_w2_cfg_dptr_expansion.py",
