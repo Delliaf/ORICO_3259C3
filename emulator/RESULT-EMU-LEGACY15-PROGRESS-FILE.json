@@ -1,0 +1,385 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-EMU-LEGACY15-PROGRESS-FILE",
+  "revision": 1,
+  "task_id": "legacy-issue-15/E4A-progress-file (LEAD task ID pending)",
+  "role": "EMU",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/emulator",
+  "checkpoint": "bcf0c30be91a12df68cc20890580aea0ae58a4b0",
+  "source": [
+    {
+      "commit": "c00cf56bf79fca556de166dc8e255090416de00d",
+      "path": "emulator/tools/joint_progress_audit.py",
+      "blob": "15fea51971feed70a6d19a3873dbf2ec6d6e8aad"
+    },
+    {
+      "commit": "bcf0c30be91a12df68cc20890580aea0ae58a4b0",
+      "path": "emulator/tools/booted_file_witness.py",
+      "blob": "aa5bbe7d6cb72aa519906e0a14a509f0d5bc1118"
+    },
+    {
+      "commit": "bcf0c30be91a12df68cc20890580aea0ae58a4b0",
+      "path": "emulator/docs/results/E4A_W2_PROGRESS_FILE.json",
+      "blob": "c4ebea174a5c7d59f64f6f007f5b170dfcc3f5d7"
+    },
+    {
+      "commit": "bcf0c30be91a12df68cc20890580aea0ae58a4b0",
+      "path": "emulator/docs/E4A_W2_PROGRESS_FILE.md",
+      "blob": "4643b0a4f8c10f3b14083c0b3520774f3f74b175"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/tools/w2_caller_reference.py",
+      "blob": "67e755a366447e5ccc52de11b3c14f079a0865ca"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/tools/w2_b575_return.py",
+      "blob": "3b1cdfff2aa5801d8131b8d0a3ac04719708de03"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/tools/w2_boot_uart.py",
+      "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/runner.py",
+      "blob": "6ce12614a48dcdd834648cd7a85fb5c94f32f377"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/hardware/bus.py",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/docs/results/E4A_W2_CALLER_REFERENCE.json",
+      "blob": "d4150ec53bc2ebe8f1a6c7a61fd981961562d3e6"
+    },
+    {
+      "commit": "74d995a440eca022b707a2ae0867472d905d310b",
+      "path": "emulator/tests/test_w2_b575_return.py",
+      "blob": "4e29c8ab520910f5794865e48016f5c2056d47b3"
+    },
+    {
+      "commit": "0a47f898e03498d7b9441f8b1624534893aa1191",
+      "path": "emulator/tools/w2_loop_reference.py",
+      "blob": "c5104a319402e0f587f5091c281e55e424a85348"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/tools/startup.py",
+      "blob": "8fe4954619a1406ef669734007e9cf7521227bf6"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/tools/w2_continuous_loop.py",
+      "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/tools/w2_boot_uart.py",
+      "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/storage/host_queue.py",
+      "blob": "adeb1c425470dd64321dd8ec5174db243ae656ba"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/storage/dma.py",
+      "blob": "5f203649a6f0a109e5fc1c4499da9f1572b5861b"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/storage/scheduler.py",
+      "blob": "616b2371af2a0841e94e7f2486608391b640c77c"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/storage/ata.py",
+      "blob": "b9144d26a56bd74db5fa3022201abf6aff004d75"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/storage/media.py",
+      "blob": "2a4dacd3fe082ab541ff1f0c0c5d0b8a00693687"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/core/cpu.c",
+      "blob": "9d415598e8aec1af21f6a8b890dcf1ed4c6e3820"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/core/session.c",
+      "blob": "096b63efaf87b523e173a117f401b8eeb53f2ecc"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/runner.py",
+      "blob": "6ce12614a48dcdd834648cd7a85fb5c94f32f377"
+    },
+    {
+      "commit": "82c9648fa6311872a0f26d1a08bc43778aa9cc41",
+      "path": "emulator/tools/booted_service.py",
+      "blob": "84c4e9258baa0165f5f7033fcdd0d67969e35232"
+    },
+    {
+      "commit": "82c9648fa6311872a0f26d1a08bc43778aa9cc41",
+      "path": "emulator/tools/main_loop_service.py",
+      "blob": "15ed1916d8be1982aa220d3686cc168ab78817a4"
+    },
+    {
+      "commit": "82c9648fa6311872a0f26d1a08bc43778aa9cc41",
+      "path": "emulator/tools/taskfile_probe.py",
+      "blob": "9ed30d227ffb4e735c13826b6de888dae32f49b0"
+    },
+    {
+      "commit": "82c9648fa6311872a0f26d1a08bc43778aa9cc41",
+      "path": "emulator/storage/file_media.py",
+      "blob": "34a74e347fc4bc9fbc458e1db952978d178493aa"
+    },
+    {
+      "commit": "b640d9bbc651bfed84a40835643b7db64230db68",
+      "path": "research/boot/diag/REPORT_DIAG8I.md",
+      "blob": "c5b7f67cd1dcb9b3e02b59ae4adf3e4a1941fdb6"
+    },
+    {
+      "commit": "b640d9bbc651bfed84a40835643b7db64230db68",
+      "path": "research/boot/diag/REPORT_DIAG8H.md",
+      "blob": "7b04c2cc34fdf37f48a6938864006fc3c352697b"
+    },
+    {
+      "commit": "b640d9bbc651bfed84a40835643b7db64230db68",
+      "path": "research/boot/diag/standby_sequence_witness.py",
+      "blob": "32219dd523b5e7ae7372eaa4b9c6b4d17909454d"
+    },
+    {
+      "commit": "b640d9bbc651bfed84a40835643b7db64230db68",
+      "path": "research/boot/diag/standby_latch_witness.py",
+      "blob": "1d78bf4258a3aed4198f939a711eb7239d9e939a"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner backup ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+    },
+    {
+      "label": "Owner original raw pair",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "source": [
+        {
+          "commit": "c00cf56bf79fca556de166dc8e255090416de00d",
+          "path": "emulator/tools/joint_progress_audit.py",
+          "blob": "15fea51971feed70a6d19a3873dbf2ec6d6e8aad"
+        },
+        {
+          "commit": "bcf0c30be91a12df68cc20890580aea0ae58a4b0",
+          "path": "emulator/tools/booted_file_witness.py",
+          "blob": "aa5bbe7d6cb72aa519906e0a14a509f0d5bc1118"
+        },
+        {
+          "commit": "bcf0c30be91a12df68cc20890580aea0ae58a4b0",
+          "path": "emulator/docs/results/E4A_W2_PROGRESS_FILE.json",
+          "blob": "c4ebea174a5c7d59f64f6f007f5b170dfcc3f5d7"
+        },
+        {
+          "commit": "bcf0c30be91a12df68cc20890580aea0ae58a4b0",
+          "path": "emulator/docs/E4A_W2_PROGRESS_FILE.md",
+          "blob": "4643b0a4f8c10f3b14083c0b3520774f3f74b175"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+        },
+        {
+          "label": "Owner original raw pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Unfrozen joint original logical W1/W2 execution under existing explicit startup observations, three laboratory instruction ratios, separate buses. Zero selected timer/helper entries, latch accesses and elapsed-counter changes only in observed traces; no global absence or cause of missing admission established. Natural waiting exit not qualified.",
+        "Booted file witness uses original W1 logical boot with existing separate bounded W2 handler fixture, explicit ingress/readiness/completion observations, no actual continuous W2 transport handover. File persistence only after finished modeled command outcomes, not a crash during SQLite commit, real controller power loss, or physical storage durability.",
+        "No verified physical IRQ/timer/USB/ATA/DMA, ownership or actual inter-window communication. All four formal F03/F05 blockers unchanged; no hardware, trial, firmware export or release qualification.",
+        "Targeted regression 16 tests passed; full unchanged CPU regression and W01 independent native comparison not run."
+      ],
+      "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+      "id": "EMU-original-unfrozen-timer-coverage",
+      "command": "orico-run --heavy emulator python3 -B -m emulator.tools.joint_progress_audit <verified-private-zip> --out <new-private-report>; repeat and cmp",
+      "expected": "Both original logical contexts progress without freezing earlier arrival, at least64 complete W2 turns per selected profile; record actual reviewed timer coverage; identical runs",
+      "actual": "12 cases twice,1232 complete W2 turns and9068 W1 pre-W2-root arrivals per matrix, ratios1:1,2:1,1:2. Zero selected timer/helper entries, latch accesses or elapsed counter byte changes. Exit0 twice, identical reports.",
+      "result_sha256": "d5e01a304d949129ef8e0f28de70cdfa158f1ea6993fe7012784bdb7f76cf477",
+      "oracle": "Existing W1Boot and W2 LoopBus native execution; read-only selected DIAG standby coverage",
+      "negative_controls": [
+        "No extra readiness, timer event or CPU reseed; no freeze at earlier foreground arrival",
+        "Observed absence only; natural exit not claimed"
+      ]
+    },
+    {
+      "source": [
+        {
+          "commit": "c00cf56bf79fca556de166dc8e255090416de00d",
+          "path": "emulator/tools/joint_progress_audit.py",
+          "blob": "15fea51971feed70a6d19a3873dbf2ec6d6e8aad"
+        },
+        {
+          "commit": "bcf0c30be91a12df68cc20890580aea0ae58a4b0",
+          "path": "emulator/tools/booted_file_witness.py",
+          "blob": "aa5bbe7d6cb72aa519906e0a14a509f0d5bc1118"
+        },
+        {
+          "commit": "bcf0c30be91a12df68cc20890580aea0ae58a4b0",
+          "path": "emulator/docs/results/E4A_W2_PROGRESS_FILE.json",
+          "blob": "c4ebea174a5c7d59f64f6f007f5b170dfcc3f5d7"
+        },
+        {
+          "commit": "bcf0c30be91a12df68cc20890580aea0ae58a4b0",
+          "path": "emulator/docs/E4A_W2_PROGRESS_FILE.md",
+          "blob": "4643b0a4f8c10f3b14083c0b3520774f3f74b175"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+        },
+        {
+          "label": "Owner original raw pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Unfrozen joint original logical W1/W2 execution under existing explicit startup observations, three laboratory instruction ratios, separate buses. Zero selected timer/helper entries, latch accesses and elapsed-counter changes only in observed traces; no global absence or cause of missing admission established. Natural waiting exit not qualified.",
+        "Booted file witness uses original W1 logical boot with existing separate bounded W2 handler fixture, explicit ingress/readiness/completion observations, no actual continuous W2 transport handover. File persistence only after finished modeled command outcomes, not a crash during SQLite commit, real controller power loss, or physical storage durability.",
+        "No verified physical IRQ/timer/USB/ATA/DMA, ownership or actual inter-window communication. All four formal F03/F05 blockers unchanged; no hardware, trial, firmware export or release qualification.",
+        "Targeted regression 16 tests passed; full unchanged CPU regression and W01 independent native comparison not run."
+      ],
+      "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+      "id": "EMU-original-booted-file-process-exit",
+      "command": "orico-run --heavy emulator python3 -B -m emulator.tools.booted_file_witness <verified-private-zip> --out <new-private-report>; repeat and cmp",
+      "expected": "Seven successful bounded service commands plus one timeout per child; actual abrupt process exit, reopen two fresh file overlays and verify persistence, no timed-out overwrite or subsequent work acceptance",
+      "actual": "8 cases twice,56 successes/8 expected timeouts/8 abrupt exits per matrix. 16 committed sectors retained,16 volatile sectors absent,8 timed-out overwrites absent,28 explicit readiness waits. Both views agree; exit0 twice and cmp PASS.",
+      "result_sha256": "003898f64012ad2230a232f21ec6abba9b7e84f659a62dbff08e9300946f11b1",
+      "oracle": "Existing original W1 booted service, separate W2 IRQ fixture, independent parent reopen and exact expected virtual sector values",
+      "negative_controls": [
+        "Timed-out FUA overwrite absent",
+        "Unflushed writes absent after subprocess exit",
+        "Faulted service refuses subsequent work without state change"
+      ]
+    },
+    {
+      "source": [
+        {
+          "commit": "c00cf56bf79fca556de166dc8e255090416de00d",
+          "path": "emulator/tools/joint_progress_audit.py",
+          "blob": "15fea51971feed70a6d19a3873dbf2ec6d6e8aad"
+        },
+        {
+          "commit": "bcf0c30be91a12df68cc20890580aea0ae58a4b0",
+          "path": "emulator/tools/booted_file_witness.py",
+          "blob": "aa5bbe7d6cb72aa519906e0a14a509f0d5bc1118"
+        },
+        {
+          "commit": "bcf0c30be91a12df68cc20890580aea0ae58a4b0",
+          "path": "emulator/docs/results/E4A_W2_PROGRESS_FILE.json",
+          "blob": "c4ebea174a5c7d59f64f6f007f5b170dfcc3f5d7"
+        },
+        {
+          "commit": "bcf0c30be91a12df68cc20890580aea0ae58a4b0",
+          "path": "emulator/docs/E4A_W2_PROGRESS_FILE.md",
+          "blob": "4643b0a4f8c10f3b14083c0b3520774f3f74b175"
+        }
+      ],
+      "inputs": [],
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Unfrozen joint original logical W1/W2 execution under existing explicit startup observations, three laboratory instruction ratios, separate buses. Zero selected timer/helper entries, latch accesses and elapsed-counter changes only in observed traces; no global absence or cause of missing admission established. Natural waiting exit not qualified.",
+        "Booted file witness uses original W1 logical boot with existing separate bounded W2 handler fixture, explicit ingress/readiness/completion observations, no actual continuous W2 transport handover. File persistence only after finished modeled command outcomes, not a crash during SQLite commit, real controller power loss, or physical storage durability.",
+        "No verified physical IRQ/timer/USB/ATA/DMA, ownership or actual inter-window communication. All four formal F03/F05 blockers unchanged; no hardware, trial, firmware export or release qualification.",
+        "Targeted regression 16 tests passed; full unchanged CPU regression and W01 independent native comparison not run."
+      ],
+      "engine": "ABI15 native CPU library SHA256 f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+      "id": "EMU-file-media-taskfile-regression",
+      "command": "orico-run --light emulator python3 -B -m unittest -v emulator.tests.test_file_media emulator.tests.test_media emulator.tests.test_taskfile",
+      "expected": "16 selected existing tests pass",
+      "actual": "16/16 PASS in0.297s, exit0",
+      "result_sha256": null,
+      "oracle": "Existing file/media/command model assertions",
+      "negative_controls": [
+        "Stale writer, failed flush, bounds, unsupported shapes and peer isolation controls"
+      ]
+    }
+  ],
+  "limitations": [
+    "Unfrozen joint original logical W1/W2 execution under existing explicit startup observations, three laboratory instruction ratios, separate buses. Zero selected timer/helper entries, latch accesses and elapsed-counter changes only in observed traces; no global absence or cause of missing admission established. Natural waiting exit not qualified.",
+    "Booted file witness uses original W1 logical boot with existing separate bounded W2 handler fixture, explicit ingress/readiness/completion observations, no actual continuous W2 transport handover. File persistence only after finished modeled command outcomes, not a crash during SQLite commit, real controller power loss, or physical storage durability.",
+    "No verified physical IRQ/timer/USB/ATA/DMA, ownership or actual inter-window communication. All four formal F03/F05 blockers unchanged; no hardware, trial, firmware export or release qualification.",
+    "Targeted regression 16 tests passed; full unchanged CPU regression and W01 independent native comparison not run."
+  ],
+  "negative_results": [
+    "No extra readiness, timer event or CPU reseed; no freeze at earlier foreground arrival",
+    "Observed absence only; natural exit not claimed",
+    "Timed-out FUA overwrite absent",
+    "Unflushed writes absent after subprocess exit",
+    "Faulted service refuses subsequent work without state change",
+    "Stale writer, failed flush, bounds, unsupported shapes and peer isolation controls"
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "CLASSIC",
+    "DIAG",
+    "W01",
+    "GHIDRA"
+  ],
+  "handoff": {
+    "commit": "bcf0c30be91a12df68cc20890580aea0ae58a4b0",
+    "path": "emulator/HANDOFF.md",
+    "blob": "a5e1b2ec8d4f7ff1ded3e3421b98d3c6ffc5c18e"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

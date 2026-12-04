@@ -1,0 +1,43 @@
+{
+  "artifact": "E4A_W2_BIT4_SHADOW",
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "dps_tested": [
+    0
+  ],
+  "exact_in_process_replays": 64,
+  "hardware_validated": false,
+  "host_library_sha256": "62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13",
+  "limitations": [
+    "XDATA000F synthetic bit4-high values not owner physical measurements",
+    "original PC7702, repeated scheduler 7CCF, and 4A48 original writer are lab-selected entries",
+    "hardware 7058=54 DIAG8t sample is a different address, non-atomic",
+    "DPS1 and IRAM20.bit0=1 are outside selected contract",
+    "no physical W1/W2 transport, link event, UART, IRQ, persistence, release or bench proof"
+  ],
+  "matrix_sha256": "27cdad3f131891aca9f788c2c2b301a6a5ecd0bf34bd4b725b649b395adef433",
+  "modified_firmware_bytes": 0,
+  "native_abi": 15,
+  "native_c_step_trap_checks_pass": 598884,
+  "native_cases_per_run": 64,
+  "native_runs": 2,
+  "negative_original_oracles_rejected": [
+    "assume B7F2 deletes callback shadow",
+    "assume DA0E loses restored callback"
+  ],
+  "new_unittest_groups_pass": 6,
+  "original_archive_sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+  "original_b7f2_status_ff": 64,
+  "original_code_views": 2,
+  "original_native_instructions_per_run": 7808,
+  "original_shadow_restored": 64,
+  "owner_hardware_commands": 0,
+  "private_full_report_sha256": "b152a2fd7fd409ce90615d8d86997629ed28eb357f52ad3ca451531d7afc7702",
+  "python_unittest_tests_pass": 236,
+  "source_status_values_hex": [
+    "10",
+    "11",
+    "30",
+    "31"
+  ],
+  "strict_xdata_accesses_per_run": 960
+}

@@ -1,0 +1,62 @@
+{
+  "artifact": "E4A_W2_SINGLE_CPU_AUX_ACK",
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "verified_owner_archive_sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+  "native_abi": 15,
+  "hardware_validated": false,
+  "modified_firmware_bytes": 0,
+  "original_code_views": 2,
+  "original_cpu_resets_per_full_process": 96,
+  "independent_full_process_runs": 2,
+  "private_full_report_bytes": 130097,
+  "byte_identical_report_sha256": "3361f1f977d4d4cc6dbd1e2dee9f11a7c97e69feed71071d325b6ed38f6efeb7",
+  "matrix_sha256": "0418a3ca4da782212fa636e370fc9a1f04b96fa9fdcd03bce551c4144eb3de4a",
+  "native_original_boot_steps_per_run": 3954624,
+  "native_original_postboot_steps_per_run": 8000,
+  "native_original_reti": 120,
+  "additional_explicit_irq_requests": 24,
+  "original_xdata7cfc_writes": 72,
+  "original_7d_7c_75_triplet_changes": 0,
+  "original_D903_entries": 96,
+  "strict_virtual_xdata_sites": 1876,
+  "cpu_irq_xdata_exact_replays": 96,
+  "original_iram34_47_natural_values": [
+    "00/00"
+  ],
+  "x7ce0_models": [
+    "ordinary",
+    "W1C-counterfactual"
+  ],
+  "x7cfc_models": [
+    "ordinary",
+    "W1C-counterfactual"
+  ],
+  "original_input_irq_statuses_hex": [
+    "01",
+    "11"
+  ],
+  "original_input_x7cfc_hex": [
+    "00",
+    "01",
+    "03"
+  ],
+  "previously_qualified_legacy_native_row_replayed_identical": true,
+  "host_cpu_library_sha256": "62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13",
+  "regressions": {
+    "python_unittest_pass": 253,
+    "python_duration_seconds": 31.768,
+    "new_source_only_tests": 6,
+    "c_cpu_groups": 18,
+    "c_cpu_step_trap_checks": 598884,
+    "c_opcode_classifications": 256
+  },
+  "scope": "one native original W2 CPU allocation per case from reset to source-produced IE84/7F5D; one or two manually requested hypothetical vector43 entries; original ISR 8784/878A auxiliary and native RETI/7F5D/D903; only explicitly virtual XDATA7CE0 and XDATA7CFC ACK models",
+  "limitations": [
+    "Vector43 and its IE-bit2 binding and source are virtual hypotheses, not a physical interrupt observation.",
+    "Both virtual XDATA7CE0/7CFC semantics (ordinary/W1C) are competing unqualified hypotheses; no automatic IRQ or actual chip W1C asserted.",
+    "Original CPU IRAM34/47=00/00 in selected model boot contexts, so source 8795 software triplet condition not naturally true.",
+    "Original W2 PC858E software XDATA7CFC writer pinned but not reached or staged in the fresh reset-to-IRQ run.",
+    "Original XDATA000F and 7058 are other non-atomic or unmeasured status addresses; no link to virtual 7CE0/7CFC promoted.",
+    "No physical W1/W2 cooperation, USB/UAS/SATA/ATA transport, HDD power/parking or firmware-release qualification; four formal blockers and F03/F05/G0-G6/EQ remain."
+  ]
+}

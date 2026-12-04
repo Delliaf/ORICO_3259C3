@@ -1,0 +1,172 @@
+{
+  "abi": 15,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": 12,
+  "hardware_validated": false,
+  "matrix_sha256": "70fa6526f8038c157e9d8e771a668053a7bb4aca313eb0101876b1fc6e93218d",
+  "replays": 12,
+  "rows": [
+    {
+      "busy": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "config": 0,
+      "contexts": 2,
+      "deliver": [
+        true,
+        true
+      ],
+      "epochs": 2,
+      "fault": null,
+      "pc": 31153,
+      "steps": 40917,
+      "stop": "breakpoint",
+      "trace_sha256": "b42712d93ea24dd2428d1b477aa9bb256808556e53cdd98f840cfe8a3f34d11c"
+    },
+    {
+      "busy": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "config": 1,
+      "contexts": 2,
+      "deliver": [
+        true,
+        true
+      ],
+      "epochs": 2,
+      "fault": null,
+      "pc": 31153,
+      "steps": 39873,
+      "stop": "breakpoint",
+      "trace_sha256": "4364356ede241bdfedd27bbea63f7dcee5da10bc07471947fac2c184cc2ea439"
+    },
+    {
+      "busy": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "config": 0,
+      "contexts": 0,
+      "deliver": [
+        false,
+        true
+      ],
+      "epochs": 0,
+      "fault": {
+        "address": 13824,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 23038,
+        "opcode": 224,
+        "pc": 23038,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "pc": 23038,
+      "steps": 34576,
+      "stop": "trap",
+      "trace_sha256": "961529e2067f3ef62fb75f4f0c02a6f3b77b2fd990de13dcdd94a51ea1cb3b97"
+    },
+    {
+      "busy": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "config": 0,
+      "contexts": 1,
+      "deliver": [
+        true,
+        false
+      ],
+      "epochs": 1,
+      "fault": {
+        "address": 13824,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 23038,
+        "opcode": 224,
+        "pc": 23038,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "pc": 23038,
+      "steps": 37831,
+      "stop": "trap",
+      "trace_sha256": "b838a2636f512519850720562ac25dcd05ad8bb3deb48e717b92a7c12d444889"
+    },
+    {
+      "busy": [
+        [
+          null,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "config": 0,
+      "contexts": 0,
+      "deliver": [
+        true,
+        true
+      ],
+      "epochs": 0,
+      "fault": null,
+      "pc": 57054,
+      "steps": 46406,
+      "stop": "budget",
+      "trace_sha256": "3251c0af06889648cb8ce6fb00508cab68cbaf5de00b8a2f006260c343929e76"
+    },
+    {
+      "busy": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          null
+        ]
+      ],
+      "config": 1,
+      "contexts": 1,
+      "deliver": [
+        true,
+        true
+      ],
+      "epochs": 1,
+      "fault": null,
+      "pc": 57057,
+      "steps": 45344,
+      "stop": "budget",
+      "trace_sha256": "ef88579e72e7d47bd7cf16b702be7a0449b10772cc5e5369e06350b7efaf5537"
+    }
+  ]
+}

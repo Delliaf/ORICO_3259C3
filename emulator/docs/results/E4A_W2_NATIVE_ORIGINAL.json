@@ -1,0 +1,75 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "zip_sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+  "tested_source": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+  "abi": 15,
+  "native_library_sha256": "f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+  "hardware_validated": false,
+  "owner_authorization_comment": 7391499786,
+  "b575": {
+    "runs": 2,
+    "cases_per_run": 30,
+    "replays_per_run": 30,
+    "exit_codes": [
+      0,
+      0
+    ],
+    "identical_reports": true,
+    "report_sha256": "dcfcd8863d579bdad12b0c310854b0fa434f9788d1b5b4bbe856a6496be42bc4",
+    "matrix_sha256": "ce40e89f196922d66f4dd858fd8ab48687ea7976057a78a766dbecf29e7e23b2",
+    "outcomes": {
+      "return": 24,
+      "trap": 4,
+      "wait": 2
+    },
+    "total_retired_per_matrix": 1232096,
+    "tail_retired_per_matrix": 1862
+  },
+  "caller_smoke": {
+    "runs": 2,
+    "cases_per_run": 184,
+    "replays_per_run": 184,
+    "exit_codes": [
+      0,
+      0
+    ],
+    "identical_reports": true,
+    "report_sha256": "ee89a4982e8e437de7fce551ca17229c39ef8ff59a2b2344f7d2d221f51f99c2",
+    "matrix_sha256": "3baca1a48520cce49222b054b4f4fd142e18f68126eea4be2720c0f9a13b8fb5",
+    "steps_per_matrix": 30440,
+    "outcomes": {
+      "callback": 144,
+      "missing": 32,
+      "wait": 8
+    },
+    "callback_targets": {
+      "C6AC": 120,
+      "DB06": 24
+    }
+  },
+  "caller_full": {
+    "runs": 1,
+    "cases": 8248,
+    "replays": 8248,
+    "exit_code": 0,
+    "report_sha256": "a698276ec3377bd5492a7889ec7e380861e8aa6fb2df65c787ce175290956f26",
+    "matrix_sha256": "8af0ebea1847a89cb64280ad00e3be2e259636f9b6a4b329002d4c039bae1f3a",
+    "steps": 1235000,
+    "outcomes": {
+      "callback": 8208,
+      "missing": 32,
+      "wait": 8
+    },
+    "callback_targets": {
+      "C6AC": 7176,
+      "DB06": 1032
+    },
+    "differential": {
+      "match": true,
+      "differences": {},
+      "reference_sha256": "5afe5aca6933bb006fac0e1ac30f9d818380ed6a6ce5b83d158ff77a07b69917",
+      "compared_fields": 6
+    }
+  },
+  "scope": "Actual original logical W2 views; reset-to-B575-return and isolated synthetic-entry caller are separate executions. Explicit conditional observations, shared caller oracle. No continuous reset-to-callback or physical validation."
+}

@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-EMU-LEGACY15-W2-RECONNECT-TAIL",
+  "revision": 1,
+  "task_id": "legacy-issue-15/E4A-W2-new-regions (LEAD task ID pending)",
+  "role": "EMU",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/emulator",
+  "checkpoint": "574987aa9b6c10ad584399557b17587e63427e7f",
+  "source": [
+    {
+      "commit": "3609948515ba53cd14686a90462f07782a5ed96d",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "3609948515ba53cd14686a90462f07782a5ed96d",
+      "path": "emulator/core/session.c",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "commit": "3609948515ba53cd14686a90462f07782a5ed96d",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "commit": "3609948515ba53cd14686a90462f07782a5ed96d",
+      "path": "emulator/tools/w2_reconnect_native.py",
+      "blob": "7a6336d44b5a77b36f58b592da9163e314f26fea"
+    },
+    {
+      "commit": "3609948515ba53cd14686a90462f07782a5ed96d",
+      "path": "emulator/tests/test_w2_reconnect_native.py",
+      "blob": "8596c2d3b00e80737258e9e23dfa046ff0a6e9f6"
+    },
+    {
+      "commit": "574987aa9b6c10ad584399557b17587e63427e7f",
+      "path": "emulator/docs/results/E4A_W2_RECONNECT_NATIVE.json",
+      "blob": "61d4277857b4b2f43bfc123be2a4c48ecf3eb59c"
+    },
+    {
+      "commit": "574987aa9b6c10ad584399557b17587e63427e7f",
+      "path": "emulator/docs/E4A_W2_RECONNECT_NATIVE.md",
+      "blob": "14b30b6f122345238699709d0abe78cc05493ed0"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "40270c8b00ca8a4c508f120d5a2b884033460e27",
+      "path": "research/boot/diag/native_reconnect.py",
+      "blob": "a3c31ceb2092ca86e20022fbac6cdda1a9b7bd5e"
+    },
+    {
+      "commit": "40270c8b00ca8a4c508f120d5a2b884033460e27",
+      "path": "research/boot/diag/REPORT_DIAG8O.md",
+      "blob": "9d519e123de95af58b2910247ae32afa30e3a493"
+    },
+    {
+      "commit": "574987aa9b6c10ad584399557b17587e63427e7f",
+      "path": "emulator/memory/code_map.py",
+      "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+    },
+    {
+      "commit": "574987aa9b6c10ad584399557b17587e63427e7f",
+      "path": "emulator/hardware/bus.py",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "commit": "574987aa9b6c10ad584399557b17587e63427e7f",
+      "path": "emulator/tools/w2_bab8.py",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner backup ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+    },
+    {
+      "label": "Owner original raw pair",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "source": [
+        {
+          "commit": "3609948515ba53cd14686a90462f07782a5ed96d",
+          "path": "emulator/core/cpu.c",
+          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+        },
+        {
+          "commit": "3609948515ba53cd14686a90462f07782a5ed96d",
+          "path": "emulator/core/session.c",
+          "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+        },
+        {
+          "commit": "3609948515ba53cd14686a90462f07782a5ed96d",
+          "path": "emulator/runner.py",
+          "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+        },
+        {
+          "commit": "3609948515ba53cd14686a90462f07782a5ed96d",
+          "path": "emulator/tools/w2_reconnect_native.py",
+          "blob": "7a6336d44b5a77b36f58b592da9163e314f26fea"
+        },
+        {
+          "commit": "3609948515ba53cd14686a90462f07782a5ed96d",
+          "path": "emulator/tests/test_w2_reconnect_native.py",
+          "blob": "8596c2d3b00e80737258e9e23dfa046ff0a6e9f6"
+        },
+        {
+          "commit": "574987aa9b6c10ad584399557b17587e63427e7f",
+          "path": "emulator/docs/results/E4A_W2_RECONNECT_NATIVE.json",
+          "blob": "61d4277857b4b2f43bfc123be2a4c48ecf3eb59c"
+        },
+        {
+          "commit": "574987aa9b6c10ad584399557b17587e63427e7f",
+          "path": "emulator/docs/E4A_W2_RECONNECT_NATIVE.md",
+          "blob": "14b30b6f122345238699709d0abe78cc05493ed0"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+        },
+        {
+          "label": "Owner original raw pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3",
+        "native_cpu_abi": 15,
+        "host_library_sha256": "62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Reviewed synthetic initial CPU/XDATA fixture and explicit UART completion observations from DIAG8o; no actual reset-to-reconnect chain, autonomous dispatch or physical stimulus.",
+        "Mode7 is opt-in and inherits prior W2 return startup model. New SFR writes DD2C/DDCB 8D and0031 E8 model exact byte retention only; no clock, vendor E8 register semantics, hardware reset, IRQ source or power/parking inference.",
+        "Original native CPU source expanded but same DIAG8o fixture observations and related historical lifted reference; not an independent hardware oracle.",
+        "Separate timer prefix invocation in retained context; natural W2 foreground waiting exit and actual W1/W2/peripheral exchange still unproven.",
+        "No original firmware bytes changed, no experimental bench admission, hardware operation, export/release or F03/F05 formal blocker closure."
+      ],
+      "id": "EMU-original-W2-reconnect-tail-native-v7",
+      "command": "orico-run --heavy emulator python3 -B -m emulator.tools.w2_reconnect_native <verified-private-original> --out <new-private-file>; repeat separate process; cmp files",
+      "expected": "1024 exact-original bounded cases across both logical W2 views and four register banks, route and timer-prefix selection, three newly qualified immediate SFR writes, exact repeat, no general register default",
+      "actual": "1024 cases,512 reconnect,512 alternate,512 separately invoked timer-prefix checks,35456 retired instructions,1536 synthetic UART completion observations. DD2C/DDCB256 each,002E512,0031256,0036256,0038512. Two full reports byte-identical; no unsupported SFR refusal in selected matrix, exit0 twice.",
+      "result_sha256": "938d3d2c66ab8a2a3e8063eecc7f72d2f9a6d3e52fb4351b85a4c61446935f23",
+      "oracle": "Exact original two-view CODE, inherited DIAG8o bounded synthetic-state fixture and native CPU expectations; matched branch/stack/SFR retention",
+      "engine": "ABI15 native source with opt-in W2 reconnect profile, sha256 62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13",
+      "negative_controls": [
+        "Legacy strict profile refusal of unmodeled 8D/E8 sites",
+        "Only exact site/opcode/value accepted",
+        "Physical event/clock not inferred"
+      ]
+    },
+    {
+      "source": [
+        {
+          "commit": "3609948515ba53cd14686a90462f07782a5ed96d",
+          "path": "emulator/core/cpu.c",
+          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+        },
+        {
+          "commit": "3609948515ba53cd14686a90462f07782a5ed96d",
+          "path": "emulator/core/session.c",
+          "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+        },
+        {
+          "commit": "3609948515ba53cd14686a90462f07782a5ed96d",
+          "path": "emulator/runner.py",
+          "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+        },
+        {
+          "commit": "3609948515ba53cd14686a90462f07782a5ed96d",
+          "path": "emulator/tools/w2_reconnect_native.py",
+          "blob": "7a6336d44b5a77b36f58b592da9163e314f26fea"
+        },
+        {
+          "commit": "3609948515ba53cd14686a90462f07782a5ed96d",
+          "path": "emulator/tests/test_w2_reconnect_native.py",
+          "blob": "8596c2d3b00e80737258e9e23dfa046ff0a6e9f6"
+        },
+        {
+          "commit": "574987aa9b6c10ad584399557b17587e63427e7f",
+          "path": "emulator/docs/results/E4A_W2_RECONNECT_NATIVE.json",
+          "blob": "61d4277857b4b2f43bfc123be2a4c48ecf3eb59c"
+        },
+        {
+          "commit": "574987aa9b6c10ad584399557b17587e63427e7f",
+          "path": "emulator/docs/E4A_W2_RECONNECT_NATIVE.md",
+          "blob": "14b30b6f122345238699709d0abe78cc05493ed0"
+        }
+      ],
+      "inputs": [],
+      "tool_versions": {
+        "python": "3.12.3",
+        "native_cpu_abi": 15,
+        "host_library_sha256": "62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Reviewed synthetic initial CPU/XDATA fixture and explicit UART completion observations from DIAG8o; no actual reset-to-reconnect chain, autonomous dispatch or physical stimulus.",
+        "Mode7 is opt-in and inherits prior W2 return startup model. New SFR writes DD2C/DDCB 8D and0031 E8 model exact byte retention only; no clock, vendor E8 register semantics, hardware reset, IRQ source or power/parking inference.",
+        "Original native CPU source expanded but same DIAG8o fixture observations and related historical lifted reference; not an independent hardware oracle.",
+        "Separate timer prefix invocation in retained context; natural W2 foreground waiting exit and actual W1/W2/peripheral exchange still unproven.",
+        "No original firmware bytes changed, no experimental bench admission, hardware operation, export/release or F03/F05 formal blocker closure."
+      ],
+      "id": "EMU-native-reconnect-source-regression",
+      "command": "orico-run --heavy emulator python3 -B -m unittest discover -s emulator/tests -q; cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic emulator/core/cpu.c emulator/tests/test_cpu.c -o emulator/build/test_cpu; emulator/build/test_cpu",
+      "expected": "New strict-profile negative controls and all previous regression tests, no broad 8D/E8 permission",
+      "actual": "216 Python tests PASS in31.736s; 18 C CPU groups/598884 step/trap checks PASS, 256 opcode classifications. 4 new strict-profile groups include negative wrong site/value/opcode/read, profile-bound snapshot and original 002E branch.",
+      "result_sha256": null,
+      "oracle": "Source-level exact negative byte/opcode profile tests and pre-existing independent CPU arithmetic/step/trap assertions",
+      "engine": "Host C native CPU plus Python unittest suite",
+      "negative_controls": [
+        "Wrong write site/opcode/value traps atomically",
+        "SFR 8D/E8 read not permitted",
+        "Earlier W2 return/copy/flat profiles trap, no scope relaxation",
+        "Cross-profile snapshot mismatch rejected"
+      ]
+    }
+  ],
+  "limitations": [
+    "Reviewed synthetic initial CPU/XDATA fixture and explicit UART completion observations from DIAG8o; no actual reset-to-reconnect chain, autonomous dispatch or physical stimulus.",
+    "Mode7 is opt-in and inherits prior W2 return startup model. New SFR writes DD2C/DDCB 8D and0031 E8 model exact byte retention only; no clock, vendor E8 register semantics, hardware reset, IRQ source or power/parking inference.",
+    "Original native CPU source expanded but same DIAG8o fixture observations and related historical lifted reference; not an independent hardware oracle.",
+    "Separate timer prefix invocation in retained context; natural W2 foreground waiting exit and actual W1/W2/peripheral exchange still unproven.",
+    "No original firmware bytes changed, no experimental bench admission, hardware operation, export/release or F03/F05 formal blocker closure."
+  ],
+  "negative_results": [
+    "Legacy strict profile refusal of unmodeled 8D/E8 sites",
+    "Only exact site/opcode/value accepted",
+    "Physical event/clock not inferred",
+    "Wrong write site/opcode/value traps atomically",
+    "SFR 8D/E8 read not permitted",
+    "Earlier W2 return/copy/flat profiles trap, no scope relaxation",
+    "Cross-profile snapshot mismatch rejected"
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "CLASSIC",
+    "DIAG",
+    "W01",
+    "GHIDRA",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "574987aa9b6c10ad584399557b17587e63427e7f",
+    "path": "emulator/HANDOFF.md",
+    "blob": "7c7361d093eec8534aa189e671ba571d6122603f"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

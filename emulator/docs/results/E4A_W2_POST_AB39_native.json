@@ -1,0 +1,119 @@
+{
+  "abi": 15,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": 12,
+  "hardware_validated": false,
+  "matrix_sha256": "998ec9f79a7abc606e08d3e98eba90f056859ad1866d7a907fbda8930e50a31e",
+  "replays": 12,
+  "rows": [
+    {
+      "fault": {
+        "address": 28723,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 47430,
+        "opcode": 224,
+        "pc": 47430,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "post_count": 4,
+      "steps": 26893,
+      "trace_sha256": "0bf4e434e6295ea0d0dd23f80f695d15849f9771ec02b57f8f666ffdbc4ad7ca",
+      "uart_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e",
+      "x7033": null,
+      "x70f5": null
+    },
+    {
+      "fault": {
+        "address": 28917,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 47471,
+        "opcode": 224,
+        "pc": 47471,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "post_count": 9,
+      "steps": 26909,
+      "trace_sha256": "cf7467b330be5546aeb573c15bc52afc583a8521ed697484b0bb03af41d3c641",
+      "uart_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e",
+      "x7033": 0,
+      "x70f5": null
+    },
+    {
+      "fault": {
+        "address": 28917,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 47471,
+        "opcode": 224,
+        "pc": 47471,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "post_count": 9,
+      "steps": 26910,
+      "trace_sha256": "fc43d565631816bb66cdae72bb23eebefffd4bc0f3a8d7c4b4002b8d03cf5441",
+      "uart_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e",
+      "x7033": 2,
+      "x70f5": null
+    },
+    {
+      "fault": {
+        "address": 20612,
+        "detail": "XDATA read not modeled/permitted",
+        "next_pc": 31014,
+        "opcode": 224,
+        "pc": 31014,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "post_count": 13,
+      "steps": 26918,
+      "trace_sha256": "6673aab50e5a2c9e0d3228b31ff6aae757be812b5244244ee8a85a1408004f5c",
+      "uart_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e",
+      "x7033": 0,
+      "x70f5": 0
+    },
+    {
+      "fault": {
+        "address": 20612,
+        "detail": "XDATA read not modeled/permitted",
+        "next_pc": 31014,
+        "opcode": 224,
+        "pc": 31014,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "post_count": 13,
+      "steps": 26919,
+      "trace_sha256": "e949c5ebbc73bb5f6420861eed975ac9e4b64c6e3553f10c786a4fa76f4ab292",
+      "uart_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e",
+      "x7033": 2,
+      "x70f5": 255
+    },
+    {
+      "fault": {
+        "address": 20612,
+        "detail": "XDATA read not modeled/permitted",
+        "next_pc": 31014,
+        "opcode": 224,
+        "pc": 31014,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "post_count": 13,
+      "steps": 26918,
+      "trace_sha256": "fac401d314304aaba75574ab2d7b71ac42cce6716cd1a4b10ff5e33834c66762",
+      "uart_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e",
+      "x7033": 255,
+      "x70f5": 128
+    }
+  ],
+  "scope": "continuous reset through AB39 and D746/B93E"
+}

@@ -1,0 +1,380 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "chain_cases": 176,
+  "copy_comparisons": 1024,
+  "copy_instructions": 134144,
+  "hardware_validated": false,
+  "reference_blob": "dee978445ea1f87b6adfb1c04d029e0ad88149ac",
+  "scope": "original W1 copy and W2 handler, harness joins separate windows and supplies packet/port/data; candidate taskfile decode, not physical SATA or USB",
+  "strict_stops": [
+    {
+      "base": 53760,
+      "pc": 28653,
+      "sfr": 186,
+      "steps": 130
+    },
+    {
+      "base": 54272,
+      "pc": 28653,
+      "sfr": 186,
+      "steps": 130
+    },
+    {
+      "base": 53760,
+      "pc": 30075,
+      "sfr": 170,
+      "steps": 130
+    },
+    {
+      "base": 54272,
+      "pc": 30075,
+      "sfr": 170,
+      "steps": 130
+    }
+  ],
+  "w1_bank": 0,
+  "summary": {
+    "identify": {
+      "cases": 16,
+      "returns": 16,
+      "stops": 0,
+      "outcomes": [
+        {
+          "port": 0,
+          "opcode": 236,
+          "lba": 0,
+          "count": 1,
+          "status": 80,
+          "error": 0,
+          "detail": "",
+          "last_pc": 29767,
+          "stop": "ok",
+          "fault_address": null
+        },
+        {
+          "port": 1,
+          "opcode": 236,
+          "lba": 0,
+          "count": 1,
+          "status": 80,
+          "error": 0,
+          "detail": "",
+          "last_pc": 28446,
+          "stop": "ok",
+          "fault_address": null
+        }
+      ]
+    },
+    "smart": {
+      "cases": 16,
+      "returns": 16,
+      "stops": 0,
+      "outcomes": [
+        {
+          "port": 0,
+          "opcode": 176,
+          "lba": 12734208,
+          "count": 1,
+          "status": 80,
+          "error": 0,
+          "detail": "",
+          "last_pc": 29767,
+          "stop": "ok",
+          "fault_address": null
+        },
+        {
+          "port": 1,
+          "opcode": 176,
+          "lba": 12734208,
+          "count": 1,
+          "status": 80,
+          "error": 0,
+          "detail": "",
+          "last_pc": 28446,
+          "stop": "ok",
+          "fault_address": null
+        }
+      ]
+    },
+    "read48": {
+      "cases": 16,
+      "returns": 16,
+      "stops": 0,
+      "outcomes": [
+        {
+          "port": 0,
+          "opcode": 37,
+          "lba": 73588229205,
+          "count": 1,
+          "status": 80,
+          "error": 0,
+          "detail": "",
+          "last_pc": 29767,
+          "stop": "ok",
+          "fault_address": null
+        },
+        {
+          "port": 1,
+          "opcode": 37,
+          "lba": 73588229205,
+          "count": 1,
+          "status": 80,
+          "error": 0,
+          "detail": "",
+          "last_pc": 28446,
+          "stop": "ok",
+          "fault_address": null
+        }
+      ]
+    },
+    "read28": {
+      "cases": 16,
+      "returns": 16,
+      "stops": 0,
+      "outcomes": [
+        {
+          "port": 0,
+          "opcode": 200,
+          "lba": 54875750,
+          "count": 1,
+          "status": 80,
+          "error": 0,
+          "detail": "",
+          "last_pc": 29767,
+          "stop": "ok",
+          "fault_address": null
+        },
+        {
+          "port": 1,
+          "opcode": 200,
+          "lba": 54875750,
+          "count": 1,
+          "status": 80,
+          "error": 0,
+          "detail": "",
+          "last_pc": 28446,
+          "stop": "ok",
+          "fault_address": null
+        }
+      ]
+    },
+    "write-fua": {
+      "cases": 16,
+      "returns": 16,
+      "stops": 0,
+      "outcomes": [
+        {
+          "port": 0,
+          "opcode": 61,
+          "lba": 73588229205,
+          "count": 1,
+          "status": 80,
+          "error": 0,
+          "detail": "",
+          "last_pc": 29767,
+          "stop": "ok",
+          "fault_address": null
+        },
+        {
+          "port": 1,
+          "opcode": 61,
+          "lba": 73588229205,
+          "count": 1,
+          "status": 80,
+          "error": 0,
+          "detail": "",
+          "last_pc": 28446,
+          "stop": "ok",
+          "fault_address": null
+        }
+      ]
+    },
+    "flush": {
+      "cases": 16,
+      "returns": 16,
+      "stops": 0,
+      "outcomes": [
+        {
+          "port": 0,
+          "opcode": 234,
+          "lba": 0,
+          "count": 1,
+          "status": 80,
+          "error": 0,
+          "detail": "",
+          "last_pc": 29767,
+          "stop": "ok",
+          "fault_address": null
+        },
+        {
+          "port": 1,
+          "opcode": 234,
+          "lba": 0,
+          "count": 1,
+          "status": 80,
+          "error": 0,
+          "detail": "",
+          "last_pc": 28446,
+          "stop": "ok",
+          "fault_address": null
+        }
+      ]
+    },
+    "cache-disable": {
+      "cases": 16,
+      "returns": 16,
+      "stops": 0,
+      "outcomes": [
+        {
+          "port": 0,
+          "opcode": 239,
+          "lba": 0,
+          "count": 1,
+          "status": 80,
+          "error": 0,
+          "detail": "",
+          "last_pc": 29767,
+          "stop": "ok",
+          "fault_address": null
+        },
+        {
+          "port": 1,
+          "opcode": 239,
+          "lba": 0,
+          "count": 1,
+          "status": 80,
+          "error": 0,
+          "detail": "",
+          "last_pc": 28446,
+          "stop": "ok",
+          "fault_address": null
+        }
+      ]
+    },
+    "trim": {
+      "cases": 16,
+      "returns": 16,
+      "stops": 0,
+      "outcomes": [
+        {
+          "port": 0,
+          "opcode": 6,
+          "lba": 0,
+          "count": 1,
+          "status": 80,
+          "error": 0,
+          "detail": "",
+          "last_pc": 29767,
+          "stop": "ok",
+          "fault_address": null
+        },
+        {
+          "port": 1,
+          "opcode": 6,
+          "lba": 0,
+          "count": 1,
+          "status": 80,
+          "error": 0,
+          "detail": "",
+          "last_pc": 28446,
+          "stop": "ok",
+          "fault_address": null
+        }
+      ]
+    },
+    "bounds": {
+      "cases": 16,
+      "returns": 0,
+      "stops": 16,
+      "outcomes": [
+        {
+          "port": 0,
+          "opcode": 37,
+          "lba": 17592186044416,
+          "count": 1,
+          "status": 81,
+          "error": 16,
+          "detail": "bounds",
+          "last_pc": 29623,
+          "stop": "unmodeled-xdata",
+          "fault_address": 28696
+        },
+        {
+          "port": 1,
+          "opcode": 37,
+          "lba": 17592186044416,
+          "count": 1,
+          "status": 81,
+          "error": 16,
+          "detail": "bounds",
+          "last_pc": 28291,
+          "stop": "unmodeled-xdata",
+          "fault_address": 20486
+        }
+      ]
+    },
+    "unc": {
+      "cases": 16,
+      "returns": 0,
+      "stops": 16,
+      "outcomes": [
+        {
+          "port": 0,
+          "opcode": 37,
+          "lba": 73588229205,
+          "count": 1,
+          "status": 81,
+          "error": 64,
+          "detail": "uncorrectable",
+          "last_pc": 29623,
+          "stop": "unmodeled-xdata",
+          "fault_address": 28696
+        },
+        {
+          "port": 1,
+          "opcode": 37,
+          "lba": 73588229205,
+          "count": 1,
+          "status": 81,
+          "error": 64,
+          "detail": "uncorrectable",
+          "last_pc": 28291,
+          "stop": "unmodeled-xdata",
+          "fault_address": 20486
+        }
+      ]
+    },
+    "timeout": {
+      "cases": 16,
+      "returns": 0,
+      "stops": 16,
+      "outcomes": [
+        {
+          "port": 0,
+          "opcode": 61,
+          "lba": 73588229205,
+          "count": 1,
+          "status": null,
+          "error": null,
+          "detail": "timeout",
+          "last_pc": 57017,
+          "stop": "unmodeled-xdata",
+          "fault_address": 28680
+        },
+        {
+          "port": 1,
+          "opcode": 61,
+          "lba": 73588229205,
+          "count": 1,
+          "status": null,
+          "error": null,
+          "detail": "timeout",
+          "last_pc": 28315,
+          "stop": "unmodeled-xdata",
+          "fault_address": 20484
+        }
+      ]
+    }
+  },
+  "full_report_sha256": "5b121f150ec25a6959515cfc2e18fe0eb713722096bb2d13b134103f8ca4ad44"
+}

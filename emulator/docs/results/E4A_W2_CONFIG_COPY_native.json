@@ -1,0 +1,134 @@
+{
+  "abi": 15,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": 8,
+  "hardware_validated": false,
+  "matrix_sha256": "5133f5a17b60095a39b925c6b92892e87bd07c57cd1c95264da328f5064b6905",
+  "midcopy_replays": 4,
+  "replays": 8,
+  "rows": [
+    {
+      "additional_steps": 44,
+      "calls": [
+        [
+          14352,
+          15928,
+          24
+        ]
+      ],
+      "config": 0,
+      "copied_bytes": 0,
+      "copy_accesses": 0,
+      "fault": {
+        "address": 133,
+        "detail": null,
+        "next_pc": 43784,
+        "opcode": 142,
+        "pc": 43784,
+        "reason": "unmodeled-sfr",
+        "space": "sfr",
+        "write": true
+      },
+      "mode": "w2-uart",
+      "pc": 43784,
+      "permit_copy": false,
+      "returns": [],
+      "steps": 28246,
+      "stop": "trap",
+      "trace_sha256": "941f774d5138d8ae6ce461e422175e6babe13b167a2f68cac8fd2e8483e83dc9"
+    },
+    {
+      "additional_steps": 48,
+      "calls": [
+        [
+          14352,
+          15928,
+          24
+        ]
+      ],
+      "config": 0,
+      "copied_bytes": 0,
+      "copy_accesses": 0,
+      "fault": {
+        "address": 14352,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 43793,
+        "opcode": 224,
+        "pc": 43793,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "mode": "w2-copy",
+      "pc": 43793,
+      "permit_copy": false,
+      "returns": [],
+      "steps": 28250,
+      "stop": "trap",
+      "trace_sha256": "aa6ac1036e5de8dd120c3ccf03f373da7227e797ec2feecdfa0af294aeed8bac"
+    },
+    {
+      "additional_steps": 1094,
+      "calls": [
+        [
+          14352,
+          15928,
+          24
+        ],
+        [
+          14352,
+          15952,
+          24
+        ],
+        [
+          14352,
+          15976,
+          24
+        ],
+        [
+          14376,
+          19072,
+          32
+        ],
+        [
+          14408,
+          19104,
+          32
+        ]
+      ],
+      "config": 0,
+      "copied_bytes": 136,
+      "copy_accesses": 273,
+      "fault": null,
+      "mode": "w2-copy",
+      "pc": 31115,
+      "permit_copy": true,
+      "returns": [
+        38719,
+        38719,
+        38719,
+        38748,
+        38761
+      ],
+      "steps": 29296,
+      "stop": "breakpoint",
+      "trace_sha256": "d19655bb9a34aeb84556e217a6c101d3329dab98d8e53766978913fc15e78e73"
+    },
+    {
+      "additional_steps": 26,
+      "calls": [],
+      "config": 1,
+      "copied_bytes": 0,
+      "copy_accesses": 0,
+      "fault": null,
+      "mode": "w2-copy",
+      "pc": 31115,
+      "permit_copy": false,
+      "returns": [],
+      "steps": 28234,
+      "stop": "breakpoint",
+      "trace_sha256": "79bd6dccb2bb820a1bef8b4f19d9bc99ff730ba2616a4d72a976acc6b266ad25"
+    }
+  ],
+  "scope": "native reset through original 96FA/AB00 with bounded dual-DPTR profile"
+}

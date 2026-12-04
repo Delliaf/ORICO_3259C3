@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-EMU-LEGACY15-W2-STATUS000F-SOURCES",
+  "revision": 1,
+  "task_id": "legacy-issue-15/E4A-original-W2-status000F-producer (LEAD task ID pending)",
+  "role": "EMU",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/emulator",
+  "checkpoint": "926a1e3a3c0e01e600fa8c7c9fb894cadfa86e91",
+  "source": [
+    {
+      "commit": "926a1e3a3c0e01e600fa8c7c9fb894cadfa86e91",
+      "path": "emulator/tools/w2_status000f_inventory.py",
+      "blob": "b78e160750e99fe3fcb22f6bc386587f542c7b92"
+    },
+    {
+      "commit": "926a1e3a3c0e01e600fa8c7c9fb894cadfa86e91",
+      "path": "emulator/tests/test_w2_status000f_inventory.py",
+      "blob": "0f63c742150c6f55de58a3f68fed19630847eb9b"
+    },
+    {
+      "commit": "926a1e3a3c0e01e600fa8c7c9fb894cadfa86e91",
+      "path": "emulator/docs/E4A_W2_STATUS000F_SOURCES.md",
+      "blob": "307299a63f4bb3206960586496284cd36ed0ed93"
+    },
+    {
+      "commit": "926a1e3a3c0e01e600fa8c7c9fb894cadfa86e91",
+      "path": "emulator/docs/results/E4A_W2_STATUS000F_SOURCES.json",
+      "blob": "101af57bb4ca49c0dad40309c4b740cef136f395"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "9ea371f10fcbf415db8ae0e654b18352d83527db",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "9ea371f10fcbf415db8ae0e654b18352d83527db",
+      "path": "emulator/core/session.c",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "commit": "9ea371f10fcbf415db8ae0e654b18352d83527db",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "commit": "9ea371f10fcbf415db8ae0e654b18352d83527db",
+      "path": "emulator/tools/w2_gateway_native.py",
+      "blob": "1eba3b839709be5b089740a47b0e237f4248bd9d"
+    },
+    {
+      "commit": "9ea371f10fcbf415db8ae0e654b18352d83527db",
+      "path": "emulator/tools/w2_bit4_shadow_native.py",
+      "blob": "61bc2142b7bc7b6014adcfdbd9f0406067b2f13e"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner private original backup ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Private read-only owner ZIP on trusted server; only original 512KiB matching SPI backups parsed by EMU; never uploaded to GitHub or CI"
+    },
+    {
+      "label": "Owner original image pair",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Two identical original SPI images passed original header and CRC; source of both unchanged W2 views"
+    },
+    {
+      "label": "Owner-private W2 Ghidra instruction-boundary export (18 MB)",
+      "sha256": "26c6b679c8a9324b2a7d45d05354db1888867d5096b32e6ea7c5b57c5510d05b",
+      "availability": "verified_local",
+      "scope": "Independent private Ghidra original-plan/w2/export/pcode.tsv; 29,363 instruction starts, Ghidra export not included in GitHub or public report, hash and all relevant start markers independently verified"
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "EMU-W2-original-000F-static-and-dual-model-native",
+      "source": [
+        {
+          "commit": "926a1e3a3c0e01e600fa8c7c9fb894cadfa86e91",
+          "path": "emulator/tools/w2_status000f_inventory.py",
+          "blob": "b78e160750e99fe3fcb22f6bc386587f542c7b92"
+        },
+        {
+          "commit": "926a1e3a3c0e01e600fa8c7c9fb894cadfa86e91",
+          "path": "emulator/tests/test_w2_status000f_inventory.py",
+          "blob": "0f63c742150c6f55de58a3f68fed19630847eb9b"
+        },
+        {
+          "commit": "926a1e3a3c0e01e600fa8c7c9fb894cadfa86e91",
+          "path": "emulator/docs/E4A_W2_STATUS000F_SOURCES.md",
+          "blob": "307299a63f4bb3206960586496284cd36ed0ed93"
+        },
+        {
+          "commit": "926a1e3a3c0e01e600fa8c7c9fb894cadfa86e91",
+          "path": "emulator/docs/results/E4A_W2_STATUS000F_SOURCES.json",
+          "blob": "101af57bb4ca49c0dad40309c4b740cef136f395"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner private original backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private read-only owner ZIP on trusted server; only original 512KiB matching SPI backups parsed by EMU; never uploaded to GitHub or CI"
+        },
+        {
+          "label": "Owner original image pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two identical original SPI images passed original header and CRC; source of both unchanged W2 views"
+        },
+        {
+          "label": "Owner-private W2 Ghidra instruction-boundary export (18 MB)",
+          "sha256": "26c6b679c8a9324b2a7d45d05354db1888867d5096b32e6ea7c5b57c5510d05b",
+          "availability": "verified_local",
+          "scope": "Independent private Ghidra original-plan/w2/export/pcode.tsv; 29,363 instruction starts, Ghidra export not included in GitHub or public report, hash and all relevant start markers independently verified"
+        }
+      ],
+      "command": "orico-run --heavy emulator python3 -B -m emulator.tools.w2_status000f_inventory <owner-private-original-zip> --pcode <pinned-owner-private-Ghidra-pcode.tsv> --out <new-private-file>; repeat process to second private file, compare byte-identical hashes",
+      "tool_versions": {
+        "python": "3.12.3",
+        "native_cpu_abi": 15,
+        "gcc": "13.3.0",
+        "ghidra_private_export_sha256": "26c6b679c8a9324b2a7d45d05354db1888867d5096b32e6ea7c5b57c5510d05b",
+        "cpu_library_sha256": "62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "13 original literal 000F DPTR starts match Ghidra and both W2 CODE views; original native slices produce exact finite write values; two explicitly distinct register hypotheses give repeatable but not physically asserted post-write results.",
+      "actual": "13 literal original MOV DPTR,#000F sites, all instruction-start-validated among 29363 Ghidra starts. Native320 cases (2 views x4 register banks x4 explicit statuses x5 original writer slices x2 models);320 exact CPU/XDATA replay snapshots,1536 native retired instructions,448 original MOVX writes,256 write-bearing scenarios,64 conditional no-writes. 160 RAM-mirror +160 W1C-counterfactual. Two fresh complete reports byte-identical SHA256 1dc306b0f90e4eb6e4b26c1a86febd0c265c85a14441f1d90fb0384b333780d5.",
+      "result_sha256": "1dc306b0f90e4eb6e4b26c1a86febd0c265c85a14441f1d90fb0384b333780d5",
+      "limitations": [
+        "Exactly 13 MOV DPTR,#000F literal byte occurrences and the separately pinned DB7B incremented writer are verified; no claim that indirect or dynamically computed DPTR aliases are exhaustively classified.",
+        "Original native CPU executes 5 manually selected source instruction slices, not normal boot/IRQ/host entry. This study does not derive the physical event producing bit4 at XDATA000F.",
+        "RAM-mirror and W1C-counterfactual are opposing explicit hypotheses; neither matches or excludes actual JMS561U physical MMIO semantics without bench evidence.",
+        "Initial status bytes 00/10/11/FF are synthetic; historical DIAG8t XDATA7058=54 is a different address and non-atomic sample.",
+        "No device, original firmware byte mutation, target image, W1/W2 real transport, actual USB/SATA/power handling, F03/F05 or EQ release/physical-test gate closure."
+      ],
+      "oracle": "Pinned owner-original CODE and separate Ghidra I-instruction boundaries; original 8051 instruction CPU writes through exact-site bus; two synthetic register models, not hardware-independent validation",
+      "engine": "Original W2 native ABI15 CPU; original 65520-byte CODE stream; strict synthetic XDATA000F bus",
+      "negative_controls": [
+        "Ghidra missing site triggers fail-closed error",
+        "Unknown MOVX address, writer site or value refused",
+        "Conditional writes at 714D/916F skip when tested original bit0=0",
+        "Nonliteral dynamic DPTR sources deliberately not declared complete"
+      ]
+    },
+    {
+      "id": "EMU-W2-000F-source-and-counterfactual-regression",
+      "source": [
+        {
+          "commit": "926a1e3a3c0e01e600fa8c7c9fb894cadfa86e91",
+          "path": "emulator/tools/w2_status000f_inventory.py",
+          "blob": "b78e160750e99fe3fcb22f6bc386587f542c7b92"
+        },
+        {
+          "commit": "926a1e3a3c0e01e600fa8c7c9fb894cadfa86e91",
+          "path": "emulator/tests/test_w2_status000f_inventory.py",
+          "blob": "0f63c742150c6f55de58a3f68fed19630847eb9b"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy emulator bash -lc 'python3 -B -m unittest discover -s emulator/tests -q; cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic emulator/core/cpu.c emulator/tests/test_cpu.c -o emulator/build/test_cpu; emulator/build/test_cpu'",
+      "tool_versions": {
+        "python": "3.12.3",
+        "native_cpu_abi": 15,
+        "gcc": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "New counterfactual status profiles strictly isolated; snapshot tampering, illegal PC/address/value, synthetic oracle mutation and cross-model restore must fail; no old emulator regressions.",
+      "actual": "243 Python unit tests PASS in33.532s (7 new source-only groups). Native C18 groups/598884 CPU step/trap checks PASS including256 opcode classifications.",
+      "result_sha256": null,
+      "limitations": [
+        "Exactly 13 MOV DPTR,#000F literal byte occurrences and the separately pinned DB7B incremented writer are verified; no claim that indirect or dynamically computed DPTR aliases are exhaustively classified.",
+        "Original native CPU executes 5 manually selected source instruction slices, not normal boot/IRQ/host entry. This study does not derive the physical event producing bit4 at XDATA000F.",
+        "RAM-mirror and W1C-counterfactual are opposing explicit hypotheses; neither matches or excludes actual JMS561U physical MMIO semantics without bench evidence.",
+        "Initial status bytes 00/10/11/FF are synthetic; historical DIAG8t XDATA7058=54 is a different address and non-atomic sample.",
+        "No device, original firmware byte mutation, target image, W1/W2 real transport, actual USB/SATA/power handling, F03/F05 or EQ release/physical-test gate closure."
+      ],
+      "oracle": "Synthetic local opcode anchors and fail-closed strict-bus snapshot ledger; full original native plus independent Ghidra pass separately",
+      "engine": "Python unittest source-only native opcode controls and C CPU executor",
+      "negative_controls": [
+        "W1C and RAM-mirror profiles cannot cross-restore states",
+        "Wrong PC/direction/address/operand rejected without state mutation",
+        "Forged snapshot trace, site, value or profile refused",
+        "Unsolicited event scheduling/injection forbidden"
+      ]
+    }
+  ],
+  "limitations": [
+    "Exactly 13 MOV DPTR,#000F literal byte occurrences and the separately pinned DB7B incremented writer are verified; no claim that indirect or dynamically computed DPTR aliases are exhaustively classified.",
+    "Original native CPU executes 5 manually selected source instruction slices, not normal boot/IRQ/host entry. This study does not derive the physical event producing bit4 at XDATA000F.",
+    "RAM-mirror and W1C-counterfactual are opposing explicit hypotheses; neither matches or excludes actual JMS561U physical MMIO semantics without bench evidence.",
+    "Initial status bytes 00/10/11/FF are synthetic; historical DIAG8t XDATA7058=54 is a different address and non-atomic sample.",
+    "No device, original firmware byte mutation, target image, W1/W2 real transport, actual USB/SATA/power handling, F03/F05 or EQ release/physical-test gate closure."
+  ],
+  "negative_results": [
+    "No direct write of literal value 0x10 to XDATA000F among exactly scoped static source paths; this is not global source absence.",
+    "W1C counterfactual differs from RAM-mirror under identical original native writes (e.g. original CEA1 0x20, DB86 0xFF). Neither is physically confirmed.",
+    "Original hardware event/bit4 source, virtual MMIO 000F timing and genuine original 7702/7CCF/4A48 admission remain unqualified."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "CLASSIC",
+    "DIAG",
+    "W01",
+    "GHIDRA",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "926a1e3a3c0e01e600fa8c7c9fb894cadfa86e91",
+    "path": "emulator/HANDOFF.md",
+    "blob": "33712a945fa8003ce77830c28b4426dc8572ee86"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-EMU-LEGACY15-BOT-REFERENCE",
+  "revision": 1,
+  "task_id": "legacy-issue-15/E2-BOT-REFERENCE (LEAD task ID pending)",
+  "role": "EMU",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/emulator",
+  "checkpoint": "643e0a125685df993d443debf83a2f2358f94af0",
+  "source": [
+    {
+      "commit": "643e0a125685df993d443debf83a2f2358f94af0",
+      "path": "emulator/storage/bot.py",
+      "blob": "0412137f93dfa59fb93a06f97516b115b5b02532"
+    },
+    {
+      "commit": "643e0a125685df993d443debf83a2f2358f94af0",
+      "path": "emulator/storage/scsi.py",
+      "blob": "8d085477c4eb5390302df3aa86c40e92aafa78aa"
+    },
+    {
+      "commit": "643e0a125685df993d443debf83a2f2358f94af0",
+      "path": "emulator/tests/test_bot.py",
+      "blob": "b634baa7f08e54eb81868833bd89351acddf55d5"
+    },
+    {
+      "commit": "643e0a125685df993d443debf83a2f2358f94af0",
+      "path": "emulator/docs/E2_BOT_REFERENCE.md",
+      "blob": "bcd59745edcb2d19547fe673eb8efb027eb74c71"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/ROLES.md",
+      "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/roles.json",
+      "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/MEMORY.md",
+      "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "d5b7f33bb1767f717a793d81c4ccc604a91e0838",
+      "path": "docs/infra/TASK-17-005-ENVIRONMENT.md",
+      "blob": "14493396b8c30dcb3e801cd13963952cfc1dd865"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/TASK-17-006-PERSISTENT-ENVIRONMENT.md",
+      "blob": "72cbfb1123cac54be57bf425ed7a2df67ee044fc"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/hardware/device_machine.py",
+      "blob": "4426b273bf909a21fd7015c8b7e8ef7aa9e37ccb"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/tests/test_device_machine.py",
+      "blob": "a9f62fbc781550bc9c8a87368a5d0ffb78f3447a"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/runner.py",
+      "blob": "6ce12614a48dcdd834648cd7a85fb5c94f32f377"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/hardware/bus.py",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/hardware/irq.py",
+      "blob": "933ee82416b677d608897f1e1a3237ce1134a3ca"
+    },
+    {
+      "commit": "3b646121e1f17a26726d5b00675dafc754a6d037",
+      "path": "emulator/tests/test_irq.py",
+      "blob": "94559ae8b60e0b11a744b55bd04633f2b9184fcc"
+    },
+    {
+      "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
+      "path": "research/boot/phase22/HANDOFF.md",
+      "blob": "113c47ca737295571d25cf3f1d17b780763fb580"
+    },
+    {
+      "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "d064e546e1fc05e8c808f43b8ba88466d6a5c2e6"
+    },
+    {
+      "commit": "5795c1aac0f209a727d5d8768e9000d193924f48",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "62d981c8d06a2009f7b9fd427d1a2133f8111e15"
+    },
+    {
+      "commit": "6e7fb2c796eb13d427042e6a982abc4562034378",
+      "path": "tools/ghidra-jms56x/HANDOFF.md",
+      "blob": "2abf2c3470a2b1d883785f0d30eb383c2a97f6da"
+    },
+    {
+      "commit": "8efdf5feae57eec82fd4cbaedd70163259e40cd7",
+      "path": "release/handoffs/resume.json",
+      "blob": "5426853f47d1c10ab1689b5dfa69a289b4217804"
+    },
+    {
+      "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+      "path": "emulator/storage/dma.py",
+      "blob": "5f203649a6f0a109e5fc1c4499da9f1572b5861b"
+    },
+    {
+      "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+      "path": "emulator/storage/scheduler.py",
+      "blob": "616b2371af2a0841e94e7f2486608391b640c77c"
+    },
+    {
+      "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+      "path": "emulator/storage/ata.py",
+      "blob": "b9144d26a56bd74db5fa3022201abf6aff004d75"
+    },
+    {
+      "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+      "path": "emulator/storage/media.py",
+      "blob": "2a4dacd3fe082ab541ff1f0c0c5d0b8a00693687"
+    },
+    {
+      "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+      "path": "emulator/storage/file_media.py",
+      "blob": "34a74e347fc4bc9fbc458e1db952978d178493aa"
+    },
+    {
+      "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+      "path": "emulator/tests/test_scsi.py",
+      "blob": "babef6c2d42858eec1f4ac21556dcb7fa7e5723e"
+    },
+    {
+      "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+      "path": "emulator/tests/test_dma_replay.py",
+      "blob": "06860afbc2ae36e0b55e68efe9ab0e168eb23453"
+    },
+    {
+      "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+      "path": "emulator/tests/test_dma.py",
+      "blob": "17d28056146ae18cd0b968e3528701414583ff3a"
+    },
+    {
+      "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+      "path": "emulator/tests/test_scheduler.py",
+      "blob": "7a9b59d5b5852ca2f585f68ac597341f6740c19f"
+    },
+    {
+      "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+      "path": "emulator/tests/test_ata.py",
+      "blob": "8b0d3af71a6feac706e3bc7da39416b422e54426"
+    },
+    {
+      "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+      "path": "emulator/tests/test_media.py",
+      "blob": "adc5ec218bd942cedf168514471788ccd0817abc"
+    },
+    {
+      "commit": "79c223135218499f3a458badf29e19d2f2209c9d",
+      "path": "emulator/tests/test_file_media.py",
+      "blob": "c9dc434a5a36df05bb54155a561b23d965708972"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "EMU-BOT-framing-recovery",
+      "source": [
+        {
+          "commit": "643e0a125685df993d443debf83a2f2358f94af0",
+          "path": "emulator/storage/bot.py",
+          "blob": "0412137f93dfa59fb93a06f97516b115b5b02532"
+        },
+        {
+          "commit": "643e0a125685df993d443debf83a2f2358f94af0",
+          "path": "emulator/storage/scsi.py",
+          "blob": "8d085477c4eb5390302df3aa86c40e92aafa78aa"
+        },
+        {
+          "commit": "643e0a125685df993d443debf83a2f2358f94af0",
+          "path": "emulator/tests/test_bot.py",
+          "blob": "b634baa7f08e54eb81868833bd89351acddf55d5"
+        },
+        {
+          "commit": "643e0a125685df993d443debf83a2f2358f94af0",
+          "path": "emulator/docs/E2_BOT_REFERENCE.md",
+          "blob": "bcd59745edcb2d19547fe673eb8efb027eb74c71"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy emulator python3 -B -m unittest emulator.tests.test_bot emulator.tests.test_scsi emulator.tests.test_dma_replay emulator.tests.test_dma emulator.tests.test_scheduler emulator.tests.test_ata emulator.tests.test_media emulator.tests.test_file_media",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Offline BOT exact-phase data/status lifecycle, no false success on error, exact recovery and snapshots, durable virtual file writes after abrupt process exit.",
+      "actual": "Initial79c2231:10/10 affected groups PASS. Second643e0a1:50/50 affected groups PASS (7 BOT groups), final0.682s. 16 chunked roundtrip fixtures both LUNs, 8 malformed CBW,3 phase mismatches,4 cut points,18 malformed snapshots, unexpected backend failure, overlong OUT refusal, two temporary file-backed drives survive child os._exit(0) with durable FUA/flush only.",
+      "result_sha256": null,
+      "limitations": [
+        "Bounded offline BOT framing reference over synchronous SCSI, not actual USB, endpoint behavior, all thirteen cases, UAS or original dispatcher.",
+        "In-memory composite restore only. Temporary SQLite file reopening tests process exit, not hardware power failure. Unexpected backend exception may leave backend uncertain.",
+        "Native core unchanged and previous full suite not repeated. No original/private input transferred."
+      ],
+      "oracle": "Exact CBW/CSW tag/status/length, chunked data, actual modeled command results, complete snapshots, independent expected durable sectors after subprocess exit",
+      "engine": "CPython virtual BOT/SCSI/DMA/ATA/media; temporary SQLite overlays",
+      "negative_controls": [
+        "Invalid CBW and phase disagreement do not write media",
+        "Incomplete/oversized OUT and timeout do not commit data",
+        "Unexpected backend exception cannot become successful CSW",
+        "18 malformed snapshots refused atomically",
+        "Unflushed and incomplete payloads not durable across actual child exit"
+      ]
+    }
+  ],
+  "limitations": [
+    "Bounded offline BOT framing reference over synchronous SCSI, not actual USB, endpoint behavior, all thirteen cases, UAS or original dispatcher.",
+    "In-memory composite restore only. Temporary SQLite file reopening tests process exit, not hardware power failure. Unexpected backend exception may leave backend uncertain.",
+    "Native core unchanged and previous full suite not repeated. No original/private input transferred."
+  ],
+  "negative_results": [
+    "Invalid CBW and phase disagreement do not write media",
+    "Incomplete/oversized OUT and timeout do not commit data",
+    "Unexpected backend exception cannot become successful CSW",
+    "18 malformed snapshots refused atomically",
+    "Unflushed and incomplete payloads not durable across actual child exit"
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "CLASSIC",
+    "DIAG",
+    "INFRA"
+  ],
+  "handoff": {
+    "commit": "643e0a125685df993d443debf83a2f2358f94af0",
+    "path": "emulator/HANDOFF.md",
+    "blob": "6fc40ff194df411818058f560f8a35baeb07dff7"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

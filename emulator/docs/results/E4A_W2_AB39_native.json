@@ -1,0 +1,686 @@
+{
+  "abi": 15,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": 54,
+  "hardware_validated": false,
+  "matrix_sha256": "d08234f77b7e43787cab2188c1b2d014d800e4c1e11acf027df1c0ddf8c94d53",
+  "replays": 54,
+  "rows": [
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "config": null,
+      "cursor": -1,
+      "data": null,
+      "fault": {
+        "address": 20472,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 43836,
+        "opcode": 224,
+        "pc": 43836,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "fresh": false,
+      "pc": 43836,
+      "selector": "1c000000",
+      "stage": "complete",
+      "steps": 26732,
+      "stop": "trap",
+      "trace_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "uart_event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e"
+    },
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "config": 0,
+      "cursor": 13,
+      "data": null,
+      "fault": {
+        "address": 29037,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 55366,
+        "opcode": 240,
+        "pc": 55366,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "fresh": false,
+      "pc": 55366,
+      "selector": "1c000000",
+      "stage": "prefix",
+      "steps": 26786,
+      "stop": "trap",
+      "trace_sha256": "d0778089a9afc7aa5b9adf74572dcd52c03e7d5637e83b81ad51c3d8e2a8709d",
+      "uart_event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e"
+    },
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "config": 0,
+      "cursor": 14,
+      "data": null,
+      "fault": {
+        "address": 29004,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 57057,
+        "opcode": 224,
+        "pc": 57057,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "fresh": false,
+      "pc": 57057,
+      "selector": "1c000000",
+      "stage": "idle",
+      "steps": 26789,
+      "stop": "trap",
+      "trace_sha256": "b6c6e005d86cb96a195287ecf51bda3a37545b343dd5545a2a8245c0d19bb7e2",
+      "uart_event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e"
+    },
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "config": 0,
+      "cursor": 37,
+      "data": null,
+      "fault": {
+        "address": 13825,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 43880,
+        "opcode": 224,
+        "pc": 43880,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "fresh": false,
+      "pc": 43880,
+      "selector": "1c000000",
+      "stage": "complete",
+      "steps": 26861,
+      "stop": "trap",
+      "trace_sha256": "56657001bc89ce4b3b6ab96339717fd77c7ec2df30d69f9830d6421fe15df3de",
+      "uart_event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e"
+    },
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "config": 0,
+      "cursor": 45,
+      "data": "1021324354657687",
+      "fault": {
+        "address": 31776,
+        "detail": "W2 startup write outside observed CPU site/value",
+        "next_pc": 55114,
+        "opcode": 240,
+        "pc": 55114,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "fresh": true,
+      "pc": 55114,
+      "selector": "1c000000",
+      "stage": "complete",
+      "steps": 26880,
+      "stop": "trap",
+      "trace_sha256": "624a810c3d35fe07f3dab34d05c5ea3b814835e45b3c8fe9e728b80fde1d42d4",
+      "uart_event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e"
+    },
+    {
+      "busy": [
+        1,
+        3
+      ],
+      "config": 0,
+      "cursor": 49,
+      "data": "1021324354657687",
+      "fault": {
+        "address": 31776,
+        "detail": "W2 startup write outside observed CPU site/value",
+        "next_pc": 55114,
+        "opcode": 240,
+        "pc": 55114,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "fresh": true,
+      "pc": 55114,
+      "selector": "1c000000",
+      "stage": "complete",
+      "steps": 26892,
+      "stop": "trap",
+      "trace_sha256": "f86bbe849b71b14691da8cb4a768edd69b4074c1df55bc3ebb69a7022b4be1c7",
+      "uart_event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e"
+    },
+    {
+      "busy": [
+        null,
+        0
+      ],
+      "config": 0,
+      "cursor": 17,
+      "data": "1021324354657687",
+      "fault": null,
+      "fresh": false,
+      "pc": 57057,
+      "selector": "1c000000",
+      "stage": "complete",
+      "steps": 28391,
+      "stop": "budget",
+      "trace_sha256": "63800317b7839c3e1b0d0392595fd8f7046bd799cf6f9b831f360327be2be27f",
+      "uart_event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e"
+    },
+    {
+      "busy": [
+        0,
+        null
+      ],
+      "config": 0,
+      "cursor": 36,
+      "data": "1021324354657687",
+      "fault": null,
+      "fresh": false,
+      "pc": 57054,
+      "selector": "1c000000",
+      "stage": "complete",
+      "steps": 28391,
+      "stop": "budget",
+      "trace_sha256": "446e50243aafb323d6fca581f6d4c88b353629bfc98d721530128c81af50ca41",
+      "uart_event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e"
+    },
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "config": 1,
+      "cursor": 14,
+      "data": null,
+      "fault": {
+        "address": 29037,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 55366,
+        "opcode": 240,
+        "pc": 55366,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "fresh": false,
+      "pc": 55366,
+      "selector": "1c000000",
+      "stage": "prefix",
+      "steps": 26789,
+      "stop": "trap",
+      "trace_sha256": "08be5ce6b14a0bbe5180bbe16ded38c65f557b16ab3b2c9a95a7bb5216524e85",
+      "uart_event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e"
+    },
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "config": 1,
+      "cursor": 15,
+      "data": null,
+      "fault": {
+        "address": 29004,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 57057,
+        "opcode": 224,
+        "pc": 57057,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "fresh": false,
+      "pc": 57057,
+      "selector": "1c000000",
+      "stage": "idle",
+      "steps": 26792,
+      "stop": "trap",
+      "trace_sha256": "7988905d1795a7dc2b4ef51850aab8c0aceb47eba26115f439171c048127a460",
+      "uart_event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e"
+    },
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "config": 1,
+      "cursor": 38,
+      "data": null,
+      "fault": {
+        "address": 13825,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 43880,
+        "opcode": 224,
+        "pc": 43880,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "fresh": false,
+      "pc": 43880,
+      "selector": "1c000000",
+      "stage": "complete",
+      "steps": 26864,
+      "stop": "trap",
+      "trace_sha256": "4a29b7a10a0c2d439230c443b72e244fd911a0f80575c6099ce930bb391d9a2d",
+      "uart_event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e"
+    },
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "config": 1,
+      "cursor": 46,
+      "data": "1021324354657687",
+      "fault": {
+        "address": 31776,
+        "detail": "W2 startup write outside observed CPU site/value",
+        "next_pc": 55114,
+        "opcode": 240,
+        "pc": 55114,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "fresh": true,
+      "pc": 55114,
+      "selector": "1c000000",
+      "stage": "complete",
+      "steps": 26883,
+      "stop": "trap",
+      "trace_sha256": "b17a4df1e19e292d51d5986457e4acf619b795f6ed95b91e7e71ec7a3532de73",
+      "uart_event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e"
+    },
+    {
+      "busy": [
+        1,
+        3
+      ],
+      "config": 1,
+      "cursor": 50,
+      "data": "1021324354657687",
+      "fault": {
+        "address": 31776,
+        "detail": "W2 startup write outside observed CPU site/value",
+        "next_pc": 55114,
+        "opcode": 240,
+        "pc": 55114,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "fresh": true,
+      "pc": 55114,
+      "selector": "1c000000",
+      "stage": "complete",
+      "steps": 26895,
+      "stop": "trap",
+      "trace_sha256": "27d2897b68615e39f70550519c20efff529501f16067aee4328e51f05c443c78",
+      "uart_event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e"
+    },
+    {
+      "busy": [
+        null,
+        0
+      ],
+      "config": 1,
+      "cursor": 18,
+      "data": "1021324354657687",
+      "fault": null,
+      "fresh": false,
+      "pc": 57057,
+      "selector": "1c000000",
+      "stage": "complete",
+      "steps": 28391,
+      "stop": "budget",
+      "trace_sha256": "3058e23aee6eeb4eeb8d4417ccfe9e4c86a30d6caff6cbe00f8fab848a22d7d3",
+      "uart_event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e"
+    },
+    {
+      "busy": [
+        0,
+        null
+      ],
+      "config": 1,
+      "cursor": 37,
+      "data": "1021324354657687",
+      "fault": null,
+      "fresh": false,
+      "pc": 57054,
+      "selector": "1c000000",
+      "stage": "complete",
+      "steps": 28391,
+      "stop": "budget",
+      "trace_sha256": "f74e42a7efe77af9c6fae7ed8edf4197e8d8f5bcc0f3a9fa1652d3040b3363c6",
+      "uart_event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e"
+    },
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "config": 255,
+      "cursor": 14,
+      "data": null,
+      "fault": {
+        "address": 29037,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 55366,
+        "opcode": 240,
+        "pc": 55366,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "fresh": false,
+      "pc": 55366,
+      "selector": "1c000000",
+      "stage": "prefix",
+      "steps": 26789,
+      "stop": "trap",
+      "trace_sha256": "1249636c572e5dfec11db46e029ae82e44eac11ea188cd3b613a5649f1366911",
+      "uart_event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e"
+    },
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "config": 255,
+      "cursor": 15,
+      "data": null,
+      "fault": {
+        "address": 29004,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 57057,
+        "opcode": 224,
+        "pc": 57057,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "fresh": false,
+      "pc": 57057,
+      "selector": "1c000000",
+      "stage": "idle",
+      "steps": 26792,
+      "stop": "trap",
+      "trace_sha256": "ec76a5636dc4a8df471cc18d00009e9aafe81f0cd01be44b7531b41d046db2f0",
+      "uart_event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e"
+    },
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "config": 255,
+      "cursor": 38,
+      "data": null,
+      "fault": {
+        "address": 13825,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 43880,
+        "opcode": 224,
+        "pc": 43880,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "fresh": false,
+      "pc": 43880,
+      "selector": "1c000000",
+      "stage": "complete",
+      "steps": 26864,
+      "stop": "trap",
+      "trace_sha256": "e34d9d73d8388b68b489414c3d5a8034e33bdb70c20e60eef6575233ac18243a",
+      "uart_event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e"
+    },
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "config": 255,
+      "cursor": 46,
+      "data": "1021324354657687",
+      "fault": {
+        "address": 31776,
+        "detail": "W2 startup write outside observed CPU site/value",
+        "next_pc": 55114,
+        "opcode": 240,
+        "pc": 55114,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "fresh": true,
+      "pc": 55114,
+      "selector": "1c000000",
+      "stage": "complete",
+      "steps": 26883,
+      "stop": "trap",
+      "trace_sha256": "22bb6dd1eef487dc346dbe042f8fe3649c3116173375e6acb88a1efd854921f5",
+      "uart_event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e"
+    },
+    {
+      "busy": [
+        1,
+        3
+      ],
+      "config": 255,
+      "cursor": 50,
+      "data": "1021324354657687",
+      "fault": {
+        "address": 31776,
+        "detail": "W2 startup write outside observed CPU site/value",
+        "next_pc": 55114,
+        "opcode": 240,
+        "pc": 55114,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "fresh": true,
+      "pc": 55114,
+      "selector": "1c000000",
+      "stage": "complete",
+      "steps": 26895,
+      "stop": "trap",
+      "trace_sha256": "aee8f9cc8f84051af7a02b0c737f20e695b68db8c065598b76cfe804c38d5b17",
+      "uart_event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e"
+    },
+    {
+      "busy": [
+        null,
+        0
+      ],
+      "config": 255,
+      "cursor": 18,
+      "data": "1021324354657687",
+      "fault": null,
+      "fresh": false,
+      "pc": 57057,
+      "selector": "1c000000",
+      "stage": "complete",
+      "steps": 28391,
+      "stop": "budget",
+      "trace_sha256": "5fb4d9182928ca2e50f95e4d4f38353c1833e66a0dc03b79f2b3b38583427945",
+      "uart_event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e"
+    },
+    {
+      "busy": [
+        0,
+        null
+      ],
+      "config": 255,
+      "cursor": 37,
+      "data": "1021324354657687",
+      "fault": null,
+      "fresh": false,
+      "pc": 57054,
+      "selector": "1c000000",
+      "stage": "complete",
+      "steps": 28391,
+      "stop": "budget",
+      "trace_sha256": "2aa2cc24d3faa117643c255241cd7702942c250c53c3f67345c50ae9657e2445",
+      "uart_event_sha256": "72a95fed03ecfd2868ba40f280c43314286cb56ad98d437d414cd8725536676e"
+    },
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "config": 0,
+      "cursor": 45,
+      "data": "1021324354657687",
+      "fault": {
+        "address": 31776,
+        "detail": "W2 startup write outside observed CPU site/value",
+        "next_pc": 55114,
+        "opcode": 240,
+        "pc": 55114,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "fresh": true,
+      "pc": 55114,
+      "selector": "7f9d0000",
+      "stage": "complete",
+      "steps": 26978,
+      "stop": "trap",
+      "trace_sha256": "6f54f7e18fd42039a49a926ca615a24b1d78924706a6a72384419064af661d68",
+      "uart_event_sha256": "08964948b04a6712c5b446031e02de822187a3e7d9b73b487f70f560c4e272bd"
+    },
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "config": 0,
+      "cursor": 45,
+      "data": "1021324354657687",
+      "fault": {
+        "address": 31776,
+        "detail": "W2 startup write outside observed CPU site/value",
+        "next_pc": 55114,
+        "opcode": 240,
+        "pc": 55114,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "fresh": true,
+      "pc": 55114,
+      "selector": "9d007f00",
+      "stage": "complete",
+      "steps": 27000,
+      "stop": "trap",
+      "trace_sha256": "abba11141140616af045d2dfe09c1a9852b43b0fa8177a3bd61f7a86492a0788",
+      "uart_event_sha256": "601084ce5e780b82c715e64e5499d18ae1e621169b24c64fa39b2520d79cbf4b"
+    },
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "config": 0,
+      "cursor": 45,
+      "data": "1021324354657687",
+      "fault": {
+        "address": 31776,
+        "detail": "W2 startup write outside observed CPU site/value",
+        "next_pc": 55114,
+        "opcode": 240,
+        "pc": 55114,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "fresh": true,
+      "pc": 55114,
+      "selector": "c2221000",
+      "stage": "complete",
+      "steps": 27018,
+      "stop": "trap",
+      "trace_sha256": "1e51b35bfa2e0c91543be11aa85498e92047f40ccb524665639dbe742ab92e75",
+      "uart_event_sha256": "208b2cf70e26465bbaab93ec00dd8ff1ab86bed30c8010b03e2fd523d6ba8ca4"
+    },
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "config": 0,
+      "cursor": 45,
+      "data": "1021324354657687",
+      "fault": {
+        "address": 31776,
+        "detail": "W2 startup write outside observed CPU site/value",
+        "next_pc": 55114,
+        "opcode": 240,
+        "pc": 55114,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "fresh": true,
+      "pc": 55114,
+      "selector": "c2221100",
+      "stage": "complete",
+      "steps": 27021,
+      "stop": "trap",
+      "trace_sha256": "7a7392dfbef9c8aba593402662744141e4ac617da6081c96ca2062a1499d3210",
+      "uart_event_sha256": "5ff4fd8400615f9e8eda79485afc664491753d8930c169374cfdc6127e20a14b"
+    },
+    {
+      "busy": [
+        0,
+        0
+      ],
+      "config": 0,
+      "cursor": 45,
+      "data": "1021324354657687",
+      "fault": {
+        "address": 31776,
+        "detail": "W2 startup write outside observed CPU site/value",
+        "next_pc": 55114,
+        "opcode": 240,
+        "pc": 55114,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "fresh": true,
+      "pc": 55114,
+      "selector": "c2221300",
+      "stage": "complete",
+      "steps": 27023,
+      "stop": "trap",
+      "trace_sha256": "280f827a09dee371df30abe860bc6dcaa506da42f18823d06735eb57f4b2dd90",
+      "uart_event_sha256": "2aab3315f93be6afbf90177c0ca9ba577958f4c3224a19be326876c3dd822166"
+    }
+  ],
+  "scope": "continuous native reset through AB39; explicit transfer completion and eight-byte data observation"
+}

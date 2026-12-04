@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-EMU-LEGACY15-W2-AUX-ACK",
+  "revision": 1,
+  "task_id": "legacy-issue-15/E4A-W2-auxiliary-ack-continuous-native",
+  "role": "EMU",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/emulator",
+  "checkpoint": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+  "source": [
+    {
+      "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+      "path": "emulator/tools/w2_same_cpu_irq_full.py",
+      "blob": "90f9fe91aafdd9fca50d4290562b56bec54994d8"
+    },
+    {
+      "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+      "path": "emulator/tests/test_w2_same_cpu_irq.py",
+      "blob": "da4aa052a0b50d6c32906986aad3a5203a23f99b"
+    },
+    {
+      "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+      "path": "emulator/tools/w2_same_cpu_irq_aux_ack.py",
+      "blob": "fadfb2286d7ad034059a66729a6e208db13aa0b6"
+    },
+    {
+      "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+      "path": "emulator/tests/test_w2_same_cpu_irq_aux_ack.py",
+      "blob": "6919dffe20bb2d6694f1b22c9413e9463dc25ed0"
+    },
+    {
+      "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+      "path": "emulator/docs/E4A_W2_SINGLE_CPU_AUX_ACK.md",
+      "blob": "2305c89381497c6e3a8216ea43ffe10c1c97d05e"
+    },
+    {
+      "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+      "path": "emulator/docs/results/E4A_W2_SINGLE_CPU_AUX_ACK.json",
+      "blob": "1b340e3c8966c48906158f66371030fbd5a06cd2"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+      "path": "emulator/runner.py",
+      "blob": "423592973ab3d317b5252fb00bfd0cffb6e88e59"
+    },
+    {
+      "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+      "path": "emulator/core/session.c",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+      "path": "emulator/tools/w2_continuous_loop.py",
+      "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+    },
+    {
+      "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+      "path": "emulator/tools/w2_boot_uart.py",
+      "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+    },
+    {
+      "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+      "path": "emulator/hardware/irq.py",
+      "blob": "933ee82416b677d608897f1e1a3237ce1134a3ca"
+    },
+    {
+      "commit": "ab9d10e89b28c0c5bfbcb5dff546f24ee82f8c69",
+      "path": "research/boot/diag/original_irq_two_pass_8z.py",
+      "blob": "f65d981921957bade4a012be2b812f8f47647d3d"
+    },
+    {
+      "commit": "ab9d10e89b28c0c5bfbcb5dff546f24ee82f8c69",
+      "path": "research/boot/diag/original_irq_aux_8z.py",
+      "blob": "ae2ed5a98378d97e264280dc27bb15380f288e51"
+    },
+    {
+      "commit": "ab9d10e89b28c0c5bfbcb5dff546f24ee82f8c69",
+      "path": "research/boot/diag/original_aux_source_irq_8z.py",
+      "blob": "dd52874f8620904237f520be08b8dcef4065680d"
+    },
+    {
+      "commit": "ab9d10e89b28c0c5bfbcb5dff546f24ee82f8c69",
+      "path": "research/boot/diag/REPORT_DIAG8Z.md",
+      "blob": "90c165d37237800dd513722f355af7c46b065cac"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner private original backup ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Private read-only owner ZIP on trusted server; only original 512KiB matching SPI backups parsed by EMU; never uploaded to GitHub or CI"
+    },
+    {
+      "label": "Owner original image pair",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Two identical original SPI images passed original header and CRC; source of both unchanged W2 views"
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "source": [
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tools/w2_same_cpu_irq_full.py",
+          "blob": "90f9fe91aafdd9fca50d4290562b56bec54994d8"
+        },
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tests/test_w2_same_cpu_irq.py",
+          "blob": "da4aa052a0b50d6c32906986aad3a5203a23f99b"
+        },
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tools/w2_same_cpu_irq_aux_ack.py",
+          "blob": "fadfb2286d7ad034059a66729a6e208db13aa0b6"
+        },
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tests/test_w2_same_cpu_irq_aux_ack.py",
+          "blob": "6919dffe20bb2d6694f1b22c9413e9463dc25ed0"
+        },
+        {
+          "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+          "path": "emulator/docs/E4A_W2_SINGLE_CPU_AUX_ACK.md",
+          "blob": "2305c89381497c6e3a8216ea43ffe10c1c97d05e"
+        },
+        {
+          "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+          "path": "emulator/docs/results/E4A_W2_SINGLE_CPU_AUX_ACK.json",
+          "blob": "1b340e3c8966c48906158f66371030fbd5a06cd2"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner private original backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private read-only owner ZIP on trusted server; only original 512KiB matching SPI backups parsed by EMU; never uploaded to GitHub or CI"
+        },
+        {
+          "label": "Owner original image pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two identical original SPI images passed original header and CRC; source of both unchanged W2 views"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native_cpu_abi": 15,
+        "host_library_sha256": "62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "The vector43 IRQ source, IE-bit2 binding, interrupt timing and second request are explicitly synthetic; residual XDATA7CE0 does not automatically cause a real interrupt.",
+        "XDATA7CE0 and XDATA7CFC ordinary-byte and W1C are competing virtual semantics, not JMicron silicon measurements. W1C is counterfactual, with no established physical ACK contract.",
+        "The original reset-derived IRAM34=00 and IRAM47=00 in both tested natural W2 profiles, so original ISR PC8795 software bit 7D/7C/75 change is not naturally reached in these specific 96 cases.",
+        "Original PC858E literal software XDATA7CFC=01 writer is independently CODE-pinned, but normal predecessor admission is unknown and not forced in this new continuous-reset execution.",
+        "The exact W2/IRQ code and virtual MMIO site whitelist do not establish true W1/W2 shared memory, peripheral synchronization, USB/SATA/ATA transport, physical HDD power or data persistence.",
+        "Original baseline unchanged and no live device command, flash candidate export, physical EQ test, F03/F05 finding closure or G0-G6 release gate admission."
+      ],
+      "id": "EMU-original-W2-continuous-reset-auxiliary-7CFC-two-virtual-IRQ",
+      "command": "orico-run --heavy emulator bash -lc 'python3 -B -m emulator.tools.w2_same_cpu_irq_aux_ack <verified owner-private ZIP> --out <new private report a>; repeat as a separate process to report b; cmp report-a report-b; sha256sum both'",
+      "expected": "96 immutable original W2 native CPU reset cases, original software IE04→IE84 without CPU reseeding, each original 8721 ISR/RETI and native callback; original 8784/878A auxiliary access, ordinary versus W1C virtual XDATA7CE0/7CFC consequences and deliberate second IRQ only with modeled residual; exactly replayed full native CPU/IRQ and dual-XDATA ledger.",
+      "actual": "96 native original reset cases per process, 3,954,624 original boot instructions+8,000 original ISR/foreground instructions, 120 native RETI/IRQ requests, 24 explicitly modeled second requests, 72 original 878A aux writes,96 original D903 entries,1,876 qualified overlay XDATA accesses, 0 software flag triplet changes because original IRAM34/47=00/00; 96 in-process exact native CPU+IRQ+bus snapshot replays; two independent process reports of130097 bytes identical.",
+      "result_sha256": "3361f1f977d4d4cc6dbd1e2dee9f11a7c97e69feed71071d325b6ed38f6efeb7",
+      "oracle": "Unmodified owner W2 CODE both views; original stock startup and native ISR/RETI, exact finite PC/addr/direction virtual status interpretation separately grounded in DIAG.8z original-code tests; not a silicon oracle",
+      "engine": "Native ABI15 one original W2 CpuSession from PC0000 through one or two virtual vector43 interrupts and 7F5D/D903 callback",
+      "negative_controls": [
+        "Unknown original ISR PC/address/direction XDATA accesses fail closed",
+        "Natural IRAM34=00/IRAM47=00 refuse software triplet even with x7CFC bit0",
+        "One versus two manually issued IRQ depends on explicit counterfactual status ACK mode; no automatic hardware request is assumed"
+      ]
+    },
+    {
+      "source": [
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tools/w2_same_cpu_irq_full.py",
+          "blob": "90f9fe91aafdd9fca50d4290562b56bec54994d8"
+        },
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tests/test_w2_same_cpu_irq.py",
+          "blob": "da4aa052a0b50d6c32906986aad3a5203a23f99b"
+        },
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tools/w2_same_cpu_irq_aux_ack.py",
+          "blob": "fadfb2286d7ad034059a66729a6e208db13aa0b6"
+        },
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tests/test_w2_same_cpu_irq_aux_ack.py",
+          "blob": "6919dffe20bb2d6694f1b22c9413e9463dc25ed0"
+        },
+        {
+          "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+          "path": "emulator/docs/E4A_W2_SINGLE_CPU_AUX_ACK.md",
+          "blob": "2305c89381497c6e3a8216ea43ffe10c1c97d05e"
+        },
+        {
+          "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+          "path": "emulator/docs/results/E4A_W2_SINGLE_CPU_AUX_ACK.json",
+          "blob": "1b340e3c8966c48906158f66371030fbd5a06cd2"
+        }
+      ],
+      "inputs": [],
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native_cpu_abi": 15,
+        "host_library_sha256": "62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "The vector43 IRQ source, IE-bit2 binding, interrupt timing and second request are explicitly synthetic; residual XDATA7CE0 does not automatically cause a real interrupt.",
+        "XDATA7CE0 and XDATA7CFC ordinary-byte and W1C are competing virtual semantics, not JMicron silicon measurements. W1C is counterfactual, with no established physical ACK contract.",
+        "The original reset-derived IRAM34=00 and IRAM47=00 in both tested natural W2 profiles, so original ISR PC8795 software bit 7D/7C/75 change is not naturally reached in these specific 96 cases.",
+        "Original PC858E literal software XDATA7CFC=01 writer is independently CODE-pinned, but normal predecessor admission is unknown and not forced in this new continuous-reset execution.",
+        "The exact W2/IRQ code and virtual MMIO site whitelist do not establish true W1/W2 shared memory, peripheral synchronization, USB/SATA/ATA transport, physical HDD power or data persistence.",
+        "Original baseline unchanged and no live device command, flash candidate export, physical EQ test, F03/F05 finding closure or G0-G6 release gate admission."
+      ],
+      "id": "EMU-native-IRQ-aux-regression",
+      "command": "orico-run --heavy emulator bash -lc 'python3 -B -m unittest discover -s emulator/tests -q; cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic emulator/core/cpu.c emulator/tests/test_cpu.c -o emulator/build/test_cpu; emulator/build/test_cpu'",
+      "expected": "All prior emulator tests and new site-guard/ordinary-W1C negative source tests pass; original C CPU behavior unchanged",
+      "actual": "253/253 Python unittest PASS in31.768 seconds (six newly added), native C CPU18 groups/598884 step/trap checks PASS including256 opcode classifications; library SHA256 unchanged",
+      "result_sha256": null,
+      "oracle": "Source-only strict PC/address/direction and pin byte mutation controls, complete historical Python/C regression",
+      "engine": "Python unittest + unchanged native C CPU",
+      "negative_controls": [
+        "Wrong source bytes, unknown MMIO address, write value and operation rejected",
+        "A RAM-mirror status11 cannot be asserted equal to W1C status11 residual10",
+        "Legacy early-IRQ/callback/source refusal controls remain PASS"
+      ]
+    },
+    {
+      "source": [
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tools/w2_same_cpu_irq_full.py",
+          "blob": "90f9fe91aafdd9fca50d4290562b56bec54994d8"
+        },
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tests/test_w2_same_cpu_irq.py",
+          "blob": "da4aa052a0b50d6c32906986aad3a5203a23f99b"
+        },
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tools/w2_same_cpu_irq_aux_ack.py",
+          "blob": "fadfb2286d7ad034059a66729a6e208db13aa0b6"
+        },
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tests/test_w2_same_cpu_irq_aux_ack.py",
+          "blob": "6919dffe20bb2d6694f1b22c9413e9463dc25ed0"
+        },
+        {
+          "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+          "path": "emulator/docs/E4A_W2_SINGLE_CPU_AUX_ACK.md",
+          "blob": "2305c89381497c6e3a8216ea43ffe10c1c97d05e"
+        },
+        {
+          "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+          "path": "emulator/docs/results/E4A_W2_SINGLE_CPU_AUX_ACK.json",
+          "blob": "1b340e3c8966c48906158f66371030fbd5a06cd2"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner private original backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private read-only owner ZIP on trusted server; only original 512KiB matching SPI backups parsed by EMU; never uploaded to GitHub or CI"
+        },
+        {
+          "label": "Owner original image pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two identical original SPI images passed original header and CRC; source of both unchanged W2 views"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native_cpu_abi": 15,
+        "host_library_sha256": "62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "The vector43 IRQ source, IE-bit2 binding, interrupt timing and second request are explicitly synthetic; residual XDATA7CE0 does not automatically cause a real interrupt.",
+        "XDATA7CE0 and XDATA7CFC ordinary-byte and W1C are competing virtual semantics, not JMicron silicon measurements. W1C is counterfactual, with no established physical ACK contract.",
+        "The original reset-derived IRAM34=00 and IRAM47=00 in both tested natural W2 profiles, so original ISR PC8795 software bit 7D/7C/75 change is not naturally reached in these specific 96 cases.",
+        "Original PC858E literal software XDATA7CFC=01 writer is independently CODE-pinned, but normal predecessor admission is unknown and not forced in this new continuous-reset execution.",
+        "The exact W2/IRQ code and virtual MMIO site whitelist do not establish true W1/W2 shared memory, peripheral synchronization, USB/SATA/ATA transport, physical HDD power or data persistence.",
+        "Original baseline unchanged and no live device command, flash candidate export, physical EQ test, F03/F05 finding closure or G0-G6 release gate admission."
+      ],
+      "id": "EMU-single-IRQ-original-native-backward-compatibility",
+      "command": "orico-run --light emulator python3 -B - <<'PY' ... one(original image, view0, config0, status0, x2=0, IRQstatus0, metadata0, delta0) and compare full row to prior private same-cpu-irq-full-01.json ... PY",
+      "expected": "Previous single-IRQ original-native row/legacy frontier remains exactly equal after additive 7CFC and ACK model support",
+      "actual": "Exact native legacy row equality, previous matrix SHA256 c3c323d93c72bcd7522bcc6f85c14283b6069012d50b995e5129c6c0509a2d58, exit frontier 7FD0; unchanged native CPU library SHA256",
+      "result_sha256": null,
+      "oracle": "Previously saved owner-private full original ABI15 native CPU row and rerun on unchanged original code",
+      "engine": "Original W2 native single CPU original reset-to-IRQ regression",
+      "negative_controls": [
+        "Original valid legacy result must remain identical with default auxiliary00 and ordinary register model"
+      ]
+    }
+  ],
+  "limitations": [
+    "The vector43 IRQ source, IE-bit2 binding, interrupt timing and second request are explicitly synthetic; residual XDATA7CE0 does not automatically cause a real interrupt.",
+    "XDATA7CE0 and XDATA7CFC ordinary-byte and W1C are competing virtual semantics, not JMicron silicon measurements. W1C is counterfactual, with no established physical ACK contract.",
+    "The original reset-derived IRAM34=00 and IRAM47=00 in both tested natural W2 profiles, so original ISR PC8795 software bit 7D/7C/75 change is not naturally reached in these specific 96 cases.",
+    "Original PC858E literal software XDATA7CFC=01 writer is independently CODE-pinned, but normal predecessor admission is unknown and not forced in this new continuous-reset execution.",
+    "The exact W2/IRQ code and virtual MMIO site whitelist do not establish true W1/W2 shared memory, peripheral synchronization, USB/SATA/ATA transport, physical HDD power or data persistence.",
+    "Original baseline unchanged and no live device command, flash candidate export, physical EQ test, F03/F05 finding closure or G0-G6 release gate admission."
+  ],
+  "negative_results": [
+    "Actual reset IRAM34=IRAM47=00 leaves 8795 software flag triplet unreachable in tested continuous reset profiles; do not claim physical flag transition.",
+    "XDATA7CE0 initial11 under ordinary byte model ends00 after first original ISR; under W1C hypothetical remains10 and test explicitly requests a second IRQ, which original ISR then handles via bit4.",
+    "Original PC858E literal XDATA7CFC writer is source-pinned but not naturally admitted in new native reset path.",
+    "Neither counterfactual W1C nor residual-policy IRQ is proof of real JMS561U hardware acknowledgment/retrigger."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "CLASSIC",
+    "DIAG",
+    "W01",
+    "GHIDRA",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+    "path": "emulator/HANDOFF.md",
+    "blob": "1dd387e1776fc542d3db267c8ad2ff7e9fd2deeb"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

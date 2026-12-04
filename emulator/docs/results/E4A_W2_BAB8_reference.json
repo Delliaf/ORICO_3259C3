@@ -1,0 +1,141 @@
+{
+  "all_values": true,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": 530,
+  "completed_local_returns": 512,
+  "engine": "phase16-fragment",
+  "first_complete": {
+    "access_count": 75,
+    "access_sha256": "9029b7a8d1363585e80b237d7668c7f5c23be2f72fe00a4fb9b5567751fa9097",
+    "return_depth": 0,
+    "stop": [
+      "stop",
+      49322
+    ],
+    "terminal": null
+  },
+  "hardware_validated": false,
+  "matrix_sha256": "fd6fb8dd9e5f95520f72c9144089d978919a6e8292db0071c58c384121918876",
+  "omitted_boundaries": [
+    {
+      "access_count": 11,
+      "access_sha256": "c0fcee2a67fe8fcd19e7b71700929da632172bb76429c6eeaeb5c36c2e716f12",
+      "return_depth": 2,
+      "stop": [
+        "trap",
+        53443
+      ],
+      "terminal": [
+        53443,
+        20515
+      ]
+    },
+    {
+      "access_count": 15,
+      "access_sha256": "2d97e6172d8f772e48340f7a3f05943ac8a381ee68e3675c30a7b5e52cf4ec70",
+      "return_depth": 2,
+      "stop": [
+        "trap",
+        53454
+      ],
+      "terminal": [
+        53454,
+        20519
+      ]
+    },
+    {
+      "access_count": 19,
+      "access_sha256": "243b33a75e55a9a10136fd51e9a4dc0cb66e2edd35170a3892013cf6f5dd40db",
+      "return_depth": 2,
+      "stop": [
+        "trap",
+        48318
+      ],
+      "terminal": [
+        48318,
+        20523
+      ]
+    },
+    {
+      "access_count": 23,
+      "access_sha256": "2b9238a80743f7f2c9037ce84ca833aee91e881bf36c66735a045ead316fc145",
+      "return_depth": 3,
+      "stop": [
+        "trap",
+        56372
+      ],
+      "terminal": [
+        56372,
+        20527
+      ]
+    },
+    {
+      "access_count": 27,
+      "access_sha256": "3278a8e0da5cb376ad2827a4c2c12bbf6940e4663573de11ac47b5b7893f2adb",
+      "return_depth": 2,
+      "stop": [
+        "trap",
+        48332
+      ],
+      "terminal": [
+        48332,
+        20531
+      ]
+    },
+    {
+      "access_count": 31,
+      "access_sha256": "c4281ca2d61af0fb1e918ef3d24910b9db4c80f33bd4767e22dedbf3366a1d19",
+      "return_depth": 2,
+      "stop": [
+        "trap",
+        48343
+      ],
+      "terminal": [
+        48343,
+        20535
+      ]
+    },
+    {
+      "access_count": 35,
+      "access_sha256": "7ce7af26948d5482309c29c238bc96e88d3c11866f725d1a414f79e864d93a06",
+      "return_depth": 3,
+      "stop": [
+        "trap",
+        56360
+      ],
+      "terminal": [
+        56360,
+        20539
+      ]
+    },
+    {
+      "access_count": 39,
+      "access_sha256": "038a10e7362a66b234b5c43fe894a4ec83266c9f8d5083ceca10a70f16bd0ff0",
+      "return_depth": 2,
+      "stop": [
+        "trap",
+        48357
+      ],
+      "terminal": [
+        48357,
+        20543
+      ]
+    },
+    {
+      "access_count": 73,
+      "access_sha256": "2cf40d007a8fb3c0d9179c3e9e66649b3ed2f921b9670b5c40822afbcec08f75",
+      "return_depth": 1,
+      "stop": [
+        "trap",
+        47848
+      ],
+      "terminal": [
+        47848,
+        28746
+      ]
+    }
+  ],
+  "omitted_input_traps": 18,
+  "rejected_in_memory_mutants": 8,
+  "scope": "actual local C0A7 call, not full reset"
+}

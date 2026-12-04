@@ -1,0 +1,52 @@
+{
+  "abi": 15,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": 6,
+  "hardware_validated": false,
+  "matrix_sha256": "1e4ed8e8fcd085fb663a608de52501c11081b1f2bbd899c61ee5b366f2812099",
+  "replays": 6,
+  "rows": [
+    {
+      "additional_steps": 3,
+      "config": 0,
+      "fault": {
+        "address": 31776,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 55114,
+        "opcode": 240,
+        "pc": 55114,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "pc": 55114,
+      "publication_accesses": 0,
+      "publish": false,
+      "steps": 40920,
+      "stop": "trap",
+      "trace_sha256": "dacda69534ce8b8ed24271dbcf07459d596935d239b9d1b1b0924a4fa017890a"
+    },
+    {
+      "additional_steps": 374,
+      "config": 0,
+      "fault": null,
+      "pc": 46453,
+      "publication_accesses": 88,
+      "publish": true,
+      "steps": 41291,
+      "stop": "breakpoint",
+      "trace_sha256": "9588000177fe3e00e17dfbe2ffd9fc523738565c9da6ab702a87e362c7193dcc"
+    },
+    {
+      "additional_steps": 374,
+      "config": 1,
+      "fault": null,
+      "pc": 46453,
+      "publication_accesses": 88,
+      "publish": true,
+      "steps": 40229,
+      "stop": "breakpoint",
+      "trace_sha256": "bb553ffe9976b67df578a27e5b9aa04a39629c2c47469ba780702b272c6db4d3"
+    }
+  ]
+}

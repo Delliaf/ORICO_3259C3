@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-EMU-LEGACY15-W2-RETRY",
+  "revision": 1,
+  "task_id": "legacy-issue-15/E4A-W2-RETRY-REFERENCE (LEAD task ID pending)",
+  "role": "EMU",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/emulator",
+  "checkpoint": "c006a31fb72eef2a8ab6b50989aeea5d4b5ad6cd",
+  "source": [
+    {
+      "commit": "c006a31fb72eef2a8ab6b50989aeea5d4b5ad6cd",
+      "path": "emulator/tools/w2_retry_reference.py",
+      "blob": "9eb0bee360abc3bed6cdf51609f36141e944d102"
+    },
+    {
+      "commit": "c006a31fb72eef2a8ab6b50989aeea5d4b5ad6cd",
+      "path": "emulator/docs/results/E4A_W2_RETRY_REFERENCE.json",
+      "blob": "ef289f36dbb5e7c308b63a3b16edea3e461611d9"
+    },
+    {
+      "commit": "c006a31fb72eef2a8ab6b50989aeea5d4b5ad6cd",
+      "path": "emulator/docs/E4A_W2_RETRY_REFERENCE.md",
+      "blob": "b600b0468ddb7a3e719a6f8b726346168301526c"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/ROLES.md",
+      "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/roles.json",
+      "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/MEMORY.md",
+      "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "d5b7f33bb1767f717a793d81c4ccc604a91e0838",
+      "path": "docs/infra/TASK-17-005-ENVIRONMENT.md",
+      "blob": "14493396b8c30dcb3e801cd13963952cfc1dd865"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/phase22/HANDOFF.md",
+      "blob": "78456d91d55420e3592dc376c9f16b5b69fa8942"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "231c3107813e7711bcaf25333f371299492625b3"
+    },
+    {
+      "commit": "84a6effa1644bb1a8d2471f6710d1f8f7454f523",
+      "path": "tools/ghidra-jms56x/HANDOFF.md",
+      "blob": "a10eb48c42bf941168fdd8c3bc5f5fa7df10170d"
+    },
+    {
+      "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "1059c230006414c7474ebbe61f06cff31eaedbc5"
+    },
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "release/handoffs/resume.json",
+      "blob": "a919162d88993168a51d8f4d55f361cd12aaeae3"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner original raw pair",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Both raw 524288-byte images rehashed identical, used locally in reference."
+    },
+    {
+      "label": "Owner backup ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Owner-local archive rehashed; used for current reference."
+    },
+    {
+      "label": "Phase16 archive",
+      "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+      "availability": "verified_local",
+      "scope": "Rehashed owner-local, four members verified and used in current lifted reference."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "EMU-W2-retry-reference",
+      "source": [
+        {
+          "commit": "c006a31fb72eef2a8ab6b50989aeea5d4b5ad6cd",
+          "path": "emulator/tools/w2_retry_reference.py",
+          "blob": "9eb0bee360abc3bed6cdf51609f36141e944d102"
+        },
+        {
+          "commit": "c006a31fb72eef2a8ab6b50989aeea5d4b5ad6cd",
+          "path": "emulator/docs/results/E4A_W2_RETRY_REFERENCE.json",
+          "blob": "ef289f36dbb5e7c308b63a3b16edea3e461611d9"
+        },
+        {
+          "commit": "c006a31fb72eef2a8ab6b50989aeea5d4b5ad6cd",
+          "path": "emulator/docs/E4A_W2_RETRY_REFERENCE.md",
+          "blob": "b600b0468ddb7a3e719a6f8b726346168301526c"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner original raw pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Both 524288-byte images rehashed identical, owner-local; not used in unit tests."
+        },
+        {
+          "label": "Owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Archive rehashed, private input for native replay."
+        },
+        {
+          "label": "Phase16 archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Rehashed locally; historical shared lifted-C dependency; not used in new unit tests."
+        }
+      ],
+      "command": "python3 -m emulator.tools.w2_retry_reference <owner-local-backup> <owner-local-Phase16-archive> --out <new-local-report>; repeat to second file and cmp",
+      "tool_versions": {
+        "python": "3.13.5",
+        "gcc": "Debian 14.2.0-19"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Strict ordered oracle, original callback frames, counter reaches five only with explicit expirations; with no expiration retains 9616. Missing observations trap, withheld TI waits.",
+      "actual": "3098 cases,1536 threshold/1536 retained/18 missing/8 waits;4393334 steps,47624 returns,7680 explicit timer events, two byte-identical complete reports",
+      "result_sha256": "496555e2f91381dc3c70e5034ebdde35d303c1114bb87d3f23bc7e936d9ac552",
+      "limitations": [
+        "Synthetic root and pending inputs, same shared Phase16 engine; no new native reset or physical timing proof.",
+        "Stop before9644 body. No actual IRQ admission or USB/ATA.",
+        "No provenance for physical timer producer; ordinary byte readback hypothesis."
+      ],
+      "oracle": "Separate ordered Python address/value and branch oracle",
+      "engine": "Owner-local Phase16 translated C, GCC, Python ctypes",
+      "negative_controls": [
+        "18 exact omitted-read traps",
+        "8 withheld UART TI waits",
+        "1536 no-expiration sessions retain original callback/counter",
+        "Initial inverted limit expectation rejected, corrected before final two runs"
+      ]
+    },
+    {
+      "id": "INFRA-TASK-17-005-EMU-native",
+      "source": [
+        {
+          "commit": "d5b7f33bb1767f717a793d81c4ccc604a91e0838",
+          "path": "docs/infra/TASK-17-005-ENVIRONMENT.md",
+          "blob": "14493396b8c30dcb3e801cd13963952cfc1dd865"
+        }
+      ],
+      "inputs": [],
+      "command": "python3 -B -m emulator.tools.build --test --cc gcc (INFRA at exact 4a51d5c)",
+      "tool_versions": {
+        "python": "3.13.5",
+        "gcc": "15.2.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Full source-only native regression",
+      "actual": "INFRA reported 161 Python tests and 598884 C step/trap checks across 18 groups, exit0; not repeated by EMU. Library SHA256 2810ffdded6101f53502d5879436af4dc7537d6f60a479cc73e2a148f677e704.",
+      "result_sha256": "aa8039e01f1649cffe256c404104eacbe4daea3d43a9648387372ad17a419a26",
+      "limitations": [
+        "Exact parent pin, new reference-only source does not modify native core/runner. No original-dependent reset mode6 or hardware.",
+        "INFRA execution report, not rerun by EMU."
+      ],
+      "oracle": "Existing native test assertions",
+      "engine": "Existing native C CPU and Python runner",
+      "negative_controls": [
+        "Step/trap checks as scoped in INFRA report"
+      ]
+    },
+    {
+      "id": "EMU-original-mode6-pending",
+      "source": [
+        {
+          "commit": "d5b7f33bb1767f717a793d81c4ccc604a91e0838",
+          "path": "docs/infra/TASK-17-005-ENVIRONMENT.md",
+          "blob": "14493396b8c30dcb3e801cd13963952cfc1dd865"
+        },
+        {
+          "commit": "c006a31fb72eef2a8ab6b50989aeea5d4b5ad6cd",
+          "path": "emulator/tools/w2_retry_reference.py",
+          "blob": "9eb0bee360abc3bed6cdf51609f36141e944d102"
+        },
+        {
+          "commit": "c006a31fb72eef2a8ab6b50989aeea5d4b5ad6cd",
+          "path": "emulator/docs/results/E4A_W2_RETRY_REFERENCE.json",
+          "blob": "ef289f36dbb5e7c308b63a3b16edea3e461611d9"
+        },
+        {
+          "commit": "c006a31fb72eef2a8ab6b50989aeea5d4b5ad6cd",
+          "path": "emulator/docs/E4A_W2_RETRY_REFERENCE.md",
+          "blob": "b600b0468ddb7a3e719a6f8b726346168301526c"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner original raw pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Both 524288-byte images rehashed identical, owner-local; not used in unit tests."
+        },
+        {
+          "label": "Owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Archive rehashed, private input for native replay."
+        },
+        {
+          "label": "Phase16 archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Rehashed locally; historical shared lifted-C dependency; not used in new unit tests."
+        }
+      ],
+      "command": "python3 -m emulator.tools.w2_b575_return <owner-local-backup> --out <private-report> (two runs)",
+      "tool_versions": {},
+      "outcome": "not_run",
+      "exit_code": null,
+      "expected": "Exact original reset-to-B575-return reports and original caller-loop integration",
+      "actual": "Original-dependent mode6 not run by INFRA. ATL stopped and no private transfer permitted; full native checkout unavailable locally.",
+      "result_sha256": null,
+      "limitations": [
+        "No current original-mode6 or reset-to-loop run.",
+        "No physical transport."
+      ],
+      "oracle": "Prior native assertions and independent Phase16 reference, not yet compared on current pin",
+      "engine": "Existing native CPU/bus runner (not run)",
+      "negative_controls": [
+        "Staged old-mode strict SFR trap, missing status/TI wait and snapshot replay remain to be executed"
+      ]
+    }
+  ],
+  "limitations": [
+    "Synthetic root and pending inputs, same shared Phase16 engine; no new native reset or physical timing proof.",
+    "Stop before9644 body. No actual IRQ admission or USB/ATA.",
+    "No provenance for physical timer producer; ordinary byte readback hypothesis."
+  ],
+  "negative_results": [
+    "18 exact omitted-read traps",
+    "8 withheld UART TI waits",
+    "1536 no-expiration sessions retain original callback/counter",
+    "Initial inverted limit expectation rejected, corrected before final two runs"
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "INFRA",
+    "W01",
+    "DIAG",
+    "GHIDRA",
+    "CLASSIC",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "c006a31fb72eef2a8ab6b50989aeea5d4b5ad6cd",
+    "path": "emulator/HANDOFF.md",
+    "blob": "25448e6a2aef904638a7d7e8700b49b214a2a111"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

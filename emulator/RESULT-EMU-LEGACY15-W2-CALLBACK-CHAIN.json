@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-EMU-LEGACY15-W2-CALLBACK-CHAIN",
+  "revision": 1,
+  "task_id": "legacy-issue-15/E4A-W2-callback-chain (LEAD task ID pending)",
+  "role": "EMU",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/emulator",
+  "checkpoint": "08ac7b52c35b42d9525329f606e735ac42803347",
+  "source": [
+    {
+      "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+      "path": "emulator/tools/w2_callback_chain.py",
+      "blob": "85c3fb5d1a1e273b741cfcfcf39ecc92033ccfe9"
+    },
+    {
+      "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+      "path": "emulator/tests/test_w2_callback_chain.py",
+      "blob": "9e9eb02a08471f1b5b5448a6825a2d404f4868ad"
+    },
+    {
+      "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+      "path": "emulator/docs/results/E4A_W2_CALLBACK_CHAIN.json",
+      "blob": "05ed818a0d74540c125834e614c8a7533b782d23"
+    },
+    {
+      "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+      "path": "emulator/docs/E4A_W2_CALLBACK_CHAIN.md",
+      "blob": "4e7f9977519549b57ab24ef715e096f5618d4d85"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+      "path": "emulator/core/session.c",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+      "path": "emulator/tools/w2_continuous_loop.py",
+      "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+    },
+    {
+      "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+      "path": "emulator/tools/w2_boot_uart.py",
+      "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+    },
+    {
+      "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+      "path": "emulator/memory/code_map.py",
+      "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+    },
+    {
+      "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+      "path": "emulator/hardware/bus.py",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "commit": "40270c8b00ca8a4c508f120d5a2b884033460e27",
+      "path": "research/boot/diag/native_reconnect.py",
+      "blob": "a3c31ceb2092ca86e20022fbac6cdda1a9b7bd5e"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner backup ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+    },
+    {
+      "label": "Owner original raw pair",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "source": [
+        {
+          "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+          "path": "emulator/tools/w2_callback_chain.py",
+          "blob": "85c3fb5d1a1e273b741cfcfcf39ecc92033ccfe9"
+        },
+        {
+          "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+          "path": "emulator/tests/test_w2_callback_chain.py",
+          "blob": "9e9eb02a08471f1b5b5448a6825a2d404f4868ad"
+        },
+        {
+          "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+          "path": "emulator/docs/results/E4A_W2_CALLBACK_CHAIN.json",
+          "blob": "05ed818a0d74540c125834e614c8a7533b782d23"
+        },
+        {
+          "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+          "path": "emulator/docs/E4A_W2_CALLBACK_CHAIN.md",
+          "blob": "4e7f9977519549b57ab24ef715e096f5618d4d85"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+        },
+        {
+          "label": "Owner original raw pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3",
+        "native_cpu_abi": 15,
+        "host_library_sha256": "62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Synthetic entry at six original setter suffix sites; initial register bank, sentinel call frame, bit0/bit15 and UART TI observation explicitly supplied. NOT original reset-to-natural producer invocation.",
+        "Two original 7CCF scheduler slices are manually selected from retained native CPU context; third 7CCF likewise explicit. These are not autonomous interrupt scheduling or physical inter-window signals.",
+        "Strict XDATA sites BB2E/0000, BB37/7203, DD34/7071, DDD2/7071 only. Values are synthetic DIAG8o-style observations, not real controller peripheral semantics.",
+        "Optional original DE40 setter is manually invoked; DF58 is the original short RET. Unseeded original 6A76 callback is deliberately NOT executed. No general firmware ABI or host-to-device transport proof.",
+        "Four unchanged reset-to-64-turn cases give bounded negative coverage, not global absence of callback producer reachability under other physical stimuli.",
+        "No firmware edit or image output, original files remain owner-private, no bench/test firmware admission, export/release, or closure of formal F03/F05/G0-G6/EQ blockers."
+      ],
+      "id": "EMU-original-W2-callback-producer-dispatch-nested",
+      "command": "orico-run --heavy emulator python3 -B -m emulator.tools.w2_callback_chain <verified-private-original> --out <new-private-file>; repeat in second clean process and cmp",
+      "expected": "Exact original W2 pointer writer suffixes→7CCF/5AE6→D2DB→BB21→6A76, optional DE40/6A76/5AE6→DF58 RET; no unknown external XDATA, exact snapshot replay",
+      "actual": "768 cases/768 exact in-process replays per run, 1536 first two original callback completions, 384 nested DF58 returns, third target 6A76 observed 768 times; full two-process files byte equal exit0, original both views agree. Six producers (five RET, one UART tail), four bank configurations, two modes and signal values, two initial pointer states, two nested selections.",
+      "result_sha256": "acb26d75dc3fda147c22ec458e229cd36b1a3ba32ee912118a7e44721520be0c",
+      "oracle": "Both pinned original logical W2 CODE views, exact site-limited XDATA and original 5AE6 computed jump/stack/IRAM outcomes; selected explicit CPU entry",
+      "engine": "ABI15 original native CPU profile7, previous pinned unchanged native binary SHA256 62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13",
+      "negative_controls": [
+        "No unsolicited XDATA event or broad write",
+        "Before nested DE40 caller, no forged pointer to DF58",
+        "Initial 68/69 patterns overwritten by actual code, not manually set as target",
+        "Unknown callback code after 6A76 is not executed without original producer"
+      ]
+    },
+    {
+      "source": [
+        {
+          "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+          "path": "emulator/tools/w2_callback_chain.py",
+          "blob": "85c3fb5d1a1e273b741cfcfcf39ecc92033ccfe9"
+        },
+        {
+          "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+          "path": "emulator/tests/test_w2_callback_chain.py",
+          "blob": "9e9eb02a08471f1b5b5448a6825a2d404f4868ad"
+        },
+        {
+          "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+          "path": "emulator/docs/results/E4A_W2_CALLBACK_CHAIN.json",
+          "blob": "05ed818a0d74540c125834e614c8a7533b782d23"
+        },
+        {
+          "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+          "path": "emulator/docs/E4A_W2_CALLBACK_CHAIN.md",
+          "blob": "4e7f9977519549b57ab24ef715e096f5618d4d85"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Owner-approved private server original; exact prior GHIDRA backup copied read-only into separate EMU scratch. No new Git binary or CI transfer."
+        },
+        {
+          "label": "Owner original raw pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Verified matching 524288-byte SPI copies and header in authorized private EMU server scratch; used for actual native replay."
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3",
+        "native_cpu_abi": 15,
+        "host_library_sha256": "62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Synthetic entry at six original setter suffix sites; initial register bank, sentinel call frame, bit0/bit15 and UART TI observation explicitly supplied. NOT original reset-to-natural producer invocation.",
+        "Two original 7CCF scheduler slices are manually selected from retained native CPU context; third 7CCF likewise explicit. These are not autonomous interrupt scheduling or physical inter-window signals.",
+        "Strict XDATA sites BB2E/0000, BB37/7203, DD34/7071, DDD2/7071 only. Values are synthetic DIAG8o-style observations, not real controller peripheral semantics.",
+        "Optional original DE40 setter is manually invoked; DF58 is the original short RET. Unseeded original 6A76 callback is deliberately NOT executed. No general firmware ABI or host-to-device transport proof.",
+        "Four unchanged reset-to-64-turn cases give bounded negative coverage, not global absence of callback producer reachability under other physical stimuli.",
+        "No firmware edit or image output, original files remain owner-private, no bench/test firmware admission, export/release, or closure of formal F03/F05/G0-G6/EQ blockers."
+      ],
+      "id": "EMU-original-W2-natural-boot-producer-coverage",
+      "command": "In above CLI: independent original logical native reset using existing LoopBus+UartBoot, 4 case observations across 2 logical views and 2 explicit profiles, 64 complete turns each",
+      "expected": "Read-only count of original callback producer sites and D2DB/BB21/6A76 entries, no forged readiness or modified CPU",
+      "actual": "4 selected cases, each64 complete original foreground turns,256 turns total. Zero visits to all six studied writer suffix PCs and D2DB/BB21/6A76 in these windows. Computed targets per logical view/profile C6AC64,8618 once,7F5D63; exact both views. Boot matrix SHA256 2de65fa530b2f600c46a2fc7ff9cf901baabb12bec8f7f69fdc712cbdc1b3479.",
+      "result_sha256": "acb26d75dc3fda147c22ec458e229cd36b1a3ba32ee912118a7e44721520be0c",
+      "oracle": "Unmodified bounded normal W2 reset/foreground native execution; selected PC counters and observed call roots",
+      "engine": "Existing original W2 reset and prior bounded XDATA+UART observations, strict profile w2-return",
+      "negative_controls": [
+        "No forced callback pointer or PC entry",
+        "No invented automatic readiness or IRQ",
+        "Finite absence only, not global nonreachability"
+      ]
+    },
+    {
+      "source": [
+        {
+          "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+          "path": "emulator/tools/w2_callback_chain.py",
+          "blob": "85c3fb5d1a1e273b741cfcfcf39ecc92033ccfe9"
+        },
+        {
+          "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+          "path": "emulator/tests/test_w2_callback_chain.py",
+          "blob": "9e9eb02a08471f1b5b5448a6825a2d404f4868ad"
+        },
+        {
+          "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+          "path": "emulator/docs/results/E4A_W2_CALLBACK_CHAIN.json",
+          "blob": "05ed818a0d74540c125834e614c8a7533b782d23"
+        },
+        {
+          "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+          "path": "emulator/docs/E4A_W2_CALLBACK_CHAIN.md",
+          "blob": "4e7f9977519549b57ab24ef715e096f5618d4d85"
+        }
+      ],
+      "inputs": [],
+      "tool_versions": {
+        "python": "3.12.3",
+        "native_cpu_abi": 15,
+        "host_library_sha256": "62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "Synthetic entry at six original setter suffix sites; initial register bank, sentinel call frame, bit0/bit15 and UART TI observation explicitly supplied. NOT original reset-to-natural producer invocation.",
+        "Two original 7CCF scheduler slices are manually selected from retained native CPU context; third 7CCF likewise explicit. These are not autonomous interrupt scheduling or physical inter-window signals.",
+        "Strict XDATA sites BB2E/0000, BB37/7203, DD34/7071, DDD2/7071 only. Values are synthetic DIAG8o-style observations, not real controller peripheral semantics.",
+        "Optional original DE40 setter is manually invoked; DF58 is the original short RET. Unseeded original 6A76 callback is deliberately NOT executed. No general firmware ABI or host-to-device transport proof.",
+        "Four unchanged reset-to-64-turn cases give bounded negative coverage, not global absence of callback producer reachability under other physical stimuli.",
+        "No firmware edit or image output, original files remain owner-private, no bench/test firmware admission, export/release, or closure of formal F03/F05/G0-G6/EQ blockers."
+      ],
+      "id": "EMU-callback-chain-regressions",
+      "command": "orico-run --heavy emulator bash -lc 'python3 -B -m unittest discover -s emulator/tests -q; cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic emulator/core/cpu.c emulator/tests/test_cpu.c -o emulator/build/test_cpu; emulator/build/test_cpu'",
+      "expected": "New source-only XDATA and nested dispatcher negatives, no regressions in native core or other emulator tests",
+      "actual": "223 Python test groups PASS in 37.947s, including7 new groups. C native CPU18 groups,598884 step/trap checks PASS including256 opcode classifications. Initial source-control test assumption on instruction count corrected before final passing run.",
+      "result_sha256": null,
+      "oracle": "Source-only exact 8051 instruction fixtures and strict site, value, snapshot and event rejection; historical CPU arithmetic and execution matrix",
+      "engine": "Python native wrapper and C CPU tests",
+      "negative_controls": [
+        "Wrong PC/site/operand/value rejects without XDATA state mutation",
+        "Mismatched or tampered replay snapshot refused",
+        "Unseeded IRAM58/59 does not silently acquire DF58 target",
+        "No unsolicited injections or scheduled events"
+      ]
+    }
+  ],
+  "limitations": [
+    "Synthetic entry at six original setter suffix sites; initial register bank, sentinel call frame, bit0/bit15 and UART TI observation explicitly supplied. NOT original reset-to-natural producer invocation.",
+    "Two original 7CCF scheduler slices are manually selected from retained native CPU context; third 7CCF likewise explicit. These are not autonomous interrupt scheduling or physical inter-window signals.",
+    "Strict XDATA sites BB2E/0000, BB37/7203, DD34/7071, DDD2/7071 only. Values are synthetic DIAG8o-style observations, not real controller peripheral semantics.",
+    "Optional original DE40 setter is manually invoked; DF58 is the original short RET. Unseeded original 6A76 callback is deliberately NOT executed. No general firmware ABI or host-to-device transport proof.",
+    "Four unchanged reset-to-64-turn cases give bounded negative coverage, not global absence of callback producer reachability under other physical stimuli.",
+    "No firmware edit or image output, original files remain owner-private, no bench/test firmware admission, export/release, or closure of formal F03/F05/G0-G6/EQ blockers."
+  ],
+  "negative_results": [
+    "No unsolicited XDATA event or broad write",
+    "Before nested DE40 caller, no forged pointer to DF58",
+    "Initial 68/69 patterns overwritten by actual code, not manually set as target",
+    "Unknown callback code after 6A76 is not executed without original producer",
+    "No forced callback pointer or PC entry",
+    "No invented automatic readiness or IRQ",
+    "Finite absence only, not global nonreachability",
+    "Wrong PC/site/operand/value rejects without XDATA state mutation",
+    "Mismatched or tampered replay snapshot refused",
+    "Unseeded IRAM58/59 does not silently acquire DF58 target",
+    "No unsolicited injections or scheduled events"
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "CLASSIC",
+    "DIAG",
+    "W01",
+    "GHIDRA",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+    "path": "emulator/HANDOFF.md",
+    "blob": "0a45254f85f248edd2c6f38f80950953c6efbe7a"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

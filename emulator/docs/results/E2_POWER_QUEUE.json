@@ -1,0 +1,44 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "hardware_validated": false,
+  "kind": "source-only virtual power policy",
+  "groups": [
+    {
+      "name": "idle after consumed completion",
+      "cases": 12
+    },
+    {
+      "name": "disabled idle and manual stop",
+      "cases": 4
+    },
+    {
+      "name": "flush fault and explicit retry",
+      "cases": 4
+    },
+    {
+      "name": "disconnect and replay",
+      "cases": 8
+    },
+    {
+      "name": "SQLite lock failure and reopen",
+      "cases": 4
+    },
+    {
+      "name": "transport reset",
+      "cases": 4
+    }
+  ],
+  "new_test_groups": 6,
+  "scenario_combinations": 36,
+  "regression": {
+    "passed": 34,
+    "failed": 0,
+    "seconds": 1.805
+  },
+  "limitations": [
+    "Virtual abstract ticks and explicit host wrapper, not stock timer encoding or physical power state.",
+    "No new original firmware execution; no firmware-controlled wake or W1/W2 handover demonstrated.",
+    "Exclusive wrapper; snapshots are memory-media only, file-backed disks exercise separate reopen not cross-file rollback.",
+    "No physical cache/parking/rail/timing qualification or release/bench admission."
+  ]
+}

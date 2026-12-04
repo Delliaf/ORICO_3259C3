@@ -1,0 +1,56 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "abi": 15,
+  "hardware_validated": false,
+  "unfrozen_progress": {
+    "runs": 2,
+    "cases_per_run": 12,
+    "w2_turns_per_run": 1232,
+    "w1_root_arrivals_before_w2_root_per_run": 9068,
+    "explicit_schedule_ratios": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "timer_entries": 0,
+    "helper_entries": 0,
+    "reviewed_latch_accesses": 0,
+    "counter_byte_changes": 0,
+    "identical_reports": true,
+    "report_sha256": "d5e01a304d949129ef8e0f28de70cdfa158f1ea6993fe7012784bdb7f76cf477",
+    "matrix_sha256": "edadef94628cffb51ea320afe5439ee7d1d9dfc0c34cc54992b7fcde47cf0af3"
+  },
+  "booted_file": {
+    "runs": 2,
+    "cases_per_run": 8,
+    "abrupt_process_exits_per_run": 8,
+    "successful_commands_per_run": 56,
+    "terminal_timeout_faults_per_run": 8,
+    "committed_sectors_retained_per_run": 16,
+    "volatile_sectors_absent_per_run": 16,
+    "timed_out_overwrites_absent_per_run": 8,
+    "explicit_readiness_waits_per_run": 28,
+    "identical_reports": true,
+    "report_sha256": "003898f64012ad2230a232f21ec6abba9b7e84f659a62dbff08e9300946f11b1",
+    "matrix_sha256": "914e5f2b2de576de1fa56d7a11c5feb73d412f39bfe485b3c762e839c3efd87c"
+  },
+  "regression": {
+    "passed": 16,
+    "failed": 0,
+    "seconds": 0.297
+  },
+  "limitations": [
+    "No ordinary timer admission observed in selected execution; absence does not prove a global absence or identify the missing cause. No actual natural wait exit.",
+    "Both original logical contexts use retained startup observations, explicit scheduling ratios and separate buses. Physical CPU count, timing and inter-window communication unqualified.",
+    "File witness uses existing bounded BootedService original W1 path with separate W2 IRQ fixture and explicit external observations. No original continuously booted W2 transport handover. File persistence only after finished modeled commands, no crash during SQLite COMMIT, no physical durability or firmware release qualification."
+  ]
+}

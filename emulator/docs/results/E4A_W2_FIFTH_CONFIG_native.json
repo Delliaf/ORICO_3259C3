@@ -1,0 +1,146 @@
+{
+  "abi": 15,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": 14,
+  "hardware_validated": false,
+  "matrix_sha256": "864303b8a7a3f2780f9100c75a44e3e44019ec99e296136a4bfa0d0a93ef6ffe",
+  "replays": 14,
+  "rows": [
+    {
+      "access_count": 36,
+      "additional_steps": 135,
+      "busy": [
+        0,
+        0
+      ],
+      "config": 0,
+      "configuration_writes": 0,
+      "fault": {
+        "address": 13832,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 53879,
+        "opcode": 224,
+        "pc": 53879,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "fresh": false,
+      "image_sha256": null,
+      "kind": "missing",
+      "pc": 53879,
+      "steps": 33737,
+      "stop": "trap",
+      "trace_sha256": "bb587a9652f4b719dd44d3fa91502eb23a1a765123899b9b598035a525ff9808"
+    },
+    {
+      "access_count": 145,
+      "additional_steps": 804,
+      "busy": [
+        0,
+        0
+      ],
+      "config": 0,
+      "configuration_writes": 9,
+      "fault": null,
+      "fresh": true,
+      "image_sha256": "60e7baf56300fd036e1f639cd4aa7ae5c369f3953a61b265a17d9a2e26f32bc2",
+      "kind": "exact",
+      "pc": 31133,
+      "steps": 34406,
+      "stop": "breakpoint",
+      "trace_sha256": "a9c4fc0355b060f9605f753783f98ed61314f693be26a4cca43436908ea37ac3"
+    },
+    {
+      "access_count": 125,
+      "additional_steps": 761,
+      "busy": [
+        0,
+        0
+      ],
+      "config": 0,
+      "configuration_writes": 0,
+      "fault": null,
+      "fresh": true,
+      "image_sha256": "34958943842258eb8491ffdf1d6a605b0dff421406d9fbd4d6d50121bf41fe4b",
+      "kind": "bad-high",
+      "pc": 31133,
+      "steps": 34363,
+      "stop": "breakpoint",
+      "trace_sha256": "9aab9e959c9dc2de592e40b2744eafc72cbfaebc6b8f9a714ec3e26c6163949e"
+    },
+    {
+      "access_count": 126,
+      "additional_steps": 764,
+      "busy": [
+        0,
+        0
+      ],
+      "config": 0,
+      "configuration_writes": 0,
+      "fault": null,
+      "fresh": true,
+      "image_sha256": "7c416c5f636e971ebdbd4ad3cee67c68b01a983c63dc29b3d6fdb4710b9e3b81",
+      "kind": "bad-low",
+      "pc": 31133,
+      "steps": 34366,
+      "stop": "breakpoint",
+      "trace_sha256": "ff8c27b38161fdf0951bb3ce4638abb74ead624b7f53ecf5c39d3a121524d632"
+    },
+    {
+      "access_count": 149,
+      "additional_steps": 816,
+      "busy": [
+        1,
+        3
+      ],
+      "config": 1,
+      "configuration_writes": 9,
+      "fault": null,
+      "fresh": true,
+      "image_sha256": "60e7baf56300fd036e1f639cd4aa7ae5c369f3953a61b265a17d9a2e26f32bc2",
+      "kind": "exact",
+      "pc": 31133,
+      "steps": 33356,
+      "stop": "breakpoint",
+      "trace_sha256": "85b79e3fd13c3bfa6c7109b98d1f9b76fee96466048482b2ed3f9b4e1d6b7e53"
+    },
+    {
+      "access_count": 16,
+      "additional_steps": 512,
+      "busy": [
+        null,
+        0
+      ],
+      "config": 0,
+      "configuration_writes": 0,
+      "fault": null,
+      "fresh": false,
+      "image_sha256": "60e7baf56300fd036e1f639cd4aa7ae5c369f3953a61b265a17d9a2e26f32bc2",
+      "kind": "exact",
+      "pc": 57054,
+      "steps": 34114,
+      "stop": "budget",
+      "trace_sha256": "15711026b65e0ed5ff60ed9779432bffd1a0e12a9746537da024e5f0f2193ae8"
+    },
+    {
+      "access_count": 35,
+      "additional_steps": 512,
+      "busy": [
+        0,
+        null
+      ],
+      "config": 1,
+      "configuration_writes": 0,
+      "fault": null,
+      "fresh": false,
+      "image_sha256": "60e7baf56300fd036e1f639cd4aa7ae5c369f3953a61b265a17d9a2e26f32bc2",
+      "kind": "exact",
+      "pc": 57058,
+      "steps": 33052,
+      "stop": "budget",
+      "trace_sha256": "ec602f0c48a4b009c3ab64b97a559aa76a25d46b5a38a43ae2d5d97592e176bd"
+    }
+  ],
+  "scope": "native reset through fifth explicit transfer and original 9270 two-accumulator checksum"
+}

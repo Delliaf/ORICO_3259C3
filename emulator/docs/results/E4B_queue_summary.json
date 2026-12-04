@@ -1,0 +1,182 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": 256,
+  "faulted_queue_retained": 64,
+  "full_report_sha256": "3a4e2cf5b8ca34bcc955822e0794057570334a9c98174bc5dcce64684f6baf55",
+  "hardware_validated": false,
+  "helper_matrix": {
+    "guard": 260,
+    "insert": 76,
+    "instructions": 20612,
+    "remove": 208,
+    "replays": 260
+  },
+  "scope": "original W1 list/submit/readback/local cleanup, separate original W2 and virtual ATA, explicit response boundary; not physical queue/trigger/token/DMA or host completion",
+  "successful_local_cleanup": 192,
+  "summary": [
+    {
+      "cases": 48,
+      "cleanup_steps": [
+        94
+      ],
+      "failure": null,
+      "faults": [],
+      "mode": 0,
+      "readback_steps": [
+        146
+      ],
+      "route": 28513,
+      "submit_steps": [
+        250
+      ]
+    },
+    {
+      "cases": 48,
+      "cleanup_steps": [
+        94
+      ],
+      "failure": null,
+      "faults": [],
+      "mode": 2,
+      "readback_steps": [
+        200
+      ],
+      "route": 28513,
+      "submit_steps": [
+        250
+      ]
+    },
+    {
+      "cases": 16,
+      "cleanup_steps": [],
+      "failure": "unc",
+      "faults": [
+        [
+          28291,
+          20486,
+          true,
+          "unmodeled-xdata"
+        ],
+        [
+          29623,
+          28696,
+          false,
+          "unmodeled-xdata"
+        ]
+      ],
+      "mode": 0,
+      "readback_steps": [],
+      "route": 28513,
+      "submit_steps": [
+        250
+      ]
+    },
+    {
+      "cases": 16,
+      "cleanup_steps": [],
+      "failure": "timeout",
+      "faults": [
+        [
+          28315,
+          20484,
+          true,
+          "unmodeled-xdata"
+        ],
+        [
+          57017,
+          28680,
+          true,
+          "unmodeled-xdata"
+        ]
+      ],
+      "mode": 0,
+      "readback_steps": [],
+      "route": 28513,
+      "submit_steps": [
+        250
+      ]
+    },
+    {
+      "cases": 48,
+      "cleanup_steps": [
+        95
+      ],
+      "failure": null,
+      "faults": [],
+      "mode": 0,
+      "readback_steps": [
+        146
+      ],
+      "route": 29935,
+      "submit_steps": [
+        237
+      ]
+    },
+    {
+      "cases": 48,
+      "cleanup_steps": [
+        95
+      ],
+      "failure": null,
+      "faults": [],
+      "mode": 2,
+      "readback_steps": [
+        200
+      ],
+      "route": 29935,
+      "submit_steps": [
+        237
+      ]
+    },
+    {
+      "cases": 16,
+      "cleanup_steps": [],
+      "failure": "unc",
+      "faults": [
+        [
+          28291,
+          20486,
+          true,
+          "unmodeled-xdata"
+        ],
+        [
+          29623,
+          28696,
+          false,
+          "unmodeled-xdata"
+        ]
+      ],
+      "mode": 0,
+      "readback_steps": [],
+      "route": 29935,
+      "submit_steps": [
+        237
+      ]
+    },
+    {
+      "cases": 16,
+      "cleanup_steps": [],
+      "failure": "timeout",
+      "faults": [
+        [
+          28315,
+          20484,
+          true,
+          "unmodeled-xdata"
+        ],
+        [
+          57017,
+          28680,
+          true,
+          "unmodeled-xdata"
+        ]
+      ],
+      "mode": 0,
+      "readback_steps": [],
+      "route": 29935,
+      "submit_steps": [
+        237
+      ]
+    }
+  ]
+}

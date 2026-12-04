@@ -1,0 +1,69 @@
+{
+  "artifact": "E4A_W2_SINGLE_CPU_IRQ",
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "boot_original_cpu_steps_per_run": 2636416,
+  "byte_identical_reports": true,
+  "callback_exit_frontiers": {
+    "7f81": 8,
+    "7fa7": 8,
+    "7fd0": 48
+  },
+  "full_independent_process_runs": 2,
+  "matrix_sha256": "c3c323d93c72bcd7522bcc6f85c14283b6069012d50b995e5129c6c0509a2d58",
+  "model_constraints": [
+    "IRQ vector43/IE-bit2 eligibility is a laboratory hypothesis, not hardware evidence",
+    "Virtual status7CE0,metadata7CD0,delta7CD4 and7CFC are not physical measurements",
+    "Native PC/256 IRAM/128 SFR bytes unchanged by late binding; no state fork",
+    "Original first IE04 and later IE84, pointers8618 and7F5D produced during stock reset",
+    "Strict ISR and callback overlay accepts site+address+direction only; no generic XDATA",
+    "No real W1/W2 cooperation, USB/SATA or hardware IRQ, F03/F05 and G0-G6/EQ not closed"
+  ],
+  "model_input_profiles": [
+    {
+      "config": 0,
+      "status": 0,
+      "xdata2": 0
+    },
+    {
+      "config": 1,
+      "status": 3,
+      "xdata2": 16
+    }
+  ],
+  "modified_original_firmware_bytes": 0,
+  "native_abi": 15,
+  "native_original_reset_cases_per_run": 64,
+  "native_original_reti": 64,
+  "original_code_views": 2,
+  "original_d903_entries": 16,
+  "original_natural_ea_enable_site": "8663",
+  "owner_original_archive_sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+  "physical_hardware_validated": false,
+  "postboot_original_cpu_steps_per_run": 3176,
+  "regression": {
+    "c_cpu_groups_pass": 18,
+    "c_cpu_step_trap_checks_pass": 598884,
+    "c_opcode_classifications": 256,
+    "new_source_only_groups": 4,
+    "python_duration_seconds": 34.865,
+    "python_test_groups_pass": 247
+  },
+  "report_sha256": "2fbb6d0e67ba1606f94cdb69c6a4f8f82790b50dd5142ac59ac034680596dedd",
+  "same_session_synthetic_vector43_admissions": 64,
+  "single_native_cpu_from_reset": true,
+  "strict_irq_mmio_sites_per_run": 656,
+  "virtual_delta": [
+    0,
+    3
+  ],
+  "virtual_payload": [
+    0,
+    5
+  ],
+  "virtual_vector43_status": [
+    0,
+    1,
+    16,
+    17
+  ]
+}

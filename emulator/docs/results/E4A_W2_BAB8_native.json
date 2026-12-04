@@ -1,0 +1,131 @@
+{
+  "all_values": false,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": 26,
+  "completed_local_returns": 8,
+  "engine": "ABI15-native",
+  "first_complete": {
+    "access_count": 64,
+    "access_sha256": "55868314e1388b3639f5dc186f5eb16107d1d06a76dc2f1934c97370c7039483",
+    "pc": 49322,
+    "replay": true,
+    "steps": 25992,
+    "stop": "breakpoint",
+    "terminal": null
+  },
+  "hardware_validated": false,
+  "matrix_sha256": "0463c6021bec6fe1a77385faad4f2e02004d84e9968363fa9e8f2d9431ffd910",
+  "omitted_boundaries": [
+    {
+      "access_count": 0,
+      "access_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "pc": 53443,
+      "replay": true,
+      "steps": 25825,
+      "stop": "trap",
+      "terminal": [
+        53443,
+        20515
+      ]
+    },
+    {
+      "access_count": 4,
+      "access_sha256": "93c8d5a6ef75a7de2e007d9174e58f4b75c14d80ce179ee34cfe58bdfa42a9a8",
+      "pc": 53454,
+      "replay": true,
+      "steps": 25832,
+      "stop": "trap",
+      "terminal": [
+        53454,
+        20519
+      ]
+    },
+    {
+      "access_count": 8,
+      "access_sha256": "0a6431b9338ec93bd861190ae6b31df6f5301580be1dea61c3f3aea4fe52b0c0",
+      "pc": 48318,
+      "replay": true,
+      "steps": 25840,
+      "stop": "trap",
+      "terminal": [
+        48318,
+        20523
+      ]
+    },
+    {
+      "access_count": 12,
+      "access_sha256": "ad57ecc15fcc3357f02c10e4a3350b9b336374c17f17ff434dd2f380a13f3a33",
+      "pc": 56372,
+      "replay": true,
+      "steps": 25848,
+      "stop": "trap",
+      "terminal": [
+        56372,
+        20527
+      ]
+    },
+    {
+      "access_count": 16,
+      "access_sha256": "b8a58b41aa3201a053edd9375d857e3f57cc5ae42410c7f3e51be8ae4e2d9645",
+      "pc": 48332,
+      "replay": true,
+      "steps": 25856,
+      "stop": "trap",
+      "terminal": [
+        48332,
+        20531
+      ]
+    },
+    {
+      "access_count": 20,
+      "access_sha256": "e1d0205b9c2323b1511f2b61bd1d76e14dfb2be8fe72824f33b0dc56a012e071",
+      "pc": 48343,
+      "replay": true,
+      "steps": 25863,
+      "stop": "trap",
+      "terminal": [
+        48343,
+        20535
+      ]
+    },
+    {
+      "access_count": 24,
+      "access_sha256": "2ba2816e232ab78eeb424a62564ca7e3efa18660fedb693a0ab4f67879ed70fe",
+      "pc": 56360,
+      "replay": true,
+      "steps": 25871,
+      "stop": "trap",
+      "terminal": [
+        56360,
+        20539
+      ]
+    },
+    {
+      "access_count": 28,
+      "access_sha256": "9e006390839babb00fbf3c9c109ee8f78123695b911ed36a172a07707f9fdc64",
+      "pc": 48357,
+      "replay": true,
+      "steps": 25879,
+      "stop": "trap",
+      "terminal": [
+        48357,
+        20543
+      ]
+    },
+    {
+      "access_count": 62,
+      "access_sha256": "f746e652479bb283500838d36dcef8476aa05c882d6d881688202cbfdb600775",
+      "pc": 47848,
+      "replay": true,
+      "steps": 25988,
+      "stop": "trap",
+      "terminal": [
+        47848,
+        28746
+      ]
+    }
+  ],
+  "omitted_input_traps": 18,
+  "rejected_in_memory_mutants": null,
+  "scope": "continuous logical reset, not physical boot"
+}

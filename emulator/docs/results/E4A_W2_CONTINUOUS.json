@@ -1,0 +1,65 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "abi": 15,
+  "hardware_validated": false,
+  "first_callback": {
+    "runs": 2,
+    "cases_per_run": 14,
+    "replays_per_run": 14,
+    "outcomes": {
+      "callback": 10,
+      "missing": 4
+    },
+    "entry_ticks": [
+      41325,
+      40263
+    ],
+    "callback_ticks": [
+      41470,
+      41460,
+      40408,
+      40398
+    ],
+    "caller_steps": [
+      135,
+      145
+    ],
+    "report_sha256": "dca94634b164c98f003807a154050bee24861c252d097b8b44744e88fd4a4ccc",
+    "matrix_sha256": "6053455677b2cd89ee271f23a0b9e471c51b2b36af8dca390fad910a61b45bb3",
+    "identical": true
+  },
+  "loop": {
+    "runs": 2,
+    "cases_per_run": 12,
+    "replays_per_run": 12,
+    "complete_sessions_per_run": 8,
+    "complete_turns_per_session": 64,
+    "complete_turns_per_run": 512,
+    "callback_returns_per_run": 1024,
+    "expected_missing_per_run": 4,
+    "snapshot_negative_controls_per_run": 36,
+    "additional_read_observations_after_first_callback": 0,
+    "initial_pair": [
+      "C6AC",
+      "8618"
+    ],
+    "final_pair": [
+      "C6AC",
+      "7F5D"
+    ],
+    "report_sha256": "049bec7523d8658f211b06d68974cb4642590d7248c7035939053c7b6aca673f",
+    "matrix_sha256": "5e7981d911c214d4112ba4371a93b1e35b69ce46077591cb15cef375c091280a",
+    "identical": true
+  },
+  "targeted_source_tests": {
+    "passed": 13,
+    "failed": 0,
+    "seconds": 1.577
+  },
+  "limitations": [
+    "Explicit original startup model and status/0002 observations, modeled UART completion, no physical ready or IRQ events.",
+    "No new read observations after first callback; historical site allowlist and explicit readback of prior modeled writes. No universal register semantics.",
+    "Actual continuous root remains C6AC under retained startup state; not equivalent to historical isolated fixture progressing to CDD5. Cause unqualified.",
+    "No physical ownership, transport readiness, firmware release or audit closure."
+  ]
+}

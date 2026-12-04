@@ -1,0 +1,25 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "abi": 15,
+  "hardware_validated": false,
+  "runs": 2,
+  "cases_per_run": 4,
+  "replays_per_run": 4,
+  "rounds": 2048,
+  "w1_turns": 68,
+  "w2_turns": 14,
+  "virtual_host_requests": 24,
+  "firmware_origin_requests": 0,
+  "explicit_wakes": 4,
+  "standby_and_waking_refusals": 8,
+  "reset_canceled_writes": 4,
+  "malformed_snapshots_refused": 8,
+  "report_sha256": "5a1fca86b4e258d3a438d535d05b2eeeca70f3528581afa3722ac90fda02e664",
+  "matrix_sha256": "1d6584041805b6122e8b8786dab94fe3cf6f1cd7a6e6ca89eb74dddce5838a3f",
+  "identical": true,
+  "limitations": [
+    "Existing explicit logical startup observations and freeze-at-joint-root barrier; laboratory schedule only.",
+    "Host-driven isolated virtual power policy. Both original CPU states match no-request control; no natural wait exit or firmware-origin requests.",
+    "No physical power, parking, timing, IRQ, bus ownership, transport, release or bench admission."
+  ]
+}

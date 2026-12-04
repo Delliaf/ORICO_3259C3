@@ -1,0 +1,352 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "hardware_validated": false,
+  "runs": [
+    {
+      "bank": 0,
+      "bus_tick": 3,
+      "fault": {
+        "address": 61684,
+        "detail": "XDATA write not modeled/permitted",
+        "next_pc": 41405,
+        "opcode": 240,
+        "pc": 41405,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "ie_events": [],
+      "map_sha256": "f32e292b5be04d0d40a074964424b0fb7a85b26583ada1caa67a05ddf45a53e0",
+      "mapping": "experimental-flat-offset-0",
+      "pc": 41405,
+      "policy": "strict",
+      "profile": "flat",
+      "registers": {
+        "a": 1,
+        "b": 0,
+        "dptr": 61684,
+        "psw": 1,
+        "sp": 7
+      },
+      "steps": 3,
+      "stop": "trap",
+      "trace_sha256": "e82585266faebaa642803ca05e480ab87c2019a3ccad23fad993a3ed6217dd48",
+      "window": 1,
+      "xdata_write_count": 0
+    },
+    {
+      "bank": 0,
+      "bus_tick": 517,
+      "fault": {
+        "address": 12288,
+        "detail": "XDATA write not modeled/permitted",
+        "next_pc": 53068,
+        "opcode": 240,
+        "pc": 53068,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "ie_events": [],
+      "map_sha256": "9284242de76b57cb92a237ccc564655375f4bc1345b1b875726f3acb007a06f8",
+      "mapping": "experimental-flat-offset-0",
+      "pc": 53068,
+      "policy": "strict",
+      "profile": "flat",
+      "registers": {
+        "a": 0,
+        "b": 0,
+        "dptr": 12288,
+        "psw": 0,
+        "sp": 7
+      },
+      "steps": 517,
+      "stop": "trap",
+      "trace_sha256": "8444bb6264b9e470b82b5fb6ab6c1b6c56e364ec4be6140eb690378a2606afba",
+      "window": 2,
+      "xdata_write_count": 0
+    },
+    {
+      "bank": 0,
+      "bus_tick": 5,
+      "fault": {
+        "address": 61940,
+        "detail": "XDATA write not modeled/permitted",
+        "next_pc": 41408,
+        "opcode": 240,
+        "pc": 41408,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "ie_events": [],
+      "map_sha256": "f32e292b5be04d0d40a074964424b0fb7a85b26583ada1caa67a05ddf45a53e0",
+      "mapping": "experimental-flat-offset-0",
+      "pc": 41408,
+      "policy": "w1-first-latch-candidate",
+      "profile": "flat",
+      "registers": {
+        "a": 1,
+        "b": 0,
+        "dptr": 61940,
+        "psw": 1,
+        "sp": 7
+      },
+      "steps": 5,
+      "stop": "trap",
+      "trace_sha256": "892bcd5c2cb8eaa3a321fd47df453405923ef42488d699c84cce530d4fdccc8d",
+      "window": 1,
+      "xdata_write_count": 1
+    },
+    {
+      "bank": 0,
+      "bus_tick": 25081,
+      "fault": {
+        "address": 168,
+        "detail": null,
+        "next_pc": 43364,
+        "opcode": 245,
+        "pc": 43364,
+        "reason": "unmodeled-sfr",
+        "space": "sfr",
+        "write": true
+      },
+      "ie_events": [],
+      "map_sha256": "9284242de76b57cb92a237ccc564655375f4bc1345b1b875726f3acb007a06f8",
+      "mapping": "experimental-flat-offset-0",
+      "pc": 43364,
+      "policy": "w2-clear-candidate",
+      "profile": "flat",
+      "registers": {
+        "a": 0,
+        "b": 0,
+        "dptr": 20464,
+        "psw": 0,
+        "sp": 113
+      },
+      "steps": 25081,
+      "stop": "trap",
+      "trace_sha256": "4e1c31e43c67246514c96dc96ea2d2bfeb0d63785bc925d4e18c40dbee57c026",
+      "window": 2,
+      "xdata_write_count": 8176
+    },
+    {
+      "bank": 0,
+      "bus_tick": 25083,
+      "fault": {
+        "address": 232,
+        "detail": null,
+        "next_pc": 43368,
+        "opcode": 117,
+        "pc": 43368,
+        "reason": "unmodeled-sfr",
+        "space": "sfr",
+        "write": true
+      },
+      "ie_events": [
+        {
+          "pc": 43364,
+          "read": false,
+          "value_after": 0,
+          "write": true
+        },
+        {
+          "pc": 43366,
+          "read": true,
+          "value_after": 0,
+          "write": true
+        }
+      ],
+      "map_sha256": "9284242de76b57cb92a237ccc564655375f4bc1345b1b875726f3acb007a06f8",
+      "mapping": "experimental-flat-offset-0",
+      "pc": 43368,
+      "policy": "w2-ie-candidate",
+      "profile": "flat",
+      "registers": {
+        "a": 0,
+        "b": 0,
+        "dptr": 20464,
+        "psw": 0,
+        "sp": 113
+      },
+      "steps": 25083,
+      "stop": "trap",
+      "trace_sha256": "fda81de6f7278be885651d1baead775ea8acda3d0f746dc73fed6485cdb2a28f",
+      "window": 2,
+      "xdata_write_count": 8176
+    },
+    {
+      "bank": 1,
+      "bus_tick": 3,
+      "fault": {
+        "address": 64573,
+        "detail": "XDATA write not modeled/permitted",
+        "next_pc": 8887,
+        "opcode": 240,
+        "pc": 8887,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "ie_events": [],
+      "map_sha256": "d9041bd0f724d88073c234efc6f1b59baaccb26498aa4225eb9a7f232c0a8474",
+      "mapping": "experimental-flat-offset-0",
+      "pc": 8887,
+      "policy": "strict",
+      "profile": "flat",
+      "registers": {
+        "a": 207,
+        "b": 0,
+        "dptr": 64573,
+        "psw": 0,
+        "sp": 7
+      },
+      "steps": 3,
+      "stop": "trap",
+      "trace_sha256": "a3c135d20ced175edfa0154877a56c41129d7dcd816cbed8345e79c2f889e6e3",
+      "window": 1,
+      "xdata_write_count": 0
+    },
+    {
+      "bank": 1,
+      "bus_tick": 517,
+      "fault": {
+        "address": 12288,
+        "detail": "XDATA write not modeled/permitted",
+        "next_pc": 53068,
+        "opcode": 240,
+        "pc": 53068,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "ie_events": [],
+      "map_sha256": "ac51b5a6b2b4bde52db0f7c1bd5941b926a690e076dcc8164a1cfc0db15d3790",
+      "mapping": "experimental-flat-offset-0",
+      "pc": 53068,
+      "policy": "strict",
+      "profile": "flat",
+      "registers": {
+        "a": 0,
+        "b": 0,
+        "dptr": 12288,
+        "psw": 0,
+        "sp": 7
+      },
+      "steps": 517,
+      "stop": "trap",
+      "trace_sha256": "8444bb6264b9e470b82b5fb6ab6c1b6c56e364ec4be6140eb690378a2606afba",
+      "window": 2,
+      "xdata_write_count": 0
+    },
+    {
+      "bank": 1,
+      "bus_tick": 6,
+      "fault": {
+        "address": 61684,
+        "detail": "XDATA write not modeled/permitted",
+        "next_pc": 8893,
+        "opcode": 240,
+        "pc": 8893,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "ie_events": [],
+      "map_sha256": "d9041bd0f724d88073c234efc6f1b59baaccb26498aa4225eb9a7f232c0a8474",
+      "mapping": "experimental-flat-offset-0",
+      "pc": 8893,
+      "policy": "w1-first-latch-candidate",
+      "profile": "flat",
+      "registers": {
+        "a": 1,
+        "b": 0,
+        "dptr": 61684,
+        "psw": 1,
+        "sp": 7
+      },
+      "steps": 6,
+      "stop": "trap",
+      "trace_sha256": "eaedff37c8b88b9665dcc9f4b1cf78333ca684125897c3c1b2bd2a8028160498",
+      "window": 1,
+      "xdata_write_count": 1
+    },
+    {
+      "bank": 1,
+      "bus_tick": 25081,
+      "fault": {
+        "address": 168,
+        "detail": null,
+        "next_pc": 43364,
+        "opcode": 245,
+        "pc": 43364,
+        "reason": "unmodeled-sfr",
+        "space": "sfr",
+        "write": true
+      },
+      "ie_events": [],
+      "map_sha256": "ac51b5a6b2b4bde52db0f7c1bd5941b926a690e076dcc8164a1cfc0db15d3790",
+      "mapping": "experimental-flat-offset-0",
+      "pc": 43364,
+      "policy": "w2-clear-candidate",
+      "profile": "flat",
+      "registers": {
+        "a": 0,
+        "b": 0,
+        "dptr": 20464,
+        "psw": 0,
+        "sp": 113
+      },
+      "steps": 25081,
+      "stop": "trap",
+      "trace_sha256": "4e1c31e43c67246514c96dc96ea2d2bfeb0d63785bc925d4e18c40dbee57c026",
+      "window": 2,
+      "xdata_write_count": 8176
+    },
+    {
+      "bank": 1,
+      "bus_tick": 25083,
+      "fault": {
+        "address": 232,
+        "detail": null,
+        "next_pc": 43368,
+        "opcode": 117,
+        "pc": 43368,
+        "reason": "unmodeled-sfr",
+        "space": "sfr",
+        "write": true
+      },
+      "ie_events": [
+        {
+          "pc": 43364,
+          "read": false,
+          "value_after": 0,
+          "write": true
+        },
+        {
+          "pc": 43366,
+          "read": true,
+          "value_after": 0,
+          "write": true
+        }
+      ],
+      "map_sha256": "ac51b5a6b2b4bde52db0f7c1bd5941b926a690e076dcc8164a1cfc0db15d3790",
+      "mapping": "experimental-flat-offset-0",
+      "pc": 43368,
+      "policy": "w2-ie-candidate",
+      "profile": "flat",
+      "registers": {
+        "a": 0,
+        "b": 0,
+        "dptr": 20464,
+        "psw": 0,
+        "sp": 113
+      },
+      "steps": 25083,
+      "stop": "trap",
+      "trace_sha256": "fda81de6f7278be885651d1baead775ea8acda3d0f746dc73fed6485cdb2a28f",
+      "window": 2,
+      "xdata_write_count": 8176
+    }
+  ]
+}

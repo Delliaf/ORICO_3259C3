@@ -1,0 +1,137 @@
+{
+  "abi": 15,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": 12,
+  "hardware_validated": false,
+  "matrix_sha256": "6197692f885980799395615ff3c17b5b19b3efa015e5ca3fb38faaf1fb8cdb00",
+  "replays": 12,
+  "rows": [
+    {
+      "access_count": 39,
+      "additional_steps": 153,
+      "busy": [
+        0,
+        0
+      ],
+      "config": 0,
+      "consume": true,
+      "deliver": false,
+      "fault": {
+        "address": 13824,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 23038,
+        "opcode": 224,
+        "pc": 23038,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": false
+      },
+      "fresh": false,
+      "image_sha256": null,
+      "pc": 23038,
+      "steps": 32979,
+      "stop": "trap",
+      "trace_sha256": "40da93a550fe7b4e2b20f0ae12cb6b583addd6f5061535fc76fb2a85a32717bd"
+    },
+    {
+      "access_count": 37,
+      "additional_steps": 131,
+      "busy": [
+        0,
+        0
+      ],
+      "config": 0,
+      "consume": false,
+      "deliver": true,
+      "fault": {
+        "address": 28845,
+        "detail": "240B PIO site/state outside explicit contract",
+        "next_pc": 49708,
+        "opcode": 240,
+        "pc": 49708,
+        "reason": "unmodeled-xdata",
+        "space": "xdata",
+        "write": true
+      },
+      "fresh": true,
+      "image_sha256": "421284cdbff2e639b7aa8256ef6963fc654e3e341e413d7a9f534d28ebd945b8",
+      "pc": 49708,
+      "steps": 32957,
+      "stop": "trap",
+      "trace_sha256": "68f22a0b3632b66bdb3e892f28771f35e1a994b0e6de72031d49911a04c45570"
+    },
+    {
+      "access_count": 126,
+      "additional_steps": 776,
+      "busy": [
+        0,
+        0
+      ],
+      "config": 0,
+      "consume": true,
+      "deliver": true,
+      "fault": null,
+      "fresh": true,
+      "image_sha256": "421284cdbff2e639b7aa8256ef6963fc654e3e341e413d7a9f534d28ebd945b8",
+      "pc": 31127,
+      "steps": 33602,
+      "stop": "breakpoint",
+      "trace_sha256": "7ca691271f100963d069878c9fb15491c9d38bf7c8468e45dcc85f2c59ecd64e"
+    },
+    {
+      "access_count": 130,
+      "additional_steps": 788,
+      "busy": [
+        1,
+        3
+      ],
+      "config": 1,
+      "consume": true,
+      "deliver": true,
+      "fault": null,
+      "fresh": true,
+      "image_sha256": "421284cdbff2e639b7aa8256ef6963fc654e3e341e413d7a9f534d28ebd945b8",
+      "pc": 31127,
+      "steps": 32552,
+      "stop": "breakpoint",
+      "trace_sha256": "4f76cec00a478c474d7c6ecde959a889a3f6969194338e12f720a8d8d472b67e"
+    },
+    {
+      "access_count": 16,
+      "additional_steps": 512,
+      "busy": [
+        null,
+        0
+      ],
+      "config": 0,
+      "consume": true,
+      "deliver": true,
+      "fault": null,
+      "fresh": false,
+      "image_sha256": "421284cdbff2e639b7aa8256ef6963fc654e3e341e413d7a9f534d28ebd945b8",
+      "pc": 57054,
+      "steps": 33338,
+      "stop": "budget",
+      "trace_sha256": "98b11cbf6802057cb56d6afc86ce768cf2077a72086dc1675af9d73bdb53856c"
+    },
+    {
+      "access_count": 35,
+      "additional_steps": 512,
+      "busy": [
+        0,
+        null
+      ],
+      "config": 1,
+      "consume": true,
+      "deliver": true,
+      "fault": null,
+      "fresh": false,
+      "image_sha256": "421284cdbff2e639b7aa8256ef6963fc654e3e341e413d7a9f534d28ebd945b8",
+      "pc": 57058,
+      "steps": 32276,
+      "stop": "budget",
+      "trace_sha256": "f4dc06d9c6f28e6de63f7b496298741613165688939410287615bad5c05a598a"
+    }
+  ],
+  "scope": "native reset through fourth verified-image readback and original 6B44 conditional power configuration consumer"
+}
