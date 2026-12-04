@@ -1,0 +1,39 @@
+{
+  "Pcode_models_E8_as_ordinary_byte_copy": true,
+  "actual_original_IE_bit_assignment_sites": [
+    "D718",
+    "D71C",
+    "D729",
+    "D72D"
+  ],
+  "actual_physical_SFR_E8_semantics": "unproved",
+  "limitations": [
+    "Original Ghidra SFR E8 COPY is a representation of 8051 instruction, not a physical JMS561U peripheral behavior oracle.",
+    "Native strict SFR E8 refusal does not establish a real device crash; it is an intentionally unmodeled register.",
+    "Actual IE source/bit binding, physical IRQ timing, E8 peripheral and CPU ROM remain outside this source-only classification.",
+    "Classified W2 logical window 57189 bytes not whole separately documented 65520-byte archive/code view, no hardware or firmware qualifications."
+  ],
+  "native_software_replay_models_E8_as_unmodeled_peripheral": true,
+  "original_D713_direct_callsite_count": 19,
+  "original_D713_qualifying_flag": "IRAM21.bit0 / software bit08",
+  "original_D713_source_register": "IRAM6E",
+  "original_D724_direct_callsite_count": 2,
+  "original_D724_qualifying_flag": "IRAM21.bit3 / software bit0B",
+  "original_D724_source_register": "IRAM6F",
+  "original_E8_IRAM_writer_count": 2,
+  "original_E8_immediate_writer_count": 4,
+  "original_cfg_sha256": "372f4f528955a3ae7cdea985d9bfdd18f0c04b91960293589680bef6765259b8",
+  "original_classified_SFR_E8_writer_count": 6,
+  "original_classified_SFR_E8_writer_pcs": [
+    "0031",
+    "A968",
+    "D4DF",
+    "D71E",
+    "D72F",
+    "DC55"
+  ],
+  "original_code_sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+  "original_pcode_sha256": "26c6b679c8a9324b2a7d45d05354db1888867d5096b32e6ea7c5b57c5510d05b",
+  "private_original_source_provenance_sha256": "7125ba8312a4f6b4400d6b2abd28ea797c3f78703699ed731e1d67d85102cff2",
+  "scope": "original W2 logical CODE 0000..DF64 six classified original SFR E8 writer P-code instructions and separate D713/D724 gate/caller inventory; source-only software evidence"
+}
