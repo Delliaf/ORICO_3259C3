@@ -10,8 +10,8 @@
     6,
     17
   ],
-  "verified_checkpoint": "439adf24909065be7a2a115d879a7d433afe5e6c",
-  "observed_head": "33921afd46ef971321b8e613973c08d084641773",
+  "verified_checkpoint": "8fa6a0d54a9d7b3970c733e91346a58b4a2e4cec",
+  "observed_head": "8fa6a0d54a9d7b3970c733e91346a58b4a2e4cec",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -555,6 +555,46 @@
       "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
       "path": "docs/decisions/ADR-0004.md",
       "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
+    },
+    {
+      "commit": "33921afd46ef971321b8e613973c08d084641773",
+      "path": "research/boot/diag/natural_ie_gate_8x.py",
+      "blob": "9779557549a333d5aea222c60c184faa6c61b177"
+    },
+    {
+      "commit": "33921afd46ef971321b8e613973c08d084641773",
+      "path": "research/boot/diag/natural_irq_fork_8x.py",
+      "blob": "4746e4d5365b5d594f8518ce16ba3659ffabd7fe"
+    },
+    {
+      "commit": "fa30b5f90f805f897bc852c054ce9d04cfca273e",
+      "path": "research/boot/diag/original_irq_event_8w.py",
+      "blob": "912068a63ab3a54b44a0604dcc8eae3e6634b45a"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/tools/w2_continuous_loop.py",
+      "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/tools/w2_boot_uart.py",
+      "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "docs/decisions/ADR-0004.md",
+      "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
     }
   ],
   "local_inputs": [
@@ -562,7 +602,7 @@
       "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
       "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
       "availability": "verified_local",
-      "scope": "two identical unmodified stock images matching 524288-byte original baseline, physical device not accessed"
+      "scope": "two identical unmodified stock images matching 524288-byte original baseline; never accessed physical board"
     }
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
@@ -642,7 +682,13 @@
     "IE bit2↔vector43 interrupt binding, IRQ request, XDATA7CE0/7CD0/7CD4/7CFC values and ownership are synthetic; original physical silicon status/timing/interrupt cause not proven.",
     "Inherited zero-loop/boot XDATA35B2=0 is model-backed original startup observation, not an actual physical RAM reading.",
     "Literal MOV DPTR,#addr byte sequence inventory is not decoded alias-complete, indirect MOVX/DPTR/paged/MMIO/ROM/DMA/hardware writers may exist.",
-    "8y original PC8663/8665 software race is conditional upon synthetic IRQ request delivery in distinct native reset-derived state handoff; neither real timing/IRQ source nor actual signal loss proven. W1C XDATA7CE0 alternative is an explicitly invented peripheral model, not silicon data."
+    "8y original PC8663/8665 software race is conditional upon synthetic IRQ request delivery in distinct native reset-derived state handoff; neither real timing/IRQ source nor actual signal loss proven. W1C XDATA7CE0 alternative is an explicitly invented peripheral model, not silicon data.",
+    "IRQ request source/arrival time and IE bit2 vector43 mapping are explicit software test assumptions and NOT a validated physical interrupt or silicon routing contract.",
+    "The first-EA test transfers exact source PC/IRAM/SFR from a real original native reset modeled CPU to a distinct IRQ-capable original CPU; not one uninterrupted reset-to-IRQ CPU session and only selected model-known XDATA inherited.",
+    "Original status XDATA7CE0/7CD0/7CD4/7CFC are explicitly hypothetical bytes, not actual measured hardware registers/interrupt observations.",
+    "Post-clear test stops at original PC8668; guard=1 then is not proof it remains set until subsequent D903 callback or that hardware event was lost earlier.",
+    "Ordinary byte versus W1C XDATA7CE0 is a **counterfactual** peripheral semantics comparison. No silicon W1C/ack, IRQ level/retrigger or hardware status write owner was established.",
+    "Stock original source ABI15 and model-normal reset LoopBus virtual observations are common to these tests; deterministic replay or wrong-oracle traps do not independently validate device behavior."
   ],
   "open_questions": [
     "Which physical discovery event/selector maps to observed logical LUN? W01 J3w AEA8/first query unresolved.",
@@ -653,112 +699,47 @@
   "consumed_results": [],
   "tests": [
     {
-      "id": "DIAG8X-stock-native-reset-IE-and-callback",
+      "id": "DIAG8Y-original-first-EA-DD22-IRQ-clear-window",
       "source": [
         {
-          "commit": "439adf24909065be7a2a115d879a7d433afe5e6c",
+          "commit": "8fa6a0d54a9d7b3970c733e91346a58b4a2e4cec",
+          "path": "research/boot/diag/original_irq_clear_window_8y.py",
+          "blob": "178aa5bbd8d47fc0f10f2a219e8f33331cfdaa4f"
+        },
+        {
+          "commit": "33921afd46ef971321b8e613973c08d084641773",
           "path": "research/boot/diag/natural_ie_gate_8x.py",
           "blob": "9779557549a333d5aea222c60c184faa6c61b177"
         },
         {
-          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
-          "path": "emulator/tools/w2_continuous_loop.py",
-          "blob": "5211060f15715ea266655f4e75d66464697e1f87"
-        },
-        {
-          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
-          "path": "emulator/tools/w2_boot_uart.py",
-          "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
-        },
-        {
-          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
-          "path": "emulator/tools/w2_bab8.py",
-          "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
-        },
-        {
-          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
-          "path": "emulator/core/cpu.c",
-          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
-        },
-        {
-          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
-          "path": "emulator/runner.py",
-          "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
-        }
-      ],
-      "inputs": [
-        {
-          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
-          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
-          "availability": "verified_local",
-          "scope": "two identical unmodified stock images matching 524288-byte original baseline, physical device not accessed"
-        }
-      ],
-      "command": "python3 -B natural_ie_gate_8x.py ORIGINAL_OWNER_ZIP; repeat and cmp",
-      "tool_versions": {
-        "python": "3.12.3",
-        "gcc": "13.3.0",
-        "native": "ABI15"
-      },
-      "outcome": "pass",
-      "exit_code": 0,
-      "expected": "Stock original W2 PC8663 SETB EA transitions IE 04→84 naturally after first callback, while bit10 and 6C6D callback pointer arise without CPU state seeding",
-      "actual": "4/4 original reset contexts, 2 W2 views×2 startup tuples,256 completed foreground turns,185600 native instructions; native PC8663 SETB EA executed once per context, four IE04→84 transitions. Original 7CDD third gates256, each first IE04/pointer8618 and next63 IE84/pointer7F5D, software bit10 stays1; 260 roots; no IRQ request or 8721 ISR; byte-identical repeat",
-      "result_sha256": "2dddab43ba7ee8dc323c82eaa439d151de7a554caa938d4ecf317f54f9fc4fdf",
-      "limitations": [
-        "Original continuous reset/foreground uses explicit bounded EMU LoopBus/BootUart virtual status fixtures; its IE transition is executed native stock program behavior conditional on these inputs, not measured hardware IE.",
-        "IE bit2↔vector43 interrupt binding, IRQ request, XDATA7CE0/7CD0/7CD4/7CFC values and ownership are synthetic; original physical silicon status/timing/interrupt cause not proven.",
-        "No real USB detach/reconnect, SATA/ATA completion, head parking, voltage/rail, safety/power, SPI backup/restoration or firmware export/qualification; EQ1 and EQ2 NOT ADMITTED, EQ3 BLOCKED, G0/G3 and four F03/F05 findings unchanged."
-      ],
-      "oracle": "Native actual instruction PC8663 D2 AF, IE SFR byte 0x28 pre/post, third gate original callback source IRAM6C6D and bit10, full reset and callback traces",
-      "engine": "Stock native 8051 ABI15 original CPU with pinned LoopBus/UartBoot",
-      "negative_controls": [
-        "No injected IRQ or EA changes",
-        "Both logical W2 views match"
-      ]
-    },
-    {
-      "id": "DIAG8X-stock-state-IRQ-admission-fork",
-      "source": [
-        {
-          "commit": "439adf24909065be7a2a115d879a7d433afe5e6c",
+          "commit": "33921afd46ef971321b8e613973c08d084641773",
           "path": "research/boot/diag/natural_irq_fork_8x.py",
           "blob": "4746e4d5365b5d594f8518ce16ba3659ffabd7fe"
         },
         {
-          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
-          "path": "emulator/tools/w2_continuous_loop.py",
-          "blob": "5211060f15715ea266655f4e75d66464697e1f87"
-        },
-        {
-          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
-          "path": "emulator/tools/w2_boot_uart.py",
-          "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
-        },
-        {
-          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
-          "path": "emulator/tools/w2_bab8.py",
-          "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
-        },
-        {
-          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
-          "path": "emulator/core/cpu.c",
-          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
-        },
-        {
-          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
-          "path": "emulator/runner.py",
-          "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
-        },
-        {
-          "commit": "439adf24909065be7a2a115d879a7d433afe5e6c",
+          "commit": "fa30b5f90f805f897bc852c054ce9d04cfca273e",
           "path": "research/boot/diag/original_irq_event_8w.py",
           "blob": "912068a63ab3a54b44a0604dcc8eae3e6634b45a"
         },
         {
-          "commit": "439adf24909065be7a2a115d879a7d433afe5e6c",
-          "path": "research/boot/diag/original_dispatch_d903_8w.py",
-          "blob": "30851696c06265ee4f7a5ca947f1d51e9d898275"
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/core/cpu.c",
+          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/runner.py",
+          "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/tools/w2_continuous_loop.py",
+          "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/tools/w2_boot_uart.py",
+          "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
         }
       ],
       "inputs": [
@@ -766,10 +747,10 @@
           "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
           "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
           "availability": "verified_local",
-          "scope": "two identical unmodified stock images matching 524288-byte original baseline, physical device not accessed"
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; never accessed physical board"
         }
       ],
-      "command": "python3 -B natural_irq_fork_8x.py ORIGINAL_OWNER_ZIP; repeat and cmp",
+      "command": "python3 -B original_irq_clear_window_8y.py ORIGINAL_OWNER_ZIP; repeat and cmp",
       "tool_versions": {
         "python": "3.12.3",
         "gcc": "13.3.0",
@@ -777,31 +758,44 @@
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Exact native original CPU state copied at two natural PC7CDD points: IE04 must deny modeled IRQ, IE84 admits vector43; original ISR35B2 and original 7F5D/D903 conditional continuation without manual IE/bit10/callback pointer seed",
-      "actual": "4 independent original reset source context captures at first/second PC7CDD;164776 retired original steps during 4 startup captures. 128 fork cases,3176 additional original native instructions after fork;64 IRQ requests suppressed by original IE04,64 modeled vector43 admitted by naturally executed IE84,64 native RETI returns,16 original ISR35B2=1 producers and16 subsequent D903 calls; 256 IRAM/128 SFR state exact byte copies with no after-IRQ changes; two original logical views exact; byte-identical replay",
-      "result_sha256": "7e7e085bed32a35e5b20c2ee872d7776a8c0c94c0d454760fdf917ee27fcb553",
+      "expected": "Stock original PC8663 SETB EA then 8665 LCALL DD22 clears x35B2/35B3; under explicit pre-/post-clear modeled IRQ, guard from native ISR8745 is erased only if DD22 runs after ISR",
+      "actual": "192 native IRQ entry/RETI scenarios from four verified original reset-derived PC8663 CPU state captures (164404 original reset instructions); 7312 original post-handoff instructions. 48 original ISR35B2 guard producers. Twenty-four pre-clear ISR35B2=1 events followed by original DD22 return to PC8668 clear guard0, 24 post-clear IRQ events after original DD22 remain guard1 at bounded PC8668. Both W2 views and two original reset profiles, six hypothetical statuses, two payloads, two data values; positive report byte-identical repeat",
+      "result_sha256": "f32218bc56eb4b1c9870a5da8c43143f6ce5296682e890f083b15e0110d2f789",
       "limitations": [
-        "Original continuous reset/foreground uses explicit bounded EMU LoopBus/BootUart virtual status fixtures; its IE transition is executed native stock program behavior conditional on these inputs, not measured hardware IE.",
-        "Original CPU context fork copies exact stock PC, 256B IRAM and128B SFR but uses a distinct IRQ-capable native instance and new strictly scoped virtual XDATA status bus; this is NOT uninterrupted native reset→IRQ session.",
-        "IE bit2↔vector43 interrupt binding, IRQ request, XDATA7CE0/7CD0/7CD4/7CFC values and ownership are synthetic; original physical silicon status/timing/interrupt cause not proven.",
-        "Inherited zero-loop/boot XDATA35B2=0 is model-backed original startup observation, not an actual physical RAM reading.",
-        "Literal MOV DPTR,#addr byte sequence inventory is not decoded alias-complete, indirect MOVX/DPTR/paged/MMIO/ROM/DMA/hardware writers may exist."
+        "IRQ request source/arrival time and IE bit2 vector43 mapping are explicit software test assumptions and NOT a validated physical interrupt or silicon routing contract.",
+        "The first-EA test transfers exact source PC/IRAM/SFR from a real original native reset modeled CPU to a distinct IRQ-capable original CPU; not one uninterrupted reset-to-IRQ CPU session and only selected model-known XDATA inherited.",
+        "Original status XDATA7CE0/7CD0/7CD4/7CFC are explicitly hypothetical bytes, not actual measured hardware registers/interrupt observations.",
+        "Post-clear test stops at original PC8668; guard=1 then is not proof it remains set until subsequent D903 callback or that hardware event was lost earlier."
       ],
-      "oracle": "Original native reset-to-7CDD preserved PC/IE/bit10/callback state plus exact original ISR/RETI/5AE6/7F5D/D903 control flow after separate native IRQ-capable state handoff",
-      "engine": "Stock native 8051 ABI15, separate exact-state IRQ-capable session, strictly scoped XDATA",
+      "oracle": "Original native PC8663 SETB EA, native synthetic vector43 ISR/RETI, native 8665 LCALL DD22 XDATA35B2/35B3 writes, bounded original PC8668 original CPU state",
+      "engine": "Stock native 8051 ABI15 original two W2 views with explicit modeled IRQ",
       "negative_controls": [
-        "No early IRQ when natural IE04",
-        "Nonzero x7CD0 suppresses guard35B2 and D903",
-        "bit4-only x7CE0 does not act as bit0 guard producer"
+        "Pre-clear ISR guard must not survive original DD22",
+        "Post-clear guard must not be retroactively erased by earlier DD22"
       ]
     },
     {
-      "id": "DIAG8X-original-irq-register-literal-inventory",
+      "id": "DIAG8Y-original-ISR-7CE0-alternative-ack-semantics",
       "source": [
         {
-          "commit": "439adf24909065be7a2a115d879a7d433afe5e6c",
-          "path": "research/boot/diag/original_irq_literal_inventory_8x.py",
-          "blob": "82ad81c70809ea1f8685b093d5bccaa3ba4382ba"
+          "commit": "8fa6a0d54a9d7b3970c733e91346a58b4a2e4cec",
+          "path": "research/boot/diag/original_irq_ack_models_8y.py",
+          "blob": "585deb33b7c2cc6b531e036a9f7d8a0ecff7b277"
+        },
+        {
+          "commit": "fa30b5f90f805f897bc852c054ce9d04cfca273e",
+          "path": "research/boot/diag/original_irq_event_8w.py",
+          "blob": "912068a63ab3a54b44a0604dcc8eae3e6634b45a"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/core/cpu.c",
+          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/runner.py",
+          "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
         }
       ],
       "inputs": [
@@ -809,35 +803,40 @@
           "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
           "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
           "availability": "verified_local",
-          "scope": "two identical unmodified stock images matching 524288-byte original baseline, physical device not accessed"
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; never accessed physical board"
         }
       ],
-      "command": "python3 -B original_irq_literal_inventory_8x.py ORIGINAL_OWNER_ZIP; repeat and cmp",
+      "command": "python3 -B original_irq_ack_models_8y.py ORIGINAL_OWNER_ZIP; repeat and cmp",
       "tool_versions": {
-        "python": "3.12.3"
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native": "ABI15"
       },
       "outcome": "pass",
       "exit_code": 0,
-      "expected": "Exact byte literal DPTR references to selected original ISR XDATA7CE0/7CD0/7CD4/35B2 and native-coded SETB EA PC8663 confirmed in both original W2 CODE views",
-      "actual": "Two original W2 views checked identical; exact DPTR x7CE0 at8729/8748/8779, x7CD0 at8736, x7CD4 at8752, x35B2 at7F5D/8741/DD23. Original vector0043→8721 and PC8663 D2 AF verified; byte-identical repeat",
-      "result_sha256": "a6b198e1330e4f4eec1df0790546b8f117a4c9cbc15d0b3c1264d15c7fdfc488",
+      "expected": "Same original ISR PC7CE0 MOVX write instruction values produce divergent post-RETI status depending on ordinary-byte versus hypothetical W1C peripheral behavior; no claim to know real silicon",
+      "actual": "640/640 original native IRQ/RETI cases,19328 native original instructions:320 ordinary XDATA7CE0 and320 hypothetical W1C cases,10 input statuses, two views×four banks×two payloads×two data values. W1C 224 nonzero residual statuses and96 cases with bit4 still set; ordinary ends0 in every tested case; source PC8735 literal01/8751 literal10/877D literal00;160 ISR8745 guard writers across both models. Byte-identical repeat",
+      "result_sha256": "1457a49a6be117ec5b5cea37a19f9c63114df068e142c92d95998c542db2aa29",
       "limitations": [
-        "Literal MOV DPTR,#addr byte sequence inventory is not decoded alias-complete, indirect MOVX/DPTR/paged/MMIO/ROM/DMA/hardware writers may exist.",
-        "IE bit2↔vector43 interrupt binding, IRQ request, XDATA7CE0/7CD0/7CD4/7CFC values and ownership are synthetic; original physical silicon status/timing/interrupt cause not proven."
+        "IRQ request source/arrival time and IE bit2 vector43 mapping are explicit software test assumptions and NOT a validated physical interrupt or silicon routing contract.",
+        "Original status XDATA7CE0/7CD0/7CD4/7CFC are explicitly hypothetical bytes, not actual measured hardware registers/interrupt observations.",
+        "Ordinary byte versus W1C XDATA7CE0 is a **counterfactual** peripheral semantics comparison. No silicon W1C/ack, IRQ level/retrigger or hardware status write owner was established.",
+        "Stock original source ABI15 and model-normal reset LoopBus virtual observations are common to these tests; deterministic replay or wrong-oracle traps do not independently validate device behavior."
       ],
-      "oracle": "Exact original raw MOV DPTR,#address sequence at all byte indices and anchored site opcode sequence",
-      "engine": "Stock original W2 binary exact-literal scanner",
+      "oracle": "Native original 8051 IRQ/RETI and strictly site-permitted original status read/write sequence with two explicitly separate peripheral write response models",
+      "engine": "Stock native 8051 ABI15 plus two virtual MMIO status-write models",
       "negative_controls": [
-        "No second exact direct-literal XDATA7CD0 access"
+        "W1C is not equivalent to ordinary byte storage",
+        "When input x7CE0=0x11 under W1C, bit4 is not cleared by bit0 acknowledgement"
       ]
     },
     {
-      "id": "DIAG8X-negative-early-EA",
+      "id": "DIAG8Y-negative-clear-early",
       "source": [
         {
-          "commit": "439adf24909065be7a2a115d879a7d433afe5e6c",
-          "path": "research/boot/diag/natural_ie_gate_8x.py",
-          "blob": "9779557549a333d5aea222c60c184faa6c61b177"
+          "commit": "8fa6a0d54a9d7b3970c733e91346a58b4a2e4cec",
+          "path": "research/boot/diag/original_irq_clear_window_8y.py",
+          "blob": "178aa5bbd8d47fc0f10f2a219e8f33331cfdaa4f"
         }
       ],
       "inputs": [
@@ -845,69 +844,34 @@
           "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
           "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
           "availability": "verified_local",
-          "scope": "two identical unmodified stock images matching 524288-byte original baseline, physical device not accessed"
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; never accessed physical board"
         }
       ],
-      "command": "python3 -B natural_ie_gate_8x.py ORIGINAL_OWNER_ZIP --wrong-EA-oracle",
+      "command": "python3 -B original_irq_clear_window_8y.py ORIGINAL_OWNER_ZIP --wrong-early-preserves-oracle",
       "tool_versions": {
         "python": "3.12.3"
       },
       "outcome": "expected_trap",
       "exit_code": 1,
-      "expected": "False claim first third callback already has IE84",
-      "actual": "AssertionError: incorrect early natural EA-enabled assumption",
+      "expected": "Incorrect claim pre-clear ISR guard must remain1 after original DD22",
+      "actual": "AssertionError: time-order stock original DD22 vs IRQ guard pre-clear",
       "result_sha256": null,
       "limitations": [
-        "Expected false-oracle software rejection; no real hardware event or negative observation."
+        "Expected false-oracle software rejection; no real physical hardware negative evidence."
       ],
       "oracle": "Intentionally false interpretation",
-      "engine": "Original native 8051 ABI15 or exact byte scanner",
-      "negative_controls": [
-        "Deliberately incorrect oracle rejected"
-      ]
-    },
-    {
-      "id": "DIAG8X-negative-early-IRQ",
-      "source": [
-        {
-          "commit": "439adf24909065be7a2a115d879a7d433afe5e6c",
-          "path": "research/boot/diag/natural_irq_fork_8x.py",
-          "blob": "4746e4d5365b5d594f8518ce16ba3659ffabd7fe"
-        }
-      ],
-      "inputs": [
-        {
-          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
-          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
-          "availability": "verified_local",
-          "scope": "two identical unmodified stock images matching 524288-byte original baseline, physical device not accessed"
-        }
-      ],
-      "command": "python3 -B natural_irq_fork_8x.py ORIGINAL_OWNER_ZIP --wrong-early-IRQ-oracle",
-      "tool_versions": {
-        "python": "3.12.3"
-      },
-      "outcome": "expected_trap",
-      "exit_code": 1,
-      "expected": "False claim synthetic IRQ admitted at naturally IE04 first gate",
-      "actual": "AssertionError: wrong claim synthetic IRQ admitted at original IE04 first gate",
-      "result_sha256": null,
-      "limitations": [
-        "Expected false-oracle software rejection; no real hardware event or negative observation."
-      ],
-      "oracle": "Intentionally false interpretation",
-      "engine": "Original native 8051 ABI15 or exact byte scanner",
+      "engine": "Stock native ABI15 with explicit virtual IRQ/MMIO inputs",
       "negative_controls": [
         "Deliberately incorrect oracle rejected"
       ]
     },
     {
-      "id": "DIAG8X-negative-payload",
+      "id": "DIAG8Y-negative-clear-late",
       "source": [
         {
-          "commit": "439adf24909065be7a2a115d879a7d433afe5e6c",
-          "path": "research/boot/diag/natural_irq_fork_8x.py",
-          "blob": "4746e4d5365b5d594f8518ce16ba3659ffabd7fe"
+          "commit": "8fa6a0d54a9d7b3970c733e91346a58b4a2e4cec",
+          "path": "research/boot/diag/original_irq_clear_window_8y.py",
+          "blob": "178aa5bbd8d47fc0f10f2a219e8f33331cfdaa4f"
         }
       ],
       "inputs": [
@@ -915,34 +879,34 @@
           "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
           "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
           "availability": "verified_local",
-          "scope": "two identical unmodified stock images matching 524288-byte original baseline, physical device not accessed"
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; never accessed physical board"
         }
       ],
-      "command": "python3 -B natural_irq_fork_8x.py ORIGINAL_OWNER_ZIP --wrong-payload-oracle",
+      "command": "python3 -B original_irq_clear_window_8y.py ORIGINAL_OWNER_ZIP --wrong-late-erased-oracle",
       "tool_versions": {
         "python": "3.12.3"
       },
       "outcome": "expected_trap",
       "exit_code": 1,
-      "expected": "False claim nonzero x7CD0 payload admits D903",
-      "actual": "AssertionError: wrong claim nonzero x7CD0 payload admits D903",
+      "expected": "Incorrect claim post-clear IRQ guard is erased by DD22 already executed before IRQ",
+      "actual": "AssertionError: time-order stock original DD22 vs IRQ guard post-clear",
       "result_sha256": null,
       "limitations": [
-        "Expected false-oracle software rejection; no real hardware event or negative observation."
+        "Expected false-oracle software rejection; no real physical hardware negative evidence."
       ],
       "oracle": "Intentionally false interpretation",
-      "engine": "Original native 8051 ABI15 or exact byte scanner",
+      "engine": "Stock native ABI15 with explicit virtual IRQ/MMIO inputs",
       "negative_controls": [
         "Deliberately incorrect oracle rejected"
       ]
     },
     {
-      "id": "DIAG8X-negative-bit4",
+      "id": "DIAG8Y-negative-ack-equivalence",
       "source": [
         {
-          "commit": "439adf24909065be7a2a115d879a7d433afe5e6c",
-          "path": "research/boot/diag/natural_irq_fork_8x.py",
-          "blob": "4746e4d5365b5d594f8518ce16ba3659ffabd7fe"
+          "commit": "8fa6a0d54a9d7b3970c733e91346a58b4a2e4cec",
+          "path": "research/boot/diag/original_irq_ack_models_8y.py",
+          "blob": "585deb33b7c2cc6b531e036a9f7d8a0ecff7b277"
         }
       ],
       "inputs": [
@@ -950,34 +914,34 @@
           "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
           "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
           "availability": "verified_local",
-          "scope": "two identical unmodified stock images matching 524288-byte original baseline, physical device not accessed"
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; never accessed physical board"
         }
       ],
-      "command": "python3 -B natural_irq_fork_8x.py ORIGINAL_OWNER_ZIP --wrong-bit4-oracle",
+      "command": "python3 -B original_irq_ack_models_8y.py ORIGINAL_OWNER_ZIP --wrong-W1C-equivalence-oracle",
       "tool_versions": {
         "python": "3.12.3"
       },
       "outcome": "expected_trap",
       "exit_code": 1,
-      "expected": "False claim x7CE0 bit4 owns 35B2 producer",
-      "actual": "AssertionError: wrong claim bit4 owns 35B2 producer",
+      "expected": "Incorrect assumption modeled W1C always yields0 like ordinary RAM",
+      "actual": "AssertionError: wrong W1C behaves identically to RAM",
       "result_sha256": null,
       "limitations": [
-        "Expected false-oracle software rejection; no real hardware event or negative observation."
+        "Expected false-oracle software rejection; no real physical hardware negative evidence."
       ],
       "oracle": "Intentionally false interpretation",
-      "engine": "Original native 8051 ABI15 or exact byte scanner",
+      "engine": "Stock native ABI15 with explicit virtual IRQ/MMIO inputs",
       "negative_controls": [
         "Deliberately incorrect oracle rejected"
       ]
     },
     {
-      "id": "DIAG8X-negative-literal",
+      "id": "DIAG8Y-negative-ack-bit4",
       "source": [
         {
-          "commit": "439adf24909065be7a2a115d879a7d433afe5e6c",
-          "path": "research/boot/diag/original_irq_literal_inventory_8x.py",
-          "blob": "82ad81c70809ea1f8685b093d5bccaa3ba4382ba"
+          "commit": "8fa6a0d54a9d7b3970c733e91346a58b4a2e4cec",
+          "path": "research/boot/diag/original_irq_ack_models_8y.py",
+          "blob": "585deb33b7c2cc6b531e036a9f7d8a0ecff7b277"
         }
       ],
       "inputs": [
@@ -985,23 +949,23 @@
           "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
           "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
           "availability": "verified_local",
-          "scope": "two identical unmodified stock images matching 524288-byte original baseline, physical device not accessed"
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; never accessed physical board"
         }
       ],
-      "command": "python3 -B original_irq_literal_inventory_8x.py ORIGINAL_OWNER_ZIP --wrong-second-status-writer-oracle",
+      "command": "python3 -B original_irq_ack_models_8y.py ORIGINAL_OWNER_ZIP --wrong-bit4-after-bit0-oracle",
       "tool_versions": {
         "python": "3.12.3"
       },
       "outcome": "expected_trap",
       "exit_code": 1,
-      "expected": "False second exact direct-literal XDATA7CD0 reference",
-      "actual": "AssertionError: incorrect second direct DPTR7CD0",
+      "expected": "Incorrect assumption W1C bit0 acknowledgement clears bit4 for initial0x11",
+      "actual": "AssertionError: wrong W1C clears both bit0 and bit4",
       "result_sha256": null,
       "limitations": [
-        "Expected false-oracle software rejection; no real hardware event or negative observation."
+        "Expected false-oracle software rejection; no real physical hardware negative evidence."
       ],
       "oracle": "Intentionally false interpretation",
-      "engine": "Original native 8051 ABI15 or exact byte scanner",
+      "engine": "Stock native ABI15 with explicit virtual IRQ/MMIO inputs",
       "negative_controls": [
         "Deliberately incorrect oracle rejected"
       ]
@@ -1251,6 +1215,26 @@
       "commit": "439adf24909065be7a2a115d879a7d433afe5e6c",
       "path": "research/boot/diag/HANDOFF.md",
       "blob": "8834f5322e10919deaf5bfa1ba972a02f457cfa8"
+    },
+    {
+      "commit": "8fa6a0d54a9d7b3970c733e91346a58b4a2e4cec",
+      "path": "research/boot/diag/original_irq_clear_window_8y.py",
+      "blob": "178aa5bbd8d47fc0f10f2a219e8f33331cfdaa4f"
+    },
+    {
+      "commit": "8fa6a0d54a9d7b3970c733e91346a58b4a2e4cec",
+      "path": "research/boot/diag/original_irq_ack_models_8y.py",
+      "blob": "585deb33b7c2cc6b531e036a9f7d8a0ecff7b277"
+    },
+    {
+      "commit": "8fa6a0d54a9d7b3970c733e91346a58b4a2e4cec",
+      "path": "research/boot/diag/REPORT_DIAG8Y.md",
+      "blob": "d59131ef5fd0f417f64c00252f8a4a93fd467324"
+    },
+    {
+      "commit": "8fa6a0d54a9d7b3970c733e91346a58b4a2e4cec",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "6dedabe243f5c9041bc5123743bcc6b01d295b01"
     }
   ]
 }
