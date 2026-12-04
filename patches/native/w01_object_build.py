@@ -51,10 +51,27 @@ EXTENSION_REL_SHA256={
  'jm_w2_long_submit24.c':'d7de7f0a62fadc3c7aafd88a99a6937793176f1d6d197848347b9b9692f8c19c',
  'jm_w2_d4b3_gate24.c':'637c2b93c39544433fa379e9a27950d457ed2daaaab918b1bf7983da935df022',
 }
+# W01 Phase24Q/R original-reference evidence at e74cc4b, independently
+# compiled two target .rel payloads; a separate optional Native extension.
+QR_COMMIT='e74cc4b8474f59edc3b0e91dd4e47cccf4205dae'
+QR_SOURCES={
+ 'jm_w2_irq_completion24.c':'2020201c305add6618e85a89bffbb2d558b5059e',
+ 'jm_w2_d4c7_effect24.c':'ac629aadd4254a8569ee04adac7eced6610cdeae',
+}
+QR_REL_SHA256={
+ 'jm_w2_irq_completion24.c':'928cb87832e364b9f52ede26af797af7c23c78c37c061f3694e9b8b748523d26',
+ 'jm_w2_d4c7_effect24.c':'27217b51b9d916a561f5d8e3526d9addd512cad4450f6fc2fede24fbf753ac2c',
+}
+EXTENSION_PINS={
+ '24nop':EXTENSION_REL_SHA256,
+ '24qr':QR_REL_SHA256,
+}
 SOURCE_SETS={
  '24lm':(W01_COMMIT,SOURCES,LIB_NAME,EXPECTED_HAL,EXPECTED_SDCC_RUNTIME),
  '24nop':(EXTENSION_COMMIT,EXTENSION_SOURCES,'w01_semantic_w2_24nop.lib',
           ('_jm_xread','_jm_xwrite','_jm_xwrite_PARM_2'),('__gptrget','__gptrput')),
+ '24qr':(QR_COMMIT,QR_SOURCES,'w01_semantic_w2_24qr.lib',
+         ('_jm_xread','_jm_xwrite','_jm_xwrite_PARM_2'),('__gptrget','__gptrput')),
 }
 
 
@@ -149,8 +166,8 @@ def build(source_root,package_cache,work=None,source_set="24lm"):
                      '-c',source_name]
                 invoke(cmd,module,environment)
                 rel=read_regular(module/Path(source_name).with_suffix('.rel').name,MAX_OBJECT)
-                if source_set=='24nop':
-                    require(sha(rel)==EXTENSION_REL_SHA256[source_name],
+                if source_set in EXTENSION_PINS:
+                    require(sha(rel)==EXTENSION_PINS[source_set][source_name],
                             'W01 independent compiled-object pin mismatch: '+source_name)
                 defs,refs=symbols(rel,source_name)
                 rows[source_name]={'data':rel,'digest':sha(rel),'defines':sorted(defs),
@@ -206,10 +223,10 @@ def build(source_root,package_cache,work=None,source_set="24lm"):
           'original_input_used':False,
           'hardware_validated':False,'release_approved':False,'image_exported':False,
         }
-        if source_set=='24nop':
+        if source_set in EXTENSION_PINS:
             manifest['kind']='w01-w2-target-relocatable-extension'
             manifest['source_set']=source_set
-            manifest['independent_w01_rel_sha256']=EXTENSION_REL_SHA256
+            manifest['independent_w01_rel_sha256']=EXTENSION_PINS[source_set]
             manifest['baseline_eight_modules_replaced']=False
         files={lib_name:first[1]}
         files.update({Path(n).with_suffix('.rel').name:first[0][n]['data']

@@ -265,3 +265,20 @@ The legacy build-source mode is unchanged. No Native image, physical
 qualification, export or release is implied.
 
 See release/handoffs/2026-12-04-W08.49-unified-native-source-build.md.
+
+## W08.50 — three pinned Native W2 source sets, 13 relocatable objects
+
+The actual original-driven one-command builder additionally accepts
+--w01-qr-sources-dir for Phase24Q/R (2 new bounded original-reference W01
+semantic C sources), requiring both earlier pinned source sets. It compiles
+7 historical profile modules and 8+3+2 W01 W2 sources freshly with SDCC
+4.5.0 #15242; the two new 24QR object bytes are pinned independently by W01
+Phase24Q/R original-reference evidence. The opt-in SDCC linker diagnosis now
+uses 13 W01 objects and 3 pinned runtime provider RELs; it still fails on
+exactly 4 absent HAL symbols and does not create/export a Native image.
+
+The saved pipeline independently verifies 24 output artifacts and their three
+distinct source manifests and archive/REL bytes. Legacy 11-object command
+and historical registered output remain unchanged. Actual two-run, strict
+negative-control and regression evidence is recorded in
+release/handoffs/2026-12-04-W08.50-full-native-13-source-build.md.

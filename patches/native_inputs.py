@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Read-only inventory of exact Native compiler inputs and runtime providers.
+"""Read-only exact Native compiler inputs plus opt-in actual linker diagnostic.
 
-No target link, address assignment, ABI adoption, firmware packing or export.
+The SDCC linker runs to a deliberate HAL-unresolved state; no qualified
+target layout, ROM/IRQ ABI, firmware packaging, deployment or export.
 """
 import argparse
 import json
@@ -62,9 +63,9 @@ def read_group(directory, manifest_pin, source_set, prefix=''):
                 'target_placement_verified','standalone_firmware_built','runtime_complete',
                 'original_input_used','hardware_validated','release_approved','image_exported')),
             'input group identity or scope mismatch')
-    if source_set=='24nop':
-        require(m['source_set']=='24nop' and m['baseline_eight_modules_replaced'] is False
-                and m['independent_w01_rel_sha256']==native.EXTENSION_REL_SHA256,
+    if source_set in native.EXTENSION_PINS:
+        require(m['source_set']==source_set and m['baseline_eight_modules_replaced'] is False
+                and m['independent_w01_rel_sha256']==native.EXTENSION_PINS[source_set],
                 'extension source provenance mismatch')
     archive=read(archive_name,native.MAX_LIB,m['archive_sha256'])
     require(len(archive)==m['archive_bytes'],'archive length mismatch')
@@ -78,10 +79,10 @@ def read_group(directory, manifest_pin, source_set, prefix=''):
                 and row['defined_symbols']==sorted(defs)
                 and row['referenced_symbols']==sorted(refs),
                 'object provenance/symbol mismatch: '+name)
-        if source_set=='24nop':
-            require(sha(raw)==native.EXTENSION_REL_SHA256[name],
+        if source_set in native.EXTENSION_PINS:
+            require(sha(raw)==native.EXTENSION_PINS[source_set][name],
                     'extension independent object pin mismatch: '+name)
-        areas=artifacts.relocatable_area_requirements(raw,overlay=(source_set=='24nop'))
+        areas=artifacts.relocatable_area_requirements(raw,overlay=(source_set in native.EXTENSION_PINS))
         rows[name]={'defines':sorted(defs),'references':sorted(refs),
                     'rel_sha256':sha(raw),'areas':areas}
         members[member]=raw
@@ -89,7 +90,7 @@ def read_group(directory, manifest_pin, source_set, prefix=''):
     require(native.validate_symbol_contract(rows,hal,runtime)==m['unresolved_symbols'],
             'group symbol closure mismatch')
     # Component-only outputs must contain precisely the declared artifact set.
-    # A pipeline directory has additional unrelated files, not consumed here.
+    # A full pipeline directory also includes unrelated historical profiles.
     if not prefix:
         require({f.name for f in root.iterdir()}=={'w01_objects.json',archive_name,*members},
                 'unexpected component-directory contents')
@@ -182,7 +183,8 @@ def probe_target_link(groups, toolroot, stage, runtime):
             require(sha(data)==runtime['libraries'][library]['selected_members'][member]['sha256'],
                     'runtime member drift during linking')
             contents[member]=data
-    require(len(contents)==14,'unexpected native linker input count')
+    require(len(contents)==sum(len(g['members']) for g in groups)+3
+            and len(contents) in (14,16), 'unexpected native linker input count')
     for member,data in sorted(contents.items()):
         (work/member).write_bytes(data)
     command=[str(toolroot/'bin/sdcc'),'-mmcs51','--model-small',
@@ -228,11 +230,15 @@ def probe_target_link(groups, toolroot, stage, runtime):
             'scope':'Temporary default linker layout only; no physical W2 map, ROM ABI, startup, stack, IRQ, complete image, physical or release qualification'}
 
 
-def prepare(base,base_pin,extension,extension_pin,package_cache,base_layout='components',probe_link=False):
+def prepare(base,base_pin,extension,extension_pin,package_cache,base_layout='components',probe_link=False,qr_extension=None,qr_pin=None):
     guard.owner_local()
+    require((qr_extension is None)==(qr_pin is None),
+            'QR extension path and pinned manifest must be provided together')
     require(base_layout in ('components','pipeline'),'unknown baseline layout')
     groups=[read_group(base,base_pin,'24lm','w01_' if base_layout=='pipeline' else ''),
             read_group(extension,extension_pin,'24nop')]
+    if qr_extension is not None:
+        groups.append(read_group(qr_extension,qr_pin,'24qr'))
     rows={}
     for group in groups:
         for name,row in group['objects'].items():
@@ -281,10 +287,12 @@ def main(argv=None):
     p.add_argument('--extension-sha256',required=True)
     p.add_argument('--package-cache',type=Path,required=True)
     p.add_argument('--probe-link',action='store_true',help='real SDCC diagnostic linker run, no output image')
+    p.add_argument('--qr-extension-dir',type=Path,help='optional two-module Phase24QR source/REL extension')
+    p.add_argument('--qr-extension-sha256',help='exact Phase24QR extension manifest checksum')
     a=p.parse_args(argv)
     try:
         r=prepare(a.base_dir,a.base_sha256,a.extension_dir,a.extension_sha256,
-                  a.package_cache,a.base_layout,a.probe_link)
+                  a.package_cache,a.base_layout,a.probe_link,a.qr_extension_dir,a.qr_extension_sha256)
         print(json.dumps(r,sort_keys=True,indent=2))
     except (OSError,ValueError,TypeError,KeyError,AttributeError,RuntimeError,subprocess.SubprocessError) as e:
         print('FAIL: '+str(e),file=sys.stderr)
