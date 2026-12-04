@@ -23,9 +23,9 @@ class LateVirtualIrqTests(unittest.TestCase):
         self.assertIn((0x8745,'w',0x35b2),ISR_SITES)
         self.assertIn((0x7f60,'r',0x35b2),CALLBACK_SITES)
         self.assertIn((0xd906,'r',2),CALLBACK_SITES)
-        self.assertEqual(len(ISR_SITES),21)
+        self.assertEqual(len(ISR_SITES),23)
         self.assertEqual(len(CALLBACK_SITES),8)
-        self.assertEqual(len(EXT_SITES),29)
+        self.assertEqual(len(EXT_SITES),31)
         self.assertEqual(len(set(PRIOR)|set(EXTERNAL)|set(WRITE_ONLY)),12)
 
     def test_early_gate_and_wrong_state_refused_atomically(self):

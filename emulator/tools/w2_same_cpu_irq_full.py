@@ -24,7 +24,8 @@ ISR_SITES=frozenset((
  (0x8755,'r',0x7cd4),(0x8759,'w',0x35bc),(0x875a,'r',0x35bc),
  (0x8761,'r',0x35b3),(0x8764,'w',0x35b3),(0x8767,'r',0x35b3),
  (0x876a,'w',0x35b3),(0x876e,'r',0x35bc),(0x8775,'r',0x35b3),
- (0x8778,'w',0x35b3),(0x877d,'w',0x7ce0),(0x8781,'r',0x7cfc)
+ (0x8778,'w',0x35b3),(0x877d,'w',0x7ce0),(0x8781,'r',0x7cfc),
+ (0x8784,'r',0x7cfc),(0x878a,'w',0x7cfc)
 ))
 CALLBACK_SITES=frozenset((
  (0x7f60,'r',0x35b2),(0x7f66,'r',0x7cff),
@@ -53,10 +54,16 @@ class NativeIrqLoopBus(LoopBus):
     No unmodeled MMIO read, physical register behavior, injected status
     transition, or cross-component clock is assumed.
     """
-    def __init__(self,raw,config,status,x2,irq_status,metadata,delta):
-        for v in (irq_status,metadata,delta):integer(v,255)
+    def __init__(self,raw,config,status,x2,irq_status,metadata,delta,*,
+                 irq_aux=0,status_model='ordinary',aux_model='ordinary'):
+        for v in (irq_status,metadata,delta,irq_aux):integer(v,255)
+        if status_model not in ('ordinary','W1C') or aux_model not in ('ordinary','W1C'):
+            raise ValueError('only explicit original register hypotheses admitted')
         super().__init__(raw,config,status,x2)
-        self.irq_inputs=(irq_status,metadata,delta)
+        self.irq_inputs=(irq_status,metadata,delta,irq_aux)
+        self.status_model,self.aux_model=status_model,aux_model
+        self.profile=digest((self.profile,self.irq_inputs,status_model,aux_model,
+                              'native-same-cpu-virtual-status-v2'))
         self.irq_active=False
         self.original_seed=()
         self.overlay={}
@@ -71,7 +78,7 @@ class NativeIrqLoopBus(LoopBus):
         known={a:self.values[a] for a in PRIOR}
         assert set(known)==set(PRIOR)
         extra={0x7ce0:self.irq_inputs[0],0x7cd0:self.irq_inputs[1],
-               0x7cd4:self.irq_inputs[2],0x7cfc:0,0x7034:0,0x7cfd:0}
+               0x7cd4:self.irq_inputs[2],0x7cfc:self.irq_inputs[3],0x7034:0,0x7cfd:0}
         self.original_seed=tuple(sorted((known|extra).items()))
         self.overlay=dict(self.original_seed)
         self.irq_sites=[]
@@ -93,7 +100,9 @@ class NativeIrqLoopBus(LoopBus):
         if self.irq_active and site in EXT_SITES:
             integer(v,255)
             if a not in self.overlay:raise BusFault('unknown IRQ virtual write address')
-            self.overlay[a]=v
+            model=(self.status_model if a==0x7ce0 else
+                   self.aux_model if a==0x7cfc else 'ordinary')
+            self.overlay[a]=((self.overlay[a]&(~v&255)) if model=='W1C' else v)
             self.irq_sites.append((self.tick,*site,v))
             return
         if self.irq_active and self._pc is not None and 0x8721<=self._pc<=0x87a3:
@@ -122,8 +131,10 @@ class NativeIrqLoopBus(LoopBus):
         values=dict(s.base.values)
         if any(a not in self.known or values[a]!=v for a,v in s.original_seed if a in PRIOR):
             raise ValueError('original boot seed mismatch')
-        expected={a:self.irq_inputs[(EXTERNAL.index(a) if a!=0x7cfc else 0)] if a in (0x7ce0,0x7cd0,0x7cd4) else 0 for a in EXTERNAL+WRITE_ONLY}
-        # 7CFC has fixed virtual value zero; actual physical value unknown.
+        expected={0x7ce0:self.irq_inputs[0],0x7cd0:self.irq_inputs[1],
+                  0x7cd4:self.irq_inputs[2],0x7cfc:self.irq_inputs[3],
+                  0x7034:0,0x7cfd:0}
+        # Every status value remains a virtual fixture, not a physical read.
         expected.update({a:values[a] for a in PRIOR})
         if dict(s.original_seed)!=expected:raise ValueError('synthetic status/seed mismatch')
         last=-1
@@ -135,7 +146,10 @@ class NativeIrqLoopBus(LoopBus):
             last=tick
             if op=='r':
                 if expected[a]!=v:raise ValueError('wrong historical read value')
-            elif op=='w':expected[a]=v
+            elif op=='w':
+                model=(self.status_model if a==0x7ce0 else
+                       self.aux_model if a==0x7cfc else 'ordinary')
+                expected[a]=((expected[a]&(~v&255)) if model=='W1C' else v)
             else:raise ValueError('wrong IRQ operation')
         if expected!=dict(s.values):raise ValueError('IRQ overlay state not caused by traced original writes')
     def restore(self,s):
