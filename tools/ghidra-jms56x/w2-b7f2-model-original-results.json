@@ -1,0 +1,61 @@
+{
+  "RAM_mirror_native_vs_Ghidra_full_architecture_equal": true,
+  "RAM_mirror_original_architecture_trace_sha256": "ecb15ceb4355bb4accba2b64e244f32356ea446bb5231774525534c0b67ae599",
+  "all_native_two_model_trace_sha256": "79a250f9afc869d7e9ce75270a6f643ce9db1ecb5ac65093e507c37fe6f07f57",
+  "counterfactual_branch_endpoints": {
+    "RAM-mirror": "B829",
+    "W1C when initial bit4 set": "B803"
+  },
+  "counterfactual_status_models_choose_different_XDATA": 48,
+  "counterfactual_status_models_choose_different_original_PC": 48,
+  "counterfactual_status_models_choose_same_original_PC": 16,
+  "formal_AUDIT_hardware_gates": "unchanged, open",
+  "iram_bytes_per_case": 256,
+  "latest_emu_core_commit": "a9500d63849bcc38a37e25fb5a384d69c82762b7",
+  "limitations": [
+    "Original entry B7F2 selected synthetically; no natural trigger/status source, physical W1C or USB/SATA semantics.",
+    "Independent Ghidra tests only RAM mirror; W1C is native-only counterfactual and NOT device measurement.",
+    "Stops before B803 UART/DCD9 helper and before B829 RET; no full downstream hardware or firmware lifecycle.",
+    "Original LCALL DB7B and RET frame are genuine executed 8051 instructions, but no real scheduler/ROM admission proved.",
+    "No source-C, target ABI, flash, physical disk/rail/power or NAS Edition release qualification."
+  ],
+  "negative_controls_rejected": [
+    "native wrong XDATA model expected byte",
+    "Ghidra wrong XDATA model expected byte"
+  ],
+  "old_and_latest_native_emu_full_state_equal": true,
+  "old_native_repeat_exact": true,
+  "older_emu_core_commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+  "original_8051_CALL_RET_frames_checked": true,
+  "original_Ghidra_RAM_mirror_cases": 64,
+  "original_Ghidra_machine_steps": 864,
+  "original_W2_ghidra_code_window": "0000..DF64",
+  "original_code_sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+  "original_entry_CPU_PC_hex": "B7F2",
+  "original_native_machine_steps_total": 1728,
+  "original_native_total_cases": 128,
+  "original_nested_LCALL_DB7B_instances_Ghidra_mirror": 48,
+  "original_nested_LCALL_DB7B_instances_native_both_models": 96,
+  "original_nested_callee_CPU_PC_hex": "DB7B",
+  "original_original_return_to": "B7FC",
+  "raw_original_and_complete_case_traces": "Private GHIDRA role scratch only",
+  "real_MMIO000F_semantics": "unproved",
+  "real_original_IRQ_status_producer": "unproved",
+  "registers_compared": [
+    "ACC",
+    "B",
+    "PSW",
+    "SP",
+    "DPTR0",
+    "DPTR1",
+    "DPS"
+  ],
+  "scope": "original W2 B7F2 conditional bit4 -> LCALL DB7B four FF writes -> RET -> reread XDATA000F -> conditional branch",
+  "source_and_original_bytes_unchanged": true,
+  "status_fixture": [
+    "00",
+    "10",
+    "11",
+    "FF"
+  ]
+}
