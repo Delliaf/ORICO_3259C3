@@ -11,7 +11,7 @@
     17
   ],
   "verified_checkpoint": "439adf24909065be7a2a115d879a7d433afe5e6c",
-  "observed_head": "439adf24909065be7a2a115d879a7d433afe5e6c",
+  "observed_head": "33921afd46ef971321b8e613973c08d084641773",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -567,7 +567,7 @@
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
   "understanding": "Original 0565/105.1.0.7, W2 logical XDATA vs MMIO vs image view distinct. Published 021 exact Flash backup, 030 five new scoped observations. Owner-local inputs remain private. Current role DIAG; LEAD assigns tasks; INT/AUDIT independently review, INFRA owns lifecycle. W01 same branch separate paths, CAS fast-forward only.",
-  "current_state": "DIAG.8x: native original reset 4 contexts/256 full foreground turns185600 instructions; original PC8663 SETB EA enables IE04->84, third callback pointer8618 first then7F5D/bit10=1 across next63. Separate exact native CPU state handoff at original PC7CDD to hypothetical IRQ controller:128 scenarios,64 requests denied with natural IE04,64 admitted after native IE84;16 original IRQ35B2 writers and16 real original D903 executions,164776 parent reset-capture steps+3176 fork steps, no IE/callback/PC/IRAM seed; no one-session reset IRQ or physical interrupt. Direct literal x7CE0/x7CD0/x7CD4 inventoried only within original ISR; indirect/hardware sources unknown. Three positive replays byte-identical and5 false oracles rejected.",
+  "current_state": "DIAG.8y source-only original EA/DD22 clear-time dependence and hypothetical x7CE0 ack ambiguity: four reset-derived PC8663 state captures; 192 native synthetic IRQ timing-window scenarios, 7312 stock instructions,24 early-after-ISR guard1 cleared by original DD22 at8665,24 post-DD22 IRQ guard retained1 at bounded8668; four original model reset captures164404 instructions. Separate 640 native ISR entries/RETI with 2 hypothetical x7CE0 acknowledgement semantics (ordinary/W1C) and 19328 original instructions; W1C leaves nonzero residual224, bit4 residual96; not actual hardware W1C or event proof. Two byte-identical report replays,4 false-oracle controls. EQ1/EQ2 not admitted, no physical operations.",
   "active_tasks": [
     "legacy #1 DIAG, PR14; no assigned new TASK ID"
   ],
@@ -602,7 +602,8 @@
     "DIAG8t: reconcile previously overlooked historical physical 7058=54 bit4-high with original gated chain and independent 8628 selector; strict literal-form inventory; 4 negative oracles",
     "DIAG.8v: EQ1 stock-only evidence register, ADR-0004/AUDIT/LEAD paper alignment and missing physical recovery contracts; four D903 caller native site reproduction and B89F shadow cancel",
     "DIAG.8w: native original vector43/8721 ISR through RETI, original x35B2 producer, single-session ISR→7CDD→7F5D→D903 conditional causality, 2432 cases/70496 steps",
-    "DIAG.8x original PC8663 SETB EA 04→84 and natural scheduler bit10/pointer runtime; native state-preserving fork simulated IRQ refusal/admission; direct 7CE0/7CD0/7CD4 literal status sources"
+    "DIAG.8x original PC8663 SETB EA 04→84 and natural scheduler bit10/pointer runtime; native state-preserving fork simulated IRQ refusal/admission; direct 7CE0/7CD0/7CD4 literal status sources",
+    "DIAG.8y: original native first-EA DD22 event guard erase time window and two explicit XDATA7CE0 ack semantics; 832 native test states, 4 mutants rejected"
   ],
   "unfinished": [
     "Actual autonomous timer admission, clock producer, original setter/commit and reconnect execution chain",
@@ -640,7 +641,8 @@
     "Original CPU context fork copies exact stock PC, 256B IRAM and128B SFR but uses a distinct IRQ-capable native instance and new strictly scoped virtual XDATA status bus; this is NOT uninterrupted native reset→IRQ session.",
     "IE bit2↔vector43 interrupt binding, IRQ request, XDATA7CE0/7CD0/7CD4/7CFC values and ownership are synthetic; original physical silicon status/timing/interrupt cause not proven.",
     "Inherited zero-loop/boot XDATA35B2=0 is model-backed original startup observation, not an actual physical RAM reading.",
-    "Literal MOV DPTR,#addr byte sequence inventory is not decoded alias-complete, indirect MOVX/DPTR/paged/MMIO/ROM/DMA/hardware writers may exist."
+    "Literal MOV DPTR,#addr byte sequence inventory is not decoded alias-complete, indirect MOVX/DPTR/paged/MMIO/ROM/DMA/hardware writers may exist.",
+    "8y original PC8663/8665 software race is conditional upon synthetic IRQ request delivery in distinct native reset-derived state handoff; neither real timing/IRQ source nor actual signal loss proven. W1C XDATA7CE0 alternative is an explicitly invented peripheral model, not silicon data."
   ],
   "open_questions": [
     "Which physical discovery event/selector maps to observed logical LUN? W01 J3w AEA8/first query unresolved.",
@@ -1008,7 +1010,7 @@
   "blockers": [
     "Operational waiting exit and inter-window exchange not established; physical qualification and formal gates unchanged."
   ],
-  "next_action": "Search true physical vector43/IE-bit2 source and XDATA7CE0/7CD0/7CD4 ownership/aliases and event timing; do not treat native state-fork IRQ and model-selected XDATA as real hardware. EQ1 still documentary NOT ADMITTED.",
+  "next_action": "Characterize actual physical ownership/ack/write semantics and interrupt source for XDATA7CE0/7CD0; determine if original hardware IRQ can occur between PC8663 SETB EA and PC8665 DD22. Model-only timing proves no physical missed event; continue alias-complete original software/provenance research. EQ1/2 remain NOT ADMITTED.",
   "details": [
     {
       "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
