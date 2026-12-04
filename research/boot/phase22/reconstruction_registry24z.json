@@ -1,0 +1,26 @@
+{
+  "schema": "W01 incremental reconstruction registry",
+  "phase": "24Z",
+  "prior": "reconstruction_registry24y.json",
+  "method": "original-reference-bounded Phase24W semantic C composed under synthetic mailbox schedules; Phase24Y static guards consumed",
+  "source_blob": "f375b456140778b8ff50d516220c2baa93851115",
+  "tested_c_functions": ["jm_c27d_stage", "jm_cc8e_stage", "jm_d211_stage", "jm_d5ed_stage"],
+  "scenarios": 5,
+  "predicate_rows": 8,
+  "negative_controls_rejected": 3,
+  "repeat_byte_identical": true,
+  "result_sha256": "88a675aac174f290700d362b067423bf66d60ccf7d665118940c0858e081a4cd",
+  "observations": [
+    "C27D only overwrites first 12 of 16 completion data bytes",
+    "two owner stages can overwrite shared mailbox under imposed artificial schedule",
+    "D211/D5ED can replace pending mailbox body under imposed artificial schedule",
+    "CC8E captures owner6312 before clearing 6300..6312 and preserves 6313",
+    "B71C bit5/busy gate differs from seven 7098-bit0 parents"
+  ],
+  "limitations": [
+    "No original native replay or new original-reference differential this phase",
+    "No evidence that artificial overlapping submissions or omitted DMA are hardware-reachable",
+    "No physical status/IRQ/DMA semantics, ROM/ABI, W1/W2 or release qualification"
+  ],
+  "physical": "NOT RUN"
+}
