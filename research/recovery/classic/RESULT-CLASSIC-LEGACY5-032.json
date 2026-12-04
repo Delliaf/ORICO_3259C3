@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-CLASSIC-LEGACY5-032",
+  "revision": 1,
+  "task_id": "legacy-issue-5/CLASSIC correct user false 44KB firmware modification to two different W1 banks in same archived original",
+  "role": "CLASSIC",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W05-incident-20261201",
+  "checkpoint": "85cc6ef0029cb6834e45521a07c9f82875989057",
+  "source": [
+    {
+      "path": "research/recovery/classic/verify_owner_bank_exports_20261204.py",
+      "blob": "63a526f9a1a84e2c49509ad8f16360544000a88a",
+      "commit": "41e92cfbd8ed3d4d101af41c1e774004d7d65831"
+    },
+    {
+      "path": "research/recovery/classic/OWNER-TWO-BANK-EXACT-FORENSICS-20261204.md",
+      "blob": "5211ec1f6dfd9e40e6b5304c0c733822e8affff8",
+      "commit": "85cc6ef0029cb6834e45521a07c9f82875989057"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "path": "emulator/tools/w2_gateway_native.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "1eba3b839709be5b089740a47b0e237f4248bd9d"
+    },
+    {
+      "path": "emulator/tools/w2_callback_chain.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "85c3fb5d1a1e273b741cfcfcf39ecc92033ccfe9"
+    },
+    {
+      "path": "emulator/hardware/bus.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "path": "emulator/memory/spi.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "44d42f5355da1ef1f110e42a7f0b9c036d0921f7"
+    },
+    {
+      "path": "emulator/memory/code_map.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+    },
+    {
+      "path": "emulator/runner.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "path": "emulator/tools/w2_bab8.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "path": "emulator/core/cpu.c",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "path": "emulator/core/cpu.h",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "b6ef4ddde296a36a0ecaf445ec343754b61c198b"
+    },
+    {
+      "path": "emulator/core/session.c",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "path": "emulator/core/w1_cpu.h",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "6531553378c6b952ba20e4a86b016140fcd49eb8"
+    },
+    {
+      "path": "emulator/tools/build.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "f78025bf74fb290bd60e57eafdd868ac82ea5ffb"
+    },
+    {
+      "path": "research/recovery/classic/no-auto-standby.json",
+      "commit": "9642daeea67dca785d0b2577632afda9beacbe4c",
+      "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+    },
+    {
+      "path": "emulator/tools/w2_continuous_loop.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+    },
+    {
+      "path": "emulator/tools/w2_boot_uart.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+    },
+    {
+      "path": "emulator/tools/w2_continuous.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "7d0f0ede2a27749c35acc951fe549431e7db8e07"
+    },
+    {
+      "path": "emulator/tools/w2_contexts.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "9209f14d0cf604ed21f57650ca8a8c97de2445b1"
+    },
+    {
+      "path": "emulator/tools/w2_loop_reference.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "c5104a319402e0f587f5091c281e55e424a85348"
+    },
+    {
+      "path": "emulator/tools/w2_boot_pio.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "942123edbfca49cf57c875f50fcad087f35b5284"
+    },
+    {
+      "path": "emulator/tools/uart_events.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "6653c710a91079a5b7d309b2f03b83bf6ffb436e"
+    },
+    {
+      "path": "research/recovery/classic/qualify_standalone_caller_liveness.py",
+      "commit": "14070b266f46726da9b6b8c3330b9e5117a1767b",
+      "blob": "ba2be389ba3303a4a724a47af70b14016c65b95f"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+    },
+    {
+      "label": "Owner original SPI baseline, memory from pinned archive",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "CLASSIC-032-EXACT-OWNER-UPDATER-BANKS-VS-GITHUB-FULL-SPI",
+      "source": [
+        {
+          "path": "research/recovery/classic/verify_owner_bank_exports_20261204.py",
+          "blob": "63a526f9a1a84e2c49509ad8f16360544000a88a",
+          "commit": "41e92cfbd8ed3d4d101af41c1e774004d7d65831"
+        },
+        {
+          "path": "research/recovery/classic/OWNER-TWO-BANK-EXACT-FORENSICS-20261204.md",
+          "blob": "5211ec1f6dfd9e40e6b5304c0c733822e8affff8",
+          "commit": "85cc6ef0029cb6834e45521a07c9f82875989057"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "Read owner uploaded fw(1).bin and after_test_flash.bin exactly and compare SHA. Retrieve GitHub original archive ZIP blob1a4ef... base64 into isolated ATL and verify ZIP+both 524288B SPI hashes; normalize only relative 0x0200..0x0203, 0x0208..0x020B, 0x03FC..0x03FF in two separate source first64KiB bank slices 0x0 and0x20000; compare SHA to actual owner uploads and byte-difference counts; decode both W1 each actual bank length and verify inner checksum, config CRC and outer W1 CRC. Run verify_owner_bank_exports_20261204.py on original ZIP+SHA-identical normalized user blocks in isolated ATL; local user-upload actual direct byte compare also PASS.",
+      "tool_versions": {
+        "host": "Owner archive source GitHub resource blob, two local actual user 65536-byte attachments",
+        "offline": "Python3.12/3.13 stdlib hashlib/zipfile/struct/zlib and pure W08 W1 codec algorithm in isolated ATL and local container",
+        "processor": "No vendor EXE execution, no hardware USB/SPI access"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Each uploader 64KiB file must match EXACTLY one DIFFERENT 64KiB bank prefix of SAME full 512KiB original, apart from precisely three four-byte zeroed export metadata fields; verify W1 lengths and checksums; formerly claimed 44348 temporal changes must be reclassified as cross-bank differences.",
+      "actual": "GitHub original Dec1 ZIP SHA81c287... contains raw SPI SHA6d2282... with bank0 prefix raw SHA b0177d...; bank1 raw SHA5fd4db... . Normalized bank0 64K SHA225c72... EXACT owner's after_test_flash.bin; normalized bank1 64K SHA682aa334... EXACT owner's fw(1).bin. 12 relative metadata bytes zeroed in both. W1 sizes bank0 0xAE00 44544B and bank1 0x2800 10240B, both inner checksums D5669434 and570044AB PASS; config and W1 CRC both PASS, padding verified. W2 code copies match in original. Cross-bank direct diff =44348B, including config86, configCRC4, firstW1 10070, bank0 extension34184, W1 outer CRC4; zero differences in shared header/gap/both tail. Therefore DIFFERENT BANKS in SAME original, not updated firmware code after failed flash. Owner W2 after failure not measured.",
+      "result_sha256": "5df69265a6ac37601fd8b2fae59a799cb9aea8b893391c6420542f0e2455e920",
+      "limitations": [
+        "No post-Programming Fail complete 512KiB raw SPI read; cannot prove W2 or config after failed flash remains unchanged beyond the observed bank0 first64KiB.",
+        "Exact FWUpdateTool bank-selection control flow (CloneProduct/mode/etc) not established; source mapping independent of that cause.",
+        "Actual owner raw FWUpdate dumps remain conversation-only, never committed as proprietary images.",
+        "Static and isolated test against owner archived raw ZIP/normalized exact SHA duplicate, not live device test."
+      ],
+      "oracle": "SHA256 byte-for-byte both 65536B exports against two distinct bank slices in original archived 524288B SPI after same verified 12-byte normalizations, independent inner W1 CRC and user actual file hashes.",
+      "engine": "Python stdlib sha256, zlib CRC, original W1 XOR codec; authenticated Github source and owner attachments analyzed only",
+      "negative_controls": [
+        "Comparing fw1 to bank0 after masking gives WRONG SHA, but fw1 matches bank1 exactly.",
+        "Comparing after to bank1 after masking gives WRONG SHA, but after matches bank0 exactly.",
+        "Wrong per-bank W1 length previously gave invalid inner CRC for fw1; correct bank1 0x2800 length gives VALID inner 570044AB.",
+        "Do not conflate first64K W1 export with actual full 512KiB SPI proof or with W2 after firmware update."
+      ]
+    }
+  ],
+  "limitations": [
+    "CLASSIC031 causal interpretation is SUPERSEDED: fw1 is NOT distinct earlier revision; it is bank1 of Dec1 same original full SPI. after file is bank0.",
+    "All 44348 direct user file differences arise from comparing different bank W1 programs and configs already stored concurrently in Dec1 archived raw original.",
+    "Both FWUpdateTool extracts replace same 12 relative header metadata bytes with zeros; no evidence tool erases physical flash words. The exact upstream blanking instruction is not traced.",
+    "No live postfail SPI full read of W2 or source content: impossible to prove zero writes from re-boot and unchanged VPD B1 alone.",
+    "No device commands or production flash in investigation."
+  ],
+  "negative_results": [
+    "Reject previous mistaken suggestion that failed Dec4 operation replaced 44348 bytes: bytes are original cross-bank variations and already existed on Dec1.",
+    "Reject previous characterization of owner fw1 as older separate firmware revision, despite user's accurately calling it earlier saved 64KiB export.",
+    "No basis to rebase pinned original W08 source hash or produce patched full SPI from incomplete updater exports.",
+    "No basis to declare physical W2 after failed flash untouched until read-only full image; 64KiB user backups do not cover W2."
+  ],
+  "consumers": [
+    "LEAD",
+    "W01",
+    "W08",
+    "DIAG",
+    "AUDIT",
+    "INT"
+  ],
+  "handoff": {
+    "path": "research/recovery/classic/OWNER-TWO-BANK-EXACT-FORENSICS-20261204.md",
+    "blob": "5211ec1f6dfd9e40e6b5304c0c733822e8affff8",
+    "commit": "85cc6ef0029cb6834e45521a07c9f82875989057"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
