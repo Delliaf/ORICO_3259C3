@@ -21,6 +21,7 @@ import w01_object_build as native
 import standby_scope_review as standby
 import native_binding
 import native_abi
+import native_placement
 
 
 def require(ok, message):
@@ -627,6 +628,29 @@ def inspect(root, pipeline_pin, native_pin=None, standalone_pin=None):
                 for manifest in (n,m,qr_manifest,short_manifest,v_manifest)
                 if manifest is not None for row in manifest['objects'].values()),
                 'uncatalogued SDCC ASM artifact without ABI attestation')
+        if 'native_w2_append_audit' in p:
+            a=p['native_w2_append_audit']
+            require('native_compiler_abi' in p and v_manifest is not None
+                    and pre_ref['actual_link_attempted'] is True
+                    and a['append_only_excess_bytes']==743
+                    and a['native_unlinked_cseg_declared_bytes']==9090
+                    and a['original_ghidra_w2_code_sha256']==
+                         native_placement.ORIGINAL_W2_CODE_SHA256
+                    and a['reference_git_blob']==native_placement.REFERENCE_BLOB
+                    and all(a[k] is False for k in (
+                        'append_only_fits','real_physical_placement_proven',
+                        'original_tail_known_unused','target_image_exported')),
+                    'unqualified W2 append-only placement claim')
+            computed=native_placement.audit(
+                link_requirements['per_object'],
+                link_requirements['sum_unlinked_code_area_bytes'])
+            recorded=report('native_w2_tail_capacity.json',a['report_sha256'])
+            require(recorded==computed
+                    and recorded['optimistic_post_original_tail_upper_bound_bytes']==8347
+                    and recorded['native_cseg_excess_over_maximum_tail_bytes']==743
+                    and recorded['append_only_preserving_entire_original_window_fits'] is False
+                    and recorded['physical_w2_code_map_verified'] is False,
+                    'append-only W2 tail audit does not match actual pinned Native REL declarations')
         decl=pre['unlinked_area_declarations']
         require(decl['code_bytes_sum']==link_requirements['sum_unlinked_code_area_bytes']
                 and decl['direct_data_bytes_sum']==link_requirements['sum_unlinked_direct_data_area_bytes']
@@ -655,8 +679,9 @@ def inspect(root, pipeline_pin, native_pin=None, standalone_pin=None):
                 and 'w01_w2_relocatable_qr' not in p
                 and 'w01_w2_relocatable_short' not in p
                 and 'w01_w2_relocatable_b2ea' not in p
-                and 'native_compiler_abi' not in p,
-                'unregistered native prelink or 24QR/24T/24V or ABI pointer')
+                and 'native_compiler_abi' not in p
+                and 'native_w2_append_audit' not in p,
+                'unregistered native prelink or 24QR/24T/24V or ABI/placement pointer')
     require({x.name for x in root.iterdir()} == set(files), 'unexpected artifact directory entries')
     return {'kind':'saved-source-build-identity-review','files_sha256':files,
             'registered_profile_count':len(b['profiles']),

@@ -48,7 +48,7 @@ def compile_from_pinned_packages(packages,work):
             name:digest(body) for name,body in codes.items()},'compiled module identity mismatch')
     return output,summary
 
-def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None,w01_sources=None,w01_extension_sources=None,probe_native_link=False,w01_qr_sources=None,w01_short_sources=None,w01_v_sources=None,capture_native_abi=False):
+def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None,w01_sources=None,w01_extension_sources=None,probe_native_link=False,w01_qr_sources=None,w01_short_sources=None,w01_v_sources=None,capture_native_abi=False,audit_w2_append_tail=False):
     guard.owner_local()
     require(w01_extension_sources is None or w01_sources is not None,
             'Native extension requires pinned base W01 sources')
@@ -62,6 +62,8 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
             'Phase24V B2EA requires all four preceding W01 source sets')
     require(not capture_native_abi or (w01_v_sources is not None and probe_native_link),
             'Native compiler ABI capture requires all five W01 source sets and real link probe')
+    require(not audit_w2_append_tail or capture_native_abi,
+            'Native W2 append-tail audit requires full real compiler ABI capture')
     dest=reg.destination(report_dir)
     require(manifests.is_dir() and packages.is_dir(),'missing manifests or pinned compiler packages')
     # Cheap preflight, then one immutable input snapshot. Both checks precede
@@ -139,6 +141,8 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
         abi_files={}
         abi_report=None
         abi_bytes=None
+        placement_report=None
+        placement_bytes=None
         if w01_extension_sources is not None:
             extension_files,extension_manifest=native_build.build(
                 w01_extension_sources,packages,source_set='24nop',emit_asm=capture_native_abi)
@@ -254,6 +258,20 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
                         and abi_report['complete_native_image_built'] is False,
                         'actual source compiler ABI output drift requires review')
                 abi_bytes=batch.canonical(abi_report)
+                if audit_w2_append_tail:
+                    import native_placement
+                    actual_areas={name:row['areas']
+                                  for group in prelink_report['groups']
+                                  for name,row in group['objects'].items()}
+                    placement_report=native_placement.audit(
+                        actual_areas,
+                        prelink_report['unlinked_area_declarations']['code_bytes_sum'])
+                    require(placement_report['native_cseg_excess_over_maximum_tail_bytes']==743
+                            and placement_report['append_only_preserving_entire_original_window_fits'] is False
+                            and placement_report['image_exported'] is False
+                            and placement_report['physical_w2_code_map_verified'] is False,
+                            'incorrect or promoted Native W2 append-only placement evidence')
+                    placement_bytes=batch.canonical(placement_report)
         compiler_bytes=batch.canonical(compiler)
         attestation={'schema':1,'kind':'compiled-registered-batch','baseline_sha256':guard.BASELINE,
                      'input_sha256':original['input_file_sha256'],
@@ -280,6 +298,17 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
                 'spi_changed_bytes':standalone['spi_changed_bytes'],
                 'included_in_registered_profiles':False,
                 'image_exported':False,'release_approved':False}
+        if placement_report is not None:
+            attestation['native_w2_append_audit']={
+                'report_sha256':digest(placement_bytes),
+                'original_ghidra_w2_code_sha256':placement_report['reference_provenance']['original_w2_code_sha256'],
+                'reference_git_blob':placement_report['reference_provenance']['source_git_blob'],
+                'native_unlinked_cseg_declared_bytes':placement_report['native_unlinked_cseg_declared_bytes'],
+                'append_only_excess_bytes':placement_report['native_cseg_excess_over_maximum_tail_bytes'],
+                'append_only_fits':False,
+                'real_physical_placement_proven':False,
+                'original_tail_known_unused':False,
+                'target_image_exported':False}
         if abi_report is not None:
             attestation['native_compiler_abi']={
                 'report_sha256':digest(abi_bytes),
@@ -364,6 +393,8 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
         if abi_bytes is not None:
             payload['native_compiler_abi.json']=abi_bytes
             payload.update(abi_files)
+        if placement_bytes is not None:
+            payload['native_w2_tail_capacity.json']=placement_bytes
         if standalone is not None:
             payload['standalone.json']=batch.canonical(standalone)
         if native_manifest is not None:
@@ -444,9 +475,11 @@ def main(argv=None):
                    help='optional pinned Phase24V B2EA original-reference source; requires prior four W01 sets')
     p.add_argument('--capture-native-abi',action='store_true',
                    help='save actual compiler-generated ASM and check caller-side HAL ABI, no external HAL or image; requires all five sets and link probe')
+    p.add_argument('--audit-w2-append-tail',action='store_true',
+                   help='prove append-only whole original W2+15 unlinked Native CSEG cannot fit one 64KiB logical CODE space; requires capture-native-abi')
     a=p.parse_args(argv)
     try:
-        result=run_pipeline(a.baseline,a.manifest_dir,a.package_cache,a.report_dir,a.standalone_manifest,a.w01_sources_dir,a.w01_extension_sources_dir,a.probe_native_link,a.w01_qr_sources_dir,a.w01_short_sources_dir,a.w01_v_sources_dir,a.capture_native_abi)
+        result=run_pipeline(a.baseline,a.manifest_dir,a.package_cache,a.report_dir,a.standalone_manifest,a.w01_sources_dir,a.w01_extension_sources_dir,a.probe_native_link,a.w01_qr_sources_dir,a.w01_short_sources_dir,a.w01_v_sources_dir,a.capture_native_abi,a.audit_w2_append_tail)
         print(json.dumps(result,sort_keys=True,indent=2))
     except (OSError,ValueError,TypeError,KeyError,RuntimeError,subprocess.SubprocessError,json.JSONDecodeError) as e:
         print('FAIL: '+str(e),file=sys.stderr)

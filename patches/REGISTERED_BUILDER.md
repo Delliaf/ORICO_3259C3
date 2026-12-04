@@ -356,3 +356,30 @@ The opt-in builder emits 46 exact research-only files; two complete
 original-driven builds are byte-identical across all 46.
 Technical handoff and original negative controls:
 release/handoffs/2026-12-04-W08.53-compiler-caller-abi.md.
+
+## W08.54 — independently pinned original W2 CODE append-only no-fit
+
+The full original-driven build-source supports opt-in
+--audit-w2-append-tail, requiring --capture-native-abi with all five
+original-reference W01 target groups and --probe-native-link. The
+new pure native_placement.py consumes all 15 independently verified
+real SDCC REL CSEG areas, along with an exact Git-blob-pinned copy
+of GHIDRA original bounded W2 CFG CODE evidence at
+patches/evidence/w2_ghidra_cfg_original_window.json. Original CODE
+window 0000..DF64 = 57,189 bytes (SHA256
+2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54).
+A single 65536-byte 8051 logical CODE space has AT MOST 8,347
+remaining bytes after preserving that window. Actual unlinked
+15-object CSEG sum is 9,090 bytes. Thus append-only preserving
+the entire GHIDRA original W2 CODE window **does not fit by at least
+743 bytes**, before HAL, runtime or startup.
+
+Important: the GHIDRA 57,189-byte bounded window does NOT prove that
+remaining CODE is unused; this is an optimistic theoretical bound,
+NOT a safe physical free tail or a full-original archive. It only
+eliminates this layout, not all relocation, replacement, banked or
+linked alternatives. None is physically qualified. Saved output
+contains independently checked native_w2_tail_capacity.json and
+the main pipeline source pins. Two actual original-owner full builds
+persisted 47/47 byte-identical research reports; no firmware.
+See release/handoffs/2026-12-04-W08.54-original-w2-code-tail-no-fit.md.
