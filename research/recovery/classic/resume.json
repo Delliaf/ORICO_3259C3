@@ -11,8 +11,8 @@
     8,
     17
   ],
-  "verified_checkpoint": "4cb7e6277ea17f0ff84ad92137076e105b7bb880",
-  "observed_head": "4cb7e6277ea17f0ff84ad92137076e105b7bb880",
+  "verified_checkpoint": "e4e27dc19beab5c2179120d3c8129b09e1bcb593",
+  "observed_head": "e4e27dc19beab5c2179120d3c8129b09e1bcb593",
   "owned_paths": [
     "research/recovery/classic/"
   ],
@@ -357,7 +357,7 @@
   ],
   "goal": "Smallest safe original-based NAS Edition Classic for owner JMS561U/project0565/105.1.0.7. Data integrity first. Preserve explicit STOP/FLUSH/parking/protection; truthful errors, correct identity, independent recovery, Always On and coherent cache/UNMAP. W08 packs; AUDIT reviews; OWNER release.",
   "understanding": "Standalone F07 changes W2 CPU6A99 20 1A 03→02 6B 37 in both banks (6 payload,32 metadata). 019 proves source-produced synthetic-gated execution through F07; 020 proves bounded 7CDD original caller register reconvergence after transient DPL/DPH/PSW-parity/ACC divergence. 021 ORIGINAL RESET 64 native model foreground turns never reaches F07 and both images match there. Real timer/idle hours, interrupts, hardware bus/rails/parking and independence not modeled. Historical exact candidate exists, but first physical installation requires EQ1 external backup/EQ2 restore success and separate EQ3 scope/AUDIT/owner consent. No ETA derived. Do not mix with full NAS Edition target and W08 Native linker gaps. Owner first-trial priority now HDD/SSD only. Existing EXP01 identity manifest exact dry-run verified, may remove 0001 SSD while leaving 0000 unknown. Correct per-port RPM from ATA IDENTIFY word217 not yet proven; no forced RPM/hardcoded HDD. W08 export held, EQ1/2 NOT ADMITTED EQ3 BLOCKED.",
-  "current_state": "Owner confirmed intent for first actual ORICO firmware trial, specifically HDD/SSD identity only, but asks if flashing ready and USB diagnosis possible. CLASSIC supplied only read-only Windows SCSI INQUIRY EVPD B1 page 0xB1 and Windows Get-PhysicalDisk before-after collector. Script diag_hdd_identity_readonly.ps1 accepts explicit PDn and stages, uses sg_scan/sg_vpd/Get-Disk/Get-PhysicalDisk only; documented USB-IDENTITY-READONLY-CHECKPOINT-20261204.md. No owner-machine invocation, no flash/export, no external programmer restore, EQ1/2 not admitted EQ3 blocked. Exact existing F01/F02 identity image dry-run e46835f9...b8a43bf9 still B1=0000 rotation unknown, not guaranteed Win11 HDD. 0.2.1 corrected stock USB FA flash full-read already established but NOT SPI external recovery. Four formal AUDIT blockers OPEN.",
+  "current_state": "Owner current stock before.zip analyzed: second physical ORICO bay intentionally EMPTY. sg_scan has PD1 external USB 4TB only (Windows Get-PhysicalDisk MediaType SSD), PD0 unrelated NVMe, PD2 absent expected exit69. PD1 VPD0 supports bdc B1 but sg_vpd bdc exits 97 invalid probably STANDARD INQUIRY response; actual VPD B1 byte content not established. New v2 read-only PowerShell tool enumerates current USB PDn and skips absent devices, optional fixed raw INQUIRY 12 01 B1 00 24 00 with request36. Evidence saved in sanitized CLASSIC report, no serials copied; owner raw command not run. Owner asked not to be questioned about SPI backup again. Identity-only EXP01 candidate dry-run SHA e46835f9... still cannot guarantee Windows HDD; no flash/export/stage promotion.",
   "active_tasks": [
     "Legacy issue #5/PR11 CLASSIC; owner prioritizes Always On; existing F05 ownership and other Classic safety dependencies retained. No new TASK ID."
   ],
@@ -381,7 +381,8 @@
     "020 native original 7CDD two-way caller liveness and actual next-PC branch check: 128 original/candidate pairs per matrix, 2 internal passes × 2 identical CLI invocations, 3 negative oracles; all full state converges at first helper/callback frontier, no new image.",
     "021 source-only native stock vs historical exact F07 candidate original reset W2 ordinary foreground: 4 paired contexts × 64 turns each image, two internal full passes × two exact external invocations, full PC/IRAM/SFR/XDATA/UART equality, zero 6A99 hits; targeted no-activation result and first-flash prerequisite boundaries documented without another fake long-duration idle clock.",
     "Owner-directed HDD/SSD-only first-flash preflight: verified deterministic exact existing EXP01 identity profile with original owner source, W08 pinned builder, output SHA e46835f9..., 4 W2 CODE bytes+32 metadata, no export; published IDENTITY-ONLY-FIRST-TRIAL-PREFLIGHT-20261204.md and documented actual B1 unknown limitation.",
-    "Owner-directed standard read-only SCSI B1 USB verification plan and optional Windows PowerShell before/after script authored and pinned in PR11, with explicit PDn mapping/unsupported page handling; no host test or device operation."
+    "Owner-directed standard read-only SCSI B1 USB verification plan and optional Windows PowerShell before/after script authored and pinned in PR11, with explicit PDn mapping/unsupported page handling; no host test or device operation.",
+    "Sanitized owner uploaded before.zip exact per-file review: only PD1 USB 4TB reported SSD, PD0 host NVMe, bay2 intentionally empty so PD2 exit69 expected; PD1 supported-page B1 advertised but sg_vpd B1 exit97 malformed. Authored v2 read-only Windows SCSI diagnostic auto-skipping absent PDn and optionally raw 36-byte B1 standard INQUIRY, verified PD1-only scan pattern against actual owner evidence."
   ],
   "unfinished": [
     "Actual cold boot and autonomous reset/reconnect event admission; independent original/candidate compatibility, CODE/ABI placement and W08 qualification.",
@@ -391,7 +392,8 @@
     "020 narrowed 019 7CDD SFR mismatch for BOTH studied original caller branches to verified reconvergence; still require ordinary uninterrupted ingress and possible intervening IRQ/ROM/liveness, all explicit protection and cross-window preservation.",
     "Physical actual stock idle mechanism and naturally produced F07 producer/trigger; cannot infer edit efficacy from 64 instruction-turn native boot where no 6A99 hit. Requires independent evidence or separately permitted physical stage later.",
     "Minimal identity-only experimental first physical application is NOT ready: no independent external SPI backup/restore (EQ1/2) and no qualified guaranteed HDD B1 producer. Before first candidate EQ3 obtain stage-specific LEAD/AUDIT/W08 OWNER approval. Do not equate media unknown with Windows HDD.",
-    "Owner-machine dry run of read-only sg_vpd B1 per ORICO LUN not yet performed; Windows sg3_utils pass-through compatibility unknown, and bridge may not expose B1. Runtime PowerShell script not tested on Windows."
+    "Owner-machine dry run of read-only sg_vpd B1 per ORICO LUN not yet performed; Windows sg3_utils pass-through compatibility unknown, and bridge may not expose B1. Runtime PowerShell script not tested on Windows.",
+    "Owner-supplied PD1 sg_vpd B1 returns exit97 malformed (probably STANDARD INQUIRY), although supported VPD page0 lists bdc. Need one bounded raw read-only INQUIRY to establish actual bytes or pass-through issue; no actual 0xB1 code can be inferred."
   ],
   "discarded_hypotheses": [
     "Do not globally suppress D695, reset, STOP/FLUSH, or set mode0E; no guessed rail or fixed RPM/TRIM inference.",
@@ -414,7 +416,8 @@
     "020 covers original 7CDD JNB two software branches only to native 5905/5AEB and next opcode; synthetic XDATA3400 00/01 and manual scheduling, no physical or global ABI proof.",
     "021 native original W2 64 foreground turns are model instruction cycles, NOT wall-clock idle, physical disk spindle stop or a natural USB/IRQ admission to F07. Matching states there is non-activation evidence, not full G2 qualification.",
     "Existing exact F01/F02 dry-run identity image only suppresses B1=0001 false-SSD in scoped fixtures; may leave 0000 unknown and cannot guarantee Windows MediaType=HDD. Separate G3 stock restore and physical experiment not yet run.",
-    "Read-only standard SCSI INQUIRY EVPD page B1 is bridge-advertised and must be correlated with Get-PhysicalDisk (driver) and if possible actual ATA word217. USB FA stock readback is not external unbrick/restore. User's stated intent does not resolve flash chip electrical safety or independent stage approval."
+    "Read-only standard SCSI INQUIRY EVPD page B1 is bridge-advertised and must be correlated with Get-PhysicalDisk (driver) and if possible actual ATA word217. USB FA stock readback is not external unbrick/restore. User's stated intent does not resolve flash chip electrical safety or independent stage approval.",
+    "Owner bay 2 is intentionally empty; sg_vpd PD2 exit69 is not firmware/disk failure. No raw sg_raw B1 reply provided yet; Windows 4TB MediaType SSD established from original."
   ],
   "open_questions": [
     "Real host tag and queue-generation producers, actual IRQ admission, counter semantics and index stability; actual response delivery and durable media behavior.",
@@ -675,8 +678,18 @@
     "W06 physical board mapping and isolated measurement not authorized/established; actual DIAG050 read-only evidence reconciled but not rail or nonvolatile proof.",
     "019 scoped 7CDD four-SFR difference remains factual, but 020 proves native reconvergence at both selected first-consumer frontiers. Global IRQ/ROM/original caller liveness still unqualified; NOT a new formal AUDIT blocker or release clearance."
   ],
-  "next_action": "First user step before any physical flashing: Windows elevated sg_scan -b -s, read-only sg_vpd --page=bdc PD<n> for both verified ORICO LUNs and Get-PhysicalDisk snapshot, or run new diag_hdd_identity_readonly.ps1 with -Devices PDx,PDy -Stage before. Interpret 0001 SSD vs 0000 unknown vs proper nonzero RPM; Windows MediaType separate. If supported, collect actual drive ATA IDENTIFY (read-only) for corroboration. Independently LEAD/DIAG/AUDIT organize stage-specific EQ1 board electrical/flash identity, full original programmer backup, then EQ2 permitted stock restore and full readback. User confirmed intent to try but no stage-specific hardware electrical proof, EQ3 admission or export; no hardware commands/firmware output until gates. No false HDD guarantee from F01/F02.",
+  "next_action": "First user step (no additional SPI inquiries/questions): optional direct read-only PD1 standard SCSI INQUIRY `sg_raw --readonly --request=36 PD1 12 01 B1 00 24 00`, or v2 script `-Devices PD1 -Stage before -ProbeRawB1` only once; analyze observed raw bytes or failure, distinguish VPD B1 advertised from valid B1 content. Owner has only one HDD inserted; never test PD2 as if present. Next evidence for actual HDD classification remains B1/Windows before-after and ATA Word217 physical mapping, not firmware patch success assumption. EQ authorization unchanged; do not push modified flash image.",
   "details": [
+    {
+      "path": "research/recovery/classic/diag_hdd_identity_readonly_v2.ps1",
+      "commit": "f85d07339d1617e3de4d52bc3745bd0934ed4750",
+      "blob": "742bce275cc9cb96686df7953879a0017603103c"
+    },
+    {
+      "path": "research/recovery/classic/USB-IDENTITY-OWNER-PD1-ONE-BAY-20261204.md",
+      "commit": "b698d50931555438326f146aa9ea43776d17b75f",
+      "blob": "e23f5648aef34fb30e0ed0dd9119538972ebc5b7"
+    },
     {
       "path": "research/recovery/classic/diag_hdd_identity_readonly.ps1",
       "commit": "f65def586520ba085f14d38bf798dd55dd61cda6",
