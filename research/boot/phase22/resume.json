@@ -9,8 +9,8 @@
     1,
     17
   ],
-  "verified_checkpoint": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
-  "observed_head": "1203dcee3580abd167d14764e01c25a203c88521",
+  "verified_checkpoint": "37eea3ddcea2907e70f369cadb4d804a8894aaa2",
+  "observed_head": "37eea3ddcea2907e70f369cadb4d804a8894aaa2",
   "owned_paths": [
     "research/boot/ except research/boot/diag/"
   ],
@@ -73,7 +73,7 @@
   ],
   "goal": "Faithful reconstruction of original JMS561U/0565 105.1.0.7 W1/W2, including original faults, through semantic C/ASM, HAL, scheduler, ROM ABI and qualified target build. Correction experiments separate; W05/CLASSIC and W08 own placement and image changes.",
   "understanding": "Original W2 views match; machine lift is not independent semantic source. W1 codec/inner checksums previously verified. Context discovery selector and stored context differ; actual physical mapping not proven. J3q connected reset-clear->double IDENTIFY->capacity->B1 showed zero RPM writes after reset in tested chain; TRIM override explains conditional false SSD. J3r separate experimental corrected RPM policy, not patched firmware.",
-  "current_state": "Phase24W complete: all 4 remaining ordinary direct D4B3 callers C27D/CC8E/D211/D5ED each verified 768 same-CPU cases; 3072 exact total,442368 steps, two matching original backups, 2 byte-oracle mutations detected. CRITICAL CC8E AB00 dual-DPTR reverse copy6300→342C (initial wrong direction rejected), then 6312→343C before D3CD zero. C27D inverse342C→6300 and dynamic3513 header. Phase24X 384 persistent CPU/XDATA two-command sessions,768 calls,145536 original steps; both backups exact and latch re-arms without state reseed. Exact semantic C compiles SDCC4.5 individual small/large. All7 ordinary lexical direct D4B3 sites now have bounded original-reference paths; actual parent IRQ/USB/DMA ownership unknown. DIAG8AA advanced 858E/7CFC/E8 parent-provenance research independently; no asserted equivalence to W01 D4B3 owner.",
+  "current_state": "Phase24W complete: all 4 remaining ordinary direct D4B3 callers C27D/CC8E/D211/D5ED each verified 768 same-CPU cases; 3072 exact total,442368 steps, two matching original backups, 2 byte-oracle mutations detected. CRITICAL CC8E AB00 dual-DPTR reverse copy6300→342C (initial wrong direction rejected), then 6312→343C before D3CD zero. C27D inverse342C→6300 and dynamic3513 header. Phase24X 384 persistent CPU/XDATA two-command sessions,768 calls,145536 original steps; both backups exact and latch re-arms without state reseed. Exact semantic C compiles SDCC4.5 individual small/large. All7 ordinary lexical direct D4B3 sites now have bounded original-reference paths; actual parent IRQ/USB/DMA ownership unknown. DIAG8AA advanced 858E/7CFC/E8 parent-provenance research independently; no asserted equivalence to W01 D4B3 owner. Phase24Y pinned original W2 ordinary lexical parent map:19 exact LCALL/LJMP edges (C27D7/CC8E8/D2112/D5ED2), CC8E seven 7098-bit0 gates plus exceptional B71C 7098-bit5 AND 632C-bit1-clear, D5ED both7E09-zero gates. Two static incorrect oracles rejected; no actual parent event provenance.",
   "active_tasks": [
     "Legacy issue #1 / PR14 reconstruction; formal TASK sequence reserved by LEAD, not assigned here."
   ],
@@ -103,12 +103,13 @@
     "24U ordinary static seven D4B3 and seven D724 lexical candidate pairs; five D4C7 sites; explicit 0B set/clear limited source inventory.",
     "24V B2EA third direct D4B3 callsite, 12-byte distinct342C descriptor, fixed0F header,768 exact comparisons and negative controls.",
     "24W all remaining four direct D4B3 handlers original-reference bounded (3072 cases), reverse CC8E dual-DPTR copy found and corrected; two mutations rejected; SDCC small/large exact compile.",
-    "24X connected C27D↔CC8E reverse buffer roundtrip 384 sessions/768 calls with retained CPU/IE/E8/XDATA and exact two-backup results."
+    "24X connected C27D↔CC8E reverse buffer roundtrip 384 sessions/768 calls with retained CPU/IE/E8/XDATA and exact two-backup results.",
+    "24Y 19 exact original W2 lexical parent entries with guarded CC8E/D5ED classification and two negative static controls."
   ],
   "unfinished": [
-    "Trace natural parent-caller provenance from seven direct D4B3 entries, especially C27D vs CC8E buffer producer/consumer and 3513/6312 owner fields. Independent original IRQ/transport event source unresolved.",
-    "Classify real indirect/ROM/IRQ D4B3 and D4C7 producers; compare DIAG8X-Z/EMU same-CPU IRQ without equating synthetic sites.",
-    "Independent native-original replay, actual memory/IRQ/DMA/USB/hardware, target joint placement/ABI/worst-case stack, F03/F05, formal G0-G6 and export approval."
+    "Trace actual parent entry/event producer for CC8E 7098-bit0 and exceptional7098-bit5/632C-bit1, plus D5ED 7E09-zero, under original CPU with explicit origin and independent EMU/DIAG corroboration.",
+    "Determine memory ownership/producer for 6300..6312, 342C..343C and 3513 across actual two-way C27D/CC8E paths; no external DMA/USB/IRQ acknowledgement yet.",
+    "Independent native-original replay, indirect/ROM callers, full target IRQ/HAL ABI/ROM placement/worst-case stack, physical and F03/F05/export qualification remain OPEN."
   ],
   "discarded_hypotheses": [
     "TRIM alone determines disk type (J3q/J3r).",
@@ -122,7 +123,8 @@
     "All seven lexical ordinary direct D4B3 callsites have bounded isolated witnesses; no proof of indirect/ROM/hardware or natural dynamic caller coverage.",
     "CC8E uses reversed AB00 dual-DPTR 6300→342C, captures prior6312 before D3CD zeros; tested stable memory only. Second command injects entry PC and return sentinel, no actual event producer.",
     "Observed IE/E8 restoration after D724 for synthetic fresh latch; physical interrupt nesting, register ownership, USB/DMA completion/freshness and release not qualified.",
-    "Only individual SDCC small/large target source compiles, not joint target link or actual production ABI/stack/placement. F03/F05 and export holds remain."
+    "Only individual SDCC small/large target source compiles, not joint target link or actual production ABI/stack/placement. F03/F05 and export holds remain.",
+    "Phase24Y ordinary direct-parent lexical graph 19 edges is not dynamic or exhaustive, despite exact anchored source hashes and negative controls."
   ],
   "open_questions": [
     "Physical context/bay/LUN mapping and fresh IDENTIFY ownership.",
@@ -1081,6 +1083,47 @@
       "oracle": "Exact owner-tested C blob checked by git hash-object on server; compiler exit and output SHA256",
       "engine": "SDCC mcs51 source-only assigned w01 scratch",
       "negative_controls": []
+    },
+    {
+      "id": "W01-24Y-direct-parent-lexical-map",
+      "source": [
+        {
+          "commit": "37eea3ddcea2907e70f369cadb4d804a8894aaa2",
+          "path": "research/boot/phase22/w2_direct_parent24.py",
+          "blob": "c331164fe6427d04496e50b1a2ecd31c08bdd6a7"
+        },
+        {
+          "commit": "37eea3ddcea2907e70f369cadb4d804a8894aaa2",
+          "path": "research/boot/phase22/w2_direct_parent24.json",
+          "blob": "23ee51be0462618a235a7bbc27381d5affe6c20e"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Private local only; extracted manifest rechecked; rehash on resume; original raw and lift hashes revalidated during 24W/X owner-local paired original runs; not transferred"
+        }
+      ],
+      "command": "python3 research/boot/phase22/w2_direct_parent24.py /owner-local/phase16; negative --wrong-guard and --wrong-dptr (nonzero expected)",
+      "tool_versions": {
+        "Python": "3.13.5"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exactly19 direct lexical sites, CC8E seven bit0 gates+one bit5/632C bit1 exceptional, D5ED two 7E09-zero gates; opposite dual-DPTR orientations; wrong guard/DPTR oracles rejected",
+      "actual": "7 C27D,8 CC8E,2 D211,2 D5ED exact direct edges;7/7 7098-bit0,1 special B71C joint gate,2/2 7E09-zero; two wrong oracle rejections",
+      "result_sha256": "37ce4983ba6af5562075379db0220a78b1db438ee0936941d076f78e2ab706ab",
+      "limitations": [
+        "Pinned ordinary generated original W2 assembly only, exact static LCALL/LJMP lexical edges and local guards; no indirect/ROM/hardware or real dynamic reachability evidence."
+      ],
+      "oracle": "Exact pinned literal original W2 disassembly/known expected byte instruction positions",
+      "engine": "source-only Python static verifier",
+      "negative_controls": [
+        "uniform CC8E 7098 bit0 gate incorrectly expected8 rejected",
+        "incorrect same dual-DPTR orientation oracle rejected"
+      ]
     }
   ],
   "blockers": [
@@ -1089,7 +1132,7 @@
     "Independent original native replay of these semantic modules not performed.",
     "F03/F05 formal blockers and release gates unchanged."
   ],
-  "next_action": "Investigate natural parent-call and event admission for C27D/CC8E reverse buffer roundtrip, ownership of XDATA6300 and 342C / 3513 /6312, and D4C7 caller graph. Cross-check newly independent EMU same-CPU IRQ/DIAG X7CFC evidence without asserting physical source. Add bounded original parent-call witnesses and target semantic wiring if meaningful; avoid redundant matrices, no hardware or firmware.",
+  "next_action": "Investigate natural parent-gated original B6D4/8477/AC68/other CC8E paths (7098 bit0 versus B71C bit5+632C bit1) and 7E09-zero D5ED entry, preferably with bounded same-CPU native original traces; correlate DIAG8AA x7CFC/E8 and EMU same-CPU IRQ without conflating hardware registers. Follow XDATA6300/342C producer-consumer semantics and keep physical/firmware gates closed.",
   "details": [
     {
       "commit": "e74cc4b8474f59edc3b0e91dd4e47cccf4205dae",
@@ -1275,6 +1318,31 @@
       "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
       "path": "research/boot/phase22/HANDOFF.md",
       "blob": "d6017ba5446534d5a9379b694a47ff77186f1531"
+    },
+    {
+      "commit": "37eea3ddcea2907e70f369cadb4d804a8894aaa2",
+      "path": "research/boot/phase22/w2_direct_parent24.py",
+      "blob": "c331164fe6427d04496e50b1a2ecd31c08bdd6a7"
+    },
+    {
+      "commit": "37eea3ddcea2907e70f369cadb4d804a8894aaa2",
+      "path": "research/boot/phase22/w2_direct_parent24.json",
+      "blob": "23ee51be0462618a235a7bbc27381d5affe6c20e"
+    },
+    {
+      "commit": "37eea3ddcea2907e70f369cadb4d804a8894aaa2",
+      "path": "research/boot/phase22/REPORT_24Y.md",
+      "blob": "441249dde4c999797c756f92b401e1b74ae0036f"
+    },
+    {
+      "commit": "37eea3ddcea2907e70f369cadb4d804a8894aaa2",
+      "path": "research/boot/phase22/reconstruction_registry24y.json",
+      "blob": "e1d7568cc7fdbc9b87d9b20c9f6ddc192cf5f6f0"
+    },
+    {
+      "commit": "37eea3ddcea2907e70f369cadb4d804a8894aaa2",
+      "path": "research/boot/phase22/HANDOFF.md",
+      "blob": "15206e4dad564489eee0c0c7e20416dff1c6498c"
     }
   ]
 }
