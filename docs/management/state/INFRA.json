@@ -8,8 +8,8 @@
   "issues": [
     17
   ],
-  "verified_checkpoint": "672ba5523dec3cdef01d3e7d45d637637f9cc594",
-  "observed_head": "672ba5523dec3cdef01d3e7d45d637637f9cc594",
+  "verified_checkpoint": "27bb105c840669257624e26035af65989db7183a",
+  "observed_head": "27bb105c840669257624e26035af65989db7183a",
   "owned_paths": [
     "docs/infra/",
     "docs/management/state/INFRA.json",
@@ -126,7 +126,7 @@
   "local_inputs": [],
   "goal": "Maintain reproducible and economical infrastructure for existing workstreams, with safe CI, isolated compute, artifact provenance and deterministic automation.",
   "understanding": "ADR-0003 accepted; LEAD owns operations, INFRA tooling/CI/compute. TASK-17-006 selects owner-provided persistent source-only Termalin host over idle disposable ATL. Prior exact results and four AUDIT blockers preserved.",
-  "current_state": "Persistent Ubuntu24.04 host ready: 2vCPU/3.8GiB RAM/38GiB root, 2GiB swap, 30GiB free at sample. Six separate role worktrees plus main, common /srv/orico-lab, unprivileged orico-run wrapper with cooperative lock and timeout. Ghidra12.2/JDK25 eight profiles and new-host synthetic import PASS, EMU library build/load PASS, SDCC4.5 cache and Rust1.91.1 ready. ATL Stopped, $0.460318 remaining, no cost incurred there. Actual cross-chat attachment pending. Follow-up: actual source build/load on current EMU fa91e34 GCC13.3 PASS, new Ghidra synthetic API probe FAIL on rollback of existing comment despite actual import/exit0; wrong-identity second part NOT RUN. Preserve original-dependent gate. Canonical and second hash-verified toolchain 12 key files match; avoid duplicate provisioning. Parallel follow-up supersedes old single compute lock policy: root Termalin orico-run launches nonroot transient systemd cgroups, two heavy slots, per-role exclusive lease, separate light jobs, queue wait180s, total parent CPU180%, RAM3200MiB, swap512MiB. Actual five-command overlap/queue/role-lock test PASS; no pending services. Exact old runner backup retained.",
+  "current_state": "Persistent Ubuntu24.04 host ready: 2vCPU/3.8GiB RAM/38GiB root, 2GiB swap, 30GiB free at sample. Six separate role worktrees plus main, common /srv/orico-lab, unprivileged orico-run wrapper with cooperative lock and timeout. Ghidra12.2/JDK25 eight profiles and new-host synthetic import PASS, EMU library build/load PASS, SDCC4.5 cache and Rust1.91.1 ready. ATL Stopped, $0.460318 remaining, no cost incurred there. Actual cross-chat attachment pending. Follow-up: actual source build/load on current EMU fa91e34 GCC13.3 PASS, new Ghidra synthetic API probe FAIL on rollback of existing comment despite actual import/exit0; wrong-identity second part NOT RUN. Preserve original-dependent gate. Canonical and second hash-verified toolchain 12 key files match; avoid duplicate provisioning. Parallel follow-up supersedes old single compute lock policy: root Termalin orico-run launches nonroot transient systemd cgroups, two heavy slots, per-role exclusive lease, separate light jobs, queue wait180s, total parent CPU180%, RAM3200MiB, swap512MiB. Actual five-command overlap/queue/role-lock test PASS; no pending services. Exact old runner backup retained. Owner requested VPS backup for overnight deletion/recovery. 17 nonbare worktrees and local dirty/untracked changes; project approx3.8GiB. Manual encrypted Termalin job drafted, owner confirmation required, no successful archive. Recovery inventory and scripts staged on server and GitHub, live --check PASS; actual recovery --activate NOT RUN. Do not delete until final quiescent successful off-host backup and retention verified.",
   "active_tasks": [
     "Legacy #17 / PR34 infrastructure continuity",
     "TASK-17-006 submitted for LEAD acceptance"
@@ -136,7 +136,8 @@
     "TASK-17-005 exact 52 records/46 pins/201 aliases validation, EMU native suite, Ghidra synthetic and PR39 review (historical report)",
     "TASK-17-006 persistent host setup, seven worktrees, shared tools, native library smoke, real headless import, cooperative lock test, resource decision",
     "New-host actual EMU build/load PASS; GHIDRA new API rollback failure captured as technical evidence, no source changes.",
-    "Installed and qualified bounded parallel dispatcher: two concurrent heavy jobs, light overlap, queued third heavy, same-role serialized, resource limits and stdin/exit status PASS."
+    "Installed and qualified bounded parallel dispatcher: two concurrent heavy jobs, light overlap, queued third heavy, same-role serialized, resource limits and stdin/exit status PASS.",
+    "Prepared project-scoped encrypted backup draft, exact recovery scripts, current inventory and validated tool/config hash checks; no deletion."
   ],
   "unfinished": [
     "Independent EMU/GHIDRA cross-chat access confirmation and host reboot persistence check (no reboot authorized)",
@@ -145,7 +146,8 @@
     "Existing CI version reconciliation needs separately approved scope; no new workflow/manual dispatch",
     "Actual new-chat recovery drill and full global semantic registry acceptance NOT RUN",
     "GHIDRA resolves synthetic transaction rollback failure before claiming annotation qualification; second identity gate not reached.",
-    "Two Ghidra installs coexist; coordinate cleanup when unused; no unapproved deletion."
+    "Two Ghidra installs coexist; coordinate cleanup when unused; no unapproved deletion.",
+    "Owner confirmation of Termalin encryption job, quota/retention verification, final quiet checkpoint and successful encrypted archive; replacement-host restore NOT RUN."
   ],
   "discarded_hypotheses": [
     "Repeated idle ATL provisioning cannot guarantee cross-chat availability or durability",
@@ -477,6 +479,45 @@
       "negative_controls": [
         "Same-role contention waits, third heavy waits, intentional exit23 preserved"
       ]
+    },
+    {
+      "id": "vps-recovery-live-check",
+      "source": [
+        {
+          "commit": "27bb105c840669257624e26035af65989db7183a",
+          "path": "docs/infra/VPS-BACKUP-RESTORE.md",
+          "blob": "14ed2b9e41b5b1aa3d4d658d561cfa3fa26b3494"
+        },
+        {
+          "commit": "27bb105c840669257624e26035af65989db7183a",
+          "path": "docs/infra/restore-orico.sh",
+          "blob": "3896e674b914d4a7285ecc70de5e3e8d54c79c29"
+        },
+        {
+          "commit": "27bb105c840669257624e26035af65989db7183a",
+          "path": "docs/infra/capture-inventory.sh",
+          "blob": "a94ca32b0bee6bb9c1c2dfdb8024dfde48642ef0"
+        }
+      ],
+      "inputs": [],
+      "command": "bash -n capture-inventory.sh; bash -n restore-orico.sh; capture-inventory.sh; restore-orico.sh --check",
+      "tool_versions": {
+        "OS": "Ubuntu 24.04",
+        "JDK": "25.0.5.1",
+        "Ghidra": "12.2",
+        "SDCC": "4.5.0 #15242"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Current inventory and tool/config checks pass without restoring or changing active project",
+      "actual": "All 3 configuration hashes and 2 pinned Debian package hashes PASS; tool versions and 17 nonbare worktree listing confirmed; inventory written",
+      "result_sha256": null,
+      "limitations": [
+        "No completed external archive; owner must confirm encryption; restore --activate/replacement host NOT RUN"
+      ],
+      "oracle": "Observed SHA256 and actual tool versions/metadata",
+      "engine": "bash and coreutils",
+      "negative_controls": []
     }
   ],
   "blockers": [
@@ -484,7 +525,7 @@
     "Four existing AUDIT blockers unchanged; no firmware promotion",
     "New GHIDRA rollback failure on synthetic project, not environment unavailability; role-owned correction."
   ],
-  "next_action": "LEAD and roles consume current parallel dispatcher instructions, use existing orico-run syntax, --light for genuinely small checks, default/heavy for compute, no independent system changes or ATL restart. GHIDRA rollback failure remains role-owned. Preserve exact checkpoints and original-input restrictions.",
+  "next_action": "Owner confirms encrypted backup job in Termalin cabinet. When developers finish and no new jobs submit, refresh inventory and trigger final manual backup; verify completed archive accessible outside VM and retained after deletion before owner deletes VPS. Use recovery instructions and fresh connector next session. Existing research and AUDIT gates unchanged.",
   "details": [
     {
       "commit": "d5b7f33bb1767f717a793d81c4ccc604a91e0838",
@@ -525,6 +566,21 @@
       "commit": "672ba5523dec3cdef01d3e7d45d637637f9cc594",
       "path": "docs/infra/orico-run-worker.sh",
       "blob": "ab6994491487912f42bf2f26e144d16981e79096"
+    },
+    {
+      "commit": "27bb105c840669257624e26035af65989db7183a",
+      "path": "docs/infra/VPS-BACKUP-RESTORE.md",
+      "blob": "14ed2b9e41b5b1aa3d4d658d561cfa3fa26b3494"
+    },
+    {
+      "commit": "27bb105c840669257624e26035af65989db7183a",
+      "path": "docs/infra/restore-orico.sh",
+      "blob": "3896e674b914d4a7285ecc70de5e3e8d54c79c29"
+    },
+    {
+      "commit": "27bb105c840669257624e26035af65989db7183a",
+      "path": "docs/infra/capture-inventory.sh",
+      "blob": "a94ca32b0bee6bb9c1c2dfdb8024dfde48642ef0"
     }
   ]
 }
