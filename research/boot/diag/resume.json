@@ -11,7 +11,7 @@
     17
   ],
   "verified_checkpoint": "1203dcee3580abd167d14764e01c25a203c88521",
-  "observed_head": "1203dcee3580abd167d14764e01c25a203c88521",
+  "observed_head": "024106909ca8a84a2219d0f32097c75c60aec8a8",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -667,7 +667,7 @@
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
   "understanding": "Original 0565/105.1.0.7, W2 logical XDATA vs MMIO vs image view distinct. Published 021 exact Flash backup, 030 five new scoped observations. Owner-local inputs remain private. Current role DIAG; LEAD assigns tasks; INT/AUDIT independently review, INFRA owns lifecycle. W01 same branch separate paths, CAS fast-forward only.",
-  "current_state": "DIAG.8aa original genuine two LCALL858E callsites (4BAF/C7E2) native direct upstream code 1280/39040 steps,1152 nested DED7 completed; same CPU native caller→software7CFC→synthetic IRQ before DED7→real caller return 2048/106240,256 conditional original ISR bit triad changes erased by DED7; correct D713 separate from D724: C7DC→D713 bit08 clear1024 callbackBB21, bit08 set2048 strict atomic SFR E8 at D71E, total3072/97280; D724 two distinct literal caller roots 256/1152,128 native return vs128 strict E8 D72F; natural original reset finite 4 profiles256 turns/185600 shows zero 858E/caller entries under selected model inputs only. Five exact repeated result files,6660 bounded scenarios/429312 original machine steps,13 negative wrong-oracle controls exit1. Hardware E8, IRQ and XDATA status unknown, EQ1/2 not admitted.",
+  "current_state": "DIAG.8ab independent native original SFR E8 two save/reset/restore channels: gate D49F bit08 saves IE->soft05/04, strict D4AC read E8 into6E; gate D4B3 bit0B saves IE->soft0A/09, strict D4C0 read E8 into6F; DC55 immediate write E8=02 and original D713/D724 E8 restore from6E/6F (DIAG8aa). Exact byte-literal E8 writes 0031=03,A968=02,D4DF=02,DC55=02, 25 direct DC55 callsites. Native 15 original gate caller sites,1920 scenarios/9600 steps,960 native RET already-latched,960 strict atomic E8 read traps when fresh; 29 actual direct/immediate source roots 1856 bounded cases/1792 steps,1856 strict atomic E8 write traps; A963 IE clear before A968 confirmed. Two positive logs byte-identical,7 negative oracles exit1. No physical E8 semantics or fully executed save/restore path, W01 C-lift prior proof distinct; EQ1/2 not admitted.",
   "active_tasks": [
     "legacy #1 DIAG, PR14; no assigned new TASK ID"
   ],
@@ -705,7 +705,8 @@
     "DIAG.8x original PC8663 SETB EA 04→84 and natural scheduler bit10/pointer runtime; native state-preserving fork simulated IRQ refusal/admission; direct 7CE0/7CD0/7CD4 literal status sources",
     "DIAG.8y: original native first-EA DD22 event guard erase time window and two explicit XDATA7CE0 ack semantics; 832 native test states, 4 mutants rejected",
     "DIAG.8z: two original IRQ requests on single native CPU, source-qualified original XDATA7CFC software writer at858E/8593, original IRQ aux flag7D/7C/75 path, compare hypothetical ordinary vs W1C models",
-    "DIAG.8aa: real stock 858E LCALL callers and XDATA source/D ED7 return, native explicit IRQ flag erase, distinguish D713/D724 and strict E8 frontiers, finite natural no-hit audit"
+    "DIAG.8aa: real stock 858E LCALL callers and XDATA source/D ED7 return, native explicit IRQ flag erase, distinguish D713/D724 and strict E8 frontiers, finite natural no-hit audit",
+    "DIAG.8ab native direct original W2 SFR E8 paired save IE/E8 state gates D49F/D4B3 and all eight literal E8 read/write sites; 3776 bounded cases,2 reproducible original-native scripts,7 negative oracles, strict unknown hardware side effects"
   ],
   "unfinished": [
     "Actual autonomous timer admission, clock producer, original setter/commit and reconnect execution chain",
@@ -764,7 +765,8 @@
     "W1C and ordinary-byte XDATA7CFC models are alternative counterfactual virtual bus semantics; no physical write side-effect measured.",
     "Original D713 bit08-set SFR E8 PC D71E and separate original D724 bit0B-set SFR E8 PC D72F are intentionally STRICTLY UNMODELED; atomic trap at original instruction. No completed callback/side-effect claimed after either trap.",
     "Bounded natural-reset no-hit is only 4 original virtual startup contexts×64 foreground turns; not globally unreachable machine code or proof physical events cannot reach it.",
-    "Pinned native EMU ABI15 shares original code/virtual bus hypotheses across positive tests; reproducibility plus negative oracles do not independently validate real silicon behavior."
+    "Pinned native EMU ABI15 shares original code/virtual bus hypotheses across positive tests; reproducibility plus negative oracles do not independently validate real silicon behavior.",
+    "8ab real original D49F/D4B3 source bytes and DC55 literal callsites are tested from manually selected PC fixtures. Native ABI15 traps before actually reading/writing SFR E8; full E8 save/restore completion modeled in separate W01 C-lift only, no real chip semantics or hardware validation."
   ],
   "open_questions": [
     "Which physical discovery event/selector maps to observed logical LUN? W01 J3w AEA8/first query unresolved.",
@@ -1514,7 +1516,7 @@
   "blockers": [
     "Operational waiting exit and inter-window exchange not established; physical qualification and formal gates unchanged."
   ],
-  "next_action": "Investigate true hardware role of SFR E8 and exact source/silicon mappings for D713 and D724 (do not skip atomic traps); seek real original upstream stimulus to 4B91/C7DC and independent x7CFC/7CE0 IRQ delivery evidence. EQ1 stock-only paper remains NOT ADMITTED.",
+  "next_action": "Independently identify silicon/ROM semantics and readback side effects for vendor SFR E8, then scope possible model for D4AC/D4C0/DC55/D71E/D72F without weakening strict unmodeled hardware trap or promoting physical permission. Seek natural event caller admission separately; EQ1/2 NOT ADMITTED.",
   "details": [
     {
       "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
