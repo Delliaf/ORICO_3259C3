@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-GHIDRA-legacy20-022",
+  "revision": 1,
+  "task_id": "legacy-issue-20",
+  "role": "GHIDRA",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W07-ghidra-jms56x",
+  "checkpoint": "941e239d4224454a38ad47a32ccc917464c722f3",
+  "source": [
+    {
+      "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+      "path": "tools/ghidra-jms56x/original_w2_status000f_literal_provenance.py",
+      "blob": "c7b68461bfecc4630ab02a2ae16ed39368156cb1"
+    },
+    {
+      "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+      "path": "tools/ghidra-jms56x/original_w2_status000f_writers_native.c",
+      "blob": "ea375ba9e8d6bc136cdd4114c04b89508fcad3ab"
+    },
+    {
+      "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+      "path": "tools/ghidra-jms56x/OriginalW2Status000FWritersReplay.java",
+      "blob": "10f37849457a22981ed3ccddd30735cc3ae3fedb"
+    },
+    {
+      "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+      "path": "tools/ghidra-jms56x/test_original_w2_status000f_writers.sh",
+      "blob": "b86d2eea918948fefcc3e34c769805ba35f04d6e"
+    },
+    {
+      "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+      "path": "tools/ghidra-jms56x/original_w2_b7f2_status_model_native.c",
+      "blob": "484153d7c0624bb30b27eec8b879a756a0114bb8"
+    },
+    {
+      "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+      "path": "tools/ghidra-jms56x/OriginalW2B7F2StatusModelReplay.java",
+      "blob": "e9d71b0288665ca5b5aaf698d9b2e1718d416f8f"
+    },
+    {
+      "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+      "path": "tools/ghidra-jms56x/test_original_w2_b7f2_model.sh",
+      "blob": "4d704a0d0741f888278ed3a947f99511932ff069"
+    },
+    {
+      "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+      "path": "tools/ghidra-jms56x/w2-status000f-writers-original-results.json",
+      "blob": "935e240bc1b5ea413b9242984ef02a016d17c8ab"
+    },
+    {
+      "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+      "path": "tools/ghidra-jms56x/w2-b7f2-model-original-results.json",
+      "blob": "2427938b2080569fb579a96f919738d771713641"
+    },
+    {
+      "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+      "path": "tools/ghidra-jms56x/W2_STATUS000F_WRITER_AND_B7F2_EVIDENCE.md",
+      "blob": "6e4d4e2a2c9bc8309aafaebad4e858fcf016763c"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "99ae499e25af8d170dede530bdd6968c6da610fd",
+      "path": "tools/ghidra-jms56x/w2-dispatch-status-original-results.json",
+      "blob": "4f375206ba8581989f7d53656bb56f6f5ee83776"
+    },
+    {
+      "commit": "99ae499e25af8d170dede530bdd6968c6da610fd",
+      "path": "tools/ghidra-jms56x/W2_ORIGINAL_DISPATCH_STATUS_CHAIN.md",
+      "blob": "49e3e68b9f84882d7f63e52a527bdf55e9bb4a81"
+    },
+    {
+      "commit": "99ae499e25af8d170dede530bdd6968c6da610fd",
+      "path": "tools/ghidra-jms56x/w2-status-original-results.json",
+      "blob": "923bec119f7666ea4c315ac65499f518f1051fe5"
+    },
+    {
+      "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+      "path": "tools/ghidra-jms56x/original-decompile-results.json",
+      "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+    },
+    {
+      "commit": "a9500d63849bcc38a37e25fb5a384d69c82762b7",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "a9500d63849bcc38a37e25fb5a384d69c82762b7",
+      "path": "emulator/core/cpu.h",
+      "blob": "b6ef4ddde296a36a0ecaf445ec343754b61c198b"
+    },
+    {
+      "commit": "a9500d63849bcc38a37e25fb5a384d69c82762b7",
+      "path": "emulator/core/w1_cpu.h",
+      "blob": "6531553378c6b952ba20e4a86b016140fcd49eb8"
+    },
+    {
+      "commit": "a9500d63849bcc38a37e25fb5a384d69c82762b7",
+      "path": "emulator/docs/E4A_W2_STATUS000F_SOURCES.md",
+      "blob": "307299a63f4bb3206960586496284cd36ed0ed93"
+    },
+    {
+      "commit": "33921afd46ef971321b8e613973c08d084641773",
+      "path": "research/boot/phase22/REPORT_24S.md",
+      "blob": "8dedf0c2a419a9ff598be2a970c095286792f891"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/core/cpu.c",
+      "blob": "9d415598e8aec1af21f6a8b890dcf1ed4c6e3820"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "GHIDRA-W2-STATUS000F-ORIGINAL-LITERAL-AND-FIVE-WRITERS",
+      "source": [
+        {
+          "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+          "path": "tools/ghidra-jms56x/original_w2_status000f_literal_provenance.py",
+          "blob": "c7b68461bfecc4630ab02a2ae16ed39368156cb1"
+        },
+        {
+          "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+          "path": "tools/ghidra-jms56x/original_w2_status000f_writers_native.c",
+          "blob": "ea375ba9e8d6bc136cdd4114c04b89508fcad3ab"
+        },
+        {
+          "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+          "path": "tools/ghidra-jms56x/OriginalW2Status000FWritersReplay.java",
+          "blob": "10f37849457a22981ed3ccddd30735cc3ae3fedb"
+        },
+        {
+          "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+          "path": "tools/ghidra-jms56x/test_original_w2_status000f_writers.sh",
+          "blob": "b86d2eea918948fefcc3e34c769805ba35f04d6e"
+        },
+        {
+          "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+          "path": "tools/ghidra-jms56x/w2-status000f-writers-original-results.json",
+          "blob": "935e240bc1b5ea413b9242984ef02a016d17c8ab"
+        },
+        {
+          "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+          "path": "tools/ghidra-jms56x/W2_STATUS000F_WRITER_AND_B7F2_EVIDENCE.md",
+          "blob": "6e4d4e2a2c9bc8309aafaebad4e858fcf016763c"
+        }
+      ],
+      "inputs": [],
+      "command": "Owner-isolated orico-run --heavy ghidra sh test_original_w2_status000f_writers.sh GHIDRA_ROOT ORIGINAL_PRIVATE_GHIDRA_SCRATCH PINNED_OLDER_EMU_CORE PINNED_CURRENT_EMU_CORE NEW_PRIVATE_OUTPUT: original W2 CODE and original Ghidra full P-code SHA, 13 instruction anchors, repeat original source census, five actual original writer roots, old/current strict native register-bus RAM mirror and hypothetical W1C, actual Ghidra original P-code RAM mirror, byte comparison of PC/ACC/B/PSW/SP/both DPTRs/DPS/256 IRAM/XDATA 000C..F, native repeat and two intentionally inverted XDATA oracles.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3",
+        "gcc": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "All13 original 000F literal anchors Ghidra-classified, five positive writer fronts, original mirror native/Ghidra full CPU/IRAM/XDATA equality, hypothetical W1C explicitly separate and model dependent.",
+      "actual": "13 pinned original literal DPTR000F instruction starts; 11 direct reads, four direct literal writes plus DB7B indirect INC DPTR lastFF,3012 original MOVX @DPTR,A starts and4169 original literal DPTR loads; bounded decoded linear positive five.640 native cases/2944 original machine steps/896 MOVX writes;320 independent Ghidra mirror cases/1472 steps/448 MOVX writes byte-identical SHA256 0ea96a2caf0a37d5b57ef80d205441510fde5ef5ae0766797426f781425f7519. Paired model results diverge on XDATA in256/320, equal64, CPU state identical; native repeat and two wrong-XDATA controls rejected.",
+      "result_sha256": "6b81479207278aa94308c4f96a9bb0aa1782552a0fdaaf181f20c23a1aa408c3",
+      "limitations": [
+        "Bounded original Ghidra logical CODE window57,189 bytes; not claimed exhaustive padded/archive CODE 65,520. 3012 MOVX writer sites not classified all effective pointer aliases. Ghidra tests mirror only, W1C counterfactual native only. No actual status source/MMIO semantics/physical IRQ, target C, disk/rail/firmware."
+      ],
+      "oracle": "Exact original private W2 CODE SHA, original full Ghidra P-code TSV SHA, original classified instruction starts and literal-DPTR written opcodes, independent actual Ghidra12.2 P-code vs two pinned native EMU 8051 cores; strict XDATA site/value bus and wrong oracle controls.",
+      "engine": "Original W2 legacy/current native CPU and independent actual Ghidra12.2 P-code, with strict synthetic XDATA RAM and hypothetical W1C bus",
+      "negative_controls": []
+    },
+    {
+      "id": "GHIDRA-W2-B7F2-DB7B-ORIGINAL-MODEL-SENSITIVE-BRANCH",
+      "source": [
+        {
+          "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+          "path": "tools/ghidra-jms56x/original_w2_b7f2_status_model_native.c",
+          "blob": "484153d7c0624bb30b27eec8b879a756a0114bb8"
+        },
+        {
+          "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+          "path": "tools/ghidra-jms56x/OriginalW2B7F2StatusModelReplay.java",
+          "blob": "e9d71b0288665ca5b5aaf698d9b2e1718d416f8f"
+        },
+        {
+          "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+          "path": "tools/ghidra-jms56x/test_original_w2_b7f2_model.sh",
+          "blob": "4d704a0d0741f888278ed3a947f99511932ff069"
+        },
+        {
+          "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+          "path": "tools/ghidra-jms56x/w2-b7f2-model-original-results.json",
+          "blob": "2427938b2080569fb579a96f919738d771713641"
+        },
+        {
+          "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+          "path": "tools/ghidra-jms56x/W2_STATUS000F_WRITER_AND_B7F2_EVIDENCE.md",
+          "blob": "6e4d4e2a2c9bc8309aafaebad4e858fcf016763c"
+        }
+      ],
+      "inputs": [],
+      "command": "Owner-isolated orico-run --heavy ghidra sh test_original_w2_b7f2_model.sh GHIDRA_ROOT ORIGINAL_PRIVATE_GHIDRA_SCRATCH PINNED_OLDER_EMU_CORE PINNED_CURRENT_EMU_CORE NEW_PRIVATE_OUTPUT: exact B7F2 original bit4 branch, original LCALL DB7B, four FF MOVX writes/INC DPTR, RET to B7FC, reread000F atB7FF, original JB ACC.4 branch; old/current native two MMIO hypotheses, independent original Ghidra P-code RAM mirror, full state trace and wrong state controls.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3",
+        "gcc": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Original nested LCALL/RET and selected XDATA000F reread modeled without fabricated physical status; RAM-mirror and W1C hypothesis can select different original next PCs.",
+      "actual": "128 native fixtures/1728 original instructions,96 original nested LCALL DB7B across models,64 independent Ghidra original RAM mirror fixtures/864 original instructions/48 original LCALL, exact full CPU/256 IRAM/XDATA state SHA256 ecb15ceb4355bb4accba2b64e244f32356ea446bb5231774525534c0b67ae599. 48/64 paired cases with bit4 set select RAM-mirror PC B829 vs hypothetical W1C PC B803,16/64 no bit4 both B829; two deliberately wrong native/Ghidra MMIO oracle controls rejected, repeat native and latest EMU byte exact.",
+      "result_sha256": "787e1a2a29f71fbc4cfdc930078728eb15b163d0dfcf5d463244d904f92c682f",
+      "limitations": [
+        "Original entry B7F2 selected synthetically; no physical000F register semantics, incoming hardware IRQ or ROM/scheduler status provenance. Stop before UART B803 and RET B829. Hypothetical W1C has no independent silicon/Ghidra peripheral model proof, no compiled C ABI or release."
+      ],
+      "oracle": "Exact pinned original W2 B7F2/B7F9/DB7B/B7FF/B800 instruction bytes and native actual ISA stack/frame, Ghidra12.2 original-P-code RAM mirror, old/current native two model bus and two wrong state oracles.",
+      "engine": "Original W2 native CPU older/current and independent actual Ghidra12.2 original P-code; explicitly counterfactual W1C only in native",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Five positive original 000F writer frontiers and B7F2 original DB7B nested reread validated across two differing synthetic MMIO models; one private original Ghidra CODE window only and conditional source provenance not full dynamic-DPTR alias proof. Independent Ghidra validates RAM mirror only, W1C native counterfactual. No physical status000F interpretation, real ISR/scheduler/USB/SATA/disk/power, or target source C/firmware safety proof. Classified structural coverage unchanged."
+  ],
+  "negative_results": [
+    "Two wrong XDATA oracles per technical stage independently rejected; 256/320 writers cases change XDATA across modeled MMIO hypotheses; 48/64 connected B7F2 cases change subsequent original PC. Physical MMIO interpretation unproven, so cannot promote either branch as actual silicon behavior. Formal AUDIT blockers unchanged."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "W01",
+    "EMU",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "941e239d4224454a38ad47a32ccc917464c722f3",
+    "path": "tools/ghidra-jms56x/W2_STATUS000F_WRITER_AND_B7F2_EVIDENCE.md",
+    "blob": "6e4d4e2a2c9bc8309aafaebad4e858fcf016763c"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
