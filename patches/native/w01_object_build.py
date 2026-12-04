@@ -153,7 +153,7 @@ def invoke(args,cwd,env,timeout=120):
     require('warning' not in (p.stderr+p.stdout).lower(),'compiler warning: '+p.stderr[-800:]+p.stdout[-800:])
     return p
 
-def build(source_root,package_cache,work=None,source_set="24lm"):
+def build(source_root,package_cache,work=None,source_set="24lm",emit_asm=False):
     """Return exact compiled artifacts and source/link manifest. No target image."""
     require(source_set in SOURCE_SETS,"unknown native source set")
     source_commit,sources,lib_name,expected_hal,expected_runtime=SOURCE_SETS[source_set]
@@ -190,12 +190,19 @@ def build(source_root,package_cache,work=None,source_set="24lm"):
                      '-c',source_name]
                 invoke(cmd,module,environment)
                 rel=read_regular(module/Path(source_name).with_suffix('.rel').name,MAX_OBJECT)
+                asm=(read_regular(module/Path(source_name).with_suffix('.asm').name,MAX_OBJECT)
+                     if emit_asm else None)
                 if source_set in EXTENSION_PINS:
                     require(sha(rel)==EXTENSION_PINS[source_set][source_name],
                             'W01 independent compiled-object pin mismatch: '+source_name)
                 defs,refs=symbols(rel,source_name)
                 rows[source_name]={'data':rel,'digest':sha(rel),'defines':sorted(defs),
                                    'references':sorted(refs)}
+                if emit_asm:
+                    require(b'.optsdcc -mmcs51 --model-small' in asm,
+                            'compiler emitted an unexpected target ASM format')
+                    rows[source_name]['asm']=asm
+                    rows[source_name]['asm_digest']=sha(asm)
                 defs_all|=defs;refs_all|=refs
             # SDCC deterministic archive is linkable without invented HAL stubs.
             archive=wd/lib_name
@@ -217,6 +224,9 @@ def build(source_root,package_cache,work=None,source_set="24lm"):
         for name in sorted(original):
             require(first[0][name]['data']==second[0][name]['data'],
                     'nonreproducible target object: '+name)
+            if emit_asm:
+                require(first[0][name]['asm']==second[0][name]['asm'],
+                        'nonreproducible emitted target HAL ABI assembly: '+name)
         manifest={
           'schema':1,'kind':'w01-w2-target-relocatable-components',
           'w01_source_commit':source_commit,
@@ -252,9 +262,17 @@ def build(source_root,package_cache,work=None,source_set="24lm"):
             manifest['source_set']=source_set
             manifest['independent_w01_rel_sha256']=EXTENSION_PINS[source_set]
             manifest['baseline_eight_modules_replaced']=False
+        if emit_asm:
+            manifest['real_sdcc_asm_emission_per_source']=2
+            for source,row in manifest['objects'].items():
+                row['asm_sha256']=first[0][source]['asm_digest']
+                row['asm_bytes']=len(first[0][source]['asm'])
         files={lib_name:first[1]}
         files.update({Path(n).with_suffix('.rel').name:first[0][n]['data']
                       for n in sorted(first[0])})
+        if emit_asm:
+            files.update({Path(n).with_suffix('.asm').name:first[0][n]['asm']
+                          for n in sorted(first[0])})
         return files,manifest
     if work is not None:
         work=Path(work).resolve()

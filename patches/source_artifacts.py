@@ -20,6 +20,7 @@ sys.path.insert(0, str(HERE / 'native'))
 import w01_object_build as native
 import standby_scope_review as standby
 import native_binding
+import native_abi
 
 
 def require(ok, message):
@@ -581,6 +582,51 @@ def inspect(root, pipeline_pin, native_pin=None, standalone_pin=None):
         else:
             require('binding_graph_sha256' not in pre_ref,
                     'native binding graph referenced without actual report')
+        if 'native_compiler_abi' in p:
+            ref=p['native_compiler_abi']
+            require(v_manifest is not None
+                    and pre_ref['actual_link_attempted'] is True
+                    and ref['pinned_asm_files']==15
+                    and ref['emitted_hal_callsite_count']==312
+                    and ref['actual_compiler_assembly_witness'] is True
+                    and all(ref[k] is False for k in (
+                        'qualified_external_hal_abi','qualified_rom_abi',
+                        'physical_memory_mapping_verified','image_exported')),
+                    'unqualified or inconsistent Native compiler ABI attestation')
+            emitted={}
+            source_rel={}
+            for manifest in (n,m,qr_manifest,short_manifest,v_manifest):
+                require(manifest['real_sdcc_asm_emission_per_source']==2,
+                        'Native assembly not compiled twice per source')
+                for source,row in manifest['objects'].items():
+                    raw=read('w01_abi_'+Path(source).with_suffix('.asm').name,
+                             native.MAX_OBJECT,row['asm_sha256'])
+                    require(len(raw)==row['asm_bytes'],
+                            'emitted Native assembly size mismatch')
+                    require(source not in emitted,'duplicate assembly source')
+                    emitted[source]=raw
+                    source_rel[source]=row['rel_sha256']
+            actual_rel={k:{**v,'rel_sha256':source_rel[k]}
+                        for group in pre['groups']
+                        for k,v in group['objects'].items()}
+            require(set(actual_rel)==set(emitted),
+                    'compiler ABI source object inventory mismatch')
+            computed=native_abi.make(emitted,actual_rel,pre['binding_graph'])
+            recorded=report('native_compiler_abi.json',ref['report_sha256'],256*1024)
+            require(recorded==computed
+                    and recorded['object_count']==15
+                    and recorded['emitted_hal_callsite_count']==312
+                    and recorded['xwrite_second_param_mov_count']==181
+                    and recorded['dptr_prelude_observed_count']==312
+                    and sum(v for k,v in recorded['hal_call_and_tail_branch_counts'].items()
+                            if k.startswith('ljmp '))==10,
+                    'compiler emitted HAL caller ABI differs from saved exact ASM')
+        else:
+            require(not any(
+                'asm_sha256' in row or 'asm_bytes' in row
+                for manifest in (n,m,qr_manifest,short_manifest,v_manifest)
+                if manifest is not None for row in manifest['objects'].values()),
+                'uncatalogued SDCC ASM artifact without ABI attestation')
         decl=pre['unlinked_area_declarations']
         require(decl['code_bytes_sum']==link_requirements['sum_unlinked_code_area_bytes']
                 and decl['direct_data_bytes_sum']==link_requirements['sum_unlinked_direct_data_area_bytes']
@@ -608,8 +654,9 @@ def inspect(root, pipeline_pin, native_pin=None, standalone_pin=None):
         require('native_prelink' not in p
                 and 'w01_w2_relocatable_qr' not in p
                 and 'w01_w2_relocatable_short' not in p
-                and 'w01_w2_relocatable_b2ea' not in p,
-                'unregistered native prelink or 24QR/24T/24V pointer')
+                and 'w01_w2_relocatable_b2ea' not in p
+                and 'native_compiler_abi' not in p,
+                'unregistered native prelink or 24QR/24T/24V or ABI pointer')
     require({x.name for x in root.iterdir()} == set(files), 'unexpected artifact directory entries')
     return {'kind':'saved-source-build-identity-review','files_sha256':files,
             'registered_profile_count':len(b['profiles']),

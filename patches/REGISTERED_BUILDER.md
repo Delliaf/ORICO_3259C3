@@ -330,3 +330,29 @@ or C ABI/stack/physical placement proof.
 
 See release/handoffs/2026-12-04-W08.52-native-binding-evidence.md for exact
 original-driven two-run results, negative controls and owner dependencies.
+
+## W08.53 — real SDCC caller-side HAL ABI evidence, not a HAL provider
+
+The full original-driven build-source supports opt-in
+--capture-native-abi with all five pinned W01 sets and --probe-native-link.
+The same real SDCC4.5.0 model-small -c pass emits and independently
+reproduces 15 actual .asm listings, stored as w01_abi_<source>.asm.
+Separate source/REL manifests pin exact assembly SHA256 and length.
+New pure native_abi.py checks 15 exact pinned original-source compiler
+assembly hashes, source/REL imports and actual HAL call/parameter forms.
+Saved source_artifacts.py independently reconstructs this report from
+saved assembler + actual RELs, refusing circularly rehashed forgeries.
+No external HAL implementation, physical CODE placement, ROM/IRQ ABI
+or firmware image is provided.
+
+Actual compiler text contains 312 static HAL call/tail-branch sites:
+three LCALL _jm_cread, 128 LCALL _jm_xread, 171 LCALL _jm_xwrite
+and ten LJMP _jm_xwrite. All selected sites have a visible DPTR prelude
+within the preceding 24 raw ASM lines, and there are exactly 181 MOV
+_jm_xwrite_PARM_2 writes for 181 static write sites. These static
+textual witnesses are not verified executable per-path dataflow or
+hardware calls, do not prove physical callee-side ABI or real MMIO.
+The opt-in builder emits 46 exact research-only files; two complete
+original-driven builds are byte-identical across all 46.
+Technical handoff and original negative controls:
+release/handoffs/2026-12-04-W08.53-compiler-caller-abi.md.

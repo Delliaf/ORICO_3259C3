@@ -48,7 +48,7 @@ def compile_from_pinned_packages(packages,work):
             name:digest(body) for name,body in codes.items()},'compiled module identity mismatch')
     return output,summary
 
-def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None,w01_sources=None,w01_extension_sources=None,probe_native_link=False,w01_qr_sources=None,w01_short_sources=None,w01_v_sources=None):
+def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None,w01_sources=None,w01_extension_sources=None,probe_native_link=False,w01_qr_sources=None,w01_short_sources=None,w01_v_sources=None,capture_native_abi=False):
     guard.owner_local()
     require(w01_extension_sources is None or w01_sources is not None,
             'Native extension requires pinned base W01 sources')
@@ -60,6 +60,8 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
             'Phase24T short control requires all three preceding W01 source sets')
     require(w01_v_sources is None or w01_short_sources is not None,
             'Phase24V B2EA requires all four preceding W01 source sets')
+    require(not capture_native_abi or (w01_v_sources is not None and probe_native_link),
+            'Native compiler ABI capture requires all five W01 source sets and real link probe')
     dest=reg.destination(report_dir)
     require(manifests.is_dir() and packages.is_dir(),'missing manifests or pinned compiler packages')
     # Cheap preflight, then one immutable input snapshot. Both checks precede
@@ -118,7 +120,7 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
         native_files={}
         native_manifest=None
         if native_build is not None:
-            native_files,native_manifest=native_build.build(w01_sources,packages)
+            native_files,native_manifest=native_build.build(w01_sources,packages,emit_asm=capture_native_abi)
             require(native_manifest['module_count']==8 and
                     native_manifest['standalone_firmware_built'] is False and
                     native_manifest['target_placement_verified'] is False and
@@ -134,9 +136,12 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
         v_manifest=None
         prelink_report=None
         prelink_bytes=None
+        abi_files={}
+        abi_report=None
+        abi_bytes=None
         if w01_extension_sources is not None:
             extension_files,extension_manifest=native_build.build(
-                w01_extension_sources,packages,source_set='24nop')
+                w01_extension_sources,packages,source_set='24nop',emit_asm=capture_native_abi)
             require(extension_manifest['module_count']==3
                     and extension_manifest['source_set']=='24nop'
                     and extension_manifest['baseline_eight_modules_replaced'] is False
@@ -146,7 +151,7 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
                     'unqualified 24NOP source extension')
             if w01_qr_sources is not None:
                 qr_files,qr_manifest=native_build.build(
-                    w01_qr_sources,packages,source_set='24qr')
+                    w01_qr_sources,packages,source_set='24qr',emit_asm=capture_native_abi)
                 require(qr_manifest['module_count']==2
                         and qr_manifest['source_set']=='24qr'
                         and qr_manifest['baseline_eight_modules_replaced'] is False
@@ -156,7 +161,7 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
                         'unqualified 24QR source extension')
             if w01_short_sources is not None:
                 short_files,short_manifest=native_build.build(
-                    w01_short_sources,packages,source_set='24t')
+                    w01_short_sources,packages,source_set='24t',emit_asm=capture_native_abi)
                 require(short_manifest['module_count']==1
                         and short_manifest['source_set']=='24t'
                         and short_manifest['baseline_eight_modules_replaced'] is False
@@ -166,7 +171,7 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
                         'unqualified 24T source extension')
             if w01_v_sources is not None:
                 v_files,v_manifest=native_build.build(
-                    w01_v_sources,packages,source_set='24v')
+                    w01_v_sources,packages,source_set='24v',emit_asm=capture_native_abi)
                 require(v_manifest['module_count']==1
                         and v_manifest['source_set']=='24v'
                         and v_manifest['baseline_eight_modules_replaced'] is False
@@ -198,7 +203,13 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
             for root,files,manifest in groups:
                 root.mkdir()
                 for filename,body in files.items():
-                    (root/filename).write_bytes(body)
+                    if filename.endswith('.asm'):
+                        require(capture_native_abi,'assembly output without ABI request')
+                        require('w01_abi_'+filename not in abi_files,
+                                'duplicate pinned compiler-assembly filename')
+                        abi_files['w01_abi_'+filename]=body
+                    else:
+                        (root/filename).write_bytes(body)
                 (root/'w01_objects.json').write_bytes(batch.canonical(manifest))
             prelink_report=native_inputs.prepare(
                 base_group,digest(batch.canonical(native_manifest)),
@@ -219,6 +230,30 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
                          prelink_report['provisional_link_diagnostic']['link_completed'] is False),
                     'not a qualified Native prelink inspection')
             prelink_bytes=batch.canonical(prelink_report)
+            if capture_native_abi:
+                import native_abi
+                asm={Path(name.removeprefix('w01_abi_')).with_suffix('.c').name:raw
+                     for name,raw in abi_files.items()}
+                rel_rows={name:row for group in prelink_report['groups']
+                          for name,row in group['objects'].items()}
+                require(len(asm)==len(rel_rows)==15,
+                        'incomplete 15-source native ABI caller assembly inventory')
+                for _root,_files,manifest in groups:
+                    require(manifest['real_sdcc_asm_emission_per_source']==2,
+                            'compiler did not repeat Native assembly generation')
+                    for source,row in manifest['objects'].items():
+                        asmraw=asm[source]
+                        require(digest(asmraw)==row['asm_sha256']
+                                and len(asmraw)==row['asm_bytes'],
+                                'SDCC assembly digest does not match source manifest: '+source)
+                abi_report=native_abi.make(
+                    asm,rel_rows,prelink_report['binding_graph'])
+                require(abi_report['emitted_hal_callsite_count']==312
+                        and abi_report['xwrite_second_param_mov_count']==181
+                        and abi_report['dptr_prelude_observed_count']==312
+                        and abi_report['complete_native_image_built'] is False,
+                        'actual source compiler ABI output drift requires review')
+                abi_bytes=batch.canonical(abi_report)
         compiler_bytes=batch.canonical(compiler)
         attestation={'schema':1,'kind':'compiled-registered-batch','baseline_sha256':guard.BASELINE,
                      'input_sha256':original['input_file_sha256'],
@@ -245,6 +280,16 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
                 'spi_changed_bytes':standalone['spi_changed_bytes'],
                 'included_in_registered_profiles':False,
                 'image_exported':False,'release_approved':False}
+        if abi_report is not None:
+            attestation['native_compiler_abi']={
+                'report_sha256':digest(abi_bytes),
+                'emitted_hal_callsite_count':abi_report['emitted_hal_callsite_count'],
+                'pinned_asm_files':len(abi_files),
+                'actual_compiler_assembly_witness':True,
+                'qualified_external_hal_abi':False,
+                'qualified_rom_abi':False,
+                'physical_memory_mapping_verified':False,
+                'image_exported':False}
         if native_manifest is not None:
             attestation['w01_w2_relocatable_components']={
                 'source_commit':native_manifest['w01_source_commit'],
@@ -316,6 +361,9 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
                  'compiler.json':compiler_bytes,
                  'batch.json':batch_bytes,
                  'pipeline.json':batch.canonical(attestation)}
+        if abi_bytes is not None:
+            payload['native_compiler_abi.json']=abi_bytes
+            payload.update(abi_files)
         if standalone is not None:
             payload['standalone.json']=batch.canonical(standalone)
         if native_manifest is not None:
@@ -324,28 +372,28 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
             # downstream target linker; individual .rel files are prefixed to
             # avoid clashes with legacy generated source/target objects.
             payload.update({name if name==native_manifest['archive_name'] else 'w01_'+name:data
-                            for name,data in native_files.items()})
+                            for name,data in native_files.items() if not name.endswith('.asm')})
         if extension_manifest is not None:
             payload['w01_24nop_objects.json']=batch.canonical(extension_manifest)
             payload['native_prelink.json']=prelink_bytes
             payload.update({name if name==extension_manifest['archive_name']
                             else 'w01_24nop_'+name:data
-                            for name,data in extension_files.items()})
+                            for name,data in extension_files.items() if not name.endswith('.asm')})
         if qr_manifest is not None:
             payload['w01_24qr_objects.json']=batch.canonical(qr_manifest)
             payload.update({name if name==qr_manifest['archive_name']
                             else 'w01_24qr_'+name:data
-                            for name,data in qr_files.items()})
+                            for name,data in qr_files.items() if not name.endswith('.asm')})
         if short_manifest is not None:
             payload['w01_24t_objects.json']=batch.canonical(short_manifest)
             payload.update({name if name==short_manifest['archive_name']
                             else 'w01_24t_'+name:data
-                            for name,data in short_files.items()})
+                            for name,data in short_files.items() if not name.endswith('.asm')})
         if v_manifest is not None:
             payload['w01_24v_objects.json']=batch.canonical(v_manifest)
             payload.update({name if name==v_manifest['archive_name']
                             else 'w01_24v_'+name:data
-                            for name,data in v_files.items()})
+                            for name,data in v_files.items() if not name.endswith('.asm')})
         dest.mkdir(mode=0o700,exist_ok=False)
         created=[]
         try:
@@ -394,9 +442,11 @@ def main(argv=None):
                    help='optional pinned Phase24T short control source module; requires earlier three W01 sets')
     p.add_argument('--w01-v-sources-dir',type=Path,
                    help='optional pinned Phase24V B2EA original-reference source; requires prior four W01 sets')
+    p.add_argument('--capture-native-abi',action='store_true',
+                   help='save actual compiler-generated ASM and check caller-side HAL ABI, no external HAL or image; requires all five sets and link probe')
     a=p.parse_args(argv)
     try:
-        result=run_pipeline(a.baseline,a.manifest_dir,a.package_cache,a.report_dir,a.standalone_manifest,a.w01_sources_dir,a.w01_extension_sources_dir,a.probe_native_link,a.w01_qr_sources_dir,a.w01_short_sources_dir,a.w01_v_sources_dir)
+        result=run_pipeline(a.baseline,a.manifest_dir,a.package_cache,a.report_dir,a.standalone_manifest,a.w01_sources_dir,a.w01_extension_sources_dir,a.probe_native_link,a.w01_qr_sources_dir,a.w01_short_sources_dir,a.w01_v_sources_dir,a.capture_native_abi)
         print(json.dumps(result,sort_keys=True,indent=2))
     except (OSError,ValueError,TypeError,KeyError,RuntimeError,subprocess.SubprocessError,json.JSONDecodeError) as e:
         print('FAIL: '+str(e),file=sys.stderr)
