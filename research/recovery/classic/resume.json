@@ -11,8 +11,8 @@
     8,
     17
   ],
-  "verified_checkpoint": "2f2fce1ee3aeba38024954d1d447d13ca3144130",
-  "observed_head": "2f2fce1ee3aeba38024954d1d447d13ca3144130",
+  "verified_checkpoint": "2832e1c01548d3b58c5c282d87bd6dedf063a31f",
+  "observed_head": "2832e1c01548d3b58c5c282d87bd6dedf063a31f",
   "owned_paths": [
     "research/recovery/classic/"
   ],
@@ -357,7 +357,7 @@
   ],
   "goal": "Smallest safe original-based NAS Edition Classic for owner JMS561U/project0565/105.1.0.7. Data integrity first. Preserve explicit STOP/FLUSH/parking/protection; truthful errors, correct identity, independent recovery, Always On and coherent cache/UNMAP. W08 packs; AUDIT reviews; OWNER release.",
   "understanding": "Standalone F07 changes W2 CPU6A99 20 1A 03→02 6B 37 in both banks (6 payload,32 metadata). 019 proves source-produced synthetic-gated execution through F07; 020 proves bounded 7CDD original caller register reconvergence after transient DPL/DPH/PSW-parity/ACC divergence. 021 ORIGINAL RESET 64 native model foreground turns never reaches F07 and both images match there. Real timer/idle hours, interrupts, hardware bus/rails/parking and independence not modeled. Historical exact candidate exists, but first physical installation requires EQ1 external backup/EQ2 restore success and separate EQ3 scope/AUDIT/owner consent. No ETA derived. Do not mix with full NAS Edition target and W08 Native linker gaps. Owner first-trial priority now HDD/SSD only. Existing EXP01 identity manifest exact dry-run verified, may remove 0001 SSD while leaving 0000 unknown. Correct per-port RPM from ATA IDENTIFY word217 not yet proven; no forced RPM/hardcoded HDD. W08 export held, EQ1/2 NOT ADMITTED EQ3 BLOCKED.",
-  "current_state": "CLASSIC 023: owner's real smartctl 7.5 SAT report from PD1 WDC WD40EFAX-68JH4N1 4TB rotating HDD shows Rotation Rate 5400RPM and TRIM Available, deterministic, zeroed. Same identified stock ORICO PD1 prior raw SCSI EVPD B1 Good field=0001 NONROTATING and Windows reports SSD. Proper field on this specific HDD is 0x1518 (big endian 15 18) not 0001. Actual raw IDENTIFY word217 block not supplied, nor verified W2 internal cached RPM producer, so no firmware fix yet. Historical F01/F02 identity candidate e46835... may return 0000 unknown, not guaranteed Win11 HDD. Fresh 023 original baseline ZIP exact SHA,8/8 W2 bank CODE anchors at20AD 20B7 20D2 20DA verified,18/18 spec-only Word217 x TRIM expectations, source SHA247517..., result SHA ded7a...; all source/report/json/formal result in PR11 and in handoff. No binary export, candidate execution, hardware operation, stage change. Do not ask again about SPI backup.",
+  "current_state": "Owner explicitly requested a firmware binary, and CLASSIC now generated a PRIVATE EXP01 F01/F02-only full SPI 524288B image from original owner verified ZIP with exact SHA e46835f9dbc0776f5f86a9dc5b039014429ac87c1c6c9bdc891a36f799a43bf9, exact 4 CODE byte/32 checksum bytes differences, both W2, W1 and config unchanged, all 10 outer/2 inner checksums PASS, repeated builds byte-identical. Private ZIP SHA 994f0df16f10a6aac2d47aa71fd601cac948952dd3ab976a79eaed7666d9cbfd (121331 B) prepared in CLASSSIC server scratch, downloadable by owner through one-time Termalin link; portable verified delta local rebuild zip produced in chat. Only research image export, not hardware flash. Existing F01/F02 may return unknown RPM B1=0000, does not guarantee Windows HDD vs user's actual 5400RPM expected1518; no positive RPM producer patch. Project formal W08 export hold remains OPEN, EQ1/2 NOT ADMITTED EQ3 BLOCKED; owner specifically no repeated SPI backup questions.",
   "active_tasks": [
     "Legacy issue #5/PR11 CLASSIC; owner prioritizes Always On; existing F05 ownership and other Classic safety dependencies retained. No new TASK ID."
   ],
@@ -384,7 +384,8 @@
     "Owner-directed standard read-only SCSI B1 USB verification plan and optional Windows PowerShell before/after script authored and pinned in PR11, with explicit PDn mapping/unsupported page handling; no host test or device operation.",
     "Sanitized owner uploaded before.zip exact per-file review: only PD1 USB 4TB reported SSD, PD0 host NVMe, bay2 intentionally empty so PD2 exit69 expected; PD1 supported-page B1 advertised but sg_vpd B1 exit97 malformed. Authored v2 read-only Windows SCSI diagnostic auto-skipping absent PDn and optionally raw 36-byte B1 standard INQUIRY, verified PD1-only scan pattern against actual owner evidence.",
     "CLASSIC 022 real owner stock hardware SCSI VPD B1 original input: SCSI Good,36B, exact page B1 header 00B1003C, nominal medium rotation 0001 nonrotating; source-only strict ASCII parser,4 rejected invalid oracles,3 synthetic field value controls, sanitized JSON and technical result persisted. This replaces earlier uncertainty that VPD B1 may not work due to sg_vpd97; raw36 proves it serves correct page.",
-    "CLASSIC 023: owner real smartctl ATA/SAT 5400RPM and TRIM-capable WD Red SMR HDD directly contradicts ORICO real SCSI B1=0001 nonrotating + Windows MediaType SSD. Correct VPD field for THIS device 1518. Original W2 4 CODE anchors across 2 banks (8/8) verified with owner source;18/18 spec-only rotation/TRIM fixtures, sanitized model and report, formal 023 result saved."
+    "CLASSIC 023: owner real smartctl ATA/SAT 5400RPM and TRIM-capable WD Red SMR HDD directly contradicts ORICO real SCSI B1=0001 nonrotating + Windows MediaType SSD. Correct VPD field for THIS device 1518. Original W2 4 CODE anchors across 2 banks (8/8) verified with owner source;18/18 spec-only rotation/TRIM fixtures, sanitized model and report, formal 023 result saved.",
+    "Owner-directed experimental image file distribution: original exact baseline verified, F01/F02 512KiB W2-only changes 36 bytes, W08 packer v2 double deterministic and all CRCs PASS, output BIN SHA e46835f9..., private ZIP SHA 994f0d... with report and README, source-only portable delta rebuild in chat. Binary not placed in GitHub or production release."
   ],
   "unfinished": [
     "Actual cold boot and autonomous reset/reconnect event admission; independent original/candidate compatibility, CODE/ABI placement and W08 qualification.",
@@ -397,7 +398,8 @@
     "Owner-machine dry run of read-only sg_vpd B1 per ORICO LUN not yet performed; Windows sg3_utils pass-through compatibility unknown, and bridge may not expose B1. Runtime PowerShell script not tested on Windows.",
     "Owner-supplied PD1 sg_vpd B1 returns exit97 malformed (probably STANDARD INQUIRY), although supported VPD page0 lists bdc. Need one bounded raw read-only INQUIRY to establish actual bytes or pass-through issue; no actual 0xB1 code can be inferred.",
     "Exact physical ATA IDENTIFY Word217 accepted from selected HDD and original W2 RPM cache producer, to make a correct B1 HDD value rather than 0000 unknown, not demonstrated; actual Windows after modified firmware absent.",
-    "Identity-first flash candidate requiring true HDD detection: prove original cached B1 RPM 4C00/4C02 fresh source from ATA IDENTIFY Word217 on real selected context and integrate per-port distinct value. No global hardcoded 5400; no mixed/empty/error stale RPM. F01/F02 currently only expected unknown 0000 in zero cache, not sufficient for owner's HDD MediaType acceptance."
+    "Identity-first flash candidate requiring true HDD detection: prove original cached B1 RPM 4C00/4C02 fresh source from ATA IDENTIFY Word217 on real selected context and integrate per-port distinct value. No global hardcoded 5400; no mixed/empty/error stale RPM. F01/F02 currently only expected unknown 0000 in zero cache, not sufficient for owner's HDD MediaType acceptance.",
+    "Owner requested full HDD classification: existing privately exported F01/F02 binary NOT known to deliver B1=1518 or Windows MediaType=HDD (may only give RPM unknown). Need real safe per-bay ATA IDENTIFY word217 caching patch and qualification, plus independent modified flashing admission."
   ],
   "discarded_hypotheses": [
     "Do not globally suppress D695, reset, STOP/FLUSH, or set mode0E; no guessed rail or fixed RPM/TRIM inference.",
@@ -423,7 +425,8 @@
     "Read-only standard SCSI INQUIRY EVPD page B1 is bridge-advertised and must be correlated with Get-PhysicalDisk (driver) and if possible actual ATA word217. USB FA stock readback is not external unbrick/restore. User's stated intent does not resolve flash chip electrical safety or independent stage approval.",
     "Owner bay 2 is intentionally empty; sg_vpd PD2 exit69 is not firmware/disk failure. No raw sg_raw B1 reply provided yet; Windows 4TB MediaType SSD established from original.",
     "Owner real SCSI raw B1 return is only 36 of 64 advertised bytes; byte4..5 are fully present and meaningful but entire page tail unavailable. Direct hardware stock B1=0001 does not prove modified F01/F02 will make Windows MediaType HDD.",
-    "Owner smartctl prints decoded 5400RPM but did not include raw 512-byte IDENTIFY sector or direct Word217 bytes. The old 4C00 cache zero selected in DIAG non-atomic sample does not prove producer absent globally. New 18-case expectation contract is not an implemented patch."
+    "Owner smartctl prints decoded 5400RPM but did not include raw 512-byte IDENTIFY sector or direct Word217 bytes. The old 4C00 cache zero selected in DIAG non-atomic sample does not prove producer absent globally. New 18-case expectation contract is not an implemented patch.",
+    "Owner received privately assembled experimental identity firmware with known SHA but project formal release/export-hold and physical EQ3 admission remain unresolved; checksum and 4-byte CODE diff do not confer actual hardware safe-boot/host-tool compatibility. Label not approved and ensure no production disks."
   ],
   "open_questions": [
     "Real host tag and queue-generation producers, actual IRQ admission, counter semantics and index stability; actual response delivery and durable media behavior.",
@@ -794,8 +797,13 @@
     "W06 physical board mapping and isolated measurement not authorized/established; actual DIAG050 read-only evidence reconciled but not rail or nonvolatile proof.",
     "019 scoped 7CDD four-SFR difference remains factual, but 020 proves native reconvergence at both selected first-consumer frontiers. Global IRQ/ROM/original caller liveness still unqualified; NOT a new formal AUDIT blocker or release clearance."
   ],
-  "next_action": "Highest-priority CLASSIC owner goal: original ORICO stock B1=0001 SSD proven, real PD1 WD40EFAX via SAT reports 5400 RPM (0x1518) and TRIM Available. Coordinate W01/GHIDRA/EMU and builder W08 to locate real ATA IDENTIFY word217 producer, validate per physical bay freshness -> XDATA 4C00..03 -> original B1 20D2/20DA. Design minimal scope-only image that reports actual RPM on valid HDD and 0001 SSD on actual SSD, with empty/mixed and error invalidation; byte-order check 1518 for this one HDD. Owner does not want another SPI backup discussion; retain official EQ stage state until independently admitted. Do not report F01/F02 current image as guaranteed fixed because B1=0000 unknown cannot ensure Windows MediaType HDD. In future qualified hardware experiment compare same read-only SCSI B1 raw36 and Windows MediaType.",
+  "next_action": "Highest-priority: actual correct HDD B1 1518 for user's current 5400RPM WD40EFAX with TRIM true. Private F01/F02 research-only package delivered on explicit owner request, does NOT yet guarantee Windows HDD, no live hardware validation. Examine actual original selected ATA IDENTIFY Word217 and buffer/cache owner so that future *separately reviewed* identity-only candidate passes B1 and Windows observed HDD tests, not unknown0000. W08 export hold and independent stage admission remain open; user wants no questions about SPI backups. If user nevertheless asks flasher operations, clarify 512KiB full SPI image compatibility not proven for USB updater and no disk with valuable data should be connected during any separately authorized bench testing.",
   "details": [
+    {
+      "path": "research/recovery/classic/OWNER-EXP01-IDENTITY-IMAGE-PRIVATE-EXPORT-20261204.md",
+      "commit": "4fe327e416b4992b57f7fb6520a1da170b8d2da9",
+      "blob": "12aeb6a32e194cab50f472f772050ebd1be3c1eb"
+    },
     {
       "path": "research/recovery/classic/qualify_owner_ata_b1_contract.py",
       "commit": "c7b3fe18f6e1632ccd089afe24679e26c422340b",
