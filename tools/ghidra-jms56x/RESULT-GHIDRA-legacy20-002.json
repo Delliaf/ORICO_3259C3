@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-GHIDRA-legacy20-002",
+  "revision": 1,
+  "task_id": "legacy-issue-20",
+  "role": "GHIDRA",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W07-ghidra-jms56x",
+  "checkpoint": "357317dbedf3c0b56364e506acbb76ada476c5f1",
+  "source": [
+    {
+      "commit": "357317dbedf3c0b56364e506acbb76ada476c5f1",
+      "path": "tools/ghidra-jms56x/w1_nested_code_reads.py",
+      "blob": "f99cdae3988c87c45540bc65de0bae5b72bcd443"
+    },
+    {
+      "commit": "357317dbedf3c0b56364e506acbb76ada476c5f1",
+      "path": "tools/ghidra-jms56x/w1-nested-code-reads-results.json",
+      "blob": "4bd093b68d8ab2464ed9db06c5bd37f9e67bbc5a"
+    },
+    {
+      "commit": "357317dbedf3c0b56364e506acbb76ada476c5f1",
+      "path": "tools/ghidra-jms56x/W1_NESTED_CODE_READS.md",
+      "blob": "fb0e6195dcd3a85165e63ee3509213f7fd2b49a0"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "ca94f5b553adaf668ec1c02b9c9960d2ad02045b",
+      "path": "research/boot/phase22/HANDOFF.md",
+      "blob": "ecfa0afd327ec612d2da45e91d6fb9e96351dc2e"
+    },
+    {
+      "commit": "ca94f5b553adaf668ec1c02b9c9960d2ad02045b",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "573567c4ad70cf78ab84e3376c8896503a94c3f6"
+    },
+    {
+      "commit": "1c92fa283275854ec9dbf404c6a8d8a06a62aaef",
+      "path": "emulator/HANDOFF.md",
+      "blob": "ccc62dff32bfbf320194df358e3038703713f55e"
+    },
+    {
+      "commit": "fba51024b96416870573389ea64b86b037761077",
+      "path": "research/recovery/classic/FLUSH-OWNER-CAPTURE-RESULT.json",
+      "blob": "5a8772a17c72a7675a262fd61f704c10385d2837"
+    },
+    {
+      "commit": "fba51024b96416870573389ea64b86b037761077",
+      "path": "research/recovery/classic/FLUSH-RETIREMENT-RESULT.json",
+      "blob": "75000fe8f61fa07bae6ec3e87a6550fcde034626"
+    },
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "release/handoffs/2026-12-03-W08.32-qualification-env.md",
+      "blob": "446ae0905409c730e722e0e3179b38770c4576e9"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner Phase16 unified research archive",
+      "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+      "availability": "verified_local",
+      "scope": "Private local archive; reverify on resume; no CI transfer."
+    },
+    {
+      "label": "Owner two-copy SPI backup ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Private local read-only original; no CI transfer."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "GHIDRA-W1-NESTED-CODE-READS-20261203",
+      "source": [
+        {
+          "commit": "357317dbedf3c0b56364e506acbb76ada476c5f1",
+          "path": "tools/ghidra-jms56x/w1_nested_code_reads.py",
+          "blob": "f99cdae3988c87c45540bc65de0bae5b72bcd443"
+        },
+        {
+          "commit": "357317dbedf3c0b56364e506acbb76ada476c5f1",
+          "path": "tools/ghidra-jms56x/w1-nested-code-reads-results.json",
+          "blob": "4bd093b68d8ab2464ed9db06c5bd37f9e67bbc5a"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Private local archive; reverify on resume; no CI transfer."
+        },
+        {
+          "label": "Owner two-copy SPI backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private local read-only original; no CI transfer."
+        }
+      ],
+      "command": "From tools/ghidra-jms56x: python3 -B w1_nested_code_reads.py --selftest; python3 -B w1_nested_code_reads.py PRIVATE_PHASE16.zip PRIVATE_BACKUP.zip (twice); compare aggregate bytes.",
+      "tool_versions": {
+        "python": "3.13.5",
+        "gcc": "14.2.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Independent effective address/value/range checks agree with archived C-lift execution; prior nested report identities retained.",
+      "actual": "16256 historical fixture contexts; 64 W1b0 attempted MOVC,56 exact values,8 expected strict out-of-view stops,4 distinct in-view bytes (3 candidate-code/1 lookup candidate), no actual executed-byte overlap in this matrix. W1b1 no MOVC in these contexts. Two identical aggregate runs; 8 synthetic controls pass.",
+      "result_sha256": "d2739a9d1c1dd5b7f92722391328aa0dad7d881418ce775207c9739a54833e19",
+      "limitations": [
+        "Same archived C lift and original historical fixtures, independent read-value/range oracle only.",
+        "No global data-reachability, physical mapping, native/Ghidra or placement approval."
+      ],
+      "oracle": "Pre-instruction address arithmetic and exact baseline CODE byte lookup; archived lossless classification; prior serialized nested result compared.",
+      "engine": "Existing original-derived archived Phase14 C lift plus Python observer.",
+      "negative_controls": [
+        "Four wrong byte or inappropriate success/fault combinations refused; PC and DPTR wrap and first/last logical boundaries checked. Initial report comparison required JSON normalization of integer histogram keys."
+      ]
+    }
+  ],
+  "limitations": [
+    "Knowledge submission only, no new formal task ID or independent audit.",
+    "Exact finite replay scope; global CODE reachability unknown, no new physical/target/native/Ghidra qualification."
+  ],
+  "negative_results": [
+    "Eight preexisting expected logical CODE range faults confirmed outside decoded extent, not successful execution; initial dict comparison refused due to JSON histogram key typing, corrected and rerun twice."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "W01",
+    "W08",
+    "EMU",
+    "INFRA"
+  ],
+  "handoff": {
+    "commit": "357317dbedf3c0b56364e506acbb76ada476c5f1",
+    "path": "tools/ghidra-jms56x/HANDOFF.md",
+    "blob": "a10eb48c42bf941168fdd8c3bc5f5fa7df10170d"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

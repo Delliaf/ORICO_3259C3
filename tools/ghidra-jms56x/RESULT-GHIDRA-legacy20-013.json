@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-GHIDRA-legacy20-013",
+  "revision": 1,
+  "task_id": "legacy-issue-20",
+  "role": "GHIDRA",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W07-ghidra-jms56x",
+  "checkpoint": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
+  "source": [
+    {
+      "commit": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
+      "path": "tools/ghidra-jms56x/w2_literal_callback_expansion.py",
+      "blob": "de09d0684c8b4b21030050c4f02422218233c8d3"
+    },
+    {
+      "commit": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
+      "path": "tools/ghidra-jms56x/w2-literal-results.json",
+      "blob": "41181c91e50988205f1fe118b32a9b893b5291c0"
+    },
+    {
+      "commit": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
+      "path": "tools/ghidra-jms56x/W2_LITERAL_CALLBACK_EXPANSION.md",
+      "blob": "d5db09ea43e6945bd02ac99db80698323924486d"
+    },
+    {
+      "commit": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
+      "path": "tools/ghidra-jms56x/ClassifiedDecompile.java",
+      "blob": "48b3341623cadcf849e3cbcd5f1597dfd9285762"
+    },
+    {
+      "commit": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
+      "path": "tools/ghidra-jms56x/original-decompile-results.json",
+      "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+    },
+    {
+      "commit": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
+      "path": "tools/ghidra-jms56x/w2_callback_prefixes.py",
+      "blob": "f07e900fe6be062a5433a358b233aaf11bf35403"
+    },
+    {
+      "commit": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
+      "path": "tools/ghidra-jms56x/W2_CALLBACK_PREFIXES.md",
+      "blob": "fb21ec6a4047c2a301ed1af7b239351e27191833"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
+      "path": "tools/ghidra-jms56x/W2_CALLBACK_PREFIXES.md",
+      "blob": "fb21ec6a4047c2a301ed1af7b239351e27191833"
+    },
+    {
+      "commit": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
+      "path": "tools/ghidra-jms56x/W2_COMPUTED_REPLAY.md",
+      "blob": "ae2ad8528069bc4808142b58325a1d2f9a111147"
+    },
+    {
+      "commit": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
+      "path": "tools/ghidra-jms56x/CALLBACK_RECOVERY_EXPANSION.md",
+      "blob": "842005ee86cb2f79c1189c0b9d8af555fd7ea838"
+    },
+    {
+      "commit": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
+      "path": "tools/ghidra-jms56x/W1_LITERAL_CALLBACK_EXPANSION.md",
+      "blob": "65f89a8d46ddab7360dc3a6b5f69f326911bbe93"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "GHIDRA-W2-LITERAL-CALLBACK-108",
+      "source": [
+        {
+          "commit": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
+          "path": "tools/ghidra-jms56x/w2_literal_callback_expansion.py",
+          "blob": "de09d0684c8b4b21030050c4f02422218233c8d3"
+        },
+        {
+          "commit": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
+          "path": "tools/ghidra-jms56x/w2-literal-results.json",
+          "blob": "41181c91e50988205f1fe118b32a9b893b5291c0"
+        },
+        {
+          "commit": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
+          "path": "tools/ghidra-jms56x/W2_LITERAL_CALLBACK_EXPANSION.md",
+          "blob": "d5db09ea43e6945bd02ac99db80698323924486d"
+        },
+        {
+          "commit": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
+          "path": "tools/ghidra-jms56x/ClassifiedDecompile.java",
+          "blob": "48b3341623cadcf849e3cbcd5f1597dfd9285762"
+        },
+        {
+          "commit": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
+          "path": "tools/ghidra-jms56x/original-decompile-results.json",
+          "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+        },
+        {
+          "commit": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
+          "path": "tools/ghidra-jms56x/w2_callback_prefixes.py",
+          "blob": "f07e900fe6be062a5433a358b233aaf11bf35403"
+        },
+        {
+          "commit": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
+          "path": "tools/ghidra-jms56x/W2_CALLBACK_PREFIXES.md",
+          "blob": "fb21ec6a4047c2a301ed1af7b239351e27191833"
+        }
+      ],
+      "inputs": [],
+      "command": "Assigned orico-run ghidra python3 -B w2_literal_callback_expansion.py verified owner scratch; isolated Ghidra12.2 original W2 ClassifiedDecompile.java exact plan; compare P-code/raw CFG bytes and unchanged CODE, manifest and 108 C files; second source regeneration.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "374 historical primary paired source writers plus14 explicitly orphan-involved, six literal high/low pairs, 182 same-view classified target roots; 108 new ordinary C exports, no guessed special flow.",
+      "actual": "388 classified writer sites (374 primary+14 orphan), 182 globally distinct pointer targets,68 previously covered/114 eligible,108/108 original Ghidra C PASS,300038 bytes,2929 new C unique,6 partial/229 new unique. CODE unchanged, full original P-code/CFG byte-identical. Second source plan/review exactly identical.",
+      "result_sha256": "8483b9afdcd56795e337ce3688e2e546d62e34279ca2d21bea7a773611c751c2",
+      "limitations": [
+        "Literal target existence not callback runtime reachability, physical producer, semantic equivalence or ABI qualification. Six partial regions review-only. Orphan-involved sites separately labelled; no independent original-native run."
+      ],
+      "oracle": "Historical pinned original classified CODE/P-code/CFG, previously published six-pair callback site catalog and exact Ghidra original C inventory.",
+      "engine": "Python and actual original Ghidra12.2",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Original structural C and P-code-referenced partial reviews, not semantic equivalence, callback reachability, actual physical IRQ/media or target ABI proof. No release qualification."
+  ],
+  "negative_results": [
+    "Six W2 special/computed/opaque literal candidate roots retained only as partial review; primary and orphan-involved producer distinctions enforced; all formal AUDIT blockers unchanged."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "W01",
+    "EMU",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "d54e1e7ec6e877252ed70885e86a0d9f925b0431",
+    "path": "tools/ghidra-jms56x/W2_LITERAL_CALLBACK_EXPANSION.md",
+    "blob": "d5db09ea43e6945bd02ac99db80698323924486d"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

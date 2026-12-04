@@ -1,0 +1,50 @@
+{
+  "global": {
+    "classified_starts": 54544,
+    "including_partial_unique": 45256,
+    "ordinary_c_regions": 1449,
+    "ordinary_conditional_unique": 44481,
+    "ordinary_unique": 39284
+  },
+  "scope": "original W2 literal callback roots only, no runtime or semantic equivalence",
+  "verification": {
+    "c_bytes": 300038,
+    "c_completed": 108,
+    "c_failed": 0,
+    "c_inventory_sha256": "a25d8c79f34886ce93dab78a2cb9f6b4f4ed17f16bbd7c7626559739804c70d0",
+    "hardware": "not touched",
+    "manifest_sha256": "6e566a4a36864ec2b3b654db9f5e4bc9397d6ca7c8ee23c5ddf71334385ea9a3",
+    "original_code_unchanged": true,
+    "raw_edges_and_pcode_exact": true,
+    "semantic_equivalence": "not tested",
+    "source_reexecution_same_plan_and_review": true
+  },
+  "w2": {
+    "deferred_entries": 0,
+    "distinct_literal_targets_all": 182,
+    "distinct_literal_targets_per_pair_primary": 178,
+    "eligible_new_roots": 114,
+    "new_conditional_entries": 0,
+    "new_ordinary_entries": 108,
+    "new_ordinary_memberships": 3175,
+    "new_ordinary_over_prior_all": 2929,
+    "new_ordinary_unique": 2929,
+    "new_partial_entries": 6,
+    "new_partial_unique": 229,
+    "paired_writer_sites_orphan_involved": 14,
+    "paired_writer_sites_primary": 374,
+    "partial_boundary_types": {
+      "computed": 4,
+      "opaque-call": 2,
+      "ret": 13
+    },
+    "plan_sha256": "06e86f0b647f337c07953613f95ebb8ec7efa8bd06f9da1bbfc3195e09ee578d",
+    "prior_total_unique": 24178,
+    "private_review_sha256": "39771b91a48f4c10db7b662a4d78b0d34aa036a5995c8d416e240e7bbd7905d3",
+    "provenance": "documented W2 six IRAM high+low pairs from actual 5AE6 dispatch, classified adjacent MOV high then low, including14 orphan-involved sites",
+    "target_roots_previously_covered": 68,
+    "total_ordinary_conditional_unique": 26784,
+    "total_ordinary_unique": 24290,
+    "total_with_partial_unique": 27336
+  }
+}

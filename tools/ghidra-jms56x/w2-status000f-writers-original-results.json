@@ -1,0 +1,54 @@
+{
+  "CPU_registers_and_full_256_IRAM_same_across_two_XDATA_models": true,
+  "RAM_mirror_native_and_original_Ghidra_trace_sha256": "0ea96a2caf0a37d5b57ef80d205441510fde5ef5ae0766797426f781425f7519",
+  "all_13_anchor_instruction_starts_confirmed": true,
+  "all_native_two_model_trace_sha256": "bf8185999058ce6796df8f1a1430b2756b8da2956998b200184d2641d27cfc5e",
+  "counterfactual_models": [
+    "RAM-mirror",
+    "hypothetical write-one-to-clear"
+  ],
+  "counterfactual_status_models_differ_in_XDATA_cases": 256,
+  "counterfactual_status_models_same_in_XDATA_cases": 64,
+  "five_selected_000F_writer_pcs": [
+    "714D",
+    "916F",
+    "97AC",
+    "CEA1",
+    "DB86"
+  ],
+  "formal_AUDIT_hardware_gates": "unchanged, open",
+  "independent_Ghidra_mirror_case_steps": 1472,
+  "independent_original_Ghidra_RAM_mirror_cases": 320,
+  "limitations": [
+    "Original private W2 CODE logical range 0000..DF64 only; the larger padded/archive W2 copy was not used for a complete negative scan.",
+    "Independent Ghidra validates RAM-mirror only; W1C is native counterfactual and NOT physically measured.",
+    "All five entry PCs explicitly synthetic; 7144/9166 conditional outcomes tested, but no real clock/IRQ/scheduler entry provenance.",
+    "Bounded 35-instruction linear DPTR scan can miss call/indirect/ROM/interrupted or dynamic-DPTR aliases; 3012 original classified MOVX writer starts remain possible until individually classified.",
+    "No real physical XDATA000F.bit4 source, register side effect/ack, data integrity/power or NAS Edition release qualified."
+  ],
+  "literal_DPTR_000F_anchor_count": 13,
+  "natural_reset_IRQ_status_producer": "unproved",
+  "negative_controls_rejected": [
+    "native wrong XDATA000F expected byte",
+    "Ghidra wrong XDATA000F expected byte"
+  ],
+  "old_and_latest_native_emu_full_state_equal": true,
+  "old_native_repeat_exact": true,
+  "original_CPU_RAM_mirror_native_vs_Ghidra_full_state_equal": true,
+  "original_Ghidra_RAM_mirror_MOVX_writes": 448,
+  "original_W2_ghidra_code_window": "0000..DF64",
+  "original_classified_instruction_starts": 29363,
+  "original_code_sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+  "original_native_case_steps": 2944,
+  "original_native_cases_total": 640,
+  "original_native_total_MOVX_writes": 896,
+  "original_source_inventory_private_sha256": "69cd07d4d5921056e63a7a4a46b70b763ea11300c9389f229f5d1a4945d0f63c",
+  "original_source_inventory_twice_byte_exact": true,
+  "original_w2_code_length": 57189,
+  "owner_original_ghidra_pcode_sha256": "26c6b679c8a9324b2a7d45d05354db1888867d5096b32e6ea7c5b57c5510d05b",
+  "raw_original_and_complete_case_traces": "Private GHIDRA role scratch only",
+  "real_MMIO000F_semantics": "unproved",
+  "scope": "original W2 selected literal XDATA000F source writers: native and Ghidra RAM mirror versus native-only hypothetical W1C",
+  "source_and_original_bytes_unchanged": true,
+  "total_original_classified_MOVX_DPTR_A_writers": 3012
+}

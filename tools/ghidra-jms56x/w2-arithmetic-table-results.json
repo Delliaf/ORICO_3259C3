@@ -1,0 +1,155 @@
+{
+  "independent_original_native_Ghidra": {
+    "cases": 760,
+    "distinct_ljmp_stubs": 95,
+    "full_IRAM_bytes_per_case": 256,
+    "limitations": [
+      "Synthetic in-table selector indices; no source-guard reachability, physical callback, IRQ, bus or timing proof",
+      "Original machine and P-code; no compiled decompiler C semantic equivalence",
+      "Only DPS0; no proof DPS1 is valid for this table-setup sequence",
+      "Stop immediately at target of original LJMP stub; target body not executed or semantically proved"
+    ],
+    "native_and_ghidra_original_architecture_byte_exact": true,
+    "original_code_sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+    "original_emulator_core_commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+    "original_machine_steps_per_engine": 5952,
+    "original_native_repeated_exact": true,
+    "original_trace_sha256": "0d2f8f27b40d4dc077ba9c853e517191de55e11b937fd297e0977cd16f906a0a",
+    "registers_compared": [
+      "ACC",
+      "B",
+      "PSW",
+      "SP",
+      "DPTR0",
+      "DPTR1",
+      "DPS"
+    ],
+    "scope": "original W2 selected table dispatch code-only synthetic DPS0 bounded indices",
+    "tables": 9,
+    "wrong_target_controls_rejected": [
+      "native",
+      "Ghidra"
+    ]
+  },
+  "scope": "original W2 computed indexed LJMP table provenance and bounded actual 8051 replay, not executable C source verification",
+  "static_inventory": {
+    "classified_instruction_starts": 29363,
+    "combined_W2_structural_with_stub_entries": 29254,
+    "computed_jump_sites_arithmetic": 9,
+    "computed_jump_sites_original_total": 13,
+    "global_remaining_classified_unreviewed": 760,
+    "global_structural_after_stub_entries": 53784,
+    "original_w2_code_sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+    "previous_W2_structural_covered_unique": 29159,
+    "previous_global_structural_unique": 53689,
+    "private_table_review_sha256": "9bade1009632c92acf014c5adfd1673a46d653f60760d4cebaa03d9e7ebcf683",
+    "qualifications": [
+      "all original table setup bytes exact",
+      "all table stubs classified LJMP at exact three-byte alignment",
+      "all 95 destination addresses independently classified",
+      "all 95 destination instruction starts already in prior structural review",
+      "this static reference does not establish producer reachability, selector domain beyond observed stub ranges, or callable ABI"
+    ],
+    "scope": "original W2 computed arithmetic table structural provenance; synthetic bounded index only",
+    "table_stub_instruction_starts_new": 95,
+    "tables": [
+      {
+        "computed_jump_pc": 3206,
+        "selector_count": 8,
+        "setup_kind": "B=3; MUL AB; carry high through DPH; JMP @A+DPTR",
+        "setup_pc": 3193,
+        "table_base_pc": 3207,
+        "table_end_exclusive": 3231,
+        "unique_stubs": 8
+      },
+      {
+        "computed_jump_pc": 4017,
+        "selector_count": 9,
+        "setup_kind": "B=3; MUL AB; carry high through DPH; JMP @A+DPTR",
+        "setup_pc": 4004,
+        "table_base_pc": 4018,
+        "table_end_exclusive": 4045,
+        "unique_stubs": 9
+      },
+      {
+        "computed_jump_pc": 7110,
+        "selector_count": 8,
+        "setup_kind": "R0=A; ADD A,R0 twice; low-byte 3*selector (bounded indices)",
+        "setup_pc": 7104,
+        "table_base_pc": 7111,
+        "table_end_exclusive": 7135,
+        "unique_stubs": 8
+      },
+      {
+        "computed_jump_pc": 17327,
+        "selector_count": 13,
+        "setup_kind": "B=3; MUL AB; carry high through DPH; JMP @A+DPTR",
+        "setup_pc": 17314,
+        "table_base_pc": 17328,
+        "table_end_exclusive": 17367,
+        "unique_stubs": 13
+      },
+      {
+        "computed_jump_pc": 24014,
+        "selector_count": 11,
+        "setup_kind": "B=3; MUL AB; carry high through DPH; JMP @A+DPTR",
+        "setup_pc": 24001,
+        "table_base_pc": 24015,
+        "table_end_exclusive": 24048,
+        "unique_stubs": 11
+      },
+      {
+        "computed_jump_pc": 30530,
+        "selector_count": 13,
+        "setup_kind": "B=3; MUL AB; carry high through DPH; JMP @A+DPTR",
+        "setup_pc": 30517,
+        "table_base_pc": 30531,
+        "table_end_exclusive": 30570,
+        "unique_stubs": 13
+      },
+      {
+        "computed_jump_pc": 32787,
+        "selector_count": 12,
+        "setup_kind": "B=3; MUL AB; carry high through DPH; JMP @A+DPTR",
+        "setup_pc": 32774,
+        "table_base_pc": 32788,
+        "table_end_exclusive": 32824,
+        "unique_stubs": 12
+      },
+      {
+        "computed_jump_pc": 33224,
+        "selector_count": 9,
+        "setup_kind": "B=3; MUL AB; carry high through DPH; JMP @A+DPTR",
+        "setup_pc": 33211,
+        "table_base_pc": 33225,
+        "table_end_exclusive": 33252,
+        "unique_stubs": 9
+      },
+      {
+        "computed_jump_pc": 38221,
+        "selector_count": 12,
+        "setup_kind": "B=3; MUL AB; carry high through DPH; JMP @A+DPTR",
+        "setup_pc": 38208,
+        "table_base_pc": 38222,
+        "table_end_exclusive": 38258,
+        "unique_stubs": 12
+      }
+    ],
+    "unresolved_computed_sites": [
+      "5A78",
+      "5AAD",
+      "5AD3",
+      "5AEB"
+    ]
+  },
+  "verification": {
+    "all_95_original_stub_destinations_previously_reviewed": true,
+    "all_95_stubs_not_prior_covered": true,
+    "native_repeat_byte_equal": true,
+    "original_code_unchanged": true,
+    "physical_hardware": "not touched",
+    "second_original_static_inventory_byte_identical": true,
+    "source_semantic_equivalence": "not tested",
+    "wrong_target_mutant_controls_rejected": true
+  }
+}

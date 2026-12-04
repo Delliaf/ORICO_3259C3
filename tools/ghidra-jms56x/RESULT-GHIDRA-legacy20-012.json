@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-GHIDRA-legacy20-012",
+  "revision": 1,
+  "task_id": "legacy-issue-20",
+  "role": "GHIDRA",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W07-ghidra-jms56x",
+  "checkpoint": "b254ac73f181fdc607bf53b32042cf54ed58a69d",
+  "source": [
+    {
+      "commit": "6a4de6ef3e6333b75c0e77f557459f455e1bb613",
+      "path": "tools/ghidra-jms56x/callback_recovery_expansion.py",
+      "blob": "0fa194817d614a56757d479bbf1e452b79cd4c85"
+    },
+    {
+      "commit": "6a4de6ef3e6333b75c0e77f557459f455e1bb613",
+      "path": "tools/ghidra-jms56x/callback-recovery-results.json",
+      "blob": "e3cfc89f00634cc506717e104daf607fe9c00bbe"
+    },
+    {
+      "commit": "6a4de6ef3e6333b75c0e77f557459f455e1bb613",
+      "path": "tools/ghidra-jms56x/CALLBACK_RECOVERY_EXPANSION.md",
+      "blob": "842005ee86cb2f79c1189c0b9d8af555fd7ea838"
+    },
+    {
+      "commit": "b254ac73f181fdc607bf53b32042cf54ed58a69d",
+      "path": "tools/ghidra-jms56x/w1_literal_callback_expansion.py",
+      "blob": "e7ec3b02eac254483bd3c6211e91f8a1074bb058"
+    },
+    {
+      "commit": "b254ac73f181fdc607bf53b32042cf54ed58a69d",
+      "path": "tools/ghidra-jms56x/w1-literal-results.json",
+      "blob": "f8fc34725efa9fe27df4dba54d6dd516effe921d"
+    },
+    {
+      "commit": "b254ac73f181fdc607bf53b32042cf54ed58a69d",
+      "path": "tools/ghidra-jms56x/W1_LITERAL_CALLBACK_EXPANSION.md",
+      "blob": "65f89a8d46ddab7360dc3a6b5f69f326911bbe93"
+    },
+    {
+      "commit": "b254ac73f181fdc607bf53b32042cf54ed58a69d",
+      "path": "tools/ghidra-jms56x/ClassifiedDecompile.java",
+      "blob": "48b3341623cadcf849e3cbcd5f1597dfd9285762"
+    },
+    {
+      "commit": "b254ac73f181fdc607bf53b32042cf54ed58a69d",
+      "path": "tools/ghidra-jms56x/original-decompile-results.json",
+      "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
+      "path": "research/recovery/classic/EXP02-RESET-EVENTS-HANDOFF.md",
+      "blob": "be0246579514f10b1ca93a4f45afb196b9ca74be"
+    },
+    {
+      "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
+      "path": "research/recovery/classic/IRQ-RING-ABI15-HANDOFF.md",
+      "blob": "80bdd95129d35a6469668b868d9052205e4d9e44"
+    },
+    {
+      "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
+      "path": "research/recovery/classic/SCHEDULER-IDENTIFY-OWNERSHIP-HANDOFF.md",
+      "blob": "a4151fb210e6c9b8cd334b90588ec9111d811684"
+    },
+    {
+      "commit": "b254ac73f181fdc607bf53b32042cf54ed58a69d",
+      "path": "tools/ghidra-jms56x/W1_CALLBACK_ORDER.md",
+      "blob": "43f76c6e6b858904973a9237efad7c3ca4186e71"
+    },
+    {
+      "commit": "b254ac73f181fdc607bf53b32042cf54ed58a69d",
+      "path": "tools/ghidra-jms56x/W1_CALLBACK_GUARDS.md",
+      "blob": "1b034db572ceb350a20c0f1ff9dd26fb7980a8db"
+    },
+    {
+      "commit": "b254ac73f181fdc607bf53b32042cf54ed58a69d",
+      "path": "tools/ghidra-jms56x/W2_CALLBACK_PREFIXES.md",
+      "blob": "fb21ec6a4047c2a301ed1af7b239351e27191833"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "GHIDRA-CALLBACK-RECOVERY-EXPANSION",
+      "source": [
+        {
+          "commit": "6a4de6ef3e6333b75c0e77f557459f455e1bb613",
+          "path": "tools/ghidra-jms56x/callback_recovery_expansion.py",
+          "blob": "0fa194817d614a56757d479bbf1e452b79cd4c85"
+        },
+        {
+          "commit": "6a4de6ef3e6333b75c0e77f557459f455e1bb613",
+          "path": "tools/ghidra-jms56x/callback-recovery-results.json",
+          "blob": "e3cfc89f00634cc506717e104daf607fe9c00bbe"
+        },
+        {
+          "commit": "6a4de6ef3e6333b75c0e77f557459f455e1bb613",
+          "path": "tools/ghidra-jms56x/CALLBACK_RECOVERY_EXPANSION.md",
+          "blob": "842005ee86cb2f79c1189c0b9d8af555fd7ea838"
+        }
+      ],
+      "inputs": [],
+      "command": "Assigned orico-run ghidra python3 -B callback_recovery_expansion.py verified owner scratch; actual isolated original Ghidra ClassifiedDecompile.java on new W1b0 and W2 plans, exact CODE/CFG/P-code and C manifest compare; second deterministic Python regeneration.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Selected W1/W2 callback/IRQ candidate roots retain special/RETI/opaque boundaries; all ordinary new Ghidra C outputs succeed without CODE or saved P-code/CFG changes.",
+      "actual": "11 W1b0 C and5 W2 C (16/16,23701 bytes); W1b1 no ordinary, six partial reviewed; W2 eight RETI-bound IRQ+one computed partial and one conditional. All original Ghidra pass markers, code unchanged, exact raw export comparison. Rerun generated identical plans/reviews for3 views.",
+      "result_sha256": "db4c60aee7e5f0c6b9650a80ae63441060bcc2fe3b3e2330059890b5833914e2",
+      "limitations": [
+        "Non-executable partial/conditional regions not semantic C; no physical IRQ/device or ABIs; no independent runtime/original-native proof. New wrapper synthetic tests not run."
+      ],
+      "oracle": "Historical pinned original CODE/plan/edge/P-code and actual isolated Ghidra result.",
+      "engine": "Python and original Ghidra12.2",
+      "negative_controls": []
+    },
+    {
+      "id": "GHIDRA-W1-LITERAL-CALLBACK-ROOTS",
+      "source": [
+        {
+          "commit": "b254ac73f181fdc607bf53b32042cf54ed58a69d",
+          "path": "tools/ghidra-jms56x/w1_literal_callback_expansion.py",
+          "blob": "e7ec3b02eac254483bd3c6211e91f8a1074bb058"
+        },
+        {
+          "commit": "b254ac73f181fdc607bf53b32042cf54ed58a69d",
+          "path": "tools/ghidra-jms56x/w1-literal-results.json",
+          "blob": "f8fc34725efa9fe27df4dba54d6dd516effe921d"
+        },
+        {
+          "commit": "b254ac73f181fdc607bf53b32042cf54ed58a69d",
+          "path": "tools/ghidra-jms56x/W1_LITERAL_CALLBACK_EXPANSION.md",
+          "blob": "65f89a8d46ddab7360dc3a6b5f69f326911bbe93"
+        }
+      ],
+      "inputs": [],
+      "command": "Assigned orico-run ghidra python3 -B w1_literal_callback_expansion.py verified owner scratch; actual isolated original Ghidra ClassifiedDecompile.java W1b0/W1b1; exact historical P-code/CFG and CODE compares; second reproducible root/review regeneration.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "81+31 high/low writer sites yield58+20 same-view classified literal targets, new ordinary-only Ghidra C outputs and special/conditional review without force edges.",
+      "actual": "52/52 W1b0+19/19 W1b1 actual C exports completed,151558 C bytes; +4848 distinct ordinary C, +2687 conditional and46 partial review. Exact original P-code/CFG and unchanged CODE, source regeneration identical. Total42098 structural unique.",
+      "result_sha256": "0da3677875e8d4a80268897cca0075a1d2fa402eb8c2f18c06c318134132c6af",
+      "limitations": [
+        "Potential literal target roots do not prove callback runtime reachability or concurrency; nonliteral writes and ABI unknown; conditional effects opaque; no independent semantic/target/hardware/release proof."
+      ],
+      "oracle": "Original classified adjacent writer bytes, historical pinned CODE/P-code/CFG, actual Ghidra C export with exact inventory and byte-for-byte raw checks.",
+      "engine": "Python and actual original Ghidra12.2",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Original structural C and P-code-referenced reviews, not semantic equivalence, callback reachability, actual physical IRQ/media or target ABI proof. No release qualification."
+  ],
+  "negative_results": [
+    "Unclassified or special flow not forced into ordinary C, three W1b0 conditional and three W1 literal partial roots remain review-only. All formal AUDIT blockers unchanged."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "W01",
+    "EMU",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "b254ac73f181fdc607bf53b32042cf54ed58a69d",
+    "path": "tools/ghidra-jms56x/W1_LITERAL_CALLBACK_EXPANSION.md",
+    "blob": "65f89a8d46ddab7360dc3a6b5f69f326911bbe93"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

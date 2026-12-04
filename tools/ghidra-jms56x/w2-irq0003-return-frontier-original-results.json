@@ -1,0 +1,58 @@
+{
+  "DPS0_preserved_DPTR0_and_DPTR1_cases": 32,
+  "DPS1_final_DPTR1": "000F",
+  "DPS1_restored_DPTR0_but_modified_DPTR1_cases": 32,
+  "Ghidra_original_cases": 64,
+  "Ghidra_original_exact_full_state_SHA256": "4c4f101475fa7e0a07538c23d810fda6e141ecbaa0b8275ff289ffa1e59f0b30",
+  "all_256_IRAM_bytes_compared": true,
+  "all_three_original_CPU_traces_equal": true,
+  "dependency_pins": {
+    "GHIDRA_parent": "fd66b235a4cf38e2ad8e8c0402bb08410c77f6e4",
+    "observed_EMU_head": "6d72e43f32a6208863150f9d0f86091536621997",
+    "observed_W01_head": "5482b3596e422eb8a8d724661c5faacd80a18b64"
+  },
+  "latest_emu_core_commit": "6d72e43f32a6208863150f9d0f86091536621997",
+  "limitations": [
+    "Both original IRQ source and interrupted caller stack are synthetic. NO 97D8 RETI executed because no physical/active interrupt context is modeled.",
+    "DPS1 is an explicitly chosen initial condition; natural ISR admission with DPS1 not proven and this conditional ABI difference does NOT prove a production data corruption incident.",
+    "Original logical W2 CODE 0000..DF64 only; no physical XDATA000F or silicon register semantics proven.",
+    "No target C source equivalence, hardware/SATA/USB/disk/rail/firmware qualified."
+  ],
+  "native_original_cases": 64,
+  "negative_controls_rejected": [
+    "native wrong saved DPH byte expected",
+    "Ghidra wrong saved DPH byte expected"
+  ],
+  "no_active_controller_or_RETI_execution": true,
+  "note_initial_DPS1_selected_condition_is_synthetic": "The CPU entering ISR with DPSEL1 is a test case, not a documented natural W2 runtime state",
+  "older_emu_core_commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+  "original_DPTR0_restored": "1234",
+  "original_RETI_executed": false,
+  "original_RETI_frontier_pc": "97D8",
+  "original_code_sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+  "original_epilogue_pc": "97CE",
+  "original_handler_pc": "976A",
+  "original_irq_event_source": "NOT selected by actual peripheral or modeled IRQ controller",
+  "original_logical_W2_code_len": 57189,
+  "original_machine_steps_per_engine": 1408,
+  "original_native_replay_exact": true,
+  "original_trace_sha256": "4c4f101475fa7e0a07538c23d810fda6e141ecbaa0b8275ff289ffa1e59f0b30",
+  "original_vector_pc": "0003",
+  "private_test_output_dir": "irq0003-reti-full.atjTwT/results",
+  "registers_compared": [
+    "ACC",
+    "B",
+    "PSW",
+    "SP",
+    "DPTR0",
+    "DPTR1",
+    "DPS"
+  ],
+  "scope": "original W2 vector0003 -> 976A five saved registers, zero synthetic status000E/000F, original 97CE five POP restore, stop BEFORE unqualified 97D8 RETI",
+  "source_Epilogue_behaviour": "Original ISR saves SFR DPH/DPL of DPTR0 via original PUSH and restores via POP; selected DPTR1 under DPS1 may be modified by original 9777 MOV DPTR and 977D INC. End at 97D8 BEFORE RETI.",
+  "structural_classified_review_unchanged": {
+    "remaining": 745,
+    "reviewed": 53799,
+    "total": 54544
+  }
+}

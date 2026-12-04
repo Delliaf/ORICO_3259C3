@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-GHIDRA-legacy20-017",
+  "revision": 1,
+  "task_id": "legacy-issue-20",
+  "role": "GHIDRA",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W07-ghidra-jms56x",
+  "checkpoint": "0289c718d42c1ef870625af2dcafc177aea76e3d",
+  "source": [
+    {
+      "commit": "d6edea2c8bfba43531a60462b19148a702c0ffc8",
+      "path": "tools/ghidra-jms56x/original_w2_computed_table_inventory.py",
+      "blob": "47dda93c6ede259b88dece54c852023f7dad0f69"
+    },
+    {
+      "commit": "d6edea2c8bfba43531a60462b19148a702c0ffc8",
+      "path": "tools/ghidra-jms56x/original_w2_arithmetic_native.c",
+      "blob": "bf0ac2cda5003ddee2012031912a89a531a2d911"
+    },
+    {
+      "commit": "d6edea2c8bfba43531a60462b19148a702c0ffc8",
+      "path": "tools/ghidra-jms56x/OriginalW2ArithmeticTableReplay.java",
+      "blob": "798a7acb016e87e6d32cd895aa14f07deedaf342"
+    },
+    {
+      "commit": "d6edea2c8bfba43531a60462b19148a702c0ffc8",
+      "path": "tools/ghidra-jms56x/test_original_w2_arithmetic_tables.sh",
+      "blob": "c0a4ac59de80f5925d12009bba40ed212418ec50"
+    },
+    {
+      "commit": "d6edea2c8bfba43531a60462b19148a702c0ffc8",
+      "path": "tools/ghidra-jms56x/w2-arithmetic-table-results.json",
+      "blob": "e4fd261681eb2344450d0c4cc4a3a4e2f4390667"
+    },
+    {
+      "commit": "d6edea2c8bfba43531a60462b19148a702c0ffc8",
+      "path": "tools/ghidra-jms56x/W2_ORIGINAL_ARITHMETIC_TABLE_QUALIFIED.md",
+      "blob": "47f395b71c49e1f356d543134f34c87581b6b182"
+    },
+    {
+      "commit": "0289c718d42c1ef870625af2dcafc177aea76e3d",
+      "path": "tools/ghidra-jms56x/w2_trampoline_postcall_review.py",
+      "blob": "5342e291b5951501e575c4387e0b950cd14750f9"
+    },
+    {
+      "commit": "0289c718d42c1ef870625af2dcafc177aea76e3d",
+      "path": "tools/ghidra-jms56x/w2-trampoline-postcall-results.json",
+      "blob": "09b0e3edc952acbd9fe167028e3004a4d7587d71"
+    },
+    {
+      "commit": "0289c718d42c1ef870625af2dcafc177aea76e3d",
+      "path": "tools/ghidra-jms56x/W2_POST_5AE6_BOUNDARY.md",
+      "blob": "b4fc2ae83492d1c89fb736a5831aebb0d888941a"
+    },
+    {
+      "commit": "0289c718d42c1ef870625af2dcafc177aea76e3d",
+      "path": "tools/ghidra-jms56x/original_residual_code_triage.py",
+      "blob": "ad1ceffd4b8bec2a51f1e95b844e9eef30589192"
+    },
+    {
+      "commit": "0289c718d42c1ef870625af2dcafc177aea76e3d",
+      "path": "tools/ghidra-jms56x/original-residual-code-results.json",
+      "blob": "f993d579a00e85ece7ebe070cde5fdf3f8649a81"
+    },
+    {
+      "commit": "0289c718d42c1ef870625af2dcafc177aea76e3d",
+      "path": "tools/ghidra-jms56x/ORIGINAL_REMAINING_745.md",
+      "blob": "a93c189ea4263bc19f86b0a3895f165d23b3127f"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "0289c718d42c1ef870625af2dcafc177aea76e3d",
+      "path": "tools/ghidra-jms56x/original-decompile-results.json",
+      "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+    },
+    {
+      "commit": "0289c718d42c1ef870625af2dcafc177aea76e3d",
+      "path": "tools/ghidra-jms56x/ClassifiedDecompile.java",
+      "blob": "48b3341623cadcf849e3cbcd5f1597dfd9285762"
+    },
+    {
+      "commit": "0289c718d42c1ef870625af2dcafc177aea76e3d",
+      "path": "tools/ghidra-jms56x/W2_COMPUTED_REPLAY.md",
+      "blob": "ae2ad8528069bc4808142b58325a1d2f9a111147"
+    },
+    {
+      "commit": "0289c718d42c1ef870625af2dcafc177aea76e3d",
+      "path": "tools/ghidra-jms56x/W2_CALLBACK_SEMANTICS_QUALIFIED.md",
+      "blob": "f6311c2fbe599e4519031e9919fef6c270ff4302"
+    },
+    {
+      "commit": "0289c718d42c1ef870625af2dcafc177aea76e3d",
+      "path": "tools/ghidra-jms56x/original_residual_code_triage.py",
+      "blob": "ad1ceffd4b8bec2a51f1e95b844e9eef30589192"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/core/cpu.c",
+      "blob": "9d415598e8aec1af21f6a8b890dcf1ed4c6e3820"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "GHIDRA-W2-NINE-COMPUTED-TABLES-ORIGINAL-INDEPENDENT",
+      "source": [
+        {
+          "commit": "d6edea2c8bfba43531a60462b19148a702c0ffc8",
+          "path": "tools/ghidra-jms56x/original_w2_computed_table_inventory.py",
+          "blob": "47dda93c6ede259b88dece54c852023f7dad0f69"
+        },
+        {
+          "commit": "d6edea2c8bfba43531a60462b19148a702c0ffc8",
+          "path": "tools/ghidra-jms56x/original_w2_arithmetic_native.c",
+          "blob": "bf0ac2cda5003ddee2012031912a89a531a2d911"
+        },
+        {
+          "commit": "d6edea2c8bfba43531a60462b19148a702c0ffc8",
+          "path": "tools/ghidra-jms56x/OriginalW2ArithmeticTableReplay.java",
+          "blob": "798a7acb016e87e6d32cd895aa14f07deedaf342"
+        },
+        {
+          "commit": "d6edea2c8bfba43531a60462b19148a702c0ffc8",
+          "path": "tools/ghidra-jms56x/test_original_w2_arithmetic_tables.sh",
+          "blob": "c0a4ac59de80f5925d12009bba40ed212418ec50"
+        },
+        {
+          "commit": "d6edea2c8bfba43531a60462b19148a702c0ffc8",
+          "path": "tools/ghidra-jms56x/w2-arithmetic-table-results.json",
+          "blob": "e4fd261681eb2344450d0c4cc4a3a4e2f4390667"
+        },
+        {
+          "commit": "d6edea2c8bfba43531a60462b19148a702c0ffc8",
+          "path": "tools/ghidra-jms56x/W2_ORIGINAL_ARITHMETIC_TABLE_QUALIFIED.md",
+          "blob": "47f395b71c49e1f356d543134f34c87581b6b182"
+        }
+      ],
+      "inputs": [],
+      "command": "Assigned orico-run ghidra python3 -B original_w2_computed_table_inventory.py private pinned original scratch --out FRESH; second independent byte-for-byte inventory; actual original offline sh test_original_w2_arithmetic_tables.sh GHIDRA_ROOT ORIGINAL_W2_CODE PINNED_EMULATOR_CORE FRESH_PRIVATE_RESULT with original native and Ghidra12.2 headless, full trace comparison, deterministic repeat and two intentionally inverted target controls.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3",
+        "gcc": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact original nine arithmetic indexed table JMP instruction signatures; 95 unique original classified LJMP stub starts previously unreviewed, all their targets previously reviewed; actual independent original native and Ghidra machine/P-code 760 cases matching full CPU state/IRAM and target addresses.",
+      "actual": "9 original computed JMP sites,95 original classified LJMP stubs,95 destinations previously reviewed, +95 W2 structural starts; original native/Ghidra 760/760 cases,5952 original machine instructions per engine, exact ACC/B/PSW/SP/both DPTRs/DPS/256 IRAM byte trace SHA256 0d2f8f27b40d4dc077ba9c853e517191de55e11b937fd297e0977cd16f906a0a. Repeat original native and two wrong target mutants rejected. Static original CODE source inventory repeated byte-identical.",
+      "result_sha256": "e6d5f16846d36f21d8f9e6010d1bc5a70b4100fd652f3ae4023501a17b0329bb",
+      "limitations": [
+        "In-table synthetic bounded DPS0 indices, no verified real guard/input reachability, no target-body execution, no original emitted C semantic equivalence, hardware or ROM proof."
+      ],
+      "oracle": "Exact pinned owner-original classified CODE and Ghidra raw edges/P-code, independently executed original native CPU and Ghidra full state with negative controls when applicable.",
+      "engine": "Actual original native W2 CPU and actual Ghidra12.2 original P-code",
+      "negative_controls": []
+    },
+    {
+      "id": "GHIDRA-W2-POST5AE6-ORIGINAL-PCODE-4",
+      "source": [
+        {
+          "commit": "0289c718d42c1ef870625af2dcafc177aea76e3d",
+          "path": "tools/ghidra-jms56x/w2_trampoline_postcall_review.py",
+          "blob": "5342e291b5951501e575c4387e0b950cd14750f9"
+        },
+        {
+          "commit": "0289c718d42c1ef870625af2dcafc177aea76e3d",
+          "path": "tools/ghidra-jms56x/w2-trampoline-postcall-results.json",
+          "blob": "09b0e3edc952acbd9fe167028e3004a4d7587d71"
+        },
+        {
+          "commit": "0289c718d42c1ef870625af2dcafc177aea76e3d",
+          "path": "tools/ghidra-jms56x/W2_POST_5AE6_BOUNDARY.md",
+          "blob": "b4fc2ae83492d1c89fb736a5831aebb0d888941a"
+        }
+      ],
+      "inputs": [],
+      "command": "Assigned orico-run ghidra python3 -B w2_trampoline_postcall_review.py ORIGINAL_PRIVATE_SCRATCH --out FRESH; preserve original LCALL 5AE6 instruction/barrier and bounded original saved P-code index; second byte-for-byte review verification.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3",
+        "gcc": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Four original post-5AE6 original classified candidate continuations remain review-only and retain unknown call/stack/computed helper effects.",
+      "actual": "Four original W2 CALL sites 6A80,771A,7A12,D232 each exact 12 5A E6; bounded original P-code continuation regions add15 distinct W2 instruction starts, no automatic normal RET/ABI; private reviews byte-identical on repeat.",
+      "result_sha256": "684167d6d49aad950ac4fccefbd4115f19b06ae48b4665939b216c893c934e8a",
+      "limitations": [
+        "Review-only conditional continuation, normal return and real actual callback ingress unproved; no firmware C or physical hardware."
+      ],
+      "oracle": "Exact pinned owner-original classified CODE and Ghidra raw edges/P-code, independently executed original native CPU and Ghidra full state with negative controls when applicable.",
+      "engine": "Exact original saved Ghidra original P-code and pinned Python raw CFG",
+      "negative_controls": []
+    },
+    {
+      "id": "GHIDRA-ORIGINAL-745-RESIDUAL-PROVENANCE",
+      "source": [
+        {
+          "commit": "0289c718d42c1ef870625af2dcafc177aea76e3d",
+          "path": "tools/ghidra-jms56x/original_residual_code_triage.py",
+          "blob": "ad1ceffd4b8bec2a51f1e95b844e9eef30589192"
+        },
+        {
+          "commit": "0289c718d42c1ef870625af2dcafc177aea76e3d",
+          "path": "tools/ghidra-jms56x/original-residual-code-results.json",
+          "blob": "f993d579a00e85ece7ebe070cde5fdf3f8649a81"
+        },
+        {
+          "commit": "0289c718d42c1ef870625af2dcafc177aea76e3d",
+          "path": "tools/ghidra-jms56x/ORIGINAL_REMAINING_745.md",
+          "blob": "a93c189ea4263bc19f86b0a3895f165d23b3127f"
+        }
+      ],
+      "inputs": [],
+      "command": "Assigned orico-run ghidra python3 -B original_residual_code_triage.py PINNED_PRIVATE_GHIDRA_SCRATCH --out FRESH, independently repeated exactly, verify original W1b0/W1b1/W2 full classified-start and coverage union.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3",
+        "gcc": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Residual original classified addresses explicitly computed and grouped by incoming direct edge provenance, with no arbitrary new function roots or semantic assertions.",
+      "actual": "745 original classified starts outside structural union: W1b0 514, W1b1 137, W2 94; classified no-direct-inbound totals W1b0 85/W1b1 27/W2 16, none of 745 have previously-reviewed direct incoming in existing CFG. Independent repeated original private root lists and aggregate byte-identical.",
+      "result_sha256": "e5fb39dbeebd7d5a1e54e4f14327af314a65ca607d465554c6c1711f6841018a",
+      "limitations": [
+        "No classified direct incoming is not proof of unreachable code; indirect JMP/ROM/IRQ/vector/stack returns remain unresolved. No new structural coverage or C semantic qualification in triage."
+      ],
+      "oracle": "Exact pinned owner-original classified CODE and Ghidra raw edges/P-code, independently executed original native CPU and Ghidra full state with negative controls when applicable.",
+      "engine": "Python pinned original classified CFG/start metadata",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Original W2 arithmetic table code-only bounded DPS0 synthetic execution and 95 stub structural provenance, not compiled decompiled-C, real input guard/IRQ/ROM, silicon or production media semantics. Post5AE6 reviews are hypothetical after-call continuations without proven helper normal return. Remaining745 original classified starts not reached from currently reviewed direct CFG; indirect/ROM evidence still open. No target firmware image or release qualification."
+  ],
+  "negative_results": [
+    "Two wrong-target oracles rejected. Four post-helper continuations remain review-only. 745 classified starts retain unknown ingress; all formal AUDIT blockers unchanged."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "W01",
+    "EMU",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "0289c718d42c1ef870625af2dcafc177aea76e3d",
+    "path": "tools/ghidra-jms56x/ORIGINAL_REMAINING_745.md",
+    "blob": "a93c189ea4263bc19f86b0a3895f165d23b3127f"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

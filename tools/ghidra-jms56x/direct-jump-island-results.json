@@ -1,0 +1,124 @@
+{
+  "global": {
+    "classified_starts": 54544,
+    "combined_structural_unique": 50817,
+    "new_diagnostic_fragment_entries": 266,
+    "new_structural_unique": 5561,
+    "new_verified_callable_functions": 0,
+    "previous_proven_callable_candidates": 1449,
+    "prior_structural_unique": 45256
+  },
+  "scope": "original direct jump targets, structural diagnostic C ONLY; no new function entry/ABI proof",
+  "verification": {
+    "actual_original_ghidra_views": [
+      "w1b0",
+      "w1b1",
+      "w2"
+    ],
+    "actual_runtime_entry_reachability": "not tested",
+    "all_266_diagnostic_fragments_exported": true,
+    "c_artifacts_bytes": 589390,
+    "independent_source_semantic_equivalence": "not tested",
+    "original_code_unchanged": true,
+    "private_output_location": "assigned GHIDRA role scratch only",
+    "raw_pcode_and_cfg_exact_for_all_views": true,
+    "source_reexecution_same_plan_code_cfg_and_aggregates": true
+  },
+  "views": {
+    "w1b0": {
+      "actual_ghidra": {
+        "c_bytes": 344108,
+        "c_completed": 137,
+        "c_failed": 0,
+        "c_inventory_sha256": "34df635e6bd358ac07e77384c29b38ae419e81da8290b48bc247f0a35ebc3f75",
+        "manifest_sha256": "71bb75351a5ed2cc32fa155210b6c848ec0b32e86d648fd5b6efdf4c699017df",
+        "raw_edges_and_pcode_exact": true
+      },
+      "baseline_pin_sha256": "1e29ef5e40ed9fb3a5573454978fed3a0f27862c315c8320b6b75d8a765f1dac",
+      "classification": "unconditional direct jump linked diagnostic fragments; not proved callable",
+      "classified_starts": 20911,
+      "combined_covered_unique_without_refused": 18408,
+      "jump_destinations_not_prior_covered": 158,
+      "jump_edges_not_prior_covered": 217,
+      "jump_opcode_counts": {
+        "ljmp": 112,
+        "sjmp": 105
+      },
+      "new_diagnostic_c_candidates": 137,
+      "new_diagnostic_memberships": 15172,
+      "new_diagnostic_unique_in_same_view": 4133,
+      "new_unique_over_previous_covered": 3964,
+      "plan_sha256": "e21f8e71f84d9647b4c1fbe82b164c0c40191889e126028fd9bbdf6d6c8d9b1c",
+      "previously_covered_unique": 14444,
+      "provenance": "Each novel root has >=1 original classified LJMP/AJMP/SJMP source, source itself not previously reviewed. Entry call/stack ABI NOT proven.",
+      "refused": {
+        "no-ret": 10,
+        "nonordinary-exit": 10,
+        "special-or-unknown-call": 1
+      }
+    },
+    "w1b1": {
+      "actual_ghidra": {
+        "c_bytes": 1542,
+        "c_completed": 13,
+        "c_failed": 0,
+        "c_inventory_sha256": "c175119fd49673b23145fcc9b7aaa647961005c082d6800d193fc0825e7b09b2",
+        "manifest_sha256": "89d5934d17706022224c93ec738a95145b0b7d5675518e18018e9ccb2d9ebda3",
+        "raw_edges_and_pcode_exact": true
+      },
+      "baseline_pin_sha256": "dcbb5c96115da314c6f8b9cc217b667b3a3bc40b630dfef61c953a703bf52fac",
+      "classification": "unconditional direct jump linked diagnostic fragments; not proved callable",
+      "classified_starts": 4270,
+      "combined_covered_unique_without_refused": 3532,
+      "jump_destinations_not_prior_covered": 29,
+      "jump_edges_not_prior_covered": 38,
+      "jump_opcode_counts": {
+        "ljmp": 8,
+        "sjmp": 30
+      },
+      "new_diagnostic_c_candidates": 13,
+      "new_diagnostic_memberships": 58,
+      "new_diagnostic_unique_in_same_view": 56,
+      "new_unique_over_previous_covered": 56,
+      "plan_sha256": "52a1c419331db3ae885074c4bbc2c03cd4955069dd32c4e5a81d1e0b3301161e",
+      "previously_covered_unique": 3476,
+      "provenance": "Each novel root has >=1 original classified LJMP/AJMP/SJMP source, source itself not previously reviewed. Entry call/stack ABI NOT proven.",
+      "refused": {
+        "no-ret": 11,
+        "nonordinary-exit": 5
+      }
+    },
+    "w2": {
+      "actual_ghidra": {
+        "c_bytes": 243740,
+        "c_completed": 116,
+        "c_failed": 0,
+        "c_inventory_sha256": "f6481adfc0b617f925c0eb41cddbc18cf0b88ea2e149588659d59d8e9c9a15ad",
+        "manifest_sha256": "400d436d539103eec291acfa95637f37f382c882a1b34c4b3a92883c0ec96447",
+        "raw_edges_and_pcode_exact": true
+      },
+      "baseline_pin_sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+      "classification": "unconditional direct jump linked diagnostic fragments; not proved callable",
+      "classified_starts": 29363,
+      "combined_covered_unique_without_refused": 28877,
+      "jump_destinations_not_prior_covered": 127,
+      "jump_edges_not_prior_covered": 203,
+      "jump_opcode_counts": {
+        "ljmp": 150,
+        "sjmp": 53
+      },
+      "new_diagnostic_c_candidates": 116,
+      "new_diagnostic_memberships": 2630,
+      "new_diagnostic_unique_in_same_view": 1579,
+      "new_unique_over_previous_covered": 1541,
+      "plan_sha256": "5e556c87ac2aaba667eeeae6b3a1e08a757b75ed3c35f714978a3778a21ea2f1",
+      "previously_covered_unique": 27336,
+      "provenance": "Each novel root has >=1 original classified LJMP/AJMP/SJMP source, source itself not previously reviewed. Entry call/stack ABI NOT proven.",
+      "refused": {
+        "no-ret": 1,
+        "nonordinary-exit": 8,
+        "special-or-unknown-call": 2
+      }
+    }
+  }
+}

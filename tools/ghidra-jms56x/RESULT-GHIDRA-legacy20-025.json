@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-GHIDRA-legacy20-025",
+  "revision": 1,
+  "task_id": "legacy-issue-20",
+  "role": "GHIDRA",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W07-ghidra-jms56x",
+  "checkpoint": "ebf5652357e707eef902eb353afbfac03de5e9d8",
+  "source": [
+    {
+      "commit": "ebf5652357e707eef902eb353afbfac03de5e9d8",
+      "path": "tools/ghidra-jms56x/original_w2_register_dptr_inventory.py",
+      "blob": "1f45caefccd30f4ab3aa7e463cd9033f5fb6bd0e"
+    },
+    {
+      "commit": "ebf5652357e707eef902eb353afbfac03de5e9d8",
+      "path": "tools/ghidra-jms56x/original_w2_aaec_aaf6_reg_dptr_native.c",
+      "blob": "7f1af15f0bd4a62177fa7f694e5ed8a4c5625196"
+    },
+    {
+      "commit": "ebf5652357e707eef902eb353afbfac03de5e9d8",
+      "path": "tools/ghidra-jms56x/original_w2_59f7_r1r2_native.c",
+      "blob": "15c369efe0fc680384573bf5748521671d0ad435"
+    },
+    {
+      "commit": "ebf5652357e707eef902eb353afbfac03de5e9d8",
+      "path": "tools/ghidra-jms56x/OriginalW2AAECAAF6RegisterDPTRReplay.java",
+      "blob": "4885cb49ec4b31510fdf61cb0909ed6d7432e81a"
+    },
+    {
+      "commit": "ebf5652357e707eef902eb353afbfac03de5e9d8",
+      "path": "tools/ghidra-jms56x/OriginalW2R1R2ReadModes59F7Replay.java",
+      "blob": "48fb5548fea27ead9447b232d456fe072ace0188"
+    },
+    {
+      "commit": "ebf5652357e707eef902eb353afbfac03de5e9d8",
+      "path": "tools/ghidra-jms56x/test_original_w2_register_dptr_paths.sh",
+      "blob": "926ca07e275740844778cbebf7fc6fef9637ad26"
+    },
+    {
+      "commit": "ebf5652357e707eef902eb353afbfac03de5e9d8",
+      "path": "tools/ghidra-jms56x/w2-register-dptr-machine-original-results.json",
+      "blob": "5a5e2c04dc22a5f9aa999f365dc424acb273aafd"
+    },
+    {
+      "commit": "ebf5652357e707eef902eb353afbfac03de5e9d8",
+      "path": "tools/ghidra-jms56x/w2-register-dptr-static-original-results.json",
+      "blob": "d73bd93018703b37989f2f38fb1d67d695ba71cb"
+    },
+    {
+      "commit": "ebf5652357e707eef902eb353afbfac03de5e9d8",
+      "path": "tools/ghidra-jms56x/W2_REGISTER_DPTR_AAEC_AAF6_59F7.md",
+      "blob": "337a85f114c16beb8134a3578a20e230306ed3aa"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "3400b5af77209b7ddcc634fa2328d21f37857e51",
+      "path": "tools/ghidra-jms56x/w2-ab-dps-critical-original-results.json",
+      "blob": "882869a3161b66e25654be9726b23976731a5f07"
+    },
+    {
+      "commit": "3400b5af77209b7ddcc634fa2328d21f37857e51",
+      "path": "tools/ghidra-jms56x/W2_AB00_AB1C_DUAL_DPTR_EA_GUARD.md",
+      "blob": "0ebaa98b013341b69ea5702ef7ae3d2f9c5a946d"
+    },
+    {
+      "commit": "3400b5af77209b7ddcc634fa2328d21f37857e51",
+      "path": "tools/ghidra-jms56x/w2-d713-d724-e8-original-results.json",
+      "blob": "38174fc0242950b864317fc1723d2ce97fe4dd49"
+    },
+    {
+      "commit": "3400b5af77209b7ddcc634fa2328d21f37857e51",
+      "path": "tools/ghidra-jms56x/w2-cfg-dptr-original-results.json",
+      "blob": "cd800e7f3af2d1d038c1d950810c73908ae17606"
+    },
+    {
+      "commit": "ebf5652357e707eef902eb353afbfac03de5e9d8",
+      "path": "tools/ghidra-jms56x/original-decompile-results.json",
+      "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+    },
+    {
+      "commit": "6df0faf2d2150ec9216bfcd6ee8546cbb4ec9284",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "6df0faf2d2150ec9216bfcd6ee8546cbb4ec9284",
+      "path": "emulator/core/cpu.h",
+      "blob": "b6ef4ddde296a36a0ecaf445ec343754b61c198b"
+    },
+    {
+      "commit": "6df0faf2d2150ec9216bfcd6ee8546cbb4ec9284",
+      "path": "emulator/core/w1_cpu.h",
+      "blob": "6531553378c6b952ba20e4a86b016140fcd49eb8"
+    },
+    {
+      "commit": "6df0faf2d2150ec9216bfcd6ee8546cbb4ec9284",
+      "path": "emulator/docs/E4A_W2_SINGLE_CPU_AUX_ACK.md",
+      "blob": "2305c89381497c6e3a8216ea43ffe10c1c97d05e"
+    },
+    {
+      "commit": "dd3bf7ec6a47fc6509066240b61f8a070a3b79cf",
+      "path": "research/boot/diag/REPORT_DIAG8AC.md",
+      "blob": "ddb7a9f3c384422a14201aea755d13d8f9b2079f"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/core/cpu.c",
+      "blob": "9d415598e8aec1af21f6a8b890dcf1ed4c6e3820"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "GHIDRA-W2-ORIGINAL-R1R2-R6R7-REGISTER-DPTR-SOURCES",
+      "source": [
+        {
+          "commit": "ebf5652357e707eef902eb353afbfac03de5e9d8",
+          "path": "tools/ghidra-jms56x/original_w2_register_dptr_inventory.py",
+          "blob": "1f45caefccd30f4ab3aa7e463cd9033f5fb6bd0e"
+        },
+        {
+          "commit": "ebf5652357e707eef902eb353afbfac03de5e9d8",
+          "path": "tools/ghidra-jms56x/original_w2_aaec_aaf6_reg_dptr_native.c",
+          "blob": "7f1af15f0bd4a62177fa7f694e5ed8a4c5625196"
+        },
+        {
+          "commit": "ebf5652357e707eef902eb353afbfac03de5e9d8",
+          "path": "tools/ghidra-jms56x/original_w2_59f7_r1r2_native.c",
+          "blob": "15c369efe0fc680384573bf5748521671d0ad435"
+        },
+        {
+          "commit": "ebf5652357e707eef902eb353afbfac03de5e9d8",
+          "path": "tools/ghidra-jms56x/OriginalW2AAECAAF6RegisterDPTRReplay.java",
+          "blob": "4885cb49ec4b31510fdf61cb0909ed6d7432e81a"
+        },
+        {
+          "commit": "ebf5652357e707eef902eb353afbfac03de5e9d8",
+          "path": "tools/ghidra-jms56x/OriginalW2R1R2ReadModes59F7Replay.java",
+          "blob": "48fb5548fea27ead9447b232d456fe072ace0188"
+        },
+        {
+          "commit": "ebf5652357e707eef902eb353afbfac03de5e9d8",
+          "path": "tools/ghidra-jms56x/test_original_w2_register_dptr_paths.sh",
+          "blob": "926ca07e275740844778cbebf7fc6fef9637ad26"
+        },
+        {
+          "commit": "ebf5652357e707eef902eb353afbfac03de5e9d8",
+          "path": "tools/ghidra-jms56x/w2-register-dptr-machine-original-results.json",
+          "blob": "5a5e2c04dc22a5f9aa999f365dc424acb273aafd"
+        },
+        {
+          "commit": "ebf5652357e707eef902eb353afbfac03de5e9d8",
+          "path": "tools/ghidra-jms56x/w2-register-dptr-static-original-results.json",
+          "blob": "d73bd93018703b37989f2f38fb1d67d695ba71cb"
+        },
+        {
+          "commit": "ebf5652357e707eef902eb353afbfac03de5e9d8",
+          "path": "tools/ghidra-jms56x/W2_REGISTER_DPTR_AAEC_AAF6_59F7.md",
+          "blob": "337a85f114c16beb8134a3578a20e230306ed3aa"
+        }
+      ],
+      "inputs": [],
+      "command": "Owner-isolated orico-run --heavy ghidra sh test_original_w2_register_dptr_paths.sh GHIDRA_ROOT ORIGINAL_PRIVATE_GHIDRA_SCRATCH PINNED_OLDER_EMU_CORE PINNED_CURRENT_EMU_CORE NEW_PRIVATE_OUTPUT: immutable W2 CODE and full Ghidra12.2 original-P-code/CFG hashes, classify 150 original Rn→DPL/DPH writer instruction starts and 66/4/10 genuine direct LCALL incoming CFG edges, repeat source inventory exact, strict GCC native older/current dual-DPTR ISA with XDATA callback and all256 IRAM/complete XDATA buffers, independent headless Ghidra original 8051 P-code for AAEC/AAF6/59F7 actual code, compare all state and byte buffers, old native repeat and intentionally wrong XDATA/ACC value oracles separately rejected for each family.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3",
+        "gcc": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Pcode-backed original W2 register-derived DPTR0 DPH/DPL census; actual original AAEC/AAF6 register-derived destination and selected-DPS0/1 MOVX fill, original 59F7 R3 gated IRAM/XDATA/original-CODE read, bounded unknown MOVX @R1 frontier, old/current/Ghidra exact original machine behavior and wrong-value oracle detection.",
+      "actual": "150 exact original classified Rn→DPL/DPH writers in pinned original W2 logical Ghidra window, 66 AAEC+4 AAF6+10 59F7 original direct LCALLs. Actual old/current original native and Ghidra12.2 P-code 256 AAEC/AAF6 fixtures/3904 original machine steps each; 480 original synthetic DPS0 buffer MOVX writes+480 synthetic DPS1 buffer MOVX writes, full PC/ACC/B/PSW/SP/both DPTRs/DPS/IE/256 IRAM and full synthetic XDATA buffer byte-exact SHA256 fa7e71acc515cd0bc64b4b046229e4fef4bf9a657d2143f32ae0faca6bb9536f. Additional actual original 59F7 128 cases/640 original machine steps each: R3=00 IRAM @R1 read32, R3=01 R1/R2 selected DPTR MOVX XDATA read32, R3=02 MOVC from real original W2 CODE32, R3=FE stop BEFORE unknown 5A07 MOVX @R1 exactly32; full trace SHA256 bd303c2f354d76517ea10062950ab26a5c508d56547eb8745d622e7aa15c82a6. Total 384 actual original native cases and384 independent Ghidra original-P-code cases,4544 actual machine instructions each; four independently rejected native/Ghidra bad XDATA/ACC oracles, old native repeats byte identical, source inventory repeat exact.",
+      "result_sha256": "685d2169c65b1f38619dbaeaaab19e6a28b8d6222bca6970371887431c4373c1",
+      "limitations": [
+        "Original source PC, bank, DPS and XDATA are synthetic fixtures; all 80 decoded caller edges are original, but actual caller-side DPS state/natural invocation unresolved. AAEC/AAF6 have no DPS reset/EA guard and are conditional on source DPS; not evidence of physical 8051 ISR data loss. 59F7 original 5A07 MOVX @R1 unqualified high-byte/page hardware semantics and is NOT executed. Fixed Ghidra logical CODE window57189 bytes vs separately cited EMU archive65520; other calls/ROM/memory modes and dynamic aliases unproven. No target C compiled/source ABI, USB/SATA/disk/power or physical release qualification."
+      ],
+      "oracle": "Exact original pinned owner-private W2 CODE/complete native Ghidra P-code TSV and classified source instruction starts, original decoded incoming CALL CFG SHA, independent old/current native 8051 CPU and actual Ghidra12.2 original P-code, strict source-specific XDATA address callbacks/full RAM+register state and deliberately inverted oracle controls.",
+      "engine": "Older native original W2 CPU, current EMU native original W2 CPU and actual original W2 Ghidra12.2 8051 P-code, original read-only classified SFR82/83 writer inventory",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Three new original W2 register-derived DPTR machine path families AAEC/AAF6/59F7 verified under synthetic DPS/PC/Rn/IE and actual pinned native/Ghidra original P-code. Original source CALL edges and 150 source Rn→DPL/DPH writers pinned but natural caller/real IRQ/DPS state, full ROM dynamic aliases and physical status semantics remain unknown. Unknown 59F7 MOVX @R1 5A07 stopped before model-dependent instruction, cannot infer peripheral bus. Ghidra logical CODE57189-byte view not complete larger EMU archive, structural numerator unchanged, no source C ABI/release qualification."
+  ],
+  "negative_results": [
+    "Two intentionally wrong AAEC/AAF6 output XDATA value controls independently rejected in native and Ghidra; two intentionally wrong original 59F7 MOVX ACC expected-value controls independently rejected in native and Ghidra. No evidence natural DPS1 caller admission or physical device corruption, no 5A07 unknown MOVX @R1 completion and no AUDIT gate closure."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "W01",
+    "EMU",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "ebf5652357e707eef902eb353afbfac03de5e9d8",
+    "path": "tools/ghidra-jms56x/W2_REGISTER_DPTR_AAEC_AAF6_59F7.md",
+    "blob": "337a85f114c16beb8134a3578a20e230306ed3aa"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

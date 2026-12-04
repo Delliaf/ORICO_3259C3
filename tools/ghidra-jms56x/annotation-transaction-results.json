@@ -1,0 +1,54 @@
+{
+  "scope": "source-only synthetic actual Ghidra API and production wrong-original identity rejection; no original image accepted",
+  "baseline_checkpoint": "89c5fb6f2e01e77ae4843e5ecdb3c517fc4d6a15",
+  "ghidra": "12.2 PUBLIC",
+  "jdk": "25.0.5.1+2",
+  "python": "3.12.3",
+  "initial_infra_failure": {
+    "checkpoint": "2e0e3f23f53e42c30e7a4f081aa30596c9661c64",
+    "error": "rollback did not restore existing comment",
+    "headless_exit": 0,
+    "log_sha256": "e9e61f4fbad37132f0eba62f16ee1929557b47905786c9ffb41f3d0ea6f5e09c"
+  },
+  "tests": [
+    {
+      "id": "actual-synthetic-transaction",
+      "exit": 0,
+      "result": "PASS",
+      "log_sha256": "071d1168a785361e178ecf23c0f0ad302290bf4bcd43d65b1dbfaad69fcb6ef1"
+    },
+    {
+      "id": "actual-production-wrong-image",
+      "exit": 0,
+      "result": "expected identity rejection, no importer success marker",
+      "log_sha256": "84d34ea985f59526205677481aaf8bad3faf722a9837e604f6de1b46a2f52790"
+    },
+    {
+      "id": "java-test-double",
+      "cases": 21,
+      "result": "PASS"
+    },
+    {
+      "id": "probe-log-parser",
+      "cases": 14,
+      "negative": 11,
+      "result": "PASS"
+    },
+    {
+      "id": "historical-registry-pins",
+      "files": 36,
+      "cases": 16,
+      "result": "PASS identity only, no original replay"
+    }
+  ],
+  "source_blobs": {
+    "W2EvidenceAnnotate.java": "02983ceb3a9c9f6361b7313e4ad3e6f0d87b034b",
+    "W2AnnotationEnvironmentProbe.java": "0a43c536ada973382f7bd8349e280a6095cf0010",
+    "test_w2_annotation_model.py": "1b617595b34ae3863dadd9566b20b5ea210cc02c",
+    "probe_annotation_environment.py": "5ab3afa5f424267cef0effabb2a03cccb230b9ca",
+    "qualify_local.py": "bb56138fd2f72164a1632620fcac0b96a858d7c9"
+  },
+  "original_image_annotation": "NOT RUN",
+  "native_original_replay": "NOT RUN",
+  "firmware_changed": false
+}

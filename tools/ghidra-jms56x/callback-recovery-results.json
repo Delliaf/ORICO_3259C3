@@ -1,0 +1,128 @@
+{
+  "global": {
+    "classified_starts": 54544,
+    "including_partial_unique": 34517,
+    "ordinary_c_regions": 1270,
+    "ordinary_conditional_unique": 34017,
+    "ordinary_unique": 31507
+  },
+  "scope": "new original structural coverage only; not semantic equivalence",
+  "verification": {
+    "actual_original_ghidra_views": [
+      "w1b0",
+      "w2"
+    ],
+    "c_bytes": 23701,
+    "hardware": "not touched",
+    "original_code_unchanged": true,
+    "original_ghidra_c_total": 16,
+    "raw_pcode_and_cfg_exact_for_exported_views": true,
+    "semantic_equivalence": "not tested",
+    "source_reexecution_same_plan_and_review": true
+  },
+  "views": {
+    "w1b0": {
+      "actual_ghidra": {
+        "c_bytes": 17715,
+        "c_completed": 11,
+        "c_failed": 0,
+        "c_inventory_sha256": "9a81ebdfaa1ba0359413aeb8532102c419960b28b34d37ea82d93f3d8b1a6db3",
+        "manifest_sha256": "9d41a1857c669c59e7c5a9e98e7f7a32e328bd4e6e675147a5692f66abe3b859",
+        "raw_edges_and_pcode_exact": true
+      },
+      "deferred_entries": 1,
+      "group_roots": {
+        "failure_completion": 7,
+        "linked_callback_scheduler": 16,
+        "sfr_callback_wrappers": 8
+      },
+      "new_conditional_entries": 0,
+      "new_conditional_unique": 0,
+      "new_ordinary_entries": 11,
+      "new_ordinary_memberships": 807,
+      "new_ordinary_over_prior_all": 623,
+      "new_ordinary_unique": 623,
+      "new_partial_entries": 11,
+      "new_partial_unique": 110,
+      "partial_boundary_types": {
+        "computed": 10,
+        "ret": 3
+      },
+      "plan_sha256": "3a4176622d4e20d7ea9aed75bd67dd4f2319b104ab876dfd48e7a437a9b51e1c",
+      "previously_covered_roots": 8,
+      "prior_total_unique": 7176,
+      "private_review_sha256": "a83b10afe1a32771f5568a8e19c5e838d4059e9397da72d8e63508c5712fa547",
+      "selected": 31,
+      "total_ordinary_conditional_unique": 7799,
+      "total_ordinary_unique": 7783,
+      "total_with_partial_unique": 7909
+    },
+    "w1b1": {
+      "actual_ghidra": {
+        "not_run": "no new ordinary-return candidates; reviewed six partial computed-dispatch roots against pinned P-code"
+      },
+      "deferred_entries": 0,
+      "group_roots": {
+        "linked_callback_scheduler": 2,
+        "sfr_callback_wrappers": 6
+      },
+      "new_conditional_entries": 0,
+      "new_conditional_unique": 0,
+      "new_ordinary_entries": 0,
+      "new_ordinary_memberships": 0,
+      "new_ordinary_over_prior_all": 0,
+      "new_ordinary_unique": 0,
+      "new_partial_entries": 6,
+      "new_partial_unique": 67,
+      "partial_boundary_types": {
+        "computed": 6
+      },
+      "plan_sha256": "42322c0458f476e1892b57e1c049d20e93d885ff178e3aae43aa4e1481fc7f20",
+      "previously_covered_roots": 2,
+      "prior_total_unique": 2363,
+      "private_review_sha256": "6ee4988b14328a542e80d4e528b899e18e5de7868d69b1cd9abed013bcb5a6e0",
+      "selected": 8,
+      "total_ordinary_conditional_unique": 2363,
+      "total_ordinary_unique": 2363,
+      "total_with_partial_unique": 2430
+    },
+    "w2": {
+      "actual_ghidra": {
+        "c_bytes": 5986,
+        "c_completed": 5,
+        "c_failed": 0,
+        "c_inventory_sha256": "a35f6840e0a0621f6b0102de456d7ffb8f86117cbb42ed040838572597b4ec04",
+        "manifest_sha256": "7d2e64a236097679c30eba9bf8978358d2cb0634481860abc7abb0064dbeb223",
+        "raw_edges_and_pcode_exact": true
+      },
+      "deferred_entries": 0,
+      "group_roots": {
+        "event_vectors": 8,
+        "reset_recovery": 28,
+        "rw_scheduler": 14,
+        "suspend_callbacks": 8,
+        "usb_config": 4
+      },
+      "new_conditional_entries": 1,
+      "new_conditional_unique": 98,
+      "new_ordinary_entries": 5,
+      "new_ordinary_memberships": 76,
+      "new_ordinary_over_prior_all": 71,
+      "new_ordinary_unique": 71,
+      "new_partial_entries": 9,
+      "new_partial_unique": 223,
+      "partial_boundary_types": {
+        "computed": 1,
+        "reti": 8
+      },
+      "plan_sha256": "3d3af6c6587ec83d7e8d220c2cbe34d746640f6438cae5d6089863b018b858ce",
+      "previously_covered_roots": 47,
+      "prior_total_unique": 23786,
+      "private_review_sha256": "cbe7d37e5c149d006540fa27adc1a66324b11973b8522bfb60f4b3dff1beecca",
+      "selected": 62,
+      "total_ordinary_conditional_unique": 23855,
+      "total_ordinary_unique": 21361,
+      "total_with_partial_unique": 24178
+    }
+  }
+}

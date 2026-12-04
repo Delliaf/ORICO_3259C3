@@ -1,0 +1,110 @@
+{
+  "source_checkpoint": "502d3201f9bb08a4de5e0432493036f583b38acd",
+  "scope": "separate local exact-report regressions, same historical engines; not independent native/Ghidra/hardware validation",
+  "tools": {
+    "python": "3.13.5",
+    "gcc": "14.2.0",
+    "java": "21.0.12.1"
+  },
+  "cases": [
+    {
+      "case": "w1_callback_interleave",
+      "exit": 0,
+      "exact_match": true,
+      "reference_blob": "41a48b34a3484e9665f5b9292945d11157cd43fd"
+    },
+    {
+      "case": "w1_callback_guards",
+      "exit": 0,
+      "exact_match": true,
+      "reference_blob": "51e85b787bb94d5c149bed6d81a6ac9b0a66c1f9"
+    },
+    {
+      "case": "w1_scheduler_frame",
+      "exit": 0,
+      "exact_match": true,
+      "reference_blob": "d1ba80a12e3bb0ce92964797ad2ae2a6c400e4af"
+    },
+    {
+      "case": "w1_nested_frames",
+      "exit": 0,
+      "exact_match": true,
+      "reference_blob": "ef8e22262c06984eda97685d7ee9dbd095f3b988"
+    },
+    {
+      "case": "w1_inline_dispatch",
+      "exit": 0,
+      "exact_match": true,
+      "reference_blob": "078de9bfc8b78a2ff8592273a59c7f9fadc15f97"
+    },
+    {
+      "case": "w1_ring_continuous",
+      "exit": 0,
+      "exact_match": true,
+      "reference_blob": "e616a918c47b27f51058196c89fca03ba9333b62"
+    },
+    {
+      "case": "w1_nested_replay",
+      "exit": 0,
+      "exact_match": true,
+      "reference_blob": "72609afacb0745b2d618cd5c4441134a4ed1435d"
+    },
+    {
+      "case": "w2_computed_replay",
+      "exit": 0,
+      "exact_match": true,
+      "reference_blob": "21f059d8d111617c80d5cc570ac9982e8991cae4"
+    },
+    {
+      "case": "w2_callback_prefixes",
+      "exit": 0,
+      "exact_match": true,
+      "reference_blob": "4f6428e361495b38ddfee80a147f40039618cc5d"
+    },
+    {
+      "case": "w2_cpu_ownership",
+      "exit": 0,
+      "exact_match": true,
+      "reference_blob": "ec6381945e453035cc3ecac13201411dfb873cf4"
+    },
+    {
+      "case": "w2_irq_frames",
+      "exit": 0,
+      "exact_match": true,
+      "reference_blob": "e4dae7c169d4ce28c865ae479f5ad6bbafe2756c"
+    },
+    {
+      "case": "w2_irq_events",
+      "exit": 0,
+      "exact_match": true,
+      "reference_blob": "d2c3753fd503fe81fa48b9793630711a4e04b335"
+    },
+    {
+      "case": "w2_copy_irq_boundary",
+      "exit": 0,
+      "exact_match": true,
+      "reference_blob": "51ff023c0acbec32284f058be30057984d94386b"
+    },
+    {
+      "case": "w2_irq_cfg",
+      "exit": 0,
+      "exact_match": true,
+      "reference_blob": "e56785bf58bad122138bd5a882bf21457f706ac5"
+    },
+    {
+      "case": "w2_uart_contract",
+      "exit": 0,
+      "exact_match": true,
+      "reference_blob": "606db8dfeffffdd05d576e78d0b8e623dc59e197"
+    },
+    {
+      "case": "w2_uart_irq",
+      "exit": 0,
+      "exact_match": true,
+      "reference_blob": "d098c137a1c6ce35bf70024eebe639ce32cbe10a"
+    }
+  ],
+  "completed": 16,
+  "registered": 16,
+  "timed_out_attempts": 1
+}

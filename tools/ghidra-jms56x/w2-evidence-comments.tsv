@@ -1,0 +1,24 @@
+entry	scope	evidence	comment
+0003	MODEL_ONLY	W2_IRQ_CFG.md	Vector 03 to 976A; explicit nonnested IRQ graph, peak 11 bytes including injected 2-byte frame. Hardware admission unknown.
+0013	MODEL_ONLY	W2_IRQ_CFG.md	Vector 13 to 7391; explicit nonnested IRQ graph, peak 11 bytes including injected 2-byte frame. Hardware admission unknown.
+003B	MODEL_ONLY	W2_IRQ_CFG.md	Vector 3B to 6E5D; explicit nonnested IRQ graph, peak 9 bytes including injected 2-byte frame. Hardware admission unknown.
+0043	MODEL_ONLY	W2_IRQ_CFG.md	Vector 43 to 8721; explicit nonnested IRQ graph, peak 6 bytes including injected 2-byte frame. Hardware admission unknown.
+5A62	MODEL_ONLY	W2_COMPUTED_REPLAY.md	Inline constant copy, consumes caller return frame, four CODE bytes to XDATA, computed continuation after inline data; qualified DPS0 contexts only.
+5A93	MODEL_ONLY	W2_COMPUTED_REPLAY.md	Byte switch consumes caller return frame; table and default destination, not ordinary RET; qualified DPS0 contexts only.
+5AB9	MODEL_ONLY	W2_COMPUTED_REPLAY.md	Word switch consumes caller return frame; two complete 16-bit selector tables tested at DPS0; not ordinary RET.
+5AE6	MODEL_ONLY	W2_CALLBACK_PREFIXES.md	R2:R1 copied to fixed DPTR0; computed JMP uses selected DPTR. Preserves caller frame for target RET. DPS1 alternate target is conditional.
+6E5D	MODEL_ONLY	W2_IRQ_EVENTS.md	IRQ 3B selects Bank1, may clobber IRAM0E/0F, restores DPTR0 not DPTR1 in tested DPS1 paths; UART waits possible. Nonnested stack peak 9 incl frame.
+7391	MODEL_ONLY	W2_IRQ_EVENTS.md	IRQ 13 selects Bank1, may clobber IRAM0E/0F, restores DPTR0 not DPTR1 in tested DPS1 paths; UART waits possible. Nonnested stack peak 11 incl frame.
+7CCD	MODEL_ONLY	W2_CALLBACK_PREFIXES.md	Synthetic SP5F LCALL overlaps IRAM60/61 after pair already copied. Not established runtime SP; do not infer real corruption.
+8721	MODEL_ONLY	W2_IRQ_EVENTS.md	IRQ 43 retains caller bank; DPTR0 restored, DPTR1 may change at DPS1. Nonnested stack peak 6 incl frame.
+976A	MODEL_ONLY	W2_IRQ_EVENTS.md	IRQ 03 selects Bank1, may clobber IRAM0E/0F, restores DPTR0 not DPTR1 in tested DPS1 paths; UART waits possible. Nonnested stack peak 11 incl frame.
+A963	MODEL_ONLY	W2_UART_CONTRACT.md	UART init prefix sets SCON52 and IE04, seeds TI, leaves SBUF unchanged. Conventional SFR model, not proven baud or board configuration.
+A979	MODEL_ONLY	W2_UART_CONTRACT.md	SETB bit99 is SCON.1 (TI), not SBUF byte99. Only explicit classified software TI set; subsequent readiness source unknown.
+AB00	MODEL_ONLY	W2_CPU_OWNERSHIP.md;W2_COPY_IRQ_BOUNDARY.md	Sequential XDATA copy via DPTR1 to DPTR0, zero length means 256; restores IE, returns DPS0. Copy accesses EA0; Bank1 pre-mask IRQ counterexample conditional.
+AB1C	MODEL_ONLY	W2_CPU_OWNERSHIP.md;W2_COPY_IRQ_BOUNDARY.md	Sequential CODE to XDATA copy via DPTR1 to DPTR0, zero length means 256; restores IE, returns DPS0. Copy accesses EA0; Bank1 pre-mask IRQ counterexample conditional.
+C96A	MODEL_ONLY	W2_UART_CONTRACT.md;W2_IRQ_CFG.md	Orphan formatter: physical IRAM0F input, Bank1 R6/R7 scratch, selected DPTR table, hex byte plus space; no known external direct entry.
+CF3E	MODEL_ONLY	W2_CPU_OWNERSHIP.md	Reset prefix requires initial Bank0 and valid DPS in tested model; clears IRAM/XDATA and reaches 7C56. Physical reset values unknown.
+CF52	MODEL_ONLY	W2_CPU_OWNERSHIP.md	Only explicit SP byte write in 29363 classified W2 boundaries: SP6F. Downstream stack context not universally proven.
+DCD9	MODEL_ONLY	W2_UART_CONTRACT.md;W2_UART_IRQ.md	Poll SCON.1 using ACC sample, clear TI, write R7 to SBUF. No fresh TI guaranteed after IRQ; synthetic stale-sample witness, physical loss unproven.
+DCE4	MODEL_ONLY	W2_UART_CONTRACT.md;W2_UART_IRQ.md	Poll SCON.1 using ACC sample, clear TI, write R7 to SBUF. No fresh TI guaranteed after IRQ; synthetic stale-sample witness, physical loss unproven.
+DCEF	MODEL_ONLY	W2_UART_CONTRACT.md;W2_UART_IRQ.md	Poll SCON.1 using ACC sample, clear TI, write R7 to SBUF. No fresh TI guaranteed after IRQ; synthetic stale-sample witness, physical loss unproven.

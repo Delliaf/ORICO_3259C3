@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-GHIDRA-legacy20-011",
+  "revision": 1,
+  "task_id": "legacy-issue-20",
+  "role": "GHIDRA",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W07-ghidra-jms56x",
+  "checkpoint": "23b08ea3abb19973a3a713f0d3ba0a2cd16c1f9a",
+  "source": [
+    {
+      "commit": "23b08ea3abb19973a3a713f0d3ba0a2cd16c1f9a",
+      "path": "tools/ghidra-jms56x/scheduler_region_expansion.py",
+      "blob": "13e725df53d5721ffec3cdf36917aac8fd88360b"
+    },
+    {
+      "commit": "23b08ea3abb19973a3a713f0d3ba0a2cd16c1f9a",
+      "path": "tools/ghidra-jms56x/scheduler-region-expansion-results.json",
+      "blob": "19f052f21e77bb968f9f0f373f8f83d24b79b69c"
+    },
+    {
+      "commit": "23b08ea3abb19973a3a713f0d3ba0a2cd16c1f9a",
+      "path": "tools/ghidra-jms56x/SCHEDULER_REGION_EXPANSION.md",
+      "blob": "a881f5c144f04e2b32588d6a09edf4caf4569fa7"
+    },
+    {
+      "commit": "23b08ea3abb19973a3a713f0d3ba0a2cd16c1f9a",
+      "path": "tools/ghidra-jms56x/ClassifiedDecompile.java",
+      "blob": "48b3341623cadcf849e3cbcd5f1597dfd9285762"
+    },
+    {
+      "commit": "23b08ea3abb19973a3a713f0d3ba0a2cd16c1f9a",
+      "path": "tools/ghidra-jms56x/original-decompile-results.json",
+      "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+    },
+    {
+      "commit": "23b08ea3abb19973a3a713f0d3ba0a2cd16c1f9a",
+      "path": "tools/ghidra-jms56x/command-region-expansion-results.json",
+      "blob": "b8cfa456400795c1484b0c93027b16691e38baf4"
+    },
+    {
+      "commit": "23b08ea3abb19973a3a713f0d3ba0a2cd16c1f9a",
+      "path": "tools/ghidra-jms56x/power-region-expansion-results.json",
+      "blob": "8460315890a28cbd02e0717f874fc98691a4c080"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "e7840dada2e868280cd4f378c91e51970565ecc8",
+      "path": "research/boot/phase22/REPORT_24A.md",
+      "blob": "8904d76e1c11d868f6b08f00dc2a8cae52130d9a"
+    },
+    {
+      "commit": "e7840dada2e868280cd4f378c91e51970565ecc8",
+      "path": "research/boot/phase22/REPORT_24B.md",
+      "blob": "71f21c2b5795d7929ee848d5b0ca06239e17db61"
+    },
+    {
+      "commit": "e7840dada2e868280cd4f378c91e51970565ecc8",
+      "path": "research/boot/phase22/REPORT_24C.md",
+      "blob": "6c83f550b42c9f956c09a852dc773a47bf21bafd"
+    },
+    {
+      "commit": "e7840dada2e868280cd4f378c91e51970565ecc8",
+      "path": "research/boot/phase22/REPORT_24I.md",
+      "blob": "72158b5ca80126388e2c877e7f4c9a160f8bc9b3"
+    },
+    {
+      "commit": "e7840dada2e868280cd4f378c91e51970565ecc8",
+      "path": "research/boot/phase22/REPORT_24J.md",
+      "blob": "2d1c0ed789c0a0dc79c017f388c85a6aac77d0f1"
+    },
+    {
+      "commit": "e7840dada2e868280cd4f378c91e51970565ecc8",
+      "path": "research/boot/phase22/REPORT_23J3Z.md",
+      "blob": "9eb6c710871bcca63ef469e07ec0f6f1be51d387"
+    },
+    {
+      "commit": "6f9a5e9bcb68e6d7342e1831bbba532b7306b62f",
+      "path": "emulator/HANDOFF.md",
+      "blob": "d3af989bee22b1b94d3592932634eb7cd27b8235"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "GHIDRA-SCHEDULER-REGION-EXPANSION",
+      "source": [
+        {
+          "commit": "23b08ea3abb19973a3a713f0d3ba0a2cd16c1f9a",
+          "path": "tools/ghidra-jms56x/scheduler_region_expansion.py",
+          "blob": "13e725df53d5721ffec3cdf36917aac8fd88360b"
+        },
+        {
+          "commit": "23b08ea3abb19973a3a713f0d3ba0a2cd16c1f9a",
+          "path": "tools/ghidra-jms56x/scheduler-region-expansion-results.json",
+          "blob": "19f052f21e77bb968f9f0f373f8f83d24b79b69c"
+        },
+        {
+          "commit": "23b08ea3abb19973a3a713f0d3ba0a2cd16c1f9a",
+          "path": "tools/ghidra-jms56x/SCHEDULER_REGION_EXPANSION.md",
+          "blob": "a881f5c144f04e2b32588d6a09edf4caf4569fa7"
+        },
+        {
+          "commit": "23b08ea3abb19973a3a713f0d3ba0a2cd16c1f9a",
+          "path": "tools/ghidra-jms56x/ClassifiedDecompile.java",
+          "blob": "48b3341623cadcf849e3cbcd5f1597dfd9285762"
+        },
+        {
+          "commit": "23b08ea3abb19973a3a713f0d3ba0a2cd16c1f9a",
+          "path": "tools/ghidra-jms56x/original-decompile-results.json",
+          "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+        },
+        {
+          "commit": "23b08ea3abb19973a3a713f0d3ba0a2cd16c1f9a",
+          "path": "tools/ghidra-jms56x/command-region-expansion-results.json",
+          "blob": "b8cfa456400795c1484b0c93027b16691e38baf4"
+        },
+        {
+          "commit": "23b08ea3abb19973a3a713f0d3ba0a2cd16c1f9a",
+          "path": "tools/ghidra-jms56x/power-region-expansion-results.json",
+          "blob": "8460315890a28cbd02e0717f874fc98691a4c080"
+        }
+      ],
+      "inputs": [],
+      "command": "Actual assigned runner scheduler_region_expansion.py PRIVATE_SCRATCH PRIOR_CONDITIONAL/w2.json PRIOR_COMMAND_REVIEW PRIOR_POWER_REVIEW --out NEW_PRIVATE_OUT; isolated Ghidra ClassifiedDecompile.java on exact plan; compare original P-code/raw edges byte-for-byte.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exclude previously covered roots and unclassified starts; actual34 new ordinary Ghidra C outputs; CODE and raw P-code/edges unchanged.",
+      "actual": "40 selected,4 prior-covered,2 unclassified/deferred,34 new C functions,1315 memberships/1273 unique/1268 additional,116144 C bytes. Exact prior review hashes and raw export match; original CODE unchanged.",
+      "result_sha256": "ba8a0e856ea560370f7673cac9c55e7c37b216ab2e1eb5362b5aee3fe98e565d",
+      "limitations": [
+        "Structural C coverage only, not runtime equivalence, ABI, physical ownership or transport qualification. New wrapper synthetic tests not run."
+      ],
+      "oracle": "Historical pinned classified inventory and prior review hashes; actual Ghidra outputs with exact raw P-code/edge agreement.",
+      "engine": "Python and actual Ghidra12.2",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Structural Ghidra C output, not proof of semantic equivalence, full ABI, actual transport or hardware behavior. No release qualification."
+  ],
+  "negative_results": [
+    "Two unclassified selected starts deferred; all formal audit blockers unchanged."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "W01",
+    "EMU",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "23b08ea3abb19973a3a713f0d3ba0a2cd16c1f9a",
+    "path": "tools/ghidra-jms56x/SCHEDULER_REGION_EXPANSION.md",
+    "blob": "a881f5c144f04e2b32588d6a09edf4caf4569fa7"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

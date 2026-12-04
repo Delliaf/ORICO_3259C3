@@ -1,0 +1,55 @@
+{
+  "actual_cfg_barriers_cut": 1760,
+  "actual_cfg_calls_cut": 1760,
+  "actual_original_cfg_edges": 32317,
+  "cuts": {
+    "control_barrier_or_return": 2149,
+    "limit_branch_forks": 24,
+    "limit_steps": 1,
+    "overwritten_by_new_literal_DPTR": 3495,
+    "unknown_DPTR_or_DPSEL_writer": 364
+  },
+  "limitations": [
+    "Branch targets and fallthrough from original Ghidra CFG are possible paths, not proven path-condition satisfiable.",
+    "Stops before any original CALL/return/computed JMP or non-literal Ghidra P-code DPTR/DPSEL write; does not prove absence of all indirect aliases.",
+    "No path from original CPU reset/ROM/IRQ and no actual XDATA000F MMIO semantics, only decoded original Ghidra W2 logical CODE window0000..DF64.",
+    "Source provenance candidate address is not proof of actual write executed; independent native/Ghidra replay needed for any newly selected real candidate."
+  ],
+  "max_branch_forks": 12,
+  "max_steps": 96,
+  "original_cfg_sha256": "372f4f528955a3ae7cdea985d9bfdd18f0c04b91960293589680bef6765259b8",
+  "original_code_sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+  "original_ghidra_classified_instruction_starts": 29363,
+  "original_literal_mov_dptr_immediate_roots": 4169,
+  "original_pcode_dptr_dps_writer_instruction_starts": 6249,
+  "original_pcode_sha256": "26c6b679c8a9324b2a7d45d05354db1888867d5096b32e6ea7c5b57c5510d05b",
+  "per_root_candidate_states_visited": 24011,
+  "possible_original_xdata_000f_provenance_records": 17,
+  "possible_original_xdata_000f_read_sites": [
+    "4AFD",
+    "4B0D",
+    "712F",
+    "7147",
+    "7158",
+    "9156",
+    "9169",
+    "977E",
+    "B36C",
+    "B378",
+    "B7F5",
+    "B7FF"
+  ],
+  "possible_original_xdata_000f_write_sites": [
+    "714D",
+    "916F",
+    "97AC",
+    "CEA1",
+    "DB86"
+  ],
+  "private_complete_candidates_sha256": "6b73a12032454dad9fbfa4939cadd22cee658a087dff66e575cc9953ec1a11eb",
+  "range_0000_00ff_distinct_candidate_write_sites": 181,
+  "scope": "original W2 57189-byte CODE original Ghidra CFG MAY provenance for selected 8051 logical DPTR immediate constants under branch/fall and actual P-code register writes",
+  "unique_original_movx_sites_reached": 5560,
+  "unique_possible_target_addresses": 974,
+  "unique_root_site_target_operation_provenance_hits": 5710
+}

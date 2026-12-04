@@ -1,0 +1,84 @@
+{
+  "global": {
+    "additional_structural_unique": 401,
+    "classified_starts": 54544,
+    "combined_structural_unique": 52079,
+    "new_C_fragments": 0,
+    "new_semantic_qualifications": 0,
+    "previous_diagnostic_C_fragments": 266,
+    "previous_rooted_C_candidates": 1449,
+    "previous_structural_unique": 51678,
+    "reviewed_refused_call_roots": 15
+  },
+  "scope": "refused ORIGINAL direct CALL root P-code review with explicit limits; no runnable C",
+  "verification": {
+    "all_pcode_operation_counts_verified": true,
+    "original_CODE_pinned": true,
+    "private_original_Pcode_and_C_not_published": true,
+    "second_original_Pcode_review_byte_equal": true,
+    "zero_new_C_or_semantic_claims": true
+  },
+  "views": {
+    "w1b0": {
+      "boundary_types": {
+        "computed": 2,
+        "ret": 2
+      },
+      "combined_structural_unique": 19093,
+      "memberships": 317,
+      "new_c_functions": 0,
+      "new_reviewed_unique": 227,
+      "original_direct_caller_sites": 14,
+      "original_unreviewed_direct_call_target_roots": 5,
+      "private_review_sha256": "5171dde905db6a8f5e964a2a381656e6d3a2724d580967ff707eeb602f3bc890",
+      "refusal_reasons": {
+        "no-ret": 1,
+        "no-ret-path": 2,
+        "special-entry": 2
+      },
+      "reviewed_refused_roots": 5,
+      "special_inline_helpers_not_promoted_to_C": true,
+      "without_demonstrated_terminal": 1
+    },
+    "w1b1": {
+      "boundary_types": {
+        "ret": 2
+      },
+      "combined_structural_unique": 3862,
+      "memberships": 119,
+      "new_c_functions": 0,
+      "new_reviewed_unique": 108,
+      "original_direct_caller_sites": 3,
+      "original_unreviewed_direct_call_target_roots": 3,
+      "private_review_sha256": "d6fe704a3be1f7f6d3c7cd0b59b266263d6a9536ec3484595014b5f7411ed816",
+      "refusal_reasons": {
+        "no-ret": 1,
+        "no-ret-path": 2
+      },
+      "reviewed_refused_roots": 3,
+      "special_inline_helpers_not_promoted_to_C": true,
+      "without_demonstrated_terminal": 1
+    },
+    "w2": {
+      "boundary_types": {
+        "computed": 6,
+        "ret": 3
+      },
+      "combined_structural_unique": 29124,
+      "memberships": 130,
+      "new_c_functions": 0,
+      "new_reviewed_unique": 66,
+      "original_direct_caller_sites": 39,
+      "original_unreviewed_direct_call_target_roots": 7,
+      "private_review_sha256": "9e08c1fd6391cd85518370d7631d0337986b3472f9e4c04450186312549daaeb",
+      "refusal_reasons": {
+        "no-ret": 1,
+        "nonordinary-exit": 3,
+        "special-entry": 3
+      },
+      "reviewed_refused_roots": 7,
+      "special_inline_helpers_not_promoted_to_C": true,
+      "without_demonstrated_terminal": 1
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "actual_original_5AE6_call_bytes": "12 5A E6",
+  "combined_W2_reviewed_unique": 29269,
+  "combined_global_structural_unique": 53799,
+  "global_remaining_unreviewed": 745,
+  "limitations": [
+    "LCALL 5AE6 has an opaque computed-target/return mechanism; no original normal return or real callback delivery proven",
+    "Continuation structural review only, not executable C equivalence or physical USB/SATA confirmation",
+    "Original W2 IRAM/stack/PSW context and computed callback ingress remain unknown"
+  ],
+  "new_callable_C": 0,
+  "new_reviewed_unique": 15,
+  "new_semantic_equivalence": 0,
+  "ordinary_ret_shape_continuations": 2,
+  "origin_calls": {
+    "6A80": "6A83",
+    "771A": "771D",
+    "7A12": "7A15",
+    "D232": "D235"
+  },
+  "prior_W2_reviewed_unique": 29254,
+  "prior_global_structural_unique": 53784,
+  "private_original_Pcode_review_sha256": "7e83b88cce0527ecda28e6545de99a81c9dbf62faf27bb57105d3845a2cc9049",
+  "reviewed_sites": 4,
+  "scope": "original post-LCALL 5AE6 continuation P-code review, not proved runtime arrival",
+  "verification": {
+    "new_C_sources": 0,
+    "no_call_frame_or_automatic_return_assumed": true,
+    "original_LCALL_5AE6_bytes_checked": true,
+    "repeat_original_Pcode_review_byte_equal": true,
+    "semantics_or_physical_behavior": "not tested"
+  }
+}

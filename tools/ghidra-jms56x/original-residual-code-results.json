@@ -1,0 +1,437 @@
+{
+  "classified_starts_global": 54544,
+  "new_C_fragments": 0,
+  "new_semantic_qualifications": 0,
+  "new_structural_coverage": 0,
+  "scope": "original classified 8051 W1b0/W1b1/W2 entry provenance gaps after table and trampoline reviews",
+  "structural_covered_global": 53799,
+  "unreviewed_original_classified_starts": 745,
+  "verification": {
+    "do_not_promote_unknown_entries_to_functions": true,
+    "new_structural_coverage": 0,
+    "original_code_and_prior_plan_digests_checked": true,
+    "private_original_root_lists_retained": "assigned GHIDRA role scratch only",
+    "repeat_original_instruction_graph_byte_identical": true
+  },
+  "views": {
+    "w1b0": {
+      "classified_starts": 20911,
+      "largest_contiguous_unreviewed_runs": [
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 30,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "792A",
+          "first_opcode_hex": "E5",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "7966"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 22,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "9D22",
+          "first_opcode_hex": "E4",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "9D4B"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 21,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "467D",
+          "first_opcode_hex": "90",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "46A4"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 21,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "9920",
+          "first_opcode_hex": "90",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "994B"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 19,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "A3B8",
+          "first_opcode_hex": "90",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "A3DF"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 17,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "9B91",
+          "first_opcode_hex": "90",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "9BB4"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 17,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "A340",
+          "first_opcode_hex": "E5",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "A363"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 16,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "A51B",
+          "first_opcode_hex": "22",
+          "first_start_classification": "isolated-ret",
+          "last_cpu_pc": "A53D"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 15,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "A4CE",
+          "first_opcode_hex": "90",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "A4E8"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 15,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "A861",
+          "first_opcode_hex": "74",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "A87D"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 14,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "ABE1",
+          "first_opcode_hex": "90",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "ABFE"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 13,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "99A2",
+          "first_opcode_hex": "90",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "99BC"
+        }
+      ],
+      "limitations": [
+        "No original classified incoming is not proof of unreachable code; indirect JMP/ROM/ISR/stack-return can supply entry",
+        "Original instruction classification is not real runtime reachability, callable C ABI or hardware vector delivery",
+        "No new P-code or Ghidra C export generated by this triage; remains a negative-evidence register"
+      ],
+      "original_ISA_possible_vector_heads": [
+        "0000",
+        "0003",
+        "0013"
+      ],
+      "original_incoming_edge_categories": {
+        "LJMP": 14,
+        "RET": 31,
+        "computed_JMP": 6,
+        "no_direct_classified_inbound": 85,
+        "only_other_remaining_inbound": 429,
+        "original_classification_candidate-code": 499,
+        "original_classification_isolated-ret": 14,
+        "original_classification_orphan-code": 1
+      },
+      "previous_structural_covered_unique": 20397,
+      "remaining_unique": 514,
+      "separate_contiguous_original_instruction_runs": 71,
+      "view": "w1b0"
+    },
+    "w1b1": {
+      "classified_starts": 4270,
+      "largest_contiguous_unreviewed_runs": [
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 35,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "1AF8",
+          "first_opcode_hex": "E5",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "1B40"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 16,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "2614",
+          "first_opcode_hex": "22",
+          "first_start_classification": "isolated-ret",
+          "last_cpu_pc": "262A"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 12,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "16DD",
+          "first_opcode_hex": "90",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "16F1"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 12,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "23DE",
+          "first_opcode_hex": "90",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "23F4"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 7,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "17E0",
+          "first_opcode_hex": "90",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "17EC"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 7,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "1D0E",
+          "first_opcode_hex": "90",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "1D1A"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 7,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "26ED",
+          "first_opcode_hex": "90",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "26FC"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 6,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "25C7",
+          "first_opcode_hex": "90",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "25D3"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 5,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "1C14",
+          "first_opcode_hex": "30",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "1C1D"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 5,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "2755",
+          "first_opcode_hex": "85",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "275D"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 4,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "175F",
+          "first_opcode_hex": "90",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "1765"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 4,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "1942",
+          "first_opcode_hex": "90",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "1948"
+        }
+      ],
+      "limitations": [
+        "No original classified incoming is not proof of unreachable code; indirect JMP/ROM/ISR/stack-return can supply entry",
+        "Original instruction classification is not real runtime reachability, callable C ABI or hardware vector delivery",
+        "No new P-code or Ghidra C export generated by this triage; remains a negative-evidence register"
+      ],
+      "original_ISA_possible_vector_heads": [
+        "0000",
+        "0003",
+        "0013"
+      ],
+      "original_incoming_edge_categories": {
+        "LJMP": 4,
+        "RET": 13,
+        "computed_JMP": 1,
+        "no_direct_classified_inbound": 27,
+        "only_other_remaining_inbound": 110,
+        "original_classification_candidate-code": 129,
+        "original_classification_isolated-ret": 8
+      },
+      "previous_structural_covered_unique": 4133,
+      "remaining_unique": 137,
+      "separate_contiguous_original_instruction_runs": 22,
+      "view": "w1b1"
+    },
+    "w2": {
+      "classified_starts": 29363,
+      "largest_contiguous_unreviewed_runs": [
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 22,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "B748",
+          "first_opcode_hex": "90",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "B776"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 19,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "C922",
+          "first_opcode_hex": "12",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "C945"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 13,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "D042",
+          "first_opcode_hex": "12",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "D05B"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 12,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "BA4C",
+          "first_opcode_hex": "90",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "BA62"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 9,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "CD24",
+          "first_opcode_hex": "90",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "CD34"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 7,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "D7CE",
+          "first_opcode_hex": "12",
+          "first_start_classification": "orphan-code",
+          "last_cpu_pc": "D7DE"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 3,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "DF01",
+          "first_opcode_hex": "75",
+          "first_start_classification": "orphan-code",
+          "last_cpu_pc": "DF07"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 2,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "0000",
+          "first_opcode_hex": "02",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "0003"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 1,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "000B",
+          "first_opcode_hex": "02",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "000B"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 1,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "0013",
+          "first_opcode_hex": "02",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "0013"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 1,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "001B",
+          "first_opcode_hex": "02",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "001B"
+        },
+        {
+          "actual_entry_reachability": "unproven",
+          "classified_starts": 1,
+          "direct_classified_inbound_to_first": 0,
+          "first_cpu_pc": "0023",
+          "first_opcode_hex": "02",
+          "first_start_classification": "candidate-code",
+          "last_cpu_pc": "0023"
+        }
+      ],
+      "limitations": [
+        "No original classified incoming is not proof of unreachable code; indirect JMP/ROM/ISR/stack-return can supply entry",
+        "Original instruction classification is not real runtime reachability, callable C ABI or hardware vector delivery",
+        "No new P-code or Ghidra C export generated by this triage; remains a negative-evidence register"
+      ],
+      "original_ISA_possible_vector_heads": [
+        "0000",
+        "0003",
+        "000B",
+        "0013",
+        "001B",
+        "0023",
+        "002B",
+        "003B"
+      ],
+      "original_incoming_edge_categories": {
+        "LJMP": 8,
+        "RET": 7,
+        "no_direct_classified_inbound": 16,
+        "only_other_remaining_inbound": 78,
+        "original_classification_candidate-code": 84,
+        "original_classification_orphan-code": 10
+      },
+      "previous_structural_covered_unique": 29269,
+      "remaining_unique": 94,
+      "separate_contiguous_original_instruction_runs": 15,
+      "view": "w2"
+    }
+  },
+  "work_priorities": [
+    "W1b0: seek original native/ROM/stack/call provenance for separately classified zero-inbound islands, especially multiinstruction 792A/9D22/467D",
+    "W1b1: verify isolated-ret and 1AF8 contiguous regions against original boot/secondary callbacks before creating callable C",
+    "W2: resolve B748/C922/D042 owners, XDATA or call-frame contexts, plus actual interrupt-vector and orphan classifications",
+    "Across all views: retain 8051 reset/vector ISA hypothesis separate from verified silicon Mask ROM and IRQ source delivery"
+  ]
+}

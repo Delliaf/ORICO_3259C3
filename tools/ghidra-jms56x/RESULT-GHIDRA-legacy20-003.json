@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-GHIDRA-legacy20-003",
+  "revision": 1,
+  "task_id": "legacy-issue-20",
+  "role": "GHIDRA",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W07-ghidra-jms56x",
+  "checkpoint": "63a1f827162d67497b8de359007d07aca9b50f11",
+  "source": [
+    {
+      "commit": "63a1f827162d67497b8de359007d07aca9b50f11",
+      "path": "tools/ghidra-jms56x/probe_annotation_environment.py",
+      "blob": "8b99cd1d3a7667ef0ccfc82cd4d32399c47b7bfe"
+    },
+    {
+      "commit": "63a1f827162d67497b8de359007d07aca9b50f11",
+      "path": "tools/ghidra-jms56x/W2AnnotationEnvironmentProbe.java",
+      "blob": "abfcdb242258229d61b97ea3de477b2a501be828"
+    },
+    {
+      "commit": "63a1f827162d67497b8de359007d07aca9b50f11",
+      "path": "tools/ghidra-jms56x/CARRY_REVIEW_AND_API_PROBE.md",
+      "blob": "a989ffb8cbb625b054924ce2484671100bcff3aa"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "d5b7f33bb1767f717a793d81c4ccc604a91e0838",
+      "path": "docs/infra/TASK-17-005-ENVIRONMENT.md",
+      "blob": "14493396b8c30dcb3e801cd13963952cfc1dd865"
+    },
+    {
+      "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+      "path": "docs/integration/adoption/CARRY-CONTRACT.json",
+      "blob": "511dcf2cf969f69ccc6d33156bb9ee061f137ac7"
+    },
+    {
+      "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+      "path": "docs/integration/adoption/CARRY-CONTRACT.md",
+      "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
+    },
+    {
+      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+      "path": "docs/audit/reviews/AUD-TASK-17-001-02.json",
+      "blob": "391e7d513989af3d86da4b8964094f73b0e38f9e"
+    },
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "patches/native/carry_zero.c",
+      "blob": "f495e6943f25fdcbad1c2749ce3f4989512edea6"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/phase22/HANDOFF.md",
+      "blob": "78456d91d55420e3592dc376c9f16b5b69fa8942"
+    },
+    {
+      "commit": "545fd2f642801f2ed9ef6265773432dd569aa29f",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "231c3107813e7711bcaf25333f371299492625b3"
+    },
+    {
+      "commit": "4a51d5c241f683bfeff8e4289d0fa41a94910ad2",
+      "path": "emulator/HANDOFF.md",
+      "blob": "ccc62dff32bfbf320194df358e3038703713f55e"
+    },
+    {
+      "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "1059c230006414c7474ebbe61f06cff31eaedbc5"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner Phase16 unified research archive",
+      "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+      "availability": "verified_local",
+      "scope": "Private local archive; reverify on resume; no CI transfer."
+    },
+    {
+      "label": "Owner two-copy SPI backup ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Private local read-only original; no CI transfer."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "GHIDRA-SYNTHETIC-PROBE-LOG-20261203",
+      "source": [
+        {
+          "commit": "63a1f827162d67497b8de359007d07aca9b50f11",
+          "path": "tools/ghidra-jms56x/probe_annotation_environment.py",
+          "blob": "8b99cd1d3a7667ef0ccfc82cd4d32399c47b7bfe"
+        }
+      ],
+      "inputs": [],
+      "command": "python3 -B tools/ghidra-jms56x/probe_annotation_environment.py --selftest; python3 -m py_compile tools/ghidra-jms56x/probe_annotation_environment.py",
+      "tool_versions": {
+        "python": "3.13.5"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Three acceptable synthetic log/status combinations and eleven incorrect combinations distinguished.",
+      "actual": "W2_PROBE_LOG_SELFTEST_PASS checks=14 negative=11; actual Ghidra NOT RUN. py_compile PASS.",
+      "result_sha256": null,
+      "limitations": [
+        "Only synthetic log parser and Python syntax exercised. Java, real subprocess launcher and actual Ghidra API NOT RUN."
+      ],
+      "oracle": "Explicit expected markers/status, required import and rejected false success.",
+      "engine": "Python local synthetic log validation",
+      "negative_controls": [
+        "11 rejected fixtures including wrong exit, missing import/marker, duplicate marker, error, wrong identity exception, unexpected importer success and unknown kind."
+      ]
+    },
+    {
+      "id": "GHIDRA-SYNTHETIC-API-20261203",
+      "source": [
+        {
+          "commit": "63a1f827162d67497b8de359007d07aca9b50f11",
+          "path": "tools/ghidra-jms56x/probe_annotation_environment.py",
+          "blob": "8b99cd1d3a7667ef0ccfc82cd4d32399c47b7bfe"
+        },
+        {
+          "commit": "63a1f827162d67497b8de359007d07aca9b50f11",
+          "path": "tools/ghidra-jms56x/W2AnnotationEnvironmentProbe.java",
+          "blob": "abfcdb242258229d61b97ea3de477b2a501be828"
+        },
+        {
+          "commit": "63a1f827162d67497b8de359007d07aca9b50f11",
+          "path": "tools/ghidra-jms56x/W2EvidenceAnnotate.java",
+          "blob": "ac517127bee044056cd070a2dfbf792d55c62198"
+        }
+      ],
+      "inputs": [],
+      "command": "JAVA_HOME=/path/to/jdk25 python3 -B tools/ghidra-jms56x/probe_annotation_environment.py --ghidra /path/to/ghidra_12.2_PUBLIC",
+      "tool_versions": {},
+      "outcome": "not_run",
+      "exit_code": null,
+      "expected": "Actual fresh synthetic Ghidra project verifies comment commit and rollback; exact production importer rejects incorrect synthetic identity.",
+      "actual": "ATL orico-infra-lab Stopped, ready=false; local Ghidra/JDK25 unavailable. No Java compilation or headless subprocess in this checkpoint.",
+      "result_sha256": null,
+      "limitations": [
+        "Do not count INFRA previous two-byte import as this new API test. Original import and independent original-dependent qualification remain owner-local only."
+      ],
+      "oracle": "Actual Ghidra listing state, unchanged synthetic CODE/function count, production identity rejection log.",
+      "engine": "Not exercised",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Scoped author acknowledgement only, not a second AUDIT or new acceptance stage.",
+    "No actual headless API, original replay, target, physical, hardware or release qualification; no repeated historical test."
+  ],
+  "negative_results": [
+    "Actual ATL status Stopped, no restart. Carry source comment about denied reads exceeds established scope, documented as non-blocking wording caveat; accepted overlay excludes this behavior."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "INFRA",
+    "EMU",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "63a1f827162d67497b8de359007d07aca9b50f11",
+    "path": "tools/ghidra-jms56x/HANDOFF.md",
+    "blob": "a0e5763ebb18d718783d24a59540419a142077b6"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

@@ -1,0 +1,75 @@
+{
+  "global": {
+    "additional_structural_unique": 276,
+    "classified_starts": 54544,
+    "combined_structural_unique": 53689,
+    "conditional_refused_roots_reviewed": 25,
+    "new_C_fragments": 0,
+    "new_qualified_callable_functions": 0,
+    "previous_structural_unique": 53413,
+    "remaining_outside_review": 855
+  },
+  "scope": "original refused conditional destination P-code review only, no executable C or runtime claim",
+  "verification": {
+    "all_original_Pcode_operation_counts_verified": true,
+    "no_forced_C_or_call_abi": true,
+    "original_CODE_pinned": true,
+    "private_output_scope": "GHIDRA role scratch only",
+    "second_original_Pcode_review_byte_equal": true,
+    "zero_new_qualified_functions": true
+  },
+  "views": {
+    "w1b0": {
+      "boundary_types": {
+        "computed": 3,
+        "ret": 22
+      },
+      "combined_structural_covered_unique": 20397,
+      "conditional_destinations_refused_ordinary_C": 20,
+      "new_C_fragments": 0,
+      "new_reviewed_unique": 258,
+      "new_verified_semantics": 0,
+      "original_refusal_reasons": {
+        "no-ret-path": 1,
+        "nonordinary-exit": 3,
+        "special-or-unknown-call": 16
+      },
+      "private_review_sha256": "c8328b99a2675c4404bda1002688b9967e6e1c2ee0316822b74514d4e443f46f",
+      "review_memberships": 3128,
+      "without_demonstrated_terminal": 0
+    },
+    "w1b1": {
+      "boundary_types": {
+        "computed": 2
+      },
+      "combined_structural_covered_unique": 4133,
+      "conditional_destinations_refused_ordinary_C": 2,
+      "new_C_fragments": 0,
+      "new_reviewed_unique": 6,
+      "new_verified_semantics": 0,
+      "original_refusal_reasons": {
+        "nonordinary-exit": 2
+      },
+      "private_review_sha256": "990977d1851067ecbec7bdb6176b47ee696a828caf5e17edef76d919e3ff78f4",
+      "review_memberships": 10,
+      "without_demonstrated_terminal": 0
+    },
+    "w2": {
+      "boundary_types": {
+        "computed": 3,
+        "ret": 2
+      },
+      "combined_structural_covered_unique": 29159,
+      "conditional_destinations_refused_ordinary_C": 3,
+      "new_C_fragments": 0,
+      "new_reviewed_unique": 12,
+      "new_verified_semantics": 0,
+      "original_refusal_reasons": {
+        "nonordinary-exit": 3
+      },
+      "private_review_sha256": "31dfb1d9e57952dc79f4a3460d8f39d4d3c86ed9b97a4c1b0cc0739358b2e300",
+      "review_memberships": 42,
+      "without_demonstrated_terminal": 0
+    }
+  }
+}

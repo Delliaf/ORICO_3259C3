@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-GHIDRA-legacy20-006",
+  "revision": 1,
+  "task_id": "legacy-issue-20",
+  "role": "GHIDRA",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W07-ghidra-jms56x",
+  "checkpoint": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+  "source": [
+    {
+      "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+      "path": "tools/ghidra-jms56x/ClassifiedDecompile.java",
+      "blob": "48b3341623cadcf849e3cbcd5f1597dfd9285762"
+    },
+    {
+      "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+      "path": "tools/ghidra-jms56x/ClassifiedProject.java",
+      "blob": "e56f7cc44dd10829c69b6159e7c4c1d3c572c8d0"
+    },
+    {
+      "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+      "path": "tools/ghidra-jms56x/ORIGINAL_CLASSIFIED_DECOMPILE.md",
+      "blob": "16da9045ac25400502ab872edc788f16c82293f7"
+    },
+    {
+      "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+      "path": "tools/ghidra-jms56x/PERSISTENT_CLASSIFIED_PROJECTS.md",
+      "blob": "47301110ebcee19fa9fd1afc80f5bdbc9d8d993f"
+    },
+    {
+      "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+      "path": "tools/ghidra-jms56x/audit_classified_c.py",
+      "blob": "f479c8462e7c215d4a5c583dd785fa014913907c"
+    },
+    {
+      "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+      "path": "tools/ghidra-jms56x/c-quality-results.json",
+      "blob": "4983f7ec30932382a24b9cccd028633047492015"
+    },
+    {
+      "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+      "path": "tools/ghidra-jms56x/classified_decompiler.py",
+      "blob": "d5dce881b182e36d42059180a7aae4f3d8142365"
+    },
+    {
+      "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+      "path": "tools/ghidra-jms56x/original-decompile-results.json",
+      "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+    },
+    {
+      "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+      "path": "tools/ghidra-jms56x/owner-classification-source-pins.json",
+      "blob": "04fe0a240f8b49534a0b9732c92fcb470ba2a013"
+    },
+    {
+      "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+      "path": "tools/ghidra-jms56x/persistent-project-results.json",
+      "blob": "582312462f818cc1b137eabebfe2adefe779ee0f"
+    },
+    {
+      "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+      "path": "tools/ghidra-jms56x/prepare_owner.py",
+      "blob": "1692aa79fcfd889dc640b0effb66dd7eb14a6ab9"
+    },
+    {
+      "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+      "path": "tools/ghidra-jms56x/W2EvidenceAnnotate.java",
+      "blob": "02983ceb3a9c9f6361b7313e4ad3e6f0d87b034b"
+    },
+    {
+      "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+      "path": "tools/ghidra-jms56x/w2-evidence-comments.tsv",
+      "blob": "37790d4a505f33e36a88eafa42c16276b1a866da"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+      "path": "research/boot/phase22/HANDOFF.md",
+      "blob": "52ea22ac44fa5628edfc6d149d37177f3c1c6746"
+    },
+    {
+      "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "153c7310acc5fdfac242165a26f56e8b108deb33"
+    },
+    {
+      "commit": "ba01f9b61600d0cea0a5a3139abcbb214f375a4d",
+      "path": "emulator/HANDOFF.md",
+      "blob": "6fc40ff194df411818058f560f8a35baeb07dff7"
+    },
+    {
+      "commit": "7a01ed1e5776fd7ef8d0fce6436997e28eb0b615",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "6f5348c1fe97af46ee39b2aa07e4ee557ca6cc97"
+    },
+    {
+      "commit": "f6c50ad11434aaed4d3c19aa07167854bd828e05",
+      "path": "release/handoffs/resume.json",
+      "blob": "e9c95870680e55a188c2942757d50b526984dbc8"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner Phase16 unified research archive",
+      "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+      "availability": "verified_local",
+      "scope": "Exact local reference archive; not copied wholesale to server."
+    },
+    {
+      "label": "Owner two-copy SPI backup ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Exact owner-authorized private server copy in role scratch; source from existing historical private Git object; never publish new binary or send to Actions."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "GHIDRA-ORIGINAL-CLASSIFIED-20261203",
+      "source": [
+        {
+          "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+          "path": "tools/ghidra-jms56x/prepare_owner.py",
+          "blob": "1692aa79fcfd889dc640b0effb66dd7eb14a6ab9"
+        },
+        {
+          "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+          "path": "tools/ghidra-jms56x/owner-classification-source-pins.json",
+          "blob": "04fe0a240f8b49534a0b9732c92fcb470ba2a013"
+        },
+        {
+          "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+          "path": "tools/ghidra-jms56x/ClassifiedDecompile.java",
+          "blob": "48b3341623cadcf849e3cbcd5f1597dfd9285762"
+        },
+        {
+          "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+          "path": "tools/ghidra-jms56x/classified_decompiler.py",
+          "blob": "d5dce881b182e36d42059180a7aae4f3d8142365"
+        },
+        {
+          "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+          "path": "tools/ghidra-jms56x/original-decompile-results.json",
+          "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Exact local reference archive; not copied wholesale to server."
+        },
+        {
+          "label": "Owner two-copy SPI backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Exact owner-authorized private server copy in role scratch; source from existing historical private Git object; never publish new binary or send to Actions."
+        }
+      ],
+      "command": "In authorized private role scratch: python3 -B prepare_owner.py, then classified_decompiler.execute for each exact logical view via orico-run --heavy ghidra. See ORIGINAL_CLASSIFIED_DECOMPILE.md.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact classified starts/roots vs independent local archive digests, original C and P-code export, independent raw CFG multiset and C file inventory.",
+      "actual": "All3 exact original views;54544 P-code starts,621846 ops;1190/1190 structural C regions complete,0 failed,0 nonempty manifest diagnostics,2346072 C bytes; exact CFG and inventory.",
+      "result_sha256": null,
+      "limitations": [
+        "C pseudocode not semantic equivalent target C; warnings and unknown ABI remain.",
+        "32 ordinary refused entries,13 additional conditional graph regions not C."
+      ],
+      "oracle": "Exact original/classification/roots SHA256, independent encoded raw CFG, manifest and file inventory.",
+      "engine": "Actual Ghidra12.2/JDK25, original owner private input",
+      "negative_controls": [
+        "Hash gates and unresolved entries retained; no new speculative flow override."
+      ]
+    },
+    {
+      "id": "GHIDRA-PERSISTENT-ORIGINAL-PROJECTS-20261203",
+      "source": [
+        {
+          "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+          "path": "tools/ghidra-jms56x/ClassifiedProject.java",
+          "blob": "e56f7cc44dd10829c69b6159e7c4c1d3c572c8d0"
+        },
+        {
+          "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+          "path": "tools/ghidra-jms56x/W2EvidenceAnnotate.java",
+          "blob": "02983ceb3a9c9f6361b7313e4ad3e6f0d87b034b"
+        },
+        {
+          "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+          "path": "tools/ghidra-jms56x/w2-evidence-comments.tsv",
+          "blob": "37790d4a505f33e36a88eafa42c16276b1a866da"
+        },
+        {
+          "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+          "path": "tools/ghidra-jms56x/persistent-project-results.json",
+          "blob": "582312462f818cc1b137eabebfe2adefe779ee0f"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Exact local reference archive; not copied wholesale to server."
+        },
+        {
+          "label": "Owner two-copy SPI backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Exact owner-authorized private server copy in role scratch; source from existing historical private Git object; never publish new binary or send to Actions."
+        }
+      ],
+      "command": "ClassifiedProject.java build then separate -process code.bin -readOnly check on all3 private original projects; W2 production annotation postScript both passes. See PERSISTENT_CLASSIFIED_PROJECTS.md.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "All classified instruction bytes, nonoverlapping exact primary bodies and shared entry labels retained across save/reload; original W2 annotation first/repeat.",
+      "actual": "54544 starts,867 primary functions,323 shared labels; all3 actual build and reopen checks PASS. W2 first23 changed and repeat0 changed/23 unchanged; CODE and functions unchanged.",
+      "result_sha256": null,
+      "limitations": [
+        "Greedy nonoverlapping structural representation, not optimal or runtime function claim.",
+        "Actual positive annotation and idempotence; original injected rollback failure not exercised."
+      ],
+      "oracle": "Exact plan and CODE, instruction and function bodies, symbols/comments, separate re-open, annotation markers.",
+      "engine": "Actual Ghidra12.2/JDK25",
+      "negative_controls": [
+        "No new original fault injection; previous synthetic rollback and wrong identity gates retained."
+      ]
+    },
+    {
+      "id": "GHIDRA-ORIGINAL-C-QUALITY-20261203",
+      "source": [
+        {
+          "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+          "path": "tools/ghidra-jms56x/audit_classified_c.py",
+          "blob": "f479c8462e7c215d4a5c583dd785fa014913907c"
+        },
+        {
+          "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+          "path": "tools/ghidra-jms56x/c-quality-results.json",
+          "blob": "4983f7ec30932382a24b9cccd028633047492015"
+        },
+        {
+          "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+          "path": "tools/ghidra-jms56x/original-decompile-results.json",
+          "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Exact local reference archive; not copied wholesale to server."
+        },
+        {
+          "label": "Owner two-copy SPI backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Exact owner-authorized private server copy in role scratch; source from existing historical private Git object; never publish new binary or send to Actions."
+        }
+      ],
+      "command": "python3 -B audit_classified_c.py original-plan (private output quality.tsv per view)",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact C inventory and raw CFG, classify all PIC warnings against actual internal-call loci without pretending branch semantics.",
+      "actual": "40/1190 regions contain warnings (474 records);33 regions/106 internal-call memberships,82 distinct sites;71 PIC records all actual direct internal calls to ordinary candidate target,62 distinct sites;35 internal memberships have no PIC warning;709 undefined type regions.",
+      "result_sha256": null,
+      "limitations": [
+        "Text/structural audit only; not semantic equivalence; no speculative C correction or flow override."
+      ],
+      "oracle": "Exact plans and raw CFG; C warning-to-call and body membership correlation.",
+      "engine": "Python original output audit",
+      "negative_controls": [
+        "Reject unrecognized warning or unqualified call classification; no new invalid fixture run."
+      ]
+    }
+  ],
+  "limitations": [
+    "Actual original structural C/P-code and persistent project qualification only, no verified full semantic C, placement, hardware or release.",
+    "Private artifacts held on authorized owner server, not Git or Actions."
+  ],
+  "negative_results": [
+    "40 C regions have warnings, including71 PIC-to-branch warnings at actual direct internal call sites;35 other internal-call memberships lack warning; 709 unknown type regions. 32 entries remain refused by ordinary planner."
+  ],
+  "consumers": [
+    "LEAD",
+    "INFRA",
+    "INT",
+    "AUDIT",
+    "W01",
+    "EMU",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "cde5db296f375dc666bf00fcb678f32b6a07c07a",
+    "path": "tools/ghidra-jms56x/HANDOFF.md",
+    "blob": "e38885d61551209931b81945b5d9f79cf2e74c0c"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

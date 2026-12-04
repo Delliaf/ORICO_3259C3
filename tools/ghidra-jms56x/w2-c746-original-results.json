@@ -1,0 +1,67 @@
+{
+  "boundary_executed_after_stop": false,
+  "cases": 384,
+  "consumed_previous_gateway_checkpoint": "64f1c6635b344c8cd36bf3a45fe2fe3345d23fc8",
+  "consumed_previous_gateway_source_commit": "50df99e6f28d36024cb391d3552b77b5b50bec93",
+  "iram_bytes_per_case": 256,
+  "latest_emu_core_commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+  "limitations": [
+    "Entry at C746 selected explicitly in synthetic fixture; no real original scheduler/IRQ or C746 producer ingress proved.",
+    "Stops before original C753 D5DA, C763 UART and C768 70A1; no callback delivery/completion or status source proof.",
+    "XDATA addresses and values software fixtures, not independently identified physical MMIO or bus read/write timing.",
+    "No decompiled source C equivalence, target ABI, firmware image or data integrity/release approval."
+  ],
+  "negative_controls_rejected": [
+    "native wrong software bit07 oracle",
+    "Ghidra wrong software bit07 oracle"
+  ],
+  "new_source_C_semantic_qualifications": 0,
+  "older_emu_core_commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+  "original_architecture_trace_sha256": "1b6354bb7d1b16553d2f4ddab3fbffb1687d61b993187672efe49d37a073e85f",
+  "original_code_sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+  "original_entry_CPU_PC_hex": "C746",
+  "original_machine_steps_per_engine": 2176,
+  "original_native_ghidra_latest_emu_full_state_equal": true,
+  "original_native_repeated_exact": true,
+  "paths": [
+    "7E20=0 => SETB software bit07, XDATA346C=01; stop before C753 LCALL D5DA",
+    "7E20=5A and bit72 clear => IRAM68:69=D2DB; stop before C763 UART staging",
+    "7E20=5A and bit72 set => leave pointer unchanged; stop before C768 LCALL 70A1"
+  ],
+  "previous_producer_case_count": 384,
+  "registers_compared": [
+    "ACC",
+    "B",
+    "PSW",
+    "SP",
+    "DPTR0",
+    "DPTR1",
+    "DPS"
+  ],
+  "scope": "original W2 C746 bounded software branch fronts, native/current EMU/Ghidra original 8051 CPU and XDATA, no helper continuation",
+  "synthesized_guard_consequence": "7702 bit72-set leads DADF to software pointer C746; independent C746 bit72-set path leaves callback unchanged, so automatic immediate D2DB installation cannot be claimed without a verified bit72 clear event. Not a connected same-CPU run.",
+  "target_C_source_compiled": false,
+  "two_separate_bounded_stage_case_executions_per_engine": 768,
+  "two_separate_bounded_stage_steps_per_engine": 4736,
+  "unchanged_structural_coverage": {
+    "classified": 54544,
+    "covered": 53799,
+    "remaining": 745
+  },
+  "verification": {
+    "ghidra_original_pcode_headless": true,
+    "latest_emu_native_core_equal": true,
+    "native_gcc_strict_compilation": true,
+    "negative_controls_native_and_ghidra_rejected": true,
+    "original_code_hash_verified": true,
+    "private_results_retained_in_GHIDRA_scratch": true
+  },
+  "xdata_observation_sites": [
+    "7E20",
+    "346C",
+    "7E1F",
+    "7E21",
+    "346B",
+    "346D"
+  ]
+}

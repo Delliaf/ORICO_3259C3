@@ -1,0 +1,39 @@
+{
+  "limitations": [
+    "150 only counts MOV direct,Rn instructions when direct is SFR82/83 within pinned classified W2 window; other DPTR sources include immediate, direct RAM, SFR, arithmetic, CALL/ROM or computed cases.",
+    "P-code direct writes to DPTR0 SFR82/83 do not guarantee selected MOVX uses DPTR0; DPS1 can select DPTR1 under experimental 8051 model.",
+    "No real interrupt or stack/ROM/source C ABI, no physical USB/SATA/ATA status, no hardware data/power/release qualification."
+  ],
+  "original_59F7_R1_R2_source_options": [
+    "R3=00 -> original 5A02 MOV A,@R1 IRAM",
+    "R3=01 -> original 59FA R1->DPL and59FC R2->DPH then59FE MOVX @DPTR",
+    "R3=02 -> original 5A09 R1->DPL and5A0B R2->DPH then5A0E MOVC @A+DPTR from actual original CODE",
+    "R3=FE -> original 5A07 MOVX @R1 peripheral/page-dependent instruction unqualified, stop BEFORE it"
+  ],
+  "original_AAEC_AAF6_no_DPS_reset_or_EA_mask": "pinned original ten-byte routine bodies; caller-owned DPS precondition remains unresolved",
+  "original_AAEC_R6_R7_to_DPTR0_then_MOVX_zero_fill": "AAEC 8E83; AAEE 8F82; AAF0 CLR A; AAF1 MOVX @DPTR,A; AAF2 INC DPTR; AAF3 DJNZ R5; AAF5 RET",
+  "original_AAF6_R6_R7_to_DPTR0_then_MOVX_byte_fill": "AAF6 8E83; AAF8 8F82; AAFA MOV A,R5; AAFB MOVX @DPTR,A; AAFC INC DPTR; AAFD DJNZ R3; AAFF RET",
+  "original_DPTR0_half_writer_Rn_histogram": {
+    "R0->DPH": 2,
+    "R1->DPL": 3,
+    "R2->DPH": 6,
+    "R3->DPL": 1,
+    "R4->DPH": 31,
+    "R5->DPL": 14,
+    "R6->DPH": 63,
+    "R7->DPL": 30
+  },
+  "original_cfg_sha256": "372f4f528955a3ae7cdea985d9bfdd18f0c04b91960293589680bef6765259b8",
+  "original_classified_instruction_starts": 29363,
+  "original_code_model_limit": "0000..DF64 only; separate EMU archive logical view 65520 bytes not mapped here",
+  "original_code_sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+  "original_direct_59F7_calls": 10,
+  "original_direct_AAEC_calls": 66,
+  "original_direct_AAF6_calls": 4,
+  "original_direct_Rn_to_DPTR0_half_word_writer_sites": 150,
+  "original_pcode_sha256": "26c6b679c8a9324b2a7d45d05354db1888867d5096b32e6ea7c5b57c5510d05b",
+  "original_selected_DPS0_or_DPS1_input_for_finite_tests": "synthetic, not natural ingress or physical IRQ",
+  "original_three_root_direct_call_sum": 80,
+  "private_complete_original_DPTOperand_and_calls_sha256": "6873fd8d4dec8420f70d9d01f9c8b1bdd23acd9bc176b4202d4750a3957597f3",
+  "scope": "original W2 57189-byte Ghidra CPU CODE full classified original MOV DPH/DPL,Rn P-code-backed direct Rn alias census and three original machine-code data transfer entry points"
+}

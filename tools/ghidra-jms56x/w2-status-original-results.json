@@ -1,0 +1,97 @@
+{
+  "actual_original_7_families": [
+    "70A1 direct software bit20.0 clear, input XDATA000F=1, original MOVX write000F=1 and 714E CLR bit72, stop DCD9",
+    "70A1 direct XDATA000F=0, triple read and original RET to synthetic DF65, bit72 retained",
+    "70A1 direct XDATA000F=10h, stop BEFORE unqualified 7133 LCALL DD40",
+    "70A1 direct XDATA000F=20h, stop BEFORE unqualified 715C LCALL CE9C",
+    "70A1 software IRAM20 bit0 set, stop BEFORE unknown XDATA5008 read at70AA; native bus denies and preserves CPU",
+    "C746 actual original LCALL70A1 with XDATA7E20=5A bit72 set and status000F=1, original nested stack retained; stop DCD9 after original CLR bit72",
+    "C746 actual original LCALL70A1 with XDATA7E20=5A bit72 set and status000F=0, original 715F RET to C76B RET to synthetic DF65, bit72 retained"
+  ],
+  "boundary_executed_after_stop": false,
+  "cases": 896,
+  "dependency_pins": {
+    "GHIDRA_parent": "59fa19eeb231f9759f6fe674cafc9ffb36b4fdf2",
+    "observed_EMU_head": "9ea371f10fcbf415db8ae0e654b18352d83527db",
+    "observed_W01_head": "60e395152512f59e84e35c0374f1a411d758d487",
+    "original_W2_C746_source_commit": "a777ba55823a9f8728864d15378ff872c84ce086",
+    "original_W2_GATEWAY_source_commit": "50df99e6f28d36024cb391d3552b77b5b50bec93"
+  },
+  "family_case_counts": {
+    "0": 128,
+    "1": 128,
+    "2": 128,
+    "3": 128,
+    "4": 128,
+    "5": 128,
+    "6": 128
+  },
+  "independent_traces": {
+    "Ghidra12_2_original_Pcode": true,
+    "current_EMU_cpu": true,
+    "original_native": true,
+    "source_C_decompiled_or_compiled": false,
+    "target_8051_linked_image": false
+  },
+  "iram_bytes_per_case": 256,
+  "latest_emu_core_commit": "9ea371f10fcbf415db8ae0e654b18352d83527db",
+  "limitations": [
+    "Entry at70A1 or C746 manually chosen; synthetic status XDATA000F=0,1,10h,20h has no independent hardware source or IRQ producer evidence.",
+    "Some 896 fixtures continue to synthetic status stop DCD9, and other branches stop before original DD40, CE9C, or 5008 read; no unsupported peripheral value invented.",
+    "C746 nested LCALL/RET is real code and stack effects, but real scheduler/IRQ admission remains unproved.",
+    "No real second-dispatch D2DB registration, physical USB/SATA or any real controller status, power rail/data integrity or firmware release approval.",
+    "No source C semantic equivalence, actual target ABI or linked NAS Edition proof."
+  ],
+  "negative_controls_rejected": [
+    "native wrong software bit72 oracle",
+    "Ghidra wrong software bit72 oracle"
+  ],
+  "older_emu_core_commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+  "original_architecture_trace_sha256": "eb7d239564fd2489a2d01c7cf42e1a2e27e658e196738c10ca6eaadc1691b403",
+  "original_code_sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+  "original_machine_steps_per_engine": 10112,
+  "original_native_ghidra_latest_emu_full_state_equal": true,
+  "original_native_repeated_exact": true,
+  "registers_compared": [
+    "ACC",
+    "B",
+    "PSW",
+    "SP",
+    "DPTR0",
+    "DPTR1",
+    "DPS"
+  ],
+  "scope": "original W2 70A1/714E status software branch and optional real original C746 LCALL/RET, independent original native/Ghidra/current EMU",
+  "structural_coverage_unchanged": {
+    "classified_global": 54544,
+    "remaining_unreviewed": 745,
+    "reviewed_unique": 53799
+  },
+  "target_C_source_compiled": false,
+  "unqualified_5008_Ghidra_halts_before_MOVX": true,
+  "unqualified_5008_native_read_attempts_denied_atomically": 128,
+  "verification": {
+    "hardware_operation": false,
+    "original_CODE_unchanged": true,
+    "original_details_private_in_GHIDRA_scratch": "status-full.IeKtzK/results",
+    "repeat_original_native_trace_equal": true,
+    "three_independent_engine_traces_byte_equal": true,
+    "two_wrong_original_software_bit72_oracles_rejected": true,
+    "unqualified_XDATA5008_native_atomic_trap": true
+  },
+  "verified_original_control_flow": {
+    "C746_bit72_set_XDATA7E20_5A": "actual original 8051 LCALL70A1 with native and Ghidra original pushed frame, not host-injected after-call SP",
+    "IRAM20_bit0_set": "STOP at70AA before XDATA5008; native bus rejects unknown read atomically, 128/128",
+    "software_IRAM20_bit0_clear_at_70A1": "LJMP 712C status path, no XDATA5008 attempted",
+    "status_XDATA000F_00": "original triple read, software bit72 retained, original RET; C746 nested entry returns through C76B and synthetic caller",
+    "status_XDATA000F_01": "original MOVX read twice and write1 at714D, then original 714E CLR bit72, R7=4C; stop DCD9",
+    "status_XDATA000F_10h": "STOP before 7133 LCALL DD40, no guessed helper effects",
+    "status_XDATA000F_20h": "STOP before 715C LCALL CE9C, no guessed helper effects"
+  },
+  "xdata_observation_sites": [
+    "000F",
+    "7E20",
+    "000E",
+    "0010"
+  ]
+}

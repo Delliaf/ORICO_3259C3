@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-GHIDRA-legacy20-021",
+  "revision": 1,
+  "task_id": "legacy-issue-20",
+  "role": "GHIDRA",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W07-ghidra-jms56x",
+  "checkpoint": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+  "source": [
+    {
+      "commit": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+      "path": "tools/ghidra-jms56x/original_w2_dispatch_status_native.c",
+      "blob": "b67d62d18ec4b8902b8707e768174b1f1784b85a"
+    },
+    {
+      "commit": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+      "path": "tools/ghidra-jms56x/OriginalW2DispatchStatusReplay.java",
+      "blob": "b8ac30d31fa3f672c3e97061da0614423973b599"
+    },
+    {
+      "commit": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+      "path": "tools/ghidra-jms56x/test_original_w2_dispatch_status.sh",
+      "blob": "83b5a92e226df804024f57091bf0e965da862738"
+    },
+    {
+      "commit": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+      "path": "tools/ghidra-jms56x/w2-dispatch-status-original-results.json",
+      "blob": "4f375206ba8581989f7d53656bb56f6f5ee83776"
+    },
+    {
+      "commit": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+      "path": "tools/ghidra-jms56x/W2_ORIGINAL_DISPATCH_STATUS_CHAIN.md",
+      "blob": "49e3e68b9f84882d7f63e52a527bdf55e9bb4a81"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "e8ff8060b38aa5515bd378f7b68694cb0a902201",
+      "path": "tools/ghidra-jms56x/w2-status-original-results.json",
+      "blob": "923bec119f7666ea4c315ac65499f518f1051fe5"
+    },
+    {
+      "commit": "e8ff8060b38aa5515bd378f7b68694cb0a902201",
+      "path": "tools/ghidra-jms56x/W2_STATUS_70A1_714E_ORIGINAL.md",
+      "blob": "c84a4dd8944c5f3372814f713ae346db595809f1"
+    },
+    {
+      "commit": "e8ff8060b38aa5515bd378f7b68694cb0a902201",
+      "path": "tools/ghidra-jms56x/w2-c746-original-results.json",
+      "blob": "52bd8d85f14342ccd370043f0cdee5a2762035a3"
+    },
+    {
+      "commit": "e8ff8060b38aa5515bd378f7b68694cb0a902201",
+      "path": "tools/ghidra-jms56x/w2-gateway-original-results.json",
+      "blob": "3fc4fa42e67685ee77a90147bb5457592dff8332"
+    },
+    {
+      "commit": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+      "path": "tools/ghidra-jms56x/original-decompile-results.json",
+      "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+    },
+    {
+      "commit": "9ea371f10fcbf415db8ae0e654b18352d83527db",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "9ea371f10fcbf415db8ae0e654b18352d83527db",
+      "path": "emulator/core/cpu.h",
+      "blob": "b6ef4ddde296a36a0ecaf445ec343754b61c198b"
+    },
+    {
+      "commit": "9ea371f10fcbf415db8ae0e654b18352d83527db",
+      "path": "emulator/core/w1_cpu.h",
+      "blob": "6531553378c6b952ba20e4a86b016140fcd49eb8"
+    },
+    {
+      "commit": "9ea371f10fcbf415db8ae0e654b18352d83527db",
+      "path": "emulator/docs/E4A_W2_CALLBACK_CHAIN.md",
+      "blob": "4e7f9977519549b57ab24ef715e096f5618d4d85"
+    },
+    {
+      "commit": "60e395152512f59e84e35c0374f1a411d758d487",
+      "path": "research/boot/phase22/REPORT_24S.md",
+      "blob": "8dedf0c2a419a9ff598be2a970c095286792f891"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/core/cpu.c",
+      "blob": "9d415598e8aec1af21f6a8b890dcf1ed4c6e3820"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "GHIDRA-W2-DADF-7CD0-5AE6-C746-70A1-ORIGINAL-COMPUTED-STATUS",
+      "source": [
+        {
+          "commit": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+          "path": "tools/ghidra-jms56x/original_w2_dispatch_status_native.c",
+          "blob": "b67d62d18ec4b8902b8707e768174b1f1784b85a"
+        },
+        {
+          "commit": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+          "path": "tools/ghidra-jms56x/OriginalW2DispatchStatusReplay.java",
+          "blob": "b8ac30d31fa3f672c3e97061da0614423973b599"
+        },
+        {
+          "commit": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+          "path": "tools/ghidra-jms56x/test_original_w2_dispatch_status.sh",
+          "blob": "83b5a92e226df804024f57091bf0e965da862738"
+        },
+        {
+          "commit": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+          "path": "tools/ghidra-jms56x/w2-dispatch-status-original-results.json",
+          "blob": "4f375206ba8581989f7d53656bb56f6f5ee83776"
+        },
+        {
+          "commit": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+          "path": "tools/ghidra-jms56x/W2_ORIGINAL_DISPATCH_STATUS_CHAIN.md",
+          "blob": "49e3e68b9f84882d7f63e52a527bdf55e9bb4a81"
+        }
+      ],
+      "inputs": [],
+      "command": "Owner-isolated orico-run --heavy ghidra sh test_original_w2_dispatch_status.sh GHIDRA_ROOT ORIGINAL_PRIVATE_GHIDRA_SCRATCH PINNED_OLDER_EMU_CORE PINNED_CURRENT_EMU_CORE FRESH_PRIVATE_OUTPUT; sha W2 CODE and old/current native EMU source pins; independent GCC native and actual original headless Ghidra12.2 P-code; same CPU original DADF producer first, explicit only scheduler PC7CD0/SP=A2, original 5AEB indirect callback C746 plus nested 70A1 status input0/1, full CPU/256 IRAM/XDATA trace compare and old native repeat and two intentionally corrupt pointer state controls.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3",
+        "gcc": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Original W2 DADF writes 7E20=5A and software pointer C746, original 7CD0 copies pair and 5AEB indexed JMP reaches C746, which calls 70A1; status0 returns to7CDD preserving bit72, status1 clears bit72 at714E and stops before DCD9. Native/current EMU/Ghidra full state byte exact; scheduler selection remains synthetic.",
+      "actual": "2 status values x4 PSW banks x8 seeds x2 patterns=128 same-CPU original sessions. All128 actual DADF original source returns and128 computed C746 callbacks,4224 original instruction steps per independent old native/current EMU/Ghidra; full ACC/B/PSW/SP/both DPTRs/DPS/256-byte IRAM and explicit000F/7E20 ledger exact trace SHA256 083f226de70b99cb9a509a3c5abff6ffa2ebb9168d43a88f09dd10adba70083d. Negative native/Ghidra pointer oracle mutants rejected and repeat native byte exact. Previous status independent896 plus new128 are1024 separate executed fixtures/14336 original machine steps per engine. No structural numerator or source C proof gain.",
+      "result_sha256": "a9976ef2deb92bbe90db5c6c6342bba14424c3c91f81d88e85a9147db8d1de99",
+      "limitations": [
+        "Manual original scheduler PC/SP admission after DADF, DPS0/SP=A2 synthetic only; no natural silicon interrupt/reset or actual event. Status000F synthetic and no actual USB/SATA/physical mapping. Status1 stops at DCD9 with pending nested frames; no automatic second D2DB callback, C source ABI, hardware or release qualification."
+      ],
+      "oracle": "Exact pinned owner-original W2 bytes at DADF,7CD0,5AE6,C746,70A1, original legacy/current native CPU and independent actual Ghidra12.2 8051 P-code, full architectural trace and two intentionally wrong callback-pointer control mutants.",
+      "engine": "Original W2 native CPU older+current and Ghidra12.2 original P-code, explicit bounded software XDATA status observer and manual scheduler admission.",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Original DADF/C746/70A1 connected via actual 7CD0/5AE6 computed JMP in same CPU; only manually supplied scheduler PC/SP, DPS0, synthetic XDATA000F. No natural W1/W2 IRQ/physical event, no DCD9 continuation or second D2DB callback, no original emitted C ABI or firmware/data integrity proof. Structural unchanged."
+  ],
+  "negative_results": [
+    "Two intentionally wrong software callback-pointer state oracles independently rejected; actual hardware scheduler/IRQ event and XDATA000F physical producer absent; DPS1 and nonstandard stack frames not qualified. All formal AUDIT blockers unchanged."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "W01",
+    "EMU",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "75bb7835a4a1fd64f7e6360b831ba9babceb9afc",
+    "path": "tools/ghidra-jms56x/W2_ORIGINAL_DISPATCH_STATUS_CHAIN.md",
+    "blob": "49e3e68b9f84882d7f63e52a527bdf55e9bb4a81"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

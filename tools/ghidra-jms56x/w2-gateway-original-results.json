@@ -1,0 +1,83 @@
+{
+  "adapted_original_ghidra_c_IRAM_XDATA_equal": true,
+  "adapter_is_exactly_reversible_except_explicit_space_and_DPS_bindings": true,
+  "cases": 384,
+  "consumed_dependency_heads": {
+    "EMU": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+    "GHIDRA_parent": "ad5fd4f54fa7e948b44c240141cb5cf7bd6a4634",
+    "W01": "c2c7c68f655fb968cc5c8779e6fbf77573e91969"
+  },
+  "entries": [
+    "7702",
+    "DADF"
+  ],
+  "full_iram_bytes_per_case": 256,
+  "latest_emu_original_gateway_trace_exact": true,
+  "latest_emulator_core_commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+  "limitations": [
+    "No real chip entry at 7702 or DADF proved; execution uses synthetic caller RET stack.",
+    "External modeled software XDATA addresses are not evidence of physical MMIO semantics.",
+    "Generated Ghidra C is reproducibly ADAPTED by pointer-address binding and incoming DPS initialization; cannot claim unmodified compiled C equivalence.",
+    "Ghidra C does not represent original ACC/DPTR/PSW/SP updates; source effects verified only in 256B IRAM and selected XDATA bytes.",
+    "No callback C746 delivery or physical reconnect/USB/SATA/disk/power behavior is proven."
+  ],
+  "negative_controls_rejected": [
+    "native wrong IRAM oracle",
+    "Ghidra wrong IRAM oracle",
+    "compiled C wrong IRAM comparison"
+  ],
+  "original_Ghidra_actual_C_emission": {
+    "actual_Ghidra_emitted_C_completed": 2,
+    "body_instruction_memberships": {
+      "7702": 13,
+      "DADF": 6
+    },
+    "original_entry_CPU_PC_hex": [
+      "7702",
+      "DADF"
+    ],
+    "original_w2_cfg_edges": 32317,
+    "original_w2_pcode_ops": 343054,
+    "private_plan_SHA256": "f6ee160ca06f34529fbe0c48a6604843eccf18fca8b45aa1c4404a74a6a52b21",
+    "source_SHA256": {
+      "7702.c": "1e3e4bfe4944bef87032b2cbbfb6db31ab26d3cb46b54186f24f85019aca9046",
+      "DADF.c": "8a891e3360dd8ad45fec290159aeb03594362a5255d712bb6a5a1a2af05f3984"
+    },
+    "source_adapter_exact_rewrites": {
+      "7702.c": 5,
+      "DADF.c": 3
+    },
+    "source_adapter_reversible": true,
+    "source_files_count": 2
+  },
+  "original_architecture_trace_sha256": "93d3dc0c2dad61d5d3595f2c8f6c9251c6a498b0146e2171bf38b5dba7e5b00f",
+  "original_code_sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+  "original_compiled_scoped_C_trace_sha256": "3135652287a78ea22e4b2cf185208a67b7c54c15a819efcee719c200416cfd10",
+  "original_emulator_core_commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+  "original_machine_steps_per_engine": 2560,
+  "original_native_ghidra_byte_exact": true,
+  "original_native_repeated_exact": true,
+  "original_pcode_and_cfg_exact_saved_export": true,
+  "original_ret_shaped_source_regions": 2,
+  "paths": [
+    "DADF directly",
+    "7702 software bit72 set -> LJMP DADF",
+    "7702 bit72 clear -> XDATA3401 OR20"
+  ],
+  "private_original_artifacts_in_GHIDRA_scratch": true,
+  "scope": "original W2 7702/DADF bounded producer/gate: native vs Ghidra machine/P-code, reversible adapted emitted C on IRAM/XDATA only",
+  "source_abi_gap": "Original native/Ghidra effects on ACC and selected DPTR and PSW parity are real and independently matched; scoped host C output only bound XDATA and IRAM. Full register/stack ABI equivalence not proven for compiled C.",
+  "structural_coverage_unchanged": {
+    "classified_global": 54544,
+    "remaining": 745,
+    "structural_reviewed_unique": 53799
+  },
+  "xdata_comparison_sites": [
+    "7E20",
+    "3401",
+    "7E1F",
+    "7E21",
+    "3400",
+    "3402"
+  ]
+}

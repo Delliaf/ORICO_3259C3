@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-GHIDRA-legacy20-009",
+  "revision": 1,
+  "task_id": "legacy-issue-20",
+  "role": "GHIDRA",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W07-ghidra-jms56x",
+  "checkpoint": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+  "source": [
+    {
+      "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+      "path": "tools/ghidra-jms56x/conditional_review.py",
+      "blob": "2fd39f509f38f78f35e81be7744ad34a681eefc1"
+    },
+    {
+      "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+      "path": "tools/ghidra-jms56x/command_region_expansion.py",
+      "blob": "695760a4d8bd5e7567aa0b6c00ac88079d3240c7"
+    },
+    {
+      "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+      "path": "tools/ghidra-jms56x/command-region-expansion-results.json",
+      "blob": "b8cfa456400795c1484b0c93027b16691e38baf4"
+    },
+    {
+      "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+      "path": "tools/ghidra-jms56x/COMMAND_REGION_EXPANSION.md",
+      "blob": "c72209d16eac1a495248a1e5d5617a26e475cdf8"
+    },
+    {
+      "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+      "path": "tools/ghidra-jms56x/ClassifiedDecompile.java",
+      "blob": "48b3341623cadcf849e3cbcd5f1597dfd9285762"
+    },
+    {
+      "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+      "path": "tools/ghidra-jms56x/original-decompile-results.json",
+      "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+      "path": "research/boot/phase22/REPORT_24D.md",
+      "blob": "0896248e04ee7dabc07617c76c0a5644be2890d9"
+    },
+    {
+      "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+      "path": "research/boot/phase22/REPORT_24E.md",
+      "blob": "27969dd828c1a599162e4afbf417e04994978074"
+    },
+    {
+      "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+      "path": "research/boot/phase22/REPORT_24FG.md",
+      "blob": "af1efab7f7b23de71e831a36c558a913e9939466"
+    },
+    {
+      "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+      "path": "research/boot/phase22/REPORT_24H.md",
+      "blob": "0320c377c8e54b692cd84697b919701dea303873"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "GHIDRA-COMMAND-REGION-EXPANSION",
+      "source": [
+        {
+          "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+          "path": "tools/ghidra-jms56x/conditional_review.py",
+          "blob": "2fd39f509f38f78f35e81be7744ad34a681eefc1"
+        },
+        {
+          "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+          "path": "tools/ghidra-jms56x/command_region_expansion.py",
+          "blob": "695760a4d8bd5e7567aa0b6c00ac88079d3240c7"
+        },
+        {
+          "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+          "path": "tools/ghidra-jms56x/command-region-expansion-results.json",
+          "blob": "b8cfa456400795c1484b0c93027b16691e38baf4"
+        },
+        {
+          "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+          "path": "tools/ghidra-jms56x/COMMAND_REGION_EXPANSION.md",
+          "blob": "c72209d16eac1a495248a1e5d5617a26e475cdf8"
+        },
+        {
+          "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+          "path": "tools/ghidra-jms56x/ClassifiedDecompile.java",
+          "blob": "48b3341623cadcf849e3cbcd5f1597dfd9285762"
+        },
+        {
+          "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+          "path": "tools/ghidra-jms56x/original-decompile-results.json",
+          "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+        }
+      ],
+      "inputs": [],
+      "command": "Actual persistent runner conditional_review.py PRIVATE_SCRATCH --out NEW_PRIVATE_CONDITIONAL; command_region_expansion.py PRIVATE_SCRATCH NEW_PRIVATE_CONDITIONAL/w2.json --out NEW_PRIVATE_COMMAND; isolated Ghidra ClassifiedDecompile.java on exact plan; compare original P-code/raw edges byte-for-byte.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "All historical conditional aggregates agree; eight newly ordinary candidates export C with unchanged CODE and exact raw edges/P-code; other starts explicitly represented without false semantics.",
+      "actual": "13 historical conditional reviews,32 exact refusals; eight new C outputs,480 memberships/430 unique,36240 bytes; 1 new conditional97 unique;3 partial regions,54 memberships/41 additional unique. All12 selected starts represented. Actual Ghidra exit0, original code unchanged. Exact plan reproduction.",
+      "result_sha256": "422cbc321b43331f74b96e2c14808da7e28a160a8a5ea9866eba540b84f4feb8",
+      "limitations": [
+        "Structural representation only; not semantic equivalence, ABI, hardware or release. Three partial regions remain incomplete. Historical archive per-row comparison not rerun. New wrapper synthetic tests not run."
+      ],
+      "oracle": "Historical pinned classified inventory and raw P-code/edges; actual Ghidra C export, exact plan reproduction.",
+      "engine": "Python and actual Ghidra12.2",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Structural Ghidra C output, not proof of semantic equivalence or complete ABI. Conditional and partial reviews non-executable. No physical or release qualification."
+  ],
+  "negative_results": [
+    "Three remaining partial command regions end at two computed exits and one opaque call; unknown context not guessed. All formal AUDIT blockers unchanged."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "W01",
+    "EMU",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "e231c469ec32aadf8199c85e81332bea4f9389a7",
+    "path": "tools/ghidra-jms56x/COMMAND_REGION_EXPANSION.md",
+    "blob": "c72209d16eac1a495248a1e5d5617a26e475cdf8"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

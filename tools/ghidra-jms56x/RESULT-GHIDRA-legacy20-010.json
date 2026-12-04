@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-GHIDRA-legacy20-010",
+  "revision": 1,
+  "task_id": "legacy-issue-20",
+  "role": "GHIDRA",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W07-ghidra-jms56x",
+  "checkpoint": "c1e20d570c57c123bb7185cb844cf073601b64d4",
+  "source": [
+    {
+      "commit": "c1e20d570c57c123bb7185cb844cf073601b64d4",
+      "path": "tools/ghidra-jms56x/power_region_expansion.py",
+      "blob": "22d8fa92ff987399dc96ed5e3be01d556a5a4b14"
+    },
+    {
+      "commit": "c1e20d570c57c123bb7185cb844cf073601b64d4",
+      "path": "tools/ghidra-jms56x/power-region-expansion-results.json",
+      "blob": "8460315890a28cbd02e0717f874fc98691a4c080"
+    },
+    {
+      "commit": "c1e20d570c57c123bb7185cb844cf073601b64d4",
+      "path": "tools/ghidra-jms56x/POWER_REGION_EXPANSION.md",
+      "blob": "77b797111e4de81d6c4c6e49c880cfb1a007453d"
+    },
+    {
+      "commit": "c1e20d570c57c123bb7185cb844cf073601b64d4",
+      "path": "tools/ghidra-jms56x/ClassifiedDecompile.java",
+      "blob": "48b3341623cadcf849e3cbcd5f1597dfd9285762"
+    },
+    {
+      "commit": "c1e20d570c57c123bb7185cb844cf073601b64d4",
+      "path": "tools/ghidra-jms56x/original-decompile-results.json",
+      "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+    },
+    {
+      "commit": "c1e20d570c57c123bb7185cb844cf073601b64d4",
+      "path": "tools/ghidra-jms56x/command-region-expansion-results.json",
+      "blob": "b8cfa456400795c1484b0c93027b16691e38baf4"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "path": "research/recovery/classic/EXP02-HANDOFF.md",
+      "blob": "1abb0851f15cbde880c9544819317687eb40f715"
+    },
+    {
+      "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "path": "research/recovery/classic/EXP02-PARKING-HANDOFF.md",
+      "blob": "913cb4e07762a43226b86bd27c232951279c605e"
+    },
+    {
+      "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "path": "research/recovery/classic/POWER-ROUNDTRIP-PHASE16-HANDOFF.md",
+      "blob": "f0ab791bf4d7856ecf46a030c429615a0cf00233"
+    },
+    {
+      "commit": "67fe83e57cccfc130c5fbc93dd017d8e36caf126",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "fd2c921256036605675091be2c919e3280e575b3"
+    },
+    {
+      "commit": "c00cf56bf79fca556de166dc8e255090416de00d",
+      "path": "emulator/HANDOFF.md",
+      "blob": "fe24a0c18abdcc7b8c7a3544517c97183a04bdce"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "GHIDRA-POWER-REGION-EXPANSION",
+      "source": [
+        {
+          "commit": "c1e20d570c57c123bb7185cb844cf073601b64d4",
+          "path": "tools/ghidra-jms56x/power_region_expansion.py",
+          "blob": "22d8fa92ff987399dc96ed5e3be01d556a5a4b14"
+        },
+        {
+          "commit": "c1e20d570c57c123bb7185cb844cf073601b64d4",
+          "path": "tools/ghidra-jms56x/power-region-expansion-results.json",
+          "blob": "8460315890a28cbd02e0717f874fc98691a4c080"
+        },
+        {
+          "commit": "c1e20d570c57c123bb7185cb844cf073601b64d4",
+          "path": "tools/ghidra-jms56x/POWER_REGION_EXPANSION.md",
+          "blob": "77b797111e4de81d6c4c6e49c880cfb1a007453d"
+        },
+        {
+          "commit": "c1e20d570c57c123bb7185cb844cf073601b64d4",
+          "path": "tools/ghidra-jms56x/ClassifiedDecompile.java",
+          "blob": "48b3341623cadcf849e3cbcd5f1597dfd9285762"
+        },
+        {
+          "commit": "c1e20d570c57c123bb7185cb844cf073601b64d4",
+          "path": "tools/ghidra-jms56x/original-decompile-results.json",
+          "blob": "c43b860d850787af3b6835baa27d4768757ee591"
+        },
+        {
+          "commit": "c1e20d570c57c123bb7185cb844cf073601b64d4",
+          "path": "tools/ghidra-jms56x/command-region-expansion-results.json",
+          "blob": "b8cfa456400795c1484b0c93027b16691e38baf4"
+        }
+      ],
+      "inputs": [],
+      "command": "Actual assigned runner power_region_expansion.py PRIVATE_SCRATCH PRIOR_CONDITIONAL/w2.json PRIOR_COMMAND_REVIEW --out NEW_PRIVATE_OUT; isolated Ghidra ClassifiedDecompile.java on exact plan; compare original P-code/raw edges byte-for-byte.",
+      "tool_versions": {
+        "ghidra": "12.2 PUBLIC",
+        "java": "Temurin25.0.5.1+2",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Previously covered roots excluded; all selected stock power entries represented, 22 new ordinary Ghidra C outputs; CODE and raw P-code/edges unchanged.",
+      "actual": "32 selected,8 prior,22 new C functions,603 memberships/597 unique/591 newly covered;45294 C bytes; two partial regions59 new unique. Exact prior review hashes and raw export match; original CODE unchanged.",
+      "result_sha256": "8eebce9914e4e59e1363207c2561190921a43f71af909b184518817e06f30ec1",
+      "limitations": [
+        "Structural C/partial review only; no new runtime, semantic equivalence, ABI, hardware or release. New wrapper synthetic tests not run."
+      ],
+      "oracle": "Historical pinned classified inventory, prior review digests, actual Ghidra output and exact raw P-code/edge agreement.",
+      "engine": "Python and actual Ghidra12.2",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Structural Ghidra C output, not proof of semantic equivalence or complete ABI. Two new partial reviews non-executable. No physical or release qualification."
+  ],
+  "negative_results": [
+    "Two new timer-related regions remain partial. No proof of actual timer producer, electrical state, storage durability or complete transport; all formal AUDIT blockers unchanged."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "W01",
+    "EMU",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "c1e20d570c57c123bb7185cb844cf073601b64d4",
+    "path": "tools/ghidra-jms56x/POWER_REGION_EXPANSION.md",
+    "blob": "77b797111e4de81d6c4c6e49c880cfb1a007453d"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

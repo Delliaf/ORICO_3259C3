@@ -1,0 +1,89 @@
+{
+  "global": {
+    "classified_starts": 54544,
+    "including_partial_unique": 42098,
+    "ordinary_c_regions": 1341,
+    "ordinary_conditional_unique": 41552,
+    "ordinary_unique": 36355
+  },
+  "scope": "original W1 literal callback roots only, structural evidence not semantic equivalence",
+  "verification": {
+    "actual_original_ghidra_views": [
+      "w1b0",
+      "w1b1"
+    ],
+    "c_bytes": 151558,
+    "c_exports_passed": 71,
+    "hardware": "not touched",
+    "original_code_unchanged": true,
+    "raw_pcode_and_cfg_exact_for_exported_views": true,
+    "semantic_equivalence": "not tested",
+    "source_reexecution_same_plan_and_review": true
+  },
+  "views": {
+    "w1b0": {
+      "actual_ghidra": {
+        "c_bytes": 117783,
+        "c_completed": 52,
+        "c_failed": 0,
+        "c_inventory_sha256": "2e227b80ca2a17fd06c72b9ee4f1d4a163dd2b2fe6d111fcf1c6b41a12c725f6",
+        "manifest_sha256": "27fc1c49ab0c5933c241aaeeaa31c4828457ee26347398d5e2536bfdff451d8b",
+        "raw_edges_and_pcode_exact": true
+      },
+      "deferred_entries": 0,
+      "eligible_new_roots": 57,
+      "literal_producer_sites": 81,
+      "new_conditional_entries": 3,
+      "new_conditional_unique": 2687,
+      "new_ordinary_entries": 52,
+      "new_ordinary_memberships": 4973,
+      "new_ordinary_over_prior_all": 3803,
+      "new_ordinary_unique": 3803,
+      "new_partial_entries": 2,
+      "new_partial_unique": 45,
+      "partial_boundary_types": {
+        "ret": 2
+      },
+      "plan_sha256": "ec97656c4b72ce3f5805623ffcba279d6d50315b72b954e4c5dfc8a5673ed3e5",
+      "prior_total_unique": 7909,
+      "private_review_sha256": "f41966eaf891586e2656283d0740a1a88e2a6999e8c137cc3a090dc55e2031e6",
+      "provenance": "adjacent original classified MOV direct,#imm high then low, SFR A3/A2 or B3/B2; no dynamic/IRQ execution claim",
+      "target_roots_previously_covered": 1,
+      "total_ordinary_conditional_unique": 14289,
+      "total_ordinary_unique": 11586,
+      "total_with_partial_unique": 14444,
+      "unique_literal_targets": 58
+    },
+    "w1b1": {
+      "actual_ghidra": {
+        "c_bytes": 33775,
+        "c_completed": 19,
+        "c_failed": 0,
+        "c_inventory_sha256": "36c8007e72e0f58d93b6275c057b45bc57d564332a26ed065406359030eb06cc",
+        "manifest_sha256": "6514db3575875522603fbffba9c73ea12b001114e8a687180608c1ceae5073c9",
+        "raw_edges_and_pcode_exact": true
+      },
+      "deferred_entries": 0,
+      "eligible_new_roots": 20,
+      "literal_producer_sites": 31,
+      "new_conditional_entries": 0,
+      "new_conditional_unique": 0,
+      "new_ordinary_entries": 19,
+      "new_ordinary_memberships": 1266,
+      "new_ordinary_over_prior_all": 1045,
+      "new_ordinary_unique": 1045,
+      "new_partial_entries": 1,
+      "new_partial_unique": 1,
+      "partial_boundary_types": {},
+      "plan_sha256": "9b07d698aacbb2b631d53524fc124e27db62e80df953dbb06ac88df7a2668b0f",
+      "prior_total_unique": 2430,
+      "private_review_sha256": "162c605ca697f27c7f5b288686f05d413843ccf63a10b6e53c67ece857b7b5c4",
+      "provenance": "adjacent original classified MOV direct,#imm high then low, SFR A3/A2 or B3/B2; no dynamic/IRQ execution claim",
+      "target_roots_previously_covered": 0,
+      "total_ordinary_conditional_unique": 3408,
+      "total_ordinary_unique": 3408,
+      "total_with_partial_unique": 3476,
+      "unique_literal_targets": 20
+    }
+  }
+}

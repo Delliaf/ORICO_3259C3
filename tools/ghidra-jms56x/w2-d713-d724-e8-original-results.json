@@ -1,0 +1,65 @@
+{
+  "Ghidra_original_frontier_cases": 256,
+  "Ghidra_original_retired_machine_steps_before_frontiers": 896,
+  "Ghidra_post_comparison_GENERIC_shadow_E8_copies": 128,
+  "actual_physical_SFR_E8_peripheral_semantics": "unproved",
+  "all_256_IRAM_bytes_compared": true,
+  "all_explicit_original_SFR_E8_writer_count": 6,
+  "all_explicit_original_SFR_E8_writer_sites": [
+    "0031",
+    "A968",
+    "D4DF",
+    "D71E",
+    "D72F",
+    "DC55"
+  ],
+  "limitations": [
+    "Synthetic D713/D724 function entries with gated software flags and IE bit latch, not real original reset/ISR/ROM or physical IRQ admission.",
+    "Actual Ghidra P-code treats SFR E8 as an ordinary byte COPY, but this is explicitly unqualified silicon behavior; no physical E8 effect may be inferred after frontier.",
+    "Native strict SFR E8 failure is an emulator refusal, not evidence that genuine hardware crashes; source gate bit stays set because test stops before CLR bit08/0B.",
+    "Classified W2 logical Ghidra 57189-byte CODE image only, larger EMU archive and ROM not proven, no compiled target C ABI or flashed firmware.",
+    "No user controller, USB/SATA/disk/power/data integrity or safe firmware release qualified."
+  ],
+  "native_atomic_no_change_at_E8_refusal": true,
+  "native_original_cases": 256,
+  "native_original_retired_machine_steps_before_frontiers": 896,
+  "negative_controls_rejected": [
+    "native wrong expected IE source bit",
+    "Ghidra wrong expected IE source bit"
+  ],
+  "old_and_latest_native_emu_full_state_equal": true,
+  "old_native_repeat_exact": true,
+  "original_D713_direct_callers": 19,
+  "original_D724_direct_callers": 2,
+  "original_cfg_sha256": "372f4f528955a3ae7cdea985d9bfdd18f0c04b91960293589680bef6765259b8",
+  "original_code_sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+  "original_gate_disabled_RET_cases": 128,
+  "original_gate_enabled_Ghidra_hardware_E8_semantics_qualified": false,
+  "original_gate_enabled_native_atomic_SFR_E8_refusals": 128,
+  "original_pcode_sha256": "26c6b679c8a9324b2a7d45d05354db1888867d5096b32e6ea7c5b57c5510d05b",
+  "original_trace_sha256": "432f0ee7459c534fce7ea717b0aebd40185262f088d560e7fa798ccbf72f1134",
+  "real_original_IRQ_status_source": "unproved",
+  "registers_compared": [
+    "ACC",
+    "B",
+    "PSW",
+    "SP",
+    "DPTR0",
+    "DPTR1",
+    "DPS",
+    "IE",
+    "E8"
+  ],
+  "scope": "original W2 D713/D724 IE0/EA source-bit gates and distinct strict native SFR E8 source trap frontiers, compared to Ghidra12.2 original-P-code pre-E8 state and a deliberately permissive model-only SFR shadow continuation",
+  "source_Ghidra_W2_logical_CODE_window_bytes": 57189,
+  "source_exact_emu_current": "6df0faf2d2150ec9216bfcd6ee8546cbb4ec9284",
+  "source_exact_w01_current": "024106909ca8a84a2219d0f32097c75c60aec8a8",
+  "source_owner_private_test_dir": "d713-e8-full.J84H63/results",
+  "static_private_evidence_sha256": "7125ba8312a4f6b4400d6b2abd28ea797c3f78703699ed731e1d67d85102cff2",
+  "structural_coverage_unchanged": {
+    "classified_total": 54544,
+    "remaining_unreviewed": 745,
+    "reviewed_unique": 53799
+  },
+  "three_engines_full_state_equal_before_SFR_E8": true
+}
