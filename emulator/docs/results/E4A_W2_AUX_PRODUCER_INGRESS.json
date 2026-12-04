@@ -1,0 +1,71 @@
+{
+  "artifact": "E4A_W2_AUX_PRODUCER_INGRESS",
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "limitations": [
+    "Actual reset profiles each execute 7CD0 twice, but no 7686/7692/7697/7698/4B91/C7DC/858E entry is observed in the finite prefix",
+    "Strict reset Bus does not observe XDATA7E20 or 7CFC; no physical zero or5A status inferred",
+    "Original PC7686 and both caller PCs deliberately staged; native PC7CD0 later manually selected to connect software producer and callback",
+    "7CCF is last byte of preceding original 7CCD LCALL5AE6, so new qualified instruction boundary is PC7CD0",
+    "Native 7697 writes XDATA7E20=05 and selects C7DC: no-clear bypass, while separate external clear is explicitly synthetic",
+    "No true electrical IRQ, peripheral status, flash, ROM, W1/W2 cooperation, USB/SATA or disk persistence demonstrated",
+    "F03/F05 and G0-G6/EQ/release/physical gate blockers remain OPEN"
+  ],
+  "native_abi": 15,
+  "negative_original_oracles_rejected": [
+    "wrong C7DC x7e20=5A guard enters original 858E",
+    "wrong 4B91 zero branch skips actual XDATA3417 read",
+    "wrong 7E20=05 automatically enters original 858E",
+    "wrong separately modeled XDATA7E20 clear cannot enter original 858E"
+  ],
+  "original_code_views": 2,
+  "original_firmware_bytes_modified": 0,
+  "owner_archive_sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+  "parent": {
+    "cases": 44,
+    "exact_original_direct_callers": [
+      "4baf",
+      "c7e2"
+    ],
+    "full_native_process_runs": 2,
+    "guard_bypasses": 8,
+    "matrix_sha256": "e6231829606abb0f200ef0291edad4c5e230d58daab8bb99d580a8fbb15faa4c",
+    "original_8593_7cfc_writes": 36,
+    "original_native_steps": 548,
+    "parent_producer_hits_in_bounded_reset": 0,
+    "raw_report_bytes": 27593,
+    "raw_report_sha256": "dfc6eacaeb9393674cd8b88ea4fe8c3cdec3d230967a4a75eede3a61f0da7e70",
+    "real_7cd0_dispatch_visits": 8,
+    "real_7cda_lcall5ae6_visits": 8,
+    "real_reset_prefixes": 4,
+    "reset_original_cpu_steps": 164776,
+    "reset_xdata7e20_known": false,
+    "whole_state_replays": 44
+  },
+  "physical_hardware_validated": false,
+  "producer": {
+    "cases": 24,
+    "exact_native_replays": 24,
+    "explicit_hypothetical_external_clears": 8,
+    "full_native_process_runs": 2,
+    "matrix_sha256": "e2c44bb9e49a574aae90b2a577b976b03e96044264f26c2fc83dd309fd03c599",
+    "native_858e_writes_after_explicit_clear": 8,
+    "native_original_c7dc_entries": 16,
+    "original_7697_xdata7e20_05_writes": 16,
+    "original_native_steps": 352,
+    "raw_report_bytes": 11416,
+    "raw_report_sha256": "65309b000c0a0f0f59592f39184f9403f3146e0d2c41b358b1542e6a112fd12f",
+    "real_alt_pointer_deec_without_7e20_write": 8,
+    "real_bypass_without_clear": 8,
+    "staged_dispatch_pc": "7cd0",
+    "staged_initial_pc": "7686"
+  },
+  "regression": {
+    "duration_seconds": 33.819,
+    "host_library_sha256": "62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13",
+    "native_c_groups": 18,
+    "native_c_step_trap_checks": 598884,
+    "new_source_only_groups": 14,
+    "opcode_classifications": 256,
+    "python_test_groups_pass": 267
+  }
+}

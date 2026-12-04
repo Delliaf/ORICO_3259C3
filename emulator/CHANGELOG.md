@@ -201,3 +201,5 @@ Full latest build --test in restored assigned ATL: 149/149 Python tests and 5988
 - 2026-12-04 EMU E4A same native CPU from original W2 reset through naturally enabled IE84 and explicit synthetic vector43 original ISR/RETI/7F5D/D903. 64 cases twice byte-identical, 2636416 boot instructions +3176 post-IRQ steps,16 D903,247 Python and598884 C CPU PASS; no physical IRQ claim.
 
 - 2026-12-04 — E4A original W2 same CPU auxiliary 7CFC + double virtual IRQ (original 8784/878A, 120 RETI/96 original reset cases, 72 7CFC writes, 96 original D903, two native processes exact SHA256 3361f1f977d4d4cc6dbd1e2dee9f11a7c97e69feed71071d325b6ed38f6efeb7). Two independently selected virtual register ACK models only; no physical IRQ/W1C/silicon/firmware claim. See docs/E4A_W2_SINGLE_CPU_AUX_ACK.md.
+
+- 2026-12-04 EMU E4A original W2 858E parents and 7686/7697 producer→computed C7DC via aligned PC7CD0: 44 parent,24 producer,4 full reset prefixes, four wrong native oracles rejected,267 Python/598884 C CPU PASS. Original7E20=05 causes callback bypass; hypothetical clear ONLY modeled. No silicon IRQ/USB/W1W2/firmware claim. See docs/E4A_W2_AUX_PRODUCER_INGRESS.md.
