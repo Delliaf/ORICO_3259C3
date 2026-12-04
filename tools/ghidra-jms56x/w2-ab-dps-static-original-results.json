@@ -1,0 +1,55 @@
+{
+  "all_explicit_original_DPS_writer_PCs": [
+    "AB0C",
+    "AB0F",
+    "AB13",
+    "AB28",
+    "AB2B",
+    "AB30"
+  ],
+  "all_explicit_original_DPS_writer_count": 6,
+  "hardware_interrupt_condition": "unproven",
+  "limitations": [
+    "A bounded original CODE window and Pcode writer inventory cannot exclude ROM, dynamic alias register modifications, actual hardware DPS state or unknown ISR source.",
+    "EA bit is conventional 8051 modeled global interrupt enable. Actual physical controller interrupt-source mapping, priority and timing not proven.",
+    "AB00 and AB1C force final DPS0 regardless of initial DPS and copy original C=EA to PSW CY. Callers' ABI expectations not proven.",
+    "No claims about other routines, all possible callbacks, physical USB/SATA/data integrity, released firmware or W08 target C behavior."
+  ],
+  "limited_original_W2_instruction_decode_census": true,
+  "original_EA_guard_reset_to_DPS0_before_restore_both": true,
+  "original_branch_edges_into_AB00": 5,
+  "original_branch_edges_into_AB1C": 1,
+  "original_code_sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+  "original_critical_section_patterns": {
+    "AB00": {
+      "CLR_EA": "AB02",
+      "DEC_DPS_0": "AB13",
+      "INC_DPS_1": "AB0F",
+      "MOV_C_EA": "AB00",
+      "MOV_DPS_0": "AB0C",
+      "MOV_EA_C": "AB19",
+      "RET": "AB1B"
+    },
+    "AB1C": {
+      "CLR_EA": "AB1E",
+      "DEC_DPS_0": "AB30",
+      "INC_DPS_1": "AB2B",
+      "MOV_C_EA": "AB1C",
+      "MOV_DPS_0": "AB28",
+      "MOV_EA_C": "AB36",
+      "RET": "AB38"
+    }
+  },
+  "original_direct_call_edges_AB00": 172,
+  "original_direct_call_edges_AB1C": 15,
+  "original_original_cfg_edges": 32317,
+  "original_pcode_ops": 343054,
+  "original_pcode_sha256": "26c6b679c8a9324b2a7d45d05354db1888867d5096b32e6ea7c5b57c5510d05b",
+  "original_raw_cfg_sha256": "372f4f528955a3ae7cdea985d9bfdd18f0c04b91960293589680bef6765259b8",
+  "pair_original_functions": [
+    "AB00",
+    "AB1C"
+  ],
+  "private_original_Pcode_and_Caller_provenance_SHA256": "305c390a5b3ab5ec794b41209597f17a6cca17b4fc7a48c19156c967ee602560",
+  "scope": "original W2 57189-byte Ghidra CODE pinned six explicit SFR86/DPS writers and EA masking in AB00/AB1C dual-DPTR copy"
+}

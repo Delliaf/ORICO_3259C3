@@ -1,0 +1,69 @@
+{
+  "Ghidra_actual_original_Pcode_cases": 256,
+  "actual_original_DPS_writer_site_count": 6,
+  "limitations": [
+    "Original AB00 and AB1C are selected synthetic entries with source/dest buffers, not normal W2 reset/scheduler/ROM or physical IRQ paths.",
+    "All six P-code explicit DPS writes occur in these code windows of fixed 57189-byte W2 logical Ghidra image. ROM/indirect/hardware DPS changes, ISR timing and other device modes remain unproven.",
+    "Real 8051 EA is assumed as architectural interrupt enable but physical source mapping and IE register peripheral semantics are not independently validated.",
+    "AB routines forcibly set DPS0 and overwrite CY with incoming EA and both DPTRs with pointer ends; C caller ABI compatibility and true incoming DPS are unknown.",
+    "No real HDD/USB/SATA/power/firmware/target code execution, no release authorization or physical controller measurement."
+  ],
+  "native_original_cases": 256,
+  "negative_controls_rejected": [
+    "native wrong XDATA copied value",
+    "Ghidra wrong XDATA copied value"
+  ],
+  "old_and_latest_native_emu_full_state_equal": true,
+  "old_native_repeat_exact": true,
+  "original_AB00_RAM_to_XDATA_copy_cases": 128,
+  "original_AB1C_MOVC_CODE_to_XDATA_copy_cases": 128,
+  "original_ACC_B_PSW_SP_DPTR0_DPTR1_DPS_EA_256IRAM_XDATA_equal": true,
+  "original_DPS0_and_DPS1_input_cases": [
+    128,
+    128
+  ],
+  "original_DPS1_step_boundaries_guarded_by_EA0": 3360,
+  "original_EA0_and_EA1_input_cases": [
+    128,
+    128
+  ],
+  "original_EA_restore_executed": 256,
+  "original_cfg_sha256": "372f4f528955a3ae7cdea985d9bfdd18f0c04b91960293589680bef6765259b8",
+  "original_classified_DPS_writer_sites": [
+    "AB0C",
+    "AB0F",
+    "AB13",
+    "AB28",
+    "AB2B",
+    "AB30"
+  ],
+  "original_code_sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+  "original_copy_counts": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "original_direct_call_edges_AB00": 172,
+  "original_direct_call_edges_AB1C": 15,
+  "original_indirect_000f_callers_inferred": false,
+  "original_machine_steps_per_engine": 9504,
+  "original_pcode_sha256": "26c6b679c8a9324b2a7d45d05354db1888867d5096b32e6ea7c5b57c5510d05b",
+  "original_physical_IRQ_or_source": "unproved",
+  "original_post_copy_CY_equals_original_EA_all_cases": true,
+  "original_post_copy_DPS_forced_0_all_cases": true,
+  "original_post_copy_EA_equal_input_all_cases": true,
+  "original_trace_sha256": "24f07fa094f1ec2c61cc7548923de401c2ae382e2ba65b984821642c109d0ec9",
+  "scope": "original W2 AB00 and AB1C real dual-DPTR data-copy instructions, actual EA bit masking around DPS1 and post-RET ABI, independent old/new native and actual original Ghidra12.2 P-code",
+  "source_Ghidra_W2_logical_CODE_window_bytes": 57189,
+  "source_exact_emu_current": "6df0faf2d2150ec9216bfcd6ee8546cbb4ec9284",
+  "source_exact_w01_current": "024106909ca8a84a2219d0f32097c75c60aec8a8",
+  "source_owner_private_test_dir": "ab-dps-full.oKWSxV/results",
+  "static_all_Pcode_DPS_writers_in_protected_routines": true,
+  "static_private_evidence_sha256": "305c390a5b3ab5ec794b41209597f17a6cca17b4fc7a48c19156c967ee602560",
+  "structural_coverage_unchanged": {
+    "classified_total": 54544,
+    "remaining_unreviewed": 745,
+    "reviewed_unique": 53799
+  }
+}
