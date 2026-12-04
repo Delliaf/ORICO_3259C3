@@ -1,0 +1,495 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-W01-LEGACY1-24FGH",
+  "revision": 1,
+  "task_id": "legacy-issue-1/Phase24F-G-H (LEAD task ID pending)",
+  "role": "W01",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W01-mptool-deep",
+  "checkpoint": "fdf238fb9dfb157f03be32967618db1969298927",
+  "source": [
+    {
+      "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+      "path": "research/boot/phase22/jm_w2_foreground24.c",
+      "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
+    },
+    {
+      "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+      "path": "research/boot/phase22/w2_foreground24_test.py",
+      "blob": "2ed65b7bceac46c79133aae988d48f124e714062"
+    },
+    {
+      "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+      "path": "research/boot/phase22/w2_foreground24.json",
+      "blob": "e0e15e9e619951f6b4fb55dc74fb0796f251f4d7"
+    },
+    {
+      "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+      "path": "research/boot/phase22/jm_w2_status24.c",
+      "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
+    },
+    {
+      "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+      "path": "research/boot/phase22/w2_status24_test.py",
+      "blob": "94b0bee0a16ac6ace02b8b1bd3f5af3c2154e84d"
+    },
+    {
+      "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+      "path": "research/boot/phase22/w2_status24.json",
+      "blob": "d571a07aec4a55db865852cfe2af0ec607b4cbdb"
+    },
+    {
+      "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+      "path": "research/boot/phase22/REPORT_24FG.md",
+      "blob": "af1efab7f7b23de71e831a36c558a913e9939466"
+    },
+    {
+      "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+      "path": "research/boot/phase22/target_compile24fg.json",
+      "blob": "2a82109d109206e31b829158b3b723c6eac361b8"
+    },
+    {
+      "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+      "path": "research/boot/phase22/reconstruction_registry24fg.json",
+      "blob": "30ae56cf2c7fd9a2694441798304a44096ebb56c"
+    },
+    {
+      "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+      "path": "research/boot/phase22/jm_w2_status_wait24.c",
+      "blob": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
+    },
+    {
+      "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+      "path": "research/boot/phase22/w2_status_wait24_test.py",
+      "blob": "d23756f773721ec250bfeb987a3c80ea7f74e678"
+    },
+    {
+      "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+      "path": "research/boot/phase22/w2_status_wait24.json",
+      "blob": "8070c6134e2394f2bdae864b292b02e22fade469"
+    },
+    {
+      "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+      "path": "research/boot/phase22/REPORT_24H.md",
+      "blob": "0320c377c8e54b692cd84697b919701dea303873"
+    },
+    {
+      "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+      "path": "research/boot/phase22/reconstruction_registry24h.json",
+      "blob": "09125c88b04c54262758a024dd1beafac437f4f2"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "4cadd90865195021633b2195e7258b38ac467faf"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/HANDOFF.md",
+      "blob": "3d7b12f654a15f9b13d0a244976344d829becd3b"
+    },
+    {
+      "commit": "245243c8a217656cb8c5cf159f33d46cd3f0f7de",
+      "path": "tools/ghidra-jms56x/HANDOFF.md",
+      "blob": "45c020c49f83b00e4189ded1e4d54311058ef397"
+    },
+    {
+      "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "8f1e9a695901fa1209d34d083aadf608eab7b30c"
+    },
+    {
+      "commit": "c6cf39af97c58457f6154df8fcb5028df4ee8229",
+      "path": "release/handoffs/resume.json",
+      "blob": "7f1ee4584f9acea44e867dd0ab2e031dc5538339"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+      "path": "docs/integration/adoption/CARRY-CONTRACT.md",
+      "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner-local Phase16 unified research archive",
+      "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+      "availability": "verified_local",
+      "scope": "Private local only; extracted manifest rechecked; rehash on resume; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+    },
+    {
+      "label": "Two matching owner-local raw Flash copies",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "512 KiB each; never send to CI or development Git; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+    },
+    {
+      "label": "Generated W2 reference lift",
+      "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+      "availability": "verified_local",
+      "scope": "Private generated reference; not independent native execution; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+    }
+  ],
+  "claims": [],
+  "affected_loci": [
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0x7710",
+      "end": "0x7710",
+      "context": "Bounded original-equivalence semantic reconstruction, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xD95D",
+      "end": "0xD95D",
+      "context": "Bounded original-equivalence semantic reconstruction, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xD503",
+      "end": "0xD503",
+      "context": "Bounded original-equivalence semantic reconstruction, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xCFDA",
+      "end": "0xCFDA",
+      "context": "Bounded original-equivalence semantic reconstruction, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xA58D",
+      "end": "0xA58D",
+      "context": "Bounded original-equivalence semantic reconstruction, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xA001",
+      "end": "0xA001",
+      "context": "Bounded original-equivalence semantic reconstruction, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0x74FD",
+      "end": "0x74FD",
+      "context": "Bounded original-equivalence semantic reconstruction, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0x935F",
+      "end": "0x935F",
+      "context": "Bounded original-equivalence semantic reconstruction, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xB69E",
+      "end": "0xB69E",
+      "context": "Bounded original-equivalence semantic reconstruction, no firmware change"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xB974",
+      "end": "0xB974",
+      "context": "Bounded original-equivalence semantic reconstruction, no firmware change"
+    }
+  ],
+  "tests": [
+    {
+      "id": "W01-24F-foreground",
+      "source": [
+        {
+          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+          "path": "research/boot/phase22/jm_w2_foreground24.c",
+          "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
+        },
+        {
+          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+          "path": "research/boot/phase22/w2_foreground24_test.py",
+          "blob": "2ed65b7bceac46c79133aae988d48f124e714062"
+        },
+        {
+          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+          "path": "research/boot/phase22/w2_foreground24.json",
+          "blob": "e0e15e9e619951f6b4fb55dc74fb0796f251f4d7"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Private local only; extracted manifest rechecked; rehash on resume; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        },
+        {
+          "label": "Two matching owner-local raw Flash copies",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "512 KiB each; never send to CI or development Git; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        },
+        {
+          "label": "Generated W2 reference lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "verified_local",
+          "scope": "Private generated reference; not independent native execution; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        }
+      ],
+      "command": "Historical retained 24F: python3 research/boot/phase22/w2_foreground24_test.py /owner-local/phase16 /owner-local/verified_flash.bin",
+      "tool_versions": {
+        "GCC": "14.2.0",
+        "Python": "3.13.5"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact trace and logical state",
+      "actual": "Historical 17408 comparisons, 421216 steps; source/result exact recovered. Not rerun this turn.",
+      "result_sha256": "ec73ea688a57d8dfa68a9f75e01aea1752b7b8a79be81676c042f3d0f9fb0fd9",
+      "limitations": [
+        "Logical original-equivalence reference comparisons, explicit synthetic stable memory, finite supplied readiness and poll observations; not independent original native engine or actual physical transport.",
+        "A58D sense/error fields independent; B974 samples pending state, not actual external acknowledgement. Stop before 551C; no final settlement or delivery proof.",
+        "No target joint link or execution, actual placement/ABI/IRQ/DMA proof, hardware, private transfer or firmware changes. Existing formal audit and release holds unchanged."
+      ],
+      "oracle": "Semantic C vs original ordered address/value traces and selected logical state",
+      "engine": "Owner-local Phase16 W2 generated C reference",
+      "negative_controls": [
+        "Historical negative control rejected; no rerun this turn."
+      ]
+    },
+    {
+      "id": "W01-24G-status",
+      "source": [
+        {
+          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+          "path": "research/boot/phase22/jm_w2_foreground24.c",
+          "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
+        },
+        {
+          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+          "path": "research/boot/phase22/jm_w2_status24.c",
+          "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
+        },
+        {
+          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+          "path": "research/boot/phase22/w2_status24_test.py",
+          "blob": "94b0bee0a16ac6ace02b8b1bd3f5af3c2154e84d"
+        },
+        {
+          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+          "path": "research/boot/phase22/w2_status24.json",
+          "blob": "d571a07aec4a55db865852cfe2af0ec607b4cbdb"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Private local only; extracted manifest rechecked; rehash on resume; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        },
+        {
+          "label": "Two matching owner-local raw Flash copies",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "512 KiB each; never send to CI or development Git; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        },
+        {
+          "label": "Generated W2 reference lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "verified_local",
+          "scope": "Private generated reference; not independent native execution; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        }
+      ],
+      "command": "python3 research/boot/phase22/w2_status24_test.py /owner-local/phase16 /owner-local/verified_flash.bin (both matching backups)",
+      "tool_versions": {
+        "GCC": "14.2.0",
+        "Python": "3.13.5"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact A58D trace and state for admitted and waiting paths",
+      "actual": "2384 cases,2304 admitted/80 waits,2127184 steps; both outputs exact.",
+      "result_sha256": "7b947c8034e4caaea5cdab1b63e5a7ee467da5fcf2c8a8284b53411142dea7fd",
+      "limitations": [
+        "Logical original-equivalence reference comparisons, explicit synthetic stable memory, finite supplied readiness and poll observations; not independent original native engine or actual physical transport.",
+        "A58D sense/error fields independent; B974 samples pending state, not actual external acknowledgement. Stop before 551C; no final settlement or delivery proof.",
+        "No target joint link or execution, actual placement/ABI/IRQ/DMA proof, hardware, private transfer or firmware changes. Existing formal audit and release holds unchanged."
+      ],
+      "oracle": "Semantic C vs original ordered address/value traces and selected logical state",
+      "engine": "Owner-local Phase16 W2 generated C reference",
+      "negative_controls": [
+        "Invert status error mapping; ordered write differs, exit1."
+      ]
+    },
+    {
+      "id": "W01-24H-followup",
+      "source": [
+        {
+          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+          "path": "research/boot/phase22/jm_w2_foreground24.c",
+          "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
+        },
+        {
+          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+          "path": "research/boot/phase22/jm_w2_status24.c",
+          "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
+        },
+        {
+          "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+          "path": "research/boot/phase22/jm_w2_status_wait24.c",
+          "blob": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
+        },
+        {
+          "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+          "path": "research/boot/phase22/w2_status_wait24_test.py",
+          "blob": "d23756f773721ec250bfeb987a3c80ea7f74e678"
+        },
+        {
+          "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+          "path": "research/boot/phase22/w2_status_wait24.json",
+          "blob": "8070c6134e2394f2bdae864b292b02e22fade469"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Private local only; extracted manifest rechecked; rehash on resume; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        },
+        {
+          "label": "Two matching owner-local raw Flash copies",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "512 KiB each; never send to CI or development Git; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        },
+        {
+          "label": "Generated W2 reference lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "verified_local",
+          "scope": "Private generated reference; not independent native execution; hash rechecked in local ChatGPT this turn, not transferred or used for target smoke"
+        }
+      ],
+      "command": "python3 research/boot/phase22/w2_status_wait24_test.py /owner-local/phase16 /owner-local/verified_flash.bin (both matching backups)",
+      "tool_versions": {
+        "GCC": "14.2.0",
+        "Python": "3.13.5"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "A58D->B974 wait->ready, exact trace/state and selected next callback",
+      "actual": "512 connected sessions,1024 new B974 comparisons,418560 steps including preparation; both outputs exact.",
+      "result_sha256": "41714e6ee400df639005677b30c9e74935966a60c2cef5b25158fb7f23543114",
+      "limitations": [
+        "Logical original-equivalence reference comparisons, explicit synthetic stable memory, finite supplied readiness and poll observations; not independent original native engine or actual physical transport.",
+        "A58D sense/error fields independent; B974 samples pending state, not actual external acknowledgement. Stop before 551C; no final settlement or delivery proof.",
+        "No target joint link or execution, actual placement/ABI/IRQ/DMA proof, hardware, private transfer or firmware changes. Existing formal audit and release holds unchanged."
+      ],
+      "oracle": "Semantic C vs original ordered address/value traces and selected logical state",
+      "engine": "Owner-local Phase16 W2 generated C reference",
+      "negative_controls": [
+        "Invert 78E0 interpretation; state assertion rejected exit1."
+      ]
+    },
+    {
+      "id": "W01-24FGH-compile",
+      "source": [
+        {
+          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+          "path": "research/boot/phase22/jm_w2_foreground24.c",
+          "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
+        },
+        {
+          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+          "path": "research/boot/phase22/jm_w2_status24.c",
+          "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
+        },
+        {
+          "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+          "path": "research/boot/phase22/jm_w2_status_wait24.c",
+          "blob": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --light w01; pinned SDCC4.5.0 -mmcs51 --model-small --std-c11 --opt-code-size --nostdinc with pinned include paths -c",
+      "tool_versions": {
+        "SDCC": "4.5.0 #15242"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Three exact source modules compile individually",
+      "actual": "All3 exit0; textual REL sizes9437/15067/3698. Exact object SHA256 recorded in 24FG JSON and 24H report.",
+      "result_sha256": null,
+      "limitations": [
+        "Logical original-equivalence reference comparisons, explicit synthetic stable memory, finite supplied readiness and poll observations; not independent original native engine or actual physical transport.",
+        "A58D sense/error fields independent; B974 samples pending state, not actual external acknowledgement. Stop before 551C; no final settlement or delivery proof.",
+        "No target joint link or execution, actual placement/ABI/IRQ/DMA proof, hardware, private transfer or firmware changes. Existing formal audit and release holds unchanged."
+      ],
+      "oracle": "Compiler diagnostics and generated object existence",
+      "engine": "SDCC mcs51",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Logical original-equivalence reference comparisons, explicit synthetic stable memory, finite supplied readiness and poll observations; not independent original native engine or actual physical transport.",
+    "A58D sense/error fields independent; B974 samples pending state, not actual external acknowledgement. Stop before 551C; no final settlement or delivery proof.",
+    "No target joint link or execution, actual placement/ABI/IRQ/DMA proof, hardware, private transfer or firmware changes. Existing formal audit and release holds unchanged."
+  ],
+  "negative_results": [
+    "Sense slot and error flag independently controlled; no claim pending register equals delivery.",
+    "Inverted status mapping and inverted followup state rejected.",
+    "No joint target link or actual delivery proof."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "EMU",
+    "GHIDRA",
+    "CLASSIC",
+    "W08",
+    "DIAG"
+  ],
+  "handoff": {
+    "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+    "path": "research/boot/phase22/HANDOFF.md",
+    "blob": "815f715b5d594bac251a25eb1bcbb96646d5bb7f"
+  },
+  "requested_stage": "source",
+  "status": "submitted"
+}

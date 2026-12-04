@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-DIAG-LEGACY1-8AB",
+  "revision": 1,
+  "task_id": "legacy-1",
+  "role": "DIAG",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W01-mptool-deep",
+  "checkpoint": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
+  "source": [
+    {
+      "commit": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
+      "path": "research/boot/diag/original_e8_save_gates_8ab.py",
+      "blob": "4567e023d45dc8fc10318a5e3ec5847627823b1a"
+    },
+    {
+      "commit": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
+      "path": "research/boot/diag/original_e8_write_frontiers_8ab.py",
+      "blob": "52ec4a682be978e41f20d8c1e8388a6e3213e985"
+    },
+    {
+      "commit": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
+      "path": "research/boot/diag/REPORT_DIAG8AB.md",
+      "blob": "050125f499fe69f8fbb444e008a144db89d1543b"
+    },
+    {
+      "commit": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "e6f83d94d118eb1ed5b0fe5ad73aeaf1197785d5"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "ab60d9d3192af21290cc8185f94d8df1a2830c5f",
+      "path": "research/boot/diag/original_c7dc_e8_frontier_8aa.py",
+      "blob": "7bb7c94c9a8c8281d7366e1b8463ee3ef501952c"
+    },
+    {
+      "commit": "ab60d9d3192af21290cc8185f94d8df1a2830c5f",
+      "path": "research/boot/diag/original_d724_sfr_e8_8aa.py",
+      "blob": "a73a5f5e01edab9c8def319c1bf600495dfd2011"
+    },
+    {
+      "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+      "path": "research/boot/phase22/REPORT_24WX.md",
+      "blob": "e20079ffbcfe94c7b590f844dfa7a3620890c1f9"
+    },
+    {
+      "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+      "path": "research/boot/phase22/jm_w2_d4b3_gate24.c",
+      "blob": "f032e23168214c4acd43b840fdfaba1c6b540194"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/tools/w2_bab8.py",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "docs/decisions/ADR-0004.md",
+      "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
+    },
+    {
+      "commit": "6d72e43f32a6208863150f9d0f86091536621997",
+      "path": "emulator/docs/E4A_W2_SINGLE_CPU_IRQ.md",
+      "blob": "529592af22e605624cbaad7b2fd61c599605caef"
+    },
+    {
+      "commit": "6d72e43f32a6208863150f9d0f86091536621997",
+      "path": "emulator/docs/E4A_W2_RECONNECT_NATIVE.md",
+      "blob": "14b30b6f122345238699709d0abe78cc05493ed0"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "two identical unmodified stock images matching 524288-byte original baseline; no device access or public binary"
+    }
+  ],
+  "claims": [
+    "DIAG.8ab@1"
+  ],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "DIAG8AB-original-15-direct-save-gate-callers-native-IE-SFR-E8",
+      "source": [
+        {
+          "commit": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
+          "path": "research/boot/diag/original_e8_save_gates_8ab.py",
+          "blob": "4567e023d45dc8fc10318a5e3ec5847627823b1a"
+        },
+        {
+          "commit": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
+          "path": "research/boot/diag/REPORT_DIAG8AB.md",
+          "blob": "050125f499fe69f8fbb444e008a144db89d1543b"
+        },
+        {
+          "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+          "path": "research/boot/phase22/REPORT_24WX.md",
+          "blob": "e20079ffbcfe94c7b590f844dfa7a3620890c1f9"
+        },
+        {
+          "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+          "path": "research/boot/phase22/jm_w2_d4b3_gate24.c",
+          "blob": "f032e23168214c4acd43b840fdfaba1c6b540194"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/core/cpu.c",
+          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/runner.py",
+          "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; no device access or public binary"
+        }
+      ],
+      "command": "python3 -B original_e8_save_gates_8ab.py ORIGINAL_OWNER_ZIP; repeat and cmp",
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native": "ABI15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Original W2 8 literal D49F LCALL and 7 D4B3 LCALL sites truly execute native JB latched direct RET or fresh IE-bit-save prefixes until strict original E8-read barrier at D4AC or D4C0",
+      "actual": "1920/1920 bounded original native cases,9600 original instructions. 960 already-latched stock original calls native RET to actual source PC+3 with SP restored and only original return-address stack bytes modified; 960 fresh stock prefixes set bit08/0B and save IE.0/EA to software flag pairs 05/04 or 0A/09, then atomic unmodeled-sfr E8 read refusal at exact D4AC/D4C0 with saved IRAM6E/6F unchanged. Two original W2 views, 4 RB, IE00/01/80/81, two software seeds. Byte-identical full-process repeat.",
+      "result_sha256": "eaba74d660dc1d73aecb239cb0c300ed8273bfcd7169bb0d02752a2789252e86",
+      "limitations": [
+        "W2 SFR E8 physical owner, register read/write semantics, interrupt/clock/port meaning, and silicon side effects are unknown; native strict unmodeled-sfr barriers must not be bypassed without independent evidence.",
+        "All original literal caller PCs and IE/IRAM initial values are selected synthetic CPU fixtures; natural hardware entry to D49F/D4B3/DC55 was not demonstrated.",
+        "Native first-entry save gates STOP at original SFR E8 READ D4AC/D4C0. No true 6E/6F register value saved, no full native DC55 reset or D713/D724 restore completion; prior W01 C-lift/semantic-C hypothesis is separate evidence under its model."
+      ],
+      "oracle": "Actual original LCALL/JB/SETB/MOV C,IE/MOV bit,C original native CPU, exact strict E8 read PC/address/no-side-effect and original native RET stack, two W2 views",
+      "engine": "Pinned unchanged native original 8051 ABI15 with strict SFR policy",
+      "negative_controls": [
+        "Unknown E8 not claimed saved to IRAM before strict trap",
+        "Already-latched gate skips E8 read entirely"
+      ]
+    },
+    {
+      "id": "DIAG8AB-original-E8-literal-writes-25-DC55-callers-strict-native",
+      "source": [
+        {
+          "commit": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
+          "path": "research/boot/diag/original_e8_write_frontiers_8ab.py",
+          "blob": "52ec4a682be978e41f20d8c1e8388a6e3213e985"
+        },
+        {
+          "commit": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
+          "path": "research/boot/diag/REPORT_DIAG8AB.md",
+          "blob": "050125f499fe69f8fbb444e008a144db89d1543b"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/core/cpu.c",
+          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/runner.py",
+          "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; no device access or public binary"
+        }
+      ],
+      "command": "python3 -B original_e8_write_frontiers_8ab.py ORIGINAL_OWNER_ZIP; repeat and cmp",
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native": "ABI15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact original two read E8 save sites D4AC/D4C0, two dynamic IRAM restore E8 writes D71E/D72F, immediate E8 writes 0031=03 and A968/D4DF/DC55=02; all original 25 direct LCALL DC55 callsite bytes. Native literal write roots must atomically refuse unknown E8 SFR.",
+      "actual": "1856/1856 bounded native original source-PC fixtures (29 literal source roots×2 CODE views×4 banks×4 initial IE×2 IRAM seeds),1792 original instructions retired before strict SFR E8 write barrier in every case. 25 original LCALL DC55 machine instructions execute then trap at original DC55, direct PC0031/D4DF/DC55 and original source A963→E4/F5 A8/C2 AF→A968 complete pre-E8 instructions then atomically trap, with original A963 setting IE to 00 before E8. Original literal0031 requests E8=03; A968/D4DF/DC55 request02. Two byte-identical full runs.",
+      "result_sha256": "a10fb1b5f61a04f831bfa8ed675966b5a8271403b9578c82dd5fc8355b0e1478",
+      "limitations": [
+        "W2 SFR E8 physical owner, register read/write semantics, interrupt/clock/port meaning, and silicon side effects are unknown; native strict unmodeled-sfr barriers must not be bypassed without independent evidence.",
+        "All original literal caller PCs and IE/IRAM initial values are selected synthetic CPU fixtures; natural hardware entry to D49F/D4B3/DC55 was not demonstrated.",
+        "Native write fixtures STOP at original SFR E8 WRITE PC0031/A968/D4DF/DC55. Only original A963 pre-write IE clear executes. No real E8 write, no subsequent DC55/boot IE output or production event verified.",
+        "Literal original SFR E8 patterns and LCALL sites are exact byte-string inventory with known instruction anchors; dynamic/computed/ROM/other bank aliases, hardware effects and nonliteral SFR accesses are not ruled out.",
+        "The same pinned native original ABI15 CPU underlies both tests. Repetition and wrong-oracle traps prove reproducibility and scope refusal, not independent silicon validation."
+      ],
+      "oracle": "Pinned native original E8 literal opcode anchors, selected true original LCALL DC55, true original A963 IE clear to A968, strict atomic SFR E8 write refusal/no-side-effect",
+      "engine": "Pinned unchanged native original 8051 ABI15 with strict SFR policy",
+      "negative_controls": [
+        "Unknown E8 write never completes",
+        "A963 original IE clearing must happen before hardware E8 barrier",
+        "0031 E8=03 not 02"
+      ]
+    },
+    {
+      "id": "DIAG8AB-negative-E8-save-premature",
+      "source": [
+        {
+          "commit": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
+          "path": "research/boot/diag/original_e8_save_gates_8ab.py",
+          "blob": "4567e023d45dc8fc10318a5e3ec5847627823b1a"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; no device access or public binary"
+        }
+      ],
+      "command": "python3 -B original_e8_save_gates_8ab.py ORIGINAL_OWNER_ZIP --wrong-save-before-E8-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "Incorrect claim unknown E8 source value was already saved in IRAM6E/6F before native trap",
+      "actual": "Intentionally false software oracle rejected by AssertionError exit1 in private reproducible run",
+      "result_sha256": null,
+      "limitations": [
+        "Expected software false-oracle rejection; no real hardware negative sample"
+      ],
+      "oracle": "Deliberately incorrect hypothesis",
+      "engine": "Stock native ABI15 original two W2 views or exact original CODE scanner",
+      "negative_controls": [
+        "Incorrect oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AB-negative-E8-save-latched",
+      "source": [
+        {
+          "commit": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
+          "path": "research/boot/diag/original_e8_save_gates_8ab.py",
+          "blob": "4567e023d45dc8fc10318a5e3ec5847627823b1a"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; no device access or public binary"
+        }
+      ],
+      "command": "python3 -B original_e8_save_gates_8ab.py ORIGINAL_OWNER_ZIP --wrong-latch-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "Incorrect claim an already-latched save gate reaches original E8 read",
+      "actual": "Intentionally false software oracle rejected by AssertionError exit1 in private reproducible run",
+      "result_sha256": null,
+      "limitations": [
+        "Expected software false-oracle rejection; no real hardware negative sample"
+      ],
+      "oracle": "Deliberately incorrect hypothesis",
+      "engine": "Stock native ABI15 original two W2 views or exact original CODE scanner",
+      "negative_controls": [
+        "Incorrect oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AB-negative-E8-IE-EA-save",
+      "source": [
+        {
+          "commit": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
+          "path": "research/boot/diag/original_e8_save_gates_8ab.py",
+          "blob": "4567e023d45dc8fc10318a5e3ec5847627823b1a"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; no device access or public binary"
+        }
+      ],
+      "command": "python3 -B original_e8_save_gates_8ab.py ORIGINAL_OWNER_ZIP --wrong-EA-source-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "Incorrect assumption IE EA bit is not saved by original D49F pre-read instructions",
+      "actual": "Intentionally false software oracle rejected by AssertionError exit1 in private reproducible run",
+      "result_sha256": null,
+      "limitations": [
+        "Expected software false-oracle rejection; no real hardware negative sample"
+      ],
+      "oracle": "Deliberately incorrect hypothesis",
+      "engine": "Stock native ABI15 original two W2 views or exact original CODE scanner",
+      "negative_controls": [
+        "Incorrect oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AB-negative-E8-write-completes",
+      "source": [
+        {
+          "commit": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
+          "path": "research/boot/diag/original_e8_write_frontiers_8ab.py",
+          "blob": "52ec4a682be978e41f20d8c1e8388a6e3213e985"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; no device access or public binary"
+        }
+      ],
+      "command": "python3 -B original_e8_write_frontiers_8ab.py ORIGINAL_OWNER_ZIP --wrong-E8-write-completes-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "Incorrect claim original vendor E8 write retires without physical register model",
+      "actual": "Intentionally false software oracle rejected by AssertionError exit1 in private reproducible run",
+      "result_sha256": null,
+      "limitations": [
+        "Expected software false-oracle rejection; no real hardware negative sample"
+      ],
+      "oracle": "Deliberately incorrect hypothesis",
+      "engine": "Stock native ABI15 original two W2 views or exact original CODE scanner",
+      "negative_controls": [
+        "Incorrect oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AB-negative-E8-A963-IE-preserved",
+      "source": [
+        {
+          "commit": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
+          "path": "research/boot/diag/original_e8_write_frontiers_8ab.py",
+          "blob": "52ec4a682be978e41f20d8c1e8388a6e3213e985"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; no device access or public binary"
+        }
+      ],
+      "command": "python3 -B original_e8_write_frontiers_8ab.py ORIGINAL_OWNER_ZIP --wrong-boot-IE-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "Incorrect claim original A963-A967 IE remains previous input before original A968",
+      "actual": "Intentionally false software oracle rejected by AssertionError exit1 in private reproducible run",
+      "result_sha256": null,
+      "limitations": [
+        "Expected software false-oracle rejection; no real hardware negative sample"
+      ],
+      "oracle": "Deliberately incorrect hypothesis",
+      "engine": "Stock native ABI15 original two W2 views or exact original CODE scanner",
+      "negative_controls": [
+        "Incorrect oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AB-negative-E8-DC55-return",
+      "source": [
+        {
+          "commit": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
+          "path": "research/boot/diag/original_e8_write_frontiers_8ab.py",
+          "blob": "52ec4a682be978e41f20d8c1e8388a6e3213e985"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; no device access or public binary"
+        }
+      ],
+      "command": "python3 -B original_e8_write_frontiers_8ab.py ORIGINAL_OWNER_ZIP --wrong-DC55-source-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "Incorrect claim original nested LCALL DC55 can return despite atomic unknown E8 write",
+      "actual": "Intentionally false software oracle rejected by AssertionError exit1 in private reproducible run",
+      "result_sha256": null,
+      "limitations": [
+        "Expected software false-oracle rejection; no real hardware negative sample"
+      ],
+      "oracle": "Deliberately incorrect hypothesis",
+      "engine": "Stock native ABI15 original two W2 views or exact original CODE scanner",
+      "negative_controls": [
+        "Incorrect oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AB-negative-E8-0031-literal",
+      "source": [
+        {
+          "commit": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
+          "path": "research/boot/diag/original_e8_write_frontiers_8ab.py",
+          "blob": "52ec4a682be978e41f20d8c1e8388a6e3213e985"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; no device access or public binary"
+        }
+      ],
+      "command": "python3 -B original_e8_write_frontiers_8ab.py ORIGINAL_OWNER_ZIP --wrong-immediate-value-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "Incorrect claim original E8 literal at 0031 is 02 instead of 03",
+      "actual": "Intentionally false software oracle rejected by AssertionError exit1 in private reproducible run",
+      "result_sha256": null,
+      "limitations": [
+        "Expected software false-oracle rejection; no real hardware negative sample"
+      ],
+      "oracle": "Deliberately incorrect hypothesis",
+      "engine": "Stock native ABI15 original two W2 views or exact original CODE scanner",
+      "negative_controls": [
+        "Incorrect oracle rejected"
+      ]
+    }
+  ],
+  "limitations": [
+    "W2 SFR E8 physical owner, register read/write semantics, interrupt/clock/port meaning, and silicon side effects are unknown; native strict unmodeled-sfr barriers must not be bypassed without independent evidence.",
+    "All original literal caller PCs and IE/IRAM initial values are selected synthetic CPU fixtures; natural hardware entry to D49F/D4B3/DC55 was not demonstrated.",
+    "Native first-entry save gates STOP at original SFR E8 READ D4AC/D4C0. No true 6E/6F register value saved, no full native DC55 reset or D713/D724 restore completion; prior W01 C-lift/semantic-C hypothesis is separate evidence under its model.",
+    "Native write fixtures STOP at original SFR E8 WRITE PC0031/A968/D4DF/DC55. Only original A963 pre-write IE clear executes. No real E8 write, no subsequent DC55/boot IE output or production event verified.",
+    "Literal original SFR E8 patterns and LCALL sites are exact byte-string inventory with known instruction anchors; dynamic/computed/ROM/other bank aliases, hardware effects and nonliteral SFR accesses are not ruled out.",
+    "The same pinned native original ABI15 CPU underlies both tests. Repetition and wrong-oracle traps prove reproducibility and scope refusal, not independent silicon validation.",
+    "No hardware, SPI flashing/restoration, USB reconnection, HDD stop/head parking, ATA persistence or actual IRQ source validation. ADR0004 EQ1/2 NOT ADMITTED, EQ3 BLOCKED, G0/G3 and four formal F03/F05 findings unchanged."
+  ],
+  "negative_results": [
+    "No original native first-save fresh call or subsequent E8 write/restore completes because original E8 is unknown hardware; original 6E/6F save source cannot be read in pinned ABI15 strict profile.",
+    "No physical meaning, silicon readback or side effects of E8=02/03 verified; literal code alone does not qualify IRQ/clock/port behavior.",
+    "W01 separate C-lift modeled E8 saving/restoring with selected virtual inputs. DIAG8ab independently confirms native pre-barrier and direct lexical source sites but is not independent hardware E8 oracle.",
+    "No original full normal reset admission to all 15 direct save callers or 25 DC55 literal callsites established; test PCs are bounded selected original CODE fixtures.",
+    "EQ1/2 stock-only experimental hardware not admitted; EQ3 blocked; original G0/G3/F03/F05 audit limitations retained."
+  ],
+  "consumers": [
+    "LEAD",
+    "AUDIT",
+    "INT",
+    "W01",
+    "EMU",
+    "GHIDRA",
+    "CLASSIC",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
+    "path": "research/boot/diag/HANDOFF.md",
+    "blob": "e6f83d94d118eb1ed5b0fe5ad73aeaf1197785d5"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

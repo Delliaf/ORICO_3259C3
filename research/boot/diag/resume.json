@@ -1,0 +1,1570 @@
+{
+  "schema_version": 1,
+  "record_type": "resume",
+  "role": "DIAG",
+  "instruction_version": "1.0",
+  "branch": "research/W01-mptool-deep",
+  "pr": 14,
+  "issues": [
+    1,
+    6,
+    17
+  ],
+  "verified_checkpoint": "2114496d9547e5993385fe2886c2724470e8ace3",
+  "observed_head": "2114496d9547e5993385fe2886c2724470e8ace3",
+  "owned_paths": [
+    "research/boot/diag/"
+  ],
+  "dependencies": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/ROLES.md",
+      "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/roles.json",
+      "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/MEMORY.md",
+      "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "d99e58b20a452b5434bd2f6a54d0fc5a3beaf4d9",
+      "path": "research/boot/phase22/resume.json",
+      "blob": "6f66c5e702397de5030348ba5ea4ba7eb8736b95"
+    },
+    {
+      "commit": "5eaa6fe97bb5aaeec0c92d71b713fa6ccca67a26",
+      "path": "emulator/docs/E4A_W2_UART_HISTORY.md",
+      "blob": "183bac39492a30f4eefa6a9f1d631a310d5fef3e"
+    },
+    {
+      "commit": "e505d86ba85b197606e73c9a4ef68ad0a4d35a93",
+      "path": "tools/ghidra-jms56x/resume.json",
+      "blob": "48b39cb82f2ae221b890a8b1e6bf41c889d57961"
+    },
+    {
+      "commit": "48133f332f21bd3b3776f57f64cf812733a2750d",
+      "path": "research/recovery/classic/EXP02-R2-HANDOFF.md",
+      "blob": "4a9a97d813de0d4552913883dc4b2ad9220dd708"
+    },
+    {
+      "commit": "48133f332f21bd3b3776f57f64cf812733a2750d",
+      "path": "research/recovery/classic/EXP02-PARKING-HANDOFF.md",
+      "blob": "913cb4e07762a43226b86bd27c232951279c605e"
+    },
+    {
+      "commit": "48133f332f21bd3b3776f57f64cf812733a2750d",
+      "path": "research/recovery/classic/CLASSIC-READINESS.md",
+      "blob": "e504a9739586789eef0b1319903425bc2c82b3b3"
+    },
+    {
+      "commit": "96537efa32236f4ca19a26aa77b659a65e9a9f90",
+      "path": "research/boot/phase2/REPORT_PHASE2_RU.md",
+      "blob": "c3d530776b6c6de3160adf4ace5ca69572f39221"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "5f082242397de9b2a932aa6ec6f6c6e67a196268",
+      "path": "research/boot/phase22/resume.json",
+      "blob": "09a1d18dcd99a755fa33f9fd735d2d35dd7a8cc8"
+    },
+    {
+      "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+      "path": "research/recovery/classic/resume.json",
+      "blob": "e9d7c5b9533847eb05d8161bea21e5de865f6120"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/resume.json",
+      "blob": "c01407c80f83982f32691e2dd8080f098e23589a"
+    },
+    {
+      "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+      "path": "tools/ghidra-jms56x/resume.json",
+      "blob": "669650da2ba1a2a1760090023ca32122031d8bd4"
+    },
+    {
+      "commit": "201d08d58867b6ef3420ace7279cce21aa3d8eb2",
+      "path": "research/recovery/classic/EXP02-R2-HANDOFF.md",
+      "blob": "4a9a97d813de0d4552913883dc4b2ad9220dd708"
+    },
+    {
+      "commit": "201d08d58867b6ef3420ace7279cce21aa3d8eb2",
+      "path": "research/recovery/classic/EXP02-PARKING-HANDOFF.md",
+      "blob": "913cb4e07762a43226b86bd27c232951279c605e"
+    },
+    {
+      "commit": "6d6e192e7609645414c230b0c514aaff434a1fc5",
+      "path": "research/recovery/classic/ALWAYS-ON-RELOAD-HANDOFF.md",
+      "blob": "bb962b302b12bef41fd81e665f6dded6d35ec3ca"
+    },
+    {
+      "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+      "path": "research/boot/phase22/REPORT_24B.md",
+      "blob": "71f21c2b5795d7929ee848d5b0ca06239e17db61"
+    },
+    {
+      "commit": "119bc08e7cf3a94f5174827dd85729edc25a48b6",
+      "path": "research/boot/phase22/REPORT_24C.md",
+      "blob": "6c83f550b42c9f956c09a852dc773a47bf21bafd"
+    },
+    {
+      "commit": "5707a98b04b0c164772608b5ffd4f4a811885ac4",
+      "path": "research/boot/phase22/jm_w2_identify23.c",
+      "blob": "f2b9970639f88902e7501e6bff5a0e206c6a7b9c"
+    },
+    {
+      "commit": "eb3da36ae5721facad1d2d8fd3f5b7b42272ef7a",
+      "path": "research/boot/phase22/jm_w2_capacity23.c",
+      "blob": "dd35ec482bf4467fe22a4b894bf1225a2e526b25"
+    },
+    {
+      "commit": "eb3da36ae5721facad1d2d8fd3f5b7b42272ef7a",
+      "path": "research/boot/phase22/w2_capacity23_test.py",
+      "blob": "867e58144d274ad92b9a285ef81814995bfed481"
+    },
+    {
+      "commit": "eb3da36ae5721facad1d2d8fd3f5b7b42272ef7a",
+      "path": "research/boot/phase22/w2_capacity23.json",
+      "blob": "bc14b0f0cd46b98953cc5bb5e13618b1db22f4a1"
+    },
+    {
+      "commit": "ec6b4e205eb795174db6a33f14a978bf7c7ed5ac",
+      "path": "research/recovery/classic/EXP02-HANDOFF.md",
+      "blob": "1abb0851f15cbde880c9544819317687eb40f715"
+    },
+    {
+      "commit": "ec6b4e205eb795174db6a33f14a978bf7c7ed5ac",
+      "path": "research/recovery/classic/ALWAYS-ON-RELOAD-HANDOFF.md",
+      "blob": "bb962b302b12bef41fd81e665f6dded6d35ec3ca"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/docs/E4A_W2_CONTINUOUS.md",
+      "blob": "92e0503ccf05822dcd5baeb716940450fedf97ca"
+    },
+    {
+      "commit": "dcc005f4479a70a750bd5f08e5b9a39967dc39ef",
+      "path": "emulator/docs/results/E4A_W2_CONTINUOUS.json",
+      "blob": "4759c4183740388c0e8f033818642d02a7c357ae"
+    },
+    {
+      "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "path": "research/recovery/classic/ALWAYS-ON-RECONNECT-HANDOFF.md",
+      "blob": "4abfe77dde8ca825d782e687c20caabad988a8c8"
+    },
+    {
+      "commit": "82c9648fa6311872a0f26d1a08bc43778aa9cc41",
+      "path": "emulator/docs/E4A_W2_JOINT_BOOT.md",
+      "blob": "c73161bf59e82bb74496aaca2efce3894620b261"
+    },
+    {
+      "commit": "82c9648fa6311872a0f26d1a08bc43778aa9cc41",
+      "path": "emulator/docs/results/E4A_W2_JOINT_BOOT.json",
+      "blob": "1daa1a8bd00dba008a637d0a1c92227a38a538ca"
+    },
+    {
+      "commit": "f660cab30df64c6f1ee2ca098427a97609d337bb",
+      "path": "research/boot/diag/standby_sequence_witness.py",
+      "blob": "32219dd523b5e7ae7372eaa4b9c6b4d17909454d"
+    },
+    {
+      "commit": "caa6617291ef7f66acf5151dfbb0b836b7ffc252",
+      "path": "emulator/storage/power_queue.py",
+      "blob": "26ff1defa0ddb344f581a1e02cc3ab66fbb8d117"
+    },
+    {
+      "commit": "caa6617291ef7f66acf5151dfbb0b836b7ffc252",
+      "path": "emulator/tests/test_power_queue.py",
+      "blob": "e9d4eac7c9e1f4401ec5e7ba1f369876ed220376"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/core/cpu.c",
+      "blob": "9d415598e8aec1af21f6a8b890dcf1ed4c6e3820"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/core/session.c",
+      "blob": "096b63efaf87b523e173a117f401b8eeb53f2ecc"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/runner.py",
+      "blob": "6ce12614a48dcdd834648cd7a85fb5c94f32f377"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/hardware/bus.py",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/memory/code_map.py",
+      "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/tools/build.py",
+      "blob": "f78025bf74fb290bd60e57eafdd868ac82ea5ffb"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/tools/w2_bab8.py",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
+      "path": "research/recovery/classic/ALWAYS-ON-RECONNECT-HANDOFF.md",
+      "blob": "4abfe77dde8ca825d782e687c20caabad988a8c8"
+    },
+    {
+      "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
+      "path": "research/recovery/classic/test_power_reconnect_local.py",
+      "blob": "2000d8c8ac67ded9d5441a0d14a79a36fbdf3b2b"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/core/cpu.c",
+      "blob": "9d415598e8aec1af21f6a8b890dcf1ed4c6e3820"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/core/session.c",
+      "blob": "096b63efaf87b523e173a117f401b8eeb53f2ecc"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/runner.py",
+      "blob": "6ce12614a48dcdd834648cd7a85fb5c94f32f377"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/memory/code_map.py",
+      "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+    },
+    {
+      "commit": "32d3483d59658f67408b1e9a729ee06882918d6b",
+      "path": "emulator/tools/build.py",
+      "blob": "f78025bf74fb290bd60e57eafdd868ac82ea5ffb"
+    },
+    {
+      "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
+      "path": "research/recovery/classic/test_power_reconnect_local.py",
+      "blob": "2000d8c8ac67ded9d5441a0d14a79a36fbdf3b2b"
+    },
+    {
+      "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
+      "path": "research/recovery/classic/ALWAYS-ON-RECONNECT-HANDOFF.md",
+      "blob": "4abfe77dde8ca825d782e687c20caabad988a8c8"
+    },
+    {
+      "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+      "path": "emulator/core/session.c",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+      "path": "emulator/hardware/bus.py",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+      "path": "emulator/memory/code_map.py",
+      "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+    },
+    {
+      "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+      "path": "emulator/tools/w2_bab8.py",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+      "path": "emulator/docs/E4A_W2_RECONNECT_NATIVE.md",
+      "blob": "14b30b6f122345238699709d0abe78cc05493ed0"
+    },
+    {
+      "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+      "path": "emulator/core/session.c",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+      "path": "emulator/tools/w2_bab8.py",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+      "path": "emulator/memory/code_map.py",
+      "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+    },
+    {
+      "commit": "08ac7b52c35b42d9525329f606e735ac42803347",
+      "path": "emulator/hardware/bus.py",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "commit": "576c8f647371ceb8f8903c292918f765d3376a5e",
+      "path": "research/boot/diag/foreground_gate_8r.py",
+      "blob": "e473e7b07b9a353e4ef49ea771d6f15571eb0164"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/core/session.c",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/hardware/bus.py",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/tools/w2_continuous_loop.py",
+      "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/tools/w2_boot_uart.py",
+      "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/tools/w2_bab8.py",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "commit": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
+      "path": "research/boot/diag/USB_BENCH_MMIO_021.json",
+      "blob": "70d96b9b881823e01ad2404a2739203575f81baa"
+    },
+    {
+      "commit": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
+      "path": "research/boot/diag/USB_BENCH_CPU_TRACE.md",
+      "blob": "6ce247ad63af2dbe7d1a3e72e8fe8440fccb025d"
+    },
+    {
+      "commit": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
+      "path": "research/boot/diag/foreground_chain_8r.py",
+      "blob": "181671f0ad3dd508b066546b2908c88452493991"
+    },
+    {
+      "commit": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
+      "path": "research/boot/diag/x7058_writer_8s.py",
+      "blob": "be469b0dbdad7ab93e8be1f0bcf5fd8998b2e687"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/memory/code_map.py",
+      "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/hardware/bus.py",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/tools/w2_bab8.py",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "docs/decisions/ADR-0004.md",
+      "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "hardware/BOARD-20261203.md",
+      "blob": "4dcf6cd7cd4fab251d975701991b0a0544618225"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "firmware/baseline.json",
+      "blob": "0c49d2b37bec971e958c25da1f44f6921c780056"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "docs/validation.md",
+      "blob": "13d4a1d39c65cdeb33d8f3cf91212a7468299356"
+    },
+    {
+      "commit": "e159a271b9d1f8f9a348c0aa40b53c81e37642f6",
+      "path": "docs/audit/reviews/TASK-17-010-EQ0-DELTA.md",
+      "blob": "dd7e1279ebd4987c13046bba2c30a477d7ab3d0a"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/USB_BENCH_CPU_TRACE.md",
+      "blob": "6ce247ad63af2dbe7d1a3e72e8fe8440fccb025d"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/USB_BENCH_MMIO_021.json",
+      "blob": "70d96b9b881823e01ad2404a2739203575f81baa"
+    },
+    {
+      "commit": "25230d6c1f9ef09a31fb617580a506b749f471ee",
+      "path": "research/recovery/classic/EQ0-STANDBY-POLICY-EXPECTATIONS.md",
+      "blob": "985c57d49c05b8289f39c3ec5da29526886592b5"
+    },
+    {
+      "commit": "25230d6c1f9ef09a31fb617580a506b749f471ee",
+      "path": "research/recovery/classic/STANDALONE-RECONNECT-ABI15-HANDOFF.md",
+      "blob": "ae087ddb5d12cbbe334b76a27373e35ab40b6570"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/tools/w2_irq_loop_reference.py",
+      "blob": "1a311e9c2da2ab13b51a81a6151f8c675421840a"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "docs/decisions/ADR-0004.md",
+      "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/tools/w2_continuous_loop.py",
+      "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/tools/w2_boot_uart.py",
+      "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/tools/w2_bab8.py",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "commit": "439adf24909065be7a2a115d879a7d433afe5e6c",
+      "path": "research/boot/diag/original_irq_event_8w.py",
+      "blob": "912068a63ab3a54b44a0604dcc8eae3e6634b45a"
+    },
+    {
+      "commit": "439adf24909065be7a2a115d879a7d433afe5e6c",
+      "path": "research/boot/diag/original_dispatch_d903_8w.py",
+      "blob": "30851696c06265ee4f7a5ca947f1d51e9d898275"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "docs/decisions/ADR-0004.md",
+      "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
+    },
+    {
+      "commit": "33921afd46ef971321b8e613973c08d084641773",
+      "path": "research/boot/diag/natural_ie_gate_8x.py",
+      "blob": "9779557549a333d5aea222c60c184faa6c61b177"
+    },
+    {
+      "commit": "33921afd46ef971321b8e613973c08d084641773",
+      "path": "research/boot/diag/natural_irq_fork_8x.py",
+      "blob": "4746e4d5365b5d594f8518ce16ba3659ffabd7fe"
+    },
+    {
+      "commit": "fa30b5f90f805f897bc852c054ce9d04cfca273e",
+      "path": "research/boot/diag/original_irq_event_8w.py",
+      "blob": "912068a63ab3a54b44a0604dcc8eae3e6634b45a"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/tools/w2_continuous_loop.py",
+      "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/tools/w2_boot_uart.py",
+      "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "docs/decisions/ADR-0004.md",
+      "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
+    },
+    {
+      "commit": "407993b42c6a1943d1ad73bc421daf0fc419bcdd",
+      "path": "research/boot/diag/original_irq_ack_models_8y.py",
+      "blob": "585deb33b7c2cc6b531e036a9f7d8a0ecff7b277"
+    },
+    {
+      "commit": "fa30b5f90f805f897bc852c054ce9d04cfca273e",
+      "path": "research/boot/diag/original_irq_event_8w.py",
+      "blob": "912068a63ab3a54b44a0604dcc8eae3e6634b45a"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "docs/decisions/ADR-0004.md",
+      "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
+    },
+    {
+      "commit": "ab9d10e89b28c0c5bfbcb5dff546f24ee82f8c69",
+      "path": "research/boot/diag/original_aux_source_irq_8z.py",
+      "blob": "dd52874f8620904237f520be08b8dcef4065680d"
+    },
+    {
+      "commit": "fa30b5f90f805f897bc852c054ce9d04cfca273e",
+      "path": "research/boot/diag/original_irq_event_8w.py",
+      "blob": "912068a63ab3a54b44a0604dcc8eae3e6634b45a"
+    },
+    {
+      "commit": "33921afd46ef971321b8e613973c08d084641773",
+      "path": "research/boot/diag/natural_ie_gate_8x.py",
+      "blob": "9779557549a333d5aea222c60c184faa6c61b177"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/tools/w2_continuous_loop.py",
+      "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "docs/decisions/ADR-0004.md",
+      "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
+    },
+    {
+      "commit": "ab60d9d3192af21290cc8185f94d8df1a2830c5f",
+      "path": "research/boot/diag/original_c7dc_e8_frontier_8aa.py",
+      "blob": "7bb7c94c9a8c8281d7366e1b8463ee3ef501952c"
+    },
+    {
+      "commit": "ab60d9d3192af21290cc8185f94d8df1a2830c5f",
+      "path": "research/boot/diag/original_d724_sfr_e8_8aa.py",
+      "blob": "a73a5f5e01edab9c8def319c1bf600495dfd2011"
+    },
+    {
+      "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+      "path": "research/boot/phase22/REPORT_24WX.md",
+      "blob": "e20079ffbcfe94c7b590f844dfa7a3620890c1f9"
+    },
+    {
+      "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+      "path": "research/boot/phase22/jm_w2_d4b3_gate24.c",
+      "blob": "f032e23168214c4acd43b840fdfaba1c6b540194"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/tools/w2_bab8.py",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "docs/decisions/ADR-0004.md",
+      "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
+    },
+    {
+      "commit": "6d72e43f32a6208863150f9d0f86091536621997",
+      "path": "emulator/docs/E4A_W2_SINGLE_CPU_IRQ.md",
+      "blob": "529592af22e605624cbaad7b2fd61c599605caef"
+    },
+    {
+      "commit": "6d72e43f32a6208863150f9d0f86091536621997",
+      "path": "emulator/docs/E4A_W2_RECONNECT_NATIVE.md",
+      "blob": "14b30b6f122345238699709d0abe78cc05493ed0"
+    },
+    {
+      "commit": "b68ca12904db09984598e4b00d1e55bee6a1014a",
+      "path": "research/boot/diag/original_e8_save_gates_8ab.py",
+      "blob": "4567e023d45dc8fc10318a5e3ec5847627823b1a"
+    },
+    {
+      "commit": "b68ca12904db09984598e4b00d1e55bee6a1014a",
+      "path": "research/boot/diag/original_e8_write_frontiers_8ab.py",
+      "blob": "52ec4a682be978e41f20d8c1e8388a6e3213e985"
+    },
+    {
+      "commit": "ab60d9d3192af21290cc8185f94d8df1a2830c5f",
+      "path": "research/boot/diag/original_c7dc_e8_frontier_8aa.py",
+      "blob": "7bb7c94c9a8c8281d7366e1b8463ee3ef501952c"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/tools/w2_bab8.py",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "docs/decisions/ADR-0004.md",
+      "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
+    },
+    {
+      "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+      "path": "research/boot/phase22/REPORT_24WX.md",
+      "blob": "e20079ffbcfe94c7b590f844dfa7a3620890c1f9"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "two identical unmodified stock images matching 524288-byte original baseline; W1/W2 CODE logical views, no live target or public binary"
+    }
+  ],
+  "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
+  "understanding": "Original 0565/105.1.0.7, W2 logical XDATA vs MMIO vs image view distinct. Published 021 exact Flash backup, 030 five new scoped observations. Owner-local inputs remain private. Current role DIAG; LEAD assigns tasks; INT/AUDIT independently review, INFRA owns lifecycle. W01 same branch separate paths, CAS fast-forward only.",
+  "current_state": "DIAG.8ac W1/W2 original exact E8 lexical differential: W1-bank0 43E8 raw substring at6300 is inside original 62FF:75 43 E8 MOV direct43,#E8, not actual ORL E8; W1-bank1 no selected E8 patterns, W2 both views equal direct true read D4AC/D4C0, restore D71E/D72F and 4 immediate writes. Native original 8051 in SAME CPU, first from one of15 true direct gate LCALL D49F/D4B3 and stops before E8 read after7 original instructions. Artificial PC interposition to second actual LCALL site (no IRQ/physical event) 14400 matrix cases,100800+57536=158336 retired original instructions,10816 second latched RET/3584 independent other channel fresh pre-E8 read boundary, original first frame and saved IE state retained, no E8 read/write modeled. Both positive reports byte-identical and6 wrong-oracle traps. Hardware E8/IRQ remains unknown; EQ1/2 not admitted.",
+  "active_tasks": [
+    "legacy #1 DIAG, PR14; no assigned new TASK ID"
+  ],
+  "completed": [
+    "031 source delta, offline report verifier, selected capability registry and 7j report",
+    "Restored prior 021 archive and rehashed two baseline backups at 7h",
+    "Earlier offline bench/flash workbench at 7e–7g",
+    "031 physical repeat and exact offline pair comparison; 040 read-only power preflight source and tests",
+    "Persistent lab source-only workbench qualification; new power report import/compare and CLI verification",
+    "Windows storage timeline importer, bounded grouping, multiple-removal and signed timeout gap, selected event collector source, regression",
+    "13 standard SCSI decoders, SMART JSON and crosschecks, 12 new workbench groups",
+    "050 broad standard metadata batch, 37 new forms, complete/skip/stop regression and exact source delta",
+    "Actual 050 report consistency verifier and 14 mutated reports rejected; original static mode selector and cache/power flags correlated against actual baseline",
+    "Original cache/control read-page slices and selected response initializer checks; complete050 workbench summary and comparison, masks distinguished from settings",
+    "Scoped partial importer, per-width evidence comparison and timing analysis; three published checkpoints",
+    "Early finalized power stage importer including explicit skip; cross-stage policy comparison; selected Windows event temporal correlation; source-only regression and exact host mock shape check",
+    "Selected media coherence comparison and original shared B0/B1/B2 literal-store witness; integrated signature and candidate uncertainty",
+    "Stock selected producer witness; direct actual media importer compatibility; independent historical rotation/provisioning comparison and strict selected request provenance",
+    "Stock selected RC16 response-layout witness and historical actual decoded metadata comparison; direct saved SMART/USB Bench evidence integration",
+    "Saved SMART history and event interval comparison; actual050 independent timing nesting and UTC alignment; exact existing PowerShell collector source copy verified",
+    "Original retained-state timer replay and fixed timer latch direct-reference verification; continuous EMU trace coverage gap identified",
+    "Original retained timer threshold, enable and helper sequence checks; linked evidence reviewed with CLASSIC and EMU",
+    "Stock selected timer transition oracle and minimal incorrect-model controls; exact local backup agreement",
+    "DIAG8l cross-role document-level timer/geometry coverage correlation; REPORT_DIAG8L.md",
+    "DIAG8m/n retained stock link history and separate EMU virtual power reconnect observations",
+    "DIAG8o native reconnect boundary classification; REPORT_DIAG8O.md",
+    "DIAG8p native two-site opaque SFR continuation coverage and guard negative controls",
+    "DIAG8p reproducibility amendment: all three native profiles verified with the same committed script, no scratch-only classifier dependency",
+    "DIAG8q: inventory, original 7C7B foreground suffix and pointer dispatch, callback return and next selection; strict negative controls",
+    "DIAG8r: original shadow save/restore/cancel; 7CB0 original caller; 7C7B conditional gate; held-state cross-slice chain with strict bus and negative oracles",
+    "DIAG8s: original x7058 RMW source and bit4 preservation, D903 flag07 polarity and synthetic transition, original reset-to-foreground bit audit",
+    "DIAG8t: reconcile previously overlooked historical physical 7058=54 bit4-high with original gated chain and independent 8628 selector; strict literal-form inventory; 4 negative oracles",
+    "DIAG.8v: EQ1 stock-only evidence register, ADR-0004/AUDIT/LEAD paper alignment and missing physical recovery contracts; four D903 caller native site reproduction and B89F shadow cancel",
+    "DIAG.8w: native original vector43/8721 ISR through RETI, original x35B2 producer, single-session ISR→7CDD→7F5D→D903 conditional causality, 2432 cases/70496 steps",
+    "DIAG.8x original PC8663 SETB EA 04→84 and natural scheduler bit10/pointer runtime; native state-preserving fork simulated IRQ refusal/admission; direct 7CE0/7CD0/7CD4 literal status sources",
+    "DIAG.8y: original native first-EA DD22 event guard erase time window and two explicit XDATA7CE0 ack semantics; 832 native test states, 4 mutants rejected",
+    "DIAG.8z: two original IRQ requests on single native CPU, source-qualified original XDATA7CFC software writer at858E/8593, original IRQ aux flag7D/7C/75 path, compare hypothetical ordinary vs W1C models",
+    "DIAG.8aa: real stock 858E LCALL callers and XDATA source/D ED7 return, native explicit IRQ flag erase, distinguish D713/D724 and strict E8 frontiers, finite natural no-hit audit",
+    "DIAG.8ab native direct original W2 SFR E8 paired save IE/E8 state gates D49F/D4B3 and all eight literal E8 read/write sites; 3776 bounded cases,2 reproducible original-native scripts,7 negative oracles, strict unknown hardware side effects",
+    "DIAG.8ac original W1/W2 exact literal E8 source cross-view and false W1 6300 raw substring correction; 14400 native original two-gate synthetic PC-interposition states with preserved original stack, 158336 original instructions, two repeat reports and 6 wrong controls"
+  ],
+  "unfinished": [
+    "Actual autonomous timer admission, clock producer, original setter/commit and reconnect execution chain",
+    "Physical standby, durable completion/parking, rail, persistence and owner mapping",
+    "Firmware internal recovery and independent transport evidence"
+  ],
+  "discarded_hypotheses": [
+    "020 equal Flash files were repeated first block, invalid; 021 corrected.",
+    "D000–EFFF image view is not proof W1 RAM or direct CODE.",
+    "Manual A/B cannot be treated as physical slot; no LUN=connector assumption."
+  ],
+  "limitations": [
+    "Closed original timer prefix, explicit synthetic state, stop at expiry boundary. No actual configuration setter, autonomous event admission, clock rate, device state or physical completion proof.",
+    "Arithmetic oracle independently expressed but same existing interpreter; backup/view agreement and minimal counterexamples are not independent engine qualification.",
+    "No hardware operations, settings, firmware changes, private transfer or formal gate closure. No SMART/Windows expansion.",
+    "DIAG8l: 13 document assertions only; original execution and raw 050 NOT RUN, local private input availability not verified in this session. Prior technical checkpoint unchanged.",
+    "8m explicit synthetic link/policy observations and bounded original timer prefix, not actual handler or physical transition; 8n model only.",
+    "DIAG8o fixed explicitly invoked continuation, 512 reconnect paths refused; no post-reconnect timer checks or actual physical event.",
+    "DIAG8p site-scoped opaque byte retention does not model TH1 timing or 0xE8 peripheral effects, physical reconnect, or actual event producer.",
+    "8q manually enters original setter, then separately enters 7C7B suffix and second foreground turn; explicit XDATA2 bit4 and UART TI observations are synthetic. Does not establish reset-to-event or physical reconnect.",
+    "8r experimental gate value XDATA7058=0x14 and UART TI are controlled, not physical measurements; separate stages include explicit PC/SP entry after 7C7B.",
+    "8s finite natural reset traces use established synthetic LoopBus inputs; no spontaneous host transition, no physical bit4 source or callback memory persistence. Synthetic x2 change in 32 histories is explicitly injected.",
+    "8t 7058=54 is a real historical 0.2.1 diagnostic-command snapshot with observer effects/non-atomic, not an original-reset value or a time-synchronized xdata2/flag07 observation; synthetic combining only.",
+    "Owner 0.2.1 corrected USB full image reads are not external SPI-programmer backup, physical chip voltage confirmation or stock restore proof.",
+    "EQ1 stock-only NOT ADMITTED; isolated equipment, board electrical identity and independent external programmer full backup not evidenced.",
+    "EQ2 stock-only restore and full readback NOT RUN, requires separate independent review/OWNER operation consent after EQ1.",
+    "ADR-0004/G0–G6, four formal F03/F05 blockers and candidate W08 export hold untouched; no production disk, candidate or physical action.",
+    "8w original native IRQ request is explicitly synthetic, IE bit2 map only a model, preempted PC7CDD and callback IRAM bytes selected as test conditions; no physical IRQ/USB event verified, and 7CE0 W1C/hardware register effects unmodeled.",
+    "Synthetic IRQ request and IE0x84 bit2 binding only; no physical IRQ admission, enable map, timing, priority, silicon W1C or USB/SATA event proven.",
+    "MMIO/XDATA7CE0,7CD0,7CD4,7CFC,7CFF and XDATA0002 are independently explicit synthetic byte observations; no simultaneous measured physical status exists.",
+    "Original scheduler PC7CDD and callback IRAM6C6D/bit10 are manually selected pre-interrupt test context; there is no complete natural reset→IRQ→scheduler entry proof.",
+    "Native ABI15 source/engine is separate from previously published EMU W2 C-lift, but both use same original machine bytes and bounded synthetic MMIO fixtures, so not an independent hardware oracle.",
+    "8x separate original-CPU handoff from natural reset to IRQ-capable instance does not preserve unmodeled startup latch internals; physical IRQ/vector binding and synthetic 7CE0/7CD0/7CD4 remain unknown. No CPU/physical device action.",
+    "Original continuous reset/foreground uses explicit bounded EMU LoopBus/BootUart virtual status fixtures; its IE transition is executed native stock program behavior conditional on these inputs, not measured hardware IE.",
+    "Original CPU context fork copies exact stock PC, 256B IRAM and128B SFR but uses a distinct IRQ-capable native instance and new strictly scoped virtual XDATA status bus; this is NOT uninterrupted native reset→IRQ session.",
+    "IE bit2↔vector43 interrupt binding, IRQ request, XDATA7CE0/7CD0/7CD4/7CFC values and ownership are synthetic; original physical silicon status/timing/interrupt cause not proven.",
+    "Inherited zero-loop/boot XDATA35B2=0 is model-backed original startup observation, not an actual physical RAM reading.",
+    "Literal MOV DPTR,#addr byte sequence inventory is not decoded alias-complete, indirect MOVX/DPTR/paged/MMIO/ROM/DMA/hardware writers may exist.",
+    "8y original PC8663/8665 software race is conditional upon synthetic IRQ request delivery in distinct native reset-derived state handoff; neither real timing/IRQ source nor actual signal loss proven. W1C XDATA7CE0 alternative is an explicitly invented peripheral model, not silicon data.",
+    "IRQ request source/arrival time and IE bit2 vector43 mapping are explicit software test assumptions and NOT a validated physical interrupt or silicon routing contract.",
+    "The first-EA test transfers exact source PC/IRAM/SFR from a real original native reset modeled CPU to a distinct IRQ-capable original CPU; not one uninterrupted reset-to-IRQ CPU session and only selected model-known XDATA inherited.",
+    "Original status XDATA7CE0/7CD0/7CD4/7CFC are explicitly hypothetical bytes, not actual measured hardware registers/interrupt observations.",
+    "Post-clear test stops at original PC8668; guard=1 then is not proof it remains set until subsequent D903 callback or that hardware event was lost earlier.",
+    "Ordinary byte versus W1C XDATA7CE0 is a **counterfactual** peripheral semantics comparison. No silicon W1C/ack, IRQ level/retrigger or hardware status write owner was established.",
+    "Stock original source ABI15 and model-normal reset LoopBus virtual observations are common to these tests; deterministic replay or wrong-oracle traps do not independently validate device behavior.",
+    "8z original PC858E input and vector43 interrupt at PC8594 are deliberately staged, no normal reset-to-858E ingress or true interrupt source proven. Counterfactual XDATA7CFC/7CE0 W1C models, explicit second IRQ requests do not validate real peripheral status/level/retrigger semantics.",
+    "Second IRQ in DIAG8z-two-pass is ALWAYS an explicit model request (either unconditional or scheduled by a test-only modeled residual-status policy). Actual hardware level/retrigger/automatic delivery not modeled or proven.",
+    "Both XDATA7CE0 and XDATA7CFC ordinary-byte versus W1C write responses are competing HYPOTHETICAL virtual peripheral semantics; no silicon register ACK/read-clear/ownership established.",
+    "Original vector43 IRQ source, IE-bit2 mapping, pending status byte payloads, timing and IRAM34/47 bit-input values are explicitly synthetic and not measured hardware.",
+    "Original PC858E executable software MOVX x7CFC=01 exists in verified stock binary, but no ordinary reset/caller/IRQ ingress to PC858E or host event linking it to ISR was established; source experiment halts before DED7.",
+    "Literal MOV DPTR,#7CFC search across original W2 views finds twelve exact raw opcode substrings; not decoded alias-complete, ROM interface/hardware/DMA/indirect writes remain open.",
+    "Two logical views, native ABI15 CPU and same original stock binary are reused, replay determinism plus false oracle failures do not independently validate hardware.",
+    "8aa real upstream original callers are entered from manually selected PCs and synthetic XDATA/IRAM values, not from observed physical reset/event; same CPU source→IRQ experiment requests hypothetical vector43 IE-bit2 at original PC8594. SFR E8 is intentionally unmodeled and strict atomic traps at D71E/D72F block path completion; do not infer E8 physical behavior.",
+    "Original caller roots PC4B91/C7DC and independent D724 callsites are selected manually, with hypothetical XDATA7E20/3450/3417/7CFC and IRAM bit-seeds; not natural reset/physical USB ingress.",
+    "In the source→IRQ test only, original native CPU software IE=0x84 and virtual IE bit2 vector43 binding, request at PC8594, IRAM34/47 and MMIO status are synthetic. No real IRQ source/timing or silicon vector/enable proof.",
+    "W1C and ordinary-byte XDATA7CFC models are alternative counterfactual virtual bus semantics; no physical write side-effect measured.",
+    "Original D713 bit08-set SFR E8 PC D71E and separate original D724 bit0B-set SFR E8 PC D72F are intentionally STRICTLY UNMODELED; atomic trap at original instruction. No completed callback/side-effect claimed after either trap.",
+    "Bounded natural-reset no-hit is only 4 original virtual startup contexts×64 foreground turns; not globally unreachable machine code or proof physical events cannot reach it.",
+    "Pinned native EMU ABI15 shares original code/virtual bus hypotheses across positive tests; reproducibility plus negative oracles do not independently validate real silicon behavior.",
+    "8ab real original D49F/D4B3 source bytes and DC55 literal callsites are tested from manually selected PC fixtures. Native ABI15 traps before actually reading/writing SFR E8; full E8 save/restore completion modeled in separate W01 C-lift only, no real chip semantics or hardware validation.",
+    "W2 SFR E8 physical owner, register read/write semantics, interrupt/clock/port meaning, and silicon side effects are unknown; native strict unmodeled-sfr barriers must not be bypassed without independent evidence.",
+    "All original literal caller PCs and IE/IRAM initial values are selected synthetic CPU fixtures; natural hardware entry to D49F/D4B3/DC55 was not demonstrated.",
+    "Native first-entry save gates STOP at original SFR E8 READ D4AC/D4C0. No true 6E/6F register value saved, no full native DC55 reset or D713/D724 restore completion; prior W01 C-lift/semantic-C hypothesis is separate evidence under its model.",
+    "Native write fixtures STOP at original SFR E8 WRITE PC0031/A968/D4DF/DC55. Only original A963 pre-write IE clear executes. No real E8 write, no subsequent DC55/boot IE output or production event verified.",
+    "Literal original SFR E8 patterns and LCALL sites are exact byte-string inventory with known instruction anchors; dynamic/computed/ROM/other bank aliases, hardware effects and nonliteral SFR accesses are not ruled out.",
+    "The same pinned native original ABI15 CPU underlies both tests. Repetition and wrong-oracle traps prove reproducibility and scope refusal, not independent silicon validation.",
+    "8ac first save-gate execution is original native instructions but second LCALL source is reached only by explicit artificial PC interposition while first E8 read is paused; no real IRQ, physical reentrance, SFR E8 value/read or hardware safety proved. W1 6300 raw opcode substring is inside 62FF immediate MOV, not real instruction; literal scanner is not alias-complete CFG.",
+    "W1 bank0 raw 0x6300 sequence 43 E8 is inside original 0x62FF 75 43 E8 MOV direct43,#E8, not an actual ORL directE8 instruction. Raw opcode search is not an alias-complete decoded CFG. Other W1 direct/indirect SFR references or mask ROM accesses are not excluded.",
+    "The second native stock LCALL site is entered ONLY by explicitly replacing the CPU PC in the snapshot at the first pre-SFR-E8 boundary. This is a counterfactual software-interposition test, not an original naturally reached caller, real interrupt, IRQ source or firmware reentrance proof.",
+    "No original SFR E8 read/write is executed in the artificial interposition experiment; no hardware E8 memory source or controller behavior is modeled. Saved IRAM6E/6F values remain unchanged and no true save/restore completion is claimed.",
+    "Native source gate IE saved-bit relationships are tested under manually selected original PC inputs, IE=00/01/80/81 and other software latch flag states, not measured physical signal/transport state.",
+    "W1 and W2 bank views share the single original SPI owner archive; lexical absence and repeated deterministic emulation are not independent physical hardware measurements.",
+    "Neither a possible physical IRQ occurring between latch and E8 read nor any physical callback from ISR into D49F/D4B3 is proven; no firmware race, dropped interrupt, USB detach, ATA write loss or power safety effect is inferred."
+  ],
+  "open_questions": [
+    "Which physical discovery event/selector maps to observed logical LUN? W01 J3w AEA8/first query unresolved.",
+    "Persistent error/owner generation and event lifetime? CLASSIC/W08 dependencies open.",
+    "Whether any scoped new observations are free of read effects? No general live whitelist.",
+    "EQ1 hardware: exact flash marking/voltage/capacity, programmer isolation/independent complete image match, board pin/net/rail proofs and separately reviewed stage operation consent; EQ2 restore/readback not run."
+  ],
+  "consumed_results": [],
+  "tests": [
+    {
+      "id": "DIAG8AC-original-W1-W2-E8-exact-source-byte-census",
+      "source": [
+        {
+          "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+          "path": "research/boot/diag/original_w1_w2_sfr_e8_8ac.py",
+          "blob": "a9c0f0d682904e457a787afe55edce577798b091"
+        },
+        {
+          "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+          "path": "research/boot/diag/REPORT_DIAG8AC.md",
+          "blob": "ddb7a9f3c384422a14201aea755d13d8f9b2079f"
+        },
+        {
+          "commit": "b68ca12904db09984598e4b00d1e55bee6a1014a",
+          "path": "research/boot/diag/original_e8_write_frontiers_8ab.py",
+          "blob": "52ec4a682be978e41f20d8c1e8388a6e3213e985"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; W1/W2 CODE logical views, no live target or public binary"
+        }
+      ],
+      "command": "python3 -B original_w1_w2_sfr_e8_8ac.py ORIGINAL_OWNER_ZIP; repeat and cmp",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact original two W1 and two W2 CODE logical views scanned for nominated direct E8 opcode byte patterns, with W1 raw false positive at6300 anchored to distinct prior opcode MOV direct43,#E8 at62FF",
+      "actual": "W1 views 44540 and10236 bytes, W2 views 65520 byte-identical. Exact selected W2 raw E8 instructions: reads D4AC/D4C0, restore writes D71E/D72F, immediate writes0031/A968/D4DF/DC55. W1 first view contains raw43E8 at6300 within 62FF 75 43 E8 (MOV direct43,#E8), hence not an actual ORL E8 instruction. W1 second view contains none of selected raw patterns. Other W1/W2 SFR access not excluded. Result byte-identical on second process.",
+      "result_sha256": "9ee14259f6bfe14f09273c3cebaa90114241f092c830c431e6eb8e8a8e71b5d0",
+      "limitations": [
+        "W1 bank0 raw 0x6300 sequence 43 E8 is inside original 0x62FF 75 43 E8 MOV direct43,#E8, not an actual ORL directE8 instruction. Raw opcode search is not an alias-complete decoded CFG. Other W1 direct/indirect SFR references or mask ROM accesses are not excluded.",
+        "W1 and W2 bank views share the single original SPI owner archive; lexical absence and repeated deterministic emulation are not independent physical hardware measurements."
+      ],
+      "oracle": "Exact original CODE slices (4 separate logical views) with enclosing MOV literal byte boundary anchored and exact W2 read/restore/immediate writes",
+      "engine": "Stock immutable owner original-code exact raw opcode-pattern scanner",
+      "negative_controls": [
+        "W1 6300 raw substring is not false-removed",
+        "W2 D4DF direct immediate E8 reference remains in source inventory",
+        "Original W1 byte 62FF is MOV opcode75, not opcode43"
+      ]
+    },
+    {
+      "id": "DIAG8AC-original-native-same-CPU-two-gate-artificial-pre-E8-interposition",
+      "source": [
+        {
+          "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+          "path": "research/boot/diag/original_e8_gate_interpose_8ac.py",
+          "blob": "28d9500fc1af379b1b87c361ac6208d27cb03960"
+        },
+        {
+          "commit": "b68ca12904db09984598e4b00d1e55bee6a1014a",
+          "path": "research/boot/diag/original_e8_save_gates_8ab.py",
+          "blob": "4567e023d45dc8fc10318a5e3ec5847627823b1a"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/core/cpu.c",
+          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/runner.py",
+          "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/tools/w2_bab8.py",
+          "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; W1/W2 CODE logical views, no live target or public binary"
+        }
+      ],
+      "command": "python3 -B original_e8_gate_interpose_8ac.py ORIGINAL_OWNER_ZIP; repeat and cmp",
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native": "ABI15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Original W2 first actual literal LCALL D49F/D4B3 executes native IE-save prefix to but not through unknown SFR E8, then explicitly artificial second PC to another actual literal LCALL in the same native CPU; same-channel latched direct RET, other-channel already-latched RET, and other-channel fresh independent pre-E8 read boundary preserve first frame and IE saved bits",
+      "actual": "14,400 bounded native scenario rows,100800 original first-gate instructions plus57536 original second-gate instructions=158336 original native retired instructions; two W2 views×all15 original first LCALL sites×all15 second sites×4 register banks×4 original IE inputs×2 other-channel latch states. 7232 same-channel second original RET,3584 other-channel already-latched RET (10816 total original second LCALL RET),3584 opposite-channel fresh original prefix reached own D4AC/D4C0 pre-E8 boundary with two native stack frames. No E8 read/write ever executed, original first return frame and saved IE bits exact. Explicit artificial PC interposition marked in every row, full output replay byte-identical.",
+      "result_sha256": "48dbe0e959a3a8236f959c7d9f6d53dd3e87fb1682e3e181caf2de72ab00a4f7",
+      "limitations": [
+        "The second native stock LCALL site is entered ONLY by explicitly replacing the CPU PC in the snapshot at the first pre-SFR-E8 boundary. This is a counterfactual software-interposition test, not an original naturally reached caller, real interrupt, IRQ source or firmware reentrance proof.",
+        "No original SFR E8 read/write is executed in the artificial interposition experiment; no hardware E8 memory source or controller behavior is modeled. Saved IRAM6E/6F values remain unchanged and no true save/restore completion is claimed.",
+        "Native source gate IE saved-bit relationships are tested under manually selected original PC inputs, IE=00/01/80/81 and other software latch flag states, not measured physical signal/transport state.",
+        "Neither a possible physical IRQ occurring between latch and E8 read nor any physical callback from ISR into D49F/D4B3 is proven; no firmware race, dropped interrupt, USB detach, ATA write loss or power safety effect is inferred."
+      ],
+      "oracle": "Same native original 8051 CPU snapshot preserving SP/IRAM/SFR with ONLY PC manually interposed before actual original E8 instruction; verified original second literal LCALL and true original JB/RET/IE-save prefix outcomes",
+      "engine": "Stock native 8051 ABI15 original two W2 CODE views with explicit PC-only interposition, strict unknown SFR E8 unexecuted",
+      "negative_controls": [
+        "Already-latched same channel does not execute second fresh E8 read",
+        "First channel latch does not cover opposite unlatched channel",
+        "Opposite original fresh channel creates its own native LCALL stack frame"
+      ]
+    },
+    {
+      "id": "DIAG8AC-negative-W1-raw-candidate",
+      "source": [
+        {
+          "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+          "path": "research/boot/diag/original_w1_w2_sfr_e8_8ac.py",
+          "blob": "a9c0f0d682904e457a787afe55edce577798b091"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; W1/W2 CODE logical views, no live target or public binary"
+        }
+      ],
+      "command": "python3 -B original_w1_w2_sfr_e8_8ac.py ORIGINAL_OWNER_ZIP --wrong-W1-literal-E8-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "False claim W1 raw43E8 at6300 nonexistent",
+      "actual": "Incorrect software oracle rejected by AssertionError exit1 on private original repeatable script",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; no real hardware event/negative sample"
+      ],
+      "oracle": "Deliberate incorrect interpretation",
+      "engine": "Original W1/W2 code scanner or original native 8051 ABI15",
+      "negative_controls": [
+        "Deliberately incorrect oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AC-negative-W2-missing-immediate",
+      "source": [
+        {
+          "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+          "path": "research/boot/diag/original_w1_w2_sfr_e8_8ac.py",
+          "blob": "a9c0f0d682904e457a787afe55edce577798b091"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; W1/W2 CODE logical views, no live target or public binary"
+        }
+      ],
+      "command": "python3 -B original_w1_w2_sfr_e8_8ac.py ORIGINAL_OWNER_ZIP --wrong-W2-opcode-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "False claim original W2 lacks D4DF MOV E8,#02",
+      "actual": "Incorrect software oracle rejected by AssertionError exit1 on private original repeatable script",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; no real hardware event/negative sample"
+      ],
+      "oracle": "Deliberate incorrect interpretation",
+      "engine": "Original W1/W2 code scanner or original native 8051 ABI15",
+      "negative_controls": [
+        "Deliberately incorrect oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AC-negative-W1-instruction-boundary",
+      "source": [
+        {
+          "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+          "path": "research/boot/diag/original_w1_w2_sfr_e8_8ac.py",
+          "blob": "a9c0f0d682904e457a787afe55edce577798b091"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; W1/W2 CODE logical views, no live target or public binary"
+        }
+      ],
+      "command": "python3 -B original_w1_w2_sfr_e8_8ac.py ORIGINAL_OWNER_ZIP --wrong-W1-decode-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "False claim original W1 62FF opcode43 begins ORL E8",
+      "actual": "Incorrect software oracle rejected by AssertionError exit1 on private original repeatable script",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; no real hardware event/negative sample"
+      ],
+      "oracle": "Deliberate incorrect interpretation",
+      "engine": "Original W1/W2 code scanner or original native 8051 ABI15",
+      "negative_controls": [
+        "Deliberately incorrect oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AC-negative-same-gate-reads-E8",
+      "source": [
+        {
+          "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+          "path": "research/boot/diag/original_e8_gate_interpose_8ac.py",
+          "blob": "28d9500fc1af379b1b87c361ac6208d27cb03960"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; W1/W2 CODE logical views, no live target or public binary"
+        }
+      ],
+      "command": "python3 -B original_e8_gate_interpose_8ac.py ORIGINAL_OWNER_ZIP --wrong-reentry-reads-E8-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "False claim second same-channel gate has fresh E8 read",
+      "actual": "Incorrect software oracle rejected by AssertionError exit1 on private original repeatable script",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; no real hardware event/negative sample"
+      ],
+      "oracle": "Deliberate incorrect interpretation",
+      "engine": "Original W1/W2 code scanner or original native 8051 ABI15",
+      "negative_controls": [
+        "Deliberately incorrect oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AC-negative-shared-latch",
+      "source": [
+        {
+          "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+          "path": "research/boot/diag/original_e8_gate_interpose_8ac.py",
+          "blob": "28d9500fc1af379b1b87c361ac6208d27cb03960"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; W1/W2 CODE logical views, no live target or public binary"
+        }
+      ],
+      "command": "python3 -B original_e8_gate_interpose_8ac.py ORIGINAL_OWNER_ZIP --wrong-shared-latch-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "False claim first channel latch also protects second channel",
+      "actual": "Incorrect software oracle rejected by AssertionError exit1 on private original repeatable script",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; no real hardware event/negative sample"
+      ],
+      "oracle": "Deliberate incorrect interpretation",
+      "engine": "Original W1/W2 code scanner or original native 8051 ABI15",
+      "negative_controls": [
+        "Deliberately incorrect oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AC-negative-nested-frame",
+      "source": [
+        {
+          "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+          "path": "research/boot/diag/original_e8_gate_interpose_8ac.py",
+          "blob": "28d9500fc1af379b1b87c361ac6208d27cb03960"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; W1/W2 CODE logical views, no live target or public binary"
+        }
+      ],
+      "command": "python3 -B original_e8_gate_interpose_8ac.py ORIGINAL_OWNER_ZIP --wrong-frame-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "False claim fresh second native LCALL lacks an additional 8051 stack frame",
+      "actual": "Incorrect software oracle rejected by AssertionError exit1 on private original repeatable script",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; no real hardware event/negative sample"
+      ],
+      "oracle": "Deliberate incorrect interpretation",
+      "engine": "Original W1/W2 code scanner or original native 8051 ABI15",
+      "negative_controls": [
+        "Deliberately incorrect oracle rejected"
+      ]
+    }
+  ],
+  "blockers": [
+    "Operational waiting exit and inter-window exchange not established; physical qualification and formal gates unchanged."
+  ],
+  "next_action": "Find independent JMicron SFR E8 silicon/ROM evidence and actual second source/ISR caller to D49F/D4B3, rather than interpreting 8ac artificial PC interposition as real hardware reentrance; reconcile W1 byte 62FF false positive with disassembler, identify genuine SFR aliases and normal event conditions. EQ1/2 NOT ADMITTED.",
+  "details": [
+    {
+      "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "fd2c921256036605675091be2c919e3280e575b3"
+    },
+    {
+      "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
+      "path": "research/boot/diag/REPORT_DIAG8J.md",
+      "blob": "b24e262b4b52b4257bbce4cf0967fe5e8be1299b"
+    },
+    {
+      "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
+      "path": "research/boot/diag/REPORT_DIAG8K.md",
+      "blob": "f2a01b8d410acffd45763d59912f0b32d8b59106"
+    },
+    {
+      "commit": "261a2a9661eaa75a1b88082fddb549fc5ccc7818",
+      "path": "research/boot/diag/standby_link_history.py",
+      "blob": "8e90bd0e4330649bfc11b190d7c3b51e9571f934"
+    },
+    {
+      "commit": "261a2a9661eaa75a1b88082fddb549fc5ccc7818",
+      "path": "research/boot/diag/power_reconnect_observations.py",
+      "blob": "a04a086487d87264ba2b9cbbc7ce22ef4fbc0d05"
+    },
+    {
+      "commit": "261a2a9661eaa75a1b88082fddb549fc5ccc7818",
+      "path": "research/boot/diag/REPORT_DIAG8M_N.md",
+      "blob": "e6a9c98ecf55619b21d81d75eb9d06080f7f0231"
+    },
+    {
+      "commit": "8896d3bcf01325c87616ba01aac6a8372231dae7",
+      "path": "research/boot/diag/native_reconnect.py",
+      "blob": "a3c31ceb2092ca86e20022fbac6cdda1a9b7bd5e"
+    },
+    {
+      "commit": "8896d3bcf01325c87616ba01aac6a8372231dae7",
+      "path": "research/boot/diag/REPORT_DIAG8O.md",
+      "blob": "9d519e123de95af58b2910247ae32afa30e3a493"
+    },
+    {
+      "commit": "e9cdbabc30ecf0418ed6769bf130db1cda16c058",
+      "path": "research/boot/diag/REPORT_DIAG8P.md",
+      "blob": "b0f4089d00195f6ab3c5665bf280935b269f48f2"
+    },
+    {
+      "commit": "e9cdbabc30ecf0418ed6769bf130db1cda16c058",
+      "path": "research/boot/diag/native_reconnect_8p.py",
+      "blob": "4b0a7bf2a12ae3a775542d04e5a9aa649f11b8cc"
+    },
+    {
+      "commit": "e9cdbabc30ecf0418ed6769bf130db1cda16c058",
+      "path": "research/boot/diag/native_sfr_guard_8p.py",
+      "blob": "f3da11728991b368ad38c117b1e28427484e4e9f"
+    },
+    {
+      "commit": "e9cdbabc30ecf0418ed6769bf130db1cda16c058",
+      "path": "research/boot/diag/scoped_sfr_probe_8p.py",
+      "blob": "fb9c2b4b2aa2ebe468f7cae720134f0ae918874a"
+    },
+    {
+      "commit": "bde6e3cf63ae55f2a55227ece4881cd33c90f1c1",
+      "path": "research/boot/diag/indirect_inventory_8q.py",
+      "blob": "ab6094249407f64a9f3d502808214873cd0ee068"
+    },
+    {
+      "commit": "bde6e3cf63ae55f2a55227ece4881cd33c90f1c1",
+      "path": "research/boot/diag/indirect_lifecycle_8q.py",
+      "blob": "01d212cbffa0aead82f0ee5ffe29ffc362a2a887"
+    },
+    {
+      "commit": "bde6e3cf63ae55f2a55227ece4881cd33c90f1c1",
+      "path": "research/boot/diag/indirect_foreground_8q.py",
+      "blob": "d54284a58d35103408d5c579952ce24cd38d09a0"
+    },
+    {
+      "commit": "bde6e3cf63ae55f2a55227ece4881cd33c90f1c1",
+      "path": "research/boot/diag/REPORT_DIAG8Q.md",
+      "blob": "0ffc1ed0d7a7360bfb1d96c871d4b3048f9da626"
+    },
+    {
+      "commit": "576c8f647371ceb8f8903c292918f765d3376a5e",
+      "path": "research/boot/diag/shadow_roundtrip_8r.py",
+      "blob": "4f3aa912034c68d566d0a3f91acee658e5e7e29b"
+    },
+    {
+      "commit": "576c8f647371ceb8f8903c292918f765d3376a5e",
+      "path": "research/boot/diag/foreground_shadow_8r.py",
+      "blob": "6df300cc3d60a90f0746bbc277fdd1ed895637e8"
+    },
+    {
+      "commit": "576c8f647371ceb8f8903c292918f765d3376a5e",
+      "path": "research/boot/diag/foreground_gate_8r.py",
+      "blob": "e473e7b07b9a353e4ef49ea771d6f15571eb0164"
+    },
+    {
+      "commit": "576c8f647371ceb8f8903c292918f765d3376a5e",
+      "path": "research/boot/diag/foreground_chain_8r.py",
+      "blob": "181671f0ad3dd508b066546b2908c88452493991"
+    },
+    {
+      "commit": "576c8f647371ceb8f8903c292918f765d3376a5e",
+      "path": "research/boot/diag/REPORT_DIAG8R.md",
+      "blob": "0efaaf7d2550ad62293c230f6e4744c18723d07c"
+    },
+    {
+      "commit": "576c8f647371ceb8f8903c292918f765d3376a5e",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "93b44a994fe209b5565ae87f437b2b29190ea1ac"
+    },
+    {
+      "commit": "5c0793bc16080f4e8dafe14c2ae4a5e2ab91cad7",
+      "path": "research/boot/diag/x7058_writer_8s.py",
+      "blob": "be469b0dbdad7ab93e8be1f0bcf5fd8998b2e687"
+    },
+    {
+      "commit": "5c0793bc16080f4e8dafe14c2ae4a5e2ab91cad7",
+      "path": "research/boot/diag/flag_lifecycle_8s.py",
+      "blob": "76fff2ebede81d3dffac63b7f5e22173cae784b5"
+    },
+    {
+      "commit": "5c0793bc16080f4e8dafe14c2ae4a5e2ab91cad7",
+      "path": "research/boot/diag/natural_flag_audit_8s.py",
+      "blob": "b61b507a99e7e6f44855f48cb69c108c2464e4a5"
+    },
+    {
+      "commit": "5c0793bc16080f4e8dafe14c2ae4a5e2ab91cad7",
+      "path": "research/boot/diag/REPORT_DIAG8S.md",
+      "blob": "8b20aa9a915769a5beaee096437c28d38b75dcd1"
+    },
+    {
+      "commit": "5c0793bc16080f4e8dafe14c2ae4a5e2ab91cad7",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "6e00f9c2b1f975abe0ebb6f78dd9d305f9096f51"
+    },
+    {
+      "commit": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
+      "path": "research/boot/diag/historical_bit4_8t.py",
+      "blob": "6954f3a615fde8d9bd5d5d754cb9ffe4c30a9f8c"
+    },
+    {
+      "commit": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
+      "path": "research/boot/diag/x7058_selector_8t.py",
+      "blob": "bd929ce074f3a1bc640172741716c40cf96aab32"
+    },
+    {
+      "commit": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
+      "path": "research/boot/diag/x7058_literal_refs_8t.py",
+      "blob": "b3c82ff1e6688879476a69709c66e64d2ce2902f"
+    },
+    {
+      "commit": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
+      "path": "research/boot/diag/REPORT_DIAG8T.md",
+      "blob": "345311d7891d99f527b90d62cc71b8478a30f46d"
+    },
+    {
+      "commit": "a9080b8f9180a10e818fcef68cb324378e10c6ad",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "6c545de10836d76168fec87bc492d0d5a8c5bb62"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/original_d903_calls_8v.py",
+      "blob": "e67042e85aca7bbfe0ea2320dbda192c380f1d32"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/original_b89f_shadow_8v.py",
+      "blob": "ea17a60fc1d308f82cdb37f5a8fea6acc9c6106c"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/REPORT_DIAG8V.md",
+      "blob": "4526d025fd589c546fb700f0869920fe0de9f4a5"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/EQ1-STOCK-IDENTITY-RECOVERY-PAPER-20261204.md",
+      "blob": "0315fb295dab8ecc7b227a7b012be58965a61ec6"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/EQ1-EVIDENCE-REGISTER-20261204.json",
+      "blob": "dcec5b08c5b874775275a712cb6646e48e420813"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "e8e859cb6644d24026cce6ddb060f05694499221"
+    },
+    {
+      "commit": "be1c395851568c2f071572b7a40831dc89d4c89e",
+      "path": "research/boot/diag/original_dispatch_d903_8w.py",
+      "blob": "30851696c06265ee4f7a5ca947f1d51e9d898275"
+    },
+    {
+      "commit": "be1c395851568c2f071572b7a40831dc89d4c89e",
+      "path": "research/boot/diag/original_irq_event_8w.py",
+      "blob": "912068a63ab3a54b44a0604dcc8eae3e6634b45a"
+    },
+    {
+      "commit": "be1c395851568c2f071572b7a40831dc89d4c89e",
+      "path": "research/boot/diag/native_irq_to_d903_8w.py",
+      "blob": "71f113764ba7af3d3db3e5a2ee31cddae174a0b9"
+    },
+    {
+      "commit": "be1c395851568c2f071572b7a40831dc89d4c89e",
+      "path": "research/boot/diag/REPORT_DIAG8W.md",
+      "blob": "e3f01df689d35c778902ee7276532d485b6a6ad8"
+    },
+    {
+      "commit": "be1c395851568c2f071572b7a40831dc89d4c89e",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "4e984071091905dc0a7905b368e7d26306aaf485"
+    },
+    {
+      "commit": "439adf24909065be7a2a115d879a7d433afe5e6c",
+      "path": "research/boot/diag/natural_ie_gate_8x.py",
+      "blob": "9779557549a333d5aea222c60c184faa6c61b177"
+    },
+    {
+      "commit": "439adf24909065be7a2a115d879a7d433afe5e6c",
+      "path": "research/boot/diag/natural_irq_fork_8x.py",
+      "blob": "4746e4d5365b5d594f8518ce16ba3659ffabd7fe"
+    },
+    {
+      "commit": "439adf24909065be7a2a115d879a7d433afe5e6c",
+      "path": "research/boot/diag/original_irq_literal_inventory_8x.py",
+      "blob": "82ad81c70809ea1f8685b093d5bccaa3ba4382ba"
+    },
+    {
+      "commit": "439adf24909065be7a2a115d879a7d433afe5e6c",
+      "path": "research/boot/diag/REPORT_DIAG8X.md",
+      "blob": "4601637dcd1f9468a141e0439b8c0a93903f4a51"
+    },
+    {
+      "commit": "439adf24909065be7a2a115d879a7d433afe5e6c",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "8834f5322e10919deaf5bfa1ba972a02f457cfa8"
+    },
+    {
+      "commit": "8fa6a0d54a9d7b3970c733e91346a58b4a2e4cec",
+      "path": "research/boot/diag/original_irq_clear_window_8y.py",
+      "blob": "178aa5bbd8d47fc0f10f2a219e8f33331cfdaa4f"
+    },
+    {
+      "commit": "8fa6a0d54a9d7b3970c733e91346a58b4a2e4cec",
+      "path": "research/boot/diag/original_irq_ack_models_8y.py",
+      "blob": "585deb33b7c2cc6b531e036a9f7d8a0ecff7b277"
+    },
+    {
+      "commit": "8fa6a0d54a9d7b3970c733e91346a58b4a2e4cec",
+      "path": "research/boot/diag/REPORT_DIAG8Y.md",
+      "blob": "d59131ef5fd0f417f64c00252f8a4a93fd467324"
+    },
+    {
+      "commit": "8fa6a0d54a9d7b3970c733e91346a58b4a2e4cec",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "6dedabe243f5c9041bc5123743bcc6b01d295b01"
+    },
+    {
+      "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+      "path": "research/boot/diag/original_irq_two_pass_8z.py",
+      "blob": "f65d981921957bade4a012be2b812f8f47647d3d"
+    },
+    {
+      "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+      "path": "research/boot/diag/original_irq_aux_8z.py",
+      "blob": "ae2ed5a98378d97e264280dc27bb15380f288e51"
+    },
+    {
+      "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+      "path": "research/boot/diag/original_aux_source_irq_8z.py",
+      "blob": "dd52874f8620904237f520be08b8dcef4065680d"
+    },
+    {
+      "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+      "path": "research/boot/diag/REPORT_DIAG8Z.md",
+      "blob": "90c165d37237800dd513722f355af7c46b065cac"
+    },
+    {
+      "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "b11f546a66e3d33bc4cec0628a181e375bdc33d8"
+    },
+    {
+      "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+      "path": "research/boot/diag/original_858e_callers_8aa.py",
+      "blob": "0d76bd586c3f11f51a66bdcc66ccd3eb1941de7b"
+    },
+    {
+      "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+      "path": "research/boot/diag/original_858e_caller_irq_8aa.py",
+      "blob": "b8aa591709d6400d8b87853ac4cd45aa3c165257"
+    },
+    {
+      "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+      "path": "research/boot/diag/original_c7dc_e8_frontier_8aa.py",
+      "blob": "7bb7c94c9a8c8281d7366e1b8463ee3ef501952c"
+    },
+    {
+      "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+      "path": "research/boot/diag/original_d724_sfr_e8_8aa.py",
+      "blob": "a73a5f5e01edab9c8def319c1bf600495dfd2011"
+    },
+    {
+      "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+      "path": "research/boot/diag/natural_858e_provenance_8aa.py",
+      "blob": "5ff049ffc59fda14860bd2a6c50adfbe15efbd1c"
+    },
+    {
+      "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+      "path": "research/boot/diag/REPORT_DIAG8AA.md",
+      "blob": "8994b7c751a939b6b71eea48bcb9ef7f84cbb155"
+    },
+    {
+      "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "05c8660c2284dccbfcf617816294034f5f250c5a"
+    },
+    {
+      "commit": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
+      "path": "research/boot/diag/original_e8_save_gates_8ab.py",
+      "blob": "4567e023d45dc8fc10318a5e3ec5847627823b1a"
+    },
+    {
+      "commit": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
+      "path": "research/boot/diag/original_e8_write_frontiers_8ab.py",
+      "blob": "52ec4a682be978e41f20d8c1e8388a6e3213e985"
+    },
+    {
+      "commit": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
+      "path": "research/boot/diag/REPORT_DIAG8AB.md",
+      "blob": "050125f499fe69f8fbb444e008a144db89d1543b"
+    },
+    {
+      "commit": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "e6f83d94d118eb1ed5b0fe5ad73aeaf1197785d5"
+    },
+    {
+      "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+      "path": "research/boot/diag/original_w1_w2_sfr_e8_8ac.py",
+      "blob": "a9c0f0d682904e457a787afe55edce577798b091"
+    },
+    {
+      "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+      "path": "research/boot/diag/original_e8_gate_interpose_8ac.py",
+      "blob": "28d9500fc1af379b1b87c361ac6208d27cb03960"
+    },
+    {
+      "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+      "path": "research/boot/diag/REPORT_DIAG8AC.md",
+      "blob": "ddb7a9f3c384422a14201aea755d13d8f9b2079f"
+    },
+    {
+      "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "a33ce36867b3b55d9ec094dd925cdcd71fef198b"
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": {
+    "mfg_init": 24,
+    "w1_init": 16384,
+    "w2_init": 256,
+    "w2_switch": 2048
+  },
+  "mfg": {
+    "JMS561_ROM0_MFG": {
+      "init_resource_offset": "30DB",
+      "sfr_e8": 0,
+      "sha256": "0eabdcff5b1415f4df0b9792f4d19b4b314fb71f2773e40c16dde2bf650dd851",
+      "stop": "30FC",
+      "th1": 242
+    },
+    "JMS561_ROM1_MFG": {
+      "init_resource_offset": "3398",
+      "sfr_e8": 2,
+      "sha256": "b09913851101d169dfe96b6956fef00166b69aced305e238cd2e348ebd09c992",
+      "stop": "33BA",
+      "th1": 242
+    },
+    "JMS562_ROM0_MFG": {
+      "init_resource_offset": "30DB",
+      "sfr_e8": 0,
+      "sha256": "94683a813926e7d122ae3e17839d05b079dada89fb0575165d134f4a1ed093d7",
+      "stop": "30FC",
+      "th1": 242
+    },
+    "JMS562_ROM1_MFG": {
+      "init_resource_offset": "3398",
+      "sfr_e8": 2,
+      "sha256": "bd35f02074890c5a2274b43f89f71d870d14b9cf651ef52a3cc882a9faf71f59",
+      "stop": "33BA",
+      "th1": 242
+    },
+    "JMS563_ROM1_MFG": {
+      "init_resource_offset": "3398",
+      "sfr_e8": 2,
+      "sha256": "4745fcf8ccfc39e88ca1ea48782e3dd2c82ed190cc5b4182fbd983cca73364e3",
+      "stop": "33BA",
+      "th1": 242
+    },
+    "JMS565_ROM1_MFG": {
+      "init_resource_offset": "3398",
+      "sfr_e8": 2,
+      "sha256": "33a478ea6ad78416aac59aa00dd3a9ac2ba18744066c7e477b5d6d2a7f65b25f",
+      "stop": "33BA",
+      "th1": 242
+    }
+  },
+  "scans": {
+    "W1b0": {
+      "bit": {
+        "008E": [
+          "A7E6"
+        ],
+        "0099": [
+          "8D14",
+          "8D17",
+          "8D1E",
+          "8D21",
+          "8D28",
+          "8D2B",
+          "8D32",
+          "8D35",
+          "8D3C",
+          "8D3F",
+          "8D46",
+          "8D49",
+          "8D50",
+          "8D53",
+          "8D5A",
+          "8D5D",
+          "9AB6",
+          "9AB9",
+          "9AC0",
+          "9AC3",
+          "9ACA",
+          "9ACD",
+          "9AD4",
+          "9AD7",
+          "9D00",
+          "9D03",
+          "9D11",
+          "9D14",
+          "A607",
+          "A60A",
+          "A610",
+          "A613",
+          "A8E1",
+          "A8E4",
+          "A960",
+          "A963"
+        ]
+      },
+      "boundaries": 20911,
+      "direct": {
+        "0087": {
+          "write": [
+            "A7E3"
+          ]
+        },
+        "0089": {
+          "rmw": [
+            "A7CA",
+            "A7CD"
+          ]
+        },
+        "008D": {
+          "write": [
+            "A7D8",
+            "A7DD"
+          ]
+        },
+        "0098": {
+          "write": [
+            "A7E0"
+          ]
+        },
+        "0099": {
+          "write": [
+            "9CFE",
+            "9D0E",
+            "A95E",
+            "AD19"
+          ]
+        },
+        "00A8": {
+          "write": [
+            "93C0"
+          ]
+        }
+      },
+      "literal_dptr": {
+        "E7E4": [
+          "8D03",
+          "9AA5",
+          "9CEA",
+          "A5F7",
+          "A8D1",
+          "A952"
+        ],
+        "FC03": [
+          "39EB",
+          "588A",
+          "6926",
+          "8DA9",
+          "A7D0",
+          "AAD6"
+        ]
+      },
+      "sbuf_read_candidates": []
+    },
+    "W1b1": {
+      "bit": {
+        "008E": [
+          "26A9"
+        ],
+        "0099": [
+          "1AA8",
+          "1AAB",
+          "1AB2",
+          "1AB5",
+          "1ABC",
+          "1ABF",
+          "1AC6",
+          "1AC9",
+          "1AD0",
+          "1AD3",
+          "1ADA",
+          "1ADD",
+          "1AE4",
+          "1AE7",
+          "1AEE",
+          "1AF1",
+          "20B3",
+          "20B6",
+          "20BD",
+          "20C0",
+          "20C7",
+          "20CA",
+          "20D1",
+          "20D4",
+          "212A",
+          "212D",
+          "213B",
+          "213E",
+          "24CB",
+          "24CE",
+          "24D4",
+          "24D7",
+          "25BD",
+          "25C0",
+          "263B",
+          "263E"
+        ]
+      },
+      "boundaries": 4270,
+      "direct": {
+        "0087": {
+          "write": [
+            "26A6"
+          ]
+        },
+        "0089": {
+          "rmw": [
+            "269A",
+            "269D"
+          ]
+        },
+        "008D": {
+          "write": [
+            "26A0"
+          ]
+        },
+        "0098": {
+          "write": [
+            "26A3"
+          ]
+        },
+        "0099": {
+          "write": [
+            "2128",
+            "2138",
+            "2639",
+            "2749"
+          ]
+        },
+        "00A8": {
+          "write": [
+            "1E0C"
+          ]
+        }
+      },
+      "literal_dptr": {
+        "D265": [
+          "1A97",
+          "20A2",
+          "2114",
+          "24BB",
+          "25AD",
+          "262D"
+        ],
+        "FC03": [
+          "19DD"
+        ]
+      },
+      "sbuf_read_candidates": []
+    },
+    "W2": {
+      "bit": {
+        "008E": [
+          "A97B"
+        ],
+        "0099": [
+          "A979"
+        ]
+      },
+      "boundaries": 29363,
+      "direct": {
+        "0087": {
+          "write": [
+            "A976"
+          ]
+        },
+        "0089": {
+          "write": [
+            "A96B"
+          ]
+        },
+        "008B": {
+          "write": [
+            "A971"
+          ]
+        },
+        "008D": {
+          "write": [
+            "A96E",
+            "DD2C",
+            "DDCB"
+          ]
+        },
+        "0098": {
+          "read": [
+            "DCD9",
+            "DCE4",
+            "DCEF"
+          ],
+          "rmw": [
+            "DCDE",
+            "DCE9",
+            "DCF4"
+          ],
+          "write": [
+            "A973"
+          ]
+        },
+        "0099": {
+          "write": [
+            "DCE1",
+            "DCEC",
+            "DCF7"
+          ]
+        },
+        "00A8": {
+          "write": [
+            "A964"
+          ]
+        }
+      },
+      "literal_dptr": {
+        "7071": [
+          "DD2F",
+          "DDCE"
+        ],
+        "7203": [
+          "BB32",
+          "BED1"
+        ]
+      },
+      "sbuf_read_candidates": []
+    }
+  },
+  "scope": "verified instruction boundaries, synthetic CPU fragments; no hardware clock, RX absence outside coverage, pin mapping, or physical ROM proof",
+  "total": 18712
+}

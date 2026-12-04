@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-DIAG-LEGACY1-8V",
+  "revision": 1,
+  "task_id": "legacy-1",
+  "role": "DIAG",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W01-mptool-deep",
+  "checkpoint": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+  "source": [
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/original_d903_calls_8v.py",
+      "blob": "e67042e85aca7bbfe0ea2320dbda192c380f1d32"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/original_b89f_shadow_8v.py",
+      "blob": "ea17a60fc1d308f82cdb37f5a8fea6acc9c6106c"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/REPORT_DIAG8V.md",
+      "blob": "4526d025fd589c546fb700f0869920fe0de9f4a5"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/EQ1-STOCK-IDENTITY-RECOVERY-PAPER-20261204.md",
+      "blob": "0315fb295dab8ecc7b227a7b012be58965a61ec6"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/EQ1-EVIDENCE-REGISTER-20261204.json",
+      "blob": "dcec5b08c5b874775275a712cb6646e48e420813"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "e8e859cb6644d24026cce6ddb060f05694499221"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "docs/decisions/ADR-0004.md",
+      "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "hardware/BOARD-20261203.md",
+      "blob": "4dcf6cd7cd4fab251d975701991b0a0544618225"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "firmware/baseline.json",
+      "blob": "0c49d2b37bec971e958c25da1f44f6921c780056"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "docs/validation.md",
+      "blob": "13d4a1d39c65cdeb33d8f3cf91212a7468299356"
+    },
+    {
+      "commit": "e159a271b9d1f8f9a348c0aa40b53c81e37642f6",
+      "path": "docs/audit/reviews/TASK-17-010-EQ0-DELTA.md",
+      "blob": "dd7e1279ebd4987c13046bba2c30a477d7ab3d0a"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/USB_BENCH_CPU_TRACE.md",
+      "blob": "6ce247ad63af2dbe7d1a3e72e8fe8440fccb025d"
+    },
+    {
+      "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+      "path": "research/boot/diag/USB_BENCH_MMIO_021.json",
+      "blob": "70d96b9b881823e01ad2404a2739203575f81baa"
+    },
+    {
+      "commit": "25230d6c1f9ef09a31fb617580a506b749f471ee",
+      "path": "research/recovery/classic/EQ0-STANDBY-POLICY-EXPECTATIONS.md",
+      "blob": "985c57d49c05b8289f39c3ec5da29526886592b5"
+    },
+    {
+      "commit": "25230d6c1f9ef09a31fb617580a506b749f471ee",
+      "path": "research/recovery/classic/STANDALONE-RECONNECT-ABI15-HANDOFF.md",
+      "blob": "ae087ddb5d12cbbe334b76a27373e35ab40b6570"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "two identical unmodified stock images matching 524288 B original baseline; no physical operation"
+    }
+  ],
+  "claims": [
+    "DIAG.8v@1",
+    "DIAG.EQ1.paper.20261204@1"
+  ],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "DIAG8V-original-D903-four-literal-callers",
+      "source": [
+        {
+          "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+          "path": "research/boot/diag/original_d903_calls_8v.py",
+          "blob": "e67042e85aca7bbfe0ea2320dbda192c380f1d32"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/core/cpu.c",
+          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/runner.py",
+          "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original baseline; no physical operation"
+        }
+      ],
+      "command": "python3 -B original_d903_calls_8v.py ORIGINAL_OWNER_ZIP; repeat and cmp",
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native": "ABI15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Stock original four LCALL D903 paths return with correct C/bit07, native PSW banks/SP and immediate original JC/JNC branch target",
+      "actual": "256/256 scenarios, two W2 views, four original callers, four xdata2 values, four regbanks, two initial soft flags; 2048 native original instructions,128 C/bit07=1 and128=0; all native return stacks restored; byte-identical repeat",
+      "result_sha256": "37fb5cab6bbfa45c04d0bcb8a3592f035b8c4850392c92b8fccccc099efd47cd",
+      "limitations": [
+        "Stock original D903/B89F entry PCs and XDATA0002/IRAM states explicitly selected in native fixture, NOT real IRQ/event/physical device admissions.",
+        "Tests share native EMU ABI15 engine and original source; repeat exact result is not independent hardware or engine verification."
+      ],
+      "oracle": "Original LCALL/RET stack, exact D906 XDATA0002 read, PSW C and bit07, caller branch PC",
+      "engine": "Stock native W2 ABI15 unchanged CPU",
+      "negative_controls": [
+        "No other XDATA sites permitted",
+        "All bank/view/native return invariants"
+      ]
+    },
+    {
+      "id": "DIAG8V-original-B89F-conditional-DD40-shadow",
+      "source": [
+        {
+          "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+          "path": "research/boot/diag/original_b89f_shadow_8v.py",
+          "blob": "ea17a60fc1d308f82cdb37f5a8fea6acc9c6106c"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/core/cpu.c",
+          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/runner.py",
+          "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original baseline; no physical operation"
+        }
+      ],
+      "command": "python3 -B original_b89f_shadow_8v.py ORIGINAL_OWNER_ZIP; repeat and cmp",
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native": "ABI15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "B89F D903 JNC selects whether original DD40 clears bit15 and both XDATA3422/23 bytes, preserving shadow on other branch",
+      "actual": "384/384 cases, two W2 views×four banks×four explicit XDATA2 values×three prior pointers×two initial bit15×two initial bit07;192 DD40-cleared shadow,192 preserved original shadow,4608 original native instructions, strict read D906 and write DD46/DD48 only; byte-identical repeat",
+      "result_sha256": "2523ca1e947dc68a75e995065b871aefe07d37bb4a3cbc3990042dcf7895fa99",
+      "limitations": [
+        "Stock original D903/B89F entry PCs and XDATA0002/IRAM states explicitly selected in native fixture, NOT real IRQ/event/physical device admissions.",
+        "Tests share native EMU ABI15 engine and original source; repeat exact result is not independent hardware or engine verification."
+      ],
+      "oracle": "Original B89F D903 return/JNC original PC and scoped XDATA shadow value & bit15",
+      "engine": "Stock native W2 ABI15",
+      "negative_controls": [
+        "No shadow writes on bypass branch",
+        "No unmodeled MMIO/ROM/silicon assumptions"
+      ]
+    },
+    {
+      "id": "DIAG8V-EQ1-paper-register-structural-constraints",
+      "source": [
+        {
+          "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+          "path": "research/boot/diag/EQ1-STOCK-IDENTITY-RECOVERY-PAPER-20261204.md",
+          "blob": "0315fb295dab8ecc7b227a7b012be58965a61ec6"
+        },
+        {
+          "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+          "path": "research/boot/diag/EQ1-EVIDENCE-REGISTER-20261204.json",
+          "blob": "dcec5b08c5b874775275a712cb6646e48e420813"
+        }
+      ],
+      "inputs": [],
+      "command": "python3 -B -c 'import json; j=json.load(open(\"EQ1-EVIDENCE-REGISTER-20261204.json\")); assert len(j[\"evidence\"])==12 and len(j[\"contracts\"])==6 and j[\"stage_status\"][\"EQ1\"]==\"NOT_ADMITTED\" and j[\"stage_status\"][\"EQ2\"]==\"NOT_ADMITTED\" and j[\"stage_status\"][\"EQ3\"]==\"BLOCKED\"; print(\"PASS\")'",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Stock-only EQ1 12 evidence objects, six missing contracts and stage holds retained",
+      "actual": "12 evidence entries, 6 missing contracts, 6 explicit stage statuses; two source script blobs fetched and matched private lab; internal JSON structural validation PASS",
+      "result_sha256": null,
+      "limitations": [
+        "Documentary consistency only; no real chip, external-programmer, voltage, stock restoration or hardware observation proof"
+      ],
+      "oracle": "Owned evidence-register counts and exact status fields",
+      "engine": "Python stdlib JSON readback",
+      "negative_controls": [
+        "No EQ1/2 physical admission or EQ3 export declared"
+      ]
+    },
+    {
+      "id": "DIAG8V-negative-bit07",
+      "source": [
+        {
+          "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+          "path": "research/boot/diag/original_d903_calls_8v.py",
+          "blob": "e67042e85aca7bbfe0ea2320dbda192c380f1d32"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original baseline; no physical operation"
+        }
+      ],
+      "command": "python3 -B original_d903_calls_8v.py ORIGINAL_OWNER_ZIP --wrong-bit-polarity",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "False inverted bit07/C oracle should fail",
+      "actual": "AssertionError original caller software bit07",
+      "result_sha256": null,
+      "limitations": [
+        "Intentionally wrong-oracle only, not hardware evidence"
+      ],
+      "oracle": "Deliberately false native CPU interpretation",
+      "engine": "Stock native W2 ABI15",
+      "negative_controls": [
+        "False claim rejected"
+      ]
+    },
+    {
+      "id": "DIAG8V-negative-caller-target",
+      "source": [
+        {
+          "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+          "path": "research/boot/diag/original_d903_calls_8v.py",
+          "blob": "e67042e85aca7bbfe0ea2320dbda192c380f1d32"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original baseline; no physical operation"
+        }
+      ],
+      "command": "python3 -B original_d903_calls_8v.py ORIGINAL_OWNER_ZIP --wrong-branch-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "False JC/JNC outcome should fail",
+      "actual": "AssertionError original caller branch",
+      "result_sha256": null,
+      "limitations": [
+        "Intentionally wrong-oracle only, not hardware evidence"
+      ],
+      "oracle": "Deliberately false native CPU interpretation",
+      "engine": "Stock native W2 ABI15",
+      "negative_controls": [
+        "False claim rejected"
+      ]
+    },
+    {
+      "id": "DIAG8V-negative-shadow-cancel",
+      "source": [
+        {
+          "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+          "path": "research/boot/diag/original_b89f_shadow_8v.py",
+          "blob": "ea17a60fc1d308f82cdb37f5a8fea6acc9c6106c"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original baseline; no physical operation"
+        }
+      ],
+      "command": "python3 -B original_b89f_shadow_8v.py ORIGINAL_OWNER_ZIP --wrong-cancel-polarity",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "False cancellation on bypass should fail",
+      "actual": "AssertionError DD40 conditional branch",
+      "result_sha256": null,
+      "limitations": [
+        "Intentionally wrong-oracle only, not hardware evidence"
+      ],
+      "oracle": "Deliberately false native CPU interpretation",
+      "engine": "Stock native W2 ABI15",
+      "negative_controls": [
+        "False claim rejected"
+      ]
+    }
+  ],
+  "limitations": [
+    "Stock original D903/B89F entry PCs and XDATA0002/IRAM states explicitly selected in native fixture, NOT real IRQ/event/physical device admissions.",
+    "Tests share native EMU ABI15 engine and original source; repeat exact result is not independent hardware or engine verification.",
+    "Owner 0.2.1 corrected USB full image reads are not external SPI-programmer backup, physical chip voltage confirmation or stock restore proof.",
+    "EQ1 stock-only NOT ADMITTED; isolated equipment, board electrical identity and independent external programmer full backup not evidenced.",
+    "EQ2 stock-only restore and full readback NOT RUN, requires separate independent review/OWNER operation consent after EQ1.",
+    "ADR-0004/G0–G6, four formal F03/F05 blockers and candidate W08 export hold untouched; no production disk, candidate or physical action."
+  ],
+  "negative_results": [
+    "EQ1 independent external programmer full stock image/readback is NOT RUN; reported capability to read is not proof.",
+    "EQ2 original restoration and independent full physical readback is NOT RUN; no G3 proof.",
+    "Exact hardware voltage, SPI part, electrical isolation, board rails and PCB signal mapping remain unknown.",
+    "Ordinary IRQ/event admission to original D903/B89F caller sites and real simultaneous XDATA0002/7058 observations remain unproven."
+  ],
+  "consumers": [
+    "LEAD",
+    "AUDIT",
+    "INT",
+    "W01",
+    "EMU",
+    "GHIDRA",
+    "CLASSIC",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "9d74ee5b7c1a1126df83a040575434dd16a06f1c",
+    "path": "research/boot/diag/HANDOFF.md",
+    "blob": "e8e859cb6644d24026cce6ddb060f05694499221"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

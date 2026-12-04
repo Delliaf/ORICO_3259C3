@@ -1,0 +1,129 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "callback_callers": [
+    {
+      "call": "6A80",
+      "distinct_targets": 23,
+      "literal_writers": 55,
+      "origin_high": "58"
+    },
+    {
+      "call": "6A90",
+      "distinct_targets": 22,
+      "literal_writers": 41,
+      "origin_high": "5C"
+    },
+    {
+      "call": "771A",
+      "distinct_targets": 24,
+      "literal_writers": 55,
+      "origin_high": "54"
+    },
+    {
+      "call": "7A12",
+      "distinct_targets": 24,
+      "literal_writers": 55,
+      "origin_high": "54"
+    },
+    {
+      "call": "7CCD",
+      "distinct_targets": 15,
+      "literal_writers": 27,
+      "origin_high": "60"
+    },
+    {
+      "call": "7CDA",
+      "distinct_targets": 33,
+      "literal_writers": 64,
+      "origin_high": "68"
+    },
+    {
+      "call": "7CEA",
+      "distinct_targets": 66,
+      "literal_writers": 146,
+      "origin_high": "6C"
+    },
+    {
+      "call": "D232",
+      "distinct_targets": 24,
+      "literal_writers": 55,
+      "origin_high": "54"
+    }
+  ],
+  "counts": {
+    "callback_cases": 3984,
+    "indexed_cases": 9216,
+    "indexed_defaults": 8836,
+    "indexed_hits": 380,
+    "reads": 5120,
+    "steps": 97752,
+    "writes": 2048
+  },
+  "literal_writers_unique": 388,
+  "scope": "original table and literal producer/caller prefixes; stop before target body, no reachability or physical mapping proof",
+  "tables": [
+    {
+      "default": "0F86",
+      "distinct_targets": 8,
+      "entries": 8,
+      "entry": "0C69",
+      "jump": "0C86"
+    },
+    {
+      "default": "12A8",
+      "distinct_targets": 9,
+      "entries": 9,
+      "entry": "0F94",
+      "jump": "0FB1"
+    },
+    {
+      "default": "1E98",
+      "distinct_targets": 8,
+      "entries": 8,
+      "entry": "1BB4",
+      "jump": "1BC6"
+    },
+    {
+      "default": "44FF",
+      "distinct_targets": 9,
+      "entries": 13,
+      "entry": "4397",
+      "jump": "43AF"
+    },
+    {
+      "default": "5E93",
+      "distinct_targets": 9,
+      "entries": 11,
+      "entry": "5DB6",
+      "jump": "5DCE"
+    },
+    {
+      "default": "77B4",
+      "distinct_targets": 8,
+      "entries": 13,
+      "entry": "7729",
+      "jump": "7742"
+    },
+    {
+      "default": "807E",
+      "distinct_targets": 5,
+      "entries": 12,
+      "entry": "7FFD",
+      "jump": "8013"
+    },
+    {
+      "default": "8222",
+      "distinct_targets": 6,
+      "entries": 9,
+      "entry": "81B3",
+      "jump": "81C8"
+    },
+    {
+      "default": "9597",
+      "distinct_targets": 5,
+      "entries": 12,
+      "entry": "9537",
+      "jump": "954D"
+    }
+  ]
+}

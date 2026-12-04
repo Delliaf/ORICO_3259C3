@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-W01-LEGACY1-24WX",
+  "revision": 1,
+  "task_id": "legacy-issue-1/Phase24W-X (LEAD task ID pending)",
+  "role": "W01",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W01-mptool-deep",
+  "checkpoint": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+  "source": [
+    {
+      "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+      "path": "research/boot/phase22/jm_w2_four_callers24.c",
+      "blob": "f375b456140778b8ff50d516220c2baa93851115"
+    },
+    {
+      "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+      "path": "research/boot/phase22/w2_four_callers24_test.py",
+      "blob": "b8881327505b1f7b73d38e57ab996adf43f7fd37"
+    },
+    {
+      "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+      "path": "research/boot/phase22/w2_four_callers24.json",
+      "blob": "60593d3f3d646e8ec70e4097fb8682914e153e01"
+    },
+    {
+      "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+      "path": "research/boot/phase22/w2_four_callers_roundtrip24_test.py",
+      "blob": "b68707d6506daa024a6e60bd78a8e40998ec242e"
+    },
+    {
+      "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+      "path": "research/boot/phase22/w2_four_callers_roundtrip24.json",
+      "blob": "cf267c1e588f65a3f9bacb1a06cc73cb9dc44e85"
+    },
+    {
+      "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+      "path": "research/boot/phase22/REPORT_24WX.md",
+      "blob": "e20079ffbcfe94c7b590f844dfa7a3620890c1f9"
+    },
+    {
+      "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+      "path": "research/boot/phase22/reconstruction_registry24wx.json",
+      "blob": "0bdea8a757e0f85e457cf520ef2bce308239be02"
+    },
+    {
+      "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+      "path": "research/boot/phase22/HANDOFF.md",
+      "blob": "d6017ba5446534d5a9379b694a47ff77186f1531"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "05c8660c2284dccbfcf617816294034f5f250c5a"
+    },
+    {
+      "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+      "path": "emulator/HANDOFF.md",
+      "blob": "3222daa7343e8c31d3073d802d89591411b89003"
+    },
+    {
+      "commit": "fd66b235a4cf38e2ad8e8c0402bb08410c77f6e4",
+      "path": "tools/ghidra-jms56x/HANDOFF.md",
+      "blob": "8f24588062ed940ec03e3b359008170f8174dc49"
+    },
+    {
+      "commit": "737ecf574fdf338c35787b0feb22a404ce4c411d",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "9c0649d27c3eaf1b18fec354704abba57658e4db"
+    },
+    {
+      "commit": "74ef46d4b8c349762f0e2c873dd76e19ca80a920",
+      "path": "release/handoffs/resume.json",
+      "blob": "001223ae406a96b5b36d72df87a3d686bd750421"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+      "path": "docs/integration/adoption/CARRY-CONTRACT.md",
+      "blob": "d4ee1105cdf839535ad139589ec080e86fbe8216"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner-local Phase16 unified research archive",
+      "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+      "availability": "verified_local",
+      "scope": "Private local only; extracted manifest rechecked; rehash on resume; original raw and lift hashes revalidated during 24W/X owner-local paired original runs; not transferred"
+    },
+    {
+      "label": "Two matching owner-local raw Flash copies",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "512 KiB each; never send to CI or development Git; original raw and lift hashes revalidated during 24W/X owner-local paired original runs; not transferred"
+    },
+    {
+      "label": "Generated W2 reference lift",
+      "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+      "availability": "verified_local",
+      "scope": "Private generated reference; not independent native execution; original raw and lift hashes revalidated during 24W/X owner-local paired original runs; not transferred"
+    }
+  ],
+  "claims": [],
+  "affected_loci": [
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xC27D",
+      "end": "0xC27D",
+      "context": "Bounded original-reference model of lexical direct D4B3 paths. No firmware modification."
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xC2A5",
+      "end": "0xC2A5",
+      "context": "Bounded original-reference model of lexical direct D4B3 paths. No firmware modification."
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xCC8E",
+      "end": "0xCC8E",
+      "context": "Bounded original-reference model of lexical direct D4B3 paths. No firmware modification."
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xCCA9",
+      "end": "0xCCA9",
+      "context": "Bounded original-reference model of lexical direct D4B3 paths. No firmware modification."
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xD211",
+      "end": "0xD211",
+      "context": "Bounded original-reference model of lexical direct D4B3 paths. No firmware modification."
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xD225",
+      "end": "0xD225",
+      "context": "Bounded original-reference model of lexical direct D4B3 paths. No firmware modification."
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xD5ED",
+      "end": "0xD5ED",
+      "context": "Bounded original-reference model of lexical direct D4B3 paths. No firmware modification."
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xD5FD",
+      "end": "0xD5FD",
+      "context": "Bounded original-reference model of lexical direct D4B3 paths. No firmware modification."
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xD4B3",
+      "end": "0xD4B3",
+      "context": "Bounded original-reference model of lexical direct D4B3 paths. No firmware modification."
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xDC55",
+      "end": "0xDC55",
+      "context": "Bounded original-reference model of lexical direct D4B3 paths. No firmware modification."
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xD724",
+      "end": "0xD724",
+      "context": "Bounded original-reference model of lexical direct D4B3 paths. No firmware modification."
+    }
+  ],
+  "tests": [
+    {
+      "id": "W01-24W-four-remaining-direct-callers",
+      "source": [
+        {
+          "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+          "path": "research/boot/phase22/jm_w2_four_callers24.c",
+          "blob": "f375b456140778b8ff50d516220c2baa93851115"
+        },
+        {
+          "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+          "path": "research/boot/phase22/w2_four_callers24_test.py",
+          "blob": "b8881327505b1f7b73d38e57ab996adf43f7fd37"
+        },
+        {
+          "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+          "path": "research/boot/phase22/w2_four_callers24.json",
+          "blob": "60593d3f3d646e8ec70e4097fb8682914e153e01"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Private local only; extracted manifest rechecked; rehash on resume; original raw and lift hashes revalidated during 24W/X owner-local paired original runs; not transferred"
+        },
+        {
+          "label": "Two matching owner-local raw Flash copies",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "512 KiB each; never send to CI or development Git; original raw and lift hashes revalidated during 24W/X owner-local paired original runs; not transferred"
+        },
+        {
+          "label": "Generated W2 reference lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "verified_local",
+          "scope": "Private generated reference; not independent native execution; original raw and lift hashes revalidated during 24W/X owner-local paired original runs; not transferred"
+        }
+      ],
+      "command": "python3 research/boot/phase22/w2_four_callers24_test.py /owner-local/phase16 /owner-local/verified_flash.bin (both copies); test --wrong-owner and --wrong-order negative flags",
+      "tool_versions": {
+        "GCC": "14.2.0",
+        "Python": "3.13.5"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "3072 exact same-CPU original call paths, exact ordered XDATA and IE/E8 state across all four remaining D4B3 direct callsites; wrong byte controls rejected",
+      "actual": "768 each C27D/CC8E/D211/D5ED; 442368 translated original steps,23040 reads/76032 writes; fresh1536 IE/E8 restored; both original backup reports exact. CC8E copies6300->342C, not inverse.",
+      "result_sha256": "2481b672167d49c2431d062c2b0f7c0bfcd36064c84b1e77cd8609376369dbdf",
+      "limitations": [
+        "Original stock W2 generated C lift vs independently authored bounded C with seeded synthetic XDATA/IRAM/SFR, not native independent original instruction engine or silicon hardware.",
+        "All seven lexical ordinary direct D4B3 callsites have bounded isolated witnesses; no proof of indirect/ROM/hardware or natural dynamic caller coverage.",
+        "CC8E uses reversed AB00 dual-DPTR 6300→342C, captures prior6312 before D3CD zeros; tested stable memory only. Second command injects entry PC and return sentinel, no actual event producer.",
+        "Observed IE/E8 restoration after D724 for synthetic fresh latch; physical interrupt nesting, register ownership, USB/DMA completion/freshness and release not qualified.",
+        "Only individual SDCC small/large target source compiles, not joint target link or actual production ABI/stack/placement. F03/F05 and export holds remain."
+      ],
+      "oracle": "Same-CPU W2 stock generated original C lift vs hand-authored semantic C; full ordered address/value trace+selected IRAM/SFR, selected memory fixtures",
+      "engine": "owner-local original W2 generated C reference",
+      "negative_controls": [
+        "Incorrect C27D 6312 header owner bit flip rejected exit1",
+        "Incorrect CC8E 343C readback byte rejected exit1",
+        "Initial wrong CC8E AB00 direction failed first memory read and corrected before positive runs"
+      ]
+    },
+    {
+      "id": "W01-24X-two-command-reverse-roundtrip",
+      "source": [
+        {
+          "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+          "path": "research/boot/phase22/jm_w2_four_callers24.c",
+          "blob": "f375b456140778b8ff50d516220c2baa93851115"
+        },
+        {
+          "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+          "path": "research/boot/phase22/w2_four_callers_roundtrip24_test.py",
+          "blob": "b68707d6506daa024a6e60bd78a8e40998ec242e"
+        },
+        {
+          "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+          "path": "research/boot/phase22/w2_four_callers_roundtrip24.json",
+          "blob": "cf267c1e588f65a3f9bacb1a06cc73cb9dc44e85"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local Phase16 unified research archive",
+          "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+          "availability": "verified_local",
+          "scope": "Private local only; extracted manifest rechecked; rehash on resume; original raw and lift hashes revalidated during 24W/X owner-local paired original runs; not transferred"
+        },
+        {
+          "label": "Two matching owner-local raw Flash copies",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "512 KiB each; never send to CI or development Git; original raw and lift hashes revalidated during 24W/X owner-local paired original runs; not transferred"
+        },
+        {
+          "label": "Generated W2 reference lift",
+          "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+          "availability": "verified_local",
+          "scope": "Private generated reference; not independent native execution; original raw and lift hashes revalidated during 24W/X owner-local paired original runs; not transferred"
+        }
+      ],
+      "command": "python3 research/boot/phase22/w2_four_callers_roundtrip24_test.py /owner-local/phase16 /owner-local/verified_flash.bin (both copies)",
+      "tool_versions": {
+        "GCC": "14.2.0",
+        "Python": "3.13.5"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Both C27D->CC8E and CC8E->C27D preserve original CPU/XDATA across two function-call events, exact ordered trace, natural latch restore/re-arm",
+      "actual": "384 paired sessions/768 calls,145536 translated original steps,11520 reads/20736 writes; both backups exact; staging buffers and echoed prior header fields satisfy roundtrip oracle",
+      "result_sha256": "7253c82bf58cb140b69c158fa249b52794cfe5c76bc44a38fd4b1c4dab86190f",
+      "limitations": [
+        "Original stock W2 generated C lift vs independently authored bounded C with seeded synthetic XDATA/IRAM/SFR, not native independent original instruction engine or silicon hardware.",
+        "All seven lexical ordinary direct D4B3 callsites have bounded isolated witnesses; no proof of indirect/ROM/hardware or natural dynamic caller coverage.",
+        "CC8E uses reversed AB00 dual-DPTR 6300→342C, captures prior6312 before D3CD zeros; tested stable memory only. Second command injects entry PC and return sentinel, no actual event producer.",
+        "Observed IE/E8 restoration after D724 for synthetic fresh latch; physical interrupt nesting, register ownership, USB/DMA completion/freshness and release not qualified.",
+        "Only individual SDCC small/large target source compiles, not joint target link or actual production ABI/stack/placement. F03/F05 and export holds remain."
+      ],
+      "oracle": "Stock generated original W2 lift vs independent C with no state/XDATA reseed between two explicit call events; ordered trace and final memory",
+      "engine": "owner-local original W2 generated C reference",
+      "negative_controls": [
+        "Inherited wrong CC8E destination direction failed primary 24W before corrected model"
+      ]
+    },
+    {
+      "id": "W01-24W-individual-target-compile",
+      "source": [
+        {
+          "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+          "path": "research/boot/phase22/jm_w2_four_callers24.c",
+          "blob": "f375b456140778b8ff50d516220c2baa93851115"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --light w01; pinned SDCC4.5.0 #15242 -mmcs51 --model-small/large --std-c11 --opt-code-size --nostdinc with pinned includes -c jm_w2_four_callers24.c -o w01_24w_$model.rel",
+      "tool_versions": {
+        "SDCC": "4.5.0 #15242"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact tested C Git blob compiles independently under both small and large models",
+      "actual": "Both exit0, no diagnostic output; textual REL sizes4650/4783, SHA256 e16abead5bd29e2701682ccf313268e6a30da60d657da827bcf6f013fa915e63 /20f44edc21f9756c3744c800ac4127b0e0021c6ee1725f2e3d80466ee488adc6",
+      "result_sha256": null,
+      "limitations": [
+        "Original stock W2 generated C lift vs independently authored bounded C with seeded synthetic XDATA/IRAM/SFR, not native independent original instruction engine or silicon hardware.",
+        "All seven lexical ordinary direct D4B3 callsites have bounded isolated witnesses; no proof of indirect/ROM/hardware or natural dynamic caller coverage.",
+        "CC8E uses reversed AB00 dual-DPTR 6300→342C, captures prior6312 before D3CD zeros; tested stable memory only. Second command injects entry PC and return sentinel, no actual event producer.",
+        "Observed IE/E8 restoration after D724 for synthetic fresh latch; physical interrupt nesting, register ownership, USB/DMA completion/freshness and release not qualified.",
+        "Only individual SDCC small/large target source compiles, not joint target link or actual production ABI/stack/placement. F03/F05 and export holds remain."
+      ],
+      "oracle": "Exact owner-tested C blob checked by git hash-object on server; compiler exit and output SHA256",
+      "engine": "SDCC mcs51 source-only assigned w01 scratch",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Original stock W2 generated C lift vs independently authored bounded C with seeded synthetic XDATA/IRAM/SFR, not native independent original instruction engine or silicon hardware.",
+    "All seven lexical ordinary direct D4B3 callsites have bounded isolated witnesses; no proof of indirect/ROM/hardware or natural dynamic caller coverage.",
+    "CC8E uses reversed AB00 dual-DPTR 6300→342C, captures prior6312 before D3CD zeros; tested stable memory only. Second command injects entry PC and return sentinel, no actual event producer.",
+    "Observed IE/E8 restoration after D724 for synthetic fresh latch; physical interrupt nesting, register ownership, USB/DMA completion/freshness and release not qualified.",
+    "Only individual SDCC small/large target source compiles, not joint target link or actual production ABI/stack/placement. F03/F05 and export holds remain."
+  ],
+  "negative_results": [
+    "Reversed direction of CC8E original AB00 disproved earlier wrong copy interpretation (corrected).",
+    "Synth fresh IE/E8 restores only; original event ownership not proven.",
+    "No independent original-native or physical DMA/IRQ/USB qualification."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "EMU",
+    "GHIDRA",
+    "CLASSIC",
+    "W08",
+    "DIAG"
+  ],
+  "handoff": {
+    "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+    "path": "research/boot/phase22/HANDOFF.md",
+    "blob": "d6017ba5446534d5a9379b694a47ff77186f1531"
+  },
+  "requested_stage": "source",
+  "status": "submitted"
+}

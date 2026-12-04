@@ -1,0 +1,30 @@
+# Phase 23B — W1 event ingress and callback provenance
+
+Baseline raw SHA256 6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f. Resource pin 02e86fadfa8a4565642de6768beb4f3325f31f56. W01 previous 8fafe8e; concurrent DIAG parent 76e33807683de8219a457360f03911e0db0188dc. W07 ABI14 421105e38e4d206bfb615e1d39eadcce5cecbde0, W05 78a71bf, W08 e735fda, Ghidra PR21 8d554a8. DIAG.2g/7b retained. Offline only; no firmware writes, physical I/O, reset, deployment, release or new F ID.
+
+## Independent C and original comparison
+
+jm_w1_event_ingress.c/h: logical vector 0003 event body, vector 0013 prefix with explicit subordinate boundary, AC0F/A0FB initial task step. Required adapter is same as A6n, no replacement IRQ ABI claimed. 1064 cases: 872 IRQ0, 160 vector0013 (128 stops before subordinate call), 32 initial tasks. 6462 ordered XDATA writes, 132+40 enqueues. Exact repeat. Original CPU fragment VM supports explicit direct bytes and gated logger, not native IRQ stack. SDCC 4.5.0 #15242 -mmcs51 --model-small --std-c99 --stack-auto -c PASS; CSEG 2733, DSEG/ISEG/XSEG zero; unlinked.
+
+0003 -> 6E58 -> 67A2 -> 7D0C under F8F3=0, F8F0!=0, F8F2!=0, snapshot route not selected, F8E1 or F8E2, F8A1!=0. 7D0C E7AE!=0 inserts E7A8, clears F8F0. ABD1 waits until E7AE=0, removes itself and sets F8F0=1. E7AE=0 captures F8F5 in E7B5; F8E2!=0 inserts E7A2, sets FD34=1, E7AE=1, token 4E:4F=467D, F8E2=1. Alternate FDC8!=0/F8C8=0, bit82 clear or FD36 nonzero, publishes 9D22; other local branches acknowledge via FD34/F932/E7E5/F8E1. AB15 uses E6->96 and EA5B gate before indirect 4E:4F.
+0013 -> 9012 -> A58C when FC3B!=0; E7B7=0 registers E7AF, token 50:51=930A, F69C=0A; FC3B=81. ACC4 E6->96 then indirect 50:51. Remaining subordinate calls deliberately stop at 9034/9040/904C/9058; do not claim complete vector0013. IRQ prefix saves E6 in FC17; reads back at 905B but explicit E6 write not shown. Vector0003 saves D2 in FC17 for F8F0 route and restores ordinary context before RETI 6F4A; D1 writes depend on status. All register values are logical observations, not physical mapping.
+
+## Unmodified ABI14 replay
+
+event_native23_probe.py uses W07 source at exact pin. Seven checked source blobs match Git: runner.py 2d6a5cf5468fdcb1f756b055024711c37f83ca3f; core/cpu.c c3dacdd0f22d0409a5d7cff911cb6175e08765da; core/session.c 690d6fb00c3c5665b5da7a74c05e5abb67c21654; hardware/irq.py 933ee82416b677d608897f1e1a3237ce1134a3ca; hardware/bus.py e1e9f93932b5af30e65e65329d8999accd6a0be9; storage/main_loop.py 54c900d493807e36f79a9020cc2be40dbd4ee183; storage/service_queue.py 398e356632a0bdea33b4a662bc31d1911d7f9c70. Native build succeeded. Seven cases, identical JSON repeat. Initializers A5D4,A7E9,6D41 execute, two-node ring; explicit IE=85 and synthetic IRQ mapping, not actual startup IE=05. Idle vector0003 RETI6F4A returns to93C3 in35 instructions, SP7. Active F8F0 vector0003 traps at6ED4 read D2 after19 instructions SP14. Vector0013 traps at9022 read E6 after8 instructions SP14. Separate explicit producer entries (not continuous IRQ-to-task) A58C 84 instructions, 7D0C 97 instructions, then original dispatcher chooses EC1A/AD44 (8 instructions) followed by E7AF/ACC4 or E7A2/AB15 respectively. Both trap at first MOV96,E6. No fabricated callback PC between dispatch turns; unknown SFR policy unchanged. Wait node ABD1 in coherent explicit ring: E7AE!=0 retains node, 4 instructions; E7AE=0 unlinks and sets F8F0=1, 100 instructions. Actual autonomous event delivery still unproven.
+
+## Static provenance
+
+event_provenance23.py reconstructs existing candidate graph and orphan-code-shaped instruction boundaries (20783+128 / 4014+256), not new coverage. Exact repeat. B2/B3 literal pairs 45/17 with 29/8 distinct targets; each bank has equal direct byte writer counts for B2 and B3. C4 writes 6/0 all literal1 in b0. C5 writes 5/1: four literal1 and 122E MOV C5,A after MOV A,#1/ MOVX in b0; b1 D0E literal1. No direct byte clear found in classified set; indirect writes, unclassified regions, ROM and hardware remain open. D1 writers 9/5, D2 1/1 (687A/1563=68), E6 0/0. Three B3:B2 consumers AB27/AB39/AB4B with EA5B gate and context9B=0/1/2; b1 2739 wrapper. Initial node registrations EA78/EA7E/EA84 via94CC. 9F62 helper inserts A:R7 node and publishes0016, no direct target9F62 found; caller unresolved.
+F69D eight literal anchors in b0:5991,6D3C,7DF6,7E5A,95A5,A0FB,A999,AC0F. 5996=19,6D40=0,A99E=32,AC16=0. Startup clears initial32. AC0F clears nonzero and publishes A0FB; new nonzero observation needed. A0FB writes F300=93,F3F4=0, conditional F3DC=81, F69D=19, token7DC5. W05 already replayed the initial chain and 95A5; no independent source of new F69D nonzero proven. No timer or rail semantics inferred.
+
+## Next completion-chain work (static candidates, not executed here)
+
+FD A567 registers EC20/A4F5 and token ABE1; ABE1 ->83B0. 83B0 with FD98!=0,E1=0, F9E0!=0 and EC83=1 publishes A430 at8402. Other branches 8C1A/8839/A91F or failure AD99; 8B32/8839 also publish A430. F7 A12B registers EA91/A747 token89C3; switch key EB29=1 ->89EE (F709=80,B1=09,54:55=A7AA). A390 alternate publishes A7AA given F9E0!=0. Other switch routes and 9920/91C7 need actual chained comparisons. These are candidate producer links for the already bounded terminal callbacks; no end-to-end execution claim. Prior W07 explicitly injected A430/A7AA. Next compare wrapper->local producer->terminal callback across repeated original dispatch, retaining status dependencies and pending/error exits; then W2 foreground and USB/SCSI.
+
+## Reproduction
+From phase22 source and earlier pinned helpers on PYTHONPATH:
+- python3 event_ingress23_test.py baseline.zip event_ingress23.json
+- PYTHONPATH=<ABI14 checkout>:<helpers> python3 event_native23_probe.py baseline.zip event_native23.json
+- python3 event_provenance23.py baseline.zip event_provenance23.json
+All three outputs repeated byte-identical. No original or decoded binary committed. Native SFR/IRQ adapter, physical sources, D816 provenance and C4/C5 clear remain blockers. Cumulative bounded differential scenarios 470032 (not coverage; exclude seven native cases and static inventory).

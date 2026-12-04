@@ -1,0 +1,2 @@
+# Parallel publication
+Test dependency d39d8606727cc6a98c5f2b3445f37a0b83d981f9; new parent 481ed96a7f44eac717588bcb76788d6dc3926e6a changes only research/boot/diag/HANDOFF.md, REPORT_W1_RETURN.md, W1_RETURN_RESULTS.json, audit_w1_return.py. Reviewed DIAG handoff: 768 sessions,4032 complete selected W1 scheduler/handler/RET turns with IRAM-backed stack; no IRQ or physical mapping proof. No overlap with tested W01 files. Preserved parallel commit, no force push.

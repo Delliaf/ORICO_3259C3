@@ -1,0 +1,61 @@
+{
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "full_image_equal": true,
+  "image_bytes": 524288,
+  "inner_checks": 2,
+  "negative_tests": 5,
+  "outer_checks": [
+    {
+      "bank": 0,
+      "crc": "82FCA975",
+      "field": "header"
+    },
+    {
+      "bank": 0,
+      "crc": "1D0DDDD9",
+      "field": "config"
+    },
+    {
+      "bank": 0,
+      "crc": "833328F9",
+      "field": "window1"
+    },
+    {
+      "bank": 0,
+      "crc": "A203A0FB",
+      "field": "window2"
+    },
+    {
+      "bank": 0,
+      "crc": "28E8D2E7",
+      "field": "footer"
+    },
+    {
+      "bank": 1,
+      "crc": "F355A00E",
+      "field": "header"
+    },
+    {
+      "bank": 1,
+      "crc": "3F822E8A",
+      "field": "config"
+    },
+    {
+      "bank": 1,
+      "crc": "B104403E",
+      "field": "window1"
+    },
+    {
+      "bank": 1,
+      "crc": "A203A0FB",
+      "field": "window2"
+    },
+    {
+      "bank": 1,
+      "crc": "D4CF9AB1",
+      "field": "footer"
+    }
+  ],
+  "output_image_written": false,
+  "scope": "original-only text assembly and no-op packing; not C/ASM firmware link"
+}

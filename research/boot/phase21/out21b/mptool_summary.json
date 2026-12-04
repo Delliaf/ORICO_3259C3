@@ -1,0 +1,91 @@
+{
+  "cloudshell2_ini_present": false,
+  "config_keys": {
+    "JMEEPROM": {
+      "EnJMS561StandbyTime": "1",
+      "EnSNfromHDDSN": "0",
+      "MapToHDName": "1",
+      "ProductID": "0561",
+      "StandbyTimer": "20",
+      "StrBFromHDSN": "0",
+      "TableType": "3",
+      "VenderID": "152D"
+    },
+    "JMEEPROMVERIFY": {
+      "ProductID": "0578"
+    },
+    "JMEXECUTE": {
+      "EnCloneProduct": "0",
+      "EnEEPROMUpdate": "1",
+      "EnFWUpdate": "1",
+      "EnFormat": "0",
+      "EnPartition": "0",
+      "EnRWTest": "0"
+    },
+    "setting": {
+      "EEPROMOnly": "0",
+      "MPPortReset": "0",
+      "MPSafeRemove": "0"
+    }
+  },
+  "config_member": "JMMassProd.ini",
+  "mptool": {
+    "resources": {
+      "JMB329FW": {
+        "bytes": 32768,
+        "sha256": "48c3da341018a3c569bfdaa088d268417e7a5dcf85f0b7a53c4592fa3e1d25a7"
+      },
+      "JMS561_ROM0_MFG": {
+        "bytes": 65536,
+        "sha256": "0eabdcff5b1415f4df0b9792f4d19b4b314fb71f2773e40c16dde2bf650dd851"
+      },
+      "JMS561_ROM1_MFG": {
+        "bytes": 65536,
+        "sha256": "b09913851101d169dfe96b6956fef00166b69aced305e238cd2e348ebd09c992"
+      },
+      "JMS562_ROM0_MFG": {
+        "bytes": 65536,
+        "sha256": "94683a813926e7d122ae3e17839d05b079dada89fb0575165d134f4a1ed093d7"
+      },
+      "JMS562_ROM1_MFG": {
+        "bytes": 65536,
+        "sha256": "bd35f02074890c5a2274b43f89f71d870d14b9cf651ef52a3cc882a9faf71f59"
+      },
+      "JMS563_ROM1_MFG": {
+        "bytes": 65536,
+        "sha256": "4745fcf8ccfc39e88ca1ea48782e3dd2c82ed190cc5b4182fbd983cca73364e3"
+      },
+      "JMS565_ROM1_MFG": {
+        "bytes": 65536,
+        "sha256": "33a478ea6ad78416aac59aa00dd3a9ac2ba18744066c7e477b5d6d2a7f65b25f"
+      },
+      "JMS577_ROM0_MFG": {
+        "bytes": 50176,
+        "sha256": "0d48c37e1c284f0c64a2b24b481d9ce000e7cd276ddf75dee2bb1202238b3761"
+      }
+    },
+    "sha256": "94854107e41e3565004274694fe4fc85ee6c85e3176885089d6c1ed514633774"
+  },
+  "old_resource_comparison": {
+    "JMB329FW": "same",
+    "JMS561_ROM0_MFG": "changed",
+    "JMS561_ROM1_MFG": "changed",
+    "JMS562_ROM0_MFG": "changed",
+    "JMS562_ROM1_MFG": "changed",
+    "JMS563_ROM1_MFG": "changed",
+    "JMS565_ROM1_MFG": "changed",
+    "JMS577_ROM0_MFG": "new"
+  },
+  "omv": {
+    "executed": false,
+    "executes_inplace_edits_if_run": true,
+    "explicit_scterc": false,
+    "explicit_scttemp": false,
+    "retained_logs": [
+      "devstat",
+      "sataphy"
+    ],
+    "sha256": "356f83c18521e9d52ebf887bfb2c99f0dd5d338051bfb1228aa5fbf38fc5a752"
+  },
+  "scope": "static only; resource names do not prove physical ROM contents, config names do not establish device NVRAM offsets"
+}

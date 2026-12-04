@@ -1,0 +1,867 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-DIAG-LEGACY1-8AA",
+  "revision": 1,
+  "task_id": "legacy-1",
+  "role": "DIAG",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W01-mptool-deep",
+  "checkpoint": "1203dcee3580abd167d14764e01c25a203c88521",
+  "source": [
+    {
+      "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+      "path": "research/boot/diag/original_858e_callers_8aa.py",
+      "blob": "0d76bd586c3f11f51a66bdcc66ccd3eb1941de7b"
+    },
+    {
+      "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+      "path": "research/boot/diag/original_858e_caller_irq_8aa.py",
+      "blob": "b8aa591709d6400d8b87853ac4cd45aa3c165257"
+    },
+    {
+      "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+      "path": "research/boot/diag/original_c7dc_e8_frontier_8aa.py",
+      "blob": "7bb7c94c9a8c8281d7366e1b8463ee3ef501952c"
+    },
+    {
+      "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+      "path": "research/boot/diag/original_d724_sfr_e8_8aa.py",
+      "blob": "a73a5f5e01edab9c8def319c1bf600495dfd2011"
+    },
+    {
+      "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+      "path": "research/boot/diag/natural_858e_provenance_8aa.py",
+      "blob": "5ff049ffc59fda14860bd2a6c50adfbe15efbd1c"
+    },
+    {
+      "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+      "path": "research/boot/diag/REPORT_DIAG8AA.md",
+      "blob": "8994b7c751a939b6b71eea48bcb9ef7f84cbb155"
+    },
+    {
+      "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "05c8660c2284dccbfcf617816294034f5f250c5a"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "ab9d10e89b28c0c5bfbcb5dff546f24ee82f8c69",
+      "path": "research/boot/diag/original_aux_source_irq_8z.py",
+      "blob": "dd52874f8620904237f520be08b8dcef4065680d"
+    },
+    {
+      "commit": "fa30b5f90f805f897bc852c054ce9d04cfca273e",
+      "path": "research/boot/diag/original_irq_event_8w.py",
+      "blob": "912068a63ab3a54b44a0604dcc8eae3e6634b45a"
+    },
+    {
+      "commit": "33921afd46ef971321b8e613973c08d084641773",
+      "path": "research/boot/diag/natural_ie_gate_8x.py",
+      "blob": "9779557549a333d5aea222c60c184faa6c61b177"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/tools/w2_continuous_loop.py",
+      "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "docs/decisions/ADR-0004.md",
+      "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "two identical unmodified stock images matching 524288 B original SHA256; no hardware action or public original blob"
+    }
+  ],
+  "claims": [
+    "DIAG.8aa@1"
+  ],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "DIAG8AA-real-upstream-4B91-C7DC-858E-DED7-callers",
+      "source": [
+        {
+          "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+          "path": "research/boot/diag/original_858e_callers_8aa.py",
+          "blob": "0d76bd586c3f11f51a66bdcc66ccd3eb1941de7b"
+        },
+        {
+          "commit": "ab9d10e89b28c0c5bfbcb5dff546f24ee82f8c69",
+          "path": "research/boot/diag/original_aux_source_irq_8z.py",
+          "blob": "dd52874f8620904237f520be08b8dcef4065680d"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/core/cpu.c",
+          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/runner.py",
+          "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original SHA256; no hardware action or public original blob"
+        }
+      ],
+      "command": "python3 -B original_858e_callers_8aa.py ORIGINAL_OWNER_ZIP; rerun and cmp",
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native": "ABI15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Real stock W2 literal LCALL858E sites 4BAF,C7E2 from native original root4B91/C7DC invoke software x7CFC writer + true nested DED7 LCALL/RET then return to real caller conditional continuation",
+      "actual": "1280/1280 original native scenarios,39040 original instructions,1152 actual direct caller→858E→DED7 nested completions with SP restored;128 XDATA7E20-nonzero C7DC refuses source;256 XDATA3450=0 original 4B91 saturated-downcount cases with XDATA3417 OR08 only in zero branch; ordinary-byte vs virtual W1C low XDATA7CFC inputs. Both original CODE views match and result replays byte-identically.",
+      "result_sha256": "1dec7bcd0bf73d34a2cfcbce6386424588786dd67c0ea1ad2a973b53e725f8f8",
+      "limitations": [
+        "Original caller roots PC4B91/C7DC and independent D724 callsites are selected manually, with hypothetical XDATA7E20/3450/3417/7CFC and IRAM bit-seeds; not natural reset/physical USB ingress.",
+        "W1C and ordinary-byte XDATA7CFC models are alternative counterfactual virtual bus semantics; no physical write side-effect measured.",
+        "Pinned native EMU ABI15 shares original code/virtual bus hypotheses across positive tests; reproducibility plus negative oracles do not independently validate real silicon behavior."
+      ],
+      "oracle": "Exact original LCALL858E from 4BAF and C7E2, native DED7 original software bit clears, original downstream caller PC/stack and site-scoped XDATA input/output",
+      "engine": "Stock native ABI15 original two CODE views",
+      "negative_controls": [
+        "C7DC nonzero XDATA7E20 must skip actual source",
+        "Original 4B91 zero downcount does not wrap under borrow branch"
+      ]
+    },
+    {
+      "id": "DIAG8AA-real-upstream-software7CFC-original-IRQ-before-DED7",
+      "source": [
+        {
+          "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+          "path": "research/boot/diag/original_858e_caller_irq_8aa.py",
+          "blob": "b8aa591709d6400d8b87853ac4cd45aa3c165257"
+        },
+        {
+          "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+          "path": "research/boot/diag/original_858e_callers_8aa.py",
+          "blob": "0d76bd586c3f11f51a66bdcc66ccd3eb1941de7b"
+        },
+        {
+          "commit": "ab9d10e89b28c0c5bfbcb5dff546f24ee82f8c69",
+          "path": "research/boot/diag/original_aux_source_irq_8z.py",
+          "blob": "dd52874f8620904237f520be08b8dcef4065680d"
+        },
+        {
+          "commit": "fa30b5f90f805f897bc852c054ce9d04cfca273e",
+          "path": "research/boot/diag/original_irq_event_8w.py",
+          "blob": "912068a63ab3a54b44a0604dcc8eae3e6634b45a"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/core/cpu.c",
+          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original SHA256; no hardware action or public original blob"
+        }
+      ],
+      "command": "python3 -B original_858e_caller_irq_8aa.py ORIGINAL_OWNER_ZIP; rerun and cmp",
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native": "ABI15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Real original root4B91 or C7DC invokes native LCALL858E then original x7CFC software writer, explicitly requested IRQ at actually reached PC8594, native original ISR/RETI, original DED7 CLR7C/7D/75 and return to actual caller",
+      "actual": "2048 original native same-CPU caller+explicit IRQ/RETI cases,106240 retired original instructions;256 original ISR auxiliary three-software-bit alterations under ordinary-byte modeled XDATA7CFC + matching IRAM34=03/47=0E, then 256 original DED7 full clears after ISR; final original bounded caller PC4BB4/C7EA, no post-IRQ CPU state mutation. Under virtual W1C source bit0 absent. Repeated original report byte-identical.",
+      "result_sha256": "57d086ac7443333c9f849e3a4169cb30ee6281c2ed469b544dfd24fa477b8126",
+      "limitations": [
+        "Original caller roots PC4B91/C7DC and independent D724 callsites are selected manually, with hypothetical XDATA7E20/3450/3417/7CFC and IRAM bit-seeds; not natural reset/physical USB ingress.",
+        "In the source→IRQ test only, original native CPU software IE=0x84 and virtual IE bit2 vector43 binding, request at PC8594, IRAM34/47 and MMIO status are synthetic. No real IRQ source/timing or silicon vector/enable proof.",
+        "W1C and ordinary-byte XDATA7CFC models are alternative counterfactual virtual bus semantics; no physical write side-effect measured.",
+        "Pinned native EMU ABI15 shares original code/virtual bus hypotheses across positive tests; reproducibility plus negative oracles do not independently validate real silicon behavior."
+      ],
+      "oracle": "Native actual caller PC/stack, original x7CFC software MOVX, explicitly staged IRQ/RETI at original PC8594 and original DED7 flag clear, exact site-scoped MMIO",
+      "engine": "Stock native ABI15 with explicitly synthetic IRQ source",
+      "negative_controls": [
+        "ISR auxiliary software triplet must not survive original subsequent DED7",
+        "Hypothetical W1C source cannot be assumed to set auxiliary bit0"
+      ]
+    },
+    {
+      "id": "DIAG8AA-original-C7DC-D713-distinct-function-E8-frontier",
+      "source": [
+        {
+          "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+          "path": "research/boot/diag/original_c7dc_e8_frontier_8aa.py",
+          "blob": "7bb7c94c9a8c8281d7366e1b8463ee3ef501952c"
+        },
+        {
+          "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+          "path": "research/boot/diag/original_858e_callers_8aa.py",
+          "blob": "0d76bd586c3f11f51a66bdcc66ccd3eb1941de7b"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/core/cpu.c",
+          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/runner.py",
+          "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original SHA256; no hardware action or public original blob"
+        }
+      ],
+      "command": "python3 -B original_c7dc_e8_frontier_8aa.py ORIGINAL_OWNER_ZIP; rerun and cmp",
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native": "ABI15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Original C7DC 7E20 gate→C7E2 LCALL858E→DED7→C7EA LCALL D713. D713 software bit08 clear jumps directly D723 RET and caller selects BB21; bit08 set reaches strict hardware SFR E8 frontier D71E without side effects. D724 is distinct separate function.",
+      "actual": "3072 bounded original source chains,97280 native retired instructions;1024 bit08-clear original D713 RET and IRAM68/69=BB21 at C7F3;2048 bit08-set original SFR E8 unmodeled-sfr exact PC D71E with unchanged CPU snapshot, no E8 write and no callback selection. D724 never executed as part of D713 in any case; both original CODE views equal and result reproducible byte-identically.",
+      "result_sha256": "5d0e5690865b9989b11448285703906d68b4acd3bea7ad1f6df94c071b365827",
+      "limitations": [
+        "Original caller roots PC4B91/C7DC and independent D724 callsites are selected manually, with hypothetical XDATA7E20/3450/3417/7CFC and IRAM bit-seeds; not natural reset/physical USB ingress.",
+        "W1C and ordinary-byte XDATA7CFC models are alternative counterfactual virtual bus semantics; no physical write side-effect measured.",
+        "Original D713 bit08-set SFR E8 PC D71E and separate original D724 bit0B-set SFR E8 PC D72F are intentionally STRICTLY UNMODELED; atomic trap at original instruction. No completed callback/side-effect claimed after either trap.",
+        "Pinned native EMU ABI15 shares original code/virtual bus hypotheses across positive tests; reproducibility plus negative oracles do not independently validate real silicon behavior."
+      ],
+      "oracle": "Original LCALL D713 from C7EA, JNB bit08 direct RET D723 versus strict native SFR E8 write refusal D71E, atomic CPU state and bounded original BB21 callback selection",
+      "engine": "Stock native ABI15 strict unknown hardware/SFR refusal",
+      "negative_controls": [
+        "D713 bit0B does not flow to separate original D724",
+        "D71E original unknown SFR must NOT be treated as completed write"
+      ]
+    },
+    {
+      "id": "DIAG8AA-original-D724-separate-literal-callers-E8-frontier",
+      "source": [
+        {
+          "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+          "path": "research/boot/diag/original_d724_sfr_e8_8aa.py",
+          "blob": "a73a5f5e01edab9c8def319c1bf600495dfd2011"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/core/cpu.c",
+          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/runner.py",
+          "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original SHA256; no hardware action or public original blob"
+        }
+      ],
+      "command": "python3 -B original_d724_sfr_e8_8aa.py ORIGINAL_OWNER_ZIP; rerun and cmp",
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native": "ABI15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Distinct original native D724 direct LCALL from 677F/6801: software bit0B clear direct native return; bit0B set native strict unmapped SFR E8 at D72F before CLR0B/RET, no firmware patch or SFR side effect.",
+      "actual": "256 bounded native cases/1152 original instructions,128 original caller+3 RETs when bit0B zero,128 exact PC D72F address E8 write refusals with CPU snapshot unchanged when bit0B one. Different from independent original D713 PC D71E. Repeated exact byte-identical results on both original W2 views and four register banks.",
+      "result_sha256": "97bbb9ed7a4c4a52ca403ef6421d23493b9ae32be70fe8339c2476e1066b01c9",
+      "limitations": [
+        "Original caller roots PC4B91/C7DC and independent D724 callsites are selected manually, with hypothetical XDATA7E20/3450/3417/7CFC and IRAM bit-seeds; not natural reset/physical USB ingress.",
+        "Original D713 bit08-set SFR E8 PC D71E and separate original D724 bit0B-set SFR E8 PC D72F are intentionally STRICTLY UNMODELED; atomic trap at original instruction. No completed callback/side-effect claimed after either trap.",
+        "Pinned native EMU ABI15 shares original code/virtual bus hypotheses across positive tests; reproducibility plus negative oracles do not independently validate real silicon behavior."
+      ],
+      "oracle": "Original literal LCALL D724 at two exact source PCs, bit0B JNB return and hardware-unmodeled SFR E8 atomic stop at D72F",
+      "engine": "Stock native ABI15 strict SFR policy",
+      "negative_controls": [
+        "D724 trap is not D713",
+        "No SFR write when unmodeled"
+      ]
+    },
+    {
+      "id": "DIAG8AA-original-native-reset-858E-finite-no-hit",
+      "source": [
+        {
+          "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+          "path": "research/boot/diag/natural_858e_provenance_8aa.py",
+          "blob": "5ff049ffc59fda14860bd2a6c50adfbe15efbd1c"
+        },
+        {
+          "commit": "33921afd46ef971321b8e613973c08d084641773",
+          "path": "research/boot/diag/natural_ie_gate_8x.py",
+          "blob": "9779557549a333d5aea222c60c184faa6c61b177"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/core/cpu.c",
+          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/runner.py",
+          "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/tools/w2_continuous_loop.py",
+          "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original SHA256; no hardware action or public original blob"
+        }
+      ],
+      "command": "python3 -B natural_858e_provenance_8aa.py ORIGINAL_OWNER_ZIP; rerun and cmp",
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native": "ABI15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Four stock-original modeled reset→foreground contexts run 64 full cycles each without IRQ input or injected PC; determine whether true 858E upstream caller PCs are reached in these FINITE fixtures and count true literal LCALL sites.",
+      "actual": "Four original native reset runs/256 full foreground turns,185600 executed original instructions; PC8663 original SETB EA once per context, PC7CDD 64 times per context. Zero hits to 4B91,4BAF,C7DC,C7E2,858E,8593,D713,D724 within these finite virtual status profiles only, NOT global unreachability proof. Exact W2 literal original LCALL858E=2, D713=19, D724=2 checked both original views; repeat byte-identical.",
+      "result_sha256": "7c094c7c7dcbed119483cac0edcefd86fb9386b9c31faec3ea7abc3e9f98d884",
+      "limitations": [
+        "Original caller roots PC4B91/C7DC and independent D724 callsites are selected manually, with hypothetical XDATA7E20/3450/3417/7CFC and IRAM bit-seeds; not natural reset/physical USB ingress.",
+        "Bounded natural-reset no-hit is only 4 original virtual startup contexts×64 foreground turns; not globally unreachable machine code or proof physical events cannot reach it.",
+        "Pinned native EMU ABI15 shares original code/virtual bus hypotheses across positive tests; reproducibility plus negative oracles do not independently validate real silicon behavior."
+      ],
+      "oracle": "Exact stock original PC watches over full finite native reset/foreground turns and strict literal callers in original CODE",
+      "engine": "Stock native ABI15 with pinned LoopBus/UartBoot virtual startup profiles",
+      "negative_controls": [
+        "No invented natural 858E caller hit under pinned baseline profiles"
+      ]
+    },
+    {
+      "id": "DIAG8AA-negative-caller-C7DC-x7e20",
+      "source": [
+        {
+          "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+          "path": "research/boot/diag/original_858e_callers_8aa.py",
+          "blob": "0d76bd586c3f11f51a66bdcc66ccd3eb1941de7b"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original SHA256; no hardware action or public original blob"
+        }
+      ],
+      "command": "python3 -B original_858e_callers_8aa.py ORIGINAL_OWNER_ZIP --wrong-callsite-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "Incorrect claim nonzero x7e20 still calls original 858E",
+      "actual": "Original native/assertion rejects this deliberately false interpretation (exit1, checked in private lab)",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; not real hardware negative evidence"
+      ],
+      "oracle": "Intentionally false hypothesis",
+      "engine": "Original native ABI15 or finite original byte audit",
+      "negative_controls": [
+        "Wrong oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AA-negative-caller-W1C",
+      "source": [
+        {
+          "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+          "path": "research/boot/diag/original_858e_callers_8aa.py",
+          "blob": "0d76bd586c3f11f51a66bdcc66ccd3eb1941de7b"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original SHA256; no hardware action or public original blob"
+        }
+      ],
+      "command": "python3 -B original_858e_callers_8aa.py ORIGINAL_OWNER_ZIP --wrong-source-W1C-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "Incorrect assumption modeled W1C write sets bit0 unconditionally",
+      "actual": "Original native/assertion rejects this deliberately false interpretation (exit1, checked in private lab)",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; not real hardware negative evidence"
+      ],
+      "oracle": "Intentionally false hypothesis",
+      "engine": "Original native ABI15 or finite original byte audit",
+      "negative_controls": [
+        "Wrong oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AA-negative-caller-zero",
+      "source": [
+        {
+          "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+          "path": "research/boot/diag/original_858e_callers_8aa.py",
+          "blob": "0d76bd586c3f11f51a66bdcc66ccd3eb1941de7b"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original SHA256; no hardware action or public original blob"
+        }
+      ],
+      "command": "python3 -B original_858e_callers_8aa.py ORIGINAL_OWNER_ZIP --wrong-zero-decrement-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "Incorrect 4B91 zero downcount wraps to FF",
+      "actual": "Original native/assertion rejects this deliberately false interpretation (exit1, checked in private lab)",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; not real hardware negative evidence"
+      ],
+      "oracle": "Intentionally false hypothesis",
+      "engine": "Original native ABI15 or finite original byte audit",
+      "negative_controls": [
+        "Wrong oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AA-negative-ISR-flag-persists",
+      "source": [
+        {
+          "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+          "path": "research/boot/diag/original_858e_caller_irq_8aa.py",
+          "blob": "b8aa591709d6400d8b87853ac4cd45aa3c165257"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original SHA256; no hardware action or public original blob"
+        }
+      ],
+      "command": "python3 -B original_858e_caller_irq_8aa.py ORIGINAL_OWNER_ZIP --wrong-persist-flags-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "Incorrect claim original ISR software flag survives subsequent DED7",
+      "actual": "Original native/assertion rejects this deliberately false interpretation (exit1, checked in private lab)",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; not real hardware negative evidence"
+      ],
+      "oracle": "Intentionally false hypothesis",
+      "engine": "Original native ABI15 or finite original byte audit",
+      "negative_controls": [
+        "Wrong oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AA-negative-ISR-W1C-sets",
+      "source": [
+        {
+          "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+          "path": "research/boot/diag/original_858e_caller_irq_8aa.py",
+          "blob": "b8aa591709d6400d8b87853ac4cd45aa3c165257"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original SHA256; no hardware action or public original blob"
+        }
+      ],
+      "command": "python3 -B original_858e_caller_irq_8aa.py ORIGINAL_OWNER_ZIP --wrong-W1C-source-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "Incorrect claim W1C virtual x7CFC source always enables aux ISR flags",
+      "actual": "Original native/assertion rejects this deliberately false interpretation (exit1, checked in private lab)",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; not real hardware negative evidence"
+      ],
+      "oracle": "Intentionally false hypothesis",
+      "engine": "Original native ABI15 or finite original byte audit",
+      "negative_controls": [
+        "Wrong oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AA-negative-D713-bit0B-priority",
+      "source": [
+        {
+          "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+          "path": "research/boot/diag/original_c7dc_e8_frontier_8aa.py",
+          "blob": "7bb7c94c9a8c8281d7366e1b8463ee3ef501952c"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original SHA256; no hardware action or public original blob"
+        }
+      ],
+      "command": "python3 -B original_c7dc_e8_frontier_8aa.py ORIGINAL_OWNER_ZIP --wrong-branch-priority-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "Incorrect D713 flow into independent D724 based on bit0B",
+      "actual": "Original native/assertion rejects this deliberately false interpretation (exit1, checked in private lab)",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; not real hardware negative evidence"
+      ],
+      "oracle": "Intentionally false hypothesis",
+      "engine": "Original native ABI15 or finite original byte audit",
+      "negative_controls": [
+        "Wrong oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AA-negative-D713-E8-bypass",
+      "source": [
+        {
+          "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+          "path": "research/boot/diag/original_c7dc_e8_frontier_8aa.py",
+          "blob": "7bb7c94c9a8c8281d7366e1b8463ee3ef501952c"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original SHA256; no hardware action or public original blob"
+        }
+      ],
+      "command": "python3 -B original_c7dc_e8_frontier_8aa.py ORIGINAL_OWNER_ZIP --wrong-frontier-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "Incorrect claim D713 bit08=1 completes without SFR E8 contract",
+      "actual": "Original native/assertion rejects this deliberately false interpretation (exit1, checked in private lab)",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; not real hardware negative evidence"
+      ],
+      "oracle": "Intentionally false hypothesis",
+      "engine": "Original native ABI15 or finite original byte audit",
+      "negative_controls": [
+        "Wrong oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AA-negative-D713-fallthrough",
+      "source": [
+        {
+          "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+          "path": "research/boot/diag/original_c7dc_e8_frontier_8aa.py",
+          "blob": "7bb7c94c9a8c8281d7366e1b8463ee3ef501952c"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original SHA256; no hardware action or public original blob"
+        }
+      ],
+      "command": "python3 -B original_c7dc_e8_frontier_8aa.py ORIGINAL_OWNER_ZIP --wrong-bit0b-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "Incorrect claim D713 bit08-clear falls into D724",
+      "actual": "Original native/assertion rejects this deliberately false interpretation (exit1, checked in private lab)",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; not real hardware negative evidence"
+      ],
+      "oracle": "Intentionally false hypothesis",
+      "engine": "Original native ABI15 or finite original byte audit",
+      "negative_controls": [
+        "Wrong oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AA-negative-D713-trapped-E8-effect",
+      "source": [
+        {
+          "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+          "path": "research/boot/diag/original_c7dc_e8_frontier_8aa.py",
+          "blob": "7bb7c94c9a8c8281d7366e1b8463ee3ef501952c"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original SHA256; no hardware action or public original blob"
+        }
+      ],
+      "command": "python3 -B original_c7dc_e8_frontier_8aa.py ORIGINAL_OWNER_ZIP --wrong-SFR-effect-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "Incorrect claim unmodeled native E8 write changed SFR",
+      "actual": "Original native/assertion rejects this deliberately false interpretation (exit1, checked in private lab)",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; not real hardware negative evidence"
+      ],
+      "oracle": "Intentionally false hypothesis",
+      "engine": "Original native ABI15 or finite original byte audit",
+      "negative_controls": [
+        "Wrong oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AA-negative-D724-is-D713",
+      "source": [
+        {
+          "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+          "path": "research/boot/diag/original_d724_sfr_e8_8aa.py",
+          "blob": "a73a5f5e01edab9c8def319c1bf600495dfd2011"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original SHA256; no hardware action or public original blob"
+        }
+      ],
+      "command": "python3 -B original_d724_sfr_e8_8aa.py ORIGINAL_OWNER_ZIP --wrong-D724-is-D713-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "Incorrect D724 E8 PC equals D713 SFR frontier",
+      "actual": "Original native/assertion rejects this deliberately false interpretation (exit1, checked in private lab)",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; not real hardware negative evidence"
+      ],
+      "oracle": "Intentionally false hypothesis",
+      "engine": "Original native ABI15 or finite original byte audit",
+      "negative_controls": [
+        "Wrong oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AA-negative-D724-bit0B-clear-trap",
+      "source": [
+        {
+          "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+          "path": "research/boot/diag/original_d724_sfr_e8_8aa.py",
+          "blob": "a73a5f5e01edab9c8def319c1bf600495dfd2011"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original SHA256; no hardware action or public original blob"
+        }
+      ],
+      "command": "python3 -B original_d724_sfr_e8_8aa.py ORIGINAL_OWNER_ZIP --wrong-no-branch-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "Incorrect D724 bit0B=0 execution reaches SFR E8",
+      "actual": "Original native/assertion rejects this deliberately false interpretation (exit1, checked in private lab)",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; not real hardware negative evidence"
+      ],
+      "oracle": "Intentionally false hypothesis",
+      "engine": "Original native ABI15 or finite original byte audit",
+      "negative_controls": [
+        "Wrong oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AA-negative-D724-trapped-E8-effect",
+      "source": [
+        {
+          "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+          "path": "research/boot/diag/original_d724_sfr_e8_8aa.py",
+          "blob": "a73a5f5e01edab9c8def319c1bf600495dfd2011"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original SHA256; no hardware action or public original blob"
+        }
+      ],
+      "command": "python3 -B original_d724_sfr_e8_8aa.py ORIGINAL_OWNER_ZIP --wrong-trap-side-effect-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "Incorrect native unmodeled E8 side-effect after trap",
+      "actual": "Original native/assertion rejects this deliberately false interpretation (exit1, checked in private lab)",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; not real hardware negative evidence"
+      ],
+      "oracle": "Intentionally false hypothesis",
+      "engine": "Original native ABI15 or finite original byte audit",
+      "negative_controls": [
+        "Wrong oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AA-negative-natural-call-invented",
+      "source": [
+        {
+          "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+          "path": "research/boot/diag/natural_858e_provenance_8aa.py",
+          "blob": "5ff049ffc59fda14860bd2a6c50adfbe15efbd1c"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288 B original SHA256; no hardware action or public original blob"
+        }
+      ],
+      "command": "python3 -B natural_858e_provenance_8aa.py ORIGINAL_OWNER_ZIP --wrong-naturally-called-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "Incorrect natural 858E hit in 256 pinned foreground turns",
+      "actual": "Original native/assertion rejects this deliberately false interpretation (exit1, checked in private lab)",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; not real hardware negative evidence"
+      ],
+      "oracle": "Intentionally false hypothesis",
+      "engine": "Original native ABI15 or finite original byte audit",
+      "negative_controls": [
+        "Wrong oracle rejected"
+      ]
+    }
+  ],
+  "limitations": [
+    "Original caller roots PC4B91/C7DC and independent D724 callsites are selected manually, with hypothetical XDATA7E20/3450/3417/7CFC and IRAM bit-seeds; not natural reset/physical USB ingress.",
+    "In the source→IRQ test only, original native CPU software IE=0x84 and virtual IE bit2 vector43 binding, request at PC8594, IRAM34/47 and MMIO status are synthetic. No real IRQ source/timing or silicon vector/enable proof.",
+    "W1C and ordinary-byte XDATA7CFC models are alternative counterfactual virtual bus semantics; no physical write side-effect measured.",
+    "Original D713 bit08-set SFR E8 PC D71E and separate original D724 bit0B-set SFR E8 PC D72F are intentionally STRICTLY UNMODELED; atomic trap at original instruction. No completed callback/side-effect claimed after either trap.",
+    "Bounded natural-reset no-hit is only 4 original virtual startup contexts×64 foreground turns; not globally unreachable machine code or proof physical events cannot reach it.",
+    "Pinned native EMU ABI15 shares original code/virtual bus hypotheses across positive tests; reproducibility plus negative oracles do not independently validate real silicon behavior.",
+    "No actual USB reconnect, HDD head parking, SATA/ATA completion, SPI recovery/flashing, electrical isolation, or hardware register semantics shown. ADR0004 EQ1/2 NOT ADMITTED, EQ3 BLOCKED, G0/G3 and four F03/F05 findings unchanged."
+  ],
+  "negative_results": [
+    "No real physical SFR E8 register mapping/side effect qualified. D713 PC D71E and separate D724 PC D72F correctly trap on native SFR E8 write; no success or callback after trap.",
+    "Natural original reset model four bounded profiles×64 turns did NOT visit PC858E and its recovered actual callers; global unreachability or actual host-event source is not inferred.",
+    "Same CPU synthetic IRQ at original source PC8594 does not prove real USB event, automatic IRQ arrival, IE-bit2→vector43 silicon mapping or actual XDATA7CFC write semantics.",
+    "EQ1 stock-independent backup/restore review remains paper-only NOT ADMITTED; EQ2 and EQ3 not admitted/blocked, AUDIT findings unchanged."
+  ],
+  "consumers": [
+    "LEAD",
+    "AUDIT",
+    "INT",
+    "W01",
+    "EMU",
+    "GHIDRA",
+    "CLASSIC",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "1203dcee3580abd167d14764e01c25a203c88521",
+    "path": "research/boot/diag/HANDOFF.md",
+    "blob": "05c8660c2284dccbfcf617816294034f5f250c5a"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

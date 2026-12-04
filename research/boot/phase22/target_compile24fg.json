@@ -1,0 +1,22 @@
+{
+  "phase": "24F-G",
+  "compiler": "SDCC 4.5.0 #15242",
+  "command": "-mmcs51 --model-small --std-c11 --opt-code-size --nostdinc with pinned include/mcs51 and include -c",
+  "objects": [
+    {
+      "source": "jm_w2_foreground24.c",
+      "blob": "09b62c06a119bda9b7c3682829680be9ea329016",
+      "rel_text_bytes": 9437,
+      "rel_sha256": "414898dae56a4739f91cc505d41484b704ec56af2f229df8fc1a3084953ef98b",
+      "outcome": "pass"
+    },
+    {
+      "source": "jm_w2_status24.c",
+      "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99",
+      "rel_text_bytes": 15067,
+      "rel_sha256": "c42adb7e71e39784d75883cebcab48dc7120070a2cd95a7541795607a7b0facf",
+      "outcome": "pass"
+    }
+  ],
+  "scope": "individual source-only compile via lowercase w01 runner; no joint link or execution; object lengths are textual REL, not deployed code bytes"
+}

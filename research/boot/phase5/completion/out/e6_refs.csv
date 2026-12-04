@@ -1,0 +1,14 @@
+bank,w1_offset,operand_kind,instruction,candidate_boundary
+0,3B67,direct byte E6,"MOV A,0xE6",True
+0,6A55,bit ACC.6,"JNB 0xE6,0x6A5D",True
+0,73B1,direct byte E6,"MOV 0x96,0xE6",True
+0,760F,bit ACC.6,"JNB 0xE6,0x7675",True
+0,9022,direct byte E6,"MOV A,0xE6",True
+0,A06B,direct byte E6,"MOV A,0xE6",True
+0,A07B,direct byte E6,"MOV A,0xE6",True
+0,AB15,direct byte E6,"MOV 0x96,0xE6",True
+0,ACC4,direct byte E6,"MOV 0x96,0xE6",True
+0,0E77,raw write-shaped pattern,"MOV 0xE6,R2",False
+1,07FF,bit ACC.6,"JNB 0xE6,0x0809",True
+1,1364,bit ACC.6,"JNB 0xE6,0x136C",True
+1,1C00,direct byte E6,"MOV A,0xE6",True

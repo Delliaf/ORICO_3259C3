@@ -1,0 +1,62 @@
+{
+  "schema": "W01 incremental reconstruction registry",
+  "phase": "23J.3a",
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "scope": "W2 local checkpoint, not a full inventory",
+  "blocks": [
+    {
+      "address": "C452",
+      "contract": "IDENTIFY preparation",
+      "comparisons": 24,
+      "status": "host C vs generated reference pass",
+      "target_link": false,
+      "native": false,
+      "physical": false
+    },
+    {
+      "address": "A11D/C27D",
+      "contract": "EC descriptor staging",
+      "comparisons": 72,
+      "status": "host C vs generated reference pass",
+      "target_link": false,
+      "native": false,
+      "physical": false
+    },
+    {
+      "address": "B70E",
+      "contract": "completion poll",
+      "comparisons": 288,
+      "status": "host C vs generated reference pass",
+      "target_link": false,
+      "native": false,
+      "physical": false
+    },
+    {
+      "address": "BA82",
+      "contract": "completion accounting",
+      "comparisons": 384,
+      "status": "host C vs generated reference pass",
+      "target_link": false,
+      "native": false,
+      "physical": false
+    },
+    {
+      "address": "20A1",
+      "contract": "mode0E B1 field",
+      "comparisons": 216,
+      "status": "host C vs generated reference pass",
+      "target_link": false,
+      "native": false,
+      "physical": false
+    }
+  ],
+  "open": [
+    "B907/D883/BE70 callback replay",
+    "18CF validity",
+    "3600 physical DMA producer",
+    "IRQ",
+    "4C00 RPM writer",
+    "5DB6 data response",
+    "physical LUN/port mapping"
+  ]
+}

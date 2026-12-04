@@ -1,0 +1,13 @@
+# DIAG.7f — selected bench report and Flash modes in the offline workbench
+
+Base f320a752d49e76ab456628b31eb341d8ccc03395. Only DIAG paths. Existing orico_diagnostics.py extended, no second application. Modes:
+- `python orico_diagnostics.py bench USB_BENCH_MMIO_021.json`
+- `python orico_diagnostics.py bench USB_BENCH_EXTENDED_SELECTED.json --second USB_BENCH_MMIO_021.json`
+- `python orico_diagnostics.py flash /owner-local/pass1.bin --second /owner-local/pass2.bin`
+- Existing GUI mode selector includes bench and flash, second-file field also used by UART catalog; old --catalog remains compatible. Flash mismatch emits JSON and exits 1; input or export error exits 2. Equal bytes never suffice without baseline digest. No image copy/write, no hardware transport.
+
+Exact existing source blob a2dbf7c22f44bbfdb1b1f87d7f599b1f48ed6aa4; modified source 5ea319e4cea0c926000f0ec8719b6a143cfab65f; new test b7df9baebffc0de4d3133b01b408672c22dbc273. Three existing sanitized report blobs reproduced locally exactly: RAM_SELECTED 76fdd9ccd85f0c52f8dba9e7afce2d91bbb8c8d7, EXTENDED_SELECTED 39f483f90a1a4499464c9f62c0a1e9480d535149, MMIO_021 70d96b9b881823e01ad2404a2739203575f81baa. Python 3.13.5 targeted suite 8/8 PASS twice, exits 0; py_compile PASS. Existing unrelated decoder imports were stubbed in local targeted test process only (diagnostic_decode.KINDS=('vpd',), diag_session, uart_timing, trace_adapters empty), no calls to them in new paths. Reproduce in full checkout: python -m unittest -v test_bench_evidence test_bench_workbench; full old suite, Windows/Tk rendering and original Flash byte verification NOT RUN. New test imports actual workbench, no stubs in repository. Published source/test blob checked before update.
+
+Three report inputs: 285/577/589 GOOD claimed by previous physical trials; power projection W2 XDATA 4C6D..71=0100001770 and 3508=02 same in all three. No proof of runtime timer or reset state. MMIO 7CFF=17, 7058=54, 7059=00, 7026=00, 50E2=00, 714C=00 only reported in 0.2.1. 342C/342E selected values appear in 0.2.1 but 0.2.0 selected field map does not include them (separate historical changes list); mark missing in comparator instead of inferring. Do not copy D000 image to W1 RAM or 34F8 saved context to public export. Historical evidence not new live operation approval.
+
+Next: full-checkout regression, hardware capability registry refinement and event acquisition design. W05 3414 transient failure may vanish within same turn; do not infer no errors from slow polling. Existing 021 one-disk idle observations cannot prove two-port ownership. No physical commands, private input, new CI, ATL, other paths, or release approval.

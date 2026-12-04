@@ -1,0 +1,1 @@
+Phase 3 of W01. Research only; see REPORT_PHASE3_RU.md and HANDOFF.md. Original analysis tools, compact findings, selected pseudocode and local test summary only. Generated complete listings, graphs, proprietary images and raw firmware remain owner-local. Reproduction requires phase2 tools and owner-local inputs. No firmware or hardware changes. No merge or release approval.

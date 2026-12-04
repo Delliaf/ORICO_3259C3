@@ -1,0 +1,14 @@
+{
+  "phase": "24I",
+  "prior": "reconstruction_registry24h.json",
+  "scope": "bounded normal queue admission and idle/deferred gates",
+  "comparisons": 616,
+  "compile": "PASS individual",
+  "open": [
+    "connected status-to-next-command lifecycle",
+    "full queue ownership and async ingress",
+    "other data/recovery routes",
+    "target composition and actual IRQ/ABI"
+  ],
+  "physical": "NOT RUN"
+}

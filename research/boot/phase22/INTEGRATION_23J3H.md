@@ -1,0 +1,2 @@
+# Parallel publication
+Test dependency 25008a3dfa9b906d447ce8c620d732aa5cfc1b40; new parent 31f2326ff2680b14a12af76447eb00b94361a382 changes only research/boot/diag/HANDOFF.md, REPORT_W1_CALLBACKS.md, W1_CALLBACK_RESULTS.json, audit_w1_callbacks.py. Reviewed new DIAG handoff: 6880 local W1 callback/guard/scheduler prefix scenarios; no node-producer or hardware proof. Resource priority local private inputs, existing CI for non-private tests, ATL exceptional. No changes to tested W01 files. Preserved parallel commit, no force push.

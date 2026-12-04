@@ -1,0 +1,117 @@
+{
+  "case_count": 5,
+  "cases": [
+    {
+      "case": "no_peripheral_refresh",
+      "owner": 2,
+      "remaining_header_6313": 39,
+      "reply_first12": "2122232425262728292a2b2c",
+      "reply_tail4": "a4b5c6d7"
+    },
+    {
+      "case": "two_stages_no_completion",
+      "first_owner": 1,
+      "observed_owner": 2,
+      "observed_reply": "5152535455565758595a5b5ca4b5c6d7"
+    },
+    {
+      "case": "pending_stage_then_jm_d211_stage",
+      "owner": 15,
+      "reply_zero": true
+    },
+    {
+      "case": "pending_stage_then_jm_d5ed_stage",
+      "owner": 15,
+      "reply_zero": true
+    },
+    {
+      "case": "full_reply_and_duplicate_completion",
+      "first_copy": "707172737475767778797a7b7c7d7e7f",
+      "first_owner": 5,
+      "second_owner": 0,
+      "second_reply_zero": true
+    }
+  ],
+  "gate_truth_table": [
+    {
+      "632c_bit1": 0,
+      "7098_bit0": 0,
+      "7098_bit5": 0,
+      "exceptional_b71c_can_call": false,
+      "seven_ordinary_cc8e_can_call": false
+    },
+    {
+      "632c_bit1": 1,
+      "7098_bit0": 0,
+      "7098_bit5": 0,
+      "exceptional_b71c_can_call": false,
+      "seven_ordinary_cc8e_can_call": false
+    },
+    {
+      "632c_bit1": 0,
+      "7098_bit0": 0,
+      "7098_bit5": 1,
+      "exceptional_b71c_can_call": true,
+      "seven_ordinary_cc8e_can_call": false
+    },
+    {
+      "632c_bit1": 1,
+      "7098_bit0": 0,
+      "7098_bit5": 1,
+      "exceptional_b71c_can_call": false,
+      "seven_ordinary_cc8e_can_call": false
+    },
+    {
+      "632c_bit1": 0,
+      "7098_bit0": 1,
+      "7098_bit5": 0,
+      "exceptional_b71c_can_call": false,
+      "seven_ordinary_cc8e_can_call": true
+    },
+    {
+      "632c_bit1": 1,
+      "7098_bit0": 1,
+      "7098_bit5": 0,
+      "exceptional_b71c_can_call": false,
+      "seven_ordinary_cc8e_can_call": true
+    },
+    {
+      "632c_bit1": 0,
+      "7098_bit0": 1,
+      "7098_bit5": 1,
+      "exceptional_b71c_can_call": true,
+      "seven_ordinary_cc8e_can_call": true
+    },
+    {
+      "632c_bit1": 1,
+      "7098_bit0": 1,
+      "7098_bit5": 1,
+      "exceptional_b71c_can_call": false,
+      "seven_ordinary_cc8e_can_call": true
+    }
+  ],
+  "hardware_or_irq_dma_evidence": false,
+  "input_parent_map_sha256": "37ce4983ba6af5562075379db0220a78b1db438ee0936941d076f78e2ab706ab",
+  "level": "reconstructed_source_composition_only",
+  "limits": "Deliberate fixture schedules; no evidence that overlapping commands, omitted DMA, duplicated completions or zero timing are reachable on real silicon. GCC executes W01 bounded semantic C, not original bytes. Guard rows are derived from Phase24Y lexical evidence, not live MMIO.",
+  "negative_controls": [
+    {
+      "failure": "12/16 suffix freshness assumption violated",
+      "name": "short_reply_copy_12",
+      "rejected": true
+    },
+    {
+      "failure": "reply owner snapshot must precede clearing",
+      "name": "premature_owner_clear",
+      "rejected": true
+    },
+    {
+      "failure": "mailbox not cleared up to 6312",
+      "name": "incomplete_mailbox_clear",
+      "rejected": true
+    }
+  ],
+  "original_equivalent_unit_blob": "f375b456140778b8ff50d516220c2baa93851115",
+  "original_reference_new_native_execution": false,
+  "phase": "24Z"
+}

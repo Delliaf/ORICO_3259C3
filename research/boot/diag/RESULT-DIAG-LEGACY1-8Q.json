@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-DIAG-LEGACY1-8Q",
+  "revision": 1,
+  "task_id": "legacy-1",
+  "role": "DIAG",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W01-mptool-deep",
+  "checkpoint": "bde6e3cf63ae55f2a55227ece4881cd33c90f1c1",
+  "source": [
+    {
+      "commit": "bde6e3cf63ae55f2a55227ece4881cd33c90f1c1",
+      "path": "research/boot/diag/indirect_inventory_8q.py",
+      "blob": "ab6094249407f64a9f3d502808214873cd0ee068"
+    },
+    {
+      "commit": "bde6e3cf63ae55f2a55227ece4881cd33c90f1c1",
+      "path": "research/boot/diag/indirect_lifecycle_8q.py",
+      "blob": "01d212cbffa0aead82f0ee5ffe29ffc362a2a887"
+    },
+    {
+      "commit": "bde6e3cf63ae55f2a55227ece4881cd33c90f1c1",
+      "path": "research/boot/diag/indirect_foreground_8q.py",
+      "blob": "d54284a58d35103408d5c579952ce24cd38d09a0"
+    },
+    {
+      "commit": "bde6e3cf63ae55f2a55227ece4881cd33c90f1c1",
+      "path": "research/boot/diag/REPORT_DIAG8Q.md",
+      "blob": "0ffc1ed0d7a7360bfb1d96c871d4b3048f9da626"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+      "path": "emulator/core/session.c",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+      "path": "emulator/hardware/bus.py",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+      "path": "emulator/memory/code_map.py",
+      "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+    },
+    {
+      "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+      "path": "emulator/tools/w2_bab8.py",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+      "path": "emulator/docs/E4A_W2_RECONNECT_NATIVE.md",
+      "blob": "14b30b6f122345238699709d0abe78cc05493ed0"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Verified original owner backup ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "two byte-identical 524288-byte images match unchanged original stock baseline, read only in private DIAG scratch."
+    }
+  ],
+  "claims": [
+    "DIAG.8q@1"
+  ],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "DIAG8Q-raw-xref-inventory",
+      "source": [
+        {
+          "commit": "bde6e3cf63ae55f2a55227ece4881cd33c90f1c1",
+          "path": "research/boot/diag/indirect_inventory_8q.py",
+          "blob": "ab6094249407f64a9f3d502808214873cd0ee068"
+        },
+        {
+          "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+          "path": "emulator/core/cpu.c",
+          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Verified original owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two byte-identical 524288-byte images match unchanged original stock baseline, read only in private DIAG scratch."
+        }
+      ],
+      "command": "python3 -B indirect_inventory_8q.py OWNER_LOCAL/original.zip; repeat and cmp",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Identical W2 views with six exact D2DB literal writers, two BB21 writers and no raw direct D2DB LCALL/LJMP pattern",
+      "actual": "6 D2DB at 4A48/B8C9/C75D/C787/CE04/DD89;2 BB21 at C7ED/D2E5;0 direct patterns; two views identical",
+      "result_sha256": "28d8867d1b41201e852e7b2c7d09acc869792d58451581b24a9195367724303e",
+      "limitations": [
+        "Raw exact-byte scanner, not comprehensive semantic caller reachability."
+      ],
+      "oracle": "Exact original opcode-byte pattern and both-view equality",
+      "engine": "SHA-gated stock binary scanner",
+      "negative_controls": [
+        "No raw direct-call/jump D2DB pattern"
+      ]
+    },
+    {
+      "id": "DIAG8Q-direct-dispatch-then-next",
+      "source": [
+        {
+          "commit": "bde6e3cf63ae55f2a55227ece4881cd33c90f1c1",
+          "path": "research/boot/diag/indirect_lifecycle_8q.py",
+          "blob": "01d212cbffa0aead82f0ee5ffe29ffc362a2a887"
+        },
+        {
+          "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+          "path": "emulator/core/cpu.c",
+          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+        },
+        {
+          "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+          "path": "emulator/core/session.c",
+          "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+        },
+        {
+          "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+          "path": "emulator/runner.py",
+          "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Verified original owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two byte-identical 524288-byte images match unchanged original stock baseline, read only in private DIAG scratch."
+        }
+      ],
+      "command": "python3 -B indirect_lifecycle_8q.py OWNER_LOCAL/original.zip; repeat and cmp",
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native": "ABI15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Original setter -> 7CD0/5AE6 native indirect branch; D2DB callbacks return and set BB21 for explicitly staged next dispatcher turn",
+      "actual": "56/56 targets;48 D2DB callbacks returned,48 later explicit dispatcher entries reach BB21,1680 positive original instructions;8 TI observation injections for C75D path",
+      "result_sha256": "d9eee8d2b7f72fb30fe281d8ed0c7ad81941f1049799eb72bcbc9eeb0fee9c12",
+      "limitations": [
+        "Inputs at setter entry and foreground suffix 7C7B are explicitly staged, as is second foreground invocation; not proven reset/IRQ/ordinary dispatch reachability.",
+        "XDATA[2] bit4=1 or 0 and UART TI readiness are synthetic bounded observations, not qualified physical connectedness or measured timing."
+      ],
+      "oracle": "Exact CPU PC/DPTR/stack/pointer invariants and selected original opcodes",
+      "engine": "Native ABI15 W2-reconnect profile, unmodified original bytes",
+      "negative_controls": [
+        "C7ED alternate target BB21, not D2DB"
+      ]
+    },
+    {
+      "id": "DIAG8Q-foreground-suffix-bridge",
+      "source": [
+        {
+          "commit": "bde6e3cf63ae55f2a55227ece4881cd33c90f1c1",
+          "path": "research/boot/diag/indirect_foreground_8q.py",
+          "blob": "d54284a58d35103408d5c579952ce24cd38d09a0"
+        },
+        {
+          "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+          "path": "emulator/core/cpu.c",
+          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+        },
+        {
+          "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+          "path": "emulator/core/session.c",
+          "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+        },
+        {
+          "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+          "path": "emulator/runner.py",
+          "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+        },
+        {
+          "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+          "path": "emulator/hardware/bus.py",
+          "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+        },
+        {
+          "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+          "path": "emulator/memory/code_map.py",
+          "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+        },
+        {
+          "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+          "path": "emulator/tools/w2_bab8.py",
+          "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+        },
+        {
+          "commit": "b85765526927ecde7bf4698ca8e705e8b1601b34",
+          "path": "emulator/docs/E4A_W2_RECONNECT_NATIVE.md",
+          "blob": "14b30b6f122345238699709d0abe78cc05493ed0"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Verified original owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two byte-identical 524288-byte images match unchanged original stock baseline, read only in private DIAG scratch."
+        }
+      ],
+      "command": "python3 -B indirect_foreground_8q.py OWNER_LOCAL/original.zip; repeat and cmp",
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native": "ABI15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Original suffix 7C7B with explicit XDATA2 bit4 admits bounded scheduler callback; bit4-clear path refuses unmodeled 7054 without fabricated read.",
+      "actual": "56/56 suffix-to-selected-pointer,48/48 D2DB complete return and set BB21,48/48 explicit second suffix to BB21,2096 positive original instructions,8/8 strict negative 7C85/7054 refusals, replay bit-identical",
+      "result_sha256": "564cc4c0c446ba52b251672d2a99593a8d7f8016e6514908e6cec4ddb47d2b92",
+      "limitations": [
+        "Inputs at setter entry and foreground suffix 7C7B are explicitly staged, as is second foreground invocation; not proven reset/IRQ/ordinary dispatch reachability.",
+        "XDATA[2] bit4=1 or 0 and UART TI readiness are synthetic bounded observations, not qualified physical connectedness or measured timing.",
+        "Strict failure at PC7C85/XDATA7054 on bit4-clear path limits only this finite branch, not complete system behaviour.",
+        "No firmware changes, hardware action, release, or EQ admission; unknown peripheral semantics remain open."
+      ],
+      "oracle": "Native original path PC, SFR SP, IRAM pointer, DPTR, synthetic link gate and strict failure invariants",
+      "engine": "Native ABI15 with strict one-byte XDATA2 fixture, source-only",
+      "negative_controls": [
+        "8 bit4=0 paths stopped at 7C85/XDATA7054 without admission",
+        "C7ED selects different callback target"
+      ]
+    },
+    {
+      "id": "DIAG8Q-wrong-target-oracle",
+      "source": [
+        {
+          "commit": "bde6e3cf63ae55f2a55227ece4881cd33c90f1c1",
+          "path": "research/boot/diag/indirect_foreground_8q.py",
+          "blob": "d54284a58d35103408d5c579952ce24cd38d09a0"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Verified original owner backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two byte-identical 524288-byte images match unchanged original stock baseline, read only in private DIAG scratch."
+        }
+      ],
+      "command": "python3 -B indirect_foreground_8q.py OWNER_LOCAL/original.zip --wrong-dispatch-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "Incorrect expectation that original C7ED sets D2DB must fail",
+      "actual": "AssertionError: bad literal writer at C7ED (decimal 51181), exit1",
+      "result_sha256": null,
+      "limitations": [
+        "Expected negative control only."
+      ],
+      "oracle": "Intentional wrong target oracle",
+      "engine": "Native ABI15 fixture",
+      "negative_controls": [
+        "Incorrect callback identity rejected before execution"
+      ]
+    }
+  ],
+  "limitations": [
+    "Inputs at setter entry and foreground suffix 7C7B are explicitly staged, as is second foreground invocation; not proven reset/IRQ/ordinary dispatch reachability.",
+    "XDATA[2] bit4=1 or 0 and UART TI readiness are synthetic bounded observations, not qualified physical connectedness or measured timing.",
+    "Strict failure at PC7C85/XDATA7054 on bit4-clear path limits only this finite branch, not complete system behaviour.",
+    "No firmware changes, hardware action, release, or EQ admission; unknown peripheral semantics remain open."
+  ],
+  "negative_results": [
+    "Actual reset/IRQ/event path into any literal setter remains unproven.",
+    "SFR E8 physical effects, actual link and timer/USB/power consequences unproven."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "W01",
+    "EMU",
+    "GHIDRA",
+    "CLASSIC",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "bde6e3cf63ae55f2a55227ece4881cd33c90f1c1",
+    "path": "research/boot/diag/HANDOFF.md",
+    "blob": "7749459d41a71dce2f939ebaa2ac7022570341f4"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

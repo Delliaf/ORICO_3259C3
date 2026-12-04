@@ -1,0 +1,34 @@
+--- a/orico_usb_trial.py
++++ b/orico_usb_trial.py
+@@ -2,2 +2,2 @@
+-"""ORICO JMS561U USB bench trial 0.4.0. Windows 11; standard library only.
+-One expendable disk only. Automatic previously observed C3, E0 and fixed four-byte XDATA on matching profile; no sector I/O, firmware, arbitrary MMIO or resets.
++"""ORICO JMS561U USB bench trial 0.5.0. Windows 11; standard library only.
++One expendable disk only. Default 0.5.0 performs standard read-only metadata and power tests; no sector I/O, firmware writes, vendor requests or resets. Legacy helpers retained for offline regression.
+@@ -18 +18 @@
+-VERSION = '0.4.0'
++VERSION = '0.5.0'
+@@ -26,0 +27 @@
++import standard_batch as standard
+@@ -59,0 +61 @@
++    if name in standard.NEW_OPS:return standard.command(name)
+@@ -124,0 +127 @@
++    if name in standard.NEW_OPS:return standard.decode(name,b)
+@@ -423 +426 @@
+-def run_trial(path, connected=True, enable_monitor=False, enable_extended=False, port_compare=False, foreground_test=False, auto_logical=False, power_preflight=False):
++def run_trial(path, connected=True, enable_monitor=False, enable_extended=False, port_compare=False, foreground_test=False, auto_logical=False, power_preflight=False, standard_batch=False):
+@@ -437,0 +441 @@
++    if standard_batch and not power_preflight: raise ValueError("standard batch requires power preflight")
+@@ -574 +578,8 @@
+-                r['state']=power.capture(scsi,r,save);return
++                r['state']=power.capture(scsi,r,save)
++                if r['state']!='complete' or not standard_batch:return
++                print('Additional standard metadata tests (MODE SENSE 6/10, REPORT LUNS). New forms not yet hardware-qualified; only one expendable disk. No writes. Enter skips.')
++                if input('Type STANDARD to continue: ').strip().upper()!='STANDARD':
++                    r['standard_batch_authorized']=False;save();return
++                r['standard_batch_authorized']=True;r['trial_mode']='standard_metadata_batch'
++                r['blocked_tests']['vendor']='not used in standard metadata batch';r['blocked_tests']['RAM_MMIO']='not used in standard metadata batch';save()
++                r['state']=standard.capture(scsi,r,save);return
+@@ -700 +711 @@
+-    path=Path.cwd()/('ORICO_USB_REPORT_'+dt.datetime.now().strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:6]+'.json');run_trial(path,port_compare=True,auto_logical=True,power_preflight=True)
++    path=Path.cwd()/('ORICO_USB_REPORT_'+dt.datetime.now().strftime('%Y%m%d_%H%M%S')+'_'+uuid.uuid4().hex[:6]+'.json');run_trial(path,port_compare=True,auto_logical=True,power_preflight=True,standard_batch=True)

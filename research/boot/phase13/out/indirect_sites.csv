@@ -1,0 +1,26 @@
+bank,site,reachability,source,literal_targets_count,literal_targets,limitations
+0,7CCB,candidate,inline constant return,5,0501;3AFA;3B04;96A7;A372,stack-derived return for known callsites
+0,7D00,candidate,inline switch,79,0DF7;0DFD;0E9E;0EB7;0ED0;0EE8;0F01;0F32;0F41;0F61;0F70;0F93;0FA2;0FC5;0FD5;0FEF;1008;102B;1044;105D;1076;108F;10B5;10BE;10CE;10EA;10FD;1106;110F;1123;1136;113F;1142;1189;11C1;11C4;11D9;11E1;11F9;1208;128A;12A7;147B;1526;15A1;15EA;1618;1623;1630;1633;16BC;16DB;1702;1722;174F;17A8;17BC;17DC;17E1;17EC;17F1;4770;4791;4794;479B;47AE;47D0;47D6;47DC;4822;482C;89EE;89FB;8A06;8A18;8A1F;8A2B;8A32;8A39,known inline switch tables; phase12 tests
+0,93EB,candidate,XDATA linked list,13,A4F5;A747;A861;AA8D;AB15;ABD1;ABF1;AC1E;AC2D;AC4B;ACC4;AD44;ADA0,literal registered callbacks; list contents dynamic
+0,A51A,candidate,direct 41:42,9,83B0;8839;8B32;8C1A;A430;A91F;ABE1;AD99;ADAB,literal candidate set only; runtime context and dynamic stores not proven
+0,A766,candidate,direct 54:55,16,87B2;89C3;8BA7;8E32;91C7;92BC;96C4;9920;9B91;A0CB;A317;A390;A3B8;A7AA;ADA8;ADA9,literal candidate set only; runtime context and dynamic stores not proven
+0,A87C,candidate,direct 56:57,15,29E3;75C1;7782;8311;8AB9;8F5B;9438;9819;98DF;9B57;9C3F;9FA5;A4CE;ADA6;ADA7,literal candidate set only; runtime context and dynamic stores not proven
+0,AAA0,candidate,direct 5E:5F,3,3964;4C1E;A9B0,literal candidate set only; runtime context and dynamic stores not proven
+0,AB25,candidate,direct 4E:4F,3,467D;9D22;9D5A,literal candidate set only; runtime context and dynamic stores not proven
+0,AB37,candidate,direct B3:B2,29,0016;0C94;30F5;511F;5B8D;5D44;6D5B;79FC;7B8A;7E77;81CE;88BE;8941;8C8B;906B;9171;974F;9794;9BCB;9C05;9C78;9E9F;A26C;A2C4;A3E0;A408;A5B0;A905;AC76,literal candidate set only; runtime context and dynamic stores not proven
+0,AB49,candidate,direct B3:B2,29,0016;0C94;30F5;511F;5B8D;5D44;6D5B;79FC;7B8A;7E77;81CE;88BE;8941;8C8B;906B;9171;974F;9794;9BCB;9C05;9C78;9E9F;A26C;A2C4;A3E0;A408;A5B0;A905;AC76,literal candidate set only; runtime context and dynamic stores not proven
+0,AB5B,candidate,direct B3:B2,29,0016;0C94;30F5;511F;5B8D;5D44;6D5B;79FC;7B8A;7E77;81CE;88BE;8941;8C8B;906B;9171;974F;9794;9BCB;9C05;9C78;9E9F;A26C;A2C4;A3E0;A408;A5B0;A905;AC76,literal candidate set only; runtime context and dynamic stores not proven
+0,ABFE,candidate,direct 14:15,14,4074;6F4B;703A;73F4;74DC;76A6;792A;99A2;9DC7;A23F;A340;A51C;AA63;AA78,literal candidate set only; runtime context and dynamic stores not proven
+0,AC2B,candidate,direct A3:A2,29,5381;55AC;63BA;6521;6A0D;7306;807E;84E3;8DCB;8E96;90C3;911A;9635;967D;989D;9961;9CB1;9DFD;9E33;9E69;9ED4;9F09;A03A;A15A;A189;A298;A680;A89A;AD3A,literal candidate set only; runtime context and dynamic stores not proven
+0,AC3A,candidate,direct A3:A2,29,5381;55AC;63BA;6521;6A0D;7306;807E;84E3;8DCB;8E96;90C3;911A;9635;967D;989D;9961;9CB1;9DFD;9E33;9E69;9ED4;9F09;A03A;A15A;A189;A298;A680;A89A;AD3A,literal candidate set only; runtime context and dynamic stores not proven
+0,AC49,orphan,direct A3:A2,29,5381;55AC;63BA;6521;6A0D;7306;807E;84E3;8DCB;8E96;90C3;911A;9635;967D;989D;9961;9CB1;9DFD;9E33;9E69;9ED4;9F09;A03A;A15A;A189;A298;A680;A89A;AD3A,literal candidate set only; runtime context and dynamic stores not proven
+0,AC58,candidate,direct A3:A2,29,5381;55AC;63BA;6521;6A0D;7306;807E;84E3;8DCB;8E96;90C3;911A;9635;967D;989D;9961;9CB1;9DFD;9E33;9E69;9ED4;9F09;A03A;A15A;A189;A298;A680;A89A;AD3A,literal candidate set only; runtime context and dynamic stores not proven
+0,ACCE,candidate,direct 50:51,1,930A,literal candidate set only; runtime context and dynamic stores not proven
+0,AD4B,candidate,direct 3F:40,3,7DC5;A0FB;AC0F,literal candidate set only; runtime context and dynamic stores not proven
+1,1E37,candidate,XDATA linked list,7,23DE;255B;25E1;25FB;2615;2736;2755,literal registered callbacks; list contents dynamic
+1,2403,candidate,direct 1E:1F,9,16DD;175F;1942;1AF8;238F;25C7;26ED;27B5;27BE,literal candidate set only; runtime context and dynamic stores not proven
+1,2575,candidate,direct A3:A2,12,0646;1322;18D0;1ECB;1F9B;1FDD;201E;205E;2184;2251;2500;251F,literal candidate set only; runtime context and dynamic stores not proven
+1,25F9,candidate,direct A3:A2,12,0646;1322;18D0;1ECB;1F9B;1FDD;201E;205E;2184;2251;2500;251F,literal candidate set only; runtime context and dynamic stores not proven
+1,2613,candidate,direct A3:A2,12,0646;1322;18D0;1ECB;1F9B;1FDD;201E;205E;2184;2251;2500;251F,literal candidate set only; runtime context and dynamic stores not proven
+1,2740,candidate,direct B3:B2,8,0BC3;0E99;164E;20DB;2592;26AC;26CD;27B9,literal candidate set only; runtime context and dynamic stores not proven
+1,275C,candidate,direct 1A:1B,4,17E0;1C14;1D0E;27BD,literal candidate set only; runtime context and dynamic stores not proven

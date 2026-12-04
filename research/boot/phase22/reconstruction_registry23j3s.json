@@ -1,0 +1,31 @@
+{
+  "schema": "W01 incremental reconstruction registry",
+  "phase": "23J.3s",
+  "prior": "reconstruction_registry23j3r.json",
+  "blocks": [
+    {
+      "address": "AD44/DB95/DBA1",
+      "contract": "discovery reset preserves RPM sentinel",
+      "cases": 6144
+    },
+    {
+      "address": "BA16/9BA3/BC88",
+      "contract": "discovery selector and registration / conditional mode",
+      "cases": 27480
+    },
+    {
+      "address": "CBAD",
+      "contract": "failure finalizer retains owner, stack depth and RPM sentinel",
+      "cases": 128
+    }
+  ],
+  "open": [
+    "real discovery chain and mapping",
+    "freshness and invalidation event binding",
+    "IRQ/DMA serialization",
+    "native and target verification",
+    "other RPM producer paths"
+  ],
+  "target": "NOT RUN",
+  "physical": "NOT RUN"
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "W01 incremental reconstruction registry",
+  "phase": "24AA",
+  "prior": "reconstruction_registry24z.json",
+  "method": "original-bounded Phase23J3F semantic C composed DD9A submit and B8D0 status polls in synthetic XDATA",
+  "source_blob": "4415c0ea4d334f5ec2c6da91a2e76e8b4abe7d87",
+  "test_scenarios": 6,
+  "negative_controls_rejected": 4,
+  "repeat_byte_identical": true,
+  "result_sha256": "8d83324fe6bc94c97b2fd249974f245b3e1a2c8565cac94b2e97c24a2a9bf047",
+  "new_conditional_contract": "status at 343A derives from response mailbox630E, which 12-byte DD9A stage does not initialize; B8D0 bit0 readiness must certify freshness before use",
+  "limitations": [
+    "No new original native/original-reference differential; prior Phase23J3F only",
+    "Artificial ready and stale response does not imply hardware reachable states",
+    "Unknown 7018 write effects, DMA ownership, 7098 bit producers and physical completion semantics",
+    "No target ABI, firmware export, hardware or physical-release qualification"
+  ],
+  "physical": "NOT RUN"
+}

@@ -1,0 +1,16 @@
+address_space,address,pc,observed_effect,interpretation,limitations
+XDATA,3FE3-41E2,6DBB;811F;7BB2;6841;77E0;4500,64 records stride8 primary32 and shadow32,command context table,not proven queue capacity
+XDATA,record+0,811F;7C4B;6875,1 to 2 to 3 then 0,local lifecycle state,alternative branches exist
+XDATA,record+2..3,835E;5618,tag BE16 in response IU,USB tag,strong local evidence no host receipt
+XDATA,record+4,6DBB;68B4;7838,nonzero requests promotion of 8 bytes from +100h,shadow-present marker,free guarantee not proven
+XDATA,4B00-4B03,7391;C685;4500;6841,event bit accumulation and clearing,32 indexed pending events,NCQ semantic unproven
+XDATA,4B08,4507;685B,selected byte index,bitmap byte selector,context-local
+XDATA,4B09,6867;7807,1 shifted by index mod8,one-bit mask,context-local
+XDATA,351E,4512;465D,rolling 1..128 mask then zero,temporary bitmap mask,other contexts use differently
+XDATA,41E3-41EA,B6C3,decrement selected byte from 780D high3 bits,LUN-associated counter candidate,underflow and physical provenance unknown
+XDATA,3FD0,D6B6,20 then D6B7 loop,invariant failure marker,physical reset behavior unknown
+XDATA,3FD0,4595,70 before error IU,sense response code,context-local
+XDATA,4C06,B791;B7A5;B7B2;824A,0/1/2 condition selector,FIS processing result candidate,not direct success or persistence
+XDATA,343A;3439,7085;82B3,register snapshots passed to A178,status and error candidates,hardware semantics not proven
+XDATA,3488+LUN,CCBF;D170;5641,per-LUN result; preserved when IRAM42 nonzero,error code storage,not every error path verified
+CODE,5BEB+3*code,5691;56A6;56BE,sense triple lookup,SCSI sense mapping,allowed code range not exhaustively established

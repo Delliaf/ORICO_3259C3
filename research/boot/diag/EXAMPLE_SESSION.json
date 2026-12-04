@@ -1,0 +1,59 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "events": [
+    {
+      "clock": "shared",
+      "kind": "uart_wait",
+      "provenance": "synthetic",
+      "source": "uart",
+      "time_ns": 100000,
+      "uncertainty_ns": 1000
+    },
+    {
+      "clock": "shared",
+      "kind": "usb_wait",
+      "provenance": "synthetic",
+      "source": "usb",
+      "time_ns": 105000,
+      "uncertainty_ns": 2000
+    },
+    {
+      "clock": "sata",
+      "kind": "sata_error",
+      "provenance": "synthetic",
+      "source": "sata",
+      "time_ns": 105000,
+      "uncertainty_ns": 1000
+    }
+  ],
+  "schema": "orico.diag.v1",
+  "snapshots": [
+    {
+      "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "clock": "shared",
+      "fields": {
+        "w1_c4": "01",
+        "w2_serial": "4141414141414141414141414141414141414141",
+        "w2_standby": "0100000032",
+        "w2_transfer": "00"
+      },
+      "provenance": "synthetic",
+      "time_ns": 90000,
+      "uncertainty_ns": 1000
+    },
+    {
+      "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "clock": "shared",
+      "fields": {
+        "w1_c4": "01",
+        "w2_serial": "4242424242424242424242424242424242424242",
+        "w2_standby": "0000000032",
+        "w2_transfer": "01"
+      },
+      "provenance": "synthetic",
+      "time_ns": 110000,
+      "uncertainty_ns": 1000
+    }
+  ],
+  "window_ns": 3000
+}

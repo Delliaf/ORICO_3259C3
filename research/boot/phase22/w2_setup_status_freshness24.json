@@ -1,0 +1,66 @@
+{
+  "case_count": 6,
+  "cases": [
+    {
+      "callback": "D883",
+      "case": "synthetic_ready_with_stale_good_status",
+      "owner": 5,
+      "status": 64,
+      "status_source": "XDATA630E"
+    },
+    {
+      "callback": "CBAD",
+      "case": "duplicate_poll_after_clear",
+      "error_3414": 66,
+      "owner": 0
+    },
+    {
+      "callback": "CBAD",
+      "case": "synthetic_ready_with_stale_bad_status",
+      "status": 65
+    },
+    {
+      "callback": "B8D0",
+      "case": "bit5_only_does_not_complete_setup"
+    },
+    {
+      "callback": "CBAD",
+      "case": "not_ready_timer_expired",
+      "error_3414": 34
+    },
+    {
+      "callback": "D883",
+      "case": "fully_supplied_response_fixture",
+      "owner": 6,
+      "reply": "e0e1e2e3e4e5e6e7e8e9eaebeced40ef"
+    }
+  ],
+  "level": "reconstructed_source_composition_only",
+  "limits": "Synthetic bit0 and stale status were supplied by test. No evidence that physical ready is stale, repeated callbacks occur or DMA omits response/status; this cannot establish a stock firmware defect or a deployable fix.",
+  "mutants_rejected": [
+    {
+      "failure": "stale-status accepted by masked original B8D0 test",
+      "name": "wrong_readiness_bit5",
+      "rejected": true
+    },
+    {
+      "failure": "",
+      "name": "wrong_status_mask",
+      "rejected": true
+    },
+    {
+      "failure": "",
+      "name": "wrong_owner_source",
+      "rejected": true
+    },
+    {
+      "failure": "stale-status accepted by masked original B8D0 test",
+      "name": "short_reply_copy",
+      "rejected": true
+    }
+  ],
+  "original_equivalent_unit_blob": "4415c0ea4d334f5ec2c6da91a2e76e8b4abe7d87",
+  "parent_evidence": "Phase23J3F original-generated W2 comparison; no new native original execution",
+  "phase": "24AA",
+  "physical_status_provenance": "UNPROVEN"
+}

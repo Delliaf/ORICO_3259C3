@@ -1,0 +1,189 @@
+{
+  "schema": "diag.eq1.paper.evidence.v1",
+  "revision": 1,
+  "as_of": "2026-12-04",
+  "scope": "stock-only EQ1 documentary preparation; no operation procedure or hardware consent",
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "policy": {
+    "decision": "ADR-0004",
+    "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+    "path": "docs/decisions/ADR-0004.md",
+    "blob": "24836a3876c4785da30c820f5e1e23d5adfde924",
+    "lead_comment": "https://github.com/Delliaf/ORICO_3259C3/issues/6#issuecomment-7395145207",
+    "audit_result": "https://github.com/Delliaf/ORICO_3259C3/blob/e159a271b9d1f8f9a348c0aa40b53c81e37642f6/docs/audit/reviews/TASK-17-010-EQ0-DELTA.md"
+  },
+  "stage_status": {
+    "EQ0": "READY_FOR_PAPER_PREPARATION_ONLY",
+    "EQ1": "NOT_ADMITTED",
+    "EQ2": "NOT_ADMITTED",
+    "EQ3": "BLOCKED",
+    "EQ4": "NOT_ADMITTED",
+    "EQ5": "NOT_RUN"
+  },
+  "evidence": [
+    {
+      "id": "DIAG-EQ1-E01",
+      "topic": "board_revision_and_controller",
+      "observed": "Owner visually reports board PCBA-05-000-0456 and JMS561U QFN76; software project 0565 is not a physical JMS565 marking.",
+      "source": "hardware/BOARD-20261203.md",
+      "level": "owner_report",
+      "independent_physical_confirmation": false,
+      "eq1_relevance": "identity",
+      "missing": "documented chip/package and board/port photo verification, distinguish board revision before specific approval"
+    },
+    {
+      "id": "DIAG-EQ1-E02",
+      "topic": "usb_device_and_stock_header",
+      "observed": "VID:PID 152D:0561, software project0565, version 105.1.0.7, original image 524288B.",
+      "source": "firmware/baseline.json",
+      "level": "verified_archived_usb_original",
+      "independent_physical_confirmation": false,
+      "eq1_relevance": "stock identity",
+      "missing": "bind observed USB identity to exact physical chip and independently acquired external SPI contents"
+    },
+    {
+      "id": "DIAG-EQ1-E03",
+      "topic": "usb_flash_archive",
+      "observed": "Two 524288B verified USB vendor reads equal original SHA256 6d2282b1…4f62c3f, including corrected 0.2.1 two-pass 32-chunk cross-check. Earlier 0.2.0 Flash output repeated first 32KiB and was invalid as a full backup.",
+      "source": "research/boot/diag/USB_BENCH_CPU_TRACE.md",
+      "level": "bounded_historical_usb_response_verified",
+      "independent_physical_confirmation": false,
+      "eq1_relevance": "reference baseline",
+      "missing": "independent external-programmer full SPI backup and exact verified match with stock baseline, distinct from USB transport"
+    },
+    {
+      "id": "DIAG-EQ1-E04",
+      "topic": "stock_owner_backup",
+      "observed": "Existing owner archive resource pin 02e86fad... binary ZIP original SHA256 verified; two matching images plus 512B header.",
+      "source": "ARTIFACTS.md",
+      "level": "verified_original_bytes_in_private_lab",
+      "independent_physical_confirmation": false,
+      "eq1_relevance": "immutable reference",
+      "missing": "verify source, byte range and retention/availability independent of functioning JMS561U bridge"
+    },
+    {
+      "id": "DIAG-EQ1-E05",
+      "topic": "spi_flash_chip",
+      "observed": "Owner ambiguous marking FM25004A / FM25Q04A, 4Mbit 512KiB candidate; W2 cached ID bytes A1 40 13 A1 consistent with candidate family but not direct programmer identification.",
+      "source": "hardware/BOARD-20261203.md; research/boot/diag/USB_BENCH_EXTENDED_020.md",
+      "level": "owner_report_and_firmware_cache",
+      "independent_physical_confirmation": false,
+      "eq1_relevance": "electrical identity",
+      "missing": "exact chip part and voltage family, true capacity, manufacturer/JEDEC response independently verified, protocol protection/recovery constraints"
+    },
+    {
+      "id": "DIAG-EQ1-E06",
+      "topic": "spi_physical_wiring",
+      "observed": "JMS561U product brief pin labels primary SPI CLK13 SO14 SI15 CE18; not a PCB netlist.",
+      "source": "hardware/BOARD-20261203.md",
+      "level": "datasheet_only",
+      "independent_physical_confirmation": false,
+      "eq1_relevance": "isolation feasibility",
+      "missing": "documented PCB connectivity, ownership, reset/isolation and programmer electrical compatibility; do not assume SPI access despite pin names"
+    },
+    {
+      "id": "DIAG-EQ1-E07",
+      "topic": "rails_and_power",
+      "observed": "4435A MOSFET, LD1117AG and FR988 candidate power parts; 30.000-marked oscillator, no measured rails/drive enable polarity.",
+      "source": "hardware/BOARD-20261203.md",
+      "level": "candidate_markings_only",
+      "independent_physical_confirmation": false,
+      "eq1_relevance": "isolated power and safety",
+      "missing": "identified relevant supply rails/voltage, safe isolation of controller/drives/programmer, electrical limits and observed controlled stop conditions"
+    },
+    {
+      "id": "DIAG-EQ1-E08",
+      "topic": "owner_recovery_capability",
+      "observed": "OWNER reports they can read SPI; LEAD explicitly records it as offline-development working assumption only.",
+      "source": "https://github.com/Delliaf/ORICO_3259C3/issues/6#issuecomment-7395145207",
+      "level": "owner_report_only",
+      "independent_physical_confirmation": false,
+      "eq1_relevance": "feasibility",
+      "missing": "demonstrated independently readable full external-programmer backup, equipment/mode/availability evidence; no restoration demonstrated"
+    },
+    {
+      "id": "DIAG-EQ1-E09",
+      "topic": "restoration_proof",
+      "observed": "No independently demonstrated original-image physical restore followed by full readback and matching hash.",
+      "source": "docs/decisions/ADR-0004.md; docs/validation.md",
+      "level": "not_run",
+      "independent_physical_confirmation": false,
+      "eq1_relevance": "EQ2 exit, not EQ1 precondition",
+      "missing": "separately reviewed stock-only EQ2 plan and specific OWNER consent; successful restore/readback evidence in isolated board context"
+    },
+    {
+      "id": "DIAG-EQ1-E10",
+      "topic": "isolated_lab_media_and_provenance",
+      "observed": "Owner historical isolated one expendable disk trial0.2.1 recorded 589/589 SCSI GOOD, but this is not board isolation or external SPI proof.",
+      "source": "research/boot/diag/USB_BENCH_CPU_TRACE.md",
+      "level": "prior_bounded_usb_trial",
+      "independent_physical_confirmation": false,
+      "eq1_relevance": "future containment",
+      "missing": "documented exact rig/board/media/host/power identity and no production disks; evidence retention, abort and later independent verification contract"
+    },
+    {
+      "id": "DIAG-EQ1-E11",
+      "topic": "usb_diagnostic_mmio_7058",
+      "observed": "Historical 0.2.1 non-atomic physical USB diagnostic sample XDATA7058=0x54 in two passes, bit4 high. No simultaneous XDATA0002/soft07.",
+      "source": "research/boot/diag/RESULT-DIAG-LEGACY1-8T.json",
+      "level": "historical_physical_usb_observation",
+      "independent_physical_confirmation": false,
+      "eq1_relevance": "original behavior research, not stock recovery proof",
+      "missing": "peripheral provenance and event timing; not a prerequisite for stock-only backup identity"
+    },
+    {
+      "id": "DIAG-EQ1-E12",
+      "topic": "standalone_candidate_provenance",
+      "observed": "Existing standalone No Auto Standby 524288B candidate SHA256 03dc56137b38034441e782400dd397e8341d7fa7f3ac0fe050fec2119c717d39,38 byte changes. Audited paper evidence partial; no candidate export/admission.",
+      "source": "docs/audit/reviews/TASK-17-010-EQ0-DELTA.md",
+      "level": "documented_offline_only",
+      "independent_physical_confirmation": false,
+      "eq1_relevance": "excluded from stock-only EQ1/EQ2",
+      "missing": "EQ3 exact G0,G1,G2,G3,blocked risks, W08 export hold, AUDIT and OWNER review before any candidate"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "DIAG-EQ1-C01",
+      "owner": "DIAG/W06",
+      "need": "Exact marked controller/PCB/SPI part and independent board-to-file identity; distinguish firmware software project0565",
+      "status": "open",
+      "stage": "EQ1"
+    },
+    {
+      "id": "DIAG-EQ1-C02",
+      "owner": "DIAG/W06 + OWNER",
+      "need": "Electrical compatibility, SPI supply voltage, board isolation and controlled bounded equipment scope documented and reviewed",
+      "status": "open",
+      "stage": "EQ1"
+    },
+    {
+      "id": "DIAG-EQ1-C03",
+      "owner": "DIAG/W06 + OWNER",
+      "need": "Complete independent external-programmer stock read matching authorized baseline, full range and immutable hash as EQ1 exit evidence",
+      "status": "not_run",
+      "stage": "EQ1 exit"
+    },
+    {
+      "id": "DIAG-EQ1-C04",
+      "owner": "LEAD/AUDIT",
+      "need": "Separate reviewed stock-only EQ1 admission paper, bounded scope, containment, audit assessment, stage-specific OWNER consent reference",
+      "status": "not_submitted",
+      "stage": "EQ1 admission"
+    },
+    {
+      "id": "DIAG-EQ1-C05",
+      "owner": "DIAG/W06 + LEAD/AUDIT/OWNER",
+      "need": "Separately approved EQ2 stock-only restore/full readback with matching original hash, future evidence not assumed",
+      "status": "not_run",
+      "stage": "EQ2 exit"
+    },
+    {
+      "id": "DIAG-EQ1-C06",
+      "owner": "LEAD/AUDIT/INT",
+      "need": "Document stage-exit evidence and limitations, maintain four formal blockers and G0-G6 scopes, no candidate export/gate change",
+      "status": "open",
+      "stage": "EQ0/1/2 records"
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-DIAG-LEGACY1-7O",
+  "revision": 1,
+  "task_id": "legacy-1",
+  "role": "DIAG",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W01-mptool-deep",
+  "checkpoint": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+  "source": [
+    {
+      "commit": "f868fbc2f6f24b85f11188123ffa69e4ab557466",
+      "path": "research/boot/diag/standard_storage.py",
+      "blob": "b9fb643172d2018624f43f4441329b75f03d3373"
+    },
+    {
+      "commit": "f868fbc2f6f24b85f11188123ffa69e4ab557466",
+      "path": "research/boot/diag/test_standard_storage.py",
+      "blob": "c00b6efedf19f96fa0bbdaf8919e6bbba5426567"
+    },
+    {
+      "commit": "f868fbc2f6f24b85f11188123ffa69e4ab557466",
+      "path": "research/boot/diag/smart_report.py",
+      "blob": "4cb6f2dab475c8f3879a0878eb55bf11834c105a"
+    },
+    {
+      "commit": "f868fbc2f6f24b85f11188123ffa69e4ab557466",
+      "path": "research/boot/diag/test_smart_report.py",
+      "blob": "247e2da9df51ad3d4d3064ade351722c5015d0a6"
+    },
+    {
+      "commit": "f868fbc2f6f24b85f11188123ffa69e4ab557466",
+      "path": "research/boot/diag/orico_diagnostics.py",
+      "blob": "cc3789911ba075deeef2d476f315b83621d987d2"
+    },
+    {
+      "commit": "f868fbc2f6f24b85f11188123ffa69e4ab557466",
+      "path": "research/boot/diag/REPORT_DIAG7N.md",
+      "blob": "a724189e69163a46e74d86e40d9e379a85407793"
+    },
+    {
+      "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+      "path": "research/boot/diag/trial050/standard_batch.py",
+      "blob": "1a710645a2755d9699ca4e15c199b8a45fc32810"
+    },
+    {
+      "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+      "path": "research/boot/diag/trial050/test_standard_batch.py",
+      "blob": "73391b3ed5c77b1b4c1924681f0ce56ee33fcfa6"
+    },
+    {
+      "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+      "path": "research/boot/diag/trial050/host_040_to_050_min.patch",
+      "blob": "f26a3d0a897e3c2cc7ef1dec029ba8db218a7641"
+    },
+    {
+      "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+      "path": "research/boot/diag/REPORT_DIAG7O.md",
+      "blob": "79fab653a9212fa7174e4134b39482d027fc905d"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/ROLES.md",
+      "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/roles.json",
+      "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/MEMORY.md",
+      "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "d99e58b20a452b5434bd2f6a54d0fc5a3beaf4d9",
+      "path": "research/boot/phase22/resume.json",
+      "blob": "6f66c5e702397de5030348ba5ea4ba7eb8736b95"
+    },
+    {
+      "commit": "5eaa6fe97bb5aaeec0c92d71b713fa6ccca67a26",
+      "path": "emulator/docs/E4A_W2_UART_HISTORY.md",
+      "blob": "183bac39492a30f4eefa6a9f1d631a310d5fef3e"
+    },
+    {
+      "commit": "e505d86ba85b197606e73c9a4ef68ad0a4d35a93",
+      "path": "tools/ghidra-jms56x/resume.json",
+      "blob": "48b39cb82f2ae221b890a8b1e6bf41c889d57961"
+    },
+    {
+      "commit": "48133f332f21bd3b3776f57f64cf812733a2750d",
+      "path": "research/recovery/classic/EXP02-R2-HANDOFF.md",
+      "blob": "4a9a97d813de0d4552913883dc4b2ad9220dd708"
+    },
+    {
+      "commit": "48133f332f21bd3b3776f57f64cf812733a2750d",
+      "path": "research/recovery/classic/EXP02-PARKING-HANDOFF.md",
+      "blob": "913cb4e07762a43226b86bd27c232951279c605e"
+    },
+    {
+      "commit": "48133f332f21bd3b3776f57f64cf812733a2750d",
+      "path": "research/recovery/classic/CLASSIC-READINESS.md",
+      "blob": "e504a9739586789eef0b1319903425bc2c82b3b3"
+    },
+    {
+      "commit": "96537efa32236f4ca19a26aa77b659a65e9a9f90",
+      "path": "research/boot/phase2/REPORT_PHASE2_RU.md",
+      "blob": "c3d530776b6c6de3160adf4ace5ca69572f39221"
+    },
+    {
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "5f082242397de9b2a932aa6ec6f6c6e67a196268",
+      "path": "research/boot/phase22/resume.json",
+      "blob": "09a1d18dcd99a755fa33f9fd735d2d35dd7a8cc8"
+    },
+    {
+      "commit": "46c4bbc90d59c324648a69b79e4d373b7407a654",
+      "path": "research/recovery/classic/resume.json",
+      "blob": "e9d7c5b9533847eb05d8161bea21e5de865f6120"
+    },
+    {
+      "commit": "8dc676dba7875415ea49b6f9d8d2f383a243b7e1",
+      "path": "emulator/resume.json",
+      "blob": "c01407c80f83982f32691e2dd8080f098e23589a"
+    },
+    {
+      "commit": "7974fa58a34d9340e341ecfcba72c66e5c8e964a",
+      "path": "tools/ghidra-jms56x/resume.json",
+      "blob": "669650da2ba1a2a1760090023ca32122031d8bd4"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [
+    "DIAG.7n@1",
+    "DIAG.7o@1"
+  ],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "DIAG7N-offline-matrix",
+      "source": [
+        {
+          "commit": "f868fbc2f6f24b85f11188123ffa69e4ab557466",
+          "path": "research/boot/diag/standard_storage.py",
+          "blob": "b9fb643172d2018624f43f4441329b75f03d3373"
+        },
+        {
+          "commit": "f868fbc2f6f24b85f11188123ffa69e4ab557466",
+          "path": "research/boot/diag/test_standard_storage.py",
+          "blob": "c00b6efedf19f96fa0bbdaf8919e6bbba5426567"
+        },
+        {
+          "commit": "f868fbc2f6f24b85f11188123ffa69e4ab557466",
+          "path": "research/boot/diag/smart_report.py",
+          "blob": "4cb6f2dab475c8f3879a0878eb55bf11834c105a"
+        },
+        {
+          "commit": "f868fbc2f6f24b85f11188123ffa69e4ab557466",
+          "path": "research/boot/diag/test_smart_report.py",
+          "blob": "247e2da9df51ad3d4d3064ade351722c5015d0a6"
+        },
+        {
+          "commit": "f868fbc2f6f24b85f11188123ffa69e4ab557466",
+          "path": "research/boot/diag/orico_diagnostics.py",
+          "blob": "cc3789911ba075deeef2d476f315b83621d987d2"
+        },
+        {
+          "commit": "f868fbc2f6f24b85f11188123ffa69e4ab557466",
+          "path": "research/boot/diag/REPORT_DIAG7N.md",
+          "blob": "a724189e69163a46e74d86e40d9e379a85407793"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy diag sh -c 'cd research/boot/diag && python3 -B -m unittest -v test_standard_storage && python3 -B -m unittest -v test_smart_report && python3 -B -m unittest discover -q -s . -p \"test_*.py\"'",
+      "tool_versions": {
+        "python": "3.12.3",
+        "platform": "Ubuntu24.04"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "7 standard +5 SMART groups; all available offline groups pass",
+      "actual": "12/12 targeted; 58 collected/55 PASS/3 SKIP; at least157234 synthetic matrix cases plus truncation/invalid/redaction",
+      "result_sha256": null,
+      "limitations": [
+        "Synthetic inputs only; no Windows/device/SMART reads; GUI/UART skipped"
+      ],
+      "oracle": "Standard selected numeric response contracts, independent expected flags and rotation classification",
+      "engine": "CPython unittest permanent lab",
+      "negative_controls": [
+        "all truncations",
+        "invalid page length and fields",
+        "duplicate descriptors/attributes",
+        "capacity mismatch",
+        "nonfinite or invalid JSON fields",
+        "SMART errors suppress crosscheck",
+        "private markers"
+      ]
+    },
+    {
+      "id": "DIAG7O-host-batch",
+      "source": [
+        {
+          "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+          "path": "research/boot/diag/trial050/standard_batch.py",
+          "blob": "1a710645a2755d9699ca4e15c199b8a45fc32810"
+        },
+        {
+          "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+          "path": "research/boot/diag/trial050/test_standard_batch.py",
+          "blob": "73391b3ed5c77b1b4c1924681f0ce56ee33fcfa6"
+        },
+        {
+          "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+          "path": "research/boot/diag/trial050/host_040_to_050_min.patch",
+          "blob": "f26a3d0a897e3c2cc7ef1dec029ba8db218a7641"
+        },
+        {
+          "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+          "path": "research/boot/diag/REPORT_DIAG7O.md",
+          "blob": "79fab653a9212fa7174e4134b39482d027fc905d"
+        }
+      ],
+      "inputs": [],
+      "command": "Extract exact 040 source archive, apply delta, copy new modules, python -m unittest discover -q; python orico_usb_trial.py --selftest",
+      "tool_versions": {
+        "python": "3.13.5",
+        "platform": "Linux local"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "80/80 groups, explicit consent max51 exact fixed requests, bounded unsupported and abort",
+      "actual": "80/80 twice; selftest PASS twice; exact delta apply/cmp; 9216 flag fixtures, 2048 status/sense fixtures plus truncations and mock full session; archive CRC PASS",
+      "result_sha256": null,
+      "limitations": [
+        "No physical/Windows 050 execution; previous source-only archive rehashed; no raw vendor/physical data"
+      ],
+      "oracle": "Fixed documented standard read-only request forms, synthetic response and transport expectations",
+      "engine": "CPython mocked host",
+      "negative_controls": [
+        "declined consent",
+        "unadvertised VPD",
+        "invalid status/length",
+        "timeout",
+        "address drift",
+        "unsupported old mandatory metadata",
+        "unknown arbitrary names"
+      ]
+    },
+    {
+      "id": "DIAG7O-Windows",
+      "source": [
+        {
+          "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+          "path": "research/boot/diag/trial050/standard_batch.py",
+          "blob": "1a710645a2755d9699ca4e15c199b8a45fc32810"
+        },
+        {
+          "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+          "path": "research/boot/diag/trial050/test_standard_batch.py",
+          "blob": "73391b3ed5c77b1b4c1924681f0ce56ee33fcfa6"
+        },
+        {
+          "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+          "path": "research/boot/diag/trial050/host_040_to_050_min.patch",
+          "blob": "f26a3d0a897e3c2cc7ef1dec029ba8db218a7641"
+        },
+        {
+          "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+          "path": "research/boot/diag/REPORT_DIAG7O.md",
+          "blob": "79fab653a9212fa7174e4134b39482d027fc905d"
+        }
+      ],
+      "inputs": [],
+      "command": "Owner isolated 050 standard metadata test after SPARE and STANDARD consent",
+      "tool_versions": {},
+      "outcome": "not_run",
+      "exit_code": null,
+      "expected": "Up to51 standard query observations or bounded explicit failure",
+      "actual": "NOT RUN",
+      "result_sha256": null,
+      "limitations": [
+        "No real report; no setting write authorization or side-effect proof"
+      ],
+      "oracle": "Future owner isolated Windows report",
+      "engine": "Windows/physical controller",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Source-only permanent lab and local synthetic host tests; 050 Windows and actual physical response support NOT RUN.",
+    "37 new standard fixed metadata forms require isolated owner consent; no general live whitelist, no writes, vendor, ATA passthrough or Flash/MMIO in default run.",
+    "040 prefix preserved; legacy 040 importer does not yet support full050 report. No persistence, actual standby, physical port mapping, same-device or disk health proof.",
+    "GUI/Tk and two private UART-catalog tests skipped; no Windows portable EXE qualification. No private transfer; F05 and other audit blockers retained."
+  ],
+  "negative_results": [
+    "Actual Windows050 and physical support not tested.",
+    "SCSI logical addresses and cross-report values do not prove physical bay or same disk.",
+    "No persistent setting changes, no vendor/ATA or arbitrary access in default."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "W01",
+    "EMU",
+    "GHIDRA",
+    "CLASSIC",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "3498ad0fe0a42f1492a324d4c09188b9a786777d",
+    "path": "research/boot/diag/HANDOFF.md",
+    "blob": "b5d15c13bffb3d759e4e85e9182bdd5f5827b121"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

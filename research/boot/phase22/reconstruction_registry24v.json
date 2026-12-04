@@ -1,0 +1,22 @@
+{
+  "schema": "W01 incremental reconstruction registry",
+  "phase": "24V",
+  "prior": "reconstruction_registry24tu.json",
+  "scope": "original B2EA direct D4B3-to-D724 staging",
+  "cases": 768,
+  "original_steps": 103680,
+  "ordered_reads": 9216,
+  "ordered_writes": 13056,
+  "first_entry_ie_e8_restored": 384,
+  "target": "SDCC4.5.0 individual small/large compile PASS, no linked target proof",
+  "negative_controls": [
+    "incorrect header owner0x0F->0x0E rejected",
+    "wrong source342C->343E rejected"
+  ],
+  "physical": "NOT RUN",
+  "open": [
+    "remaining D4B3 direct caller contexts C27D CC8E D211 D5ED",
+    "actual IRQ/latch owner and hardware status provenance",
+    "target ABI/DMA/USB delivery"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "W01 incremental reconstruction registry",
+  "phase": "24T-U",
+  "prior": "reconstruction_registry24s.json",
+  "scope": "original W2 primary short command and source-level latch provenance",
+  "reference": "original W2 generated C lift, local private, two matching original backups",
+  "comparisons": {
+    "primary_full": 1536,
+    "paired_sessions": 256,
+    "paired_commands": 512,
+    "original_steps_total": 436352,
+    "xdata_reads_total": 33792,
+    "xdata_writes_total": 57472
+  },
+  "target": "SDCC4.5.0 source-only individual small/large compile PASS, no new linked target execution",
+  "negative_controls": [
+    "wrong short preset byte rejected",
+    "wrong port1 final command rejected",
+    "wrong static pair oracle rejected",
+    "wrong static bit setter oracle rejected"
+  ],
+  "physical": "NOT RUN",
+  "open": [
+    "five other D4B3 direct callsite paths and exceptional unwind",
+    "actual nested IRQ/latch ownership, event provenance and priority",
+    "D4C7 dynamic caller paths and USB/DMA settlement",
+    "actual target ABI/ROM/IRQ and hardware qualification"
+  ]
+}
