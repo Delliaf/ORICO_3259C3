@@ -11,7 +11,7 @@
     17
   ],
   "verified_checkpoint": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
-  "observed_head": "ce5c8bae734a55665173d8f65208d41bee7da2ac",
+  "observed_head": "b68ca12904db09984598e4b00d1e55bee6a1014a",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -717,7 +717,7 @@
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
   "understanding": "Original 0565/105.1.0.7, W2 logical XDATA vs MMIO vs image view distinct. Published 021 exact Flash backup, 030 five new scoped observations. Owner-local inputs remain private. Current role DIAG; LEAD assigns tasks; INT/AUDIT independently review, INFRA owns lifecycle. W01 same branch separate paths, CAS fast-forward only.",
-  "current_state": "DIAG.8ab independent native original SFR E8 two save/reset/restore channels: gate D49F bit08 saves IE->soft05/04, strict D4AC read E8 into6E; gate D4B3 bit0B saves IE->soft0A/09, strict D4C0 read E8 into6F; DC55 immediate write E8=02 and original D713/D724 E8 restore from6E/6F (DIAG8aa). Exact byte-literal E8 writes 0031=03,A968=02,D4DF=02,DC55=02, 25 direct DC55 callsites. Native 15 original gate caller sites,1920 scenarios/9600 steps,960 native RET already-latched,960 strict atomic E8 read traps when fresh; 29 actual direct/immediate source roots 1856 bounded cases/1792 steps,1856 strict atomic E8 write traps; A963 IE clear before A968 confirmed. Two positive logs byte-identical,7 negative oracles exit1. No physical E8 semantics or fully executed save/restore path, W01 C-lift prior proof distinct; EQ1/2 not admitted.",
+  "current_state": "DIAG.8ac W1/W2 original exact E8 lexical differential: W1-bank0 43E8 raw substring at6300 is inside original 62FF:75 43 E8 MOV direct43,#E8, not actual ORL E8; W1-bank1 no selected E8 patterns, W2 both views equal direct true read D4AC/D4C0, restore D71E/D72F and 4 immediate writes. Native original 8051 in SAME CPU, first from one of15 true direct gate LCALL D49F/D4B3 and stops before E8 read after7 original instructions. Artificial PC interposition to second actual LCALL site (no IRQ/physical event) 14400 matrix cases,100800+57536=158336 retired original instructions,10816 second latched RET/3584 independent other channel fresh pre-E8 read boundary, original first frame and saved IE state retained, no E8 read/write modeled. Both positive reports byte-identical and6 wrong-oracle traps. Hardware E8/IRQ remains unknown; EQ1/2 not admitted.",
   "active_tasks": [
     "legacy #1 DIAG, PR14; no assigned new TASK ID"
   ],
@@ -756,7 +756,8 @@
     "DIAG.8y: original native first-EA DD22 event guard erase time window and two explicit XDATA7CE0 ack semantics; 832 native test states, 4 mutants rejected",
     "DIAG.8z: two original IRQ requests on single native CPU, source-qualified original XDATA7CFC software writer at858E/8593, original IRQ aux flag7D/7C/75 path, compare hypothetical ordinary vs W1C models",
     "DIAG.8aa: real stock 858E LCALL callers and XDATA source/D ED7 return, native explicit IRQ flag erase, distinguish D713/D724 and strict E8 frontiers, finite natural no-hit audit",
-    "DIAG.8ab native direct original W2 SFR E8 paired save IE/E8 state gates D49F/D4B3 and all eight literal E8 read/write sites; 3776 bounded cases,2 reproducible original-native scripts,7 negative oracles, strict unknown hardware side effects"
+    "DIAG.8ab native direct original W2 SFR E8 paired save IE/E8 state gates D49F/D4B3 and all eight literal E8 read/write sites; 3776 bounded cases,2 reproducible original-native scripts,7 negative oracles, strict unknown hardware side effects",
+    "DIAG.8ac original W1/W2 exact literal E8 source cross-view and false W1 6300 raw substring correction; 14400 native original two-gate synthetic PC-interposition states with preserved original stack, 158336 original instructions, two repeat reports and 6 wrong controls"
   ],
   "unfinished": [
     "Actual autonomous timer admission, clock producer, original setter/commit and reconnect execution chain",
@@ -822,7 +823,8 @@
     "Native first-entry save gates STOP at original SFR E8 READ D4AC/D4C0. No true 6E/6F register value saved, no full native DC55 reset or D713/D724 restore completion; prior W01 C-lift/semantic-C hypothesis is separate evidence under its model.",
     "Native write fixtures STOP at original SFR E8 WRITE PC0031/A968/D4DF/DC55. Only original A963 pre-write IE clear executes. No real E8 write, no subsequent DC55/boot IE output or production event verified.",
     "Literal original SFR E8 patterns and LCALL sites are exact byte-string inventory with known instruction anchors; dynamic/computed/ROM/other bank aliases, hardware effects and nonliteral SFR accesses are not ruled out.",
-    "The same pinned native original ABI15 CPU underlies both tests. Repetition and wrong-oracle traps prove reproducibility and scope refusal, not independent silicon validation."
+    "The same pinned native original ABI15 CPU underlies both tests. Repetition and wrong-oracle traps prove reproducibility and scope refusal, not independent silicon validation.",
+    "8ac first save-gate execution is original native instructions but second LCALL source is reached only by explicit artificial PC interposition while first E8 read is paused; no real IRQ, physical reentrance, SFR E8 value/read or hardware safety proved. W1 6300 raw opcode substring is inside 62FF immediate MOV, not real instruction; literal scanner is not alias-complete CFG."
   ],
   "open_questions": [
     "Which physical discovery event/selector maps to observed logical LUN? W01 J3w AEA8/first query unresolved.",
@@ -1204,7 +1206,7 @@
   "blockers": [
     "Operational waiting exit and inter-window exchange not established; physical qualification and formal gates unchanged."
   ],
-  "next_action": "Independently identify silicon/ROM semantics and readback side effects for vendor SFR E8, then scope possible model for D4AC/D4C0/DC55/D71E/D72F without weakening strict unmodeled hardware trap or promoting physical permission. Seek natural event caller admission separately; EQ1/2 NOT ADMITTED.",
+  "next_action": "Find independent JMicron SFR E8 silicon/ROM evidence and actual second source/ISR caller to D49F/D4B3, rather than interpreting 8ac artificial PC interposition as real hardware reentrance; reconcile W1 byte 62FF false positive with disassembler, identify genuine SFR aliases and normal event conditions. EQ1/2 NOT ADMITTED.",
   "details": [
     {
       "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
