@@ -54,3 +54,14 @@ Respect owner's designation: **`fw(1).bin` is canonical owner-claimed *historica
 - User-reported after-test `Programming Fail!!`, post-power-cycle VID152D/UASP/SCSI functional, and B1 read-only still `0001`. No postfail full 512KiB raw SPI readback exists in this chat; no evidence F01/F02 W2 banks altered or intact.
 - Valid W1/config CRC does not make either 64KiB export usable as complete SPI backup or exact all-bank recovery image. Do not write either as 512KiB or mix sections; do not perform an unnecessary "rollback" on working enclosure.
 - LEAD, W08 and DIAG should preserve both source classes and investigate capture chronology or firmware mode lineage offline; no new speculative firmware release/flash approval.
+
+
+---
+
+## CLASSIC 032 dated correction — 2026-12-04 (definitive; overrides earlier interpretation)
+
+**This CLASSIC 031 report's conclusion that `fw(1).bin` is a distinct older firmware revision is INCORRECT.** The owner is correct that no actual firmware programming needed to happen between captures.
+
+The actual GitHub archived 512KiB `binaries_only.zip` SPI original was re-fetched, unpacked and byte-exact compared against both user 65536B exports with the correct bank offsets. `fw(1).bin` matches **bank 1 original SPI `[0x20000,0x30000)`**, and `after_test_flash.bin` matches **bank 0 original SPI `[0x00000,0x10000)`**. Both match every byte except the same three four-byte export-normalized header positions `0x0200,0x0208,0x03FC` which are zero in the updater exports. Restoring those bank-specific original 12 bytes gives cryptographically EXACT original block hashes `5fd4db25...` for fw(1) bank1 and `b0177d53...` for after bank0. Bank1 W1 has original decoded length `0x2800` and valid inner checksum `570044AB`; bank0 W1 length `0xAE00` and valid checksum `D5669434`; all payload/config CRCs PASS. Both were already present *simultaneously* in the Dec1 original archived SPI.
+
+Therefore **the 44,348 user-file byte differences are cross-bank W1/config variations within the SAME original**, NOT 44,348 changed firmware bytes between dates or evidence that failed Dec4 firmware upload rewrote W1. The earlier origin/provenance speculation above is superseded but retained as historical audit trail. **Read the newer authoritative [CLASSIC032 exact source proof](OWNER-TWO-BANK-EXACT-FORENSICS-20261204.md), [repro verifier](verify_owner_bank_exports_20261204.py), [formal 032 result](RESULT-CLASSIC-LEGACY5-032.json).** The actual post-failure W2 content and updater bank selection logic remain unproven, as neither 64KiB export includes W2 code.
