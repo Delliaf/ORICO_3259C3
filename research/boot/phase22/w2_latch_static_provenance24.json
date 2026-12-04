@@ -1,0 +1,45 @@
+{
+  "candidate_lexical_pairs": [
+    "6756->677F",
+    "67D8->6801",
+    "B2EA->B30E",
+    "C27D->C2A5",
+    "CC8E->CCA9",
+    "D211->D225",
+    "D5ED->D5FD"
+  ],
+  "d4b3_direct_lcall": [
+    "6756",
+    "67D8",
+    "B2EA",
+    "C27D",
+    "CC8E",
+    "D211",
+    "D5ED"
+  ],
+  "d4c7_direct_call_or_tail_jump": [
+    "B4B7:LCALL",
+    "BAFD:LCALL",
+    "CB56:LCALL",
+    "DCCB:LJMP",
+    "DDE9:LCALL"
+  ],
+  "d724_direct_lcall_or_ljmp": [
+    "677F:LCALL",
+    "6801:LCALL",
+    "B30E:LJMP",
+    "C2A5:LJMP",
+    "CCA9:LJMP",
+    "D225:LJMP",
+    "D5FD:LJMP"
+  ],
+  "direct_byte21_writer_subset": [],
+  "explicit_bit0b_clear": [
+    "D732"
+  ],
+  "explicit_bit0b_set": [
+    "D4B6"
+  ],
+  "scope": "ordinary generated W2 assembly only; pairing is lexical neighborhood, no exhaustive reachability/IRQ/ROM/hardware or hidden pointer writes",
+  "w2_asm_sha256": "b69f7d5901e09d4483012241de5cf7db90a46d39abc2a44a84cda0ac3cc4a4b9"
+}
