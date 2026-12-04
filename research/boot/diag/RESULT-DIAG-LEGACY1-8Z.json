@@ -1,0 +1,532 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-DIAG-LEGACY1-8Z",
+  "revision": 1,
+  "task_id": "legacy-1",
+  "role": "DIAG",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W01-mptool-deep",
+  "checkpoint": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+  "source": [
+    {
+      "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+      "path": "research/boot/diag/original_irq_two_pass_8z.py",
+      "blob": "f65d981921957bade4a012be2b812f8f47647d3d"
+    },
+    {
+      "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+      "path": "research/boot/diag/original_irq_aux_8z.py",
+      "blob": "ae2ed5a98378d97e264280dc27bb15380f288e51"
+    },
+    {
+      "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+      "path": "research/boot/diag/original_aux_source_irq_8z.py",
+      "blob": "dd52874f8620904237f520be08b8dcef4065680d"
+    },
+    {
+      "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+      "path": "research/boot/diag/REPORT_DIAG8Z.md",
+      "blob": "90c165d37237800dd513722f355af7c46b065cac"
+    },
+    {
+      "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "b11f546a66e3d33bc4cec0628a181e375bdc33d8"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "407993b42c6a1943d1ad73bc421daf0fc419bcdd",
+      "path": "research/boot/diag/original_irq_ack_models_8y.py",
+      "blob": "585deb33b7c2cc6b531e036a9f7d8a0ecff7b277"
+    },
+    {
+      "commit": "fa30b5f90f805f897bc852c054ce9d04cfca273e",
+      "path": "research/boot/diag/original_irq_event_8w.py",
+      "blob": "912068a63ab3a54b44a0604dcc8eae3e6634b45a"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "docs/decisions/ADR-0004.md",
+      "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "two identical unmodified stock images matching 524288-byte original baseline; no physical operation or re-upload"
+    }
+  ],
+  "claims": [
+    "DIAG.8z@1"
+  ],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "DIAG8Z-original-native-two-sequential-IRQ-with-explicit-re-requests",
+      "source": [
+        {
+          "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+          "path": "research/boot/diag/original_irq_two_pass_8z.py",
+          "blob": "f65d981921957bade4a012be2b812f8f47647d3d"
+        },
+        {
+          "commit": "407993b42c6a1943d1ad73bc421daf0fc419bcdd",
+          "path": "research/boot/diag/original_irq_ack_models_8y.py",
+          "blob": "585deb33b7c2cc6b531e036a9f7d8a0ecff7b277"
+        },
+        {
+          "commit": "fa30b5f90f805f897bc852c054ce9d04cfca273e",
+          "path": "research/boot/diag/original_irq_event_8w.py",
+          "blob": "912068a63ab3a54b44a0604dcc8eae3e6634b45a"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/core/cpu.c",
+          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/runner.py",
+          "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; no physical operation or re-upload"
+        }
+      ],
+      "command": "python3 -B original_irq_two_pass_8z.py ORIGINAL_OWNER_ZIP; repeat and cmp",
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native": "ABI15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "One unmodified stock native CPU executes original ISR/RETI twice only with deliberately re-issued synthetic IRQ; compare alternative RAM/W1C status model and explicit second request policy, preserving CPU SFR/PSW and XDATA across IRQs",
+      "actual": "1280 scenarios,59424 native original instructions,2144 explicitly requested IRQ and native RETI completions,864 separately issued second requests;224 W1C-residual-policy second requests. In64 mixed W1C status11 two-entry cases, first original ISR bit0 CPU writes01,00 leaving10; explicitly requested second handles bit4 CPU writes10,00 leaving00. Ordinary-byte model status11 ends0 at first and residual-only policy does not reissue. Both W2 code views/4 banks, exact repeat",
+      "result_sha256": "858b7a2c98d308e9d729b98b44f97a4dc19f6aefc4aefb61258c15642f8b14fd",
+      "limitations": [
+        "Second IRQ in DIAG8z-two-pass is ALWAYS an explicit model request (either unconditional or scheduled by a test-only modeled residual-status policy). Actual hardware level/retrigger/automatic delivery not modeled or proven.",
+        "Both XDATA7CE0 and XDATA7CFC ordinary-byte versus W1C write responses are competing HYPOTHETICAL virtual peripheral semantics; no silicon register ACK/read-clear/ownership established.",
+        "Original vector43 IRQ source, IE-bit2 mapping, pending status byte payloads, timing and IRAM34/47 bit-input values are explicitly synthetic and not measured hardware."
+      ],
+      "oracle": "Original PC0043 vector43, 8721 ISR, true native RETI stack/PSW, actual original read/write sites with either explicitly labeled MMIO response semantics",
+      "engine": "Stock native 8051 ABI15 original two W2 CODE views + explicitly requested synthetic IRQ",
+      "negative_controls": [
+        "Residual status alone never automatically requests IRQ in the harness",
+        "No implicit original second IRQ without a named explicit request"
+      ]
+    },
+    {
+      "id": "DIAG8Z-original-IRQ-aux-XDATA7CFC-and-software-flags",
+      "source": [
+        {
+          "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+          "path": "research/boot/diag/original_irq_aux_8z.py",
+          "blob": "ae2ed5a98378d97e264280dc27bb15380f288e51"
+        },
+        {
+          "commit": "fa30b5f90f805f897bc852c054ce9d04cfca273e",
+          "path": "research/boot/diag/original_irq_event_8w.py",
+          "blob": "912068a63ab3a54b44a0604dcc8eae3e6634b45a"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/core/cpu.c",
+          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/runner.py",
+          "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; no physical operation or re-upload"
+        }
+      ],
+      "command": "python3 -B original_irq_aux_8z.py ORIGINAL_OWNER_ZIP; repeat and cmp",
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native": "ABI15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Original ISR trailing XDATA7CFC read path at 877E and second read8784, original conditional PC878A literal01 write and IRAM34==03/IRAM47==0E original CLR bit7D SETB7C SETB75 triad",
+      "actual": "640/640 original native IRQ/RETI,13472 original instruction steps,384 ISR PC878A literal01 writes,96 matching native conditional software bit triplet changes,192 W1C-hypothetical nonzero residual XDATA7CFC outcomes. All register bank/byte seed variants checked in both W2 views, repeated exact",
+      "result_sha256": "497590c564a957c1b500d918049a7b70ee0fc7696cc1c816a37bfca297ad441a",
+      "limitations": [
+        "Both XDATA7CE0 and XDATA7CFC ordinary-byte versus W1C write responses are competing HYPOTHETICAL virtual peripheral semantics; no silicon register ACK/read-clear/ownership established.",
+        "Original vector43 IRQ source, IE-bit2 mapping, pending status byte payloads, timing and IRAM34/47 bit-input values are explicitly synthetic and not measured hardware.",
+        "Two logical views, native ABI15 CPU and same original stock binary are reused, replay determinism plus false oracle failures do not independently validate hardware."
+      ],
+      "oracle": "Original PC877E XDATA7CFC test, PC878A F0 write and 8795 C2 7D D2 7C D2 75 machine instructions, strict site-scoped native bus and RETI",
+      "engine": "Stock native 8051 ABI15 with explicitly distinct virtual XDATA7CFC write models",
+      "negative_controls": [
+        "Bit0 alone cannot set software flags without both IRAM34 and47 guards",
+        "W1C bit0 clear preserves other status bits in hypothetical model"
+      ]
+    },
+    {
+      "id": "DIAG8Z-original-PC858E-software-producer-to-ISR",
+      "source": [
+        {
+          "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+          "path": "research/boot/diag/original_aux_source_irq_8z.py",
+          "blob": "dd52874f8620904237f520be08b8dcef4065680d"
+        },
+        {
+          "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+          "path": "research/boot/diag/original_irq_aux_8z.py",
+          "blob": "ae2ed5a98378d97e264280dc27bb15380f288e51"
+        },
+        {
+          "commit": "fa30b5f90f805f897bc852c054ce9d04cfca273e",
+          "path": "research/boot/diag/original_irq_event_8w.py",
+          "blob": "912068a63ab3a54b44a0604dcc8eae3e6634b45a"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/core/cpu.c",
+          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/runner.py",
+          "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; no physical operation or re-upload"
+        }
+      ],
+      "command": "python3 -B original_aux_source_irq_8z.py ORIGINAL_OWNER_ZIP; repeat and cmp",
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native": "ABI15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Original verified W2 source PC858E literal MOV DPTR,#7CFC/MOV A,#1/PC8593 MOVX @DPTR,A followed by deliberately staged original IRQ at PC8594, unmodified native CPU returns to preempted PC before original DED7 call, with alternative virtual peripheral responses",
+      "actual": "512 cases,11968 original native instructions, two W2 views and four bank contexts;12 exact raw literal DPTR7CFC sites per view.256 ordinary-byte cases original PC8593 sets XDATA7CFC bit0,64 guarded original ISR software flag-triplet changes;256 virtual W1C cases original PC8593 clears XDATA7CFC bit0, zero flag triplet changes. All original native RETI and preempted PC8594 returns checked; repeated byte-identical result",
+      "result_sha256": "848a7a0392b3d1fe4d527a90d4f04f5ea67a7c07a9a3c736e53598c17157fae4",
+      "limitations": [
+        "Both XDATA7CE0 and XDATA7CFC ordinary-byte versus W1C write responses are competing HYPOTHETICAL virtual peripheral semantics; no silicon register ACK/read-clear/ownership established.",
+        "Original vector43 IRQ source, IE-bit2 mapping, pending status byte payloads, timing and IRAM34/47 bit-input values are explicitly synthetic and not measured hardware.",
+        "Original PC858E executable software MOVX x7CFC=01 exists in verified stock binary, but no ordinary reset/caller/IRQ ingress to PC858E or host event linking it to ISR was established; source experiment halts before DED7.",
+        "Literal MOV DPTR,#7CFC search across original W2 views finds twelve exact raw opcode substrings; not decoded alias-complete, ROM interface/hardware/DMA/indirect writes remain open."
+      ],
+      "oracle": "Exact original PC858E 90 7C FC 74 01 F0 source; native IRQ0043 original ISR reading same XDATA; RETI before unexecuted LCALL DED7",
+      "engine": "Stock native 8051 ABI15 with manually selected source entry and explicitly requested synthetic IRQ",
+      "negative_controls": [
+        "Original MOVX bit0 set is NOT invariant across hypothetical W1C vs ordinary peripheral",
+        "Ordinary model may conditionally change software bits through original IRQ"
+      ]
+    },
+    {
+      "id": "DIAG8Z-negative-two-pass-request",
+      "source": [
+        {
+          "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+          "path": "research/boot/diag/original_irq_two_pass_8z.py",
+          "blob": "f65d981921957bade4a012be2b812f8f47647d3d"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; no physical operation or re-upload"
+        }
+      ],
+      "command": "python3 -B original_irq_two_pass_8z.py ORIGINAL_OWNER_ZIP --wrong-automatic-retrigger-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "False claim residual status cannot qualify explicitly re-requested second IRQ",
+      "actual": "AssertionError: wrong residual cannot qualify explicit repeated request",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection, not real hardware negative observation"
+      ],
+      "oracle": "Intentionally false hypothesis",
+      "engine": "Stock native ABI15 with hypothetical peripheral models",
+      "negative_controls": [
+        "Deliberately invalid assumption rejected"
+      ]
+    },
+    {
+      "id": "DIAG8Z-negative-two-pass-order",
+      "source": [
+        {
+          "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+          "path": "research/boot/diag/original_irq_two_pass_8z.py",
+          "blob": "f65d981921957bade4a012be2b812f8f47647d3d"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; no physical operation or re-upload"
+        }
+      ],
+      "command": "python3 -B original_irq_two_pass_8z.py ORIGINAL_OWNER_ZIP --wrong-mixed-flag-order-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "False claim second W1C mixed-bit IRQ repeats bit0 instead of handling bit4",
+      "actual": "AssertionError: wrong second handling of mixed bit0/bit4",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection, not real hardware negative observation"
+      ],
+      "oracle": "Intentionally false hypothesis",
+      "engine": "Stock native ABI15 with hypothetical peripheral models",
+      "negative_controls": [
+        "Deliberately invalid assumption rejected"
+      ]
+    },
+    {
+      "id": "DIAG8Z-negative-two-pass-RAM",
+      "source": [
+        {
+          "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+          "path": "research/boot/diag/original_irq_two_pass_8z.py",
+          "blob": "f65d981921957bade4a012be2b812f8f47647d3d"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; no physical operation or re-upload"
+        }
+      ],
+      "command": "python3 -B original_irq_two_pass_8z.py ORIGINAL_OWNER_ZIP --wrong-ordinary-residual-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "False claim ordinary-byte model status11 triggers a residual-only second request",
+      "actual": "AssertionError: wrong ordinary status always triggers second request",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection, not real hardware negative observation"
+      ],
+      "oracle": "Intentionally false hypothesis",
+      "engine": "Stock native ABI15 with hypothetical peripheral models",
+      "negative_controls": [
+        "Deliberately invalid assumption rejected"
+      ]
+    },
+    {
+      "id": "DIAG8Z-negative-aux-IRAM-gate",
+      "source": [
+        {
+          "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+          "path": "research/boot/diag/original_irq_aux_8z.py",
+          "blob": "ae2ed5a98378d97e264280dc27bb15380f288e51"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; no physical operation or re-upload"
+        }
+      ],
+      "command": "python3 -B original_irq_aux_8z.py ORIGINAL_OWNER_ZIP --wrong-aux-gate-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "False claim x7CFC bit0 alone always toggles three software flags",
+      "actual": "AssertionError: original ISR condition x34/x47",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection, not real hardware negative observation"
+      ],
+      "oracle": "Intentionally false hypothesis",
+      "engine": "Stock native ABI15 with hypothetical peripheral models",
+      "negative_controls": [
+        "Deliberately invalid assumption rejected"
+      ]
+    },
+    {
+      "id": "DIAG8Z-negative-aux-W1C",
+      "source": [
+        {
+          "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+          "path": "research/boot/diag/original_irq_aux_8z.py",
+          "blob": "ae2ed5a98378d97e264280dc27bb15380f288e51"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; no physical operation or re-upload"
+        }
+      ],
+      "command": "python3 -B original_irq_aux_8z.py ORIGINAL_OWNER_ZIP --wrong-aux-W1C-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "False claim W1C x7CFC clears all bits on original CPU write01",
+      "actual": "AssertionError: wrong W1C x7CFC other bit unchanged",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection, not real hardware negative observation"
+      ],
+      "oracle": "Intentionally false hypothesis",
+      "engine": "Stock native ABI15 with hypothetical peripheral models",
+      "negative_controls": [
+        "Deliberately invalid assumption rejected"
+      ]
+    },
+    {
+      "id": "DIAG8Z-negative-source-W1C",
+      "source": [
+        {
+          "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+          "path": "research/boot/diag/original_aux_source_irq_8z.py",
+          "blob": "dd52874f8620904237f520be08b8dcef4065680d"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; no physical operation or re-upload"
+        }
+      ],
+      "command": "python3 -B original_aux_source_irq_8z.py ORIGINAL_OWNER_ZIP --wrong-foreground-w1c-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "False claim original software writes bit0=1 even under explicitly hypothetical W1C effect",
+      "actual": "AssertionError: wrong assumption original foreground SET-bit makes status bit0=1 even in W1C",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection, not real hardware negative observation"
+      ],
+      "oracle": "Intentionally false hypothesis",
+      "engine": "Stock native ABI15 with hypothetical peripheral models",
+      "negative_controls": [
+        "Deliberately invalid assumption rejected"
+      ]
+    },
+    {
+      "id": "DIAG8Z-negative-source-flags",
+      "source": [
+        {
+          "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+          "path": "research/boot/diag/original_aux_source_irq_8z.py",
+          "blob": "dd52874f8620904237f520be08b8dcef4065680d"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; no physical operation or re-upload"
+        }
+      ],
+      "command": "python3 -B original_aux_source_irq_8z.py ORIGINAL_OWNER_ZIP --wrong-foreground-flag-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "False claim software producer cannot lead to original ISR auxiliary flag changes under ordinary write model",
+      "actual": "AssertionError: wrong assumption original source and ISR never change flags",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection, not real hardware negative observation"
+      ],
+      "oracle": "Intentionally false hypothesis",
+      "engine": "Stock native ABI15 with hypothetical peripheral models",
+      "negative_controls": [
+        "Deliberately invalid assumption rejected"
+      ]
+    }
+  ],
+  "limitations": [
+    "Second IRQ in DIAG8z-two-pass is ALWAYS an explicit model request (either unconditional or scheduled by a test-only modeled residual-status policy). Actual hardware level/retrigger/automatic delivery not modeled or proven.",
+    "Both XDATA7CE0 and XDATA7CFC ordinary-byte versus W1C write responses are competing HYPOTHETICAL virtual peripheral semantics; no silicon register ACK/read-clear/ownership established.",
+    "Original vector43 IRQ source, IE-bit2 mapping, pending status byte payloads, timing and IRAM34/47 bit-input values are explicitly synthetic and not measured hardware.",
+    "Original PC858E executable software MOVX x7CFC=01 exists in verified stock binary, but no ordinary reset/caller/IRQ ingress to PC858E or host event linking it to ISR was established; source experiment halts before DED7.",
+    "Literal MOV DPTR,#7CFC search across original W2 views finds twelve exact raw opcode substrings; not decoded alias-complete, ROM interface/hardware/DMA/indirect writes remain open.",
+    "Two logical views, native ABI15 CPU and same original stock binary are reused, replay determinism plus false oracle failures do not independently validate hardware.",
+    "No real USB detach/reconnect, SATA/ATA completion, head parking, voltage/rail, recovery or storage integrity assertion. ADR0004 EQ1/2 NOT ADMITTED, EQ3 BLOCKED, G0/G3 and four F03/F05 findings and W08 candidate export hold unchanged."
+  ],
+  "negative_results": [
+    "No qualified physical hardware IRQ source, IE-bit2 vector binding, automatic retrigger or MMIO write acknowledgement semantics for XDATA7CE0/7CFC.",
+    "Original software PC858E writes XDATA7CFC=01 in stock machine code, but no normal reset-to-858E ingress or physical cause correlated with this source or the ISR 878A is demonstrated.",
+    "W1C and ordinary-byte models are alternative counterfactual interpretations, not a way to infer actual real USB/SATA/status register ownership.",
+    "ADR-0004 EQ1/2 stock recovery not admitted and EQ3 candidate blocked; no physical operations or tests executed."
+  ],
+  "consumers": [
+    "LEAD",
+    "AUDIT",
+    "INT",
+    "W01",
+    "EMU",
+    "GHIDRA",
+    "CLASSIC",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+    "path": "research/boot/diag/HANDOFF.md",
+    "blob": "b11f546a66e3d33bc4cec0628a181e375bdc33d8"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
