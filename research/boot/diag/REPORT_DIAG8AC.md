@@ -33,7 +33,7 @@ Full cross-product 2 original W2 views ×15 original first caller sites ×15 ori
 
 Aggregate **10816 second-call native RET** and **3584 independent second-gate pre-read frontiers**. Real IE saved-bit relationships independently checked in both stages, and saved IRAM6E/6F still unchanged because no E8 read has executed. The only modified source PC is marked `artificial_PC_interposition=true` on every recorded row. **Nothing in these results proves physical interrupt reentrance, real IRQ/vector delivery, E8 read timing, or partial-save state under actual silicon.** Even a real interrupt handler may never call these save gates; no such caller path is asserted. This is test-only control-flow interposition, **not a detected firmware race, data-integrity vulnerability, unsafe disconnect or patch rationale**.
 
-Original native two-stage result SHA256 `48dbe0e959a3a8236f959c7d9f7e87fb1682e3e181caf2de72ab00a4f7` (verify the exact file hash in script output; committed runner's reproducibility is its oracle). Full second run byte-for-byte identical. Three deliberately incorrect controls exit1: same-channel second gate incorrectly re-enters E8, first latch incorrectly protects opposite channel, or fresh opposite gate incorrectly avoids its second native call frame.
+Original native two-stage result SHA256 `48dbe0e959a3a8236f959c7d9f6d53dd3e87fb1682e3e181caf2de72ab00a4f7` (verify the exact file hash in script output; committed runner's reproducibility is its oracle). Full second run byte-for-byte identical. Three deliberately incorrect controls exit1: same-channel second gate incorrectly re-enters E8, first latch incorrectly protects opposite channel, or fresh opposite gate incorrectly avoids its second native call frame.
 
 ## Conclusions and open dependencies
 
