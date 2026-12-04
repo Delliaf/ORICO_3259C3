@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-CLASSIC-LEGACY5-012",
+  "revision": 1,
+  "task_id": "legacy-issue-5/CLASSIC F05 settlement and generic simulation (LEAD task ID pending)",
+  "role": "CLASSIC",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W05-incident-20261201",
+  "checkpoint": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+  "source": [
+    {
+      "path": "research/recovery/classic/completion_policy.h",
+      "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+      "blob": "3f22771f84f27fc95de5dd5f073ee03de715273b"
+    },
+    {
+      "path": "research/recovery/classic/completion_policy.c",
+      "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+      "blob": "bd1f618f7010b4d699794491f8933ec35b2a10d9"
+    },
+    {
+      "path": "research/recovery/classic/test_completion_policy.c",
+      "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+      "blob": "cffcdee2d7b6a743f76e84d68fdf9b9c48b04642"
+    },
+    {
+      "path": "research/recovery/classic/COMPLETION-POLICY-SETTLEMENT-RESULT.json",
+      "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+      "blob": "357c75ee9c4b954f96bd4fbec789aca513ff8545"
+    },
+    {
+      "path": "research/recovery/classic/test_completion_policy_generic.c",
+      "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+      "blob": "b53a3a16f894c262560daad815521b0ecc2e707b"
+    },
+    {
+      "path": "research/recovery/classic/COMPLETION-POLICY-GENERIC-RESULT.json",
+      "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+      "blob": "ac9a631248d6429cea8534adecc03dff3f7d00cd"
+    },
+    {
+      "path": "research/recovery/classic/COMPLETION-POLICY-SETTLEMENT-HANDOFF.md",
+      "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+      "blob": "bf4625c990c6eb32716ac0068daaa78eaa3472cc"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/ROLES.md",
+      "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/roles.json",
+      "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/MEMORY.md",
+      "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-02.json",
+      "blob": "b5fd78c306c8b8fbbb53902300706fa481d9c665"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/FLUSH-GUARD-V2-HANDOFF.md",
+      "blob": "5419b5bd30e71a74a63846af05e10502d652ac21"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/decisions/ADR-0003.md",
+      "blob": "053033738a708133ee2726dfbc43a3a1c97a947e"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "path": "WORKSTREAMS.md",
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "blob": "87a39a91ec1b94c2727b8e35d051427306e352ab"
+    },
+    {
+      "path": "hardware/BOARD-20261203.md",
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "blob": "4dcf6cd7cd4fab251d975701991b0a0544618225"
+    },
+    {
+      "path": "research/boot/diag/REPORT_DIAG7P.md",
+      "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
+      "blob": "52a35bf73846473644faa80a148e091869845709"
+    },
+    {
+      "path": "research/boot/phase22/resume.json",
+      "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+      "blob": "872db2cc2d83bfe1a824af847b86e7a9e87f7fc0"
+    },
+    {
+      "path": "research/boot/diag/resume.json",
+      "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+      "blob": "433baeb9272aa13e491868dcde953feb44f99817"
+    },
+    {
+      "path": "emulator/resume.json",
+      "commit": "0a47f898e03498d7b9441f8b1624534893aa1191",
+      "blob": "35f7f370c09fe66a40d445698b34b97dc6981e53"
+    },
+    {
+      "path": "tools/ghidra-jms56x/resume.json",
+      "commit": "e5a9a2c292a9600736dbceeb3b737fc18b5f70b2",
+      "blob": "19395d53b6ac09195507857efe079f1e9a07ab1c"
+    },
+    {
+      "path": "release/handoffs/resume.json",
+      "commit": "0f932277720918f679b5350272527df2c258e520",
+      "blob": "7f1ee4584f9acea44e867dd0ab2e031dc5538339"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "CLASSIC-F05-SETTLEMENT-HOST-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/completion_policy.h",
+          "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+          "blob": "3f22771f84f27fc95de5dd5f073ee03de715273b"
+        },
+        {
+          "path": "research/recovery/classic/completion_policy.c",
+          "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+          "blob": "bd1f618f7010b4d699794491f8933ec35b2a10d9"
+        },
+        {
+          "path": "research/recovery/classic/test_completion_policy.c",
+          "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+          "blob": "cffcdee2d7b6a743f76e84d68fdf9b9c48b04642"
+        },
+        {
+          "path": "research/recovery/classic/COMPLETION-POLICY-SETTLEMENT-RESULT.json",
+          "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+          "blob": "357c75ee9c4b954f96bd4fbec789aca513ff8545"
+        }
+      ],
+      "inputs": [],
+      "command": "GCC C11 -O0/-O2 strict warnings and UBSan; compile/run temporary component and tests; two deliberate negative controls; standalone SDCC compile.",
+      "tool_versions": {
+        "GCC": "13.3.0",
+        "SDCC": "4.2.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Retire only after settlement and exact acknowledgement; preserve classified failure.",
+      "actual": "Both final host runs pass; settlement-guard and failure-precedence controls rejected. Standalone generic compiler exit0.",
+      "result_sha256": null,
+      "limitations": [
+        "Standalone proposed portable C and synthetic generic 8052 fixture; no actual device placement or original/candidate execution.",
+        "External truthful durability, backend settlement and acknowledgement, serialized caller and persistent fresh epoch required.",
+        "Observed generic stack is not worst-case; fixture includes harness and compiler support.",
+        "Same-author tests, no independent review; all formal audit blockers and modified export hold retained."
+      ],
+      "oracle": "Same-author targeted lifecycle assertions.",
+      "engine": "Persistent lab GCC and generic SDCC.",
+      "negative_controls": [
+        "Removed settlement guard rejected.",
+        "Restricted failure precedence rejected."
+      ]
+    },
+    {
+      "id": "CLASSIC-F05-GENERIC-SIM-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/completion_policy.h",
+          "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+          "blob": "3f22771f84f27fc95de5dd5f073ee03de715273b"
+        },
+        {
+          "path": "research/recovery/classic/completion_policy.c",
+          "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+          "blob": "bd1f618f7010b4d699794491f8933ec35b2a10d9"
+        },
+        {
+          "path": "research/recovery/classic/test_completion_policy_generic.c",
+          "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+          "blob": "b53a3a16f894c262560daad815521b0ecc2e707b"
+        },
+        {
+          "path": "research/recovery/classic/COMPLETION-POLICY-GENERIC-RESULT.json",
+          "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+          "blob": "ac9a631248d6429cea8534adecc03dff3f7d00cd"
+        }
+      ],
+      "inputs": [],
+      "command": "Compile and link standalone C and generic fixture with SDCC; bounded uCsim C52 execution twice.",
+      "tool_versions": {
+        "SDCC": "4.2.0",
+        "uCsim": "s51 0.6.4"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "26/26 assertions; identical selected metrics.",
+      "actual": "Two fresh builds/runs match: 26 checks each, context/token/slot31/17/11 bytes, observed stack growth63, whole fixture code5861 and external data82 plus result8.",
+      "result_sha256": null,
+      "limitations": [
+        "Standalone proposed portable C and synthetic generic 8052 fixture; no actual device placement or original/candidate execution.",
+        "External truthful durability, backend settlement and acknowledgement, serialized caller and persistent fresh epoch required.",
+        "Observed generic stack is not worst-case; fixture includes harness and compiler support.",
+        "Same-author tests, no independent review; all formal audit blockers and modified export hold retained."
+      ],
+      "oracle": "Same-author fixture assertions and selected compiler/simulator outputs.",
+      "engine": "Isolated generic 8052 simulator.",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Standalone proposed portable C and synthetic generic 8052 fixture; no actual device placement or original/candidate execution.",
+    "External truthful durability, backend settlement and acknowledgement, serialized caller and persistent fresh epoch required.",
+    "Observed generic stack is not worst-case; fixture includes harness and compiler support.",
+    "Same-author tests, no independent review; all formal audit blockers and modified export hold retained."
+  ],
+  "negative_results": [
+    "Terminal acknowledgement alone insufficient; removed guard rejected.",
+    "Generic fixture does not establish real target placement or physical durability."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "EMU",
+    "W08"
+  ],
+  "handoff": {
+    "path": "research/recovery/classic/HANDOFF.md",
+    "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+    "blob": "764ac83ddd1ff5be223a9b2b66d19c80582585a6"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

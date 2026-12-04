@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-CLASSIC-LEGACY5-026",
+  "revision": 1,
+  "task_id": "legacy-issue-5/CLASSIC actual owner FW Update Utility GUI 1.19.17.6 stage compatibility/checkboxes",
+  "role": "CLASSIC",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W05-incident-20261201",
+  "checkpoint": "108b2603c1d504a81d36451fcd57e389d0c698d4",
+  "source": [
+    {
+      "path": "research/recovery/classic/qualify_fwupdate_gui_flags.py",
+      "blob": "e5346be418920d48aa0f9ec2a8fe766243a4de35",
+      "commit": "b8ceae555731f5f0a02bdc0fa1df54c5d163d6f0"
+    },
+    {
+      "path": "research/recovery/classic/FWUPDATE-GUI-FLAGS-RESULT.json",
+      "blob": "c18c8fc109336d7e391e4cd2760ba344d8004850",
+      "commit": "73e33eda72ab8421fcec1c8658ab2be620e2950f"
+    },
+    {
+      "path": "research/recovery/classic/FWUPDATE-GUI-OWNER-SCREENSHOT-COMPAT-20261204.md",
+      "blob": "3aa00d00bdc6c73a079f3f4613160015fe4379bc",
+      "commit": "108b2603c1d504a81d36451fcd57e389d0c698d4"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "path": "emulator/tools/w2_gateway_native.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "1eba3b839709be5b089740a47b0e237f4248bd9d"
+    },
+    {
+      "path": "emulator/tools/w2_callback_chain.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "85c3fb5d1a1e273b741cfcfcf39ecc92033ccfe9"
+    },
+    {
+      "path": "emulator/hardware/bus.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "path": "emulator/memory/spi.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "44d42f5355da1ef1f110e42a7f0b9c036d0921f7"
+    },
+    {
+      "path": "emulator/memory/code_map.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+    },
+    {
+      "path": "emulator/runner.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "path": "emulator/tools/w2_bab8.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "path": "emulator/core/cpu.c",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "path": "emulator/core/cpu.h",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "b6ef4ddde296a36a0ecaf445ec343754b61c198b"
+    },
+    {
+      "path": "emulator/core/session.c",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "path": "emulator/core/w1_cpu.h",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "6531553378c6b952ba20e4a86b016140fcd49eb8"
+    },
+    {
+      "path": "emulator/tools/build.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "f78025bf74fb290bd60e57eafdd868ac82ea5ffb"
+    },
+    {
+      "path": "research/recovery/classic/no-auto-standby.json",
+      "commit": "9642daeea67dca785d0b2577632afda9beacbe4c",
+      "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+    },
+    {
+      "path": "emulator/tools/w2_continuous_loop.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+    },
+    {
+      "path": "emulator/tools/w2_boot_uart.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+    },
+    {
+      "path": "emulator/tools/w2_continuous.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "7d0f0ede2a27749c35acc951fe549431e7db8e07"
+    },
+    {
+      "path": "emulator/tools/w2_contexts.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "9209f14d0cf604ed21f57650ca8a8c97de2445b1"
+    },
+    {
+      "path": "emulator/tools/w2_loop_reference.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "c5104a319402e0f587f5091c281e55e424a85348"
+    },
+    {
+      "path": "emulator/tools/w2_boot_pio.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "942123edbfca49cf57c875f50fcad087f35b5284"
+    },
+    {
+      "path": "emulator/tools/uart_events.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "6653c710a91079a5b7d309b2f03b83bf6ffb436e"
+    },
+    {
+      "path": "research/recovery/classic/qualify_standalone_caller_liveness.py",
+      "commit": "14070b266f46726da9b6b8c3330b9e5117a1767b",
+      "blob": "ba2be389ba3303a4a724a47af70b14016c65b95f"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+    },
+    {
+      "label": "Owner original SPI baseline, memory from pinned archive",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "CLASSIC-026-EXACT-OWNER-UPDATER-GUI-OPTION-CODE",
+      "source": [
+        {
+          "path": "research/recovery/classic/qualify_fwupdate_gui_flags.py",
+          "blob": "e5346be418920d48aa0f9ec2a8fe766243a4de35",
+          "commit": "b8ceae555731f5f0a02bdc0fa1df54c5d163d6f0"
+        },
+        {
+          "path": "research/recovery/classic/FWUPDATE-GUI-FLAGS-RESULT.json",
+          "blob": "c18c8fc109336d7e391e4cd2760ba344d8004850",
+          "commit": "73e33eda72ab8421fcec1c8658ab2be620e2950f"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "python3 /srv/orico-lab/scratch/classic/tmp/qualify_fwupdate_gui_flags.py --vendor-exe /srv/orico-lab/scratch/classic/tmp/hostupdater_reverse_static/FwUpdateTool_v1_19_17_6.exe --vendor-dll /srv/orico-lab/scratch/classic/tmp/hostupdater_reverse_static/JMFWUpdateDll.dll",
+      "tool_versions": {
+        "host": "pinned owner-retained FW Update Utility 1.19.17.6 PE hashes exact",
+        "offline": "Python3.12.3, byte-aligned PE .text verification",
+        "processor": "no EXE, driver, bridge or firmware execution"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact version GUI controls for NVRAM, in-code SN, two physical flashes, erase-only and clone-path bind to distinct, real DLL flag globals, with clone worker NVRAM and two-flash flag readers; 512KiB full SPI source file size must pass device-dependent bound.",
+      "actual": "5/5 DLL named setter opcode signatures matched expected globals and EXE imported the APIs, clone worker reads NVRAM VA1001400B and WriteTwoFlash VA100141FF, file-size bound at VA10013F54..F93 requires 512KiB input rounded count <= device runtime capacity value; truncated Flash Type string on screenshot insufficient to establish exact capacity. Real owner's screenshot has both NVRAM and product SN flags checked, both unsafe-to-assume identity-only, and valuable HDD still mapped.",
+      "result_sha256": "959558367e5cc9f8b43f6c2d5a147b3b1df782a6d45c5b63a278da7f62e259e1",
+      "limitations": [
+        "Vendor DLL setters prove control flags exist but no physical readback proves unchecking NVRAM/SN protects all stored information; no real user GUI run.",
+        "The screenshot's Flash Type string is truncated and cannot establish actual physical flash capacity, write topology or external restore capability.",
+        "Original 512KiB stock bank identity and CRC compatibility do not guarantee host updater CLONE write compatibility, all 512KiB placement or eventual firmware boot.",
+        "Original selected 4TB HDD still attached, do not click Run with it physically connected; F01/F02 still not verified Windows HDD rather than unknown."
+      ],
+      "oracle": "Actual owner screenshot of named GUI options, exact authenticated vendor 1.19.17.6 EXE/DLL PE setter opcodes and CLS worker read instructions, original 512KiB owner firmware size and known correct project 0565 header.",
+      "engine": "Read-only Python bytecode comparator, no vendor executable execution",
+      "negative_controls": [
+        "Nontrivial flags must be verified with explicit DLL export/code side effects, not GUI labels alone",
+        "Do not conflate Control Two Flashes with two SATA bays",
+        "Do not treat 512KiB size bound as demonstrated flash capacity or allowed flash activation"
+      ]
+    }
+  ],
+  "limitations": [
+    "GUI screenshot confirms chip family JMS565 and original device version105.01.00.07 but not actual flash chip voltage/capacity or 512KiB full SPI updater acceptance.",
+    "Least-intrusive checkbox policy recommends unchecking NVRAM and product SN; only sender flag toggling verified, NVRAM preservation not proven.",
+    "Normal vs CLONE project ID and CRC classification vetted at CLASSIC025, but active operation-specific hardware qualifications remain blocked.",
+    "Owner's current selected HDD data at risk if clicking Run before physically removing disk; no owner flash activity in this analysis.",
+    "EXP01 still lacks verified actual positive rpm field B1 1518; Windows HDD success not guaranteed."
+  ],
+  "negative_results": [
+    "Actual screenshot shows Include NVRAM and Setting ProductSN(In-Code) enabled; not acceptable as minimal code-only configuration without changing intent.",
+    "Control Two Flashes checkbox does not describe two HDD SATA slots; bridge's count of physical flash chips is still not demonstrated.",
+    "The runtime size gate requires a target-dependent capacity value, so static signature and GUI brand alone do not prove compatibility.",
+    "No assurance of data preservation, hardware boot or positive Windows HDD classification from successful host CLONE-mode selection."
+  ],
+  "consumers": [
+    "LEAD",
+    "W01",
+    "W08",
+    "DIAG",
+    "AUDIT",
+    "INT"
+  ],
+  "handoff": {
+    "path": "research/recovery/classic/FWUPDATE-GUI-OWNER-SCREENSHOT-COMPAT-20261204.md",
+    "blob": "3aa00d00bdc6c73a079f3f4613160015fe4379bc",
+    "commit": "108b2603c1d504a81d36451fcd57e389d0c698d4"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

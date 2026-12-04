@@ -1,0 +1,1575 @@
+{
+  "schema_version": 1,
+  "record_type": "resume",
+  "role": "CLASSIC",
+  "instruction_version": "ADR-0003 / Governance v1.0; accepted ADR-0004 main; latest LEAD #7395145952",
+  "branch": "research/W05-incident-20261201",
+  "pr": 11,
+  "issues": [
+    5,
+    4,
+    8,
+    17
+  ],
+  "verified_checkpoint": "075f180f91acdf9c26b846c20ccc3e1128d0561f",
+  "observed_head": "075f180f91acdf9c26b846c20ccc3e1128d0561f",
+  "owned_paths": [
+    "research/recovery/classic/"
+  ],
+  "dependencies": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/ROLES.md",
+      "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/roles.json",
+      "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/MEMORY.md",
+      "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-02.json",
+      "blob": "b5fd78c306c8b8fbbb53902300706fa481d9c665"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/FLUSH-GUARD-V2-HANDOFF.md",
+      "blob": "5419b5bd30e71a74a63846af05e10502d652ac21"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/decisions/ADR-0003.md",
+      "blob": "053033738a708133ee2726dfbc43a3a1c97a947e"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "path": "WORKSTREAMS.md",
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "blob": "87a39a91ec1b94c2727b8e35d051427306e352ab"
+    },
+    {
+      "path": "hardware/BOARD-20261203.md",
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "blob": "4dcf6cd7cd4fab251d975701991b0a0544618225"
+    },
+    {
+      "path": "research/boot/diag/REPORT_DIAG7P.md",
+      "commit": "e197d6bc99ce3a5d6b3fdde9e43fee908e475805",
+      "blob": "52a35bf73846473644faa80a148e091869845709"
+    },
+    {
+      "path": "research/boot/phase22/resume.json",
+      "commit": "fc5d232e1a147c03daf5785c4d9d638bf25098ae",
+      "blob": "872db2cc2d83bfe1a824af847b86e7a9e87f7fc0"
+    },
+    {
+      "path": "docs/decisions/ADR-0004.md",
+      "commit": "1411a89ed153d358072c39c924c39515efe7da15",
+      "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
+    },
+    {
+      "path": "docs/audit/reviews/TASK-17-008-STANDALONE-DELTA.md",
+      "commit": "3d080ccf3ec4a5d41fa98ad2a4bf706b37c2d67d",
+      "blob": "b0b5d7447605a93876c90361e35cbc99ab9b11bc"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.38B-standby-review.md",
+      "commit": "c6cf39af97c58457f6154df8fcb5028df4ee8229",
+      "blob": "b25eb9d09742100d7b605ac64f28b7d7cdd18466"
+    },
+    {
+      "path": "tools/ghidra-jms56x/resume.json",
+      "commit": "69c49b165c27cd6efb736fe0b6630ffdc9807caf",
+      "blob": "1d0716b9c5f98ce31cac6d2bb31290e46fdac576"
+    },
+    {
+      "path": "emulator/core/cpu.h",
+      "commit": "917e974a935a9f75fccd585964f6d9bc52c4983c",
+      "blob": "87929a58e9bbd87c2827284aa2f7998097512e91"
+    },
+    {
+      "path": "emulator/core/w1_cpu.h",
+      "commit": "917e974a935a9f75fccd585964f6d9bc52c4983c",
+      "blob": "6531553378c6b952ba20e4a86b016140fcd49eb8"
+    },
+    {
+      "path": "patches/builder.py",
+      "commit": "7805e305a3bab3e14348d3484688572f5a25137f",
+      "blob": "59f5ece201417b64e4ed181304eb1e9fff249def"
+    },
+    {
+      "path": "patches/builder_v2.py",
+      "commit": "7805e305a3bab3e14348d3484688572f5a25137f",
+      "blob": "abb340ea567dbd5ed0c45f7fca2dd67ed900d729"
+    },
+    {
+      "path": "patches/window1_codec.py",
+      "commit": "7805e305a3bab3e14348d3484688572f5a25137f",
+      "blob": "b5acec43035105cb99af4f02c80df14c85ee09f3"
+    },
+    {
+      "path": "research/boot/diag/resume.json",
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "blob": "fb7fdc4f242514dc9cc019ceee75c83c324791e3"
+    },
+    {
+      "path": "emulator/tools/w2_reconnect_native.py",
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "blob": "7a6336d44b5a77b36f58b592da9163e314f26fea"
+    },
+    {
+      "path": "emulator/core/cpu.c",
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "path": "emulator/core/session.c",
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "path": "emulator/runner.py",
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "path": "research/boot/diag/native_reconnect_8p.py",
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "blob": "4b0a7bf2a12ae3a775542d04e5a9aa649f11b8cc"
+    },
+    {
+      "path": "release/handoffs/resume.json",
+      "commit": "8478508b1a934ec34f3ba98c230f5f8242515bbe",
+      "blob": "12d7e05d8e24f183f9b0fdcdcf3539734c8a26b0"
+    },
+    {
+      "path": "emulator/resume.json",
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "blob": "f57379a08c2389fec0a1eb296c5280f76ea7677f"
+    },
+    {
+      "path": "AGENTS.md",
+      "commit": "db5264c15f0b27717d10fb68461862c2f5b2a668",
+      "blob": "1319d1bcee3a6ceb19edcbfe859dc3dbba8cf4fb"
+    },
+    {
+      "path": "docs/decisions/ADR-0004.md",
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
+    },
+    {
+      "path": "docs/audit/reviews/TASK-17-010-EQ0-DELTA.md",
+      "commit": "858141f6f53be92231a44e0b5da2a483e7cc4c32",
+      "blob": "dd7e1279ebd4987c13046bba2c30a477d7ab3d0a"
+    },
+    {
+      "path": "research/boot/diag/EQ1-STOCK-IDENTITY-RECOVERY-PAPER-20261204.md",
+      "commit": "c2c7c68f655fb968cc5c8779e6fbf77573e91969",
+      "blob": "0315fb295dab8ecc7b227a7b012be58965a61ec6"
+    },
+    {
+      "path": "research/boot/phase22/resume.json",
+      "commit": "c2c7c68f655fb968cc5c8779e6fbf77573e91969",
+      "blob": "c9b3264aca07c3996b098f7c4cbf4ee027774588"
+    },
+    {
+      "path": "emulator/resume.json",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "ecc0b9428490a2bc32647520c7d68eb28306e2c6"
+    },
+    {
+      "path": "tools/ghidra-jms56x/resume.json",
+      "commit": "ad5fd4f54fa7e948b44c240141cb5cf7bd6a4634",
+      "blob": "71527c3686b9629f7bc1179eb74f9abc643a2abc"
+    },
+    {
+      "path": "release/handoffs/resume.json",
+      "commit": "19b46f34655f27b254577f09ea751b0537db6b8e",
+      "blob": "f665520c503911cc61ee0abc5b029cdce695eca4"
+    },
+    {
+      "path": "docs/integration/W08-43-DEPENDENCY.md",
+      "commit": "87c4e5f6529790046d0020a47a7b99f03401d56d",
+      "blob": "6656f458729158ee1519c7aae27467244580e02c"
+    },
+    {
+      "path": "emulator/tools/w2_gateway_native.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "1eba3b839709be5b089740a47b0e237f4248bd9d"
+    },
+    {
+      "path": "emulator/tools/w2_callback_chain.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "85c3fb5d1a1e273b741cfcfcf39ecc92033ccfe9"
+    },
+    {
+      "path": "emulator/hardware/bus.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "path": "emulator/memory/spi.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "44d42f5355da1ef1f110e42a7f0b9c036d0921f7"
+    },
+    {
+      "path": "emulator/memory/code_map.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+    },
+    {
+      "path": "emulator/runner.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "path": "emulator/tools/w2_bab8.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "path": "emulator/core/cpu.c",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "path": "emulator/core/cpu.h",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "b6ef4ddde296a36a0ecaf445ec343754b61c198b"
+    },
+    {
+      "path": "emulator/core/session.c",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "path": "emulator/core/w1_cpu.h",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "6531553378c6b952ba20e4a86b016140fcd49eb8"
+    },
+    {
+      "path": "emulator/tools/build.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "f78025bf74fb290bd60e57eafdd868ac82ea5ffb"
+    },
+    {
+      "path": "research/recovery/classic/no-auto-standby.json",
+      "commit": "9642daeea67dca785d0b2577632afda9beacbe4c",
+      "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+    },
+    {
+      "path": "emulator/tools/w2_continuous_loop.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+    },
+    {
+      "path": "emulator/tools/w2_boot_uart.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+    },
+    {
+      "path": "emulator/tools/w2_continuous.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "7d0f0ede2a27749c35acc951fe549431e7db8e07"
+    },
+    {
+      "path": "emulator/tools/w2_contexts.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "9209f14d0cf604ed21f57650ca8a8c97de2445b1"
+    },
+    {
+      "path": "emulator/tools/w2_loop_reference.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "c5104a319402e0f587f5091c281e55e424a85348"
+    },
+    {
+      "path": "emulator/tools/w2_boot_pio.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "942123edbfca49cf57c875f50fcad087f35b5284"
+    },
+    {
+      "path": "emulator/tools/uart_events.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "6653c710a91079a5b7d309b2f03b83bf6ffb436e"
+    },
+    {
+      "path": "research/recovery/classic/qualify_standalone_caller_liveness.py",
+      "commit": "14070b266f46726da9b6b8c3330b9e5117a1767b",
+      "blob": "ba2be389ba3303a4a724a47af70b14016c65b95f"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner-local original backup ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Actual owner ZIP and matching pair rehashed from isolated CLASSIC private scratch for 019/020 in-memory source comparison; NOT a physical external programmer restore."
+    },
+    {
+      "label": "Two matching raw original SPI images",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Actual owner ZIP and matching pair rehashed from isolated CLASSIC private scratch for 019/020 in-memory source comparison; NOT a physical external programmer restore."
+    },
+    {
+      "label": "Phase16 unified research archive",
+      "sha256": "1858c9636a20f107a8313d41a0ef2d89d6679f7aa39408e93c6211ecd02a3998",
+      "availability": "unverified",
+      "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+    },
+    {
+      "label": "Archived W2 generated C lift",
+      "sha256": "449ae6201bf410cf23d4a6ededb790dd42b226457834a3faf4ad3f478364a463",
+      "availability": "unverified",
+      "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+    },
+    {
+      "label": "Archived fragment opcode VM",
+      "sha256": "814ff9bf97790a4d59a6b0d961480fb1e86f9b7c89acb8a20df93ce772f94c3e",
+      "availability": "unverified",
+      "scope": "Historical pinned hash retained; not accessed or rehashed in this source-only checkpoint."
+    }
+  ],
+  "goal": "Smallest safe original-based NAS Edition Classic for owner JMS561U/project0565/105.1.0.7. Data integrity first. Preserve explicit STOP/FLUSH/parking/protection; truthful errors, correct identity, independent recovery, Always On and coherent cache/UNMAP. W08 packs; AUDIT reviews; OWNER release.",
+  "understanding": "Standalone F07 changes W2 CPU6A99 20 1A 03→02 6B 37 in both banks (6 payload,32 metadata). 019 proves source-produced synthetic-gated execution through F07; 020 proves bounded 7CDD original caller register reconvergence after transient DPL/DPH/PSW-parity/ACC divergence. 021 ORIGINAL RESET 64 native model foreground turns never reaches F07 and both images match there. Real timer/idle hours, interrupts, hardware bus/rails/parking and independence not modeled. Historical exact candidate exists, but first physical installation requires EQ1 external backup/EQ2 restore success and separate EQ3 scope/AUDIT/owner consent. No ETA derived. Do not mix with full NAS Edition target and W08 Native linker gaps. Owner first-trial priority now HDD/SSD only. Existing EXP01 identity manifest exact dry-run verified, may remove 0001 SSD while leaving 0000 unknown. Correct per-port RPM from ATA IDENTIFY word217 not yet proven; no forced RPM/hardcoded HDD. W08 export held, EQ1/2 NOT ADMITTED EQ3 BLOCKED.",
+  "current_state": "CLASSIC032 FINAL ROOT CAUSE: Two actual owner 65536B uploader files, fw(1).bin SHA682aa334... and after_test_flash.bin SHA225c72..., are EXACT NORMALIZED PREFIXES OF DIFFERENT BANKS in the same full 524288B original owner SPI image already saved to GitHub Dec1 SHA6d2282... ! fw1 is BANK1 absolute 0x20000..0x2FFFF, after is BANK0 absolute 0x0..0x0FFFF. Each uploader file masks 3 4-byte relative words at 0x200,0x208,0x3FC to zeros; exact original bank-specific metadata restoration produces bank1 SHA5fd4db25... and bank0 SHA b0177d53... full 65536B, verified source archive ZIP SHA81c287... and actual user's file SHA in local container; independently ATL validates full source and W1 CRC. W1 bank1=0x2800 10240B COPIER/RAID with inner 570044AB PASS; bank0=0xAE00 44544B USB ExternalUSB3.0 with inner D5669434 PASS, both config/W1 CRC pass, original W2 body duplicates equal. 44348 apparent bytes between fw1 and after are normal CROSS-BANK difference (config86+CRC4, first W1 10070, bank0 extension34184, W1 outerCRC4), NOT code overwritten by failed Dec4 flash. CLASSIC031 is SUPERSEDED and its 'distinct old firmware' speculation retracted. Why uploader chose bank0 vs bank1 not proven, may depend on CloneProduct but no direct causal code. Actual W2 after failure NOT captured by either64KiB export, so zero writes by failed update not proven. Pinned original512KiB builder SHA remains unchanged, no user raw copied public Github, new reproducible offline source and formal 032 proof in PR11. Owner requested no repeated SPI backup questioning, obey.",
+  "active_tasks": [
+    "Legacy issue #5/PR11 CLASSIC; owner prioritizes Always On; existing F05 ownership and other Classic safety dependencies retained. No new TASK ID."
+  ],
+  "completed": [
+    "Historical EXP02/R1/R2 timer and parking matrices; volatile original roundtrip 75f7fdf; reload/shadow/explicit command scope6d6e192.",
+    "Reconnect 1024 and linked reload/page/reconnect/idle-prefix1792; four source/results and report verified.",
+    "Observation review helper, exact source/result/report readback; two server selftests and negative input controls.",
+    "New session reviewer; declared image/identity and warm/cold distinctions; actual DIAG050 baseline classified without physical inference.",
+    "Read-only selected-file hash/size helper; actual temporary file negative controls, repeat exact.",
+    "Two-file read-only comparison and CLI integration: separate outcomes, alias and swap controls, 21 checks twice.",
+    "Portable F05 C component and targeted lifecycle tests; disjoint generation correction and negative control.",
+    "Guarded session lifetime and compiler portability; initial compiler failure corrected, final host tests and standalone generic compile pass.",
+    "Token-bound settlement and failure precedence; isolated generic simulator execution.",
+    "Generic resource tradeoff measured; corrected outcome-bound settlement, host and isolated generic regressions.",
+    "First-trial scope decision and exact standalone policy expectations under ADR-0004.",
+    "Exact standalone bounded preservation execution and original private lab input restoration; no combined-profile evidence substitution.",
+    "Connected selected W2 foreground-to-idle and full tail return native exact standalone differential (1024 pairs twice) with no-bypass negative control.",
+    "Pinned ABI15 exact original/candidate W2 reconnect + timer-prefix differential with 1024 pairs x2, 4 negative reported-state/candidate controls.",
+    "018: separate narrow declared-observation reviewer and isolated subprocess regression, exact GitHub sources verified; no repeated firmware matrices.",
+    "019 new exact original-generated W2 callback through candidate F07 and dispatcher return: 64 native stock/candidate pairs per pass, 4 matching complete passes (2 invocations x 2 internal), 3 negative controls, concrete four-register SFR divergence in runtime-enabled half; schema-valid result and owned source/report.",
+    "020 native original 7CDD two-way caller liveness and actual next-PC branch check: 128 original/candidate pairs per matrix, 2 internal passes × 2 identical CLI invocations, 3 negative oracles; all full state converges at first helper/callback frontier, no new image.",
+    "021 source-only native stock vs historical exact F07 candidate original reset W2 ordinary foreground: 4 paired contexts × 64 turns each image, two internal full passes × two exact external invocations, full PC/IRAM/SFR/XDATA/UART equality, zero 6A99 hits; targeted no-activation result and first-flash prerequisite boundaries documented without another fake long-duration idle clock.",
+    "Owner-directed HDD/SSD-only first-flash preflight: verified deterministic exact existing EXP01 identity profile with original owner source, W08 pinned builder, output SHA e46835f9..., 4 W2 CODE bytes+32 metadata, no export; published IDENTITY-ONLY-FIRST-TRIAL-PREFLIGHT-20261204.md and documented actual B1 unknown limitation.",
+    "Owner-directed standard read-only SCSI B1 USB verification plan and optional Windows PowerShell before/after script authored and pinned in PR11, with explicit PDn mapping/unsupported page handling; no host test or device operation.",
+    "Sanitized owner uploaded before.zip exact per-file review: only PD1 USB 4TB reported SSD, PD0 host NVMe, bay2 intentionally empty so PD2 exit69 expected; PD1 supported-page B1 advertised but sg_vpd B1 exit97 malformed. Authored v2 read-only Windows SCSI diagnostic auto-skipping absent PDn and optionally raw 36-byte B1 standard INQUIRY, verified PD1-only scan pattern against actual owner evidence.",
+    "CLASSIC 022 real owner stock hardware SCSI VPD B1 original input: SCSI Good,36B, exact page B1 header 00B1003C, nominal medium rotation 0001 nonrotating; source-only strict ASCII parser,4 rejected invalid oracles,3 synthetic field value controls, sanitized JSON and technical result persisted. This replaces earlier uncertainty that VPD B1 may not work due to sg_vpd97; raw36 proves it serves correct page.",
+    "CLASSIC 023: owner real smartctl ATA/SAT 5400RPM and TRIM-capable WD Red SMR HDD directly contradicts ORICO real SCSI B1=0001 nonrotating + Windows MediaType SSD. Correct VPD field for THIS device 1518. Original W2 4 CODE anchors across 2 banks (8/8) verified with owner source;18/18 spec-only rotation/TRIM fixtures, sanitized model and report, formal 023 result saved.",
+    "Owner-directed experimental image file distribution: original exact baseline verified, F01/F02 512KiB W2-only changes 36 bytes, W08 packer v2 double deterministic and all CRCs PASS, output BIN SHA e46835f9..., private ZIP SHA 994f0d... with report and README, source-only portable delta rebuild in chat. Binary not placed in GitHub or production release.",
+    "CLASSIC 025: reverse-engineered exact owner-supplied FwUpdateTool_v1_19_17_6 EXE/DLL/INI statically from authenticated archive, verified two opposite 32-bit footer CRC CLONE gates and exact reported message. Unmodified original and EXP01 both valid CLONE unequal checksum profiles; made strict source-only verification and formal schema RESULT and handoff.",
+    "CLASSIC026: independently analyzed actual user screenshot and exact host DLL GUI option setters, five signatures and EXE names verified, CLONE worker reads NVRAM/two-flash flags; 512KiB upload requires 512KiB capacity value in host size guard but actual flash capacity/byte writeback unknown. Report/test source and JSON persisted, no hardware operations.",
+    "CLASSIC027: exact owner GUI Programming Fail!! with no log recorded as active real hardware attempt; mapped generic EXE fail branch VA403D09 and status string VA496A68, demonstrated multiple DLL API return paths cause same UI message, no proof write did or did not begin. Source-only exact vendor PE verifier+JSON+formal result submitted.",
+    "CLASSIC028: owner postfail cold reboot PnP VID152D OK, PD1 USB SCSI2:0,0,0 enumerates original External USB3.0 0007, SSD mislabel persists; persisted hardware observation and separated it from unknown SPI integrity. Implemented read-only full SPI offline classifier, four positive fixture profiles and two malformed controls pass, formal RESULT.",
+    "CLASSIC029: owner directly repeated exact read-only SCSI B1 raw36 after failed flash/cold restart; byte-for-byte identical original stock sample with nonrotating 0001 despite real 5400RPM HDD. Clarified original raw full 512KiB SPI backup is not a guaranteed USB vendor updater recovery package. Published durable handoff.",
+    "CLASSIC030: exact actual uploaded 65536B postfail backup analyzed against GitHub source original, 65524/65536 bytes identical, 12 changed bytes all zero in 0200..0203, 0208..020B, 03FC..03FF. Normalizing both original and EXP01 first64KiB at those positions gives same uploaded SHA; 64KiB cannot distinguish versions. Persisted provenance and formal result.",
+    "CLASSIC031: compared user's newly disclosed historical canonical FWUpdate 64KiB fw(1).bin and 64KiB postfail backup plus exact earlier GitHub archived Dec1 full SPI. Verified all SHA, 44,348 direct byte diffs (90 config,44254 W1 data,4 W1 footer), both config and W1 CRC valid, distinct SCSI/device strings. After failed attempt 64KiB equals archived Dec1 manual USB SPI prefix after zeroing 12 export metadata bytes; fw1 differs from Dec1 prefix 44,360B. Canonical-source naming corrected, no raw source re-uploaded.",
+    "CLASSIC032 decisive correction: fetched and verified exact GitHub full 512KiB original owner ZIP in ATL; calculated both 64KiB original bank SHA, normalized 3 same 4-byte header words and showed exact file SHA matches owner actual fw1(bank1) and after(bank0), both W1 sizes 0x2800/0xAE00 and inner+outer+config CRC valid, original shared W2 bodies identical. All 44348 direct apparent differences are original cross-bank variations; previous conclusion of historical firmware replacement is invalid. New source-only reproducible verifier, report, formal 032 and full user-local per-byte diff."
+  ],
+  "unfinished": [
+    "Actual cold boot and autonomous reset/reconnect event admission; independent original/candidate compatibility, CODE/ABI placement and W08 qualification.",
+    "Physical per-bay rails, polarity and protection, nonvolatile commit, safe actual rollback/parking/flush. Actual DIAG050 read-only report is now available but not physical rail or persistence proof.",
+    "F05 owner/generation and error retention; F03 coherency; RPM, cache, FUA, peer recovery.",
+    "Independent review of portable completion policy, real event provenance and target ABI/capacity/integration.",
+    "020 narrowed 019 7CDD SFR mismatch for BOTH studied original caller branches to verified reconvergence; still require ordinary uninterrupted ingress and possible intervening IRQ/ROM/liveness, all explicit protection and cross-window preservation.",
+    "Physical actual stock idle mechanism and naturally produced F07 producer/trigger; cannot infer edit efficacy from 64 instruction-turn native boot where no 6A99 hit. Requires independent evidence or separately permitted physical stage later.",
+    "Minimal identity-only experimental first physical application is NOT ready: no independent external SPI backup/restore (EQ1/2) and no qualified guaranteed HDD B1 producer. Before first candidate EQ3 obtain stage-specific LEAD/AUDIT/W08 OWNER approval. Do not equate media unknown with Windows HDD.",
+    "Owner-machine dry run of read-only sg_vpd B1 per ORICO LUN not yet performed; Windows sg3_utils pass-through compatibility unknown, and bridge may not expose B1. Runtime PowerShell script not tested on Windows.",
+    "Owner-supplied PD1 sg_vpd B1 returns exit97 malformed (probably STANDARD INQUIRY), although supported VPD page0 lists bdc. Need one bounded raw read-only INQUIRY to establish actual bytes or pass-through issue; no actual 0xB1 code can be inferred.",
+    "Exact physical ATA IDENTIFY Word217 accepted from selected HDD and original W2 RPM cache producer, to make a correct B1 HDD value rather than 0000 unknown, not demonstrated; actual Windows after modified firmware absent.",
+    "Identity-first flash candidate requiring true HDD detection: prove original cached B1 RPM 4C00/4C02 fresh source from ATA IDENTIFY Word217 on real selected context and integrate per-port distinct value. No global hardcoded 5400; no mixed/empty/error stale RPM. F01/F02 currently only expected unknown 0000 in zero cache, not sufficient for owner's HDD MediaType acceptance.",
+    "Owner requested full HDD classification: existing privately exported F01/F02 binary NOT known to deliver B1=1518 or Windows MediaType=HDD (may only give RPM unknown). Need real safe per-bay ATA IDENTIFY word217 caching patch and qualification, plus independent modified flashing admission.",
+    "Owner post-FWUpdate Programming Fail actual USB PnP and storage LUN enumeration has not been supplied; no specific SCSI sense code or writable vs readback comparison. Firmware state may be unmodified, partially modified or fully modified; no safe retry basis.",
+    "Owner postfail full corrected FA USB readback (524288B) not provided; updater actual write extent vs original/EXP01 remains unknown. Actual postfail raw B1 if needed also not provided; Windows SSD classification indirect.",
+    "Owner uploaded only 65536B partial postfail backup that normalizes both stock and EXP01 identically; real postfail full 524288B SPI readback does not yet exist. Need full image for bank integrity proof.",
+    "Owner historical canonical fw1 is only 64KiB and cannot independently establish full 512KiB dual-bank SPI state or vendor updater rollback. The provenance discontinuity relative to Dec1 full SPI is still unresolved as to timing or mechanism.",
+    "Exact GUI/host tool bank selection cause of fw1-bank1 vs after-bank0 readout, including potential CloneProduct mode selection, not proven. If researched, analyze original FWUpdateTool backup dispatch offline, not live flash. A fresh full512KiB postfail SPI readback is absent and W2 postfail write integrity remains unknown."
+  ],
+  "discarded_hypotheses": [
+    "Do not globally suppress D695, reset, STOP/FLUSH, or set mode0E; no guessed rail or fixed RPM/TRIM inference.",
+    "EF/82 alone does not ensure WCE coherence; E2 RW patch does not close F05.",
+    "V2 virtual E000 is not free CODE; bounded sense index is not ownership; current/returned selector equality is not generation proof.",
+    "Synthetic counter mismatch/underflow and local GOOD staging do not establish actual physical conflict or cause of incident.",
+    "Full caller/ABI noninterference cannot be inferred from equal IRAM, modeled XDATA or matching return PC; 019 demonstrates SFR divergence after runtime-enabled F07."
+  ],
+  "limitations": [
+    "Actual original and exact standalone candidate W2 CPU under pinned ABI15 native emulator; independently selected startup/reconnect state and synthetic UART/XDATA/SFR byte-retention observations.",
+    "No continuous reset-to-USB reconnect, spontaneous scheduler/timer, IRQ/rail semantics, ATA completion or physical head parking/flush proven.",
+    "All resulting returned fields except instruction-step counts agree in selected 1024 scenarios, not every internal CPU byte across all possible states.",
+    "Two runs use the same ABI15 native CPU and same expectation oracle, not two independent engines. Historic preservation matrices must not be double-counted.",
+    "OWNER SPI read/write treated as an offline-development assumption, not completed physical programmer restore. Four formal audit blockers, W08 modified export hold, EQ/G0-G3 and hardware admission unchanged.",
+    "Declared observation records and synthetic fixture tests only; no real records, hardware, firmware inputs or independent attestation accessed.",
+    "Does not authenticate identity, equivalent observation conditions, elapsed physical time, actual standby, rail, parking or data durability.",
+    "No new G2 firmware evidence; all four formal AUDIT blockers, EQ admission and W08 export hold unchanged.",
+    "Tests are same-author repeats on Python 3.12.3, not independent review; Windows not executed.",
+    "019 same native engine/oracle and manually selected 7702/7CCF turns; 64 cases do not prove autonomous producer, physical timer or safety of register divergence.",
+    "020 covers original 7CDD JNB two software branches only to native 5905/5AEB and next opcode; synthetic XDATA3400 00/01 and manual scheduling, no physical or global ABI proof.",
+    "021 native original W2 64 foreground turns are model instruction cycles, NOT wall-clock idle, physical disk spindle stop or a natural USB/IRQ admission to F07. Matching states there is non-activation evidence, not full G2 qualification.",
+    "Existing exact F01/F02 dry-run identity image only suppresses B1=0001 false-SSD in scoped fixtures; may leave 0000 unknown and cannot guarantee Windows MediaType=HDD. Separate G3 stock restore and physical experiment not yet run.",
+    "Read-only standard SCSI INQUIRY EVPD page B1 is bridge-advertised and must be correlated with Get-PhysicalDisk (driver) and if possible actual ATA word217. USB FA stock readback is not external unbrick/restore. User's stated intent does not resolve flash chip electrical safety or independent stage approval.",
+    "Owner bay 2 is intentionally empty; sg_vpd PD2 exit69 is not firmware/disk failure. No raw sg_raw B1 reply provided yet; Windows 4TB MediaType SSD established from original.",
+    "Owner real SCSI raw B1 return is only 36 of 64 advertised bytes; byte4..5 are fully present and meaningful but entire page tail unavailable. Direct hardware stock B1=0001 does not prove modified F01/F02 will make Windows MediaType HDD.",
+    "Owner smartctl prints decoded 5400RPM but did not include raw 512-byte IDENTIFY sector or direct Word217 bytes. The old 4C00 cache zero selected in DIAG non-atomic sample does not prove producer absent globally. New 18-case expectation contract is not an implemented patch.",
+    "Owner received privately assembled experimental identity firmware with known SHA but project formal release/export-hold and physical EQ3 admission remain unresolved; checksum and 4-byte CODE diff do not confer actual hardware safe-boot/host-tool compatibility. Label not approved and ensure no production disks.",
+    "CLASSIC 025 checks precisely the identified CLONE guard, not all host updater and hardware write gates. Firmware has passed checksums but normal path rejects both original and candidate; clone path may pass this one gate but still be incompatible with raw full SPI layout.",
+    "Screenshot's actual HDD is still connected during GUI exploration; users must physically remove data HDD on complete power-off before any separately admitted firmware installation. No data writing/flash in this work item.",
+    "Owner GUI Programming Fail!! is a generic failure status, not a phase-specific error code; existence of no log cannot prove aborted before programming. Do not infer preserved SPI from healthy USB PnP or old version text alone.",
+    "Cold reboot success demonstrates bootable bridge and disk enumeration, not whether FWUpdateTool attempted erase/write or exact postfail SPI checksum; only measured via full read-only data, not status text or VID/PID.",
+    "Even exact same postfail SCSI B1 response byte-for-byte before/after is not a cryptographic proof entire SPI unchanged, and no new full postfail corrected-FA 524288B image exists in this user message.",
+    "Do not treat 64KiB user backup (12 zeroed fields) as actual flash change: exporter may normalize CRC/metadata fields; converse not proven. Both original and EXP01 reduced images produce identical normalized sample.",
+    "CLASSIC031 owner-nominated canonical historical FWUpdate 64KiB is different from existing 512KiB Dec1 manually read SPI (pinned original relative to current running firmware). Do NOT rebase full raw SPI builder SHA or declare raw incomplete fw1 a full SPI original.",
+    "CLASSIC031 was wrong: two owner 64K files are DIFFERENT BANKS of identical Dec1 full SPI, not two chronological firmware versions. Correct report CLASSIC032 supersedes prior causal speculation, all source SHA provenance confirmed by bank-exact normalized SHA and original W1 CRCs."
+  ],
+  "open_questions": [
+    "Real host tag and queue-generation producers, actual IRQ admission, counter semantics and index stability; actual response delivery and durable media behavior.",
+    "Verified physical bay mapping, fresh accepted IDENTIFY, GPIO rail semantics, complete CODE/ROM/ABI.",
+    "Find ordinary original event, W2 turn and IRQ admission to 7702/7CCF; assess any preemption before 5905/5AEB and genuine XDATA3400 first-helper provenance.",
+    "How and when original physical idle event reaches CPU6A99, since original 64-turn native W2 reset foreground in 021 never visits it; is there an independently measured status/timer/IRQ path?",
+    "Owner wants first flash to ensure Win11 HDD rather than SSD: demonstrate real physical selected IDENTIFY word217 and SCSI B1 correct nonzero RPM per bay, or prove that B1=0000 suffices for Windows under actual driver; do NOT claim from current original source alone.",
+    "Why sg_vpd decoded B1 returned malformed 97 while real sg_raw EVPD pageB1 36-byte allocation returns correct 00B1 header and 0001 RPM? Could be allocation length/command path; do not assert root cause.",
+    "Where and when does actual accepted ATA IDENTIFY Word217 for owner PD1 5400 enter W2 RAM, and can per-bay XDATA4C00 VPD B1 cache be populated with 0x1518 without altering TRIM/UNMAP, reset or other ports?",
+    "For verified owner FwUpdateTool_v1_19_17_6 with CloneProduct=1, does GUI route actual 512KiB full-SPI EXP01 into JM_56x_Clone_FWUpdateProgramming and preserve board config, banks and active code, versus expecting a smaller firmware-only image? No actual GUI or device-write proof.",
+    "What capacity does FWUpdate 1.19.17.6 actually retrieve for the current attached SPI chip in clone worker source-size bound, and which full SPI sectors including NVRAM are updated when Include NVRAM is unchecked? The screenshot Flash Type is truncated and unfit as evidence.",
+    "Exact capture date and prior running firmware mode when owner first saved 64KiB fw(1).bin are not recorded; full Dec1 SPI manual USB contains ExternalUSB3.0 W1 unlike owner's earlier canonical fw1 JMicron Disk/COPIER. Could be prior firmware/config change or different context, cannot deduce from files alone."
+  ],
+  "consumed_results": [],
+  "tests": [
+    {
+      "id": "CLASSIC-STANDALONE-OBSERVATION-LOGIC-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/review_standalone_observations.py",
+          "commit": "ff654b253ad6c84f836f5b01c9eb189bb810aca4",
+          "blob": "17d39c41ed296a8d03a362bd2bbaf10db2df16bb"
+        }
+      ],
+      "inputs": [],
+      "command": "python3 research/recovery/classic/review_standalone_observations.py --selftest",
+      "tool_versions": {
+        "Python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Strictly classify supplied records; no physical, admission, durability or release claim.",
+      "actual": "38 final checks twice, byte-identical stdout; source SHA256 33bad8506a89218a716469002afd8704d5a2dec4483b98d0f8ab1ec62370024d.",
+      "result_sha256": "60f3956a0f25f9e14bd8aa9f55a611e8ccaf1590ba995024fd7a69299502952b",
+      "limitations": [
+        "Declared observation records and synthetic fixture tests only; no real records, hardware, firmware inputs or independent attestation accessed.",
+        "Does not authenticate identity, equivalent observation conditions, elapsed physical time, actual standby, rail, parking or data durability.",
+        "No new G2 firmware evidence; all four formal AUDIT blockers, EQ admission and W08 export hold unchanged.",
+        "Tests are same-author repeats on Python 3.12.3, not independent review; Windows not executed."
+      ],
+      "oracle": "Explicit synthetic expected dispositions and unconditional nonqualification flags.",
+      "engine": "Persistent lab Python 3.12.3, role-local temporary files.",
+      "negative_controls": [
+        "No stock transition insufficient; actual candidate stop or anomaly stop_review.",
+        "Wrong identity, reused session/source, malformed duplicate keys, insufficient duration, discontinuous or perturbing observations refused."
+      ]
+    },
+    {
+      "id": "CLASSIC-STANDALONE-OBSERVATION-CLI-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/review_standalone_observations.py",
+          "commit": "ff654b253ad6c84f836f5b01c9eb189bb810aca4",
+          "blob": "17d39c41ed296a8d03a362bd2bbaf10db2df16bb"
+        },
+        {
+          "path": "research/recovery/classic/test_standalone_observations_cli.py",
+          "commit": "65beb56b4a830158c670b34eb9604b013b43fc5d",
+          "blob": "4ae2c28ce336a5a21fb6993f8260be822e62d821"
+        }
+      ],
+      "inputs": [],
+      "command": "python3 research/recovery/classic/test_standalone_observations_cli.py",
+      "tool_versions": {
+        "Python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Strictly classify supplied records; no physical, admission, durability or release claim.",
+      "actual": "7 subprocess checks twice, byte-identical stdout, input fixture bytes/mtime unchanged; CLI test source SHA256 85ef71c3048ac290330833836baacf7004989dc3ca1c9ff528f4c7c36b2c4383.",
+      "result_sha256": "39c063103f8faaa39b03e1d9e6f1cbdb23334546e1a3bb582d178f325a5b30db",
+      "limitations": [
+        "Declared observation records and synthetic fixture tests only; no real records, hardware, firmware inputs or independent attestation accessed.",
+        "Does not authenticate identity, equivalent observation conditions, elapsed physical time, actual standby, rail, parking or data durability.",
+        "No new G2 firmware evidence; all four formal AUDIT blockers, EQ admission and W08 export hold unchanged.",
+        "Tests are same-author repeats on Python 3.12.3, not independent review; Windows not executed."
+      ],
+      "oracle": "Explicit synthetic expected dispositions and unconditional nonqualification flags.",
+      "engine": "Persistent lab Python 3.12.3, role-local temporary files.",
+      "negative_controls": [
+        "Anomaly exit1; absent stock transition, malformed, duplicate-key or missing JSON exit2."
+      ]
+    },
+    {
+      "id": "CLASSIC-STANDALONE-SOURCE-CHAIN-ABI15-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/qualify_standalone_source_chain.py",
+          "commit": "69c65f408fbc4fbb68993ac211d87e8fb35f5430",
+          "blob": "d0ed2f290111af5f7adc5217e1db283cd919d5fc"
+        },
+        {
+          "path": "research/recovery/classic/STANDALONE-SOURCE-CHAIN-ABI15-RESULT.json",
+          "commit": "cdf1a85d9a035058b1ab0e375de6db45a3c29cfd",
+          "blob": "6168e502399abcce18b8acc7700fbe1ddf4e7f5c"
+        },
+        {
+          "path": "research/recovery/classic/STANDALONE-SOURCE-CHAIN-ABI15-HANDOFF.md",
+          "commit": "04dac3fdcbb6c10d5782c201f3563d456efb3e5d",
+          "blob": "a4152331546d74cb7b7f484429033a5eea76d099"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "orico-run --heavy classic python3 research/recovery/classic/qualify_standalone_source_chain.py --private-root <authorized CLASSIC owner-private source> --emu-root <pinned EMU ef74883 source checkout> (two invocations, two internal complete passes each)",
+      "tool_versions": {
+        "Python": "3.12.3",
+        "CPU": "EMU native ABI15 exact original W2 sources",
+        "emulator_head": "ef74883c9febd9d6a8fac320f840cd75593b11ab"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Before F07 full native CPU+allowed bus snapshots equal; runtime0 1-instruction delta and no returned SFR differences; runtime1 8-instruction delta with documented four-register returned difference; unknown bus site fails closed.",
+      "actual": "64 stock/candidate pairs per complete matrix, two matching internal passes and two separate byte-identical CLI invocations; 32 runtime0 with full returned SFR equality, 32 runtime1 with 0x82/0x83/0xD0/0xE0 return SFR divergence; returned IRAM and modeled XDATA values equal, both banks normalized equal, three negative oracles rejected. Matrix SHA256 48fb485fbb657d49cc6a0567451f4dac10ff3125149098228dc2f972cd9f1b6f; stdout SHA256 510bbb64f8dfbdc15065ef078a1d9a0f003541882506dec3735de349a3e0f7d4.",
+      "result_sha256": "510bbb64f8dfbdc15065ef078a1d9a0f003541882506dec3735de349a3e0f7d4",
+      "limitations": [
+        "Original machine code native ABI15 with explicitly selected 7702 entry and 7CCF dispatcher turns, synthetic status XDATA000F=1 and UART completion; no naturally delivered event or physical admission.",
+        "Only 64 selected cases across two W2 views and defined original bus sites; shared same CPU engine/oracle and repeated runs, no independent silicon or P-code review.",
+        "32 runtime-enabled cases show real modeled CPU SFR difference DPL/DPH/PSW-parity/ACC persisting at 7CDD; caller liveness and safety consequence not proved.",
+        "No physical SPI restore, no export/flash, no full G2/release; four formal AUDIT blockers and W08 export hold remain."
+      ],
+      "oracle": "Exact original source-produced 7702/DADF/7E20/C746/714E and manually selected 7CCF callback chain; differential checks at F07 and dispatcher return; explicit status/bit seeds, not external event provenance.",
+      "engine": "Native EMU ABI15 CPU in pinned ef74883 source, same engine for stock and candidate, Python3.12.3",
+      "negative_controls": [
+        "Stock image supplied as edited candidate cannot satisfy F07 eight-step bypass.",
+        "Wrong XDATA0002=0 is rejected at original CPU6AA2 access rather than inferred as known hardware state.",
+        "False oracle expecting full SFR equality is refuted at 7CDD for runtime-enabled cases."
+      ]
+    },
+    {
+      "id": "CLASSIC-STANDALONE-CALLER-LIVENESS-ABI15-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/qualify_standalone_caller_liveness.py",
+          "commit": "14070b266f46726da9b6b8c3330b9e5117a1767b",
+          "blob": "ba2be389ba3303a4a724a47af70b14016c65b95f"
+        },
+        {
+          "path": "research/recovery/classic/STANDALONE-CALLER-LIVENESS-ABI15-RESULT.json",
+          "commit": "ae392205fdcf1d997a64c1179b29ad5ee1eacb89",
+          "blob": "e1b928e88f6f28b97016c8f16d28ca503f4bebfc"
+        },
+        {
+          "path": "research/recovery/classic/STANDALONE-CALLER-LIVENESS-ABI15-HANDOFF.md",
+          "commit": "7330d15e7eb5cc2ddee8980b62314b55feaf7f25",
+          "blob": "4e9589985306d3d3436f7637e1d9182368038764"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "orico-run --heavy classic python3 research/recovery/classic/qualify_standalone_caller_liveness.py --private-root <authorized CLASSIC owner-source> --emu-root <pinned EMU ef74883 source checkout> (2 separate complete invocations, 2 internal passes each)",
+      "tool_versions": {
+        "Python": "3.12.3",
+        "CPU": "EMU native ABI15 original W2 CODE",
+        "emulator_head": "ef74883c9febd9d6a8fac320f840cd75593b11ab"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Bounded actual original JNB software bit0x10 helper/callback paths from F07 return: compare full CPU+IRAM+modeled XDATA before first real register use and verify next JNZ/JMP PC, with fail-closed synthetic read.",
+      "actual": "128 paired stock/candidate cases per new caller matrix; both original 7CDD branches, two bank views, 4 register banks, runtime0/1, helper byte0/1 and BB21 signal0/1. 64 runtime1 pairs retain four-SFR difference at 7CDD, but 128/128 pairs converge full SFR/IRAM, modeled XDATA and UART by PC5905 or PC5AEB; next actual JNZ or JMP PC equal in all pairs. Two identical internal full passes and two separate byte-identical complete CLI invocations, 3 negative controls. Matrix SHA256 7d83a5a4332efd9b40a4de228948d5729c3c60cff274aa8d688822e6d3b5cc05; report SHA256 8b8ca76a0b74f7eb26c55d01983e3b0d853bbc70e6daf30d207ec4ec7dea4981.",
+      "result_sha256": "8b8ca76a0b74f7eb26c55d01983e3b0d853bbc70e6daf30d207ec4ec7dea4981",
+      "limitations": [
+        "Native W2 source-produced 7702/DADF to manually selected 7CCF dispatcher turns; no naturally delivered event or real hardware, no inter-window W1/W2 or IRQ preemption.",
+        "First original helper MOVX read at 3400 is explicitly synthetic 00/01. Both paths examined only to 5905 or 5AEB plus next JNZ/JMP; no full downstream helper, ROM or async caller proof.",
+        "Same pinned native CPU ABI15 engine and same-author source/oracle; repeated passes and paired original CODE do not equal an independent second engine.",
+        "No physical SPI restore, no export/flash, no full G2/release; four formal AUDIT blockers and W08 export hold remain."
+      ],
+      "oracle": "Exact original source bytes JNB 7CDD, 5901 MOV DPTR/MOVX A, 5AE6 MOV DPH,R2 / MOV DPL,R1 / CLR A; original native CPU and exact allowed site-value MMIO; explicit software bit10 choice. Neither physical XDATA3400 nor IRQ source is inferred.",
+      "engine": "Native EMU ABI15 on pinned original source ef74883, same engine for stock/candidate, strict synthetic XDATA bus",
+      "negative_controls": [
+        "False oracle demanding full SFR equality at 7CDD for runtime1 rejected by exact native divergence.",
+        "Deliberately incorrect claimed MMIO read value at original 5904 fails closed instead of silently substituting data.",
+        "False oracle expecting 5904 read on bit10=1 computed-dispatch path rejected; no such read on that original path."
+      ]
+    },
+    {
+      "id": "CLASSIC-STANDALONE-NATURAL-BOOT-ABI15-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/qualify_standalone_natural_boot.py",
+          "commit": "1478143f90b4821467c684d1529010fe305aab16",
+          "blob": "058d65e9fd1872010f499b3920a26b26c68f5649"
+        },
+        {
+          "path": "research/recovery/classic/STANDALONE-NATURAL-BOOT-ABI15-RESULT.json",
+          "commit": "606e12d1b8328ac4546e84cdd2a44ad33ec4b13a",
+          "blob": "c1d5b82eb227b299a9ec453013281a57e085b716"
+        },
+        {
+          "path": "research/recovery/classic/STANDALONE-NATURAL-BOOT-ABI15-HANDOFF.md",
+          "commit": "1b9ee84673874085ca3709676db0d28a02950b24",
+          "blob": "67c220be86cf7af8850e1026e67ee7e0c709d887"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "orico-run --heavy classic python3 research/recovery/classic/qualify_standalone_natural_boot.py --private-root <authorized CLASSIC owner-private source> --emu-root <pinned EMU ef74883 source checkout> (two separate invocations, two complete internal repetitions each)",
+      "tool_versions": {
+        "Python": "3.12.3",
+        "CPU": "EMU native ABI15 original W2 CODE",
+        "emulator_head": "ef74883c9febd9d6a8fac320f840cd75593b11ab"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact original vs exact F07 candidate ordinary native reset/64 foreground turns with no synthetic event or callback seed; compare full CPU+IRAM and modeled XDATA/UART, and report if F07 actually executed. Never treat instruction ticks as idle time.",
+      "actual": "Four paired startup scenarios, 64 complete turns per original/candidate image, 256 turns per image per complete pass; exactly zero 6A99 candidate or original hits, zero 7702/DADF/C746/BB21 hits. All four original/candidate paired full PC/IRAM/SFR, XDATA map/trace and UART hashes equal, both banks same. Original software EA84 and bit10 set naturally in original native code. Two internal full passes and two separate byte-identical complete CLI invocations. Matrix SHA256 f62f62df8c552dcd55522804fe7851d76743ed2048617cb622b5d9dcf950c762; report SHA256 752713d53cd1c525ea81655b29a9932051b2fd293c92ed85054caf1b4393b12a.",
+      "result_sha256": "752713d53cd1c525ea81655b29a9932051b2fd293c92ed85054caf1b4393b12a",
+      "limitations": [
+        "EMU native original W2 PC0000 natural model, exactly two existing LoopBus boot tuples and two W2 logical views, no new event/MMIO/IRQ. CPU instruction count is NOT real elapsed idle time.",
+        "CPU reset/foreground trace does not reach original or candidate F07 PC6A99; matching original and candidate states is non-activation evidence, NOT proof No Auto Standby works under actual idle.",
+        "Same exact native ABI15 CPU and original LoopBus model for stock/candidate; two process executions do not furnish independent silicon/physical rail proof.",
+        "No external SPI programmer backup/restore, no physical board electrical qualification, no device flash/export, no EQ1/2/3 admission; four AUDIT formal blockers OPEN."
+      ],
+      "oracle": "Exact original and historical standalone W2 native CPU reset with existing EMU LoopBus/BootUART model and both selected historical startup tuples. Full CPU/IRAM/SFR and bus+UART comparisons; zero direct F07 PC hits. Natural here means within the model and does not prove silicon admission.",
+      "engine": "Native EMU ABI15 on pinned ef74883 source; same engine and LoopBus for stock/candidate",
+      "negative_controls": [
+        "Source/firmware and owner original ZIP pins verified fail closed by imported CLASSIC 020 helper. Expected source-produced 6A99 activity is NOT asserted as positive; the direct hit counter rejects any unexpected entry."
+      ]
+    },
+    {
+      "id": "CLASSIC-OWNER-STOCK-B1-RAW36-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/parse_usb_b1_sgraw.py",
+          "commit": "747ea92ed2aec793d9a5d040cf6c9f402dd272b7",
+          "blob": "61e71496575b37fe0045f9740495686766b4fb6b"
+        },
+        {
+          "path": "research/recovery/classic/USB-B1-OWNER-RAW36-RESULT.json",
+          "commit": "b89a299efdf77c35134869d93f292975882382c4",
+          "blob": "59e0b390d30e47590512298f81791e9b8f045360"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "Owner provided exact Windows PowerShell stdout from ./sg_raw --readonly --request=36 PD1 12 01 B1 00 24 00; offline parser 'python3 parse_usb_b1_sgraw.py <transcribed-owner-sanitized-sgraw-log>'; 4 malformed oracle and 3 synthetic rotation mutants in isolated CLASSIC scratch",
+      "tool_versions": {
+        "host": "owner Windows sg3_utils SCSI GOOD (reported by owner)",
+        "offline": "Python3.12.3 parser on CLASSIC VM",
+        "processor": "no SCSI device access"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Raw SCSI GOOD page B1 header must be 00 B1 00 3C, byte4–5 must be interpreted exactly; failed sg_vpd path must not be used to guess actual B1; raw transfer may be partial.",
+      "actual": "Owner raw response Good 36 bytes, prefix 00 B1 00 3C 00 01 00 02; page length60 (total64), first36 only, byte4–5 0001 = nonrotating / SSD. Four distinct bad samples fail strict parsing, three synthetic replacement values classify as expected (not physical observations). Full original/candidate differential NOT RUN.",
+      "result_sha256": "a28bf8c958be7da7701baa6ef2a59ece4b94e0bcaf30235b43e3e8f57badda5c",
+      "limitations": [
+        "Raw owner physical INQUIRY B1 is 36-byte prefix while page header declares 64 bytes; entire B1 page not captured, but nominal rotation bytes4–5 are fully present.",
+        "Original live stock image returns B1 rotation 0001 non-rotating; this is direct original bridge output, not proof why controller derived it or which ATA IDENTIFY state was accepted.",
+        "Prior Windows MediaType=SSD observed separately from earlier owner before.zip, not independently paired atomically with raw B1 sample.",
+        "Prior sg_vpd decoded/hex exit97 is path or length dependent; root cause not independently demonstrated, despite direct raw36 GOOD.",
+        "CLASSIC offline parser mutations and negative tests are source-only. Historical exact F01/F02 image predicted B1 0000 under synthetic zero RPM cache but no modified hardware was observed; Windows HDD after modification unknown.",
+        "No firmware file export, physical flash, external programmer backup/restore or independent EQ1/EQ2/EQ3 admission; owner has one HDD installed and second bay empty."
+      ],
+      "oracle": "Exact owner-provided raw SCSI response plus normative B1 page structure and nominal rotation bytes4–5; offline parser validates length, page code, byte offsets and SCSI GOOD. No claim Windows classification relies exclusively on this field.",
+      "engine": "Python3.12.3 strict sg_raw ASCII parser only; owner original sg3_utils command already run outside this engine",
+      "negative_controls": [
+        "Non-GOOD SCSI status",
+        "Wrong VPD page code",
+        "Declared vs received length mismatch",
+        "Misordered hex-address block; synthetic RPM values 0000/1518/1C20 are only offline interpretation tests"
+      ]
+    },
+    {
+      "id": "CLASSIC-ORIGINAL-ATA-B1-TRIM-023",
+      "source": [
+        {
+          "path": "research/recovery/classic/qualify_owner_ata_b1_contract.py",
+          "commit": "c7b3fe18f6e1632ccd089afe24679e26c422340b",
+          "blob": "82506244a38410c8c872b17cb81f3ef6663ed7f7"
+        },
+        {
+          "path": "research/recovery/classic/OWNER-ATA-B1-CONTRACT-023-RESULT.json",
+          "commit": "f7030b12942049ab44538a835902f1fe55097b78",
+          "blob": "21eddca58b0c48787cecfff9256421d27cd868ac"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "python3 /srv/orico-lab/scratch/classic/tmp/classic_ata_b1_owner_023.py /srv/orico-lab/scratch/classic/standalone-check.pRZnTY/binaries_only.zip --builder-root /srv/orico-lab/scratch/classic/standalone-check.pRZnTY",
+      "tool_versions": {
+        "host": "owner smartctl 7.5 read-only SAT output and earlier sg_raw owner Windows result",
+        "offline": "Python3.12.3 plus pinned W08 builder stock archive",
+        "processor": "no physical device I/O"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Actual 5400RPM TRIM-capable HDD conflicts with original B1 0001 nonrotating; correct specific B1 RPM 0x1518 big endian; exact original W2 PC 20AD,20B7,20D2,20DA anchors in both banks; semantic valid/reserved cases independent of TRIM.",
+      "actual": "Owner SMART/SAT 5400RPM, TRIM Available, physical HDD WD40EFAX; earlier owner SCSI GOOD B1=0001. Target specific disk 0x1518. Original source SHA verified,8/8 CODE anchor byte checks pass,18/18 synthetic word217 x TRIM semantic cases, no hardware candidate execution or software RPM producer.",
+      "result_sha256": "ded7a4a39e6452bc83be52b959789dfca8c90edd277b99f52b1f1a7a11a8dfa6",
+      "limitations": [
+        "Owner SAT report exposes RPM but actual 512-byte ATA IDENTIFY Word217 raw bytes not supplied; hardware consumer caching not proven.",
+        "Original code anchors and semantic oracle do not execute or qualify any RPM producer or candidate flash.",
+        "Other bay empty, LUN selection/hotplug validity unresolved; no hardcoded RPM or production data testing."
+      ],
+      "oracle": "User's independent smartctl 5400RPM with TRIM available, user's earlier raw B1 0001, original W2 bytes at pinned SHA, SCSI B1 nominal-rotation semantics.",
+      "engine": "Python3.12 with original verified W2 bytes, pure contract tests; no modified firmware engine",
+      "negative_controls": [
+        "Reserved ATA word217 values 0002/0400/FFFF rejected as concrete RPM",
+        "5400RPM rotation maps to 1518 irrespective of TRIM (both states)",
+        "Zero and one preserved as separate B1 special values"
+      ]
+    },
+    {
+      "id": "CLASSIC-025-EXACT-OWNER-UPDATER-CLONE-CRC-1",
+      "source": [
+        {
+          "path": "research/recovery/classic/qualify_fwupdate_clone_gate.py",
+          "blob": "53954be4181fe3d7858daaf66d06962b28185254",
+          "commit": "f64af94df5bb967c4ee119902e828f7be75b6fab"
+        },
+        {
+          "path": "research/recovery/classic/FWUPDATE-119176-CLONE-GATE-RESULT.json",
+          "blob": "00d35b4e528aecc270efda96119547ed69a8c5db",
+          "commit": "7173324df80abb4538e59e0dda3258a4ff40d468"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "python3 /srv/orico-lab/scratch/classic/tmp/qualify_fwupdate_clone_gate.py --original-owner-zip /srv/orico-lab/scratch/classic/standalone-check.pRZnTY/binaries_only.zip --experiment-bin /srv/orico-lab/scratch/classic/tmp/identity_first_trial_20261204/ORICO_3259C3_105.1.0.7_IDENTITY_F01_F02_EXPERIMENTAL.bin --updater-zip /srv/orico-lab/scratch/classic/tmp/FwUpdateTool_v1_19_17_6_owner_archive.zip",
+      "tool_versions": {
+        "host": "pinned actual vendor FwUpdateTool EXE/DLL 1.19.17.6 from owner resources archive",
+        "offline": "Python3.12.3, read-only verified source, no PE execution",
+        "processor": "no USB, disk or firmware write"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact vendor normal update guard must reject different W2 footer 32-bit words as CLONE; exact clone update guard must reject equal words instead. Original and EXP01 both have unequal footer words; INI has CloneProduct=0 and DLL API JM_SetCloneProduct.",
+      "actual": "Owner exact SHA tool ZIP, EXE, DLL and INI verified; PE x86 normal CMP ECX,EDX JE guard VA10011EBE and clone CMP EAX,ECX JNE guard VA100140D4 checked by opcode and message text. Original footer 28E8D2E7 vs D4CF9AB1 unequal, EXP01 D80833C3 vs 242F7B95 unequal. Normal specific guard rejects both; clone specific guard does not reject either; no actual Windows GUI or device execution.",
+      "result_sha256": "656c480c2c9c7e185515f185111e14971f570d2c5c67b0cf8d5c9ae27a6cb58f",
+      "limitations": [
+        "Only specific reversed dual-footer CRC check demonstrated; other USB/updater format, chip, stage and board compatibility not qualified.",
+        "Original user-provided 512KiB full SPI source is not proven to be a correct vendor updater-installable file; setting CloneProduct=1 may enable erasure/write on Run.",
+        "No executable launched, no hardware operations, no claim valid Windows HDD classification from F01/F02 alone."
+      ],
+      "oracle": "Exact vendor DLL's quoted user error strings and two disassembled guard branches, unchanged owner stock versus candidate checksum metadata, existing original input archive hashes, pinned PE hashes, INI mode flag.",
+      "engine": "Read-only Python tool static/hash checks plus objdump x86 evidence; no simulated or physical updater execution",
+      "negative_controls": [
+        "Normal and clone check use opposite equality result for the very same 32-bit footer bytes",
+        "Real unmodified stock equally classified as CLONE as patched EXP01",
+        "Do not force equal CRC footer bytes: original valid CRC bank integrity differs."
+      ]
+    },
+    {
+      "id": "CLASSIC-026-EXACT-OWNER-UPDATER-GUI-OPTION-CODE",
+      "source": [
+        {
+          "path": "research/recovery/classic/qualify_fwupdate_gui_flags.py",
+          "blob": "e5346be418920d48aa0f9ec2a8fe766243a4de35",
+          "commit": "b8ceae555731f5f0a02bdc0fa1df54c5d163d6f0"
+        },
+        {
+          "path": "research/recovery/classic/FWUPDATE-GUI-FLAGS-RESULT.json",
+          "blob": "c18c8fc109336d7e391e4cd2760ba344d8004850",
+          "commit": "73e33eda72ab8421fcec1c8658ab2be620e2950f"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "python3 /srv/orico-lab/scratch/classic/tmp/qualify_fwupdate_gui_flags.py --vendor-exe /srv/orico-lab/scratch/classic/tmp/hostupdater_reverse_static/FwUpdateTool_v1_19_17_6.exe --vendor-dll /srv/orico-lab/scratch/classic/tmp/hostupdater_reverse_static/JMFWUpdateDll.dll",
+      "tool_versions": {
+        "host": "pinned owner-retained FW Update Utility 1.19.17.6 PE hashes exact",
+        "offline": "Python3.12.3, byte-aligned PE .text verification",
+        "processor": "no EXE, driver, bridge or firmware execution"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact version GUI controls for NVRAM, in-code SN, two physical flashes, erase-only and clone-path bind to distinct, real DLL flag globals, with clone worker NVRAM and two-flash flag readers; 512KiB full SPI source file size must pass device-dependent bound.",
+      "actual": "5/5 DLL named setter opcode signatures matched expected globals and EXE imported the APIs, clone worker reads NVRAM VA1001400B and WriteTwoFlash VA100141FF, file-size bound at VA10013F54..F93 requires 512KiB input rounded count <= device runtime capacity value; truncated Flash Type string on screenshot insufficient to establish exact capacity. Real owner's screenshot has both NVRAM and product SN flags checked, both unsafe-to-assume identity-only, and valuable HDD still mapped.",
+      "result_sha256": "959558367e5cc9f8b43f6c2d5a147b3b1df782a6d45c5b63a278da7f62e259e1",
+      "limitations": [
+        "Vendor DLL setters prove control flags exist but no physical readback proves unchecking NVRAM/SN protects all stored information; no real user GUI run.",
+        "The screenshot's Flash Type string is truncated and cannot establish actual physical flash capacity, write topology or external restore capability.",
+        "Original 512KiB stock bank identity and CRC compatibility do not guarantee host updater CLONE write compatibility, all 512KiB placement or eventual firmware boot.",
+        "Original selected 4TB HDD still attached, do not click Run with it physically connected; F01/F02 still not verified Windows HDD rather than unknown."
+      ],
+      "oracle": "Actual owner screenshot of named GUI options, exact authenticated vendor 1.19.17.6 EXE/DLL PE setter opcodes and CLS worker read instructions, original 512KiB owner firmware size and known correct project 0565 header.",
+      "engine": "Read-only Python bytecode comparator, no vendor executable execution",
+      "negative_controls": [
+        "Nontrivial flags must be verified with explicit DLL export/code side effects, not GUI labels alone",
+        "Do not conflate Control Two Flashes with two SATA bays",
+        "Do not treat 512KiB size bound as demonstrated flash capacity or allowed flash activation"
+      ]
+    },
+    {
+      "id": "CLASSIC-027-OWNER-PROGRAMMING-FAIL-GENERIC",
+      "source": [
+        {
+          "path": "research/recovery/classic/qualify_fwupdate_programming_fail_generic.py",
+          "blob": "4ae6d01f097365851cfb4aef632dd1dc7ef115cb",
+          "commit": "d7c0b0510e02787804177680ec88bbb2046f11d4"
+        },
+        {
+          "path": "research/recovery/classic/FWUPDATE-PROGRAMMING-FAIL-027-RESULT.json",
+          "blob": "ab7061d056439d6a388612af5ab76c33e22ab4ec",
+          "commit": "87b54a8d7512ccf107e20a42fef82fc6aaab3713"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "python3 /srv/orico-lab/scratch/classic/tmp/qualify_fwupdate_programming_fail_generic.py --exe /srv/orico-lab/scratch/classic/tmp/hostupdater_reverse_static/FwUpdateTool_v1_19_17_6.exe --dll /srv/orico-lab/scratch/classic/tmp/hostupdater_reverse_static/JMFWUpdateDll.dll",
+      "tool_versions": {
+        "host": "pinned original FW Update Utility v1.19.17.6 EXE/DLL from owner's archived source",
+        "offline": "Python3.12.3, PE x86 disassembly and exact opcode signatures",
+        "processor": "no Windows, USB, firmware commands or VM writer"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact GUI error Programming Fail!! is a generic text controlled by a zero-valued result from one of several DLL operations; it is not a unique flash stage or proof of zero writes.",
+      "actual": "EXE string occurs once at file offset 0x95468 (VA0x496A68), GUI compares API result local variable against zero at VA0x403D09 and branches to failure string load at VA0x403D8B. Three distinct predecessor DLL call instructions observed. Vendor DLL contains distinct low-level error strings for flash identification, erase, write, programming. No stage log, USB sense code, flash contents or current owner device status observed.",
+      "result_sha256": "56f3d3baf9b31e9287837f3239710e048e827ca8ca9fc5e8edbab397f4d6e8ac",
+      "limitations": [
+        "Owner provided only generic GUI text and no log; precise erase/program status and current USB enumeration absent.",
+        "No automatic conclusion whether any SPI sectors were touched; even GUI still enumerating does not prove active image equals stock.",
+        "Do not repeat Run/Erase/Reset or write to connected HDD. Windows PnP VID/PID presence is safe first read-only check after GUI idle."
+      ],
+      "oracle": "Exact owner text reproduced in pinned vendor EXE, original GUI fail branch and several independently called DLL exports, cryptographic EXE/DLL pin; owner report not simulated live hardware.",
+      "engine": "Source-only Python PE byte comparison plus offline objdump; no firmware/USB execution",
+      "negative_controls": [
+        "No unsupported assertion 'nothing changed' just because programming failed",
+        "No unsupported assertion 'flash bricked' just because programming failed",
+        "Earlier CLONE classified-file error is a different branch and not equivalent to this programming failure."
+      ]
+    },
+    {
+      "id": "CLASSIC-028-POSTFAIL-SPI-READONLY-DIFF-OFFLINE",
+      "source": [
+        {
+          "path": "research/recovery/classic/classify_postfail_spi_readback.py",
+          "blob": "7a072bc4a6265049fcd3bd8bf601be6eada0fb9d",
+          "commit": "d175d234b56f0e77b7d121618620c2e7bf6b3c74"
+        },
+        {
+          "path": "research/recovery/classic/FWUPDATE-POSTFAIL-USB-RECOVERED-20261204.md",
+          "blob": "12bbe8159d6058839bf33b37bd2d6dcaec67c714",
+          "commit": "20b767fa953ff5d66807e47a97a0ed9af58e5df7"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "Python 3 offline import of classify_postfail_spi_readback.py against exact owner original ZIP and EXP01 BIN; check stock, candidate, constructed mixed original+EXP01 halves, single unrelated mutation, reject 64KiB/long files",
+      "tool_versions": {
+        "host": "pinned owner original raw SPI SHA and F01/F02 SHA, no live device",
+        "offline": "Python3.12.3 original+candidate synthetic oracle only",
+        "processor": "no Windows, no SCSI, no vendor GUI"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact original vs exact EXP01 bytes accepted and differentiated. A partial replacement must not classify as stock or complete EXP01. Reject short/long dump and do not infer 'no write began' from exact current image alone.",
+      "actual": "Owner live after full cold reboot PnP VID152D UAS adapter Status OK; sg_scan PD1 [E] <Usb> External USB3.0 0007 and single SCSI2 LUN0. Windows still SSD by owner report. Offline exact stock 0 differences PASS; exact EXP01 36 differences PASS; synthetic half-bank 18 differences PASS; synthetic unrelated byte 1 difference PASS; 64KiB and 524289-byte readbacks rejected. No owner postfail live SPI readback acquired yet.",
+      "result_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "limitations": [
+        "result_sha256 is pinned original SPI fixture baseline, not a new output from owner or a postfail readback digest; no postfail image obtained.",
+        "Owner PnP+SCSI after reboot proves boot health only, not byte identical flash and not when update stage failed.",
+        "Pure offline comparator cannot act as a device read or flash qualification; vendor GUI generic failure has no stage code."
+      ],
+      "oracle": "Exact owner PnP and sg_scan output in user message, exact original and candidate bytes, Python byte-equality+offsets, negative truncated/extended fixtures",
+      "engine": "Pure offline Python bytes comparison; no host API or USB transports",
+      "negative_controls": [
+        "Mixed old/candidate half image must classify other_or_partial",
+        "One unexpected byte changed outside patch must classify other_or_partial",
+        "Too-short 64KiB readback must throw before comparison"
+      ]
+    },
+    {
+      "id": "CLASSIC-030-OWNER-POSTFAIL-64K-ORIGINAL-EXP01-NORMALIZED",
+      "source": [
+        {
+          "path": "research/recovery/classic/OWNER-POSTFAIL-64K-GITHUB-BYTE-COMPARISON-20261204.md",
+          "blob": "e052b7e4dc1e056fcaab9f30560d33f718db6bbe",
+          "commit": "a7a1b9808a8607da1855cf0a46cd44e443a3acde"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "Original archived GitHub blob resources/intake-20261202:resources/owner_backups/binaries_only.zip SHA81c287... -> original orico_spi_1.bin 524288B SHA6d2282...; owner conversation uploaded /mnt/data/after_test_flash.bin size65536 SHA225c72...; 16 x 4096-byte SHA equality; decompress only first4096 uploaded bytes losslessly and compare exact original first4096; construct normalized first65536 original and EXP01 by zeroing three spans 0200..0203,0208..020B,03FC..03FF, hash compare owner file.",
+      "tool_versions": {
+        "host": "pinned actual original source GitHub branch owner archive and EXP01 local reproducible builder SHA",
+        "offline": "Python3.12.3 hashes, zlib, bytes; no flash program",
+        "processor": "no owner device I/O; no vendor executable execution"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Determine exact changed bytes in supplied 65536B backup vs same length original; determine if uploader's 64K file can distinguish original from EXP01.",
+      "actual": "Uploaded 65536B SHA 225c72a1bef171d63de05213be557dd30dd3c6f8d6392076f0710fc220db0049. Compared directly to GitHub original archive ZIP blob1a4ef... source: 12 byte differences only, all are 3 four-byte spans zeroed 0200..0203,0208..020B,03FC..03FF; 15 other 4096-byte chunks identical. Replacing exact three spans with zeros in first65536 bytes of EITHER stock original or EXP01 yields SHA EXACT owner uploaded 225c72... . Therefore 64K backup cannot establish whether F01/F02 W2 edits took place; entire 512K still unknown.",
+      "result_sha256": "225c72a1bef171d63de05213be557dd30dd3c6f8d6392076f0710fc220db0049",
+      "limitations": [
+        "Reported digest is SHA of actual owner-uploaded incomplete 65536B file, not whole SPI.",
+        "Proof normalized both original and EXP01 maps to same user sample; uploader truncation or metadata normalization cause NOT established without actual tool readback implementation.",
+        "No read-only full SPI after failed flash supplied, nor write phase proof."
+      ],
+      "oracle": "Independent GitHub owner archive exact blob and SHA, actual attached after-test bytes, byte-for-byte normalized cryptographic comparison across 65536B; 12 exact differing offsets",
+      "engine": "Local Python and isolated CLASSIC original pinned builder, read-only analysis only",
+      "negative_controls": [
+        "Original unnormalized first64K SHA b0177d... differs from user after 64K SHA225c...",
+        "EXP01 unnormalized first64K SHA db405e... differs, same normalization produces same uploaded SHA",
+        "Don't treat 64KiB as full512KiB, or CRC zeroed in exported file as proof physical zeroed bytes."
+      ]
+    },
+    {
+      "id": "CLASSIC-031-TWO-FW-64K-AND-GITHUB-SPI-FIRST64K-COMPARE",
+      "source": [
+        {
+          "path": "research/recovery/classic/OWNER-CANONICAL-FW1-VS-ARCHIVED-SPI-PROVENANCE-20261204.md",
+          "blob": "f754fb78d845ddf2e7c49d1c7f000a41881a6c9e",
+          "commit": "d65ff7330679ca1498e1e1c8cd8a52a4377eca32"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "Read user conversation uploaded /mnt/data/fw(1).bin and /mnt/data/after_test_flash.bin, both 65536B. Independently validate W08-style CRC for CONFIG [400,7FC) and W1 [1000,FFFC), exact changed bytes and per-range counts. Reconstruct first64KiB archived GitHub Dec1 SPI by restoring known 12 metadata bytes into exact owner after-test file, verify SHA b0177d... previously established by full byte comparison with owner archived resource. Verify source SHA/hash/blob in resources/intake-20261202 owner archive. No physical commands.",
+      "tool_versions": {
+        "host": "owner raw FW Update Utility 64KiB dumps, SHA256 pinned and GitHub owner archive Dec1 source",
+        "offline": "Python3.13.5 hashlib/zlib byte-by-byte CRC comparison; earlier GitHub source server SHA attested",
+        "processor": "no device access, no firmware programming"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Determine whether latest user-nominated earliest canonical 64KiB original is identical to GitHub original full raw Dec1 SPI prefix, and whether after failed update matches source; distinguish historical profile changes from attempted EXP01.",
+      "actual": "Owner fw(1).bin 65536B SHA682aa334... vs after_test_flash.bin 65536B SHA225c72a1... differ 44348 bytes exactly; configuration region400..7FF differs90, W1 range1000..FFFB differs44254, footer FFFC..FFFF differs4, first400 and gap800..FFF identical. Both have independently valid config CRC 3F822E8A vs1D0DDDD9 and W1 CRC B104403E vs833328F9. fw(1) text JMicron Disk/COPIER/RAID0/RAID1/LARGE/CLONE vs after ExternalUSB3.0/JBOD/Reserved. After vs original Dec1 GitHub first64KiB differs only 12 zeroed metadata bytes, 65524 equal; fw(1) vs GitHub original first64KiB differs44360 bytes. New owner original is a different coherent W1/config historical snapshot, not found as identical file in the intake inventory, and timeline of change is NOT established by the attempted update.",
+      "result_sha256": "682aa3342dc512a4bd32d8bb0b4c67e5eadf23fe6b89f7ae515ba05f46ca6793",
+      "limitations": [
+        "SHA in result_sha256 refers to new owner-uploaded canonical FWUpdate 64KiB, not original full SPI or a produced firmware binary.",
+        "fw(1) provenance and capture time self-reported without independent raw event timeline; internal CRC validity does not establish same physical device session or whole 512KiB integrity.",
+        "No actual full postfail SPI readback or W2 CODE bytes in either 64KiB file; existing W08 512KiB full original SHA must not be silently rebased to incomplete 64KiB file.",
+        "W1/config differences existed relative to earlier recorded Dec1 GitHub snapshot, so do not ascribe causation to Dec4 failed update."
+      ],
+      "oracle": "Actual two user uploaded bytes with full cryptographic digests; first64KiB manually reconstructed from archived GitHub source verified SHA; independent W08 CRC algorithm; original archived owner ZIP blob ID and SHA",
+      "engine": "Local offline Python compares and CRCs only, no SCSI or device code",
+      "negative_controls": [
+        "Both first1024 bytes matching proves identity header insufficient to establish whole firmware equality",
+        "Two valid W1/config CRC pairs must not be treated as bit corruption",
+        "64KiB cannot validate both dual-bank W2 CODE copies or full physical SPI."
+      ]
+    },
+    {
+      "id": "CLASSIC-032-EXACT-OWNER-UPDATER-BANKS-VS-GITHUB-FULL-SPI",
+      "source": [
+        {
+          "path": "research/recovery/classic/verify_owner_bank_exports_20261204.py",
+          "blob": "63a526f9a1a84e2c49509ad8f16360544000a88a",
+          "commit": "41e92cfbd8ed3d4d101af41c1e774004d7d65831"
+        },
+        {
+          "path": "research/recovery/classic/OWNER-TWO-BANK-EXACT-FORENSICS-20261204.md",
+          "blob": "5211ec1f6dfd9e40e6b5304c0c733822e8affff8",
+          "commit": "85cc6ef0029cb6834e45521a07c9f82875989057"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "Read owner uploaded fw(1).bin and after_test_flash.bin exactly and compare SHA. Retrieve GitHub original archive ZIP blob1a4ef... base64 into isolated ATL and verify ZIP+both 524288B SPI hashes; normalize only relative 0x0200..0x0203, 0x0208..0x020B, 0x03FC..0x03FF in two separate source first64KiB bank slices 0x0 and0x20000; compare SHA to actual owner uploads and byte-difference counts; decode both W1 each actual bank length and verify inner checksum, config CRC and outer W1 CRC. Run verify_owner_bank_exports_20261204.py on original ZIP+SHA-identical normalized user blocks in isolated ATL; local user-upload actual direct byte compare also PASS.",
+      "tool_versions": {
+        "host": "Owner archive source GitHub resource blob, two local actual user 65536-byte attachments",
+        "offline": "Python3.12/3.13 stdlib hashlib/zipfile/struct/zlib and pure W08 W1 codec algorithm in isolated ATL and local container",
+        "processor": "No vendor EXE execution, no hardware USB/SPI access"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Each uploader 64KiB file must match EXACTLY one DIFFERENT 64KiB bank prefix of SAME full 512KiB original, apart from precisely three four-byte zeroed export metadata fields; verify W1 lengths and checksums; formerly claimed 44348 temporal changes must be reclassified as cross-bank differences.",
+      "actual": "GitHub original Dec1 ZIP SHA81c287... contains raw SPI SHA6d2282... with bank0 prefix raw SHA b0177d...; bank1 raw SHA5fd4db... . Normalized bank0 64K SHA225c72... EXACT owner's after_test_flash.bin; normalized bank1 64K SHA682aa334... EXACT owner's fw(1).bin. 12 relative metadata bytes zeroed in both. W1 sizes bank0 0xAE00 44544B and bank1 0x2800 10240B, both inner checksums D5669434 and570044AB PASS; config and W1 CRC both PASS, padding verified. W2 code copies match in original. Cross-bank direct diff =44348B, including config86, configCRC4, firstW1 10070, bank0 extension34184, W1 outer CRC4; zero differences in shared header/gap/both tail. Therefore DIFFERENT BANKS in SAME original, not updated firmware code after failed flash. Owner W2 after failure not measured.",
+      "result_sha256": "5df69265a6ac37601fd8b2fae59a799cb9aea8b893391c6420542f0e2455e920",
+      "limitations": [
+        "No post-Programming Fail complete 512KiB raw SPI read; cannot prove W2 or config after failed flash remains unchanged beyond the observed bank0 first64KiB.",
+        "Exact FWUpdateTool bank-selection control flow (CloneProduct/mode/etc) not established; source mapping independent of that cause.",
+        "Actual owner raw FWUpdate dumps remain conversation-only, never committed as proprietary images.",
+        "Static and isolated test against owner archived raw ZIP/normalized exact SHA duplicate, not live device test."
+      ],
+      "oracle": "SHA256 byte-for-byte both 65536B exports against two distinct bank slices in original archived 524288B SPI after same verified 12-byte normalizations, independent inner W1 CRC and user actual file hashes.",
+      "engine": "Python stdlib sha256, zlib CRC, original W1 XOR codec; authenticated Github source and owner attachments analyzed only",
+      "negative_controls": [
+        "Comparing fw1 to bank0 after masking gives WRONG SHA, but fw1 matches bank1 exactly.",
+        "Comparing after to bank1 after masking gives WRONG SHA, but after matches bank0 exactly.",
+        "Wrong per-bank W1 length previously gave invalid inner CRC for fw1; correct bank1 0x2800 length gives VALID inner 570044AB.",
+        "Do not conflate first64K W1 export with actual full 512KiB SPI proof or with W2 after firmware update."
+      ]
+    }
+  ],
+  "blockers": [
+    "BLK-AUD-TASK-17-002-02-01: critical truthful completion/affected profile qualification; AUDIT closure required.",
+    "BLK-AUD-TASK-17-002-02-02: critical v2 target, immutable owner/generation, classification, ABI/layout; AUDIT closure required.",
+    "BLK-AUD-TASK-17-002-02-03: material independent engine/oracle evidence; AUDIT closure required.",
+    "Physical bay/rail polarity, actual power and durability, accepted fresh RPM mapping, UNMAP descriptor coherence, cache state and peer isolation remain unresolved; G2 partial/G3–G6 open.",
+    "BLK-AUD-TASK-17-001-03-01: F03 descriptor/capacity coherence; formal AUDIT closure required.",
+    "W06 physical board mapping and isolated measurement not authorized/established; actual DIAG050 read-only evidence reconciled but not rail or nonvolatile proof.",
+    "019 scoped 7CDD four-SFR difference remains factual, but 020 proves native reconvergence at both selected first-consumer frontiers. Global IRQ/ROM/original caller liveness still unqualified; NOT a new formal AUDIT blocker or release clearance."
+  ],
+  "next_action": "Correct owner and all workstreams: fw(1).bin is ORIGINAL Bank1 64K from full Dec1 SPI, after_test_flash.bin ORIGINAL Bank0 64K of SAME SPI, both mask 12 header/CRC words; bank mapping SHA verified. No massive firmware change, no reason to flash/reset. CLASSIC031 distinct historical firmware report SUPERSEDED by CLASSIC032. Do not rebase 512KiB builder source. Actual W2 after failed flash still not measured, cannot declare no writes by failed updater; would need read-only full SPI capture only if independently warranted. FWUpdateTool's read-bank selector not yet traced; CloneProduct is possible but unproven. Do not ask repeated SPI backup questions. Keep baseline physical/data safety and formal gate status.",
+  "details": [
+    {
+      "path": "research/recovery/classic/verify_owner_bank_exports_20261204.py",
+      "blob": "63a526f9a1a84e2c49509ad8f16360544000a88a",
+      "commit": "41e92cfbd8ed3d4d101af41c1e774004d7d65831"
+    },
+    {
+      "path": "research/recovery/classic/OWNER-TWO-BANK-EXACT-FORENSICS-20261204.md",
+      "blob": "5211ec1f6dfd9e40e6b5304c0c733822e8affff8",
+      "commit": "85cc6ef0029cb6834e45521a07c9f82875989057"
+    },
+    {
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-032.json",
+      "commit": "bcfaa6b135529517013167ceaa88dbb2ab7ff040",
+      "blob": "0d304e50ab6782dd98809842226a131c3744233f"
+    },
+    {
+      "path": "research/recovery/classic/OWNER-CANONICAL-FW1-VS-ARCHIVED-SPI-PROVENANCE-20261204.md",
+      "blob": "f754fb78d845ddf2e7c49d1c7f000a41881a6c9e",
+      "commit": "d65ff7330679ca1498e1e1c8cd8a52a4377eca32"
+    },
+    {
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-031.json",
+      "commit": "ced9efeb17e8ee0c21cf1f1b85b29a1d0421abef",
+      "blob": "3427f0ebcf3c54c7be04d40087c370778b463bf2"
+    },
+    {
+      "path": "research/recovery/classic/OWNER-POSTFAIL-64K-GITHUB-BYTE-COMPARISON-20261204.md",
+      "blob": "e052b7e4dc1e056fcaab9f30560d33f718db6bbe",
+      "commit": "a7a1b9808a8607da1855cf0a46cd44e443a3acde"
+    },
+    {
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-030.json",
+      "commit": "58e6820059a70d80079632a2464818644bfa8127",
+      "blob": "9218df4c2e9bb47171e4906b21d1e5d81b2ad3d3"
+    },
+    {
+      "path": "research/recovery/classic/FWUPDATE-POSTFAIL-B1-UNCHANGED-RESTORE-LIMITS-20261204.md",
+      "commit": "2d2c41bc4d16a3cfcdec81d6ea449bcf8cf4020a",
+      "blob": "16c2396473cc3f5db5f0522aaf2b9baf969597ae"
+    },
+    {
+      "path": "research/recovery/classic/classify_postfail_spi_readback.py",
+      "blob": "7a072bc4a6265049fcd3bd8bf601be6eada0fb9d",
+      "commit": "d175d234b56f0e77b7d121618620c2e7bf6b3c74"
+    },
+    {
+      "path": "research/recovery/classic/FWUPDATE-POSTFAIL-USB-RECOVERED-20261204.md",
+      "blob": "12bbe8159d6058839bf33b37bd2d6dcaec67c714",
+      "commit": "20b767fa953ff5d66807e47a97a0ed9af58e5df7"
+    },
+    {
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-028.json",
+      "commit": "e358f076d2e0fc983c7cb3f93e3014a6d65e09ea",
+      "blob": "782e05dc5146378fc788f6c8b3486d5899dfceab"
+    },
+    {
+      "path": "research/recovery/classic/qualify_fwupdate_programming_fail_generic.py",
+      "blob": "4ae6d01f097365851cfb4aef632dd1dc7ef115cb",
+      "commit": "d7c0b0510e02787804177680ec88bbb2046f11d4"
+    },
+    {
+      "path": "research/recovery/classic/FWUPDATE-PROGRAMMING-FAIL-027-RESULT.json",
+      "blob": "ab7061d056439d6a388612af5ab76c33e22ab4ec",
+      "commit": "87b54a8d7512ccf107e20a42fef82fc6aaab3713"
+    },
+    {
+      "path": "research/recovery/classic/FWUPDATE-PROGRAMMING-FAIL-OWNER-INCIDENT-20261204.md",
+      "blob": "3f6c0a44aa78964dbd5e1ab5dd86b5dc113871ab",
+      "commit": "4c9fcabf58fd95833114469cd7e6db13b7beb989"
+    },
+    {
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-027.json",
+      "commit": "b4040ae5d8d7daad1979313bdbab25f255b340a4",
+      "blob": "b2b8a0bd0d516fda92a63059c60a4bb4c893bb44"
+    },
+    {
+      "path": "research/recovery/classic/qualify_fwupdate_gui_flags.py",
+      "blob": "e5346be418920d48aa0f9ec2a8fe766243a4de35",
+      "commit": "b8ceae555731f5f0a02bdc0fa1df54c5d163d6f0"
+    },
+    {
+      "path": "research/recovery/classic/FWUPDATE-GUI-FLAGS-RESULT.json",
+      "blob": "c18c8fc109336d7e391e4cd2760ba344d8004850",
+      "commit": "73e33eda72ab8421fcec1c8658ab2be620e2950f"
+    },
+    {
+      "path": "research/recovery/classic/FWUPDATE-GUI-OWNER-SCREENSHOT-COMPAT-20261204.md",
+      "blob": "3aa00d00bdc6c73a079f3f4613160015fe4379bc",
+      "commit": "108b2603c1d504a81d36451fcd57e389d0c698d4"
+    },
+    {
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-026.json",
+      "commit": "ee0678dfb29866708778eca7b525fed5cd1e05b2",
+      "blob": "38b3b7263e89af07d650bc38abcb4f07d87f4a3a"
+    },
+    {
+      "path": "research/recovery/classic/qualify_fwupdate_clone_gate.py",
+      "blob": "53954be4181fe3d7858daaf66d06962b28185254",
+      "commit": "f64af94df5bb967c4ee119902e828f7be75b6fab"
+    },
+    {
+      "path": "research/recovery/classic/FWUPDATE-119176-CLONE-GATE-RESULT.json",
+      "blob": "00d35b4e528aecc270efda96119547ed69a8c5db",
+      "commit": "7173324df80abb4538e59e0dda3258a4ff40d468"
+    },
+    {
+      "path": "research/recovery/classic/FWUPDATE-119176-CLONE-GATE-ROOTCAUSE-20261204.md",
+      "blob": "f39059d48d4e8388ffbf7ff9d8cc559713126f0e",
+      "commit": "35e14fc749db47bc654d20dab46fb977c385d0af"
+    },
+    {
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-025.json",
+      "commit": "5d6bf0e97bbb5ca6b35299980d5f571236dedc38",
+      "blob": "a6621588cde665acfcf4f85766ff3397c4a9abfa"
+    },
+    {
+      "path": "research/recovery/classic/OWNER-EXP01-IDENTITY-IMAGE-PRIVATE-EXPORT-20261204.md",
+      "commit": "4fe327e416b4992b57f7fb6520a1da170b8d2da9",
+      "blob": "12aeb6a32e194cab50f472f772050ebd1be3c1eb"
+    },
+    {
+      "path": "research/recovery/classic/qualify_owner_ata_b1_contract.py",
+      "commit": "c7b3fe18f6e1632ccd089afe24679e26c422340b",
+      "blob": "82506244a38410c8c872b17cb81f3ef6663ed7f7"
+    },
+    {
+      "path": "research/recovery/classic/OWNER-ATA-B1-CONTRACT-023-RESULT.json",
+      "commit": "f7030b12942049ab44538a835902f1fe55097b78",
+      "blob": "21eddca58b0c48787cecfff9256421d27cd868ac"
+    },
+    {
+      "path": "research/recovery/classic/OWNER-ATA-B1-5400RPM-TRIM-HANDOFF-023.md",
+      "commit": "c17f3da30706a884809f6c64c3e10464347edbea",
+      "blob": "30265d5ee010613c5d8da6555709da8297b96ec9"
+    },
+    {
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-023.json",
+      "commit": "d845a8569b7d0be44f785dd3d288654f6d35ce55",
+      "blob": "f464fb06a26cba4f49d0cc514856eb742984ca07"
+    },
+    {
+      "path": "research/recovery/classic/parse_usb_b1_sgraw.py",
+      "commit": "747ea92ed2aec793d9a5d040cf6c9f402dd272b7",
+      "blob": "61e71496575b37fe0045f9740495686766b4fb6b"
+    },
+    {
+      "path": "research/recovery/classic/USB-B1-OWNER-RAW36-RESULT.json",
+      "commit": "b89a299efdf77c35134869d93f292975882382c4",
+      "blob": "59e0b390d30e47590512298f81791e9b8f045360"
+    },
+    {
+      "path": "research/recovery/classic/USB-B1-OWNER-ACTUAL-STOCK-022-HANDOFF.md",
+      "commit": "22cbfd4105990e4c160f8d143748a70e60ee3e02",
+      "blob": "f542bf83c3f80e6ea547aef34c5eef4b14636315"
+    },
+    {
+      "path": "research/recovery/classic/diag_hdd_identity_readonly_v2.ps1",
+      "commit": "f85d07339d1617e3de4d52bc3745bd0934ed4750",
+      "blob": "742bce275cc9cb96686df7953879a0017603103c"
+    },
+    {
+      "path": "research/recovery/classic/USB-IDENTITY-OWNER-PD1-ONE-BAY-20261204.md",
+      "commit": "b698d50931555438326f146aa9ea43776d17b75f",
+      "blob": "e23f5648aef34fb30e0ed0dd9119538972ebc5b7"
+    },
+    {
+      "path": "research/recovery/classic/diag_hdd_identity_readonly.ps1",
+      "commit": "f65def586520ba085f14d38bf798dd55dd61cda6",
+      "blob": "2c4c6fa7684714268629d6d5f0ffa6bb9b576e15"
+    },
+    {
+      "path": "research/recovery/classic/USB-IDENTITY-READONLY-CHECKPOINT-20261204.md",
+      "commit": "8d36bdd93334bb9cb62e1be7b445bc9fbf8655f9",
+      "blob": "1d6e45d7ec574b40e5445424792740d745ff6ad9"
+    },
+    {
+      "path": "research/recovery/classic/IDENTITY-ONLY-FIRST-TRIAL-PREFLIGHT-20261204.md",
+      "commit": "c088dee4c452be179bcb745d5596f7df6814f75d",
+      "blob": "fda7b2196bcaab797d7b2477089cba2e8951814e"
+    },
+    {
+      "path": "research/recovery/classic/qualify_standalone_natural_boot.py",
+      "commit": "1478143f90b4821467c684d1529010fe305aab16",
+      "blob": "058d65e9fd1872010f499b3920a26b26c68f5649"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-NATURAL-BOOT-ABI15-RESULT.json",
+      "commit": "606e12d1b8328ac4546e84cdd2a44ad33ec4b13a",
+      "blob": "c1d5b82eb227b299a9ec453013281a57e085b716"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-NATURAL-BOOT-ABI15-HANDOFF.md",
+      "commit": "1b9ee84673874085ca3709676db0d28a02950b24",
+      "blob": "67c220be86cf7af8850e1026e67ee7e0c709d887"
+    },
+    {
+      "path": "research/recovery/classic/qualify_standalone_caller_liveness.py",
+      "commit": "14070b266f46726da9b6b8c3330b9e5117a1767b",
+      "blob": "ba2be389ba3303a4a724a47af70b14016c65b95f"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-CALLER-LIVENESS-ABI15-RESULT.json",
+      "commit": "ae392205fdcf1d997a64c1179b29ad5ee1eacb89",
+      "blob": "e1b928e88f6f28b97016c8f16d28ca503f4bebfc"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-CALLER-LIVENESS-ABI15-HANDOFF.md",
+      "commit": "7330d15e7eb5cc2ddee8980b62314b55feaf7f25",
+      "blob": "4e9589985306d3d3436f7637e1d9182368038764"
+    },
+    {
+      "path": "research/recovery/classic/qualify_standalone_source_chain.py",
+      "commit": "69c65f408fbc4fbb68993ac211d87e8fb35f5430",
+      "blob": "d0ed2f290111af5f7adc5217e1db283cd919d5fc"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-SOURCE-CHAIN-ABI15-RESULT.json",
+      "commit": "cdf1a85d9a035058b1ab0e375de6db45a3c29cfd",
+      "blob": "6168e502399abcce18b8acc7700fbe1ddf4e7f5c"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-SOURCE-CHAIN-ABI15-HANDOFF.md",
+      "commit": "04dac3fdcbb6c10d5782c201f3563d456efb3e5d",
+      "blob": "a4152331546d74cb7b7f484429033a5eea76d099"
+    },
+    {
+      "path": "research/recovery/classic/review_standalone_observations.py",
+      "commit": "ff654b253ad6c84f836f5b01c9eb189bb810aca4",
+      "blob": "17d39c41ed296a8d03a362bd2bbaf10db2df16bb"
+    },
+    {
+      "path": "research/recovery/classic/test_standalone_observations_cli.py",
+      "commit": "65beb56b4a830158c670b34eb9604b013b43fc5d",
+      "blob": "4ae2c28ce336a5a21fb6993f8260be822e62d821"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-OBSERVATION-REVIEW-HANDOFF.md",
+      "commit": "e10d48e931d08c99b3e14c73a362612b35ac1921",
+      "blob": "1a5506d00e71e6176ebe696e6bcc0ca907f99d85"
+    },
+    {
+      "path": "research/recovery/classic/qualify_standalone_reconnect.py",
+      "commit": "bdea20955b7b3cdb4e9ffbb628240d2175cf07dd",
+      "blob": "ee24ee345ff8953fea6b812bbfeb7aaa552383f8"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-RECONNECT-ABI15-RESULT.json",
+      "commit": "95e98aa767313ec9816484639722557c8a6e6610",
+      "blob": "023024e50dce2badd765f57fa6c087ee2734c2db"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-RECONNECT-ABI15-HANDOFF.md",
+      "commit": "2f128cf2fcda597ad96b81e9eef280c9296d9d9b",
+      "blob": "ae087ddb5d12cbbe334b76a27373e35ab40b6570"
+    },
+    {
+      "path": "research/recovery/classic/no-auto-standby.json",
+      "commit": "9642daeea67dca785d0b2577632afda9beacbe4c",
+      "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+    },
+    {
+      "path": "research/recovery/classic/HANDOFF.md",
+      "commit": "fea5f85fc6ba9e9c06c8a8798ac4ba62fd614884",
+      "blob": "617845e00b590b5683bb644b6499eb63e9fe81b1"
+    },
+    {
+      "path": "research/recovery/classic/test_standalone_foreground_native.c",
+      "commit": "cf955a6bbdb28b839f7df1d9b16489b3bf5c90a2",
+      "blob": "376ebe68806f18b82f2408458098ec2b9dd6bda6"
+    },
+    {
+      "path": "research/recovery/classic/qualify_standalone_foreground.py",
+      "commit": "09ac65347561bb753fabfacfd15d113aa8855bc7",
+      "blob": "0a6d05f03845526d67d0f8aae7d683f746ae27af"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-FOREGROUND-RESULT.json",
+      "commit": "aa9833661de59bacabc4afa4d51b6226b5de06ba",
+      "blob": "d2fea27879573134e429d7dda2d62dc2052364e8"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-FOREGROUND-HANDOFF.md",
+      "commit": "659dabef57fc186d760893b9d1f475742382bf9b",
+      "blob": "e9fba8abd446028b87aedd2f5a5c30fb1d85d3d1"
+    },
+    {
+      "path": "research/recovery/classic/review_standalone_preservation.py",
+      "commit": "8e4cf2243472ee29515fd3eea59d4a19ff0196e1",
+      "blob": "fa25da73f5f5cd9d4b16aae7fe616244067c4c32"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-PRESERVATION-RESULT.json",
+      "commit": "8e4cf2243472ee29515fd3eea59d4a19ff0196e1",
+      "blob": "45d011d003d03eeb0dfe03fff01109ae34ca2692"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-PRESERVATION-HANDOFF.md",
+      "commit": "8e4cf2243472ee29515fd3eea59d4a19ff0196e1",
+      "blob": "7ad0b71698b87fb0b06e834e6ea5c3170db7e98a"
+    },
+    {
+      "path": "research/recovery/classic/qualify_parking.py",
+      "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
+      "blob": "4a93a1213c1a9fe1fb9989e5614d693ae7c73012"
+    },
+    {
+      "path": "research/recovery/classic/test_parking_native.c",
+      "commit": "5092e7b87072aa9270ac4ba0b864377769fc430a",
+      "blob": "e479ed0b7102beeead4b612c28d6e8fcb830150a"
+    },
+    {
+      "path": "research/recovery/classic/STANDALONE-PRESERVATION-LAB-HANDOFF.md",
+      "commit": "79ce727f9c7f452e329178f6d19785038453548c",
+      "blob": "0d0b6b71ce4da82daaa25c402bc1d19c40810b3f"
+    },
+    {
+      "path": "research/recovery/classic/EQ0-STANDBY-POLICY-EXPECTATIONS.md",
+      "commit": "3b8404916580fb7620a3d324b4db22f6bf500f71",
+      "blob": "985c57d49c05b8289f39c3ec5da29526886592b5"
+    },
+    {
+      "path": "research/recovery/classic/FIRST-TRIAL-SCOPE-REVIEW.md",
+      "commit": "4b05dc02368eec8731df0b9b1f1a41c4d2450c00",
+      "blob": "6bc8f6a2004bf0810402a598a4ad9fad3b3c783c"
+    },
+    {
+      "path": "research/recovery/classic/COMPLETION-POLICY-RESOURCE-OUTCOME-HANDOFF.md",
+      "commit": "42e746c46874092528cabad3e6d96e58105fa1d0",
+      "blob": "488f3e7da6e03af318943c29190ef20375a9e58e"
+    },
+    {
+      "path": "research/recovery/classic/COMPLETION-POLICY-SETTLEMENT-HANDOFF.md",
+      "commit": "516e63e70b8039fe15bd235b16a0927ccc5c89a7",
+      "blob": "bf4625c990c6eb32716ac0068daaa78eaa3472cc"
+    },
+    {
+      "path": "research/recovery/classic/COMPLETION-POLICY-RESET-HANDOFF.md",
+      "commit": "f6c517a4745426b1c1d654f480badcafbebb883e",
+      "blob": "abd56cd1faca9526e72a0c1955b659804c5c5701"
+    },
+    {
+      "path": "research/recovery/classic/COMPLETION-POLICY-HANDOFF.md",
+      "commit": "9dad4554b8c6422c4d5153489c0bc808d071a0b2",
+      "blob": "0d15eb1d71f79bf90d246998d8b63159c9a8c9f7"
+    },
+    {
+      "path": "research/recovery/classic/TWO-TEST-FILES-HANDOFF.md",
+      "commit": "f723c600aca91ee83bb5283803a9903a31d88922",
+      "blob": "5acd765ae0a4f0c7df633e37c27365563b216943"
+    },
+    {
+      "path": "research/recovery/classic/TEST-FILE-INTEGRITY-HANDOFF.md",
+      "commit": "476918036630f3a0f4e533a080cc181156ffa293",
+      "blob": "31ce66dfb12cbec0a6e321314196bd23983b47a7"
+    },
+    {
+      "path": "research/recovery/classic/ALWAYS-ON-SESSION-REVIEW-HANDOFF.md",
+      "commit": "012a34bf61fdaa02255a7b0526f777b886076cb2",
+      "blob": "14b5d4a6bc8ca813dc14800ac23804ab217d810c"
+    },
+    {
+      "path": "research/recovery/classic/ALWAYS-ON-OBSERVATION-REVIEW-HANDOFF.md",
+      "commit": "21b8318c64e42996cf6cc8396c49e8345ffecb84",
+      "blob": "ece0170d38a7e324e931c2153ddb41edc1d9becd"
+    },
+    {
+      "commit": "ce93e21f8889449c6480f25f43e999a340ebf684",
+      "path": "research/recovery/classic/ALWAYS-ON-RECONNECT-HANDOFF.md",
+      "blob": "4abfe77dde8ca825d782e687c20caabad988a8c8"
+    },
+    {
+      "commit": "2519ab146ce5d5df81d45d99699a970fafbad490",
+      "path": "research/recovery/classic/ALWAYS-ON-RELOAD-HANDOFF.md",
+      "blob": "bb962b302b12bef41fd81e665f6dded6d35ec3ca"
+    },
+    {
+      "commit": "97599167341939c4258453e9534853235894245a",
+      "path": "research/recovery/classic/POWER-ROUNDTRIP-PHASE16-HANDOFF.md",
+      "blob": "f0ab791bf4d7856ecf46a030c429615a0cf00233"
+    },
+    {
+      "commit": "586958adedfb9f92167384d2c6d38df42294c9a3",
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-001.json",
+      "blob": "ecc17a5cd5d91e5e81a67efbe8a2c702f04c10fc"
+    },
+    {
+      "commit": "586958adedfb9f92167384d2c6d38df42294c9a3",
+      "path": "research/recovery/classic/F05-RETIREMENT-HANDOFF.md",
+      "blob": "a84d946f9106070d210b36a137b1b3b82f242350"
+    }
+  ]
+}

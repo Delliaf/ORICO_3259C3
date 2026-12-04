@@ -1,0 +1,19 @@
+# CLASSIC F05 — portable completion policy component
+
+Existing legacy #5 / PR11. Parent 4b4101de4d463c54178442c6d7f59645c9b271db. Return from completed host tools to implementation of the proposed F05 lifecycle contract. Reviewed AUD-TASK-17-002-02 and F05-LIFECYCLE-CONTRACT-HANDOFF. This is standalone portable C, not a patch to original code or a claim that the original/candidate implements it.
+
+## Implementation and correction
+
+A fixed two-slot context admits one outstanding obligation per logical evidence port. Token binds externally supplied fresh epoch, per-port non-reused generation, tag and port. Unknown completion leaves pending; confirmed durable completion or explicit failure/timeout prepares a terminal outcome. Later events cannot erase a terminal error. Explicit port cancellation converts pending or staged durable success to cancelled and does not erase failure. Retirement requires matching token and matching acknowledged terminal outcome; no reuse until retirement. Peer state untouched by single-port operations.
+
+First host build passed its initial tests; review found an actual design defect in the new component, not a newly reproduced firmware defect: per-port increment-by-one can create identical generations for simultaneous equal tags, so substituting a port field could accidentally match the other request. Corrected component allocates disjoint odd/even generations per port, refuses exhaustion rather than wraps, and retains generation on retirement. The exact negative control restores increment-by-one and is rejected by the new test. This is defensive correctness within the declared serialized-call contract, not authentication of physical event origin.
+
+## Actual execution
+
+On existing persistent lab, source-only CLASSIC light runner, exact final three files written to temporary directory. GCC13.3.0 at -O0 and -O2, C11, strict warnings and undefined-behavior sanitizer; both compile and execute exit0. Separate negative control at -O2 rejected at generation separation assertion. No target binary retained. Source exact Git blobs: completion_policy.h a8f452e4002dc3d1bf4aa5613d22925487769b7c, completion_policy.c b2826b078ea6dae6252a204be19b76c168ca4248, test_completion_policy.c b00b3b743d31ec272c1f8d7b4c5bdaf3f3ae1590. Reproduce in a temporary build directory with GCC using the stated flags and the two C translation units. Same-author tests, not independent engine/oracle review.
+
+## Limitations and integration boundary
+
+Serialized caller required; no concurrency/IRQ synchronization, DMA, hardware origin attribution, actual transport delivery, cache/flush verification, persistent epoch generation, or boot integration. The embedding system must supply truthful durability and acknowledgement events, a fresh epoch, initialize only new/quiescent context and never discard live obligations. An acknowledged cancellation is an abstract retirement condition, not proof of actual transport cleanup. Error across cancellation is preserved but actual acknowledgement/abort path must be established separately. Two slots and integer widths are host design choices; target ABI/IRAM/stack/code size and capacity, UAS concurrency and physical mapping not qualified. No global reset/ready forcing. No original-dependent execution, no target compile, no modified firmware/manifests, hardware, private transfer, ATL/CI or release. All four formal F03/F05 audit blockers and W08 modified export hold retained.
+
+Dependencies reviewed: W01/DIAG 5707a98b04b0c164772608b5ffd4f4a811885ac4, EMU 74d995a440eca022b707a2ae0867472d905d310b (bounded HostQueue, original route pending), GHIDRA 84d5c0d0c979eda5b180cf8f3262b3acaad2a9ff and W08 f6c50ad11434aaed4d3c19aa07167854bd828e05. No sibling private scratch accessed. Request independent policy review before target adoption. This is a new portable implementation checkpoint, not closure or promotion of F05.

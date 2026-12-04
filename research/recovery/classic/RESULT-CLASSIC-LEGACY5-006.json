@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-CLASSIC-LEGACY5-006",
+  "revision": 1,
+  "task_id": "legacy-issue-5/Always On observation review (LEAD task ID pending)",
+  "role": "CLASSIC",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W05-incident-20261201",
+  "checkpoint": "c498ef100b1e726d9d99acdbd94b663b8fe31ab8",
+  "source": [
+    {
+      "path": "research/recovery/classic/review_always_on_observations.py",
+      "commit": "c8137b18c2cc8245af535c2473da66b1b4d8aaf4",
+      "blob": "f3cab26428cfd806219939305002dd3b6cb89965"
+    },
+    {
+      "path": "research/recovery/classic/ALWAYS-ON-OBSERVATION-REVIEW-RESULT.json",
+      "commit": "0ebddd3b82d0f19cb745a4ed6191ca2209c15070",
+      "blob": "5013f664c5bf0beb73f403b6ba7f0dadce7d638e"
+    },
+    {
+      "path": "research/recovery/classic/ALWAYS-ON-OBSERVATION-REVIEW-HANDOFF.md",
+      "commit": "21b8318c64e42996cf6cc8396c49e8345ffecb84",
+      "blob": "ece0170d38a7e324e931c2153ddb41edc1d9becd"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "AGENTS.md",
+      "blob": "2db7a93c632ae4f6325af54063a9e2fefbe615d1"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/ROLES.md",
+      "blob": "bb660a8583f52622f37f0628b31756a2924fa8ce"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/roles.json",
+      "blob": "53d6bbb9f00d2bee9c28772eb622604ceb08aab0"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/MEMORY.md",
+      "blob": "b2d800ae3d0f00e4fd6ff0e5731dc891b2689774"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "d45d2741aadaa395e822f693bda569d4b4da49f1",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-02.json",
+      "blob": "b5fd78c306c8b8fbbb53902300706fa481d9c665"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/FLUSH-GUARD-V2-HANDOFF.md",
+      "blob": "5419b5bd30e71a74a63846af05e10502d652ac21"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/decisions/ADR-0003.md",
+      "blob": "053033738a708133ee2726dfbc43a3a1c97a947e"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "path": "docs/infra/PERSISTENT-LAB-PARALLEL.md",
+      "commit": "5fe0bd83f078b87172073d704543d10afa513d3c",
+      "blob": "20645b22bc2981c7da90b99b9919e152d842280e"
+    },
+    {
+      "path": "WORKSTREAMS.md",
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "blob": "87a39a91ec1b94c2727b8e35d051427306e352ab"
+    },
+    {
+      "path": "hardware/BOARD-20261203.md",
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "blob": "4dcf6cd7cd4fab251d975701991b0a0544618225"
+    },
+    {
+      "path": "research/boot/diag/REPORT_DIAG7P.md",
+      "commit": "46e8b21b9895b5c5c67a77c140766b51306d1765",
+      "blob": "52a35bf73846473644faa80a148e091869845709"
+    },
+    {
+      "path": "research/boot/phase22/resume.json",
+      "commit": "6d592eafe388f3672087ea07ebfb51b9a8cbfade",
+      "blob": "74835fefa2ca712fd0d1b01a48e8cfc6694105ab"
+    },
+    {
+      "path": "research/boot/diag/resume.json",
+      "commit": "6d592eafe388f3672087ea07ebfb51b9a8cbfade",
+      "blob": "7fd937738fe12abe27a4a08d002e8e405b9a609b"
+    },
+    {
+      "path": "emulator/resume.json",
+      "commit": "14c930d4513d2442855a1689e7b3cb3b7e649737",
+      "blob": "fdd692782d176468e32eaf3836381957b080f072"
+    },
+    {
+      "path": "tools/ghidra-jms56x/resume.json",
+      "commit": "6e7fb2c796eb13d427042e6a982abc4562034378",
+      "blob": "65b496ce2efb058fb1200bce43e09bb6d3ad6b9e"
+    },
+    {
+      "path": "release/handoffs/resume.json",
+      "commit": "8efdf5feae57eec82fd4cbaedd70163259e40cd7",
+      "blob": "5426853f47d1c10ab1689b5dfa69a289b4217804"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "CLASSIC-ALWAYS-ON-OBSERVATION-REVIEW-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/review_always_on_observations.py",
+          "commit": "c8137b18c2cc8245af535c2473da66b1b4d8aaf4",
+          "blob": "f3cab26428cfd806219939305002dd3b6cb89965"
+        },
+        {
+          "path": "research/recovery/classic/ALWAYS-ON-OBSERVATION-REVIEW-RESULT.json",
+          "commit": "0ebddd3b82d0f19cb745a4ed6191ca2209c15070",
+          "blob": "5013f664c5bf0beb73f403b6ba7f0dadce7d638e"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --light classic python3 - --selftest (exact source via stdin, twice)",
+      "tool_versions": {
+        "Python": "Existing persistent lab Python 3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Identical synthetic classification, reject malformed observations, never infer release or physical qualification.",
+      "actual": "15066 combinations: 68 consistent, 13826 contradiction, 1172 insufficient. Three invalid inputs rejected; six coverage/report control assertions passed. Both runs printed identical summaries and TEST_EXIT_0.",
+      "result_sha256": null,
+      "limitations": [
+        "Synthetic abstract observation combinations only; no original firmware execution or physical observations supplied.",
+        "Proposed consistency schema does not authenticate evidence, verify physical bay identity, duration, causal relation, actual protection thresholds or distinguish warm reset from cold cycle.",
+        "Same-author truth-table assertions, not independent review or release qualification.",
+        "No firmware modification, hardware operation, private input transfer or formal blocker closure."
+      ],
+      "oracle": "Same-author abstract truth-table and coverage assertions.",
+      "engine": "Persistent lab Python, source-only CLASSIC light runner.",
+      "negative_controls": [
+        "Three malformed input examples rejected; contradiction and incomplete coverage controls exercised."
+      ]
+    }
+  ],
+  "limitations": [
+    "Synthetic abstract observation combinations only; no original firmware execution or physical observations supplied.",
+    "Proposed consistency schema does not authenticate evidence, verify physical bay identity, duration, causal relation, actual protection thresholds or distinguish warm reset from cold cycle.",
+    "Same-author truth-table assertions, not independent review or release qualification.",
+    "No firmware modification, hardware operation, private input transfer or formal blocker closure."
+  ],
+  "negative_results": [
+    "Absent measurements remain insufficient; contradictions remain visible.",
+    "No real observations authenticated or physical qualification established."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "DIAG",
+    "W08"
+  ],
+  "handoff": {
+    "path": "research/recovery/classic/HANDOFF.md",
+    "commit": "c498ef100b1e726d9d99acdbd94b663b8fe31ab8",
+    "blob": "62d981c8d06a2009f7b9fd427d1a2133f8111e15"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

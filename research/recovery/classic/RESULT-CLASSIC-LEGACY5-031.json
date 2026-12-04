@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-CLASSIC-LEGACY5-031",
+  "revision": 1,
+  "task_id": "legacy-issue-5/CLASSIC actual owner FW Update Utility earliest canonical 64KiB vs Dec1 archived SPI baseline provenance",
+  "role": "CLASSIC",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W05-incident-20261201",
+  "checkpoint": "d65ff7330679ca1498e1e1c8cd8a52a4377eca32",
+  "source": [
+    {
+      "path": "research/recovery/classic/OWNER-CANONICAL-FW1-VS-ARCHIVED-SPI-PROVENANCE-20261204.md",
+      "blob": "f754fb78d845ddf2e7c49d1c7f000a41881a6c9e",
+      "commit": "d65ff7330679ca1498e1e1c8cd8a52a4377eca32"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "path": "emulator/tools/w2_gateway_native.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "1eba3b839709be5b089740a47b0e237f4248bd9d"
+    },
+    {
+      "path": "emulator/tools/w2_callback_chain.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "85c3fb5d1a1e273b741cfcfcf39ecc92033ccfe9"
+    },
+    {
+      "path": "emulator/hardware/bus.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "path": "emulator/memory/spi.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "44d42f5355da1ef1f110e42a7f0b9c036d0921f7"
+    },
+    {
+      "path": "emulator/memory/code_map.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+    },
+    {
+      "path": "emulator/runner.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "path": "emulator/tools/w2_bab8.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "path": "emulator/core/cpu.c",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "path": "emulator/core/cpu.h",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "b6ef4ddde296a36a0ecaf445ec343754b61c198b"
+    },
+    {
+      "path": "emulator/core/session.c",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "path": "emulator/core/w1_cpu.h",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "6531553378c6b952ba20e4a86b016140fcd49eb8"
+    },
+    {
+      "path": "emulator/tools/build.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "f78025bf74fb290bd60e57eafdd868ac82ea5ffb"
+    },
+    {
+      "path": "research/recovery/classic/no-auto-standby.json",
+      "commit": "9642daeea67dca785d0b2577632afda9beacbe4c",
+      "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+    },
+    {
+      "path": "emulator/tools/w2_continuous_loop.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+    },
+    {
+      "path": "emulator/tools/w2_boot_uart.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+    },
+    {
+      "path": "emulator/tools/w2_continuous.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "7d0f0ede2a27749c35acc951fe549431e7db8e07"
+    },
+    {
+      "path": "emulator/tools/w2_contexts.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "9209f14d0cf604ed21f57650ca8a8c97de2445b1"
+    },
+    {
+      "path": "emulator/tools/w2_loop_reference.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "c5104a319402e0f587f5091c281e55e424a85348"
+    },
+    {
+      "path": "emulator/tools/w2_boot_pio.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "942123edbfca49cf57c875f50fcad087f35b5284"
+    },
+    {
+      "path": "emulator/tools/uart_events.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "6653c710a91079a5b7d309b2f03b83bf6ffb436e"
+    },
+    {
+      "path": "research/recovery/classic/qualify_standalone_caller_liveness.py",
+      "commit": "14070b266f46726da9b6b8c3330b9e5117a1767b",
+      "blob": "ba2be389ba3303a4a724a47af70b14016c65b95f"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+    },
+    {
+      "label": "Owner original SPI baseline, memory from pinned archive",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "CLASSIC-031-TWO-FW-64K-AND-GITHUB-SPI-FIRST64K-COMPARE",
+      "source": [
+        {
+          "path": "research/recovery/classic/OWNER-CANONICAL-FW1-VS-ARCHIVED-SPI-PROVENANCE-20261204.md",
+          "blob": "f754fb78d845ddf2e7c49d1c7f000a41881a6c9e",
+          "commit": "d65ff7330679ca1498e1e1c8cd8a52a4377eca32"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "Read user conversation uploaded /mnt/data/fw(1).bin and /mnt/data/after_test_flash.bin, both 65536B. Independently validate W08-style CRC for CONFIG [400,7FC) and W1 [1000,FFFC), exact changed bytes and per-range counts. Reconstruct first64KiB archived GitHub Dec1 SPI by restoring known 12 metadata bytes into exact owner after-test file, verify SHA b0177d... previously established by full byte comparison with owner archived resource. Verify source SHA/hash/blob in resources/intake-20261202 owner archive. No physical commands.",
+      "tool_versions": {
+        "host": "owner raw FW Update Utility 64KiB dumps, SHA256 pinned and GitHub owner archive Dec1 source",
+        "offline": "Python3.13.5 hashlib/zlib byte-by-byte CRC comparison; earlier GitHub source server SHA attested",
+        "processor": "no device access, no firmware programming"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Determine whether latest user-nominated earliest canonical 64KiB original is identical to GitHub original full raw Dec1 SPI prefix, and whether after failed update matches source; distinguish historical profile changes from attempted EXP01.",
+      "actual": "Owner fw(1).bin 65536B SHA682aa334... vs after_test_flash.bin 65536B SHA225c72a1... differ 44348 bytes exactly; configuration region400..7FF differs90, W1 range1000..FFFB differs44254, footer FFFC..FFFF differs4, first400 and gap800..FFF identical. Both have independently valid config CRC 3F822E8A vs1D0DDDD9 and W1 CRC B104403E vs833328F9. fw(1) text JMicron Disk/COPIER/RAID0/RAID1/LARGE/CLONE vs after ExternalUSB3.0/JBOD/Reserved. After vs original Dec1 GitHub first64KiB differs only 12 zeroed metadata bytes, 65524 equal; fw(1) vs GitHub original first64KiB differs44360 bytes. New owner original is a different coherent W1/config historical snapshot, not found as identical file in the intake inventory, and timeline of change is NOT established by the attempted update.",
+      "result_sha256": "682aa3342dc512a4bd32d8bb0b4c67e5eadf23fe6b89f7ae515ba05f46ca6793",
+      "limitations": [
+        "SHA in result_sha256 refers to new owner-uploaded canonical FWUpdate 64KiB, not original full SPI or a produced firmware binary.",
+        "fw(1) provenance and capture time self-reported without independent raw event timeline; internal CRC validity does not establish same physical device session or whole 512KiB integrity.",
+        "No actual full postfail SPI readback or W2 CODE bytes in either 64KiB file; existing W08 512KiB full original SHA must not be silently rebased to incomplete 64KiB file.",
+        "W1/config differences existed relative to earlier recorded Dec1 GitHub snapshot, so do not ascribe causation to Dec4 failed update."
+      ],
+      "oracle": "Actual two user uploaded bytes with full cryptographic digests; first64KiB manually reconstructed from archived GitHub source verified SHA; independent W08 CRC algorithm; original archived owner ZIP blob ID and SHA",
+      "engine": "Local offline Python compares and CRCs only, no SCSI or device code",
+      "negative_controls": [
+        "Both first1024 bytes matching proves identity header insufficient to establish whole firmware equality",
+        "Two valid W1/config CRC pairs must not be treated as bit corruption",
+        "64KiB cannot validate both dual-bank W2 CODE copies or full physical SPI."
+      ]
+    }
+  ],
+  "limitations": [
+    "Owner explicitly calls fw(1).bin their canonical historical original FW Update Utility dump; it is 65536B, NOT previously indexed GitHub original 524288B manual SPI backup.",
+    "New earliest fw(1) differs from after-test by44348 bytes, including44258 W1/footer bytes and90 device config bytes; both valid CRCs.",
+    "after-test differs from Dec1 full GitHub raw original first64KiB in only12 zeroed metadata bytes; fw1 differs from same Dec1 original in44360 bytes, not just CRC.",
+    "Date/time of original fw1 extraction unknown; no evidence mismatch is caused by failed Dec4 operation. Actual current USB external disk string matches Dec1 source.",
+    "Do not overwrite/rebase full raw pinned builder original or graft 64K FWUpdate image onto dual-bank physical SPI; raw user files remain conversation attachments, only hashes/metadata public in repository."
+  ],
+  "negative_results": [
+    "Neither new fw(1) nor after-test 64KiB file is a complete whole-SPI 512KiB source or full recovery image.",
+    "Cannot claim Dec4 failed update rewrote 44K W1 by comparing historical fw1 versus after: Dec1 full SPI source already matched after W1/config.",
+    "Existing Github archive does not list exact new fw(1).bin filename/hash; not proof it never existed in older chats or elsewhere.",
+    "Prior CLASSIC030 12-byte conclusion was relative to Dec1 full SPI, not to the newly disclosed true historical canonical 64KiB file."
+  ],
+  "consumers": [
+    "LEAD",
+    "W01",
+    "W08",
+    "DIAG",
+    "AUDIT",
+    "INT"
+  ],
+  "handoff": {
+    "path": "research/recovery/classic/OWNER-CANONICAL-FW1-VS-ARCHIVED-SPI-PROVENANCE-20261204.md",
+    "blob": "f754fb78d845ddf2e7c49d1c7f000a41881a6c9e",
+    "commit": "d65ff7330679ca1498e1e1c8cd8a52a4377eca32"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

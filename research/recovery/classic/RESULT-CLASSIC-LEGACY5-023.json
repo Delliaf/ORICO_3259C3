@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-CLASSIC-LEGACY5-023",
+  "revision": 1,
+  "task_id": "legacy-issue-5/CLASSIC original ATA rotation TRIM physical counterexample",
+  "role": "CLASSIC",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W05-incident-20261201",
+  "checkpoint": "c17f3da30706a884809f6c64c3e10464347edbea",
+  "source": [
+    {
+      "path": "research/recovery/classic/qualify_owner_ata_b1_contract.py",
+      "commit": "c7b3fe18f6e1632ccd089afe24679e26c422340b",
+      "blob": "82506244a38410c8c872b17cb81f3ef6663ed7f7"
+    },
+    {
+      "path": "research/recovery/classic/OWNER-ATA-B1-CONTRACT-023-RESULT.json",
+      "commit": "f7030b12942049ab44538a835902f1fe55097b78",
+      "blob": "21eddca58b0c48787cecfff9256421d27cd868ac"
+    },
+    {
+      "path": "research/recovery/classic/OWNER-ATA-B1-5400RPM-TRIM-HANDOFF-023.md",
+      "commit": "c17f3da30706a884809f6c64c3e10464347edbea",
+      "blob": "30265d5ee010613c5d8da6555709da8297b96ec9"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "path": "emulator/tools/w2_gateway_native.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "1eba3b839709be5b089740a47b0e237f4248bd9d"
+    },
+    {
+      "path": "emulator/tools/w2_callback_chain.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "85c3fb5d1a1e273b741cfcfcf39ecc92033ccfe9"
+    },
+    {
+      "path": "emulator/hardware/bus.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "path": "emulator/memory/spi.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "44d42f5355da1ef1f110e42a7f0b9c036d0921f7"
+    },
+    {
+      "path": "emulator/memory/code_map.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+    },
+    {
+      "path": "emulator/runner.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "path": "emulator/tools/w2_bab8.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "path": "emulator/core/cpu.c",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "path": "emulator/core/cpu.h",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "b6ef4ddde296a36a0ecaf445ec343754b61c198b"
+    },
+    {
+      "path": "emulator/core/session.c",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "path": "emulator/core/w1_cpu.h",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "6531553378c6b952ba20e4a86b016140fcd49eb8"
+    },
+    {
+      "path": "emulator/tools/build.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "f78025bf74fb290bd60e57eafdd868ac82ea5ffb"
+    },
+    {
+      "path": "research/recovery/classic/no-auto-standby.json",
+      "commit": "9642daeea67dca785d0b2577632afda9beacbe4c",
+      "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+    },
+    {
+      "path": "emulator/tools/w2_continuous_loop.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+    },
+    {
+      "path": "emulator/tools/w2_boot_uart.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+    },
+    {
+      "path": "emulator/tools/w2_continuous.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "7d0f0ede2a27749c35acc951fe549431e7db8e07"
+    },
+    {
+      "path": "emulator/tools/w2_contexts.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "9209f14d0cf604ed21f57650ca8a8c97de2445b1"
+    },
+    {
+      "path": "emulator/tools/w2_loop_reference.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "c5104a319402e0f587f5091c281e55e424a85348"
+    },
+    {
+      "path": "emulator/tools/w2_boot_pio.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "942123edbfca49cf57c875f50fcad087f35b5284"
+    },
+    {
+      "path": "emulator/tools/uart_events.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "6653c710a91079a5b7d309b2f03b83bf6ffb436e"
+    },
+    {
+      "path": "research/recovery/classic/qualify_standalone_caller_liveness.py",
+      "commit": "14070b266f46726da9b6b8c3330b9e5117a1767b",
+      "blob": "ba2be389ba3303a4a724a47af70b14016c65b95f"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+    },
+    {
+      "label": "Owner original SPI baseline, memory from pinned archive",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "CLASSIC-ORIGINAL-ATA-B1-TRIM-023",
+      "source": [
+        {
+          "path": "research/recovery/classic/qualify_owner_ata_b1_contract.py",
+          "commit": "c7b3fe18f6e1632ccd089afe24679e26c422340b",
+          "blob": "82506244a38410c8c872b17cb81f3ef6663ed7f7"
+        },
+        {
+          "path": "research/recovery/classic/OWNER-ATA-B1-CONTRACT-023-RESULT.json",
+          "commit": "f7030b12942049ab44538a835902f1fe55097b78",
+          "blob": "21eddca58b0c48787cecfff9256421d27cd868ac"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "python3 /srv/orico-lab/scratch/classic/tmp/classic_ata_b1_owner_023.py /srv/orico-lab/scratch/classic/standalone-check.pRZnTY/binaries_only.zip --builder-root /srv/orico-lab/scratch/classic/standalone-check.pRZnTY",
+      "tool_versions": {
+        "host": "owner smartctl 7.5 read-only SAT output and earlier sg_raw owner Windows result",
+        "offline": "Python3.12.3 plus pinned W08 builder stock archive",
+        "processor": "no physical device I/O"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Actual 5400RPM TRIM-capable HDD conflicts with original B1 0001 nonrotating; correct specific B1 RPM 0x1518 big endian; exact original W2 PC 20AD,20B7,20D2,20DA anchors in both banks; semantic valid/reserved cases independent of TRIM.",
+      "actual": "Owner SMART/SAT 5400RPM, TRIM Available, physical HDD WD40EFAX; earlier owner SCSI GOOD B1=0001. Target specific disk 0x1518. Original source SHA verified,8/8 CODE anchor byte checks pass,18/18 synthetic word217 x TRIM semantic cases, no hardware candidate execution or software RPM producer.",
+      "result_sha256": "ded7a4a39e6452bc83be52b959789dfca8c90edd277b99f52b1f1a7a11a8dfa6",
+      "limitations": [
+        "Owner SAT report exposes RPM but actual 512-byte ATA IDENTIFY Word217 raw bytes not supplied; hardware consumer caching not proven.",
+        "Original code anchors and semantic oracle do not execute or qualify any RPM producer or candidate flash.",
+        "Other bay empty, LUN selection/hotplug validity unresolved; no hardcoded RPM or production data testing."
+      ],
+      "oracle": "User's independent smartctl 5400RPM with TRIM available, user's earlier raw B1 0001, original W2 bytes at pinned SHA, SCSI B1 nominal-rotation semantics.",
+      "engine": "Python3.12 with original verified W2 bytes, pure contract tests; no modified firmware engine",
+      "negative_controls": [
+        "Reserved ATA word217 values 0002/0400/FFFF rejected as concrete RPM",
+        "5400RPM rotation maps to 1518 irrespective of TRIM (both states)",
+        "Zero and one preserved as separate B1 special values"
+      ]
+    }
+  ],
+  "limitations": [
+    "Owner's same connected 4TB WD Red SMR HDD report shows 5400RPM and TRIM Available; raw ATA IDENTIFY word217 block not supplied, so exact internal cache/producer not demonstrated.",
+    "Actual stock USB B1 returns 0001 with SCSI GOOD even though drive rotates at 5400RPM. Specific expected B1 field is 1518 (5400 decimal).",
+    "Existing F01/F02 experimental image may return B1 0000 unknown under zero cache; cannot guarantee Win11 MediaType HDD; candidate physical flash remains blocked.",
+    "8 original CODE anchor checks and18 semantic fixtures are not a patch to source, not a firmware binary or independent silicon test.",
+    "Owner second bay physically empty; physical source freshness/port mapping and hotplug invalidation must be qualified. No raw identifiers committed."
+  ],
+  "negative_results": [
+    "Physical owner HDD with TRIM enabled invalidates TRIM=>SSD classifier assumption.",
+    "Original stock B1=0001 while owner reports SAT rotation=5400, so wrong real USB behavior confirmed; correct owner-specific VPD code 0x1518 not yet emitted by firmware.",
+    "No actual firmware candidate B1=1518 or verified Windows MediaType HDD; historical F01/F02 may only emit 0000 (unknown) and is insufficient.",
+    "No physical test, image export, storage data write, EQ stage promotion."
+  ],
+  "consumers": [
+    "LEAD",
+    "W01",
+    "GHIDRA",
+    "EMU",
+    "W08",
+    "DIAG",
+    "AUDIT",
+    "INT"
+  ],
+  "handoff": {
+    "path": "research/recovery/classic/OWNER-ATA-B1-5400RPM-TRIM-HANDOFF-023.md",
+    "commit": "c17f3da30706a884809f6c64c3e10464347edbea",
+    "blob": "30265d5ee010613c5d8da6555709da8297b96ec9"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

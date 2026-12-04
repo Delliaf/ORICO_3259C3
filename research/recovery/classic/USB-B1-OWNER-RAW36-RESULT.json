@@ -1,0 +1,30 @@
+{
+  "firmware_flashing_performed": false,
+  "hardware_boot_link_proven": false,
+  "negative_oracles": 4,
+  "observed_candidate_b1": null,
+  "original_sg_vpd_97_explanation_proven": false,
+  "original_vs_candidate_comparison": false,
+  "parsed": {
+    "advertised_page_length": 60,
+    "advertised_total_bytes": 64,
+    "can_prove_windows_media_type": false,
+    "entire_page_received": false,
+    "nominal_rotation_code": "non_rotating_ssd",
+    "nominal_rotation_raw_be": "0x0001",
+    "nominal_rpm": null,
+    "page_code": "0xB1",
+    "received_bytes": 36,
+    "scsi_status": "GOOD",
+    "writes_performed": false
+  },
+  "preexisting_windows_physicaldisk_media_type": "SSD",
+  "raw_prefix_hex": "00b1003c00010002",
+  "schema": "classic.usb.b1.actual.v1",
+  "source": "owner Windows actual sg_raw --readonly --request=36 PD1 12 01 B1 00 24 00",
+  "source_is_real_hardware": true,
+  "source_number_of_bytes": 36,
+  "source_offline_sha256": "d05d9a8acb3a5323fc79a906e5984381b38b7b0cd13e87364460d7d082605475",
+  "source_status": "Good",
+  "value_mutants": 3
+}

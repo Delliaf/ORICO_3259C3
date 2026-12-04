@@ -1,0 +1,27 @@
+{
+  "scope": "isolated generic 8052 simulator, synthetic fixture only; not JMS561U firmware",
+  "compiler": "SDCC 4.2.0",
+  "simulator": "uCsim s51 0.6.4 C52",
+  "flags": [
+    "-mmcs51",
+    "--std-c11",
+    "--model-large",
+    "--stack-auto"
+  ],
+  "repeat_count": 2,
+  "identical_selected_results": true,
+  "context_bytes": 31,
+  "fixture_linked_rom_bytes": 5861,
+  "fixture_linker_allocated_xram_bytes": 82,
+  "observed_stack_growth_bytes": 63,
+  "passed": 26,
+  "simulator_step_budget": 250000,
+  "slot_bytes": 11,
+  "token_bytes": 17,
+  "fixed_fixture_result_bytes": 8,
+  "observed_stack_growth_is_worst_case": false,
+  "actual_device_layout": false,
+  "original_replay": false,
+  "hardware_validated": false,
+  "release_approved": false
+}

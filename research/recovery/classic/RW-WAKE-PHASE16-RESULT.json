@@ -1,0 +1,17 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": {
+    "direct_rw_boundary": 48,
+    "wake_response_nonzero_releases_busy": 48,
+    "wake_response_zero_schedules_e1": 48
+  },
+  "explicit_uart_wait_steps": 3456,
+  "hardware_validated": false,
+  "lift_steps": 53856,
+  "ordered_reads": 3504,
+  "ordered_writes": 7392,
+  "release_approved": false,
+  "scope": "original C lift, actual local admission and callback entries, explicit post-response fixture; no physical completion or autonomous scheduler",
+  "total_cases": 144,
+  "uart_tx": 864
+}

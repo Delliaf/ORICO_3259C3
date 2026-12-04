@@ -1,0 +1,58 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "builder_pin": "b216c487bacf16ff210628dc8c9d330964755ab9",
+  "e2_sha256": "50ea61e565d2e8254dd19248fcd10e4d38a24051a568a2ca826529add0211ee3",
+  "emulator_pin": "fdb452a5a13a5bee858aa762e7b03b9e79056524",
+  "hardware_validated": false,
+  "negative_controls_rejected": [
+    "clear_count_wrong",
+    "scope_branch_inverted",
+    "pop_branch_inverted",
+    "completion_index_shift"
+  ],
+  "new_firmware_edits": 0,
+  "r1_sha256": "015f006652e1de8135850acb1113c5889b7ae01477aabd80386ffa0decab7491",
+  "release_approved": false,
+  "repeat_identical": true,
+  "results": {
+    "r1_e2": {
+      "group_stack_replaced": 56,
+      "instructions": 218816,
+      "invalid_or_empty": 88,
+      "owner_matched_pairs": 32,
+      "owner_mismatch_pairs": 32,
+      "producer_pairs": 32,
+      "rw_group": 16,
+      "rw_idle": 32,
+      "rw_pairs": 64,
+      "rw_selected": 16,
+      "scope_pairs": 192,
+      "selected_stack_replaced": 48,
+      "stop_producer_pairs": 64,
+      "strict_e8_traps": 336,
+      "strict_uart_cases": 8,
+      "uart_tx": 560,
+      "uart_wait_steps": 4480
+    },
+    "stock_r1": {
+      "group_stack_replaced": 56,
+      "instructions": 218560,
+      "invalid_or_empty": 88,
+      "owner_matched_pairs": 32,
+      "owner_mismatch_pairs": 32,
+      "producer_pairs": 32,
+      "rw_group": 16,
+      "rw_idle": 32,
+      "rw_pairs": 64,
+      "rw_selected": 16,
+      "scope_pairs": 192,
+      "selected_stack_replaced": 48,
+      "stop_producer_pairs": 64,
+      "strict_e8_traps": 336,
+      "strict_uart_cases": 8,
+      "uart_tx": 560,
+      "uart_wait_steps": 4480
+    }
+  },
+  "zip_sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311"
+}

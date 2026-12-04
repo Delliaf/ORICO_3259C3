@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-CLASSIC-LEGACY5-030",
+  "revision": 1,
+  "task_id": "legacy-issue-5/CLASSIC actual owner after-test 64K raw backup versus GitHub original 512K",
+  "role": "CLASSIC",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W05-incident-20261201",
+  "checkpoint": "a7a1b9808a8607da1855cf0a46cd44e443a3acde",
+  "source": [
+    {
+      "path": "research/recovery/classic/OWNER-POSTFAIL-64K-GITHUB-BYTE-COMPARISON-20261204.md",
+      "blob": "e052b7e4dc1e056fcaab9f30560d33f718db6bbe",
+      "commit": "a7a1b9808a8607da1855cf0a46cd44e443a3acde"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "path": "emulator/tools/w2_gateway_native.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "1eba3b839709be5b089740a47b0e237f4248bd9d"
+    },
+    {
+      "path": "emulator/tools/w2_callback_chain.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "85c3fb5d1a1e273b741cfcfcf39ecc92033ccfe9"
+    },
+    {
+      "path": "emulator/hardware/bus.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "path": "emulator/memory/spi.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "44d42f5355da1ef1f110e42a7f0b9c036d0921f7"
+    },
+    {
+      "path": "emulator/memory/code_map.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+    },
+    {
+      "path": "emulator/runner.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "path": "emulator/tools/w2_bab8.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "path": "emulator/core/cpu.c",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "path": "emulator/core/cpu.h",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "b6ef4ddde296a36a0ecaf445ec343754b61c198b"
+    },
+    {
+      "path": "emulator/core/session.c",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "path": "emulator/core/w1_cpu.h",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "6531553378c6b952ba20e4a86b016140fcd49eb8"
+    },
+    {
+      "path": "emulator/tools/build.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "f78025bf74fb290bd60e57eafdd868ac82ea5ffb"
+    },
+    {
+      "path": "research/recovery/classic/no-auto-standby.json",
+      "commit": "9642daeea67dca785d0b2577632afda9beacbe4c",
+      "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+    },
+    {
+      "path": "emulator/tools/w2_continuous_loop.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+    },
+    {
+      "path": "emulator/tools/w2_boot_uart.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+    },
+    {
+      "path": "emulator/tools/w2_continuous.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "7d0f0ede2a27749c35acc951fe549431e7db8e07"
+    },
+    {
+      "path": "emulator/tools/w2_contexts.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "9209f14d0cf604ed21f57650ca8a8c97de2445b1"
+    },
+    {
+      "path": "emulator/tools/w2_loop_reference.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "c5104a319402e0f587f5091c281e55e424a85348"
+    },
+    {
+      "path": "emulator/tools/w2_boot_pio.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "942123edbfca49cf57c875f50fcad087f35b5284"
+    },
+    {
+      "path": "emulator/tools/uart_events.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "6653c710a91079a5b7d309b2f03b83bf6ffb436e"
+    },
+    {
+      "path": "research/recovery/classic/qualify_standalone_caller_liveness.py",
+      "commit": "14070b266f46726da9b6b8c3330b9e5117a1767b",
+      "blob": "ba2be389ba3303a4a724a47af70b14016c65b95f"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+    },
+    {
+      "label": "Owner original SPI baseline, memory from pinned archive",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "CLASSIC-030-OWNER-POSTFAIL-64K-ORIGINAL-EXP01-NORMALIZED",
+      "source": [
+        {
+          "path": "research/recovery/classic/OWNER-POSTFAIL-64K-GITHUB-BYTE-COMPARISON-20261204.md",
+          "blob": "e052b7e4dc1e056fcaab9f30560d33f718db6bbe",
+          "commit": "a7a1b9808a8607da1855cf0a46cd44e443a3acde"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "Original archived GitHub blob resources/intake-20261202:resources/owner_backups/binaries_only.zip SHA81c287... -> original orico_spi_1.bin 524288B SHA6d2282...; owner conversation uploaded /mnt/data/after_test_flash.bin size65536 SHA225c72...; 16 x 4096-byte SHA equality; decompress only first4096 uploaded bytes losslessly and compare exact original first4096; construct normalized first65536 original and EXP01 by zeroing three spans 0200..0203,0208..020B,03FC..03FF, hash compare owner file.",
+      "tool_versions": {
+        "host": "pinned actual original source GitHub branch owner archive and EXP01 local reproducible builder SHA",
+        "offline": "Python3.12.3 hashes, zlib, bytes; no flash program",
+        "processor": "no owner device I/O; no vendor executable execution"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Determine exact changed bytes in supplied 65536B backup vs same length original; determine if uploader's 64K file can distinguish original from EXP01.",
+      "actual": "Uploaded 65536B SHA 225c72a1bef171d63de05213be557dd30dd3c6f8d6392076f0710fc220db0049. Compared directly to GitHub original archive ZIP blob1a4ef... source: 12 byte differences only, all are 3 four-byte spans zeroed 0200..0203,0208..020B,03FC..03FF; 15 other 4096-byte chunks identical. Replacing exact three spans with zeros in first65536 bytes of EITHER stock original or EXP01 yields SHA EXACT owner uploaded 225c72... . Therefore 64K backup cannot establish whether F01/F02 W2 edits took place; entire 512K still unknown.",
+      "result_sha256": "225c72a1bef171d63de05213be557dd30dd3c6f8d6392076f0710fc220db0049",
+      "limitations": [
+        "Reported digest is SHA of actual owner-uploaded incomplete 65536B file, not whole SPI.",
+        "Proof normalized both original and EXP01 maps to same user sample; uploader truncation or metadata normalization cause NOT established without actual tool readback implementation.",
+        "No read-only full SPI after failed flash supplied, nor write phase proof."
+      ],
+      "oracle": "Independent GitHub owner archive exact blob and SHA, actual attached after-test bytes, byte-for-byte normalized cryptographic comparison across 65536B; 12 exact differing offsets",
+      "engine": "Local Python and isolated CLASSIC original pinned builder, read-only analysis only",
+      "negative_controls": [
+        "Original unnormalized first64K SHA b0177d... differs from user after 64K SHA225c...",
+        "EXP01 unnormalized first64K SHA db405e... differs, same normalization produces same uploaded SHA",
+        "Don't treat 64KiB as full512KiB, or CRC zeroed in exported file as proof physical zeroed bytes."
+      ]
+    }
+  ],
+  "limitations": [
+    "Actual uploaded file is 65536B only and has exactly 12 byte diffs from original first64KiB at 0200..0203, 0208..020B, 03FC..03FF, all zeroed.",
+    "Original and EXP01 first64KiB normalized at those 12 bytes are cryptographically identical to user upload; cannot infer which W2 code bytes are present.",
+    "Original full 512KiB SHA6d2282... verified against original ZIP source GitHub resource blob, file itself not committed or exported; no actual new full postfail readback.",
+    "Unverified whether updater truncates/zeros fields on export or actual flash physically changed these fields; do not conclude flash altered or intact.",
+    "Device still boots and reports original nonrotating 0001 SCSI B1; that's runtime observation, not proof raw SPI recovery."
+  ],
+  "negative_results": [
+    "64KiB backup is NOT usable as full SPI proof nor guaranteed original flash image; no padding or flashing appropriate.",
+    "No evidence that EXP01 is running, and no new actual evidence flash writer reached/failed before write.",
+    "No code at target F01/F02 offsets is present in 64KiB file, so determining post-flash W2 content from it is impossible."
+  ],
+  "consumers": [
+    "LEAD",
+    "W01",
+    "W08",
+    "DIAG",
+    "AUDIT",
+    "INT"
+  ],
+  "handoff": {
+    "path": "research/recovery/classic/OWNER-POSTFAIL-64K-GITHUB-BYTE-COMPARISON-20261204.md",
+    "blob": "e052b7e4dc1e056fcaab9f30560d33f718db6bbe",
+    "commit": "a7a1b9808a8607da1855cf0a46cd44e443a3acde"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

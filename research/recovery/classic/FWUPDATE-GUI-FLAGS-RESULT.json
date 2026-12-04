@@ -1,0 +1,56 @@
+{
+  "actual_flash_capacity_from_screenshot_verified": false,
+  "actual_nvram_preservation_when_flag_unchecked_verified": false,
+  "clone_worker_file_size_bound_va": "0x10013F54..0x10013F93",
+  "clone_worker_nvr_flag_read_va": "0x1001400B",
+  "clone_worker_size_in_rounded_kib_for_512k_image": 512,
+  "clone_worker_two_flash_flag_read_va": "0x100141FF",
+  "firmware_flashed": false,
+  "gui_flag_setters": [
+    {
+      "assigned_host_global_va": "0x1004360C",
+      "flash_writes_performed": false,
+      "gui_label": "Include NVRAM",
+      "named_export": "JM_SetJMNVRamchk",
+      "setter_va": "0x10004330",
+      "verified_opcode": "MOV AL,[ESP+4]; MOV [global],AL; MOV EAX,1; RET"
+    },
+    {
+      "assigned_host_global_va": "0x1009A910",
+      "flash_writes_performed": false,
+      "gui_label": "Setting ProductSN(In-Code)",
+      "named_export": "JM_SetPrdSNchk",
+      "setter_va": "0x10004400",
+      "verified_opcode": "MOV AL,[ESP+4]; MOV [global],AL; MOV EAX,1; RET"
+    },
+    {
+      "assigned_host_global_va": "0x1009A5FF",
+      "flash_writes_performed": false,
+      "gui_label": "Control Two Flashes",
+      "named_export": "JM_SetWriteTwoFlashChk",
+      "setter_va": "0x100043F0",
+      "verified_opcode": "MOV AL,[ESP+4]; MOV [global],AL; MOV EAX,1; RET"
+    },
+    {
+      "assigned_host_global_va": "0x1009A911",
+      "flash_writes_performed": false,
+      "gui_label": "Erase All Flash Only",
+      "named_export": "JM_SetEraseOnlyCheck",
+      "setter_va": "0x10004410",
+      "verified_opcode": "MOV AL,[ESP+4]; MOV [global],AL; MOV EAX,1; RET"
+    },
+    {
+      "assigned_host_global_va": "0x1009A912",
+      "flash_writes_performed": false,
+      "gui_label": "CloneProduct (INI)",
+      "named_export": "JM_SetCloneProduct",
+      "setter_va": "0x10004740",
+      "verified_opcode": "MOV AL,[ESP+4]; MOV [global],AL; MOV EAX,1; RET"
+    }
+  ],
+  "owner_hardware_compatibility_verified": false,
+  "schema": "classic.hostfw.gui.119176.flags.readonly.v1",
+  "usb_commands_sent": false,
+  "vendor_code_executed": false,
+  "verified_tool": "FwUpdateTool_v1_19_17_6"
+}

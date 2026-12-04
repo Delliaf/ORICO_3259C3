@@ -1,0 +1,39 @@
+{
+  "schema": "classic-standalone-foreground-original-native-v1",
+  "date": "2026-12-04",
+  "profile": "exact standalone No Auto Standby only",
+  "original_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "candidate_sha256": "03dc56137b38034441e782400dd397e8341d7fa7f3ac0fe050fec2119c717d39",
+  "archive_sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+  "builder_source_pins_verified": true,
+  "original_equal_copies_and_header": true,
+  "repeat_count": 2,
+  "repeated_summaries_identical": true,
+  "engine": "pinned historical native original W2 opcode CPU; selected synthetic callback pointer and timer conditions",
+  "compiler": "GCC 13.3.0 -std=c11 -O2 -Wall -Wextra -Werror -pedantic",
+  "source_blobs": {
+    "test": "376ebe68806f18b82f2408458098ec2b9dd6bda6",
+    "qualifier": "0a6d05f03845526d67d0f8aae7d683f746ae27af"
+  },
+  "cases": {
+    "native_paired_cases": 1024,
+    "secondary_callback_cases": 512,
+    "stock_only_counter_changes": 64,
+    "other_cases": 960,
+    "stock_steps": 28032,
+    "candidate_steps": 22016
+  },
+  "negative_controls": [
+    {
+      "name": "unaltered original supplied as candidate",
+      "outcome": "rejected"
+    }
+  ],
+  "actual_entry": "W2 6A76 with first and optional second JMP-dispatched stock RET callback, through timer gate and 6B37..6B43 tail to synthetic caller EFF0",
+  "actual_device_timer_admission_proven": false,
+  "actual_irq_usb_ata_proven": false,
+  "physical_hardware_test": false,
+  "firmware_changed": false,
+  "exported_modified_image": false,
+  "release_approved": false
+}

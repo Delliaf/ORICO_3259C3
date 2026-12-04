@@ -1,0 +1,30 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": {
+    "actual_iu_stage_error": 64,
+    "actual_iu_stage_ok": 64,
+    "actual_iu_stage_timeout": 64,
+    "actual_iu_stage_wrong_owner": 64,
+    "error_error_latched": 32,
+    "error_prior_error_preserved": 32,
+    "ok_prior_error_preserved": 32,
+    "ok_success": 32,
+    "pending_wait": 64,
+    "timeout_error_latched": 32,
+    "timeout_prior_error_preserved": 32,
+    "wrong_owner_error_latched": 32,
+    "wrong_owner_prior_error_preserved": 32
+  },
+  "explicit_uart_wait_steps": 48384,
+  "hardware_validated": false,
+  "helper_bytes": 156,
+  "hook_bytes": 6,
+  "lift_steps": 821344,
+  "ordered_reads": 62176,
+  "ordered_writes": 81664,
+  "release_approved": false,
+  "scheduler_or_entry_turns": 2624,
+  "scope": "detached virtual machine-code overlay in generated C lift; no flash placement or hardware",
+  "total_cases": 320,
+  "uart_tx": 12096
+}

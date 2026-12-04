@@ -1,0 +1,20 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "cases": {
+    "different_index": 3584,
+    "matching_index": 512,
+    "not_ready_returns": 4096,
+    "ready_mode0_double_clear": 1024,
+    "ready_mode1_drain_clear": 1024,
+    "ready_returns": 4096,
+    "ready_skip_drain": 2048,
+    "retirement_sessions": 4096,
+    "zero_counter_wrap": 2048
+  },
+  "hardware_validated": false,
+  "lift_steps": 433152,
+  "reads": 44032,
+  "release_approved": false,
+  "scope": "post-IU original A5CD/B69E and two B974 turns, strict XDATA and independent ordered oracle, archived lift/opcode VM; explicit synthetic register readbacks, no real USB delivery, IRQ, stale generation or candidate patch",
+  "writes": 59392
+}

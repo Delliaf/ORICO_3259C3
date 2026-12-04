@@ -1,0 +1,17 @@
+{
+  "schema": 2,
+  "id": "classic-no-auto-standby-experimental",
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "mode": "nas-classic",
+  "status": "experimental-not-approved",
+  "edits": [
+    {
+      "finding": "F07",
+      "window": "W2",
+      "bank": "both",
+      "offset": "0x6A99",
+      "expected": "201A03",
+      "replacement": "026B37"
+    }
+  ]
+}
