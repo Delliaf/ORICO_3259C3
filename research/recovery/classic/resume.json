@@ -11,8 +11,8 @@
     8,
     17
   ],
-  "verified_checkpoint": "67efc0fb4fb9e5946ea7d20a1926a2e4d8155e94",
-  "observed_head": "67efc0fb4fb9e5946ea7d20a1926a2e4d8155e94",
+  "verified_checkpoint": "a6c4082ae94346a6640a2d648d112ad4e17d57e2",
+  "observed_head": "a6c4082ae94346a6640a2d648d112ad4e17d57e2",
   "owned_paths": [
     "research/recovery/classic/"
   ],
@@ -357,7 +357,7 @@
   ],
   "goal": "Smallest safe original-based NAS Edition Classic for owner JMS561U/project0565/105.1.0.7. Data integrity first. Preserve explicit STOP/FLUSH/parking/protection; truthful errors, correct identity, independent recovery, Always On and coherent cache/UNMAP. W08 packs; AUDIT reviews; OWNER release.",
   "understanding": "Standalone F07 changes W2 CPU6A99 20 1A 03→02 6B 37 in both banks (6 payload,32 metadata). 019 proves source-produced synthetic-gated execution through F07; 020 proves bounded 7CDD original caller register reconvergence after transient DPL/DPH/PSW-parity/ACC divergence. 021 ORIGINAL RESET 64 native model foreground turns never reaches F07 and both images match there. Real timer/idle hours, interrupts, hardware bus/rails/parking and independence not modeled. Historical exact candidate exists, but first physical installation requires EQ1 external backup/EQ2 restore success and separate EQ3 scope/AUDIT/owner consent. No ETA derived. Do not mix with full NAS Edition target and W08 Native linker gaps. Owner first-trial priority now HDD/SSD only. Existing EXP01 identity manifest exact dry-run verified, may remove 0001 SSD while leaving 0000 unknown. Correct per-port RPM from ATA IDENTIFY word217 not yet proven; no forced RPM/hardcoded HDD. W08 export held, EQ1/2 NOT ADMITTED EQ3 BLOCKED.",
-  "current_state": "CLASSIC029: owner actual new read-only sg_raw B1 36B SCSI GOOD post-FWUpdate Programming Fail and complete cold reboot is byte-identical to original sample: 00 B1 00 3C 00 01 00 02 then 28 zero bytes; B1 false SSD code 0001 persists. Windows still SSD, VID152D UAS/PnP OK and SCSI PD1 healthy. Supports EXP01 no observed effect, but no actual postfail 512KiB SPI dump and therefore no proof no write/erase occurred; alternate W2 surviving bank can boot. Owner asks if same FW Update Utility can simply flash the baseline backup to simplify recovery: not guaranteed; baseline corrected FA is 512KiB raw SPI image, vendor USB updater file compatibility and NVRAM/active bank handling unproven, GUI already emitted generic Programming Fail. USB-based updater may not access bricked/non-enumerating device. No need to reflash working original; do not ask about SPI backup again. New evidence note saved in GitHub; no device commands performed by assistant, stage gates unchanged.",
+  "current_state": "CLASSIC030 actual user-uploaded post-failed flash after_test_flash.bin 65536B SHA225c72a1bef171d63de05213be557dd30dd3c6f8d6392076f0710fc220db0049 compared with exact GitHub resource source archived ZIP blob1a4efce913ea346d96d29435efbfe340fd262339 SHA81c287... original full SPI 524288B SHA6d2282... . Actual 64KiB differs from original first64KiB only in 12 bytes, each 4-byte metadata field was zeroed: 0200..0203 (5AC369E1->0), 0208..020B (28E8D2E7->0), 03FC..03FF (82FCA975->0). 15/16 first4K segment hashes identical, full original normalized those12 bytes SHA EXACT225c72...; EXP01 candidate normalized those same 12 bytes SHA also EXACT225c72...! Therefore 64KiB backup is non-discriminating: cannot prove original W2 remained or EXP01 written. Exact meaning of zeroed fields exporter vs live flash not demonstrated. New SHA/diff/analysis and formal result in GitHub; no user raw uploaded to GitHub. USB/SCSI after restart works, B1 false SSD remains0001. Need actual 524288B corrected FA full readback before byte-level bank conclusion, no flash retries. Owner says do not ask repeated SPI backup questions.",
   "active_tasks": [
     "Legacy issue #5/PR11 CLASSIC; owner prioritizes Always On; existing F05 ownership and other Classic safety dependencies retained. No new TASK ID."
   ],
@@ -390,7 +390,8 @@
     "CLASSIC026: independently analyzed actual user screenshot and exact host DLL GUI option setters, five signatures and EXE names verified, CLONE worker reads NVRAM/two-flash flags; 512KiB upload requires 512KiB capacity value in host size guard but actual flash capacity/byte writeback unknown. Report/test source and JSON persisted, no hardware operations.",
     "CLASSIC027: exact owner GUI Programming Fail!! with no log recorded as active real hardware attempt; mapped generic EXE fail branch VA403D09 and status string VA496A68, demonstrated multiple DLL API return paths cause same UI message, no proof write did or did not begin. Source-only exact vendor PE verifier+JSON+formal result submitted.",
     "CLASSIC028: owner postfail cold reboot PnP VID152D OK, PD1 USB SCSI2:0,0,0 enumerates original External USB3.0 0007, SSD mislabel persists; persisted hardware observation and separated it from unknown SPI integrity. Implemented read-only full SPI offline classifier, four positive fixture profiles and two malformed controls pass, formal RESULT.",
-    "CLASSIC029: owner directly repeated exact read-only SCSI B1 raw36 after failed flash/cold restart; byte-for-byte identical original stock sample with nonrotating 0001 despite real 5400RPM HDD. Clarified original raw full 512KiB SPI backup is not a guaranteed USB vendor updater recovery package. Published durable handoff."
+    "CLASSIC029: owner directly repeated exact read-only SCSI B1 raw36 after failed flash/cold restart; byte-for-byte identical original stock sample with nonrotating 0001 despite real 5400RPM HDD. Clarified original raw full 512KiB SPI backup is not a guaranteed USB vendor updater recovery package. Published durable handoff.",
+    "CLASSIC030: exact actual uploaded 65536B postfail backup analyzed against GitHub source original, 65524/65536 bytes identical, 12 changed bytes all zero in 0200..0203, 0208..020B, 03FC..03FF. Normalizing both original and EXP01 first64KiB at those positions gives same uploaded SHA; 64KiB cannot distinguish versions. Persisted provenance and formal result."
   ],
   "unfinished": [
     "Actual cold boot and autonomous reset/reconnect event admission; independent original/candidate compatibility, CODE/ABI placement and W08 qualification.",
@@ -406,7 +407,8 @@
     "Identity-first flash candidate requiring true HDD detection: prove original cached B1 RPM 4C00/4C02 fresh source from ATA IDENTIFY Word217 on real selected context and integrate per-port distinct value. No global hardcoded 5400; no mixed/empty/error stale RPM. F01/F02 currently only expected unknown 0000 in zero cache, not sufficient for owner's HDD MediaType acceptance.",
     "Owner requested full HDD classification: existing privately exported F01/F02 binary NOT known to deliver B1=1518 or Windows MediaType=HDD (may only give RPM unknown). Need real safe per-bay ATA IDENTIFY word217 caching patch and qualification, plus independent modified flashing admission.",
     "Owner post-FWUpdate Programming Fail actual USB PnP and storage LUN enumeration has not been supplied; no specific SCSI sense code or writable vs readback comparison. Firmware state may be unmodified, partially modified or fully modified; no safe retry basis.",
-    "Owner postfail full corrected FA USB readback (524288B) not provided; updater actual write extent vs original/EXP01 remains unknown. Actual postfail raw B1 if needed also not provided; Windows SSD classification indirect."
+    "Owner postfail full corrected FA USB readback (524288B) not provided; updater actual write extent vs original/EXP01 remains unknown. Actual postfail raw B1 if needed also not provided; Windows SSD classification indirect.",
+    "Owner uploaded only 65536B partial postfail backup that normalizes both stock and EXP01 identically; real postfail full 524288B SPI readback does not yet exist. Need full image for bank integrity proof."
   ],
   "discarded_hypotheses": [
     "Do not globally suppress D695, reset, STOP/FLUSH, or set mode0E; no guessed rail or fixed RPM/TRIM inference.",
@@ -438,7 +440,8 @@
     "Screenshot's actual HDD is still connected during GUI exploration; users must physically remove data HDD on complete power-off before any separately admitted firmware installation. No data writing/flash in this work item.",
     "Owner GUI Programming Fail!! is a generic failure status, not a phase-specific error code; existence of no log cannot prove aborted before programming. Do not infer preserved SPI from healthy USB PnP or old version text alone.",
     "Cold reboot success demonstrates bootable bridge and disk enumeration, not whether FWUpdateTool attempted erase/write or exact postfail SPI checksum; only measured via full read-only data, not status text or VID/PID.",
-    "Even exact same postfail SCSI B1 response byte-for-byte before/after is not a cryptographic proof entire SPI unchanged, and no new full postfail corrected-FA 524288B image exists in this user message."
+    "Even exact same postfail SCSI B1 response byte-for-byte before/after is not a cryptographic proof entire SPI unchanged, and no new full postfail corrected-FA 524288B image exists in this user message.",
+    "Do not treat 64KiB user backup (12 zeroed fields) as actual flash change: exporter may normalize CRC/metadata fields; converse not proven. Both original and EXP01 reduced images produce identical normalized sample."
   ],
   "open_questions": [
     "Real host tag and queue-generation producers, actual IRQ admission, counter semantics and index stability; actual response delivery and durable media behavior.",
@@ -1009,6 +1012,53 @@
         "One unexpected byte changed outside patch must classify other_or_partial",
         "Too-short 64KiB readback must throw before comparison"
       ]
+    },
+    {
+      "id": "CLASSIC-030-OWNER-POSTFAIL-64K-ORIGINAL-EXP01-NORMALIZED",
+      "source": [
+        {
+          "path": "research/recovery/classic/OWNER-POSTFAIL-64K-GITHUB-BYTE-COMPARISON-20261204.md",
+          "blob": "e052b7e4dc1e056fcaab9f30560d33f718db6bbe",
+          "commit": "a7a1b9808a8607da1855cf0a46cd44e443a3acde"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "Original archived GitHub blob resources/intake-20261202:resources/owner_backups/binaries_only.zip SHA81c287... -> original orico_spi_1.bin 524288B SHA6d2282...; owner conversation uploaded /mnt/data/after_test_flash.bin size65536 SHA225c72...; 16 x 4096-byte SHA equality; decompress only first4096 uploaded bytes losslessly and compare exact original first4096; construct normalized first65536 original and EXP01 by zeroing three spans 0200..0203,0208..020B,03FC..03FF, hash compare owner file.",
+      "tool_versions": {
+        "host": "pinned actual original source GitHub branch owner archive and EXP01 local reproducible builder SHA",
+        "offline": "Python3.12.3 hashes, zlib, bytes; no flash program",
+        "processor": "no owner device I/O; no vendor executable execution"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Determine exact changed bytes in supplied 65536B backup vs same length original; determine if uploader's 64K file can distinguish original from EXP01.",
+      "actual": "Uploaded 65536B SHA 225c72a1bef171d63de05213be557dd30dd3c6f8d6392076f0710fc220db0049. Compared directly to GitHub original archive ZIP blob1a4ef... source: 12 byte differences only, all are 3 four-byte spans zeroed 0200..0203,0208..020B,03FC..03FF; 15 other 4096-byte chunks identical. Replacing exact three spans with zeros in first65536 bytes of EITHER stock original or EXP01 yields SHA EXACT owner uploaded 225c72... . Therefore 64K backup cannot establish whether F01/F02 W2 edits took place; entire 512K still unknown.",
+      "result_sha256": "225c72a1bef171d63de05213be557dd30dd3c6f8d6392076f0710fc220db0049",
+      "limitations": [
+        "Reported digest is SHA of actual owner-uploaded incomplete 65536B file, not whole SPI.",
+        "Proof normalized both original and EXP01 maps to same user sample; uploader truncation or metadata normalization cause NOT established without actual tool readback implementation.",
+        "No read-only full SPI after failed flash supplied, nor write phase proof."
+      ],
+      "oracle": "Independent GitHub owner archive exact blob and SHA, actual attached after-test bytes, byte-for-byte normalized cryptographic comparison across 65536B; 12 exact differing offsets",
+      "engine": "Local Python and isolated CLASSIC original pinned builder, read-only analysis only",
+      "negative_controls": [
+        "Original unnormalized first64K SHA b0177d... differs from user after 64K SHA225c...",
+        "EXP01 unnormalized first64K SHA db405e... differs, same normalization produces same uploaded SHA",
+        "Don't treat 64KiB as full512KiB, or CRC zeroed in exported file as proof physical zeroed bytes."
+      ]
     }
   ],
   "blockers": [
@@ -1020,8 +1070,18 @@
     "W06 physical board mapping and isolated measurement not authorized/established; actual DIAG050 read-only evidence reconciled but not rail or nonvolatile proof.",
     "019 scoped 7CDD four-SFR difference remains factual, but 020 proves native reconvergence at both selected first-consumer frontiers. Global IRQ/ROM/original caller liveness still unqualified; NOT a new formal AUDIT blocker or release clearance."
   ],
-  "next_action": "Respond owner: observed postfail raw B1 byte-identical before (0001 false SSD), USB/SCSI healthy, EXP01 effect absent. Does NOT prove no flash bytes were touched. No reason to restore stock via the same FW Update Utility; this is not guaranteed reflash for raw 512KiB SPI nor possible if USB bridge bricks. Do not retry Run or ask for new SPI backup discussion. Work offline W01/W08 on precise 1.19.17.6 update image contract and actual write failure reason; design true positive RPM Word217->B1 as separate future identity candidate. Optional only if a real full postfail SPI image already obtained, compare offline CLASSIC028 tool.",
+  "next_action": "Owner asked manual comparison with GitHub source original; completed. Report 64KiB postfail backup SHA225c72... has ONLY 12 zeroed metadata bytes vs authentic original first64KiB, and normalizing both original and EXP01 yields identical SHA: cannot tell which W2 code is present. No new flashing or re-flashing backup; only if independently captured corrected DIAG0.2.1 full raw 524288B after-fail, run pure read-only comparator. Investigate host tool export masking exact three fields as separate offline task, no new USB requests necessary. Persist owner firmware goals (positive B1 1518 needed).",
   "details": [
+    {
+      "path": "research/recovery/classic/OWNER-POSTFAIL-64K-GITHUB-BYTE-COMPARISON-20261204.md",
+      "blob": "e052b7e4dc1e056fcaab9f30560d33f718db6bbe",
+      "commit": "a7a1b9808a8607da1855cf0a46cd44e443a3acde"
+    },
+    {
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-030.json",
+      "commit": "58e6820059a70d80079632a2464818644bfa8127",
+      "blob": "9218df4c2e9bb47171e4906b21d1e5d81b2ad3d3"
+    },
     {
       "path": "research/recovery/classic/FWUPDATE-POSTFAIL-B1-UNCHANGED-RESTORE-LIMITS-20261204.md",
       "commit": "2d2c41bc4d16a3cfcdec81d6ea449bcf8cf4020a",
