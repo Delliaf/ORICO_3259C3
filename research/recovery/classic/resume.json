@@ -11,8 +11,8 @@
     8,
     17
   ],
-  "verified_checkpoint": "6b8083b85f8ec04b7d1b2f5ecac370e15e7c7be8",
-  "observed_head": "6b8083b85f8ec04b7d1b2f5ecac370e15e7c7be8",
+  "verified_checkpoint": "075f180f91acdf9c26b846c20ccc3e1128d0561f",
+  "observed_head": "075f180f91acdf9c26b846c20ccc3e1128d0561f",
   "owned_paths": [
     "research/recovery/classic/"
   ],
@@ -357,7 +357,7 @@
   ],
   "goal": "Smallest safe original-based NAS Edition Classic for owner JMS561U/project0565/105.1.0.7. Data integrity first. Preserve explicit STOP/FLUSH/parking/protection; truthful errors, correct identity, independent recovery, Always On and coherent cache/UNMAP. W08 packs; AUDIT reviews; OWNER release.",
   "understanding": "Standalone F07 changes W2 CPU6A99 20 1A 03→02 6B 37 in both banks (6 payload,32 metadata). 019 proves source-produced synthetic-gated execution through F07; 020 proves bounded 7CDD original caller register reconvergence after transient DPL/DPH/PSW-parity/ACC divergence. 021 ORIGINAL RESET 64 native model foreground turns never reaches F07 and both images match there. Real timer/idle hours, interrupts, hardware bus/rails/parking and independence not modeled. Historical exact candidate exists, but first physical installation requires EQ1 external backup/EQ2 restore success and separate EQ3 scope/AUDIT/owner consent. No ETA derived. Do not mix with full NAS Edition target and W08 Native linker gaps. Owner first-trial priority now HDD/SSD only. Existing EXP01 identity manifest exact dry-run verified, may remove 0001 SSD while leaving 0000 unknown. Correct per-port RPM from ATA IDENTIFY word217 not yet proven; no forced RPM/hardcoded HDD. W08 export held, EQ1/2 NOT ADMITTED EQ3 BLOCKED.",
-  "current_state": "CLASSIC031: owner supplies another actual historical FWUpdateTool dump fw(1).bin 65536B SHA682aa334... and explicitly says this (not GitHub full SPI) is canonical earliest original, captured with same tool. After failed flashing they supplied after_test_flash.bin 65536B SHA225c72.... Direct compare 44,348 bytes different, 90 in configuration, 44,254 in W1 data, 4 in W1 CRC; first1024 original project header identical and zeros at early metadata. Both have independently valid config CRCs 3F822E8A/1D0DDDD9 and W1 CRC B104403E/833328F9. fw1 has JMicron Disk and COPIER RAID0 RAID1 LARGE CLONE, after has ExternalUSB3.0 JBOD Reserved. GitHub archived source resources/intake-20261202 owner_backups/binaries_only.zip original full512KiB manual USB captured Dec1 16:25 SHA6d2282... remains separate; its first64KiB differs from after only12 zeroed metadata bytes, but from fw1 44,360. Hence cannot attribute new 44K W1/config difference to failed Dec4 flash (Dec1 already external USB), nor assert user fw1 is full SPI/source for W2. Repo archive names and manifest contain no standalone fw(1) SHA; user explicitly calls it canonical HISTORICAL FWUpdate original (64KiB) and source provenance must be split. Raw user fw1 is conversation attachment not published; report and formal in PR11. No physical commands or new firmware binary. No repeated SPI backup questioning.",
+  "current_state": "CLASSIC032 FINAL ROOT CAUSE: Two actual owner 65536B uploader files, fw(1).bin SHA682aa334... and after_test_flash.bin SHA225c72..., are EXACT NORMALIZED PREFIXES OF DIFFERENT BANKS in the same full 524288B original owner SPI image already saved to GitHub Dec1 SHA6d2282... ! fw1 is BANK1 absolute 0x20000..0x2FFFF, after is BANK0 absolute 0x0..0x0FFFF. Each uploader file masks 3 4-byte relative words at 0x200,0x208,0x3FC to zeros; exact original bank-specific metadata restoration produces bank1 SHA5fd4db25... and bank0 SHA b0177d53... full 65536B, verified source archive ZIP SHA81c287... and actual user's file SHA in local container; independently ATL validates full source and W1 CRC. W1 bank1=0x2800 10240B COPIER/RAID with inner 570044AB PASS; bank0=0xAE00 44544B USB ExternalUSB3.0 with inner D5669434 PASS, both config/W1 CRC pass, original W2 body duplicates equal. 44348 apparent bytes between fw1 and after are normal CROSS-BANK difference (config86+CRC4, first W1 10070, bank0 extension34184, W1 outerCRC4), NOT code overwritten by failed Dec4 flash. CLASSIC031 is SUPERSEDED and its 'distinct old firmware' speculation retracted. Why uploader chose bank0 vs bank1 not proven, may depend on CloneProduct but no direct causal code. Actual W2 after failure NOT captured by either64KiB export, so zero writes by failed update not proven. Pinned original512KiB builder SHA remains unchanged, no user raw copied public Github, new reproducible offline source and formal 032 proof in PR11. Owner requested no repeated SPI backup questioning, obey.",
   "active_tasks": [
     "Legacy issue #5/PR11 CLASSIC; owner prioritizes Always On; existing F05 ownership and other Classic safety dependencies retained. No new TASK ID."
   ],
@@ -392,7 +392,8 @@
     "CLASSIC028: owner postfail cold reboot PnP VID152D OK, PD1 USB SCSI2:0,0,0 enumerates original External USB3.0 0007, SSD mislabel persists; persisted hardware observation and separated it from unknown SPI integrity. Implemented read-only full SPI offline classifier, four positive fixture profiles and two malformed controls pass, formal RESULT.",
     "CLASSIC029: owner directly repeated exact read-only SCSI B1 raw36 after failed flash/cold restart; byte-for-byte identical original stock sample with nonrotating 0001 despite real 5400RPM HDD. Clarified original raw full 512KiB SPI backup is not a guaranteed USB vendor updater recovery package. Published durable handoff.",
     "CLASSIC030: exact actual uploaded 65536B postfail backup analyzed against GitHub source original, 65524/65536 bytes identical, 12 changed bytes all zero in 0200..0203, 0208..020B, 03FC..03FF. Normalizing both original and EXP01 first64KiB at those positions gives same uploaded SHA; 64KiB cannot distinguish versions. Persisted provenance and formal result.",
-    "CLASSIC031: compared user's newly disclosed historical canonical FWUpdate 64KiB fw(1).bin and 64KiB postfail backup plus exact earlier GitHub archived Dec1 full SPI. Verified all SHA, 44,348 direct byte diffs (90 config,44254 W1 data,4 W1 footer), both config and W1 CRC valid, distinct SCSI/device strings. After failed attempt 64KiB equals archived Dec1 manual USB SPI prefix after zeroing 12 export metadata bytes; fw1 differs from Dec1 prefix 44,360B. Canonical-source naming corrected, no raw source re-uploaded."
+    "CLASSIC031: compared user's newly disclosed historical canonical FWUpdate 64KiB fw(1).bin and 64KiB postfail backup plus exact earlier GitHub archived Dec1 full SPI. Verified all SHA, 44,348 direct byte diffs (90 config,44254 W1 data,4 W1 footer), both config and W1 CRC valid, distinct SCSI/device strings. After failed attempt 64KiB equals archived Dec1 manual USB SPI prefix after zeroing 12 export metadata bytes; fw1 differs from Dec1 prefix 44,360B. Canonical-source naming corrected, no raw source re-uploaded.",
+    "CLASSIC032 decisive correction: fetched and verified exact GitHub full 512KiB original owner ZIP in ATL; calculated both 64KiB original bank SHA, normalized 3 same 4-byte header words and showed exact file SHA matches owner actual fw1(bank1) and after(bank0), both W1 sizes 0x2800/0xAE00 and inner+outer+config CRC valid, original shared W2 bodies identical. All 44348 direct apparent differences are original cross-bank variations; previous conclusion of historical firmware replacement is invalid. New source-only reproducible verifier, report, formal 032 and full user-local per-byte diff."
   ],
   "unfinished": [
     "Actual cold boot and autonomous reset/reconnect event admission; independent original/candidate compatibility, CODE/ABI placement and W08 qualification.",
@@ -410,7 +411,8 @@
     "Owner post-FWUpdate Programming Fail actual USB PnP and storage LUN enumeration has not been supplied; no specific SCSI sense code or writable vs readback comparison. Firmware state may be unmodified, partially modified or fully modified; no safe retry basis.",
     "Owner postfail full corrected FA USB readback (524288B) not provided; updater actual write extent vs original/EXP01 remains unknown. Actual postfail raw B1 if needed also not provided; Windows SSD classification indirect.",
     "Owner uploaded only 65536B partial postfail backup that normalizes both stock and EXP01 identically; real postfail full 524288B SPI readback does not yet exist. Need full image for bank integrity proof.",
-    "Owner historical canonical fw1 is only 64KiB and cannot independently establish full 512KiB dual-bank SPI state or vendor updater rollback. The provenance discontinuity relative to Dec1 full SPI is still unresolved as to timing or mechanism."
+    "Owner historical canonical fw1 is only 64KiB and cannot independently establish full 512KiB dual-bank SPI state or vendor updater rollback. The provenance discontinuity relative to Dec1 full SPI is still unresolved as to timing or mechanism.",
+    "Exact GUI/host tool bank selection cause of fw1-bank1 vs after-bank0 readout, including potential CloneProduct mode selection, not proven. If researched, analyze original FWUpdateTool backup dispatch offline, not live flash. A fresh full512KiB postfail SPI readback is absent and W2 postfail write integrity remains unknown."
   ],
   "discarded_hypotheses": [
     "Do not globally suppress D695, reset, STOP/FLUSH, or set mode0E; no guessed rail or fixed RPM/TRIM inference.",
@@ -444,7 +446,8 @@
     "Cold reboot success demonstrates bootable bridge and disk enumeration, not whether FWUpdateTool attempted erase/write or exact postfail SPI checksum; only measured via full read-only data, not status text or VID/PID.",
     "Even exact same postfail SCSI B1 response byte-for-byte before/after is not a cryptographic proof entire SPI unchanged, and no new full postfail corrected-FA 524288B image exists in this user message.",
     "Do not treat 64KiB user backup (12 zeroed fields) as actual flash change: exporter may normalize CRC/metadata fields; converse not proven. Both original and EXP01 reduced images produce identical normalized sample.",
-    "CLASSIC031 owner-nominated canonical historical FWUpdate 64KiB is different from existing 512KiB Dec1 manually read SPI (pinned original relative to current running firmware). Do NOT rebase full raw SPI builder SHA or declare raw incomplete fw1 a full SPI original."
+    "CLASSIC031 owner-nominated canonical historical FWUpdate 64KiB is different from existing 512KiB Dec1 manually read SPI (pinned original relative to current running firmware). Do NOT rebase full raw SPI builder SHA or declare raw incomplete fw1 a full SPI original.",
+    "CLASSIC031 was wrong: two owner 64K files are DIFFERENT BANKS of identical Dec1 full SPI, not two chronological firmware versions. Correct report CLASSIC032 supersedes prior causal speculation, all source SHA provenance confirmed by bank-exact normalized SHA and original W1 CRCs."
   ],
   "open_questions": [
     "Real host tag and queue-generation producers, actual IRQ admission, counter semantics and index stability; actual response delivery and durable media behavior.",
@@ -1111,6 +1114,60 @@
         "Two valid W1/config CRC pairs must not be treated as bit corruption",
         "64KiB cannot validate both dual-bank W2 CODE copies or full physical SPI."
       ]
+    },
+    {
+      "id": "CLASSIC-032-EXACT-OWNER-UPDATER-BANKS-VS-GITHUB-FULL-SPI",
+      "source": [
+        {
+          "path": "research/recovery/classic/verify_owner_bank_exports_20261204.py",
+          "blob": "63a526f9a1a84e2c49509ad8f16360544000a88a",
+          "commit": "41e92cfbd8ed3d4d101af41c1e774004d7d65831"
+        },
+        {
+          "path": "research/recovery/classic/OWNER-TWO-BANK-EXACT-FORENSICS-20261204.md",
+          "blob": "5211ec1f6dfd9e40e6b5304c0c733822e8affff8",
+          "commit": "85cc6ef0029cb6834e45521a07c9f82875989057"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "Read owner uploaded fw(1).bin and after_test_flash.bin exactly and compare SHA. Retrieve GitHub original archive ZIP blob1a4ef... base64 into isolated ATL and verify ZIP+both 524288B SPI hashes; normalize only relative 0x0200..0x0203, 0x0208..0x020B, 0x03FC..0x03FF in two separate source first64KiB bank slices 0x0 and0x20000; compare SHA to actual owner uploads and byte-difference counts; decode both W1 each actual bank length and verify inner checksum, config CRC and outer W1 CRC. Run verify_owner_bank_exports_20261204.py on original ZIP+SHA-identical normalized user blocks in isolated ATL; local user-upload actual direct byte compare also PASS.",
+      "tool_versions": {
+        "host": "Owner archive source GitHub resource blob, two local actual user 65536-byte attachments",
+        "offline": "Python3.12/3.13 stdlib hashlib/zipfile/struct/zlib and pure W08 W1 codec algorithm in isolated ATL and local container",
+        "processor": "No vendor EXE execution, no hardware USB/SPI access"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Each uploader 64KiB file must match EXACTLY one DIFFERENT 64KiB bank prefix of SAME full 512KiB original, apart from precisely three four-byte zeroed export metadata fields; verify W1 lengths and checksums; formerly claimed 44348 temporal changes must be reclassified as cross-bank differences.",
+      "actual": "GitHub original Dec1 ZIP SHA81c287... contains raw SPI SHA6d2282... with bank0 prefix raw SHA b0177d...; bank1 raw SHA5fd4db... . Normalized bank0 64K SHA225c72... EXACT owner's after_test_flash.bin; normalized bank1 64K SHA682aa334... EXACT owner's fw(1).bin. 12 relative metadata bytes zeroed in both. W1 sizes bank0 0xAE00 44544B and bank1 0x2800 10240B, both inner checksums D5669434 and570044AB PASS; config and W1 CRC both PASS, padding verified. W2 code copies match in original. Cross-bank direct diff =44348B, including config86, configCRC4, firstW1 10070, bank0 extension34184, W1 outer CRC4; zero differences in shared header/gap/both tail. Therefore DIFFERENT BANKS in SAME original, not updated firmware code after failed flash. Owner W2 after failure not measured.",
+      "result_sha256": "5df69265a6ac37601fd8b2fae59a799cb9aea8b893391c6420542f0e2455e920",
+      "limitations": [
+        "No post-Programming Fail complete 512KiB raw SPI read; cannot prove W2 or config after failed flash remains unchanged beyond the observed bank0 first64KiB.",
+        "Exact FWUpdateTool bank-selection control flow (CloneProduct/mode/etc) not established; source mapping independent of that cause.",
+        "Actual owner raw FWUpdate dumps remain conversation-only, never committed as proprietary images.",
+        "Static and isolated test against owner archived raw ZIP/normalized exact SHA duplicate, not live device test."
+      ],
+      "oracle": "SHA256 byte-for-byte both 65536B exports against two distinct bank slices in original archived 524288B SPI after same verified 12-byte normalizations, independent inner W1 CRC and user actual file hashes.",
+      "engine": "Python stdlib sha256, zlib CRC, original W1 XOR codec; authenticated Github source and owner attachments analyzed only",
+      "negative_controls": [
+        "Comparing fw1 to bank0 after masking gives WRONG SHA, but fw1 matches bank1 exactly.",
+        "Comparing after to bank1 after masking gives WRONG SHA, but after matches bank0 exactly.",
+        "Wrong per-bank W1 length previously gave invalid inner CRC for fw1; correct bank1 0x2800 length gives VALID inner 570044AB.",
+        "Do not conflate first64K W1 export with actual full 512KiB SPI proof or with W2 after firmware update."
+      ]
     }
   ],
   "blockers": [
@@ -1122,8 +1179,23 @@
     "W06 physical board mapping and isolated measurement not authorized/established; actual DIAG050 read-only evidence reconciled but not rail or nonvolatile proof.",
     "019 scoped 7CDD four-SFR difference remains factual, but 020 proves native reconvergence at both selected first-consumer frontiers. Global IRQ/ROM/original caller liveness still unqualified; NOT a new formal AUDIT blocker or release clearance."
   ],
-  "next_action": "Respond to owner: fw(1).bin (SHA682aa334...) should be recorded as owner-claimed canonical earliest original from FWUpdateTool, 64KiB; it is absent from checked GitHub intake. The current GitHub binaries_only.zip was manually acquired Dec1 full SPI 512KiB SHA6d2282..., already ExternalUSB3.0 before Dec4 attempt; after-failure 64KiB differs from that original only by 12 normalized header fields and is not equal fw1 (44,348 B diff). Both 64K images have valid config/W1 CRC, cannot attribute mismatch to Dec4 failed patch. Maintain both separate baselines; no fabricated 512KiB image from 64K and no actual full postfail SPI from this new upload. LEAD/W08/DIAG should reconcile capture chronology before using fw1 for firmware reconstruction. No new flash attempts recommended.",
+  "next_action": "Correct owner and all workstreams: fw(1).bin is ORIGINAL Bank1 64K from full Dec1 SPI, after_test_flash.bin ORIGINAL Bank0 64K of SAME SPI, both mask 12 header/CRC words; bank mapping SHA verified. No massive firmware change, no reason to flash/reset. CLASSIC031 distinct historical firmware report SUPERSEDED by CLASSIC032. Do not rebase 512KiB builder source. Actual W2 after failed flash still not measured, cannot declare no writes by failed updater; would need read-only full SPI capture only if independently warranted. FWUpdateTool's read-bank selector not yet traced; CloneProduct is possible but unproven. Do not ask repeated SPI backup questions. Keep baseline physical/data safety and formal gate status.",
   "details": [
+    {
+      "path": "research/recovery/classic/verify_owner_bank_exports_20261204.py",
+      "blob": "63a526f9a1a84e2c49509ad8f16360544000a88a",
+      "commit": "41e92cfbd8ed3d4d101af41c1e774004d7d65831"
+    },
+    {
+      "path": "research/recovery/classic/OWNER-TWO-BANK-EXACT-FORENSICS-20261204.md",
+      "blob": "5211ec1f6dfd9e40e6b5304c0c733822e8affff8",
+      "commit": "85cc6ef0029cb6834e45521a07c9f82875989057"
+    },
+    {
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-032.json",
+      "commit": "bcfaa6b135529517013167ceaa88dbb2ab7ff040",
+      "blob": "0d304e50ab6782dd98809842226a131c3744233f"
+    },
     {
       "path": "research/recovery/classic/OWNER-CANONICAL-FW1-VS-ARCHIVED-SPI-PROVENANCE-20261204.md",
       "blob": "f754fb78d845ddf2e7c49d1c7f000a41881a6c9e",
