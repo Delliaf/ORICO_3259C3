@@ -9,8 +9,8 @@
     8,
     17
   ],
-  "verified_checkpoint": "6c6eddac9672fe4e4ff191adc8eb8d7f1482f866",
-  "observed_head": "6c6eddac9672fe4e4ff191adc8eb8d7f1482f866",
+  "verified_checkpoint": "6f0f0f3c860b9dd22106b311af0bb09e38354bc9",
+  "observed_head": "6f0f0f3c860b9dd22106b311af0bb09e38354bc9",
   "owned_paths": [
     "patches/",
     "release/"
@@ -175,11 +175,17 @@
       "sha256": "e22271e45d374717adc2dbbbab9652ccae31b5574b73fa07bfaa108dc66e9914",
       "availability": "verified_local",
       "scope": "Exact source Git blob and independent W01 small-model REL hash matched by two actual SDCC compiles, archive verified, no silicon equivalence"
+    },
+    {
+      "label": "W01 Phase24V original-reference B2EA source/manifest",
+      "sha256": "7afd074e504b2aa153fdffaf6e1a49961cf9d7aa851db5e50af7fcf514db646b",
+      "availability": "verified_local",
+      "scope": "Source Git blob independently checked; exact W01 SDCC .rel SHA256 reproduced by two actual W08 compiles, archive verified, no silicon equivalence"
     }
   ],
   "goal": "Complete an actual source-driven offline NAS Edition firmware builder, not synthetic test fixture optimization; progressively adopt independently reviewed target modules into verified image construction and eventual release-gated output.",
   "understanding": "Original 105.1.0.7 project0565, physical JMS561U owner-reported; exact 524288-byte SPI, both banks/windows, 10 outer and 2 inner checksums, config preserved. A verified packed hash is not hardware qualification. No speculative CODE padding, physical mapping, or ownership semantics.",
-  "current_state": "W08.51: main original-driven build-source now compiles 7 historical + 14 W01 Phase24LM(8)/24NOP(3)/24QR(2)/24T(1) target C modules in one invocation, two complete real original/profile builds with 27/27 exact saved files, 13 saved negative controls + 3 CLI refusals, 22 W08.50 unchanged files. Real SDCC provisional 14+3 link 4 runtime providers bound but exact 4 absent HAL, rc1. 0 firmware export/physical/approval.",
+  "current_state": "W08.52: real one-command original-driven builder compiles 7 historical + 15 W01 Phase24LM(8)/24NOP(3)/24QR(2)/24T(1)/24V(1) semantic target C modules. Two full owner-original builds 30/30 exact saved files, 25 previous W08.51 unchanged files, 18 saved negative controls + 3 CLI refusals and W08.47–51 regressions pass. Real SDCC provisional 15+3 link 4 actual runtime providers bound but exact 4 absent HAL, rc1. New actual REL-native binding graph counts 26 native definitions, 69 object references, internal/provider/HAL identities; independently verified even against recomputed-report attacks. No firmware export, hardware or approval.",
   "active_tasks": [
     "Legacy issue #8 / PR10 W08 builder and image qualification; current lease continues, no formal TASK ID supplied."
   ],
@@ -201,7 +207,8 @@
     "W08.48: nas_build.py probe-native-link runs actual SDCC linker with pinned W01 Native inputs and pinned runtime members; reproducible diagnostics, five refusal controls and no fake HAL or output image.",
     "W08.49: source_pipeline now compiles 24LM+24NOP with real pinned SDCC, validates both .lib archives and actual 11-object linker map, saves full distinct manifests/REL/provenance and independent report verifier. Two complete runs identical; ten negative controls; 13 historic outputs byte-identical.",
     "W08.50: integrate pinned W01 Phase24Q/R actual semantic C objects (two independent W01 REL hashes), third .lib and source manifest, immutable 24-file source build and 13+3 authentic partial link, new saved-output verifier, 13 negative controls and legacy regression PASS; persisted GitHub code and exact compilation outputs.",
-    "W08.51: integrate pinned W01 Phase24T original-reference short command control with independent small-model target REL SHA; fourth separate .lib/source manifest, immutable 27-file source build, 14+3 actual partial link, independent verifier, 13 negative controls and legacy regressions PASS; save code/results in existing PR #10."
+    "W08.51: integrate pinned W01 Phase24T original-reference short command control with independent small-model target REL SHA; fourth separate .lib/source manifest, immutable 27-file source build, 14+3 actual partial link, independent verifier, 13 negative controls and legacy regressions PASS; save code/results in existing PR #10.",
+    "W08.52: consume W01 pinned Phase24V B2EA third original-reference source/REL, fifth separately archived SDCC source set; actual source-derived Native symbol binding graph of 15 W01 compiled objects across 5 sets, independently verified and exercised by 18 forged-graph/REL/archive/fake HAL negatives. 30/30 two full real original-driven source builds exact; legacy W08.47–51 PASS; results published in PR10."
   ],
   "unfinished": [
     "Review/implement actual `jm_xread`, `jm_xwrite`, `jm_cread` HAL and SDCC calling convention in target, target W2 CODE-space placement with bank/ROM/start/IRQ/stack and original CODE-as-data proof, then link library into independently qualified SPI image.",
@@ -210,7 +217,8 @@
     "C03 runtime binding demonstrated only in provisional default link; reviewed physical W2 map, HAL/ROM ABI, IRQ/stack and independently qualified real target image still missing.",
     "Primary builder now has single-command 11 W01 Native object admission, but final target linker/ROM HAL, CODE map, IRQ/stack ABI, independent execution and G2-G6 remain blocked pending reviewed evidence; four formal audit blockers open.",
     "Only source-driven Native 13-module linker input built. Need verified target HAL/ROM/IRQ/stack ABI, real original CODE placement and independent whole-chain original/native validation before full target image, G2/G3-G6 or physical test. Not yet a firmware release.",
-    "Source-driven Native 14-module linker input built. Need real W01/GHIDRA/INT-reviewed HAL/ROM/IRQ/stack ABI, physical W2 CODE placement and independent whole-chain original/native validation before full target image, G2/G3-G6 or physical test. Not a firmware release."
+    "Source-driven Native 14-module linker input built. Need real W01/GHIDRA/INT-reviewed HAL/ROM/IRQ/stack ABI, physical W2 CODE placement and independent whole-chain original/native validation before full target image, G2/G3-G6 or physical test. Not a firmware release.",
+    "C01/C02 HAL/ROM/CODE reader and XDATA000F physical register model remain unknown. C04 physical W2 map, C05 stack/IRQ, C06 natural original hardware scheduler/host, C07 independent whole-chain Native equivalence, C08 final linked firmware and G0–G6/EQ remain blocked. Binding graph proves symbol-table relationships only; it is not HAL/ROM ABI qualification."
   ],
   "discarded_hypotheses": [
     "Zero finite intersection is not a global CODE-as-data exclusion; E1/E2 synthetic witness not actual host reachability.",
@@ -243,6 +251,18 @@
       "role": "W01",
       "checkpoint": "10ffd16594d3f4c91dd4a3e72dd4b72f9e4d2f86",
       "scope": "One independently pinned original-reference short-primary W2 semantic C source and exact small-model target REL SHA; W01 T/U static calls and synthetic two-turn prove neither silicon physical IRQ/DMA nor ROM/ABI."
+    },
+    {
+      "id": "W01-Phase24V",
+      "role": "W01",
+      "checkpoint": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+      "scope": "Third original-reference B2EA direct D4B3/D724 command staging, bounded original C lift and exact SDCC small-model REL; does not establish actual silicon transfer/LUN or IRQ."
+    },
+    {
+      "id": "GHIDRA-XDATA000F-B7F2",
+      "role": "GHIDRA",
+      "checkpoint": "fd66b235a4cf38e2ad8e8c0402bb08410c77f6e4",
+      "scope": "Original W2 XDATA000F writer and B7F2 branch divergence under RAM-mirror vs hypothetical W1C. No proof physical semantics, natural interrupt/scheduler or valid target HAL mapping."
     }
   ],
   "tests": [
@@ -816,6 +836,134 @@
         "CLI mutated W01 24T source blob",
         "CLI unusable standalone source manifest"
       ]
+    },
+    {
+      "id": "W08.52-actual-original-driven-15-W2-rel-one-command-two-runs-and-provider-graph",
+      "source": [
+        {
+          "path": "patches/REGISTERED_BUILDER.md",
+          "blob": "81adc38f976007fd19d9ba9014d4d7cbfcbe2e3c",
+          "commit": "b51630ca969e49b1355f3979ddbe1b07dd24ee2b"
+        },
+        {
+          "path": "patches/native/w01_object_build.py",
+          "blob": "493da4b89772bcc490b2dc29f3906808e012ea8d",
+          "commit": "b51630ca969e49b1355f3979ddbe1b07dd24ee2b"
+        },
+        {
+          "path": "patches/native_inputs.py",
+          "blob": "73999a6e651c4fe553f6bff9019e575ffe40bc3d",
+          "commit": "b51630ca969e49b1355f3979ddbe1b07dd24ee2b"
+        },
+        {
+          "path": "patches/source_artifacts.py",
+          "blob": "9ad436db70ab155934a3d40efb16904aec1f2f95",
+          "commit": "b51630ca969e49b1355f3979ddbe1b07dd24ee2b"
+        },
+        {
+          "path": "patches/source_pipeline.py",
+          "blob": "d50aa095d9802cec01bb75878302a44667d9b927",
+          "commit": "b51630ca969e49b1355f3979ddbe1b07dd24ee2b"
+        },
+        {
+          "path": "patches/native_binding.py",
+          "blob": "700d374e24f19266edd4a4a4afc9dc81a84ce475",
+          "commit": "b51630ca969e49b1355f3979ddbe1b07dd24ee2b"
+        },
+        {
+          "path": "patches/test_source_pipeline_v_actual.py",
+          "blob": "46af399e71dc634713fd754cfcdd91f2f4e7bd6e",
+          "commit": "b51630ca969e49b1355f3979ddbe1b07dd24ee2b"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.52-native-binding-evidence.md",
+          "blob": "ab18bf174856e89bc37944d4a33a9a78717a863f",
+          "commit": "b51630ca969e49b1355f3979ddbe1b07dd24ee2b"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.52-actual-tests.json",
+          "blob": "8d0590e03b91444c7da20356fed3b3937a56b2d4",
+          "commit": "6f0f0f3c860b9dd22106b311af0bb09e38354bc9"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.52-actual-pipeline.json",
+          "blob": "9586451c6e587f7a8cf6709376035d9bbcc73fb3",
+          "commit": "6f0f0f3c860b9dd22106b311af0bb09e38354bc9"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.52-native-prelink.json",
+          "blob": "6fc55c57168709a19759dfd202eb70179a9dba8d",
+          "commit": "6f0f0f3c860b9dd22106b311af0bb09e38354bc9"
+        },
+        {
+          "path": "release/handoffs/W08.52-24V-components/w01_objects.json",
+          "blob": "ca4d59f5577649e18a81d33c6b7e880b3c336d36",
+          "commit": "6f0f0f3c860b9dd22106b311af0bb09e38354bc9"
+        },
+        {
+          "path": "release/handoffs/W08.52-24V-components/w01_semantic_w2_24v.lib",
+          "blob": "66d94b05288c507ce8d1d6608c2c9e6384327c97",
+          "commit": "6f0f0f3c860b9dd22106b311af0bb09e38354bc9"
+        },
+        {
+          "path": "release/handoffs/W08.52-24V-components/jm_w2_b2ea_tail24.rel",
+          "blob": "c161c283f442030d73b9b5423e89f288d05d470e",
+          "commit": "6f0f0f3c860b9dd22106b311af0bb09e38354bc9"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner original input ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private lab only; read-only original ZIP and all 10 historical registered profiles reconstructed twice, no firmware image exported/committed"
+        },
+        {
+          "label": "W01 Phase24V original-reference B2EA source/manifest",
+          "sha256": "7afd074e504b2aa153fdffaf6e1a49961cf9d7aa851db5e50af7fcf514db646b",
+          "availability": "verified_local",
+          "scope": "Source Git blob independently checked; exact W01 SDCC .rel SHA256 reproduced by two actual W08 compiles, archive verified, no silicon equivalence"
+        }
+      ],
+      "command": "orico-run --heavy w08 python3 -B patches/nas_build.py build-source OWNER_PRIVATE_ORIGINAL_ZIP --manifest-dir PINNED_MANIFEST_DIR --package-cache PINNED_SDCC --w01-sources-dir PINNED_24LM --w01-extension-sources-dir PINNED_24NOP --w01-qr-sources-dir PINNED_24QR --w01-short-sources-dir PINNED_24T --w01-v-sources-dir PINNED_24V --probe-native-link --report-dir NEW_PRIVATE_DIR; repeat once in another directory; validate two saved outputs with patches/test_source_pipeline_v_actual.py and verify-source-build",
+      "tool_versions": {
+        "sdcc": "4.5.0 #15242",
+        "sdar": "4.5.0 #15242",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Source-driven one-command real original profile orchestration, compiler two-repeat pin of all 15 W01 W2 C components and 3 runtime provider inputs, deterministic saved 30-file historical+Native prelink inventory including native import/provider graph; incomplete target link expected four HAL imports, no firmware export",
+      "actual": "Two full original-driven runs identical for all 30 saved files, 15 W01 target objects (8+3+2+1+1) independently pinned, all ten registered historical profiles; 25 prior W08.51 common outputs byte-identical, only pipeline/prelink reports differ. 26 native named definitions, 69 object reference edges, 4 distinct internally provided imported names, 4 pinned runtime symbols, 4 unbound HAL. 9090 unlinked CSEG, 50 DSEG, 3 BSEG bits, 13 OSEG declarations only. Provisional actual SDCC link exit1, 40 references to same four unresolved HAL symbols, 18 optional .lst diagnostics, four SDCC runtime definitions resolved by actual map. Eighteen saved-output negative controls passed including forged graph/provider with rehashed nested/outer report checksums, three CLI early refusals passed; W08.51/50/49 original two-run, W08.48 linker and W08.47 Native inputs regressions passed. No target firmware, hardware or export.",
+      "result_sha256": "66feb1778ce4287a0851c1c5dacf23a7c30b41a287f538eef99c93f81a288c7c",
+      "limitations": [
+        "Original-reference W01 finite semantic C is not original independent native whole device CPU or hardware/peripheral equivalence.",
+        "No HAL/ROM ABI, W2 CODE bank physical map or CODE-as-data, IRQ/stack lifecycle, XDATA000F physical MMIO semantics, real DMA completion, final firmware link or G2–G6/EQ admission.",
+        "Pinned target linker fails intentionally on four missing HAL imports; .map is private transient and only diagnostic, no IHX/firmware output retained."
+      ],
+      "negative_controls": [
+        "mutated 24V REL",
+        "mutated 24V archive",
+        "mutated 24V manifest",
+        "mutated five-group Native prelink report",
+        "wrong external pipeline pin",
+        "wrong 24LM source manifest pin",
+        "unregistered target image in output",
+        "forged 24V replaces 24LM",
+        "forged 24V replaces 24NOP",
+        "forged 24V replaces 24QR",
+        "forged 24V replaces 24T",
+        "forged 24V HAL qualified",
+        "forged linked Native",
+        "forged 24V archive cross-report even with recalculated report/pipeline checksums",
+        "forged native definition owner with all report digests recomputed",
+        "forged HAL-to-internal graph binding with all report digests recomputed",
+        "forged SDCC runtime library member with all report digests recomputed",
+        "missing binding graph with rehashed nested/outer report",
+        "CLI orphan Phase24V source set",
+        "CLI mutated W01 Phase24V source blob",
+        "CLI unusable standalone source manifest"
+      ]
     }
   ],
   "blockers": [
@@ -825,7 +973,7 @@
     "BLK-AUD-TASK-17-002-02-03",
     "Full G2, actual physical restore/transport, global CODE/IRQ and Native placement/ROM/ABI unqualified; private input available now."
   ],
-  "next_action": "Prioritize genuine independently reviewed C01/C02 HAL/ROM function contracts, physical W2 CODE bank placement/CODE-as-data C04, IRQ/stack/reentrancy C05 and original natural host producer C06. Complete full target Native link only when real contracts exist; continue adding independently pinned source units from W01 where justified, with real original and historical regression oracles. Keep no image export, G0–G6 and EQ separated.",
+  "next_action": "Consume independently reviewed original W1/W2 ROM/CODE reader/physical XDATA MMIO and target CODE placement, per-IRQ stack/DPTR/banks from W01/GHIDRA/INT. First develop evidence-driven real HAL/ROM signature and physical placement contract for 15-module Native binder; do not generate fake shims or firmware image. Validate XDATA000F RAM-vs-W1C physical semantics before asserting any reboot/power/scheduler behavior, preserve G0–G6/EQ and old registered profiles.",
   "details": [
     {
       "commit": "5debde1e23e75a4a3d5040d8185dd46d0fd5e57e",
@@ -1016,6 +1164,51 @@
       "path": "release/handoffs/W08.51-24T-components/jm_w2_short_control24.rel",
       "blob": "b8835ede3604ad659d8a1a2f692e340cd1573f62",
       "commit": "6c6eddac9672fe4e4ff191adc8eb8d7f1482f866"
+    },
+    {
+      "path": "patches/native_binding.py",
+      "blob": "700d374e24f19266edd4a4a4afc9dc81a84ce475",
+      "commit": "b51630ca969e49b1355f3979ddbe1b07dd24ee2b"
+    },
+    {
+      "path": "patches/test_source_pipeline_v_actual.py",
+      "blob": "46af399e71dc634713fd754cfcdd91f2f4e7bd6e",
+      "commit": "b51630ca969e49b1355f3979ddbe1b07dd24ee2b"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.52-native-binding-evidence.md",
+      "blob": "ab18bf174856e89bc37944d4a33a9a78717a863f",
+      "commit": "b51630ca969e49b1355f3979ddbe1b07dd24ee2b"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.52-actual-tests.json",
+      "blob": "8d0590e03b91444c7da20356fed3b3937a56b2d4",
+      "commit": "6f0f0f3c860b9dd22106b311af0bb09e38354bc9"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.52-actual-pipeline.json",
+      "blob": "9586451c6e587f7a8cf6709376035d9bbcc73fb3",
+      "commit": "6f0f0f3c860b9dd22106b311af0bb09e38354bc9"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.52-native-prelink.json",
+      "blob": "6fc55c57168709a19759dfd202eb70179a9dba8d",
+      "commit": "6f0f0f3c860b9dd22106b311af0bb09e38354bc9"
+    },
+    {
+      "path": "release/handoffs/W08.52-24V-components/w01_objects.json",
+      "blob": "ca4d59f5577649e18a81d33c6b7e880b3c336d36",
+      "commit": "6f0f0f3c860b9dd22106b311af0bb09e38354bc9"
+    },
+    {
+      "path": "release/handoffs/W08.52-24V-components/w01_semantic_w2_24v.lib",
+      "blob": "66d94b05288c507ce8d1d6608c2c9e6384327c97",
+      "commit": "6f0f0f3c860b9dd22106b311af0bb09e38354bc9"
+    },
+    {
+      "path": "release/handoffs/W08.52-24V-components/jm_w2_b2ea_tail24.rel",
+      "blob": "c161c283f442030d73b9b5423e89f288d05d470e",
+      "commit": "6f0f0f3c860b9dd22106b311af0bb09e38354bc9"
     }
   ]
 }
