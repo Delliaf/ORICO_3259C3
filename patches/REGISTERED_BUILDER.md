@@ -282,3 +282,23 @@ distinct source manifests and archive/REL bytes. Legacy 11-object command
 and historical registered output remain unchanged. Actual two-run, strict
 negative-control and regression evidence is recorded in
 release/handoffs/2026-12-04-W08.50-full-native-13-source-build.md.
+
+## W08.51 — fourth pinned Native W2 source set, 14 actual modules
+
+An opt-in --w01-short-sources-dir adds original-reference W01
+Phase24T short-primary command-preparation semantics to build-source,
+requiring all previous source groups. This independently checks W01's
+exact source Git blob and small-model SDCC target REL fingerprint,
+then compiles it twice and archives the object separately. The complete
+one-command real-original build now runs ten historical reference profile
+reconstructions, compiles all seven registered modules and 8+3+2+1 W01
+W2 target modules, checks and saves 27 exact artifacts, and optionally
+performs the actual incomplete 14+3 SDCC linker diagnosis. Legacy source
+sets and their original outputs remain untouched.
+
+Four HAL imports still remain unresolved. Source semantics of 24T were
+derived from bounded original reference; neither simulator nor this
+source-driven assembler proves silicon MMIO/interrupt behavior. No physical
+target image, placement, export, hardware or release. Actual two-build
+evidence and negatives are in
+release/handoffs/2026-12-04-W08.51-four-native-source-sets.md.

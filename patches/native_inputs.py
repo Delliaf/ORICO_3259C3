@@ -184,7 +184,7 @@ def probe_target_link(groups, toolroot, stage, runtime):
                     'runtime member drift during linking')
             contents[member]=data
     require(len(contents)==sum(len(g['members']) for g in groups)+3
-            and len(contents) in (14,16), 'unexpected native linker input count')
+            and len(contents) in (14,16,17), 'unexpected native linker input count')
     for member,data in sorted(contents.items()):
         (work/member).write_bytes(data)
     command=[str(toolroot/'bin/sdcc'),'-mmcs51','--model-small',
@@ -230,15 +230,21 @@ def probe_target_link(groups, toolroot, stage, runtime):
             'scope':'Temporary default linker layout only; no physical W2 map, ROM ABI, startup, stack, IRQ, complete image, physical or release qualification'}
 
 
-def prepare(base,base_pin,extension,extension_pin,package_cache,base_layout='components',probe_link=False,qr_extension=None,qr_pin=None):
+def prepare(base,base_pin,extension,extension_pin,package_cache,base_layout='components',probe_link=False,qr_extension=None,qr_pin=None,short_extension=None,short_pin=None):
     guard.owner_local()
     require((qr_extension is None)==(qr_pin is None),
             'QR extension path and pinned manifest must be provided together')
+    require((short_extension is None)==(short_pin is None),
+            '24T extension path and pinned manifest must be provided together')
+    require(short_extension is None or qr_extension is not None,
+            '24T requires the independently pinned preceding 24QR source set')
     require(base_layout in ('components','pipeline'),'unknown baseline layout')
     groups=[read_group(base,base_pin,'24lm','w01_' if base_layout=='pipeline' else ''),
             read_group(extension,extension_pin,'24nop')]
     if qr_extension is not None:
         groups.append(read_group(qr_extension,qr_pin,'24qr'))
+    if short_extension is not None:
+        groups.append(read_group(short_extension,short_pin,'24t'))
     rows={}
     for group in groups:
         for name,row in group['objects'].items():
@@ -289,10 +295,13 @@ def main(argv=None):
     p.add_argument('--probe-link',action='store_true',help='real SDCC diagnostic linker run, no output image')
     p.add_argument('--qr-extension-dir',type=Path,help='optional two-module Phase24QR source/REL extension')
     p.add_argument('--qr-extension-sha256',help='exact Phase24QR extension manifest checksum')
+    p.add_argument('--short-extension-dir',type=Path,help='optional Phase24T short primary command source/REL extension')
+    p.add_argument('--short-extension-sha256',help='exact Phase24T extension manifest checksum')
     a=p.parse_args(argv)
     try:
         r=prepare(a.base_dir,a.base_sha256,a.extension_dir,a.extension_sha256,
-                  a.package_cache,a.base_layout,a.probe_link,a.qr_extension_dir,a.qr_extension_sha256)
+                  a.package_cache,a.base_layout,a.probe_link,a.qr_extension_dir,a.qr_extension_sha256,
+                  a.short_extension_dir,a.short_extension_sha256)
         print(json.dumps(r,sort_keys=True,indent=2))
     except (OSError,ValueError,TypeError,KeyError,AttributeError,RuntimeError,subprocess.SubprocessError) as e:
         print('FAIL: '+str(e),file=sys.stderr)

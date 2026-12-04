@@ -62,9 +62,19 @@ QR_REL_SHA256={
  'jm_w2_irq_completion24.c':'928cb87832e364b9f52ede26af797af7c23c78c37c061f3694e9b8b748523d26',
  'jm_w2_d4c7_effect24.c':'27217b51b9d916a561f5d8e3526d9addd512cad4450f6fc2fede24fbf753ac2c',
 }
+# Phase24T independent original-reference short/primary command branch,
+# source blob and small-model REL SHA256 asserted by W01 REPORT_24T.md.
+SHORT_COMMIT='10ffd16594d3f4c91dd4a3e72dd4b72f9e4d2f86'
+SHORT_SOURCES={
+ 'jm_w2_short_control24.c':'797201c9436b386a5dbb8553d214993aae976858',
+}
+SHORT_REL_SHA256={
+ 'jm_w2_short_control24.c':'418c66ae69892ad73449ba0a5cad2ab1417061cf895231bb12b234b79b5b6b3b',
+}
 EXTENSION_PINS={
  '24nop':EXTENSION_REL_SHA256,
  '24qr':QR_REL_SHA256,
+ '24t':SHORT_REL_SHA256,
 }
 SOURCE_SETS={
  '24lm':(W01_COMMIT,SOURCES,LIB_NAME,EXPECTED_HAL,EXPECTED_SDCC_RUNTIME),
@@ -72,6 +82,8 @@ SOURCE_SETS={
           ('_jm_xread','_jm_xwrite','_jm_xwrite_PARM_2'),('__gptrget','__gptrput')),
  '24qr':(QR_COMMIT,QR_SOURCES,'w01_semantic_w2_24qr.lib',
          ('_jm_xread','_jm_xwrite','_jm_xwrite_PARM_2'),('__gptrget','__gptrput')),
+ '24t':(SHORT_COMMIT,SHORT_SOURCES,'w01_semantic_w2_24t.lib',
+         ('_jm_xwrite','_jm_xwrite_PARM_2'),()),
 }
 
 

@@ -340,15 +340,91 @@ def inspect(root, pipeline_pin, native_pin=None, standalone_pin=None):
             link_requirements['sum_unlinked_overlay_declared_bytes']+=sum(
                 a['overlay_area_declared_bytes'] for a in alloc_qr.values())
             link_requirements['scope']='13 unlinked object area declarations including 24NOP and 24QR overlay; no qualified target map or frame sharing'
+        short_manifest=None
+        rows_short={}
+        if 'w01_w2_relocatable_short' in p:
+            require(qr_manifest is not None, '24T source requires 24QR source scope')
+            short_ref=p['w01_w2_relocatable_short']
+            require(all(short_ref[k] is False for k in (
+                        'replaces_24lm','replaces_24nop','replaces_24qr',
+                        'linked_into_original_firmware','real_hal_binding_proven',
+                        'target_placement_proven')),
+                    '24T incorrectly promotes/replaces Native')
+            short_manifest=report('w01_24t_objects.json',short_ref['manifest_sha256'])
+            mq=short_manifest
+            require(mq['schema']==1 and mq['kind']=='w01-w2-target-relocatable-extension'
+                    and mq['source_set']=='24t'
+                    and mq['w01_source_commit']==short_ref['source_commit']==native.SHORT_COMMIT
+                    and mq['source_git_blobs']=={
+                        native.SOURCE_PREFIX+k:v for k,v in native.SHORT_SOURCES.items()}
+                    and mq['compiler_source_commit']==reg.p.transfer.PIN
+                    and mq['toolchain_package_sha256']==p['compiler_package_sha256']
+                    and mq['target']=='mcs51' and mq['model']=='small'
+                    and mq['stack_auto'] is False
+                    and mq['real_sdcc_compilation_per_source']==2
+                    and mq['module_count']==short_ref['module_count']==1
+                    and set(mq['objects'])==set(native.SHORT_SOURCES)
+                    and mq['independent_w01_rel_sha256']==native.SHORT_REL_SHA256
+                    and mq['baseline_eight_modules_replaced'] is False
+                    and mq['archive_name']==native.SOURCE_SETS['24t'][2]
+                    and mq['required_unbound_hardware_api']==list(native.SOURCE_SETS['24t'][3])
+                    and mq['required_sdcc_runtime_symbols']==list(native.SOURCE_SETS['24t'][4])
+                    and all(mq[k] is False for k in (
+                        'hal_and_rom_abi_binding_verified','target_placement_verified',
+                        'standalone_firmware_built','runtime_complete',
+                        'original_input_used','hardware_validated',
+                        'release_approved','image_exported')),
+                    '24T source provenance/scope mismatch')
+            short_archive=read(mq['archive_name'],native.MAX_LIB,short_ref['archive_sha256'])
+            require(len(short_archive)==mq['archive_bytes']
+                    and sha(short_archive)==mq['archive_sha256'],
+                    '24T archive identity mismatch')
+            alloc_short={}
+            for source,row in sorted(mq['objects'].items()):
+                member=Path(source).with_suffix('.rel').name
+                raw=read('w01_24t_'+member,native.MAX_OBJECT,row['rel_sha256'])
+                defs,refs=native.symbols(raw,member)
+                require(row['source_blob']==native.SHORT_SOURCES[source]
+                        and len(raw)==row['rel_bytes']
+                        and row['rel_sha256']==native.SHORT_REL_SHA256[source]
+                        and row['defined_symbols']==sorted(defs)
+                        and row['referenced_symbols']==sorted(refs),
+                        '24T target REL identity/symbol drift: '+member)
+                rows_short[source]={'defines':defs,'references':refs}
+                alloc_short[source]=relocatable_area_requirements(raw,overlay=True)
+            require(mq['archive_members']==[
+                        Path(k).with_suffix('.rel').name for k in sorted(rows_short)]
+                    and native.validate_symbol_contract(
+                        rows_short,native.SOURCE_SETS['24t'][3],
+                        native.SOURCE_SETS['24t'][4])==mq['unresolved_symbols']
+                       ==short_ref['unresolved_symbols'],
+                    '24T source/linker import contract changed')
+            require(not (set(rows_short) & (set(rows)|set(rows_ext)|set(rows_qr)))
+                    and native.validate_symbol_contract({
+                        **rows,**rows_ext,**rows_qr,**rows_short})
+                    ==p['w01_w2_relocatable_components']['unresolved_symbols'],
+                    '14-module Native linker unresolved imports changed')
+            native_component_count+=len(rows_short)
+            link_requirements['per_object'].update(alloc_short)
+            link_requirements['sum_unlinked_code_area_bytes']+=sum(
+                a['code_area_bytes'] for a in alloc_short.values())
+            link_requirements['sum_unlinked_direct_data_area_bytes']+=sum(
+                a['direct_data_area_bytes'] for a in alloc_short.values())
+            link_requirements['sum_unlinked_bit_area_bits']+=sum(
+                a['bit_area_bits'] for a in alloc_short.values())
+            link_requirements['sum_unlinked_overlay_declared_bytes']+=sum(
+                a['overlay_area_declared_bytes'] for a in alloc_short.values())
+            link_requirements['scope']='14 unlinked object area declarations including 24NOP, 24QR and 24T; no qualified target map or frame sharing'
         pre_ref=p['native_prelink']
         pre=report('native_prelink.json',pre_ref['report_sha256'],256*1024)
         require(pre['schema']==1 and pre['kind']=='native-prelink-input-inventory'
                 and pre['source_module_count']==native_component_count==(
+                    14 if short_manifest is not None else
                     13 if qr_manifest is not None else 11)
                 and pre_ref['source_module_count']==native_component_count
                 and pre['all_archive_member_bytes_verified'] is True
                 and pre['unresolved_before_link']==native.validate_symbol_contract(
-                    {**rows,**rows_ext})
+                    {**rows,**rows_ext,**rows_qr,**rows_short})
                 and pre['unbound_hal_symbols']==list(native.EXPECTED_HAL)
                 and pre['target_link_attempted'] is pre_ref['actual_link_attempted']
                 and pre_ref['qualified_target_link'] is False
@@ -362,7 +438,9 @@ def inspect(root, pipeline_pin, native_pin=None, standalone_pin=None):
                    ==pre_ref['runtime_provider_symbols']==sorted(native.EXPECTED_SDCC_RUNTIME),
                 'Native combined prelink scope mismatch')
         groups=pre['groups']
-        require(len(groups)==(3 if qr_manifest is not None else 2),
+        require(len(groups)==(
+                    4 if short_manifest is not None else
+                    3 if qr_manifest is not None else 2),
                 'Native prelink source group count drift')
         for idx,(manifest,ref) in enumerate(((n,p['w01_w2_relocatable_components']),
                                              (m,ext_ref))):
@@ -387,6 +465,17 @@ def inspect(root, pipeline_pin, native_pin=None, standalone_pin=None):
                         k:qr_manifest['objects'][k]['rel_sha256']
                         for k in qr_manifest['objects']},
                     'Native 24QR prelink group/object identity changed')
+        if short_manifest is not None:
+            g=groups[3]
+            short_ref=p['w01_w2_relocatable_short']
+            require(g['manifest_sha256']==short_ref['manifest_sha256']
+                    and g['archive_sha256']==short_ref['archive_sha256']
+                    and g['source_set']=='24t'
+                    and g['source_commit']==short_manifest['w01_source_commit']
+                    and {k:v['rel_sha256'] for k,v in g['objects'].items()}=={
+                        k:short_manifest['objects'][k]['rel_sha256']
+                        for k in short_manifest['objects']},
+                    'Native 24T prelink group/object identity changed')
         decl=pre['unlinked_area_declarations']
         require(decl['code_bytes_sum']==link_requirements['sum_unlinked_code_area_bytes']
                 and decl['direct_data_bytes_sum']==link_requirements['sum_unlinked_direct_data_area_bytes']
@@ -412,8 +501,9 @@ def inspect(root, pipeline_pin, native_pin=None, standalone_pin=None):
                     'unregistered linker diagnostic')
     else:
         require('native_prelink' not in p
-                and 'w01_w2_relocatable_qr' not in p,
-                'unregistered native prelink or 24QR pointer')
+                and 'w01_w2_relocatable_qr' not in p
+                and 'w01_w2_relocatable_short' not in p,
+                'unregistered native prelink or 24QR/24T pointer')
     require({x.name for x in root.iterdir()} == set(files), 'unexpected artifact directory entries')
     return {'kind':'saved-source-build-identity-review','files_sha256':files,
             'registered_profile_count':len(b['profiles']),

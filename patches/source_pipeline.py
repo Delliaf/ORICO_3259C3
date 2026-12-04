@@ -48,7 +48,7 @@ def compile_from_pinned_packages(packages,work):
             name:digest(body) for name,body in codes.items()},'compiled module identity mismatch')
     return output,summary
 
-def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None,w01_sources=None,w01_extension_sources=None,probe_native_link=False,w01_qr_sources=None):
+def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None,w01_sources=None,w01_extension_sources=None,probe_native_link=False,w01_qr_sources=None,w01_short_sources=None):
     guard.owner_local()
     require(w01_extension_sources is None or w01_sources is not None,
             'Native extension requires pinned base W01 sources')
@@ -56,6 +56,8 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
             'Native linker probe requires both source sets')
     require(w01_qr_sources is None or w01_extension_sources is not None,
             'Phase24QR requires both earlier W01 source sets')
+    require(w01_short_sources is None or w01_qr_sources is not None,
+            'Phase24T short control requires all three preceding W01 source sets')
     dest=reg.destination(report_dir)
     require(manifests.is_dir() and packages.is_dir(),'missing manifests or pinned compiler packages')
     # Cheap preflight, then one immutable input snapshot. Both checks precede
@@ -84,6 +86,8 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
             native_build.source_bytes(w01_extension_sources,'24nop')
         if w01_qr_sources is not None:
             native_build.source_bytes(w01_qr_sources,'24qr')
+        if w01_short_sources is not None:
+            native_build.source_bytes(w01_short_sources,'24t')
     raw,original=reg.load_input(baseline)
     if standalone_manifest is not None:
         standalone=standby_tool.review(raw,manifest)
@@ -120,6 +124,8 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
         extension_manifest=None
         qr_files={}
         qr_manifest=None
+        short_files={}
+        short_manifest=None
         prelink_report=None
         prelink_bytes=None
         if w01_extension_sources is not None:
@@ -142,6 +148,16 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
                         and qr_manifest['target_placement_verified'] is False
                         and qr_manifest['hal_and_rom_abi_binding_verified'] is False,
                         'unqualified 24QR source extension')
+            if w01_short_sources is not None:
+                short_files,short_manifest=native_build.build(
+                    w01_short_sources,packages,source_set='24t')
+                require(short_manifest['module_count']==1
+                        and short_manifest['source_set']=='24t'
+                        and short_manifest['baseline_eight_modules_replaced'] is False
+                        and short_manifest['standalone_firmware_built'] is False
+                        and short_manifest['target_placement_verified'] is False
+                        and short_manifest['hal_and_rom_abi_binding_verified'] is False,
+                        'unqualified 24T source extension')
             # Assemble independently verified component-only directories for
             # the real archive/member/runtime check and optional SDCC link.
             # These paths remain transient; no image leaves the build staging.
@@ -155,6 +171,10 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
             if qr_manifest is not None:
                 qr_group=work/'native-24qr-components'
                 groups.append((qr_group,qr_files,qr_manifest))
+            short_group=None
+            if short_manifest is not None:
+                short_group=work/'native-24t-components'
+                groups.append((short_group,short_files,short_manifest))
             for root,files,manifest in groups:
                 root.mkdir()
                 for filename,body in files.items():
@@ -165,8 +185,10 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
                 extra_group,digest(batch.canonical(extension_manifest)),
                 packages.resolve(),probe_link=probe_native_link,
                 qr_extension=qr_group,
-                qr_pin=digest(batch.canonical(qr_manifest)) if qr_manifest else None)
-            require(prelink_report['source_module_count']==11+(2 if qr_manifest else 0)
+                qr_pin=digest(batch.canonical(qr_manifest)) if qr_manifest else None,
+                short_extension=short_group,
+                short_pin=digest(batch.canonical(short_manifest)) if short_manifest else None)
+            require(prelink_report['source_module_count']==11+(2 if qr_manifest else 0)+(1 if short_manifest else 0)
                     and prelink_report['all_archive_member_bytes_verified'] is True
                     and prelink_report['target_link_attempted'] is probe_native_link
                     and prelink_report['full_target_firmware_built'] is False
@@ -210,6 +232,19 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
                 'linked_into_original_firmware':False,
                 'real_hal_binding_proven':False,
                 'target_placement_proven':False}
+        if short_manifest is not None:
+            attestation['w01_w2_relocatable_short']={
+                'source_commit':short_manifest['w01_source_commit'],
+                'module_count':short_manifest['module_count'],
+                'manifest_sha256':digest(batch.canonical(short_manifest)),
+                'archive_sha256':short_manifest['archive_sha256'],
+                'unresolved_symbols':short_manifest['unresolved_symbols'],
+                'replaces_24lm':False,
+                'replaces_24nop':False,
+                'replaces_24qr':False,
+                'linked_into_original_firmware':False,
+                'real_hal_binding_proven':False,
+                'target_placement_proven':False}
         if qr_manifest is not None:
             attestation['w01_w2_relocatable_qr']={
                 'source_commit':qr_manifest['w01_source_commit'],
@@ -235,7 +270,7 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
                 'target_placement_proven':False}
             attestation['native_prelink']={
                 'report_sha256':digest(prelink_bytes),
-                'source_module_count':11+(2 if qr_manifest else 0),
+                'source_module_count':11+(2 if qr_manifest else 0)+(1 if short_manifest else 0),
                 'runtime_provider_symbols':sorted(prelink_report['runtime_provider_evidence']['direct_provider_symbols']),
                 'actual_link_attempted':probe_native_link,
                 'qualified_target_link':False,
@@ -264,6 +299,11 @@ def run_pipeline(baseline,manifests,packages,report_dir,standalone_manifest=None
             payload.update({name if name==qr_manifest['archive_name']
                             else 'w01_24qr_'+name:data
                             for name,data in qr_files.items()})
+        if short_manifest is not None:
+            payload['w01_24t_objects.json']=batch.canonical(short_manifest)
+            payload.update({name if name==short_manifest['archive_name']
+                            else 'w01_24t_'+name:data
+                            for name,data in short_files.items()})
         dest.mkdir(mode=0o700,exist_ok=False)
         created=[]
         try:
@@ -308,9 +348,11 @@ def main(argv=None):
                    help='actual incomplete SDCC linker diagnostic; requires 24LM+24NOP; no image export')
     p.add_argument('--w01-qr-sources-dir',type=Path,
                    help='optional pinned 24Q/R original-reference semantic C modules; requires earlier W01 sets')
+    p.add_argument('--w01-short-sources-dir',type=Path,
+                   help='optional pinned Phase24T short control source module; requires earlier three W01 sets')
     a=p.parse_args(argv)
     try:
-        result=run_pipeline(a.baseline,a.manifest_dir,a.package_cache,a.report_dir,a.standalone_manifest,a.w01_sources_dir,a.w01_extension_sources_dir,a.probe_native_link,a.w01_qr_sources_dir)
+        result=run_pipeline(a.baseline,a.manifest_dir,a.package_cache,a.report_dir,a.standalone_manifest,a.w01_sources_dir,a.w01_extension_sources_dir,a.probe_native_link,a.w01_qr_sources_dir,a.w01_short_sources_dir)
         print(json.dumps(result,sort_keys=True,indent=2))
     except (OSError,ValueError,TypeError,KeyError,RuntimeError,subprocess.SubprocessError,json.JSONDecodeError) as e:
         print('FAIL: '+str(e),file=sys.stderr)
