@@ -1,0 +1,441 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-DIAG-LEGACY1-8AC",
+  "revision": 1,
+  "task_id": "legacy-1",
+  "role": "DIAG",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W01-mptool-deep",
+  "checkpoint": "2114496d9547e5993385fe2886c2724470e8ace3",
+  "source": [
+    {
+      "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+      "path": "research/boot/diag/original_w1_w2_sfr_e8_8ac.py",
+      "blob": "a9c0f0d682904e457a787afe55edce577798b091"
+    },
+    {
+      "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+      "path": "research/boot/diag/original_e8_gate_interpose_8ac.py",
+      "blob": "28d9500fc1af379b1b87c361ac6208d27cb03960"
+    },
+    {
+      "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+      "path": "research/boot/diag/REPORT_DIAG8AC.md",
+      "blob": "ddb7a9f3c384422a14201aea755d13d8f9b2079f"
+    },
+    {
+      "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+      "path": "research/boot/diag/HANDOFF.md",
+      "blob": "a33ce36867b3b55d9ec094dd925cdcd71fef198b"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "b68ca12904db09984598e4b00d1e55bee6a1014a",
+      "path": "research/boot/diag/original_e8_save_gates_8ab.py",
+      "blob": "4567e023d45dc8fc10318a5e3ec5847627823b1a"
+    },
+    {
+      "commit": "b68ca12904db09984598e4b00d1e55bee6a1014a",
+      "path": "research/boot/diag/original_e8_write_frontiers_8ab.py",
+      "blob": "52ec4a682be978e41f20d8c1e8388a6e3213e985"
+    },
+    {
+      "commit": "ab60d9d3192af21290cc8185f94d8df1a2830c5f",
+      "path": "research/boot/diag/original_c7dc_e8_frontier_8aa.py",
+      "blob": "7bb7c94c9a8c8281d7366e1b8463ee3ef501952c"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/runner.py",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+      "path": "emulator/tools/w2_bab8.py",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "commit": "1131ac47bda1aaf06295e0337d0ccc752b10e729",
+      "path": "docs/decisions/ADR-0004.md",
+      "blob": "24836a3876c4785da30c820f5e1e23d5adfde924"
+    },
+    {
+      "commit": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
+      "path": "research/boot/phase22/REPORT_24WX.md",
+      "blob": "e20079ffbcfe94c7b590f844dfa7a3620890c1f9"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "two identical unmodified stock images matching 524288-byte original baseline; W1/W2 CODE logical views, no live target or public binary"
+    }
+  ],
+  "claims": [
+    "DIAG.8ac@1"
+  ],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "DIAG8AC-original-W1-W2-E8-exact-source-byte-census",
+      "source": [
+        {
+          "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+          "path": "research/boot/diag/original_w1_w2_sfr_e8_8ac.py",
+          "blob": "a9c0f0d682904e457a787afe55edce577798b091"
+        },
+        {
+          "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+          "path": "research/boot/diag/REPORT_DIAG8AC.md",
+          "blob": "ddb7a9f3c384422a14201aea755d13d8f9b2079f"
+        },
+        {
+          "commit": "b68ca12904db09984598e4b00d1e55bee6a1014a",
+          "path": "research/boot/diag/original_e8_write_frontiers_8ab.py",
+          "blob": "52ec4a682be978e41f20d8c1e8388a6e3213e985"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; W1/W2 CODE logical views, no live target or public binary"
+        }
+      ],
+      "command": "python3 -B original_w1_w2_sfr_e8_8ac.py ORIGINAL_OWNER_ZIP; repeat and cmp",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact original two W1 and two W2 CODE logical views scanned for nominated direct E8 opcode byte patterns, with W1 raw false positive at6300 anchored to distinct prior opcode MOV direct43,#E8 at62FF",
+      "actual": "W1 views 44540 and10236 bytes, W2 views 65520 byte-identical. Exact selected W2 raw E8 instructions: reads D4AC/D4C0, restore writes D71E/D72F, immediate writes0031/A968/D4DF/DC55. W1 first view contains raw43E8 at6300 within 62FF 75 43 E8 (MOV direct43,#E8), hence not an actual ORL E8 instruction. W1 second view contains none of selected raw patterns. Other W1/W2 SFR access not excluded. Result byte-identical on second process.",
+      "result_sha256": "9ee14259f6bfe14f09273c3cebaa90114241f092c830c431e6eb8e8a8e71b5d0",
+      "limitations": [
+        "W1 bank0 raw 0x6300 sequence 43 E8 is inside original 0x62FF 75 43 E8 MOV direct43,#E8, not an actual ORL directE8 instruction. Raw opcode search is not an alias-complete decoded CFG. Other W1 direct/indirect SFR references or mask ROM accesses are not excluded.",
+        "W1 and W2 bank views share the single original SPI owner archive; lexical absence and repeated deterministic emulation are not independent physical hardware measurements."
+      ],
+      "oracle": "Exact original CODE slices (4 separate logical views) with enclosing MOV literal byte boundary anchored and exact W2 read/restore/immediate writes",
+      "engine": "Stock immutable owner original-code exact raw opcode-pattern scanner",
+      "negative_controls": [
+        "W1 6300 raw substring is not false-removed",
+        "W2 D4DF direct immediate E8 reference remains in source inventory",
+        "Original W1 byte 62FF is MOV opcode75, not opcode43"
+      ]
+    },
+    {
+      "id": "DIAG8AC-original-native-same-CPU-two-gate-artificial-pre-E8-interposition",
+      "source": [
+        {
+          "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+          "path": "research/boot/diag/original_e8_gate_interpose_8ac.py",
+          "blob": "28d9500fc1af379b1b87c361ac6208d27cb03960"
+        },
+        {
+          "commit": "b68ca12904db09984598e4b00d1e55bee6a1014a",
+          "path": "research/boot/diag/original_e8_save_gates_8ab.py",
+          "blob": "4567e023d45dc8fc10318a5e3ec5847627823b1a"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/core/cpu.c",
+          "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/runner.py",
+          "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+        },
+        {
+          "commit": "3fcd1e8d4da4daad0c1bfa87b4e370147840bf2d",
+          "path": "emulator/tools/w2_bab8.py",
+          "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; W1/W2 CODE logical views, no live target or public binary"
+        }
+      ],
+      "command": "python3 -B original_e8_gate_interpose_8ac.py ORIGINAL_OWNER_ZIP; repeat and cmp",
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native": "ABI15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Original W2 first actual literal LCALL D49F/D4B3 executes native IE-save prefix to but not through unknown SFR E8, then explicitly artificial second PC to another actual literal LCALL in the same native CPU; same-channel latched direct RET, other-channel already-latched RET, and other-channel fresh independent pre-E8 read boundary preserve first frame and IE saved bits",
+      "actual": "14,400 bounded native scenario rows,100800 original first-gate instructions plus57536 original second-gate instructions=158336 original native retired instructions; two W2 views×all15 original first LCALL sites×all15 second sites×4 register banks×4 original IE inputs×2 other-channel latch states. 7232 same-channel second original RET,3584 other-channel already-latched RET (10816 total original second LCALL RET),3584 opposite-channel fresh original prefix reached own D4AC/D4C0 pre-E8 boundary with two native stack frames. No E8 read/write ever executed, original first return frame and saved IE bits exact. Explicit artificial PC interposition marked in every row, full output replay byte-identical.",
+      "result_sha256": "48dbe0e959a3a8236f959c7d9f7e87fb1682e3e181caf2de72ab00a4f7",
+      "limitations": [
+        "The second native stock LCALL site is entered ONLY by explicitly replacing the CPU PC in the snapshot at the first pre-SFR-E8 boundary. This is a counterfactual software-interposition test, not an original naturally reached caller, real interrupt, IRQ source or firmware reentrance proof.",
+        "No original SFR E8 read/write is executed in the artificial interposition experiment; no hardware E8 memory source or controller behavior is modeled. Saved IRAM6E/6F values remain unchanged and no true save/restore completion is claimed.",
+        "Native source gate IE saved-bit relationships are tested under manually selected original PC inputs, IE=00/01/80/81 and other software latch flag states, not measured physical signal/transport state.",
+        "Neither a possible physical IRQ occurring between latch and E8 read nor any physical callback from ISR into D49F/D4B3 is proven; no firmware race, dropped interrupt, USB detach, ATA write loss or power safety effect is inferred."
+      ],
+      "oracle": "Same native original 8051 CPU snapshot preserving SP/IRAM/SFR with ONLY PC manually interposed before actual original E8 instruction; verified original second literal LCALL and true original JB/RET/IE-save prefix outcomes",
+      "engine": "Stock native 8051 ABI15 original two W2 CODE views with explicit PC-only interposition, strict unknown SFR E8 unexecuted",
+      "negative_controls": [
+        "Already-latched same channel does not execute second fresh E8 read",
+        "First channel latch does not cover opposite unlatched channel",
+        "Opposite original fresh channel creates its own native LCALL stack frame"
+      ]
+    },
+    {
+      "id": "DIAG8AC-negative-W1-raw-candidate",
+      "source": [
+        {
+          "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+          "path": "research/boot/diag/original_w1_w2_sfr_e8_8ac.py",
+          "blob": "a9c0f0d682904e457a787afe55edce577798b091"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; W1/W2 CODE logical views, no live target or public binary"
+        }
+      ],
+      "command": "python3 -B original_w1_w2_sfr_e8_8ac.py ORIGINAL_OWNER_ZIP --wrong-W1-literal-E8-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "False claim W1 raw43E8 at6300 nonexistent",
+      "actual": "Incorrect software oracle rejected by AssertionError exit1 on private original repeatable script",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; no real hardware event/negative sample"
+      ],
+      "oracle": "Deliberate incorrect interpretation",
+      "engine": "Original W1/W2 code scanner or original native 8051 ABI15",
+      "negative_controls": [
+        "Deliberately incorrect oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AC-negative-W2-missing-immediate",
+      "source": [
+        {
+          "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+          "path": "research/boot/diag/original_w1_w2_sfr_e8_8ac.py",
+          "blob": "a9c0f0d682904e457a787afe55edce577798b091"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; W1/W2 CODE logical views, no live target or public binary"
+        }
+      ],
+      "command": "python3 -B original_w1_w2_sfr_e8_8ac.py ORIGINAL_OWNER_ZIP --wrong-W2-opcode-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "False claim original W2 lacks D4DF MOV E8,#02",
+      "actual": "Incorrect software oracle rejected by AssertionError exit1 on private original repeatable script",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; no real hardware event/negative sample"
+      ],
+      "oracle": "Deliberate incorrect interpretation",
+      "engine": "Original W1/W2 code scanner or original native 8051 ABI15",
+      "negative_controls": [
+        "Deliberately incorrect oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AC-negative-W1-instruction-boundary",
+      "source": [
+        {
+          "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+          "path": "research/boot/diag/original_w1_w2_sfr_e8_8ac.py",
+          "blob": "a9c0f0d682904e457a787afe55edce577798b091"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; W1/W2 CODE logical views, no live target or public binary"
+        }
+      ],
+      "command": "python3 -B original_w1_w2_sfr_e8_8ac.py ORIGINAL_OWNER_ZIP --wrong-W1-decode-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "False claim original W1 62FF opcode43 begins ORL E8",
+      "actual": "Incorrect software oracle rejected by AssertionError exit1 on private original repeatable script",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; no real hardware event/negative sample"
+      ],
+      "oracle": "Deliberate incorrect interpretation",
+      "engine": "Original W1/W2 code scanner or original native 8051 ABI15",
+      "negative_controls": [
+        "Deliberately incorrect oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AC-negative-same-gate-reads-E8",
+      "source": [
+        {
+          "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+          "path": "research/boot/diag/original_e8_gate_interpose_8ac.py",
+          "blob": "28d9500fc1af379b1b87c361ac6208d27cb03960"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; W1/W2 CODE logical views, no live target or public binary"
+        }
+      ],
+      "command": "python3 -B original_e8_gate_interpose_8ac.py ORIGINAL_OWNER_ZIP --wrong-reentry-reads-E8-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "False claim second same-channel gate has fresh E8 read",
+      "actual": "Incorrect software oracle rejected by AssertionError exit1 on private original repeatable script",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; no real hardware event/negative sample"
+      ],
+      "oracle": "Deliberate incorrect interpretation",
+      "engine": "Original W1/W2 code scanner or original native 8051 ABI15",
+      "negative_controls": [
+        "Deliberately incorrect oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AC-negative-shared-latch",
+      "source": [
+        {
+          "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+          "path": "research/boot/diag/original_e8_gate_interpose_8ac.py",
+          "blob": "28d9500fc1af379b1b87c361ac6208d27cb03960"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; W1/W2 CODE logical views, no live target or public binary"
+        }
+      ],
+      "command": "python3 -B original_e8_gate_interpose_8ac.py ORIGINAL_OWNER_ZIP --wrong-shared-latch-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "False claim first channel latch also protects second channel",
+      "actual": "Incorrect software oracle rejected by AssertionError exit1 on private original repeatable script",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; no real hardware event/negative sample"
+      ],
+      "oracle": "Deliberate incorrect interpretation",
+      "engine": "Original W1/W2 code scanner or original native 8051 ABI15",
+      "negative_controls": [
+        "Deliberately incorrect oracle rejected"
+      ]
+    },
+    {
+      "id": "DIAG8AC-negative-nested-frame",
+      "source": [
+        {
+          "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+          "path": "research/boot/diag/original_e8_gate_interpose_8ac.py",
+          "blob": "28d9500fc1af379b1b87c361ac6208d27cb03960"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-stock-original-binaries_only.zip private DIAG scratch",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "two identical unmodified stock images matching 524288-byte original baseline; W1/W2 CODE logical views, no live target or public binary"
+        }
+      ],
+      "command": "python3 -B original_e8_gate_interpose_8ac.py ORIGINAL_OWNER_ZIP --wrong-frame-oracle",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "expected_trap",
+      "exit_code": 1,
+      "expected": "False claim fresh second native LCALL lacks an additional 8051 stack frame",
+      "actual": "Incorrect software oracle rejected by AssertionError exit1 on private original repeatable script",
+      "result_sha256": null,
+      "limitations": [
+        "Expected false-oracle software rejection; no real hardware event/negative sample"
+      ],
+      "oracle": "Deliberate incorrect interpretation",
+      "engine": "Original W1/W2 code scanner or original native 8051 ABI15",
+      "negative_controls": [
+        "Deliberately incorrect oracle rejected"
+      ]
+    }
+  ],
+  "limitations": [
+    "W1 bank0 raw 0x6300 sequence 43 E8 is inside original 0x62FF 75 43 E8 MOV direct43,#E8, not an actual ORL directE8 instruction. Raw opcode search is not an alias-complete decoded CFG. Other W1 direct/indirect SFR references or mask ROM accesses are not excluded.",
+    "The second native stock LCALL site is entered ONLY by explicitly replacing the CPU PC in the snapshot at the first pre-SFR-E8 boundary. This is a counterfactual software-interposition test, not an original naturally reached caller, real interrupt, IRQ source or firmware reentrance proof.",
+    "No original SFR E8 read/write is executed in the artificial interposition experiment; no hardware E8 memory source or controller behavior is modeled. Saved IRAM6E/6F values remain unchanged and no true save/restore completion is claimed.",
+    "Native source gate IE saved-bit relationships are tested under manually selected original PC inputs, IE=00/01/80/81 and other software latch flag states, not measured physical signal/transport state.",
+    "W1 and W2 bank views share the single original SPI owner archive; lexical absence and repeated deterministic emulation are not independent physical hardware measurements.",
+    "Neither a possible physical IRQ occurring between latch and E8 read nor any physical callback from ISR into D49F/D4B3 is proven; no firmware race, dropped interrupt, USB detach, ATA write loss or power safety effect is inferred.",
+    "ADR0004 EQ1/2 physical work NOT ADMITTED, EQ3 BLOCKED, G0/G3 and four formal F03/F05 findings and W08 candidate export hold unchanged. No hardware operation or firmware modification."
+  ],
+  "negative_results": [
+    "W1 original raw43E8 at6300 is a false ORL E8 opcode hit contained within original MOV direct43,#E8 at62FF; no qualified true W1 E8 direct instruction is claimed, and nonliteral/ROM/other opcode classes untested.",
+    "A second original D49F/D4B3 call during first pending E8 read is an explicit artificial PC-only intervention, not an actual original ISR, hardware interrupt or known physical reentrance.",
+    "No SFR E8 read/write was executed or modeled, so no full native first E8 save→DC55→D713/D724 restore, silicon register map, USB/SATA/power behavior or EQ readiness can be inferred.",
+    "EQ1 stock-only experimental hardware not admitted, EQ2 not admitted, EQ3 blocked; original G0/G3 and AUDIT F03/F05 findings retained."
+  ],
+  "consumers": [
+    "LEAD",
+    "AUDIT",
+    "INT",
+    "W01",
+    "EMU",
+    "GHIDRA",
+    "CLASSIC",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "2114496d9547e5993385fe2886c2724470e8ace3",
+    "path": "research/boot/diag/HANDOFF.md",
+    "blob": "a33ce36867b3b55d9ec094dd925cdcd71fef198b"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
