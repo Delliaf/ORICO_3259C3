@@ -11,8 +11,8 @@
     8,
     17
   ],
-  "verified_checkpoint": "e4e27dc19beab5c2179120d3c8129b09e1bcb593",
-  "observed_head": "e4e27dc19beab5c2179120d3c8129b09e1bcb593",
+  "verified_checkpoint": "82c3b0923ba1e0a9e6cac4936a55267581398001",
+  "observed_head": "82c3b0923ba1e0a9e6cac4936a55267581398001",
   "owned_paths": [
     "research/recovery/classic/"
   ],
@@ -357,7 +357,7 @@
   ],
   "goal": "Smallest safe original-based NAS Edition Classic for owner JMS561U/project0565/105.1.0.7. Data integrity first. Preserve explicit STOP/FLUSH/parking/protection; truthful errors, correct identity, independent recovery, Always On and coherent cache/UNMAP. W08 packs; AUDIT reviews; OWNER release.",
   "understanding": "Standalone F07 changes W2 CPU6A99 20 1A 03→02 6B 37 in both banks (6 payload,32 metadata). 019 proves source-produced synthetic-gated execution through F07; 020 proves bounded 7CDD original caller register reconvergence after transient DPL/DPH/PSW-parity/ACC divergence. 021 ORIGINAL RESET 64 native model foreground turns never reaches F07 and both images match there. Real timer/idle hours, interrupts, hardware bus/rails/parking and independence not modeled. Historical exact candidate exists, but first physical installation requires EQ1 external backup/EQ2 restore success and separate EQ3 scope/AUDIT/owner consent. No ETA derived. Do not mix with full NAS Edition target and W08 Native linker gaps. Owner first-trial priority now HDD/SSD only. Existing EXP01 identity manifest exact dry-run verified, may remove 0001 SSD while leaving 0000 unknown. Correct per-port RPM from ATA IDENTIFY word217 not yet proven; no forced RPM/hardcoded HDD. W08 export held, EQ1/2 NOT ADMITTED EQ3 BLOCKED.",
-  "current_state": "Owner current stock before.zip analyzed: second physical ORICO bay intentionally EMPTY. sg_scan has PD1 external USB 4TB only (Windows Get-PhysicalDisk MediaType SSD), PD0 unrelated NVMe, PD2 absent expected exit69. PD1 VPD0 supports bdc B1 but sg_vpd bdc exits 97 invalid probably STANDARD INQUIRY response; actual VPD B1 byte content not established. New v2 read-only PowerShell tool enumerates current USB PDn and skips absent devices, optional fixed raw INQUIRY 12 01 B1 00 24 00 with request36. Evidence saved in sanitized CLASSIC report, no serials copied; owner raw command not run. Owner asked not to be questioned about SPI backup again. Identity-only EXP01 candidate dry-run SHA e46835f9... still cannot guarantee Windows HDD; no flash/export/stage promotion.",
+  "current_state": "CLASSIC 022: owner actual Win11 ORICO PD1 with single installed rotating 4TB HDD performed SCSI raw read-only INQUIRY EVPD B1 CDB 12 01 B1 00 24 00 allocation36. SCSI GOOD, received36, bytes0..7=00 B1 00 3C 00 01 00 02. Page B1 advertises length60+header4=64, only first36 captured; bytes4..5=0001 conclusively nonrotating / SSD advertised by stock bridge. Prior user Windows Get-PhysicalDisk MediaType SSD establishes separately same defect, not atomic. sg_vpd decoded B1 error97 not reason page unsupported in general; raw36 works, length/transport mismatch still unproven. Owner bay2 empty, no PD2. B1 source decoder strict4/4 bad samples rejected, 3/3 synthetic RPM mutants, source sha d05d9a8..., JSON sha a28bf8c...; saved in 022 report and schema RESULT. Identity F01/F02 exact existing dry-run e46835... may produce unknown0000, not guaranteed Win11 HDD. No firmware export, hardware work, EQ gate changes. Do not ask again for SPI backup as user instructed.",
   "active_tasks": [
     "Legacy issue #5/PR11 CLASSIC; owner prioritizes Always On; existing F05 ownership and other Classic safety dependencies retained. No new TASK ID."
   ],
@@ -382,7 +382,8 @@
     "021 source-only native stock vs historical exact F07 candidate original reset W2 ordinary foreground: 4 paired contexts × 64 turns each image, two internal full passes × two exact external invocations, full PC/IRAM/SFR/XDATA/UART equality, zero 6A99 hits; targeted no-activation result and first-flash prerequisite boundaries documented without another fake long-duration idle clock.",
     "Owner-directed HDD/SSD-only first-flash preflight: verified deterministic exact existing EXP01 identity profile with original owner source, W08 pinned builder, output SHA e46835f9..., 4 W2 CODE bytes+32 metadata, no export; published IDENTITY-ONLY-FIRST-TRIAL-PREFLIGHT-20261204.md and documented actual B1 unknown limitation.",
     "Owner-directed standard read-only SCSI B1 USB verification plan and optional Windows PowerShell before/after script authored and pinned in PR11, with explicit PDn mapping/unsupported page handling; no host test or device operation.",
-    "Sanitized owner uploaded before.zip exact per-file review: only PD1 USB 4TB reported SSD, PD0 host NVMe, bay2 intentionally empty so PD2 exit69 expected; PD1 supported-page B1 advertised but sg_vpd B1 exit97 malformed. Authored v2 read-only Windows SCSI diagnostic auto-skipping absent PDn and optionally raw 36-byte B1 standard INQUIRY, verified PD1-only scan pattern against actual owner evidence."
+    "Sanitized owner uploaded before.zip exact per-file review: only PD1 USB 4TB reported SSD, PD0 host NVMe, bay2 intentionally empty so PD2 exit69 expected; PD1 supported-page B1 advertised but sg_vpd B1 exit97 malformed. Authored v2 read-only Windows SCSI diagnostic auto-skipping absent PDn and optionally raw 36-byte B1 standard INQUIRY, verified PD1-only scan pattern against actual owner evidence.",
+    "CLASSIC 022 real owner stock hardware SCSI VPD B1 original input: SCSI Good,36B, exact page B1 header 00B1003C, nominal medium rotation 0001 nonrotating; source-only strict ASCII parser,4 rejected invalid oracles,3 synthetic field value controls, sanitized JSON and technical result persisted. This replaces earlier uncertainty that VPD B1 may not work due to sg_vpd97; raw36 proves it serves correct page."
   ],
   "unfinished": [
     "Actual cold boot and autonomous reset/reconnect event admission; independent original/candidate compatibility, CODE/ABI placement and W08 qualification.",
@@ -393,7 +394,8 @@
     "Physical actual stock idle mechanism and naturally produced F07 producer/trigger; cannot infer edit efficacy from 64 instruction-turn native boot where no 6A99 hit. Requires independent evidence or separately permitted physical stage later.",
     "Minimal identity-only experimental first physical application is NOT ready: no independent external SPI backup/restore (EQ1/2) and no qualified guaranteed HDD B1 producer. Before first candidate EQ3 obtain stage-specific LEAD/AUDIT/W08 OWNER approval. Do not equate media unknown with Windows HDD.",
     "Owner-machine dry run of read-only sg_vpd B1 per ORICO LUN not yet performed; Windows sg3_utils pass-through compatibility unknown, and bridge may not expose B1. Runtime PowerShell script not tested on Windows.",
-    "Owner-supplied PD1 sg_vpd B1 returns exit97 malformed (probably STANDARD INQUIRY), although supported VPD page0 lists bdc. Need one bounded raw read-only INQUIRY to establish actual bytes or pass-through issue; no actual 0xB1 code can be inferred."
+    "Owner-supplied PD1 sg_vpd B1 returns exit97 malformed (probably STANDARD INQUIRY), although supported VPD page0 lists bdc. Need one bounded raw read-only INQUIRY to establish actual bytes or pass-through issue; no actual 0xB1 code can be inferred.",
+    "Exact physical ATA IDENTIFY Word217 accepted from selected HDD and original W2 RPM cache producer, to make a correct B1 HDD value rather than 0000 unknown, not demonstrated; actual Windows after modified firmware absent."
   ],
   "discarded_hypotheses": [
     "Do not globally suppress D695, reset, STOP/FLUSH, or set mode0E; no guessed rail or fixed RPM/TRIM inference.",
@@ -417,14 +419,16 @@
     "021 native original W2 64 foreground turns are model instruction cycles, NOT wall-clock idle, physical disk spindle stop or a natural USB/IRQ admission to F07. Matching states there is non-activation evidence, not full G2 qualification.",
     "Existing exact F01/F02 dry-run identity image only suppresses B1=0001 false-SSD in scoped fixtures; may leave 0000 unknown and cannot guarantee Windows MediaType=HDD. Separate G3 stock restore and physical experiment not yet run.",
     "Read-only standard SCSI INQUIRY EVPD page B1 is bridge-advertised and must be correlated with Get-PhysicalDisk (driver) and if possible actual ATA word217. USB FA stock readback is not external unbrick/restore. User's stated intent does not resolve flash chip electrical safety or independent stage approval.",
-    "Owner bay 2 is intentionally empty; sg_vpd PD2 exit69 is not firmware/disk failure. No raw sg_raw B1 reply provided yet; Windows 4TB MediaType SSD established from original."
+    "Owner bay 2 is intentionally empty; sg_vpd PD2 exit69 is not firmware/disk failure. No raw sg_raw B1 reply provided yet; Windows 4TB MediaType SSD established from original.",
+    "Owner real SCSI raw B1 return is only 36 of 64 advertised bytes; byte4..5 are fully present and meaningful but entire page tail unavailable. Direct hardware stock B1=0001 does not prove modified F01/F02 will make Windows MediaType HDD."
   ],
   "open_questions": [
     "Real host tag and queue-generation producers, actual IRQ admission, counter semantics and index stability; actual response delivery and durable media behavior.",
     "Verified physical bay mapping, fresh accepted IDENTIFY, GPIO rail semantics, complete CODE/ROM/ABI.",
     "Find ordinary original event, W2 turn and IRQ admission to 7702/7CCF; assess any preemption before 5905/5AEB and genuine XDATA3400 first-helper provenance.",
     "How and when original physical idle event reaches CPU6A99, since original 64-turn native W2 reset foreground in 021 never visits it; is there an independently measured status/timer/IRQ path?",
-    "Owner wants first flash to ensure Win11 HDD rather than SSD: demonstrate real physical selected IDENTIFY word217 and SCSI B1 correct nonzero RPM per bay, or prove that B1=0000 suffices for Windows under actual driver; do NOT claim from current original source alone."
+    "Owner wants first flash to ensure Win11 HDD rather than SSD: demonstrate real physical selected IDENTIFY word217 and SCSI B1 correct nonzero RPM per bay, or prove that B1=0000 suffices for Windows under actual driver; do NOT claim from current original source alone.",
+    "Why sg_vpd decoded B1 returned malformed 97 while real sg_raw EVPD pageB1 36-byte allocation returns correct 00B1 header and 0001 RPM? Could be allocation length/command path; do not assert root cause."
   ],
   "consumed_results": [],
   "tests": [
@@ -667,6 +671,62 @@
       "negative_controls": [
         "Source/firmware and owner original ZIP pins verified fail closed by imported CLASSIC 020 helper. Expected source-produced 6A99 activity is NOT asserted as positive; the direct hit counter rejects any unexpected entry."
       ]
+    },
+    {
+      "id": "CLASSIC-OWNER-STOCK-B1-RAW36-01",
+      "source": [
+        {
+          "path": "research/recovery/classic/parse_usb_b1_sgraw.py",
+          "commit": "747ea92ed2aec793d9a5d040cf6c9f402dd272b7",
+          "blob": "61e71496575b37fe0045f9740495686766b4fb6b"
+        },
+        {
+          "path": "research/recovery/classic/USB-B1-OWNER-RAW36-RESULT.json",
+          "commit": "b89a299efdf77c35134869d93f292975882382c4",
+          "blob": "59e0b390d30e47590512298f81791e9b8f045360"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "Owner provided exact Windows PowerShell stdout from ./sg_raw --readonly --request=36 PD1 12 01 B1 00 24 00; offline parser 'python3 parse_usb_b1_sgraw.py <transcribed-owner-sanitized-sgraw-log>'; 4 malformed oracle and 3 synthetic rotation mutants in isolated CLASSIC scratch",
+      "tool_versions": {
+        "host": "owner Windows sg3_utils SCSI GOOD (reported by owner)",
+        "offline": "Python3.12.3 parser on CLASSIC VM",
+        "processor": "no SCSI device access"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Raw SCSI GOOD page B1 header must be 00 B1 00 3C, byte4–5 must be interpreted exactly; failed sg_vpd path must not be used to guess actual B1; raw transfer may be partial.",
+      "actual": "Owner raw response Good 36 bytes, prefix 00 B1 00 3C 00 01 00 02; page length60 (total64), first36 only, byte4–5 0001 = nonrotating / SSD. Four distinct bad samples fail strict parsing, three synthetic replacement values classify as expected (not physical observations). Full original/candidate differential NOT RUN.",
+      "result_sha256": "a28bf8c958be7da7701baa6ef2a59ece4b94e0bcaf30235b43e3e8f57badda5c",
+      "limitations": [
+        "Raw owner physical INQUIRY B1 is 36-byte prefix while page header declares 64 bytes; entire B1 page not captured, but nominal rotation bytes4–5 are fully present.",
+        "Original live stock image returns B1 rotation 0001 non-rotating; this is direct original bridge output, not proof why controller derived it or which ATA IDENTIFY state was accepted.",
+        "Prior Windows MediaType=SSD observed separately from earlier owner before.zip, not independently paired atomically with raw B1 sample.",
+        "Prior sg_vpd decoded/hex exit97 is path or length dependent; root cause not independently demonstrated, despite direct raw36 GOOD.",
+        "CLASSIC offline parser mutations and negative tests are source-only. Historical exact F01/F02 image predicted B1 0000 under synthetic zero RPM cache but no modified hardware was observed; Windows HDD after modification unknown.",
+        "No firmware file export, physical flash, external programmer backup/restore or independent EQ1/EQ2/EQ3 admission; owner has one HDD installed and second bay empty."
+      ],
+      "oracle": "Exact owner-provided raw SCSI response plus normative B1 page structure and nominal rotation bytes4–5; offline parser validates length, page code, byte offsets and SCSI GOOD. No claim Windows classification relies exclusively on this field.",
+      "engine": "Python3.12.3 strict sg_raw ASCII parser only; owner original sg3_utils command already run outside this engine",
+      "negative_controls": [
+        "Non-GOOD SCSI status",
+        "Wrong VPD page code",
+        "Declared vs received length mismatch",
+        "Misordered hex-address block; synthetic RPM values 0000/1518/1C20 are only offline interpretation tests"
+      ]
     }
   ],
   "blockers": [
@@ -678,8 +738,23 @@
     "W06 physical board mapping and isolated measurement not authorized/established; actual DIAG050 read-only evidence reconciled but not rail or nonvolatile proof.",
     "019 scoped 7CDD four-SFR difference remains factual, but 020 proves native reconvergence at both selected first-consumer frontiers. Global IRQ/ROM/original caller liveness still unqualified; NOT a new formal AUDIT blocker or release clearance."
   ],
-  "next_action": "First user step (no additional SPI inquiries/questions): optional direct read-only PD1 standard SCSI INQUIRY `sg_raw --readonly --request=36 PD1 12 01 B1 00 24 00`, or v2 script `-Devices PD1 -Stage before -ProbeRawB1` only once; analyze observed raw bytes or failure, distinguish VPD B1 advertised from valid B1 content. Owner has only one HDD inserted; never test PD2 as if present. Next evidence for actual HDD classification remains B1/Windows before-after and ATA Word217 physical mapping, not firmware patch success assumption. EQ authorization unchanged; do not push modified flash image.",
+  "next_action": "Highest-priority user goal now established with direct physical original: ORICO stock USB VPD B1 byte4..5=0001 nonrotating SSD for real rotating HDD on PD1, 36-byte partial SCSI GOOD, page reports 64B total. Coordinate W01/W02/GHIDRA per-port ATA IDENTIFY Word217 stage/cache and native SCSI VPD B1 branch to design a sound HDD-positive correction. Existing identity F01/F02 can produce unknown0000 not guaranteed Win11 HDD; do not claim first modified image fixed. After distinct approved physical trial, do exactly one same sg_raw readonly36 B1 plus Get-PhysicalDisk MediaType (Windows PDn may renumber) to compare. sg_vpd bdc97 remains page length or path issue unproven. Do not ask owner about SPI backup again. EQ1/2 NOT ADMITTED EQ3 BLOCKED, W08 export hold/four AUDIT blockers OPEN.",
   "details": [
+    {
+      "path": "research/recovery/classic/parse_usb_b1_sgraw.py",
+      "commit": "747ea92ed2aec793d9a5d040cf6c9f402dd272b7",
+      "blob": "61e71496575b37fe0045f9740495686766b4fb6b"
+    },
+    {
+      "path": "research/recovery/classic/USB-B1-OWNER-RAW36-RESULT.json",
+      "commit": "b89a299efdf77c35134869d93f292975882382c4",
+      "blob": "59e0b390d30e47590512298f81791e9b8f045360"
+    },
+    {
+      "path": "research/recovery/classic/USB-B1-OWNER-ACTUAL-STOCK-022-HANDOFF.md",
+      "commit": "22cbfd4105990e4c160f8d143748a70e60ee3e02",
+      "blob": "f542bf83c3f80e6ea547aef34c5eef4b14636315"
+    },
     {
       "path": "research/recovery/classic/diag_hdd_identity_readonly_v2.ps1",
       "commit": "f85d07339d1617e3de4d52bc3745bd0934ed4750",
