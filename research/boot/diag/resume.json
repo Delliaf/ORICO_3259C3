@@ -11,7 +11,7 @@
     17
   ],
   "verified_checkpoint": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
-  "observed_head": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+  "observed_head": "d01222a12e12aae496c3115c2e3c9f03010f6bcd",
   "owned_paths": [
     "research/boot/diag/"
   ],
@@ -632,7 +632,7 @@
   ],
   "goal": "Bounded reproducible owner-authorized read-only diagnostics and correlation with original execution; protect data first.",
   "understanding": "Original 0565/105.1.0.7, W2 logical XDATA vs MMIO vs image view distinct. Published 021 exact Flash backup, 030 five new scoped observations. Owner-local inputs remain private. Current role DIAG; LEAD assigns tasks; INT/AUDIT independently review, INFRA owns lifecycle. W01 same branch separate paths, CAS fast-forward only.",
-  "current_state": "DIAG.8z: native stock W2 1280 two-original-IRQ conditional/always explicit re-request original CPU retained,2144 native IRQ entries59424 steps, W1C hypothetical status11 bit0 then bit4 second;640 native original trailing ISR7CFC auxiliary paths13472 instructions,96 original software bit7D/7C/75 triplet changes when bit0 and IRAM34/47 match;512 native original 858E software MOVX 7CFC=01 then synthetic IRQ at8594 pre-DED7,11968 steps, ordinary vs hypothetical W1C effects diverge, 12 exact 7CFC DPTR sites. Aggregate2432 scenarios84864 original steps,3 exact report replays,7 false oracles rejected. No physical hardware semantics or real IRQ delivery proven; EQ1/EQ2 not admitted.",
+  "current_state": "DIAG.8aa original genuine two LCALL858E callsites (4BAF/C7E2) native direct upstream code 1280/39040 steps,1152 nested DED7 completed; same CPU native caller→software7CFC→synthetic IRQ before DED7→real caller return 2048/106240,256 conditional original ISR bit triad changes erased by DED7; correct D713 separate from D724: C7DC→D713 bit08 clear1024 callbackBB21, bit08 set2048 strict atomic SFR E8 at D71E, total3072/97280; D724 two distinct literal caller roots 256/1152,128 native return vs128 strict E8 D72F; natural original reset finite 4 profiles256 turns/185600 shows zero 858E/caller entries under selected model inputs only. Five exact repeated result files,6660 bounded scenarios/429312 original machine steps,13 negative wrong-oracle controls exit1. Hardware E8, IRQ and XDATA status unknown, EQ1/2 not admitted.",
   "active_tasks": [
     "legacy #1 DIAG, PR14; no assigned new TASK ID"
   ],
@@ -669,7 +669,8 @@
     "DIAG.8w: native original vector43/8721 ISR through RETI, original x35B2 producer, single-session ISR→7CDD→7F5D→D903 conditional causality, 2432 cases/70496 steps",
     "DIAG.8x original PC8663 SETB EA 04→84 and natural scheduler bit10/pointer runtime; native state-preserving fork simulated IRQ refusal/admission; direct 7CE0/7CD0/7CD4 literal status sources",
     "DIAG.8y: original native first-EA DD22 event guard erase time window and two explicit XDATA7CE0 ack semantics; 832 native test states, 4 mutants rejected",
-    "DIAG.8z: two original IRQ requests on single native CPU, source-qualified original XDATA7CFC software writer at858E/8593, original IRQ aux flag7D/7C/75 path, compare hypothetical ordinary vs W1C models"
+    "DIAG.8z: two original IRQ requests on single native CPU, source-qualified original XDATA7CFC software writer at858E/8593, original IRQ aux flag7D/7C/75 path, compare hypothetical ordinary vs W1C models",
+    "DIAG.8aa: real stock 858E LCALL callers and XDATA source/D ED7 return, native explicit IRQ flag erase, distinguish D713/D724 and strict E8 frontiers, finite natural no-hit audit"
   ],
   "unfinished": [
     "Actual autonomous timer admission, clock producer, original setter/commit and reconnect execution chain",
@@ -721,7 +722,8 @@
     "Original vector43 IRQ source, IE-bit2 mapping, pending status byte payloads, timing and IRAM34/47 bit-input values are explicitly synthetic and not measured hardware.",
     "Original PC858E executable software MOVX x7CFC=01 exists in verified stock binary, but no ordinary reset/caller/IRQ ingress to PC858E or host event linking it to ISR was established; source experiment halts before DED7.",
     "Literal MOV DPTR,#7CFC search across original W2 views finds twelve exact raw opcode substrings; not decoded alias-complete, ROM interface/hardware/DMA/indirect writes remain open.",
-    "Two logical views, native ABI15 CPU and same original stock binary are reused, replay determinism plus false oracle failures do not independently validate hardware."
+    "Two logical views, native ABI15 CPU and same original stock binary are reused, replay determinism plus false oracle failures do not independently validate hardware.",
+    "8aa real upstream original callers are entered from manually selected PCs and synthetic XDATA/IRAM values, not from observed physical reset/event; same CPU source→IRQ experiment requests hypothetical vector43 IE-bit2 at original PC8594. SFR E8 is intentionally unmodeled and strict atomic traps at D71E/D72F block path completion; do not infer E8 physical behavior."
   ],
   "open_questions": [
     "Which physical discovery event/selector maps to observed logical LUN? W01 J3w AEA8/first query unresolved.",
@@ -1156,7 +1158,7 @@
   "blockers": [
     "Operational waiting exit and inter-window exchange not established; physical qualification and formal gates unchanged."
   ],
-  "next_action": "Investigate independently ordinary original upstream entry to PC858E and silicon side effects/ownership for XDATA7CFC/XDATA7CE0; determine actual IE bit2 vector source and IRQ auto-ack semantics without asserting synthetic re-request is real. EQ1/EQ2 remain documentary NOT ADMITTED.",
+  "next_action": "Investigate true hardware role of SFR E8 and exact source/silicon mappings for D713 and D724 (do not skip atomic traps); seek real original upstream stimulus to 4B91/C7DC and independent x7CFC/7CE0 IRQ delivery evidence. EQ1 stock-only paper remains NOT ADMITTED.",
   "details": [
     {
       "commit": "8056a8a1718570b5f2a255c614d53940f7ea2672",
