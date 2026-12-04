@@ -9,8 +9,8 @@
     1,
     17
   ],
-  "verified_checkpoint": "37eea3ddcea2907e70f369cadb4d804a8894aaa2",
-  "observed_head": "37eea3ddcea2907e70f369cadb4d804a8894aaa2",
+  "verified_checkpoint": "f8d1c952bd17ec7954e9bcd85500da4952aaf370",
+  "observed_head": "6def87bf89d3bcfa4ebc32be915b44a2320b6a36",
   "owned_paths": [
     "research/boot/ except research/boot/diag/"
   ],
@@ -73,7 +73,7 @@
   ],
   "goal": "Faithful reconstruction of original JMS561U/0565 105.1.0.7 W1/W2, including original faults, through semantic C/ASM, HAL, scheduler, ROM ABI and qualified target build. Correction experiments separate; W05/CLASSIC and W08 own placement and image changes.",
   "understanding": "Original W2 views match; machine lift is not independent semantic source. W1 codec/inner checksums previously verified. Context discovery selector and stored context differ; actual physical mapping not proven. J3q connected reset-clear->double IDENTIFY->capacity->B1 showed zero RPM writes after reset in tested chain; TRIM override explains conditional false SSD. J3r separate experimental corrected RPM policy, not patched firmware.",
-  "current_state": "Phase24W complete: all 4 remaining ordinary direct D4B3 callers C27D/CC8E/D211/D5ED each verified 768 same-CPU cases; 3072 exact total,442368 steps, two matching original backups, 2 byte-oracle mutations detected. CRITICAL CC8E AB00 dual-DPTR reverse copy6300→342C (initial wrong direction rejected), then 6312→343C before D3CD zero. C27D inverse342C→6300 and dynamic3513 header. Phase24X 384 persistent CPU/XDATA two-command sessions,768 calls,145536 original steps; both backups exact and latch re-arms without state reseed. Exact semantic C compiles SDCC4.5 individual small/large. All7 ordinary lexical direct D4B3 sites now have bounded original-reference paths; actual parent IRQ/USB/DMA ownership unknown. DIAG8AA advanced 858E/7CFC/E8 parent-provenance research independently; no asserted equivalence to W01 D4B3 owner. Phase24Y pinned original W2 ordinary lexical parent map:19 exact LCALL/LJMP edges (C27D7/CC8E8/D2112/D5ED2), CC8E seven 7098-bit0 gates plus exceptional B71C 7098-bit5 AND 632C-bit1-clear, D5ED both7E09-zero gates. Two static incorrect oracles rejected; no actual parent event provenance.",
+  "current_state": "Phase24W complete: all 4 remaining ordinary direct D4B3 callers C27D/CC8E/D211/D5ED each verified 768 same-CPU cases; 3072 exact total,442368 steps, two matching original backups, 2 byte-oracle mutations detected. CRITICAL CC8E AB00 dual-DPTR reverse copy6300→342C (initial wrong direction rejected), then 6312→343C before D3CD zero. C27D inverse342C→6300 and dynamic3513 header. Phase24X 384 persistent CPU/XDATA two-command sessions,768 calls,145536 original steps; both backups exact and latch re-arms without state reseed. Exact semantic C compiles SDCC4.5 individual small/large. All7 ordinary lexical direct D4B3 sites now have bounded original-reference paths; actual parent IRQ/USB/DMA ownership unknown. DIAG8AA advanced 858E/7CFC/E8 parent-provenance research independently; no asserted equivalence to W01 D4B3 owner. Phase24Y pinned original W2 ordinary lexical parent map:19 exact LCALL/LJMP edges (C27D7/CC8E8/D2112/D5ED2), CC8E seven 7098-bit0 gates plus exceptional B71C 7098-bit5 AND 632C-bit1-clear, D5ED both7E09-zero gates. Two static incorrect oracles rejected; no actual parent event provenance. Phase24Z source-composed 12B submit/16B completion confirms stale-tail, cross-owner overwrite and 6312 snapshot-before-clear under artificial schedules (5 cases,3 mutants). Phase24AA DD9A/B8D0 source composition proves status343A is drawn from mail630E, not written by DD9A; synthetic readiness bit0 + stale 0x40 can select D883 (6 cases,4 mutants). Neither proves true silicon scheduling, status freshness failure or new original-native replay; physical, ABI, firmware holds unchanged.",
   "active_tasks": [
     "Legacy issue #1 / PR14 reconstruction; formal TASK sequence reserved by LEAD, not assigned here."
   ],
@@ -104,12 +104,15 @@
     "24V B2EA third direct D4B3 callsite, 12-byte distinct342C descriptor, fixed0F header,768 exact comparisons and negative controls.",
     "24W all remaining four direct D4B3 handlers original-reference bounded (3072 cases), reverse CC8E dual-DPTR copy found and corrected; two mutations rejected; SDCC small/large exact compile.",
     "24X connected C27D↔CC8E reverse buffer roundtrip 384 sessions/768 calls with retained CPU/IE/E8/XDATA and exact two-backup results.",
-    "24Y 19 exact original W2 lexical parent entries with guarded CC8E/D5ED classification and two negative static controls."
+    "24Y 19 exact original W2 lexical parent entries with guarded CC8E/D5ED classification and two negative static controls.",
+    "24Z synthetic source-composition shared W2 mailbox freshness: five scenarios and three rejected mutants; no native/hardware claim.",
+    "24AA synthetic source-composition DD9A/B8D0 ready/stale-status boundary: six scenarios, four rejected mutants; physical status producer unknown."
   ],
   "unfinished": [
     "Trace actual parent entry/event producer for CC8E 7098-bit0 and exceptional7098-bit5/632C-bit1, plus D5ED 7E09-zero, under original CPU with explicit origin and independent EMU/DIAG corroboration.",
     "Determine memory ownership/producer for 6300..6312, 342C..343C and 3513 across actual two-way C27D/CC8E paths; no external DMA/USB/IRQ acknowledgement yet.",
-    "Independent native-original replay, indirect/ROM callers, full target IRQ/HAL ABI/ROM placement/worst-case stack, physical and F03/F05/export qualification remain OPEN."
+    "Independent native-original replay, indirect/ROM callers, full target IRQ/HAL ABI/ROM placement/worst-case stack, physical and F03/F05/export qualification remain OPEN.",
+    "Recover real original/ROM/IRQ producers and reset effects for XDATA7098 bit0/bit5, 632C bit1 and 7018=21; prove 630C..630F and 6312 response freshness and serial command ownership, or fail closed."
   ],
   "discarded_hypotheses": [
     "TRIM alone determines disk type (J3q/J3r).",
@@ -1124,6 +1127,79 @@
         "uniform CC8E 7098 bit0 gate incorrectly expected8 rejected",
         "incorrect same dual-DPTR orientation oracle rejected"
       ]
+    },
+    {
+      "id": "W01-24Z-composed-mailbox-freshness",
+      "source": [
+        {
+          "commit": "0a698d14f3e6427d0a036aca7bcc1758872eefff",
+          "path": "research/boot/phase22/w2_mailbox_freshness24.py",
+          "blob": "ba5ff7480cd6d67865ef3f2ab728716add3936ce"
+        },
+        {
+          "commit": "0a698d14f3e6427d0a036aca7bcc1758872eefff",
+          "path": "research/boot/phase22/w2_mailbox_freshness24.json",
+          "blob": "3c2422ac56a1310a67ba110bd305e631178d39e8"
+        }
+      ],
+      "inputs": [],
+      "command": "python3 research/boot/phase22/w2_mailbox_freshness24.py > report.json; repeat and cmp",
+      "tool_versions": {
+        "Python": "3.12.3",
+        "GCC": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Source-only 12B stage/16B response, copied owner6312 before zero, mailbox overwrite and reset effects; mutant checks fail",
+      "actual": "Five synthetic fixtures PASS and eight phase24Y guard predicate rows; three incorrect compiled C source mutations rejected; two run JSON results byte-identical.",
+      "result_sha256": "88a675aac174f290700d362b067423bf66d60ccf7d665118940c0858e081a4cd",
+      "limitations": [
+        "Not original native execution, new original-reference differential, DMA/IRQ/ROM/hardware or physical reachability evidence."
+      ],
+      "oracle": "Independently authored static fixture expectations over source-pinned Phase24W C",
+      "engine": "GCC-compiled original-bounded semantic C synthetic XDATA",
+      "negative_controls": [
+        "response 12 instead of 16 bytes rejected",
+        "capture owner after clear rejected",
+        "mailbox clearing only 12 instead of16 rejected"
+      ]
+    },
+    {
+      "id": "W01-24AA-composed-setup-completion-status",
+      "source": [
+        {
+          "commit": "f8d1c952bd17ec7954e9bcd85500da4952aaf370",
+          "path": "research/boot/phase22/w2_setup_status_freshness24.py",
+          "blob": "093bd5d7ede77df44ecccdc1be5058511fe5cce5"
+        },
+        {
+          "commit": "f8d1c952bd17ec7954e9bcd85500da4952aaf370",
+          "path": "research/boot/phase22/w2_setup_status_freshness24.json",
+          "blob": "5984aaf01973012e96def60ce2bdede707e6425d"
+        }
+      ],
+      "inputs": [],
+      "command": "python3 research/boot/phase22/w2_setup_status_freshness24.py > report.json; repeat and cmp",
+      "tool_versions": {
+        "Python": "3.12.3",
+        "GCC": "13.3.0"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "DD9A/B8D0 setup writes12 but consumes16; status343A sourced mailbox630E and conditioned on 7098.bit0 with owner6312 snapshot",
+      "actual": "Six artificial fixture cases PASS including stale-good status0x40/bit0 combination and independently supplied fresh response; four wrong compiled C variants rejected; two outputs identical.",
+      "result_sha256": "8d83324fe6bc94c97b2fd249974f245b3e1a2c8565cac94b2e97c24a2a9bf047",
+      "limitations": [
+        "Artificially injected bit0 freshness does NOT establish real hardware stale admission; no original native/target/hardware or firmware qualification."
+      ],
+      "oracle": "Independently authored bounded fixture expectations over source-pinned Phase23J3F C",
+      "engine": "GCC-compiled original-bounded semantic C synthetic XDATA",
+      "negative_controls": [
+        "wrong bit5 gate rejected",
+        "wrong status mask rejected",
+        "wrong owner source rejected",
+        "copy 12 instead of 16 rejected"
+      ]
     }
   ],
   "blockers": [
@@ -1132,7 +1208,7 @@
     "Independent original native replay of these semantic modules not performed.",
     "F03/F05 formal blockers and release gates unchanged."
   ],
-  "next_action": "Investigate natural parent-gated original B6D4/8477/AC68/other CC8E paths (7098 bit0 versus B71C bit5+632C bit1) and 7E09-zero D5ED entry, preferably with bounded same-CPU native original traces; correlate DIAG8AA x7CFC/E8 and EMU same-CPU IRQ without conflating hardware registers. Follow XDATA6300/342C producer-consumer semantics and keep physical/firmware gates closed.",
+  "next_action": "Prioritize genuine new original CPU instructions, native-original event/IRQ producer trace and hardware/ROM/DMA contract for XDATA7098 bit0/bit5, 632C bit1, 7E09, write7018=21, response630E/6312 freshness. Phase24Z/AA complete as conditional source-only witnesses; avoid additional synthetic variants without a new original evidence dependency. Consult latest DIAG/EMU/GHIDRA before claiming event equivalence. W08/CLASSIC acceptance contracts remain unqualified; F03/F05 and G0–G6/EQ holds unchanged.",
   "details": [
     {
       "commit": "e74cc4b8474f59edc3b0e91dd4e47cccf4205dae",
@@ -1343,6 +1419,46 @@
       "commit": "37eea3ddcea2907e70f369cadb4d804a8894aaa2",
       "path": "research/boot/phase22/HANDOFF.md",
       "blob": "15206e4dad564489eee0c0c7e20416dff1c6498c"
+    },
+    {
+      "commit": "0a698d14f3e6427d0a036aca7bcc1758872eefff",
+      "path": "research/boot/phase22/w2_mailbox_freshness24.py",
+      "blob": "ba5ff7480cd6d67865ef3f2ab728716add3936ce"
+    },
+    {
+      "commit": "0a698d14f3e6427d0a036aca7bcc1758872eefff",
+      "path": "research/boot/phase22/w2_mailbox_freshness24.json",
+      "blob": "3c2422ac56a1310a67ba110bd305e631178d39e8"
+    },
+    {
+      "commit": "0a698d14f3e6427d0a036aca7bcc1758872eefff",
+      "path": "research/boot/phase22/REPORT_24Z.md",
+      "blob": "6656d311fb19b18e986cdc9ecb75fd0c29abe835"
+    },
+    {
+      "commit": "0a698d14f3e6427d0a036aca7bcc1758872eefff",
+      "path": "research/boot/phase22/reconstruction_registry24z.json",
+      "blob": "88a90c107e4c74503bdd2f57725dcb0516e991ef"
+    },
+    {
+      "commit": "f8d1c952bd17ec7954e9bcd85500da4952aaf370",
+      "path": "research/boot/phase22/w2_setup_status_freshness24.py",
+      "blob": "093bd5d7ede77df44ecccdc1be5058511fe5cce5"
+    },
+    {
+      "commit": "f8d1c952bd17ec7954e9bcd85500da4952aaf370",
+      "path": "research/boot/phase22/w2_setup_status_freshness24.json",
+      "blob": "5984aaf01973012e96def60ce2bdede707e6425d"
+    },
+    {
+      "commit": "f8d1c952bd17ec7954e9bcd85500da4952aaf370",
+      "path": "research/boot/phase22/REPORT_24AA.md",
+      "blob": "92ef0719da81996ca84357212478e3a8fd855264"
+    },
+    {
+      "commit": "f8d1c952bd17ec7954e9bcd85500da4952aaf370",
+      "path": "research/boot/phase22/reconstruction_registry24aa.json",
+      "blob": "67ca8282f9ebecd319b2f02a9f786ac824d46ba2"
     }
   ]
 }
