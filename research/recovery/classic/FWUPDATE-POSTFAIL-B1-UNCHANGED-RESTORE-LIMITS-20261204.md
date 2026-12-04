@@ -1,0 +1,17 @@
+# CLASSIC 029 — Repeat read-only B1 after failed updater: byte-identical stock behavior, and USB restore limits
+
+2026-12-04. Owner ran, **after** real FW Update Utility 1.19.17.6 `Programming Fail!!` and an already completed full power restart:
+
+```powershell
+.\sg_raw --readonly --request=36 PD1 12 01 B1 00 24 00
+```
+
+Actual user-provided postfail output: `SCSI Status: Good`, received 36 bytes, exact prefix `00 b1 00 3c 00 01 00 02`, then zero bytes to offset 35. **Matches the entire owner-shared preflash 36-byte B1 response byte-for-byte**. Nominal medium rotation bytes4–5 remain `00 01` = nonrotating / SSD. Physical HDD reported by SAT `5400 rpm`, `TRIM Available`. Windows PnP VID152D/UASP status OK and PD1 External USB3.0 still enumerates after completed restart, user confirms Windows still marks SSD; only one bay populated.
+
+**Directly supported:** no change of the observed SCSI B1 descriptor, EXP01's intended USB descriptor effect not observed; bridge boot and UASP storage functional. **NOT supported:** proof updater failed before first erase or write, exact current SPI data SHA, that both W2 banks stayed unmodified, that USB updater could restore a damaged boot image, or that available user USB flash readback constitutes a recovery path. The current controller can boot from a surviving bank, and even exact postfail SPI match would describe current state, not the exact sequence of earlier transient writes.
+
+Owner asks: "Можно просто этой же программой прошить бэкап и не париться". Answer: **no known guaranteed rollback through this utility**. Known authentic backup is a **full raw 512KiB SPI image** (`6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f`) acquired through corrected DIAG0.2.1 vendor FA dual read. A full raw SPI readback **is not proven to be a valid vendor USB updater input**; exact same GUI previously returned generic `Programming Fail!!` on 512KiB EXP01 (unknown stage). Even if CLI/GUI can flash a healthy bridge, a damaged non-enumerating JMS56x device may not be reachable over the usual USB protocol. Also OEM NVRAM/serial/config preservation, bank selection and target capacity contracts remain unverified. Therefore do not repeat `Run` or unnecessarily attempt to reflash the stock backup into this already-working device. Never conflate JMicron `Backup Old Firmware Only`/potential partial file with full 512KiB corrected FA backup. Verified external SPI restore is a distinct hardware path; owner explicitly requests no more backup questioning.
+
+A future read-only corrected DIAG0.2.1 **full 524288-byte** SPI readback (if obtained in a stable isolated context) and CLASSIC028 `classify_postfail_spi_readback.py` can distinguish stock vs EXP01 vs changed/partial at byte level, **without writing**. But no after-failure full image has been provided, so don't assert current image equals original SHA. One extra read-only SCSI B1 command is already complete and sufficient to document unchanged host descriptor, no need to repeat it again.
+
+Prior CLASSIC025 normal-vs-CLONE two-bank CRC classifier and CLASSIC026 genuine GUI 512KiB size/flag gate investigations do not establish safe original recovery through 1.19.17.6. Persist incident. Formal stages and W08 output hold/AUDIT findings unchanged. Next technical priority offline W08/W01 actual host flash format, write protocol/sector-size/config semantics; build positive physical RPM from accepted ATA Word217 and qualify before any further flash test. **No device commands by CLASSIC, no new flash binaries, no firmware publication**.
