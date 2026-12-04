@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-CLASSIC-LEGACY5-028",
+  "revision": 1,
+  "task_id": "legacy-issue-5/CLASSIC actual postfail USB+SCSI recovered and read-only full SPI diff proof",
+  "role": "CLASSIC",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W05-incident-20261201",
+  "checkpoint": "20b767fa953ff5d66807e47a97a0ed9af58e5df7",
+  "source": [
+    {
+      "path": "research/recovery/classic/classify_postfail_spi_readback.py",
+      "blob": "7a072bc4a6265049fcd3bd8bf601be6eada0fb9d",
+      "commit": "d175d234b56f0e77b7d121618620c2e7bf6b3c74"
+    },
+    {
+      "path": "research/recovery/classic/FWUPDATE-POSTFAIL-USB-RECOVERED-20261204.md",
+      "blob": "12bbe8159d6058839bf33b37bd2d6dcaec67c714",
+      "commit": "20b767fa953ff5d66807e47a97a0ed9af58e5df7"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "path": "emulator/tools/w2_gateway_native.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "1eba3b839709be5b089740a47b0e237f4248bd9d"
+    },
+    {
+      "path": "emulator/tools/w2_callback_chain.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "85c3fb5d1a1e273b741cfcfcf39ecc92033ccfe9"
+    },
+    {
+      "path": "emulator/hardware/bus.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "path": "emulator/memory/spi.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "44d42f5355da1ef1f110e42a7f0b9c036d0921f7"
+    },
+    {
+      "path": "emulator/memory/code_map.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+    },
+    {
+      "path": "emulator/runner.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "path": "emulator/tools/w2_bab8.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "path": "emulator/core/cpu.c",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "path": "emulator/core/cpu.h",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "b6ef4ddde296a36a0ecaf445ec343754b61c198b"
+    },
+    {
+      "path": "emulator/core/session.c",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "path": "emulator/core/w1_cpu.h",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "6531553378c6b952ba20e4a86b016140fcd49eb8"
+    },
+    {
+      "path": "emulator/tools/build.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "f78025bf74fb290bd60e57eafdd868ac82ea5ffb"
+    },
+    {
+      "path": "research/recovery/classic/no-auto-standby.json",
+      "commit": "9642daeea67dca785d0b2577632afda9beacbe4c",
+      "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+    },
+    {
+      "path": "emulator/tools/w2_continuous_loop.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+    },
+    {
+      "path": "emulator/tools/w2_boot_uart.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+    },
+    {
+      "path": "emulator/tools/w2_continuous.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "7d0f0ede2a27749c35acc951fe549431e7db8e07"
+    },
+    {
+      "path": "emulator/tools/w2_contexts.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "9209f14d0cf604ed21f57650ca8a8c97de2445b1"
+    },
+    {
+      "path": "emulator/tools/w2_loop_reference.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "c5104a319402e0f587f5091c281e55e424a85348"
+    },
+    {
+      "path": "emulator/tools/w2_boot_pio.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "942123edbfca49cf57c875f50fcad087f35b5284"
+    },
+    {
+      "path": "emulator/tools/uart_events.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "6653c710a91079a5b7d309b2f03b83bf6ffb436e"
+    },
+    {
+      "path": "research/recovery/classic/qualify_standalone_caller_liveness.py",
+      "commit": "14070b266f46726da9b6b8c3330b9e5117a1767b",
+      "blob": "ba2be389ba3303a4a724a47af70b14016c65b95f"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+    },
+    {
+      "label": "Owner original SPI baseline, memory from pinned archive",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "CLASSIC-028-POSTFAIL-SPI-READONLY-DIFF-OFFLINE",
+      "source": [
+        {
+          "path": "research/recovery/classic/classify_postfail_spi_readback.py",
+          "blob": "7a072bc4a6265049fcd3bd8bf601be6eada0fb9d",
+          "commit": "d175d234b56f0e77b7d121618620c2e7bf6b3c74"
+        },
+        {
+          "path": "research/recovery/classic/FWUPDATE-POSTFAIL-USB-RECOVERED-20261204.md",
+          "blob": "12bbe8159d6058839bf33b37bd2d6dcaec67c714",
+          "commit": "20b767fa953ff5d66807e47a97a0ed9af58e5df7"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "Python 3 offline import of classify_postfail_spi_readback.py against exact owner original ZIP and EXP01 BIN; check stock, candidate, constructed mixed original+EXP01 halves, single unrelated mutation, reject 64KiB/long files",
+      "tool_versions": {
+        "host": "pinned owner original raw SPI SHA and F01/F02 SHA, no live device",
+        "offline": "Python3.12.3 original+candidate synthetic oracle only",
+        "processor": "no Windows, no SCSI, no vendor GUI"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact original vs exact EXP01 bytes accepted and differentiated. A partial replacement must not classify as stock or complete EXP01. Reject short/long dump and do not infer 'no write began' from exact current image alone.",
+      "actual": "Owner live after full cold reboot PnP VID152D UAS adapter Status OK; sg_scan PD1 [E] <Usb> External USB3.0 0007 and single SCSI2 LUN0. Windows still SSD by owner report. Offline exact stock 0 differences PASS; exact EXP01 36 differences PASS; synthetic half-bank 18 differences PASS; synthetic unrelated byte 1 difference PASS; 64KiB and 524289-byte readbacks rejected. No owner postfail live SPI readback acquired yet.",
+      "result_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "limitations": [
+        "result_sha256 is pinned original SPI fixture baseline, not a new output from owner or a postfail readback digest; no postfail image obtained.",
+        "Owner PnP+SCSI after reboot proves boot health only, not byte identical flash and not when update stage failed.",
+        "Pure offline comparator cannot act as a device read or flash qualification; vendor GUI generic failure has no stage code."
+      ],
+      "oracle": "Exact owner PnP and sg_scan output in user message, exact original and candidate bytes, Python byte-equality+offsets, negative truncated/extended fixtures",
+      "engine": "Pure offline Python bytes comparison; no host API or USB transports",
+      "negative_controls": [
+        "Mixed old/candidate half image must classify other_or_partial",
+        "One unexpected byte changed outside patch must classify other_or_partial",
+        "Too-short 64KiB readback must throw before comparison"
+      ]
+    }
+  ],
+  "limitations": [
+    "One physically occupied ORICO bay correctly enumerates as PD1 after cold reboot; second bay empty, no fault indicated.",
+    "Cannot infer original SPI remained untouched just because USB+SCSI+Windows MediaType SSD after restart; original-code alternative bank might still boot.",
+    "No postfail corrected FA full readback shared yet, no firmware SHA computed from actual postfail hardware.",
+    "No exact updater write stage, logs or sense codes; generic Programming Fail ambiguous, no repeat attempt recommended.",
+    "Only offline source/candidate/synthetic test cases executed, not physical command or operational flash."
+  ],
+  "negative_results": [
+    "Owner device is NOT unenumerated/bricked after cold reboot; prior unknown USB status now resolved.",
+    "No evidence changed EXP01 executed or Windows shows HDD; Windows still SSD.",
+    "No justification for unsafe retry/other checkbox trials, no proof erase/write not started."
+  ],
+  "consumers": [
+    "LEAD",
+    "W01",
+    "W08",
+    "DIAG",
+    "AUDIT",
+    "INT"
+  ],
+  "handoff": {
+    "path": "research/recovery/classic/FWUPDATE-POSTFAIL-USB-RECOVERED-20261204.md",
+    "blob": "12bbe8159d6058839bf33b37bd2d6dcaec67c714",
+    "commit": "20b767fa953ff5d66807e47a97a0ed9af58e5df7"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
