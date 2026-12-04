@@ -11,8 +11,8 @@
     8,
     17
   ],
-  "verified_checkpoint": "96e7de9cb43710b50b9fd4368949c63496346b5e",
-  "observed_head": "96e7de9cb43710b50b9fd4368949c63496346b5e",
+  "verified_checkpoint": "51b4b90bd7ba66565c7377de5d7d132c8123064d",
+  "observed_head": "51b4b90bd7ba66565c7377de5d7d132c8123064d",
   "owned_paths": [
     "research/recovery/classic/"
   ],
@@ -357,7 +357,7 @@
   ],
   "goal": "Smallest safe original-based NAS Edition Classic for owner JMS561U/project0565/105.1.0.7. Data integrity first. Preserve explicit STOP/FLUSH/parking/protection; truthful errors, correct identity, independent recovery, Always On and coherent cache/UNMAP. W08 packs; AUDIT reviews; OWNER release.",
   "understanding": "Standalone F07 changes W2 CPU6A99 20 1A 03→02 6B 37 in both banks (6 payload,32 metadata). 019 proves source-produced synthetic-gated execution through F07; 020 proves bounded 7CDD original caller register reconvergence after transient DPL/DPH/PSW-parity/ACC divergence. 021 ORIGINAL RESET 64 native model foreground turns never reaches F07 and both images match there. Real timer/idle hours, interrupts, hardware bus/rails/parking and independence not modeled. Historical exact candidate exists, but first physical installation requires EQ1 external backup/EQ2 restore success and separate EQ3 scope/AUDIT/owner consent. No ETA derived. Do not mix with full NAS Edition target and W08 Native linker gaps. Owner first-trial priority now HDD/SSD only. Existing EXP01 identity manifest exact dry-run verified, may remove 0001 SSD while leaving 0000 unknown. Correct per-port RPM from ATA IDENTIFY word217 not yet proven; no forced RPM/hardcoded HDD. W08 export held, EQ1/2 NOT ADMITTED EQ3 BLOCKED.",
-  "current_state": "CLASSIC 025: owner attempted to flash previously privately-exported F01/F02 identity EXP01 512KiB full SPI via FW Update Utility 1.19.17.6, got exact 'appears to be CLONE product firmware' error. On authenticated owner-retained GitHub archive read-only extracted exact updater EXE SHA1b35ac..., DLL SHA667b4c..., INI CloneProduct=0. DLL normal JM_FWUpdateProgramming checks BE32 image fields 1FFFC vs3FFFC and ERRORS if unequal with exact user's string (VA10011EBE/1003A7A0). Clone JM_56x_Clone_FWUpdateProgramming tests same words and ERRORS if equal (VA100140D4/1003AC00). Both true original footer 28E8D2E7 vsD4CF9AB1 and candidate D80833C3 vs242F7B95 are different, valid per verified CRC; original and candidate have same CLONE classification. Exact tool PE SHA/mode signature and profile tests PASS. Change only host INI CloneProduct=1 (backup, restart) to use CLONE-path where appropriate, but NOT confirmed entire updater's 512KiB SPI full image acceptance, chip path or safe physical flash. No altered BIN or USB operations. EQ1/2 NOT ADMITTED and EQ3 BLOCKED, W08 output hold/AUDIT formal blocks OPEN. Owner asks no more SPI backup questions. Next goal requires valid positive B1 RPM 1518; EXP01 may only produce unknown0000.",
+  "current_state": "CLASSIC026 owner screenshots firmware utility1.19.17.6, Chip JMS565 Series, running105.01.00.07, USB UASP ExternalUSB3.0, installed valuable HDD still mapped, actual Flash Type truncated unknown. ReadOnly static exact vendor DLL confirms 5/5 EXE imported setters: Include NVRAM JM_SetJMNVRamchk at10004330->1004360C, Setting ProductSN JM_SetPrdSNchk at10004400->1009A910, Control Two Flashes JM_SetWriteTwoFlashChk at100043F0->1009A5FF, Erase All Flash Only at10004410->1009A911, CloneProduct at10004740->1009A912. Clone worker reads NVRAM at1001400B and two flash at100141FF, file size gate at10013F54..93 compares rounded KiB, 512KiB input requires device-dependent capacity >=512, screenshot not enough to prove. Screenshot includes NVRAM and product SN checked, recommend unchecked both, leave ControlTwoFlashes and EraseOnly off, RD Version as is, BackupOnly off for update, read/write disabled untouch; these are least intrusive flags, NOT proven NVRAM preservation/flash safety. Original 512KiB full SPI vs vendor updater format still unqualified and EQ1/2 not admitted EQ3 blocked; F01/F02 may only give B1 0000 unknown rather than HDD. No physical flash done by assistant. Owner says do not ask about SPI backup.",
   "active_tasks": [
     "Legacy issue #5/PR11 CLASSIC; owner prioritizes Always On; existing F05 ownership and other Classic safety dependencies retained. No new TASK ID."
   ],
@@ -386,7 +386,8 @@
     "CLASSIC 022 real owner stock hardware SCSI VPD B1 original input: SCSI Good,36B, exact page B1 header 00B1003C, nominal medium rotation 0001 nonrotating; source-only strict ASCII parser,4 rejected invalid oracles,3 synthetic field value controls, sanitized JSON and technical result persisted. This replaces earlier uncertainty that VPD B1 may not work due to sg_vpd97; raw36 proves it serves correct page.",
     "CLASSIC 023: owner real smartctl ATA/SAT 5400RPM and TRIM-capable WD Red SMR HDD directly contradicts ORICO real SCSI B1=0001 nonrotating + Windows MediaType SSD. Correct VPD field for THIS device 1518. Original W2 4 CODE anchors across 2 banks (8/8) verified with owner source;18/18 spec-only rotation/TRIM fixtures, sanitized model and report, formal 023 result saved.",
     "Owner-directed experimental image file distribution: original exact baseline verified, F01/F02 512KiB W2-only changes 36 bytes, W08 packer v2 double deterministic and all CRCs PASS, output BIN SHA e46835f9..., private ZIP SHA 994f0d... with report and README, source-only portable delta rebuild in chat. Binary not placed in GitHub or production release.",
-    "CLASSIC 025: reverse-engineered exact owner-supplied FwUpdateTool_v1_19_17_6 EXE/DLL/INI statically from authenticated archive, verified two opposite 32-bit footer CRC CLONE gates and exact reported message. Unmodified original and EXP01 both valid CLONE unequal checksum profiles; made strict source-only verification and formal schema RESULT and handoff."
+    "CLASSIC 025: reverse-engineered exact owner-supplied FwUpdateTool_v1_19_17_6 EXE/DLL/INI statically from authenticated archive, verified two opposite 32-bit footer CRC CLONE gates and exact reported message. Unmodified original and EXP01 both valid CLONE unequal checksum profiles; made strict source-only verification and formal schema RESULT and handoff.",
+    "CLASSIC026: independently analyzed actual user screenshot and exact host DLL GUI option setters, five signatures and EXE names verified, CLONE worker reads NVRAM/two-flash flags; 512KiB upload requires 512KiB capacity value in host size guard but actual flash capacity/byte writeback unknown. Report/test source and JSON persisted, no hardware operations."
   ],
   "unfinished": [
     "Actual cold boot and autonomous reset/reconnect event admission; independent original/candidate compatibility, CODE/ABI placement and W08 qualification.",
@@ -428,7 +429,8 @@
     "Owner real SCSI raw B1 return is only 36 of 64 advertised bytes; byte4..5 are fully present and meaningful but entire page tail unavailable. Direct hardware stock B1=0001 does not prove modified F01/F02 will make Windows MediaType HDD.",
     "Owner smartctl prints decoded 5400RPM but did not include raw 512-byte IDENTIFY sector or direct Word217 bytes. The old 4C00 cache zero selected in DIAG non-atomic sample does not prove producer absent globally. New 18-case expectation contract is not an implemented patch.",
     "Owner received privately assembled experimental identity firmware with known SHA but project formal release/export-hold and physical EQ3 admission remain unresolved; checksum and 4-byte CODE diff do not confer actual hardware safe-boot/host-tool compatibility. Label not approved and ensure no production disks.",
-    "CLASSIC 025 checks precisely the identified CLONE guard, not all host updater and hardware write gates. Firmware has passed checksums but normal path rejects both original and candidate; clone path may pass this one gate but still be incompatible with raw full SPI layout."
+    "CLASSIC 025 checks precisely the identified CLONE guard, not all host updater and hardware write gates. Firmware has passed checksums but normal path rejects both original and candidate; clone path may pass this one gate but still be incompatible with raw full SPI layout.",
+    "Screenshot's actual HDD is still connected during GUI exploration; users must physically remove data HDD on complete power-off before any separately admitted firmware installation. No data writing/flash in this work item."
   ],
   "open_questions": [
     "Real host tag and queue-generation producers, actual IRQ admission, counter semantics and index stability; actual response delivery and durable media behavior.",
@@ -438,7 +440,8 @@
     "Owner wants first flash to ensure Win11 HDD rather than SSD: demonstrate real physical selected IDENTIFY word217 and SCSI B1 correct nonzero RPM per bay, or prove that B1=0000 suffices for Windows under actual driver; do NOT claim from current original source alone.",
     "Why sg_vpd decoded B1 returned malformed 97 while real sg_raw EVPD pageB1 36-byte allocation returns correct 00B1 header and 0001 RPM? Could be allocation length/command path; do not assert root cause.",
     "Where and when does actual accepted ATA IDENTIFY Word217 for owner PD1 5400 enter W2 RAM, and can per-bay XDATA4C00 VPD B1 cache be populated with 0x1518 without altering TRIM/UNMAP, reset or other ports?",
-    "For verified owner FwUpdateTool_v1_19_17_6 with CloneProduct=1, does GUI route actual 512KiB full-SPI EXP01 into JM_56x_Clone_FWUpdateProgramming and preserve board config, banks and active code, versus expecting a smaller firmware-only image? No actual GUI or device-write proof."
+    "For verified owner FwUpdateTool_v1_19_17_6 with CloneProduct=1, does GUI route actual 512KiB full-SPI EXP01 into JM_56x_Clone_FWUpdateProgramming and preserve board config, banks and active code, versus expecting a smaller firmware-only image? No actual GUI or device-write proof.",
+    "What capacity does FWUpdate 1.19.17.6 actually retrieve for the current attached SPI chip in clone worker source-size bound, and which full SPI sectors including NVRAM are updated when Include NVRAM is unchecked? The screenshot Flash Type is truncated and unfit as evidence."
   ],
   "consumed_results": [],
   "tests": [
@@ -841,6 +844,59 @@
         "Real unmodified stock equally classified as CLONE as patched EXP01",
         "Do not force equal CRC footer bytes: original valid CRC bank integrity differs."
       ]
+    },
+    {
+      "id": "CLASSIC-026-EXACT-OWNER-UPDATER-GUI-OPTION-CODE",
+      "source": [
+        {
+          "path": "research/recovery/classic/qualify_fwupdate_gui_flags.py",
+          "blob": "e5346be418920d48aa0f9ec2a8fe766243a4de35",
+          "commit": "b8ceae555731f5f0a02bdc0fa1df54c5d163d6f0"
+        },
+        {
+          "path": "research/recovery/classic/FWUPDATE-GUI-FLAGS-RESULT.json",
+          "blob": "c18c8fc109336d7e391e4cd2760ba344d8004850",
+          "commit": "73e33eda72ab8421fcec1c8658ab2be620e2950f"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "python3 /srv/orico-lab/scratch/classic/tmp/qualify_fwupdate_gui_flags.py --vendor-exe /srv/orico-lab/scratch/classic/tmp/hostupdater_reverse_static/FwUpdateTool_v1_19_17_6.exe --vendor-dll /srv/orico-lab/scratch/classic/tmp/hostupdater_reverse_static/JMFWUpdateDll.dll",
+      "tool_versions": {
+        "host": "pinned owner-retained FW Update Utility 1.19.17.6 PE hashes exact",
+        "offline": "Python3.12.3, byte-aligned PE .text verification",
+        "processor": "no EXE, driver, bridge or firmware execution"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact version GUI controls for NVRAM, in-code SN, two physical flashes, erase-only and clone-path bind to distinct, real DLL flag globals, with clone worker NVRAM and two-flash flag readers; 512KiB full SPI source file size must pass device-dependent bound.",
+      "actual": "5/5 DLL named setter opcode signatures matched expected globals and EXE imported the APIs, clone worker reads NVRAM VA1001400B and WriteTwoFlash VA100141FF, file-size bound at VA10013F54..F93 requires 512KiB input rounded count <= device runtime capacity value; truncated Flash Type string on screenshot insufficient to establish exact capacity. Real owner's screenshot has both NVRAM and product SN flags checked, both unsafe-to-assume identity-only, and valuable HDD still mapped.",
+      "result_sha256": "959558367e5cc9f8b43f6c2d5a147b3b1df782a6d45c5b63a278da7f62e259e1",
+      "limitations": [
+        "Vendor DLL setters prove control flags exist but no physical readback proves unchecking NVRAM/SN protects all stored information; no real user GUI run.",
+        "The screenshot's Flash Type string is truncated and cannot establish actual physical flash capacity, write topology or external restore capability.",
+        "Original 512KiB stock bank identity and CRC compatibility do not guarantee host updater CLONE write compatibility, all 512KiB placement or eventual firmware boot.",
+        "Original selected 4TB HDD still attached, do not click Run with it physically connected; F01/F02 still not verified Windows HDD rather than unknown."
+      ],
+      "oracle": "Actual owner screenshot of named GUI options, exact authenticated vendor 1.19.17.6 EXE/DLL PE setter opcodes and CLS worker read instructions, original 512KiB owner firmware size and known correct project 0565 header.",
+      "engine": "Read-only Python bytecode comparator, no vendor executable execution",
+      "negative_controls": [
+        "Nontrivial flags must be verified with explicit DLL export/code side effects, not GUI labels alone",
+        "Do not conflate Control Two Flashes with two SATA bays",
+        "Do not treat 512KiB size bound as demonstrated flash capacity or allowed flash activation"
+      ]
     }
   ],
   "blockers": [
@@ -852,8 +908,28 @@
     "W06 physical board mapping and isolated measurement not authorized/established; actual DIAG050 read-only evidence reconciled but not rail or nonvolatile proof.",
     "019 scoped 7CDD four-SFR difference remains factual, but 020 proves native reconvergence at both selected first-consumer frontiers. Global IRQ/ROM/original caller liveness still unqualified; NOT a new formal AUDIT blocker or release clearance."
   ],
-  "next_action": "Highest-priority user blocker now diagnostic GUI/flash path: normal FW Update Utility 1.19.17.6 rejects valid F01/F02 because dual-bank CRC0x1FFFC != 0x3FFFC; original stock also naturally unequal. Host INI has CloneProduct=0, DLL has separate clone programming path that rejects EQUAL instead. One-line host-side change CloneProduct=1 after backing up INI is candidate path selection; do not advise running write until firmware-full-SPI/host file format, config preservation and physical safety gates reviewed. Coordinate W01 and W08 exact PE exports and code paths using 025 report, not file header or checksum spoofing; owner asks no SPI backup questions. EXP01 not yet confirmed HDD (may B1=0000), new actual RPM producer still needed.",
+  "next_action": "Owner asks specific flash utility checkbox settings with screenshot. Provide conditional least-intrusive (RD Version leave; Include NVRAM off, Setting ProductSN(In-Code) off; Control Two Flashes off, Erase All Flash Only off, Backup Old Firmware Only off for update; disabled Read/Write Buffer untouched, INI CloneProduct1). Do not click Run with actual valuable HDD connected. Target physical flash chip capacity/voltage and full 512KiB image updater-mode/config handling UNVERIFIED; independent EQ1/2/3 stages remain unchanged. Needed W01/W08 exact CLONE update file-size/sector write semantics and chip capacity & NVRAM persistence, and correct per-port actual RPM via B1 (target1518) before claiming HDD. User wants no further SPI backup questioning.",
   "details": [
+    {
+      "path": "research/recovery/classic/qualify_fwupdate_gui_flags.py",
+      "blob": "e5346be418920d48aa0f9ec2a8fe766243a4de35",
+      "commit": "b8ceae555731f5f0a02bdc0fa1df54c5d163d6f0"
+    },
+    {
+      "path": "research/recovery/classic/FWUPDATE-GUI-FLAGS-RESULT.json",
+      "blob": "c18c8fc109336d7e391e4cd2760ba344d8004850",
+      "commit": "73e33eda72ab8421fcec1c8658ab2be620e2950f"
+    },
+    {
+      "path": "research/recovery/classic/FWUPDATE-GUI-OWNER-SCREENSHOT-COMPAT-20261204.md",
+      "blob": "3aa00d00bdc6c73a079f3f4613160015fe4379bc",
+      "commit": "108b2603c1d504a81d36451fcd57e389d0c698d4"
+    },
+    {
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-026.json",
+      "commit": "ee0678dfb29866708778eca7b525fed5cd1e05b2",
+      "blob": "38b3b7263e89af07d650bc38abcb4f07d87f4a3a"
+    },
     {
       "path": "research/recovery/classic/qualify_fwupdate_clone_gate.py",
       "blob": "53954be4181fe3d7858daaf66d06962b28185254",
