@@ -9,8 +9,8 @@
     15,
     17
   ],
-  "verified_checkpoint": "8a3f7a748ee630066c9640dc69cf4e638291688f",
-  "observed_head": "8a3f7a748ee630066c9640dc69cf4e638291688f",
+  "verified_checkpoint": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+  "observed_head": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
   "owned_paths": [
     "emulator/"
   ],
@@ -379,6 +379,56 @@
       "commit": "33921afd46ef971321b8e613973c08d084641773",
       "path": "research/boot/diag/original_dispatch_d903_8w.py",
       "blob": "30851696c06265ee4f7a5ca947f1d51e9d898275"
+    },
+    {
+      "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+      "path": "emulator/runner.py",
+      "blob": "423592973ab3d317b5252fb00bfd0cffb6e88e59"
+    },
+    {
+      "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+      "path": "emulator/core/cpu.c",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+      "path": "emulator/core/session.c",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+      "path": "emulator/tools/w2_continuous_loop.py",
+      "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+    },
+    {
+      "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+      "path": "emulator/tools/w2_boot_uart.py",
+      "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+    },
+    {
+      "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+      "path": "emulator/hardware/irq.py",
+      "blob": "933ee82416b677d608897f1e1a3237ce1134a3ca"
+    },
+    {
+      "commit": "ab9d10e89b28c0c5bfbcb5dff546f24ee82f8c69",
+      "path": "research/boot/diag/original_irq_two_pass_8z.py",
+      "blob": "f65d981921957bade4a012be2b812f8f47647d3d"
+    },
+    {
+      "commit": "ab9d10e89b28c0c5bfbcb5dff546f24ee82f8c69",
+      "path": "research/boot/diag/original_irq_aux_8z.py",
+      "blob": "ae2ed5a98378d97e264280dc27bb15380f288e51"
+    },
+    {
+      "commit": "ab9d10e89b28c0c5bfbcb5dff546f24ee82f8c69",
+      "path": "research/boot/diag/original_aux_source_irq_8z.py",
+      "blob": "dd52874f8620904237f520be08b8dcef4065680d"
+    },
+    {
+      "commit": "ab9d10e89b28c0c5bfbcb5dff546f24ee82f8c69",
+      "path": "research/boot/diag/REPORT_DIAG8Z.md",
+      "blob": "90c165d37237800dd513722f355af7c46b065cac"
     }
   ],
   "local_inputs": [
@@ -403,7 +453,7 @@
   ],
   "goal": "Strict virtual laboratory executing original and candidate firmware from reset through autonomous W1/W2 cooperation, dual media and actual command lifecycle; deterministic fault/persistence replay, unknowns fail closed.",
   "understanding": "Original owner-authorized JMS561U ORICO 105.1.0.7. Data integrity first. Native machine execution, Phase16 lifted reference, virtual media oracle and physical confirmation are distinct. Explicit observation hypotheses do not establish silicon semantics; no ready/default values or fake successful completion.",
-  "current_state": "EMU E4A original W2 unbroken native CPU boot-to-IRQ milestone: same original CpuSession from PC0000 under existing LoopBus boot observations naturally creates first IE04/8618 gate and executes original 8663 SETB EA→IE84/7F5D second 7CDD; explicit postboot synthetic vector43 request runs original 0043→8721 ISR→87A3 RETI and native 7CDD/5AE6/7F5D; original 8745/35B2 write and D903 path in16 of64. Two full independent 64-case reports byte-identical,2636416 actual original boot steps+3176 postboot steps,656 exact XDATA site accesses,64 whole-state replays. 247 Python full regression and598884 C CPU checks PASS. No separate CPU state fork, no PC/IRAM/SFR seed. Vector/IE mapping, XDATA status and physical IRQ remain virtual hypotheses; no hardware/release gates closed.",
+  "current_state": "EMU original W2 new continuous-reset auxiliary IRQ/ACK stage: SAME original native CPU from PC0000 through original 8663 SETB EA IE04→84, natural 7CDD callback 7F5D, 1 or 2 deliberately requested virtual vector43 ISR/RETI, original 8784 second XDATA7CFC read and 878A write01, then original 7F5D/D903. Independent ordinary-byte and W1C counterfactual XDATA7CE0 and 7CFC semantics. 96 native original reset cases per process,120 native RETI,72 original 7CFC writes,96 D903 entries,3954624 original boot+8000 postboot instructions,1876 exact MMIO sites,96 exact CPU/IRQ+bus replays; two entire reports byte-identical SHA256 3361f1f977d4d4cc6dbd1e2dee9f11a7c97e69feed71071d325b6ed38f6efeb7. Natural original IRAM34/47=00/00, so original 8795 software flag triplet 0/96. Full253 Python and598884 C CPU checks PASS, legacy original single-IRQ native row still identical. No silicon IRQ/status semantics or W1/W2 actual transfer validated.",
   "active_tasks": [
     "#15 existing E4A original W2 native mode6/caller qualification and W1/W2 integration"
   ],
@@ -432,7 +482,8 @@
     "Original W2 7702 software gate, original DADF XDATA7E20=5A and IRAM callback C746 producer, 70A1's original status000F-controlled 714E CLR bit72, repeated C746 install of D2DB, downstream BB21/6A76 and optional DF58; technical 41f9f1ef, 1024 cases twice exact,1024 in-process replays/matrix,64 successful 7702 status1 transitions;230 Python and598884 C CPU checks PASS.",
     "Original W2 XDATA000F bit4 shadow lifecycle: 7702/DADF/C746→70A1/DD40/DCA2→B7F2/DB7B→4A48/D2DB/DA0E restored C746; 64 native scenarios twice exact, 64 in-process replays, 7808 original steps and 960 strict XDATA sites/run; wrong shadow-loss and restore-loss oracles exit1; full236 Python/598884 C PASS; technical 77ea93e446039944cd41a174cd65932ddb03122c.",
     "Original W2 000F producer inventory across13 Ghidra-backed literal DPTR sites + DB7B iterated writer. Distinct original writes 01/20/FF verified; 320 original-native cases under explicit RAM-mirror vs W1C counterfactual,320 exact replays/two identical reports, full243 Python and598884 native C checks. Technical 926a1e3a3c0e01e600fa8c7c9fb894cadfa86e91.",
-    "Original same-CPU native W2 reset through software IE enable and explicit synthetic vector43 native IRQ/RETI/7F5D/D903; 64 cases per run two byte-identical complete reports SHA256 2fbb6d0e67ba1606f94cdb69c6a4f8f82790b50dd5142ac59ac034680596dedd; original boot2636416 plus postboot3176 instructions/656 XDATA sites,16 D903; full247 Python/598884 C PASS; technical 8a3f7a748ee630066c9640dc69cf4e638291688f."
+    "Original same-CPU native W2 reset through software IE enable and explicit synthetic vector43 native IRQ/RETI/7F5D/D903; 64 cases per run two byte-identical complete reports SHA256 2fbb6d0e67ba1606f94cdb69c6a4f8f82790b50dd5142ac59ac034680596dedd; original boot2636416 plus postboot3176 instructions/656 XDATA sites,16 D903; full247 Python/598884 C PASS; technical 8a3f7a748ee630066c9640dc69cf4e638291688f.",
+    "Original same-CpuSession W2 reset through 8784/878A XDATA7CFC auxiliary path, 1 or 2 deliberately issued virtual IRQ43, original RETI and 7F5D/D903 in96 fresh cases per process;120 ISR/RETI,72 original aux writes,0 software flag triplet due original IRAM34/47=00/00; two full identical reports SHA256 3361f1f977d4d4cc6dbd1e2dee9f11a7c97e69feed71071d325b6ed38f6efeb7; full253 Python/598884 C pass; technical 2b22c2f9657bc438c29ba937c00324eb032088e1, report docs 1bb4084ee3e6fef04c46e0836bd848be0f97b0be."
   ],
   "unfinished": [
     "Actual W1/W2 ownership, 9644/917E/AA50 continuation, physical timer/IRQ producers, real USB/ATA/DMA and fault/persistence ownership; Phase24A only bounded original reference through IDENTIFY descriptor.",
@@ -449,7 +500,9 @@
     "Corroborate original XDATA000F bit4 value and producer with actual event/IRQ scheduling PC7702; original 7CCF dispatch and original 4A48 D2DB setter admission; distinguish DIAG8t physical 7058=54 from hypothetical 000F values; no phantom W1/W2 transport.",
     "Trace remaining original dynamic DPTR aliases to XDATA000F and determine physical source/semantics for bit4, without asserting RAM-mirror or W1C; correlate original 7702/7CCF/4A48 admission and DIAG8t 7058 sample separately.",
     "Correlate actual vector43 / IE bit2 physical source and real 7CE0/7CD0/7CD4/7CFC semantics with DIAG/W01/GHIDRA; continue original code beyond bounded 7FD0/7FA7/7F81 only with exact hardware ownership evidence.",
-    "Previous XDATA000F bit4 producer and naturally admitted PC7702/4A48 paths remain unresolved and independent from virtual vector43 status7CE0; no inferred link from distinct registers."
+    "Previous XDATA000F bit4 producer and naturally admitted PC7702/4A48 paths remain unresolved and independent from virtual vector43 status7CE0; no inferred link from distinct registers.",
+    "Corroborate normal original predecessor and actual entry into 858E→8593 XDATA7CFC writer without manually assigning PC; source is literal-known but no natural interrupt producer in these reset profiles.",
+    "Find independently measured JMS561U peripheral vector43/IE-bit2 source and true 7CE0/7CFC read/write semantics; model-led second IRQ is explicit, never automatically silicon-driven. Continue actual W1/W2 data transport/ownership only after evidence."
   ],
   "discarded_hypotheses": [
     "Non-atomic DIAG register capture is not reset seed or physical ready proof.",
@@ -523,7 +576,13 @@
     "Original stock boot receives only prior reviewed LoopBus/UartBoot observations, not silicon trace or actual W1/W2 cooperation; 7058 and 000F sources remain separate unresolved signals.",
     "New same-session bind permits only native original W2 postboot PC7CDD with IE84, SP6F, bit10=1, pointer7F5D. Constructor's global W2 boot-time IRQ restriction unchanged.",
     "Strict ISR/callback overlay models only pinned original PC/address/direction XDATA sites, with snapshot provenance; unknown peripheral accesses still fail closed, no general hardware emulation.",
-    "Physical storage integrity, USB/UAS/SATA, head parking, target firmware, real ROM/ABI contract, four formal F03/F05 and G0-G6/EQ/release/physical-test gates remain open."
+    "Physical storage integrity, USB/UAS/SATA, head parking, target firmware, real ROM/ABI contract, four formal F03/F05 and G0-G6/EQ/release/physical-test gates remain open.",
+    "The vector43 IRQ source, IE-bit2 binding, interrupt timing and second request are explicitly synthetic; residual XDATA7CE0 does not automatically cause a real interrupt.",
+    "XDATA7CE0 and XDATA7CFC ordinary-byte and W1C are competing virtual semantics, not JMicron silicon measurements. W1C is counterfactual, with no established physical ACK contract.",
+    "The original reset-derived IRAM34=00 and IRAM47=00 in both tested natural W2 profiles, so original ISR PC8795 software bit 7D/7C/75 change is not naturally reached in these specific 96 cases.",
+    "Original PC858E literal software XDATA7CFC=01 writer is independently CODE-pinned, but normal predecessor admission is unknown and not forced in this new continuous-reset execution.",
+    "The exact W2/IRQ code and virtual MMIO site whitelist do not establish true W1/W2 shared memory, peripheral synchronization, USB/SATA/ATA transport, physical HDD power or data persistence.",
+    "Original baseline unchanged and no live device command, flash candidate export, physical EQ test, F03/F05 finding closure or G0-G6 release gate admission."
   ],
   "open_questions": [
     "Physical timer/IRQ/DMA producer, inter-window ownership and real ingress.",
@@ -2889,13 +2948,226 @@
         "No permissive MMIO before site qualification",
         "Same CPU, no second state handoff"
       ]
+    },
+    {
+      "source": [
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tools/w2_same_cpu_irq_full.py",
+          "blob": "90f9fe91aafdd9fca50d4290562b56bec54994d8"
+        },
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tests/test_w2_same_cpu_irq.py",
+          "blob": "da4aa052a0b50d6c32906986aad3a5203a23f99b"
+        },
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tools/w2_same_cpu_irq_aux_ack.py",
+          "blob": "fadfb2286d7ad034059a66729a6e208db13aa0b6"
+        },
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tests/test_w2_same_cpu_irq_aux_ack.py",
+          "blob": "6919dffe20bb2d6694f1b22c9413e9463dc25ed0"
+        },
+        {
+          "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+          "path": "emulator/docs/E4A_W2_SINGLE_CPU_AUX_ACK.md",
+          "blob": "2305c89381497c6e3a8216ea43ffe10c1c97d05e"
+        },
+        {
+          "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+          "path": "emulator/docs/results/E4A_W2_SINGLE_CPU_AUX_ACK.json",
+          "blob": "1b340e3c8966c48906158f66371030fbd5a06cd2"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner private original backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private read-only owner ZIP on trusted server; only original 512KiB matching SPI backups parsed by EMU; never uploaded to GitHub or CI"
+        },
+        {
+          "label": "Owner original image pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two identical original SPI images passed original header and CRC; source of both unchanged W2 views"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native_cpu_abi": 15,
+        "host_library_sha256": "62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "The vector43 IRQ source, IE-bit2 binding, interrupt timing and second request are explicitly synthetic; residual XDATA7CE0 does not automatically cause a real interrupt.",
+        "XDATA7CE0 and XDATA7CFC ordinary-byte and W1C are competing virtual semantics, not JMicron silicon measurements. W1C is counterfactual, with no established physical ACK contract.",
+        "The original reset-derived IRAM34=00 and IRAM47=00 in both tested natural W2 profiles, so original ISR PC8795 software bit 7D/7C/75 change is not naturally reached in these specific 96 cases.",
+        "Original PC858E literal software XDATA7CFC=01 writer is independently CODE-pinned, but normal predecessor admission is unknown and not forced in this new continuous-reset execution.",
+        "The exact W2/IRQ code and virtual MMIO site whitelist do not establish true W1/W2 shared memory, peripheral synchronization, USB/SATA/ATA transport, physical HDD power or data persistence.",
+        "Original baseline unchanged and no live device command, flash candidate export, physical EQ test, F03/F05 finding closure or G0-G6 release gate admission."
+      ],
+      "id": "EMU-original-W2-continuous-reset-auxiliary-7CFC-two-virtual-IRQ",
+      "command": "orico-run --heavy emulator bash -lc 'python3 -B -m emulator.tools.w2_same_cpu_irq_aux_ack <verified owner-private ZIP> --out <new private report a>; repeat as a separate process to report b; cmp report-a report-b; sha256sum both'",
+      "expected": "96 immutable original W2 native CPU reset cases, original software IE04→IE84 without CPU reseeding, each original 8721 ISR/RETI and native callback; original 8784/878A auxiliary access, ordinary versus W1C virtual XDATA7CE0/7CFC consequences and deliberate second IRQ only with modeled residual; exactly replayed full native CPU/IRQ and dual-XDATA ledger.",
+      "actual": "96 native original reset cases per process, 3,954,624 original boot instructions+8,000 original ISR/foreground instructions, 120 native RETI/IRQ requests, 24 explicitly modeled second requests, 72 original 878A aux writes,96 original D903 entries,1,876 qualified overlay XDATA accesses, 0 software flag triplet changes because original IRAM34/47=00/00; 96 in-process exact native CPU+IRQ+bus snapshot replays; two independent process reports of130097 bytes identical.",
+      "result_sha256": "3361f1f977d4d4cc6dbd1e2dee9f11a7c97e69feed71071d325b6ed38f6efeb7",
+      "oracle": "Unmodified owner W2 CODE both views; original stock startup and native ISR/RETI, exact finite PC/addr/direction virtual status interpretation separately grounded in DIAG.8z original-code tests; not a silicon oracle",
+      "engine": "Native ABI15 one original W2 CpuSession from PC0000 through one or two virtual vector43 interrupts and 7F5D/D903 callback",
+      "negative_controls": [
+        "Unknown original ISR PC/address/direction XDATA accesses fail closed",
+        "Natural IRAM34=00/IRAM47=00 refuse software triplet even with x7CFC bit0",
+        "One versus two manually issued IRQ depends on explicit counterfactual status ACK mode; no automatic hardware request is assumed"
+      ]
+    },
+    {
+      "source": [
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tools/w2_same_cpu_irq_full.py",
+          "blob": "90f9fe91aafdd9fca50d4290562b56bec54994d8"
+        },
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tests/test_w2_same_cpu_irq.py",
+          "blob": "da4aa052a0b50d6c32906986aad3a5203a23f99b"
+        },
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tools/w2_same_cpu_irq_aux_ack.py",
+          "blob": "fadfb2286d7ad034059a66729a6e208db13aa0b6"
+        },
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tests/test_w2_same_cpu_irq_aux_ack.py",
+          "blob": "6919dffe20bb2d6694f1b22c9413e9463dc25ed0"
+        },
+        {
+          "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+          "path": "emulator/docs/E4A_W2_SINGLE_CPU_AUX_ACK.md",
+          "blob": "2305c89381497c6e3a8216ea43ffe10c1c97d05e"
+        },
+        {
+          "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+          "path": "emulator/docs/results/E4A_W2_SINGLE_CPU_AUX_ACK.json",
+          "blob": "1b340e3c8966c48906158f66371030fbd5a06cd2"
+        }
+      ],
+      "inputs": [],
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native_cpu_abi": 15,
+        "host_library_sha256": "62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "The vector43 IRQ source, IE-bit2 binding, interrupt timing and second request are explicitly synthetic; residual XDATA7CE0 does not automatically cause a real interrupt.",
+        "XDATA7CE0 and XDATA7CFC ordinary-byte and W1C are competing virtual semantics, not JMicron silicon measurements. W1C is counterfactual, with no established physical ACK contract.",
+        "The original reset-derived IRAM34=00 and IRAM47=00 in both tested natural W2 profiles, so original ISR PC8795 software bit 7D/7C/75 change is not naturally reached in these specific 96 cases.",
+        "Original PC858E literal software XDATA7CFC=01 writer is independently CODE-pinned, but normal predecessor admission is unknown and not forced in this new continuous-reset execution.",
+        "The exact W2/IRQ code and virtual MMIO site whitelist do not establish true W1/W2 shared memory, peripheral synchronization, USB/SATA/ATA transport, physical HDD power or data persistence.",
+        "Original baseline unchanged and no live device command, flash candidate export, physical EQ test, F03/F05 finding closure or G0-G6 release gate admission."
+      ],
+      "id": "EMU-native-IRQ-aux-regression",
+      "command": "orico-run --heavy emulator bash -lc 'python3 -B -m unittest discover -s emulator/tests -q; cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic emulator/core/cpu.c emulator/tests/test_cpu.c -o emulator/build/test_cpu; emulator/build/test_cpu'",
+      "expected": "All prior emulator tests and new site-guard/ordinary-W1C negative source tests pass; original C CPU behavior unchanged",
+      "actual": "253/253 Python unittest PASS in31.768 seconds (six newly added), native C CPU18 groups/598884 step/trap checks PASS including256 opcode classifications; library SHA256 unchanged",
+      "result_sha256": null,
+      "oracle": "Source-only strict PC/address/direction and pin byte mutation controls, complete historical Python/C regression",
+      "engine": "Python unittest + unchanged native C CPU",
+      "negative_controls": [
+        "Wrong source bytes, unknown MMIO address, write value and operation rejected",
+        "A RAM-mirror status11 cannot be asserted equal to W1C status11 residual10",
+        "Legacy early-IRQ/callback/source refusal controls remain PASS"
+      ]
+    },
+    {
+      "source": [
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tools/w2_same_cpu_irq_full.py",
+          "blob": "90f9fe91aafdd9fca50d4290562b56bec54994d8"
+        },
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tests/test_w2_same_cpu_irq.py",
+          "blob": "da4aa052a0b50d6c32906986aad3a5203a23f99b"
+        },
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tools/w2_same_cpu_irq_aux_ack.py",
+          "blob": "fadfb2286d7ad034059a66729a6e208db13aa0b6"
+        },
+        {
+          "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+          "path": "emulator/tests/test_w2_same_cpu_irq_aux_ack.py",
+          "blob": "6919dffe20bb2d6694f1b22c9413e9463dc25ed0"
+        },
+        {
+          "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+          "path": "emulator/docs/E4A_W2_SINGLE_CPU_AUX_ACK.md",
+          "blob": "2305c89381497c6e3a8216ea43ffe10c1c97d05e"
+        },
+        {
+          "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+          "path": "emulator/docs/results/E4A_W2_SINGLE_CPU_AUX_ACK.json",
+          "blob": "1b340e3c8966c48906158f66371030fbd5a06cd2"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner private original backup ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private read-only owner ZIP on trusted server; only original 512KiB matching SPI backups parsed by EMU; never uploaded to GitHub or CI"
+        },
+        {
+          "label": "Owner original image pair",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two identical original SPI images passed original header and CRC; source of both unchanged W2 views"
+        }
+      ],
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "native_cpu_abi": 15,
+        "host_library_sha256": "62635233a9e9c399aab6aef070616a570168d3a9e5dd9db70136cd909c633f13"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "limitations": [
+        "The vector43 IRQ source, IE-bit2 binding, interrupt timing and second request are explicitly synthetic; residual XDATA7CE0 does not automatically cause a real interrupt.",
+        "XDATA7CE0 and XDATA7CFC ordinary-byte and W1C are competing virtual semantics, not JMicron silicon measurements. W1C is counterfactual, with no established physical ACK contract.",
+        "The original reset-derived IRAM34=00 and IRAM47=00 in both tested natural W2 profiles, so original ISR PC8795 software bit 7D/7C/75 change is not naturally reached in these specific 96 cases.",
+        "Original PC858E literal software XDATA7CFC=01 writer is independently CODE-pinned, but normal predecessor admission is unknown and not forced in this new continuous-reset execution.",
+        "The exact W2/IRQ code and virtual MMIO site whitelist do not establish true W1/W2 shared memory, peripheral synchronization, USB/SATA/ATA transport, physical HDD power or data persistence.",
+        "Original baseline unchanged and no live device command, flash candidate export, physical EQ test, F03/F05 finding closure or G0-G6 release gate admission."
+      ],
+      "id": "EMU-single-IRQ-original-native-backward-compatibility",
+      "command": "orico-run --light emulator python3 -B - <<'PY' ... one(original image, view0, config0, status0, x2=0, IRQstatus0, metadata0, delta0) and compare full row to prior private same-cpu-irq-full-01.json ... PY",
+      "expected": "Previous single-IRQ original-native row/legacy frontier remains exactly equal after additive 7CFC and ACK model support",
+      "actual": "Exact native legacy row equality, previous matrix SHA256 c3c323d93c72bcd7522bcc6f85c14283b6069012d50b995e5129c6c0509a2d58, exit frontier 7FD0; unchanged native CPU library SHA256",
+      "result_sha256": null,
+      "oracle": "Previously saved owner-private full original ABI15 native CPU row and rerun on unchanged original code",
+      "engine": "Original W2 native single CPU original reset-to-IRQ regression",
+      "negative_controls": [
+        "Original valid legacy result must remain identical with default auxiliary00 and ordinary register model"
+      ]
     }
   ],
   "blockers": [
     "Physical vector43 request source, timing, priority and XDATA7CE0/7CD0/7CD4/7CFC semantics unqualified; the same native CPU result proves software execution under a synthetic request, not real silicon IRQ.",
     "Actual original W1/W2 transport, ROM ABI, SCSI/BOT/UAS/ATA/DMA and persistent HDD power/parking, F03/F05 G0-G6 EQ release/physical-test blockers unchanged."
   ],
-  "next_action": "Technical branch checkpoint 8a3f7a748ee630066c9640dc69cf4e638291688f source emulator/tools/w2_same_cpu_irq_full.py; full private byte-identical reports same-cpu-irq-full-01/02.json SHA256 2fbb6d0e67ba1606f94cdb69c6a4f8f82790b50dd5142ac59ac034680596dedd. Continue exact original 7F5D successor or cross-window native W1/W2 ownership only after independent status source/IRQ semantic evidence, prioritize data integrity; no synthetic status promoted to physical fact.",
+  "next_action": "Resume EMU from research/emulator source 2b22c2f9657bc438c29ba937c00324eb032088e1 docs 1bb4084ee3e6fef04c46e0836bd848be0f97b0be, owner original unchanged. Two private reports same-cpu-irq-aux-ack-a/b.json byte-identical SHA256 3361f1f977d4d4cc6dbd1e2dee9f11a7c97e69feed71071d325b6ed38f6efeb7. Prioritize original PC858E upstream callgraph and live 7CE0/7CFC/IRQ source against independently verified DIAG/W01/GHIDRA; do not conflate XDATA000F or7058 or claim W1C silicon. Preserve F03/F05/G0-G6/EQ release and physical safety gates.",
   "details": [
     {
       "commit": "643e0a125685df993d443debf83a2f2358f94af0",
@@ -3411,6 +3683,41 @@
       "commit": "33921afd46ef971321b8e613973c08d084641773",
       "path": "research/boot/diag/original_dispatch_d903_8w.py",
       "blob": "30851696c06265ee4f7a5ca947f1d51e9d898275"
+    },
+    {
+      "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+      "path": "emulator/tools/w2_same_cpu_irq_full.py",
+      "blob": "90f9fe91aafdd9fca50d4290562b56bec54994d8"
+    },
+    {
+      "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+      "path": "emulator/tests/test_w2_same_cpu_irq.py",
+      "blob": "da4aa052a0b50d6c32906986aad3a5203a23f99b"
+    },
+    {
+      "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+      "path": "emulator/tools/w2_same_cpu_irq_aux_ack.py",
+      "blob": "fadfb2286d7ad034059a66729a6e208db13aa0b6"
+    },
+    {
+      "commit": "2b22c2f9657bc438c29ba937c00324eb032088e1",
+      "path": "emulator/tests/test_w2_same_cpu_irq_aux_ack.py",
+      "blob": "6919dffe20bb2d6694f1b22c9413e9463dc25ed0"
+    },
+    {
+      "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+      "path": "emulator/docs/E4A_W2_SINGLE_CPU_AUX_ACK.md",
+      "blob": "2305c89381497c6e3a8216ea43ffe10c1c97d05e"
+    },
+    {
+      "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+      "path": "emulator/docs/results/E4A_W2_SINGLE_CPU_AUX_ACK.json",
+      "blob": "1b340e3c8966c48906158f66371030fbd5a06cd2"
+    },
+    {
+      "commit": "1bb4084ee3e6fef04c46e0836bd848be0f97b0be",
+      "path": "emulator/HANDOFF.md",
+      "blob": "1dd387e1776fc542d3db267c8ad2ff7e9fd2deeb"
     }
   ]
 }
