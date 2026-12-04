@@ -1,0 +1,90 @@
+{
+  "archive_bytes": 7046,
+  "archive_members": [
+    "jm_w2_d4c7_effect24.rel",
+    "jm_w2_irq_completion24.rel"
+  ],
+  "archive_name": "w01_semantic_w2_24qr.lib",
+  "archive_sha256": "1d17be83fc4608519808ac6ecd0be5c7e4d2862dc518e2cdee2cbe4f61fb566e",
+  "baseline_eight_modules_replaced": false,
+  "compiler_source_commit": "31bbf4a7bef5fabf02982e8b9f9a73f63079d542",
+  "compiler_version": "SDCC : mcs51/z80/z180/r2k/r2ka/r3ka/sm83/tlcs90/ez80_z80/z80n/r800/ds390/TININative/ds400/hc08/s08/stm8/pdk13/pdk14/pdk15/mos6502/mos65c02/f8 TD- 4.5.0 #15242 (Linux)\npublished under GNU General Public License (GPL)",
+  "hal_and_rom_abi_binding_verified": false,
+  "hardware_validated": false,
+  "image_exported": false,
+  "independent_w01_rel_sha256": {
+    "jm_w2_d4c7_effect24.c": "27217b51b9d916a561f5d8e3526d9addd512cad4450f6fc2fede24fbf753ac2c",
+    "jm_w2_irq_completion24.c": "928cb87832e364b9f52ede26af797af7c23c78c37c061f3694e9b8b748523d26"
+  },
+  "kind": "w01-w2-target-relocatable-extension",
+  "model": "small",
+  "module_count": 2,
+  "objects": {
+    "jm_w2_d4c7_effect24.c": {
+      "defined_symbols": [
+        ".__.ABS.",
+        "_jm_d4c7_effect"
+      ],
+      "referenced_symbols": [
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "rel_bytes": 1428,
+      "rel_sha256": "27217b51b9d916a561f5d8e3526d9addd512cad4450f6fc2fede24fbf753ac2c",
+      "source_blob": "ac629aadd4254a8569ee04adac7eced6610cdeae"
+    },
+    "jm_w2_irq_completion24.c": {
+      "defined_symbols": [
+        ".__.ABS.",
+        "_jm_d4b3_d724",
+        "_jm_d4b3_dc55",
+        "_jm_long_completion_tail"
+      ],
+      "referenced_symbols": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "rel_bytes": 5200,
+      "rel_sha256": "928cb87832e364b9f52ede26af797af7c23c78c37c061f3694e9b8b748523d26",
+      "source_blob": "2020201c305add6618e85a89bffbb2d558b5059e"
+    }
+  },
+  "original_input_used": false,
+  "real_sdcc_compilation_per_source": 2,
+  "release_approved": false,
+  "required_sdcc_runtime_symbols": [
+    "__gptrget",
+    "__gptrput"
+  ],
+  "required_unbound_hardware_api": [
+    "_jm_xread",
+    "_jm_xwrite",
+    "_jm_xwrite_PARM_2"
+  ],
+  "runtime_complete": false,
+  "schema": 1,
+  "source_git_blobs": {
+    "research/boot/phase22/jm_w2_d4c7_effect24.c": "ac629aadd4254a8569ee04adac7eced6610cdeae",
+    "research/boot/phase22/jm_w2_irq_completion24.c": "2020201c305add6618e85a89bffbb2d558b5059e"
+  },
+  "source_set": "24qr",
+  "stack_auto": false,
+  "standalone_firmware_built": false,
+  "target": "mcs51",
+  "target_placement_verified": false,
+  "toolchain_package_sha256": {
+    "sdcc-libraries_4.5.0+dfsg-1_all.deb": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+    "sdcc_4.5.0+dfsg-1_amd64.deb": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3"
+  },
+  "unresolved_symbols": [
+    "__gptrget",
+    "__gptrput",
+    "_jm_xread",
+    "_jm_xwrite",
+    "_jm_xwrite_PARM_2"
+  ],
+  "w01_source_commit": "e74cc4b8474f59edc3b0e91dd4e47cccf4205dae"
+}

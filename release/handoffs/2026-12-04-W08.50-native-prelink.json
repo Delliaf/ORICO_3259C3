@@ -1,0 +1,543 @@
+{
+  "all_archive_member_bytes_verified": true,
+  "full_G2_qualification": false,
+  "full_target_firmware_built": false,
+  "groups": [
+    {
+      "archive_name": "w01_semantic_w2.lib",
+      "archive_sha256": "f3a2ed3401bd4a0018b0152dc57b98aaa10c008dde1e1bf7a05afa805660e85c",
+      "manifest_sha256": "bfdbba859173ce178a22028269fbb918c1e05132f67a96e437e94e6a23dfcd7a",
+      "objects": {
+        "jm_w2_buffer_followup24.c": {
+          "areas": {
+            "bit_area_bits": 0,
+            "code_area_bytes": 407,
+            "direct_data_area_bytes": 0,
+            "nonempty_areas": [
+              "CSEG",
+              "REG_BANK_0"
+            ],
+            "register_bank_0_area_bytes": 8
+          },
+          "defines": [
+            ".__.ABS.",
+            "_jm_buffer_followup"
+          ],
+          "references": [
+            "__gptrget",
+            "__gptrput",
+            "_jm_xread",
+            "_jm_xwrite",
+            "_jm_xwrite_PARM_2"
+          ],
+          "rel_sha256": "27533f18b0b9e3d5a7bfd8629568cbb532965f1032c14e468b5dc5d5d8d2b281"
+        },
+        "jm_w2_data_prepare24.c": {
+          "areas": {
+            "bit_area_bits": 0,
+            "code_area_bytes": 1820,
+            "direct_data_area_bytes": 13,
+            "nonempty_areas": [
+              "CSEG",
+              "DSEG",
+              "REG_BANK_0"
+            ],
+            "register_bank_0_area_bytes": 8
+          },
+          "defines": [
+            ".__.ABS.",
+            "_jm_data_prepare_turn"
+          ],
+          "references": [
+            "__gptrget",
+            "__gptrput",
+            "_jm_xread",
+            "_jm_xwrite",
+            "_jm_xwrite_PARM_2"
+          ],
+          "rel_sha256": "5bb014442b056ea0b258001dfe1dbc3845d853a852180052e51af55b47a37dbc"
+        },
+        "jm_w2_foreground24.c": {
+          "areas": {
+            "bit_area_bits": 3,
+            "code_area_bytes": 912,
+            "direct_data_area_bytes": 2,
+            "nonempty_areas": [
+              "BSEG",
+              "CSEG",
+              "DSEG",
+              "REG_BANK_0"
+            ],
+            "register_bank_0_area_bytes": 8
+          },
+          "defines": [
+            ".__.ABS.",
+            "_jm_engine_busy",
+            "_jm_foreground_ready",
+            "_jm_foreground_select",
+            "_jm_status_ready"
+          ],
+          "references": [
+            "__gptrget",
+            "__gptrput",
+            "_jm_xread",
+            "_jm_xwrite",
+            "_jm_xwrite_PARM_2"
+          ],
+          "rel_sha256": "414898dae56a4739f91cc505d41484b704ec56af2f229df8fc1a3084953ef98b"
+        },
+        "jm_w2_ingress24.c": {
+          "areas": {
+            "bit_area_bits": 0,
+            "code_area_bytes": 672,
+            "direct_data_area_bytes": 6,
+            "nonempty_areas": [
+              "CSEG",
+              "DSEG",
+              "REG_BANK_0"
+            ],
+            "register_bank_0_area_bytes": 8
+          },
+          "defines": [
+            ".__.ABS.",
+            "_jm_ingress_select"
+          ],
+          "references": [
+            "__gptrget",
+            "__gptrput",
+            "_jm_xread",
+            "_jm_xwrite",
+            "_jm_xwrite_PARM_2"
+          ],
+          "rel_sha256": "768aa5c5eb5e0d1642e77b44715a937b762e3653581f8075cc87535d3aad9ae6"
+        },
+        "jm_w2_inquiry24.c": {
+          "areas": {
+            "bit_area_bits": 0,
+            "code_area_bytes": 1010,
+            "direct_data_area_bytes": 7,
+            "nonempty_areas": [
+              "CSEG",
+              "DSEG",
+              "REG_BANK_0"
+            ],
+            "register_bank_0_area_bytes": 8
+          },
+          "defines": [
+            ".__.ABS.",
+            "_jm_cdb_control",
+            "_jm_cdb_control_PARM_2",
+            "_jm_inquiry_b1"
+          ],
+          "references": [
+            "__gptrget",
+            "__gptrput",
+            "_jm_xread",
+            "_jm_xwrite",
+            "_jm_xwrite_PARM_2"
+          ],
+          "rel_sha256": "8166baa15c52303e76107481fa467eedbcafb6a19459cc5fdc1fe3bea3d023f2"
+        },
+        "jm_w2_queue_admission24.c": {
+          "areas": {
+            "bit_area_bits": 0,
+            "code_area_bytes": 767,
+            "direct_data_area_bytes": 8,
+            "nonempty_areas": [
+              "CSEG",
+              "DSEG",
+              "REG_BANK_0"
+            ],
+            "register_bank_0_area_bytes": 8
+          },
+          "defines": [
+            ".__.ABS.",
+            "_jm_queue_admission",
+            "_jm_queue_admission_PARM_2",
+            "_jm_queue_deferred_gate"
+          ],
+          "references": [
+            "__gptrget",
+            "__gptrput",
+            "_jm_ingress_select",
+            "_jm_xread",
+            "_jm_xwrite",
+            "_jm_xwrite_PARM_2"
+          ],
+          "rel_sha256": "af1843b1c43c992b147c026c462dc2492b509108816de55cbd1483bb9d5e3cd7"
+        },
+        "jm_w2_status24.c": {
+          "areas": {
+            "bit_area_bits": 0,
+            "code_area_bytes": 1842,
+            "direct_data_area_bytes": 8,
+            "nonempty_areas": [
+              "CSEG",
+              "DSEG",
+              "REG_BANK_0"
+            ],
+            "register_bank_0_area_bytes": 8
+          },
+          "defines": [
+            ".__.ABS.",
+            "_jm_status_prepare"
+          ],
+          "references": [
+            "__gptrget",
+            "__gptrput",
+            "__mulint",
+            "__mulint_PARM_2",
+            "_jm_cread",
+            "_jm_engine_busy",
+            "_jm_foreground_ready",
+            "_jm_status_ready",
+            "_jm_xread",
+            "_jm_xwrite",
+            "_jm_xwrite_PARM_2"
+          ],
+          "rel_sha256": "c42adb7e71e39784d75883cebcab48dc7120070a2cd95a7541795607a7b0facf"
+        },
+        "jm_w2_status_wait24.c": {
+          "areas": {
+            "bit_area_bits": 0,
+            "code_area_bytes": 296,
+            "direct_data_area_bytes": 3,
+            "nonempty_areas": [
+              "CSEG",
+              "DSEG",
+              "REG_BANK_0"
+            ],
+            "register_bank_0_area_bytes": 8
+          },
+          "defines": [
+            ".__.ABS.",
+            "_jm_status_followup"
+          ],
+          "references": [
+            "__gptrget",
+            "__gptrput",
+            "_jm_foreground_ready",
+            "_jm_xread",
+            "_jm_xwrite",
+            "_jm_xwrite_PARM_2"
+          ],
+          "rel_sha256": "d380500b0b35fd280919af0242ac3929657657edcc52613a7a3485bfdf5f45ca"
+        }
+      },
+      "source_commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "source_set": "24lm",
+      "unresolved_symbols": [
+        "__gptrget",
+        "__gptrput",
+        "__mulint",
+        "__mulint_PARM_2",
+        "_jm_cread",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ]
+    },
+    {
+      "archive_name": "w01_semantic_w2_24nop.lib",
+      "archive_sha256": "550f06ed68715bf2b46e69389c029c9c4619bbe7e00fb438e9dd4fb4e646ea2c",
+      "manifest_sha256": "1dad3b4d5d09be0a120cc867070234cc438f13ac05d523eedb92e5d425db9b6c",
+      "objects": {
+        "jm_w2_d4b3_gate24.c": {
+          "areas": {
+            "bit_area_bits": 0,
+            "code_area_bytes": 138,
+            "direct_data_area_bytes": 0,
+            "nonempty_areas": [
+              "CSEG",
+              "OSEG",
+              "REG_BANK_0"
+            ],
+            "overlay_area_declared_bytes": 3,
+            "register_bank_0_area_bytes": 8
+          },
+          "defines": [
+            ".__.ABS.",
+            "_jm_d4b3_gate_prefix"
+          ],
+          "references": [
+            "__gptrget",
+            "__gptrput"
+          ],
+          "rel_sha256": "637c2b93c39544433fa379e9a27950d457ed2daaaab918b1bf7983da935df022"
+        },
+        "jm_w2_long_submit24.c": {
+          "areas": {
+            "bit_area_bits": 0,
+            "code_area_bytes": 102,
+            "direct_data_area_bytes": 0,
+            "nonempty_areas": [
+              "CSEG",
+              "REG_BANK_0"
+            ],
+            "overlay_area_declared_bytes": 0,
+            "register_bank_0_area_bytes": 8
+          },
+          "defines": [
+            ".__.ABS.",
+            "_jm_long_submit"
+          ],
+          "references": [
+            "_jm_xwrite",
+            "_jm_xwrite_PARM_2"
+          ],
+          "rel_sha256": "d7de7f0a62fadc3c7aafd88a99a6937793176f1d6d197848347b9b9692f8c19c"
+        },
+        "jm_w2_nested_descriptor24.c": {
+          "areas": {
+            "bit_area_bits": 0,
+            "code_area_bytes": 440,
+            "direct_data_area_bytes": 3,
+            "nonempty_areas": [
+              "CSEG",
+              "DSEG",
+              "OSEG",
+              "REG_BANK_0"
+            ],
+            "overlay_area_declared_bytes": 3,
+            "register_bank_0_area_bytes": 8
+          },
+          "defines": [
+            ".__.ABS.",
+            "_jm_long_descriptor_prefix",
+            "_jm_nested_response_finish"
+          ],
+          "references": [
+            "__gptrget",
+            "__gptrput",
+            "_jm_xread",
+            "_jm_xwrite",
+            "_jm_xwrite_PARM_2"
+          ],
+          "rel_sha256": "b0205167c9e6b03d097101578fd246d1e7ea0073e51bb55e722434086593ccac"
+        }
+      },
+      "source_commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "source_set": "24nop",
+      "unresolved_symbols": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ]
+    },
+    {
+      "archive_name": "w01_semantic_w2_24qr.lib",
+      "archive_sha256": "1d17be83fc4608519808ac6ecd0be5c7e4d2862dc518e2cdee2cbe4f61fb566e",
+      "manifest_sha256": "5073845c7c213c4fe13e5f771ddb62c3e564276905d0efa9e329eb7dfee71a9e",
+      "objects": {
+        "jm_w2_d4c7_effect24.c": {
+          "areas": {
+            "bit_area_bits": 0,
+            "code_area_bytes": 36,
+            "direct_data_area_bytes": 0,
+            "nonempty_areas": [
+              "CSEG",
+              "REG_BANK_0"
+            ],
+            "overlay_area_declared_bytes": 0,
+            "register_bank_0_area_bytes": 8
+          },
+          "defines": [
+            ".__.ABS.",
+            "_jm_d4c7_effect"
+          ],
+          "references": [
+            "_jm_xwrite",
+            "_jm_xwrite_PARM_2"
+          ],
+          "rel_sha256": "27217b51b9d916a561f5d8e3526d9addd512cad4450f6fc2fede24fbf753ac2c"
+        },
+        "jm_w2_irq_completion24.c": {
+          "areas": {
+            "bit_area_bits": 0,
+            "code_area_bytes": 420,
+            "direct_data_area_bytes": 0,
+            "nonempty_areas": [
+              "CSEG",
+              "OSEG",
+              "REG_BANK_0"
+            ],
+            "overlay_area_declared_bytes": 7,
+            "register_bank_0_area_bytes": 8
+          },
+          "defines": [
+            ".__.ABS.",
+            "_jm_d4b3_d724",
+            "_jm_d4b3_dc55",
+            "_jm_long_completion_tail"
+          ],
+          "references": [
+            "__gptrget",
+            "__gptrput",
+            "_jm_xread",
+            "_jm_xwrite",
+            "_jm_xwrite_PARM_2"
+          ],
+          "rel_sha256": "928cb87832e364b9f52ede26af797af7c23c78c37c061f3694e9b8b748523d26"
+        }
+      },
+      "source_commit": "e74cc4b8474f59edc3b0e91dd4e47cccf4205dae",
+      "source_set": "24qr",
+      "unresolved_symbols": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ]
+    }
+  ],
+  "hal_binding_verified": false,
+  "hardware_validated": false,
+  "image_exported": false,
+  "kind": "native-prelink-input-inventory",
+  "named_definitions": 23,
+  "original_input_used": false,
+  "provisional_link_diagnostic": {
+    "actual_sdcc_link_executed": true,
+    "firmware_image_exported": false,
+    "intermediate_images_retained": false,
+    "kind": "native-target-link-probe",
+    "link_completed": false,
+    "link_exit_code": 1,
+    "listing_files_absent": 16,
+    "provisional_map_sha256": "e7c77481dea26d4d728e801baf14cb6a54de0db3aa3392b44ec21e667c598340",
+    "qualified_hal_binding": false,
+    "qualified_target_layout": false,
+    "runtime_definitions_resolved_by_linker": {
+      "__gptrget": {
+        "library": "libsdcc.lib",
+        "map_definition_seen": true,
+        "member": "_gptrget.rel"
+      },
+      "__gptrput": {
+        "library": "libsdcc.lib",
+        "map_definition_seen": true,
+        "member": "_gptrput.rel"
+      },
+      "__mulint": {
+        "library": "libint.lib",
+        "map_definition_seen": true,
+        "member": "_mulint.rel"
+      },
+      "__mulint_PARM_2": {
+        "library": "libint.lib",
+        "map_definition_seen": true,
+        "member": "_mulint.rel"
+      }
+    },
+    "scope": "Temporary default linker layout only; no physical W2 map, ROM ABI, startup, stack, IRQ, complete image, physical or release qualification",
+    "unresolved_hardware_reference_count": 35,
+    "unresolved_hardware_symbols": [
+      "_jm_cread",
+      "_jm_xread",
+      "_jm_xwrite",
+      "_jm_xwrite_PARM_2"
+    ]
+  },
+  "release_approved": false,
+  "runtime_provider_evidence": {
+    "direct_provider_symbols": {
+      "__gptrget": {
+        "library": "libsdcc.lib",
+        "member": "_gptrget.rel"
+      },
+      "__gptrput": {
+        "library": "libsdcc.lib",
+        "member": "_gptrput.rel"
+      },
+      "__mulint": {
+        "library": "libint.lib",
+        "member": "_mulint.rel"
+      },
+      "__mulint_PARM_2": {
+        "library": "libint.lib",
+        "member": "_mulint.rel"
+      }
+    },
+    "final_runtime_binding_verified": false,
+    "libraries": {
+      "libint.lib": {
+        "selected_members": {
+          "_mulint.rel": {
+            "defines": [
+              "__mulint",
+              "__mulint_PARM_2",
+              "__mulint_dummy"
+            ],
+            "references": [],
+            "sha256": "7bb56c5806efd10e1dfbff095afe052a69a3c8326ff6d0b8d403f1f978a535a7"
+          }
+        },
+        "sha256": "bbd501a000714980dc7e24ecf1ba33d28980589fdfb49b1b953183df803aa5e4"
+      },
+      "libsdcc.lib": {
+        "selected_members": {
+          "_gptrget.rel": {
+            "defines": [
+              "_B_5",
+              "_B_6",
+              "_B_7",
+              "__gptrget"
+            ],
+            "references": [],
+            "sha256": "d0c8665a8f855e3c935d45a86ada9d2b1dcb2a4b87f65399a1676d7061898ddf"
+          },
+          "_gptrput.rel": {
+            "defines": [
+              "_B_5",
+              "_B_6",
+              "_B_7",
+              "__gptrput",
+              "__gptrput_PARM_2"
+            ],
+            "references": [],
+            "sha256": "f6447cfd864e4944b70619573bbc858cc044b9a8b7db63558519369577521110"
+          }
+        },
+        "sha256": "13c7111c6f6e81c1d21a8a345bb3f15658c1dc5ac47e1be9f37509bb8b623f16"
+      }
+    },
+    "model": "small",
+    "package_sha256": {
+      "sdcc-libraries_4.5.0+dfsg-1_all.deb": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+      "sdcc_4.5.0+dfsg-1_amd64.deb": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3"
+    }
+  },
+  "schema": 1,
+  "source_module_count": 13,
+  "target_link_attempted": true,
+  "target_placement_verified": false,
+  "unbound_hal_symbols": [
+    "_jm_cread",
+    "_jm_xread",
+    "_jm_xwrite",
+    "_jm_xwrite_PARM_2"
+  ],
+  "unlinked_area_declarations": {
+    "bit_area_bits_sum": 3,
+    "code_bytes_sum": 8862,
+    "direct_data_bytes_sum": 50,
+    "overlay_bytes_sum": 13,
+    "register_bank_area_per_object_bytes": [
+      8
+    ],
+    "scope": "unlinked declarations only; no overlay/reentrancy, address, stack or final footprint proof"
+  },
+  "unresolved_before_link": [
+    "__gptrget",
+    "__gptrput",
+    "__mulint",
+    "__mulint_PARM_2",
+    "_jm_cread",
+    "_jm_xread",
+    "_jm_xwrite",
+    "_jm_xwrite_PARM_2"
+  ]
+}
