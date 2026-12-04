@@ -6,7 +6,7 @@ readback, and the known owner original and EXP01 images. No device I/O, no
 write/erase/format/reset, no firmware export. The output avoids disclosing
 device serial numbers or raw image bytes.
 """
-import argparse,hashlib,io,json,sys,zipfile
+import argparse,hashlib,json,zipfile
 from pathlib import Path
 STOCK_SHA="6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f"
 EXP01_SHA="e46835f9dbc0776f5f86a9dc5b039014429ac87c1c6c9bdc891a36f799a43bf9"
@@ -22,7 +22,6 @@ def check_baselines(stock,exp):
     if len(stock)!=LENGTH or sha(stock)!=STOCK_SHA:raise ValueError("Owner stock baseline SHA/size mismatch")
     if len(exp)!=LENGTH or sha(exp)!=EXP01_SHA:raise ValueError("EXP01 SHA/size mismatch")
     changed=[i for i in range(LENGTH) if stock[i]!=exp[i]]
-    if len(changed)!=36 or [i for i in changed if 0x10000<=i<0x20000 or 0x30000<=i<0x40000 and i in KNOWN_CODE_OFFSETS][:0]:pass
     if len(changed)!=36 or not set(KNOWN_CODE_OFFSETS).issubset(changed):
         raise ValueError("Unexpected baseline/candidate diff")
     return changed
@@ -36,7 +35,8 @@ def classify(stock,exp,readback):
     differs_exp=sum(a!=b for a,b in zip(readback,exp))
     fixed_matches=[f"0x{i:05X}" for i in KNOWN_CODE_OFFSETS if readback[i]==exp[i]]
     modified_code_other=[f"0x{i:05X}" for i in KNOWN_CODE_OFFSETS if readback[i]!=stock[i] and readback[i]!=exp[i]]
-    foreign_changes=sum(readback[i]!=stock[i] for i in range(LENGTH) if i not in set(changed))
+    changed_positions=set(changed)
+    foreign_changes=sum(readback[i]!=stock[i] for i in range(LENGTH) if i not in changed_positions)
     return {
        "schema":"classic.actual.spi.postfail.readonly.classifier.v1",
        "classification":verdict,
