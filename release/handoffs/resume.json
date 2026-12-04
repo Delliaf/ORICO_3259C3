@@ -9,8 +9,8 @@
     8,
     17
   ],
-  "verified_checkpoint": "de56efa71da96c88c97b022cd7ad50a0788f91b0",
-  "observed_head": "de56efa71da96c88c97b022cd7ad50a0788f91b0",
+  "verified_checkpoint": "5ac6f41212395f9629c44f6dde3931f61b6dc4b7",
+  "observed_head": "5ac6f41212395f9629c44f6dde3931f61b6dc4b7",
   "owned_paths": [
     "patches/",
     "release/"
@@ -181,11 +181,23 @@
       "sha256": "7afd074e504b2aa153fdffaf6e1a49961cf9d7aa851db5e50af7fcf514db646b",
       "availability": "verified_local",
       "scope": "Source Git blob independently checked; exact W01 SDCC .rel SHA256 reproduced by two actual W08 compiles, archive verified, no silicon equivalence"
+    },
+    {
+      "label": "GHIDRA bounded original W2 CODE source",
+      "sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+      "availability": "published_original_reference",
+      "scope": "Independent GHIDRA original code 0000..DF64 = 57189 bytes, not a complete archive or evidence of physically unused tail; source JSON exact Git blob cd800e7f3af2d1d038c1d950810c73908ae17606"
+    },
+    {
+      "label": "15 actual W01 SDCC CSEG source objects",
+      "sha256": "27406229362bd38dc1f1ff0c66460901e87d0c1d69e7097db90687270232b817",
+      "availability": "verified_local",
+      "scope": "Pinned 15 actual REL area declarations sum 9090 code bytes. Source artifact verifier checks all exact REL bytes and manifest before one-logical-space tail audit."
     }
   ],
   "goal": "Complete an actual source-driven offline NAS Edition firmware builder, not synthetic test fixture optimization; progressively adopt independently reviewed target modules into verified image construction and eventual release-gated output.",
   "understanding": "Original 105.1.0.7 project0565, physical JMS561U owner-reported; exact 524288-byte SPI, both banks/windows, 10 outer and 2 inner checksums, config preserved. A verified packed hash is not hardware qualification. No speculative CODE padding, physical mapping, or ownership semantics.",
-  "current_state": "W08.53: actual original-driven one-command builder opt-in --capture-native-abi for 15 pinned W01 C source units; SDCC4.5.0 emits real .rel+.asm twice each, two complete original/profile builds 46/46 byte-identical saved artifacts including 15 source-pinned ASM. Independent verifier re-parses exact ASM+REL and cross-checks all 312 compiler-side HAL call/tail sites (181 write, 128 read, 3 code read), DPTR/second-parameter witnesses; 18 strong tamper/counterfactual refusals and 2 CLI refusals, W08.47–52 regressions PASS. Real 15+3 SDCC link still rc1 due four absent HAL; no physical ABI, CODE map, hardware or firmware export.",
+  "current_state": "W08.54: original-driven builder opt-in --audit-w2-append-tail checks exact independent GHIDRA original W2 CODE source (bounded 57189 bytes 0000..DF64) against actual 15 source-pinned model-small SDCC .rel CSEG declarations (9090 bytes); one logical 65536 CODE space has optimistic tail <=8347 => no-fit by at least 743 bytes when preserving entire bounded original W2 and appending all Native CSEG. The physical unused tail is unverified. Two actual complete original builds 47/47 saved output byte-identical; 45/46 preceding outputs unchanged. 23 negative controls including rehashed source/physical bank forgeries + 2 CLI refusals and W08.47–53 regressions PASS. No physical target map, ROM ABI, finished image or hardware export.",
   "active_tasks": [
     "Legacy issue #8 / PR10 W08 builder and image qualification; current lease continues, no formal TASK ID supplied."
   ],
@@ -209,7 +221,8 @@
     "W08.50: integrate pinned W01 Phase24Q/R actual semantic C objects (two independent W01 REL hashes), third .lib and source manifest, immutable 24-file source build and 13+3 authentic partial link, new saved-output verifier, 13 negative controls and legacy regression PASS; persisted GitHub code and exact compilation outputs.",
     "W08.51: integrate pinned W01 Phase24T original-reference short command control with independent small-model target REL SHA; fourth separate .lib/source manifest, immutable 27-file source build, 14+3 actual partial link, independent verifier, 13 negative controls and legacy regressions PASS; save code/results in existing PR #10.",
     "W08.52: consume W01 pinned Phase24V B2EA third original-reference source/REL, fifth separately archived SDCC source set; actual source-derived Native symbol binding graph of 15 W01 compiled objects across 5 sets, independently verified and exercised by 18 forged-graph/REL/archive/fake HAL negatives. 30/30 two full real original-driven source builds exact; legacy W08.47–51 PASS; results published in PR10.",
-    "W08.53: Implement real SDCC caller-side ABI verifier bound to 15 double-compiled exact source/.rel/.asm files in original-driven full build, independent static 312 HAL sites, 181 global parm moves and 10 write LJMP tail branches, reproducible 46-file persisted output, 18 tamper refusals including fully rehashed-forged ASM and source/parameter clobber; W08.47–52 regressions pass. GitHub PR10 code + ABI evidence published."
+    "W08.53: Implement real SDCC caller-side ABI verifier bound to 15 double-compiled exact source/.rel/.asm files in original-driven full build, independent static 312 HAL sites, 181 global parm moves and 10 write LJMP tail branches, reproducible 46-file persisted output, 18 tamper refusals including fully rehashed-forged ASM and source/parameter clobber; W08.47–52 regressions pass. GitHub PR10 code + ABI evidence published.",
+    "W08.54: independently pin GHIDRA original W2 bounded 57189-byte CODE source JSON Git blob, implement actual verified W01 15-REL CSEG append-tail capacity no-go (9090 > 8347 by >=743), integrate in one-command source-builder, independent persisted verifier and 23 tamper controls. Two complete real owner-original builds 47/47 identical, historical preserved; W08.47–53 regressions pass; source/reports published PR10."
   ],
   "unfinished": [
     "Review/implement actual `jm_xread`, `jm_xwrite`, `jm_cread` HAL and SDCC calling convention in target, target W2 CODE-space placement with bank/ROM/start/IRQ/stack and original CODE-as-data proof, then link library into independently qualified SPI image.",
@@ -220,7 +233,8 @@
     "Only source-driven Native 13-module linker input built. Need verified target HAL/ROM/IRQ/stack ABI, real original CODE placement and independent whole-chain original/native validation before full target image, G2/G3-G6 or physical test. Not yet a firmware release.",
     "Source-driven Native 14-module linker input built. Need real W01/GHIDRA/INT-reviewed HAL/ROM/IRQ/stack ABI, physical W2 CODE placement and independent whole-chain original/native validation before full target image, G2/G3-G6 or physical test. Not a firmware release.",
     "C01/C02 HAL/ROM/CODE reader and XDATA000F physical register model remain unknown. C04 physical W2 map, C05 stack/IRQ, C06 natural original hardware scheduler/host, C07 independent whole-chain Native equivalence, C08 final linked firmware and G0–G6/EQ remain blocked. Binding graph proves symbol-table relationships only; it is not HAL/ROM ABI qualification.",
-    "C03 actual SDCC caller assembly evidenced but external HAL callee ABI and physical memory mapping not proved. C01/C02 real XDATA000F MMIO model and ROM/CODE reader, C04 W2 physical CODE placement, C05 stack/IRQ/reentrancy, C06 natural host lifecycle, C07 independent whole chain and C08 full firmware remain blocked. No ABI bridge or flashable image permitted."
+    "C03 actual SDCC caller assembly evidenced but external HAL callee ABI and physical memory mapping not proved. C01/C02 real XDATA000F MMIO model and ROM/CODE reader, C04 W2 physical CODE placement, C05 stack/IRQ/reentrancy, C06 natural host lifecycle, C07 independent whole chain and C08 full firmware remain blocked. No ABI bridge or flashable image permitted.",
+    "C04: single logical CODE append-only preserving entire original GHIDRA 0000..DF64 W2 cannot fit all 15 Native object CSEG by >=743 bytes; complete original CODE above DF64 may occupy even more. Alternative bank/replacement/relocation, physical CODE-as-data, ROM startup/dispatcher require independent original evidence. All other C01/C02/C03/C05–08/F03/F05/G0–G6/EQ blockers unchanged."
   ],
   "discarded_hypotheses": [
     "Zero finite intersection is not a global CODE-as-data exclusion; E1/E2 synthetic witness not actual host reachability.",
@@ -271,6 +285,12 @@
       "role": "W08",
       "checkpoint": "de56efa71da96c88c97b022cd7ad50a0788f91b0",
       "scope": "15 real SDCC original-reference source/REL/ASM compiler-side HAL ABI witness only, not hardware callee ABI, ROM, physical MMIO, IRQ or full target image."
+    },
+    {
+      "id": "GHIDRA-bounded-original-W2-CODE-window",
+      "role": "GHIDRA",
+      "checkpoint": "a78798e2bb193c76df0e60e5c6b263a6f40689b2",
+      "scope": "Original W2 bounded logical CODE 0000..DF64 57189 bytes source SHA2efc016 and pinned original JSON Git blob cd800e7f; does not prove bytes above original window unused or physical bank flash mapping."
     }
   ],
   "tests": [
@@ -1190,6 +1210,124 @@
         "missing 5 source groups refused at CLI preflight",
         "ABI capture without actual SDCC link refused before output creation"
       ]
+    },
+    {
+      "id": "W08.54-actual-two-owner-original-full-builds-verified-W2-CODE-append-only-no-fit",
+      "source": [
+        {
+          "path": "patches/REGISTERED_BUILDER.md",
+          "blob": "f457a14f60de246ca77d540a788d7f88cb706a7c",
+          "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+        },
+        {
+          "path": "patches/source_artifacts.py",
+          "blob": "5f22649e01ed2fe3fd513273aa662b47d5bd3da4",
+          "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+        },
+        {
+          "path": "patches/source_pipeline.py",
+          "blob": "9ffee7a59e72b868b33b61ee2fff02360f735869",
+          "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+        },
+        {
+          "path": "patches/native_placement.py",
+          "blob": "bcc807806eaf31d84467a82d2cceb896145bbba2",
+          "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+        },
+        {
+          "path": "patches/test_native_placement_actual.py",
+          "blob": "369ff162dd999d0d3131e7c303e60b5632f5a292",
+          "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+        },
+        {
+          "path": "patches/evidence/w2_ghidra_cfg_original_window.json",
+          "blob": "cd800e7f3af2d1d038c1d950810c73908ae17606",
+          "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.54-original-w2-code-tail-no-fit.md",
+          "blob": "2d64c9d49c7f9d9dc2335228cd08dacb4acbeb77",
+          "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.54-actual-tests.json",
+          "blob": "4d36a0aa423f21c28060ae8e6601a88f6dcd8ec7",
+          "commit": "5ac6f41212395f9629c44f6dde3931f61b6dc4b7"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.54-actual-pipeline.json",
+          "blob": "875a552ce70cadb70074efd9aab7c8881c31f8e4",
+          "commit": "5ac6f41212395f9629c44f6dde3931f61b6dc4b7"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.54-w2-tail-capacity.json",
+          "blob": "229397f584bd720739966c175805cb675fecce6a",
+          "commit": "5ac6f41212395f9629c44f6dde3931f61b6dc4b7"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner original ZIP in approved private W08 lab",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private lab only; read-only original ZIP for 10 historical registered profiles, no image export"
+        },
+        {
+          "label": "GHIDRA bounded original W2 CODE source",
+          "sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+          "availability": "published_original_reference",
+          "scope": "Independent GHIDRA original code 0000..DF64 = 57189 bytes, not a complete archive or evidence of physically unused tail; source JSON exact Git blob cd800e7f3af2d1d038c1d950810c73908ae17606"
+        },
+        {
+          "label": "15 actual W01 SDCC CSEG source objects",
+          "sha256": "27406229362bd38dc1f1ff0c66460901e87d0c1d69e7097db90687270232b817",
+          "availability": "verified_local",
+          "scope": "Pinned 15 actual REL area declarations sum 9090 code bytes. Source artifact verifier checks all exact REL bytes and manifest before one-logical-space tail audit."
+        }
+      ],
+      "command": "orico-run --heavy w08 python3 -B patches/nas_build.py build-source OWNER_PRIVATE_ORIGINAL_ZIP --manifest-dir VERIFIED_MANIFESTS --package-cache PINNED_SDCC --w01-sources-dir PINNED_24LM --w01-extension-sources-dir PINNED_24NOP --w01-qr-sources-dir PINNED_24QR --w01-short-sources-dir PINNED_24T --w01-v-sources-dir PINNED_24V --probe-native-link --capture-native-abi --audit-w2-append-tail --report-dir NEW_PRIVATE_DIR; repeat separately; independently verify with test_native_placement_actual.py and verify-source-build",
+      "tool_versions": {
+        "sdcc": "4.5.0 #15242",
+        "sdar": "4.5.0 #15242",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Source- and compiler-derived 15 W2 original-reference .rel/.asm area requirements and independently copied exact GHIDRA original W2 57189-byte CODE window prove a necessary no-fit of appending all 15 CSEG sections after untouched original W2 in one logical 65536 CODE byte space; no physical placement/export",
+      "actual": "Actual real owner-original full source builder twice: 47/47 byte-identical persisted files, 10 historical registered profiles, 15 Native C target units and identical ABI/provisional link. 45 of 46 prior W08.53 files unchanged; only pipeline provenance changed and one new no-fit capacity JSON added. Original window 0000..DF64 57189, maximal optimistic post-original tail 8347, actual 15 REL CSEG 9090, unavoidable overflow 743 bytes before HAL/runtime/startup. 23 tamper refusals including forged physical free-bank or tail claim, changed GHIDRA source/blob, forged original code size, modified REL and nested report with hashes recomputed. 2 CLI preflight refusal, W08.47-53 actual regressions PASS. No physical target code placement, HAL/ROM ABI or image.",
+      "result_sha256": "d663bd947da51558daf2cca3b19539b540374bd7b92cb7e286f1c35515a9a29f",
+      "limitations": [
+        "The original 57189 GHIDRA bounded logical CODE window does not prove that the remaining 8347 bytes are physically unused; EMU original logical archive view may extend beyond DF64.",
+        "Only a single 64KiB logical CODE region preserving all original bytes 0000..DF64 and appending all 15 real Native CSEG objects is disproven; banked, replacement and relocation options lack validated runtime/physical CODE-as-data evidence.",
+        "The 9090-byte sum is unlinked SDCC CSEG, excludes required runtime/HAL/ROM/startup, IRQ/stack ABI and unknown bank/flash mapping. Full target link/production firmware/hardware G2–G6/EQ remains blocked."
+      ],
+      "negative_controls": [
+        "mutate capacity report",
+        "mutate Native prelink",
+        "mutate pinned 24V target REL",
+        "mutate pinned original-status ASM",
+        "wrong trusted pipeline hash",
+        "wrong native base manifest pin",
+        "unexpected target IHX",
+        "forged append fits",
+        "forged physical CODE map",
+        "forged original free tail",
+        "forged image export",
+        "forged overflow bytes",
+        "forged Native CSEG sum",
+        "forged original GHIDRA original CODE SHA",
+        "forged original GHIDRA source Git blob",
+        "forged capacity report larger tail with recalculated SHA",
+        "forged report smaller CSEG with rehashed nested/root",
+        "forged bank-placement qualified",
+        "forged physical CODE map in audit report",
+        "forged flashable firmware built",
+        "forged original source unused-tail claim",
+        "forged source object CSEG length with report/root rehash",
+        "tampered actual GHIDRA source Git blob refused",
+        "CLI orphaned audit request",
+        "CLI audit without compiler ABI capture"
+      ]
     }
   ],
   "blockers": [
@@ -1199,7 +1337,7 @@
     "BLK-AUD-TASK-17-002-02-03",
     "Full G2, actual physical restore/transport, global CODE/IRQ and Native placement/ROM/ABI unqualified; private input available now."
   ],
-  "next_action": "Seek W01/GHIDRA/INT independently reviewed physical controller XDATA/CODE reader / original ROM/DPTR/banking ABI evidence. In W08 complete robust target-memory placement admission and source-level ABI binding only from such proof; do not turn compiler caller ASM into invented physical HAL or assume RAM vs W1C for XDATA000F. Add newly pinned original-reference modules only where they materially advance full source builder without obscuring blockers. Preserve old historical profiles, EQ separation, G0–G6.",
+  "next_action": "Prioritize independently verified original W2 CODE and SPI bank byte ownership, ROM CODE-as-data and physical W1/W2 window selection from GHIDRA/W01/EMU/DIAG. Complete real linker placement plan only with audited code ownership and ABI; current one-64KiB append-all strategy impossible. Preserve 15 pinned source profiles and historical tests, avoid fake HAL/ROM or flashable release image, keep G0–G6/EQ separate.",
   "details": [
     {
       "commit": "5debde1e23e75a4a3d5040d8185dd46d0fd5e57e",
@@ -1570,6 +1708,41 @@
       "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_status_wait24.asm",
       "blob": "d2797b0107c71b9050a69126193fca8a18b6f559",
       "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "patches/native_placement.py",
+      "blob": "bcc807806eaf31d84467a82d2cceb896145bbba2",
+      "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+    },
+    {
+      "path": "patches/test_native_placement_actual.py",
+      "blob": "369ff162dd999d0d3131e7c303e60b5632f5a292",
+      "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+    },
+    {
+      "path": "patches/evidence/w2_ghidra_cfg_original_window.json",
+      "blob": "cd800e7f3af2d1d038c1d950810c73908ae17606",
+      "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.54-original-w2-code-tail-no-fit.md",
+      "blob": "2d64c9d49c7f9d9dc2335228cd08dacb4acbeb77",
+      "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.54-actual-tests.json",
+      "blob": "4d36a0aa423f21c28060ae8e6601a88f6dcd8ec7",
+      "commit": "5ac6f41212395f9629c44f6dde3931f61b6dc4b7"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.54-actual-pipeline.json",
+      "blob": "875a552ce70cadb70074efd9aab7c8881c31f8e4",
+      "commit": "5ac6f41212395f9629c44f6dde3931f61b6dc4b7"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.54-w2-tail-capacity.json",
+      "blob": "229397f584bd720739966c175805cb675fecce6a",
+      "commit": "5ac6f41212395f9629c44f6dde3931f61b6dc4b7"
     }
   ]
 }
