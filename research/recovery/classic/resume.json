@@ -11,8 +11,8 @@
     8,
     17
   ],
-  "verified_checkpoint": "51b4b90bd7ba66565c7377de5d7d132c8123064d",
-  "observed_head": "51b4b90bd7ba66565c7377de5d7d132c8123064d",
+  "verified_checkpoint": "6cea4eaa0def979f12a08cca6b3339bf298edd48",
+  "observed_head": "6cea4eaa0def979f12a08cca6b3339bf298edd48",
   "owned_paths": [
     "research/recovery/classic/"
   ],
@@ -357,7 +357,7 @@
   ],
   "goal": "Smallest safe original-based NAS Edition Classic for owner JMS561U/project0565/105.1.0.7. Data integrity first. Preserve explicit STOP/FLUSH/parking/protection; truthful errors, correct identity, independent recovery, Always On and coherent cache/UNMAP. W08 packs; AUDIT reviews; OWNER release.",
   "understanding": "Standalone F07 changes W2 CPU6A99 20 1A 03→02 6B 37 in both banks (6 payload,32 metadata). 019 proves source-produced synthetic-gated execution through F07; 020 proves bounded 7CDD original caller register reconvergence after transient DPL/DPH/PSW-parity/ACC divergence. 021 ORIGINAL RESET 64 native model foreground turns never reaches F07 and both images match there. Real timer/idle hours, interrupts, hardware bus/rails/parking and independence not modeled. Historical exact candidate exists, but first physical installation requires EQ1 external backup/EQ2 restore success and separate EQ3 scope/AUDIT/owner consent. No ETA derived. Do not mix with full NAS Edition target and W08 Native linker gaps. Owner first-trial priority now HDD/SSD only. Existing EXP01 identity manifest exact dry-run verified, may remove 0001 SSD while leaving 0000 unknown. Correct per-port RPM from ATA IDENTIFY word217 not yet proven; no forced RPM/hardcoded HDD. W08 export held, EQ1/2 NOT ADMITTED EQ3 BLOCKED.",
-  "current_state": "CLASSIC026 owner screenshots firmware utility1.19.17.6, Chip JMS565 Series, running105.01.00.07, USB UASP ExternalUSB3.0, installed valuable HDD still mapped, actual Flash Type truncated unknown. ReadOnly static exact vendor DLL confirms 5/5 EXE imported setters: Include NVRAM JM_SetJMNVRamchk at10004330->1004360C, Setting ProductSN JM_SetPrdSNchk at10004400->1009A910, Control Two Flashes JM_SetWriteTwoFlashChk at100043F0->1009A5FF, Erase All Flash Only at10004410->1009A911, CloneProduct at10004740->1009A912. Clone worker reads NVRAM at1001400B and two flash at100141FF, file size gate at10013F54..93 compares rounded KiB, 512KiB input requires device-dependent capacity >=512, screenshot not enough to prove. Screenshot includes NVRAM and product SN checked, recommend unchecked both, leave ControlTwoFlashes and EraseOnly off, RD Version as is, BackupOnly off for update, read/write disabled untouch; these are least intrusive flags, NOT proven NVRAM preservation/flash safety. Original 512KiB full SPI vs vendor updater format still unqualified and EQ1/2 not admitted EQ3 blocked; F01/F02 may only give B1 0000 unknown rather than HDD. No physical flash done by assistant. Owner says do not ask about SPI backup.",
+  "current_state": "CLASSIC027 URGENT: owner actually attempted EXP01 F01/F02 flash on ORICO with FwUpdateTool v1.19.17.6, GUI now Programming Fail!!, no log produced. Actual Windows USB/PnP enumeration, runtime FW version, SPI sector modification state, selected real checkbox state, HDD mount/storage status all UNKNOWN. Previous screenshot still had valuable WD Red 4TB attached. Exact owner vendor GUI EXE SHA1b35ac... static code confirms single generic text at VA00496A68, failure branch VA00403D09 checks shared result from several distinct DLL calls; specific failed flash stage and whether bytes were changed cannot be inferred. Offline static case PASS; no physical action by CLASSIC. Immediate: do NOT retry Run/Erase/Reset or force power cycle while activity remains; avoid disk writes. After verified GUI idle, read-only Windows PnP VID_152D (redact USB instance suffix) first; then stable sg_scan -b -s; only later and separately staged a read-only full image readback to determine stock/candidate/partial actual SPI state. Earlier CLONE type guard different from current generic programming failure. Physical EQ1/2 not admitted EQ3 blocked; W08 modified output hold/AUDIT formal findings open; no repeated SPI backup questioning per user.",
   "active_tasks": [
     "Legacy issue #5/PR11 CLASSIC; owner prioritizes Always On; existing F05 ownership and other Classic safety dependencies retained. No new TASK ID."
   ],
@@ -387,7 +387,8 @@
     "CLASSIC 023: owner real smartctl ATA/SAT 5400RPM and TRIM-capable WD Red SMR HDD directly contradicts ORICO real SCSI B1=0001 nonrotating + Windows MediaType SSD. Correct VPD field for THIS device 1518. Original W2 4 CODE anchors across 2 banks (8/8) verified with owner source;18/18 spec-only rotation/TRIM fixtures, sanitized model and report, formal 023 result saved.",
     "Owner-directed experimental image file distribution: original exact baseline verified, F01/F02 512KiB W2-only changes 36 bytes, W08 packer v2 double deterministic and all CRCs PASS, output BIN SHA e46835f9..., private ZIP SHA 994f0d... with report and README, source-only portable delta rebuild in chat. Binary not placed in GitHub or production release.",
     "CLASSIC 025: reverse-engineered exact owner-supplied FwUpdateTool_v1_19_17_6 EXE/DLL/INI statically from authenticated archive, verified two opposite 32-bit footer CRC CLONE gates and exact reported message. Unmodified original and EXP01 both valid CLONE unequal checksum profiles; made strict source-only verification and formal schema RESULT and handoff.",
-    "CLASSIC026: independently analyzed actual user screenshot and exact host DLL GUI option setters, five signatures and EXE names verified, CLONE worker reads NVRAM/two-flash flags; 512KiB upload requires 512KiB capacity value in host size guard but actual flash capacity/byte writeback unknown. Report/test source and JSON persisted, no hardware operations."
+    "CLASSIC026: independently analyzed actual user screenshot and exact host DLL GUI option setters, five signatures and EXE names verified, CLONE worker reads NVRAM/two-flash flags; 512KiB upload requires 512KiB capacity value in host size guard but actual flash capacity/byte writeback unknown. Report/test source and JSON persisted, no hardware operations.",
+    "CLASSIC027: exact owner GUI Programming Fail!! with no log recorded as active real hardware attempt; mapped generic EXE fail branch VA403D09 and status string VA496A68, demonstrated multiple DLL API return paths cause same UI message, no proof write did or did not begin. Source-only exact vendor PE verifier+JSON+formal result submitted."
   ],
   "unfinished": [
     "Actual cold boot and autonomous reset/reconnect event admission; independent original/candidate compatibility, CODE/ABI placement and W08 qualification.",
@@ -401,7 +402,8 @@
     "Owner-supplied PD1 sg_vpd B1 returns exit97 malformed (probably STANDARD INQUIRY), although supported VPD page0 lists bdc. Need one bounded raw read-only INQUIRY to establish actual bytes or pass-through issue; no actual 0xB1 code can be inferred.",
     "Exact physical ATA IDENTIFY Word217 accepted from selected HDD and original W2 RPM cache producer, to make a correct B1 HDD value rather than 0000 unknown, not demonstrated; actual Windows after modified firmware absent.",
     "Identity-first flash candidate requiring true HDD detection: prove original cached B1 RPM 4C00/4C02 fresh source from ATA IDENTIFY Word217 on real selected context and integrate per-port distinct value. No global hardcoded 5400; no mixed/empty/error stale RPM. F01/F02 currently only expected unknown 0000 in zero cache, not sufficient for owner's HDD MediaType acceptance.",
-    "Owner requested full HDD classification: existing privately exported F01/F02 binary NOT known to deliver B1=1518 or Windows MediaType=HDD (may only give RPM unknown). Need real safe per-bay ATA IDENTIFY word217 caching patch and qualification, plus independent modified flashing admission."
+    "Owner requested full HDD classification: existing privately exported F01/F02 binary NOT known to deliver B1=1518 or Windows MediaType=HDD (may only give RPM unknown). Need real safe per-bay ATA IDENTIFY word217 caching patch and qualification, plus independent modified flashing admission.",
+    "Owner post-FWUpdate Programming Fail actual USB PnP and storage LUN enumeration has not been supplied; no specific SCSI sense code or writable vs readback comparison. Firmware state may be unmodified, partially modified or fully modified; no safe retry basis."
   ],
   "discarded_hypotheses": [
     "Do not globally suppress D695, reset, STOP/FLUSH, or set mode0E; no guessed rail or fixed RPM/TRIM inference.",
@@ -430,7 +432,8 @@
     "Owner smartctl prints decoded 5400RPM but did not include raw 512-byte IDENTIFY sector or direct Word217 bytes. The old 4C00 cache zero selected in DIAG non-atomic sample does not prove producer absent globally. New 18-case expectation contract is not an implemented patch.",
     "Owner received privately assembled experimental identity firmware with known SHA but project formal release/export-hold and physical EQ3 admission remain unresolved; checksum and 4-byte CODE diff do not confer actual hardware safe-boot/host-tool compatibility. Label not approved and ensure no production disks.",
     "CLASSIC 025 checks precisely the identified CLONE guard, not all host updater and hardware write gates. Firmware has passed checksums but normal path rejects both original and candidate; clone path may pass this one gate but still be incompatible with raw full SPI layout.",
-    "Screenshot's actual HDD is still connected during GUI exploration; users must physically remove data HDD on complete power-off before any separately admitted firmware installation. No data writing/flash in this work item."
+    "Screenshot's actual HDD is still connected during GUI exploration; users must physically remove data HDD on complete power-off before any separately admitted firmware installation. No data writing/flash in this work item.",
+    "Owner GUI Programming Fail!! is a generic failure status, not a phase-specific error code; existence of no log cannot prove aborted before programming. Do not infer preserved SPI from healthy USB PnP or old version text alone."
   ],
   "open_questions": [
     "Real host tag and queue-generation producers, actual IRQ admission, counter semantics and index stability; actual response delivery and durable media behavior.",
@@ -897,6 +900,58 @@
         "Do not conflate Control Two Flashes with two SATA bays",
         "Do not treat 512KiB size bound as demonstrated flash capacity or allowed flash activation"
       ]
+    },
+    {
+      "id": "CLASSIC-027-OWNER-PROGRAMMING-FAIL-GENERIC",
+      "source": [
+        {
+          "path": "research/recovery/classic/qualify_fwupdate_programming_fail_generic.py",
+          "blob": "4ae6d01f097365851cfb4aef632dd1dc7ef115cb",
+          "commit": "d7c0b0510e02787804177680ec88bbb2046f11d4"
+        },
+        {
+          "path": "research/recovery/classic/FWUPDATE-PROGRAMMING-FAIL-027-RESULT.json",
+          "blob": "ab7061d056439d6a388612af5ab76c33e22ab4ec",
+          "commit": "87b54a8d7512ccf107e20a42fef82fc6aaab3713"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "python3 /srv/orico-lab/scratch/classic/tmp/qualify_fwupdate_programming_fail_generic.py --exe /srv/orico-lab/scratch/classic/tmp/hostupdater_reverse_static/FwUpdateTool_v1_19_17_6.exe --dll /srv/orico-lab/scratch/classic/tmp/hostupdater_reverse_static/JMFWUpdateDll.dll",
+      "tool_versions": {
+        "host": "pinned original FW Update Utility v1.19.17.6 EXE/DLL from owner's archived source",
+        "offline": "Python3.12.3, PE x86 disassembly and exact opcode signatures",
+        "processor": "no Windows, USB, firmware commands or VM writer"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact GUI error Programming Fail!! is a generic text controlled by a zero-valued result from one of several DLL operations; it is not a unique flash stage or proof of zero writes.",
+      "actual": "EXE string occurs once at file offset 0x95468 (VA0x496A68), GUI compares API result local variable against zero at VA0x403D09 and branches to failure string load at VA0x403D8B. Three distinct predecessor DLL call instructions observed. Vendor DLL contains distinct low-level error strings for flash identification, erase, write, programming. No stage log, USB sense code, flash contents or current owner device status observed.",
+      "result_sha256": "56f3d3baf9b31e9287837f3239710e048e827ca8ca9fc5e8edbab397f4d6e8ac",
+      "limitations": [
+        "Owner provided only generic GUI text and no log; precise erase/program status and current USB enumeration absent.",
+        "No automatic conclusion whether any SPI sectors were touched; even GUI still enumerating does not prove active image equals stock.",
+        "Do not repeat Run/Erase/Reset or write to connected HDD. Windows PnP VID/PID presence is safe first read-only check after GUI idle."
+      ],
+      "oracle": "Exact owner text reproduced in pinned vendor EXE, original GUI fail branch and several independently called DLL exports, cryptographic EXE/DLL pin; owner report not simulated live hardware.",
+      "engine": "Source-only Python PE byte comparison plus offline objdump; no firmware/USB execution",
+      "negative_controls": [
+        "No unsupported assertion 'nothing changed' just because programming failed",
+        "No unsupported assertion 'flash bricked' just because programming failed",
+        "Earlier CLONE classified-file error is a different branch and not equivalent to this programming failure."
+      ]
     }
   ],
   "blockers": [
@@ -908,8 +963,28 @@
     "W06 physical board mapping and isolated measurement not authorized/established; actual DIAG050 read-only evidence reconciled but not rail or nonvolatile proof.",
     "019 scoped 7CDD four-SFR difference remains factual, but 020 proves native reconvergence at both selected first-consumer frontiers. Global IRQ/ROM/original caller liveness still unqualified; NOT a new formal AUDIT blocker or release clearance."
   ],
-  "next_action": "Owner asks specific flash utility checkbox settings with screenshot. Provide conditional least-intrusive (RD Version leave; Include NVRAM off, Setting ProductSN(In-Code) off; Control Two Flashes off, Erase All Flash Only off, Backup Old Firmware Only off for update; disabled Read/Write Buffer untouched, INI CloneProduct1). Do not click Run with actual valuable HDD connected. Target physical flash chip capacity/voltage and full 512KiB image updater-mode/config handling UNVERIFIED; independent EQ1/2/3 stages remain unchanged. Needed W01/W08 exact CLONE update file-size/sector write semantics and chip capacity & NVRAM persistence, and correct per-port actual RPM via B1 (target1518) before claiming HDD. User wants no further SPI backup questioning.",
+  "next_action": "Highest-priority incident response: owner pressed Run on ORICO, now GUI says Programming Fail!! without log. Do not retry Run, erase, chip reset, forced power cycling or file changes. Need read-only present-time PnP USB VID_152D from Windows (redact serial), then if stable sg_scan -b -s to separate USB PnP present vs SCSI LUN. If absent, coordinate external recovery triage; if present, only later independently reviewed read-only full SPI readback/byte-diff can prove any programmed sections. Treat valuable WD 4TB connected in last screenshot as risk, avoid filesystem writes and abrupt detach while active. No actual evidence device is bricked or unchanged. Do not ask user again about SPI backup. Existing F01/F02 still not positive HDD RPM.",
   "details": [
+    {
+      "path": "research/recovery/classic/qualify_fwupdate_programming_fail_generic.py",
+      "blob": "4ae6d01f097365851cfb4aef632dd1dc7ef115cb",
+      "commit": "d7c0b0510e02787804177680ec88bbb2046f11d4"
+    },
+    {
+      "path": "research/recovery/classic/FWUPDATE-PROGRAMMING-FAIL-027-RESULT.json",
+      "blob": "ab7061d056439d6a388612af5ab76c33e22ab4ec",
+      "commit": "87b54a8d7512ccf107e20a42fef82fc6aaab3713"
+    },
+    {
+      "path": "research/recovery/classic/FWUPDATE-PROGRAMMING-FAIL-OWNER-INCIDENT-20261204.md",
+      "blob": "3f6c0a44aa78964dbd5e1ab5dd86b5dc113871ab",
+      "commit": "4c9fcabf58fd95833114469cd7e6db13b7beb989"
+    },
+    {
+      "path": "research/recovery/classic/RESULT-CLASSIC-LEGACY5-027.json",
+      "commit": "b4040ae5d8d7daad1979313bdbab25f255b340a4",
+      "blob": "b2b8a0bd0d516fda92a63059c60a4bb4c893bb44"
+    },
     {
       "path": "research/recovery/classic/qualify_fwupdate_gui_flags.py",
       "blob": "e5346be418920d48aa0f9ec2a8fe766243a4de35",
