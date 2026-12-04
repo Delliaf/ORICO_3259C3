@@ -1,0 +1,28 @@
+{
+  "schema": "W01 incremental reconstruction registry",
+  "phase": "24Y",
+  "prior": "reconstruction_registry24wx.json",
+  "method": "pinned private original W2 generated assembly lexical direct-edge proof; no native execution",
+  "edges": 19,
+  "callers": {
+    "C27D": 7,
+    "CC8E": 8,
+    "D211": 2,
+    "D5ED": 2
+  },
+  "guards": {
+    "CC8E_7098_ACC0": 7,
+    "CC8E_7098_bit5_and_632C_bit1": 1,
+    "D5ED_7E09_zero": 2
+  },
+  "negative_controls": [
+    "uniform CC8E bit0 oracle rejected",
+    "same AB00 DPTR orientation oracle rejected"
+  ],
+  "limitations": [
+    "not indirect/ROM/ISR/physical complete",
+    "hardware meaning and producer for 7098/632C/7E09 unknown",
+    "no new target, firmware or release qualification"
+  ],
+  "physical": "NOT RUN"
+}
