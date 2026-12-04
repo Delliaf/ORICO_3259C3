@@ -1,0 +1,68 @@
+{
+  "archive_bytes": 2134,
+  "archive_members": [
+    "jm_w2_b2ea_tail24.rel"
+  ],
+  "archive_name": "w01_semantic_w2_24v.lib",
+  "archive_sha256": "88c5571a9034308e46a6817d075b34a8f9b300652e57d4acc611e6ca4da49b66",
+  "baseline_eight_modules_replaced": false,
+  "compiler_source_commit": "31bbf4a7bef5fabf02982e8b9f9a73f63079d542",
+  "compiler_version": "SDCC : mcs51/z80/z180/r2k/r2ka/r3ka/sm83/tlcs90/ez80_z80/z80n/r800/ds390/TININative/ds400/hc08/s08/stm8/pdk13/pdk14/pdk15/mos6502/mos65c02/f8 TD- 4.5.0 #15242 (Linux)\npublished under GNU General Public License (GPL)",
+  "hal_and_rom_abi_binding_verified": false,
+  "hardware_validated": false,
+  "image_exported": false,
+  "independent_w01_rel_sha256": {
+    "jm_w2_b2ea_tail24.c": "13c166964fc9bb50fce241a8649b811802873d7037971fc65790408ee6c5b963"
+  },
+  "kind": "w01-w2-target-relocatable-extension",
+  "model": "small",
+  "module_count": 1,
+  "objects": {
+    "jm_w2_b2ea_tail24.c": {
+      "asm_bytes": 4967,
+      "asm_sha256": "f97acd411cc973283bb67f10231d7bded14ff8c756f06cd37c64dffd9195b8f7",
+      "defined_symbols": [
+        ".__.ABS.",
+        "_jm_b2ea_stage"
+      ],
+      "referenced_symbols": [
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "rel_bytes": 1886,
+      "rel_sha256": "13c166964fc9bb50fce241a8649b811802873d7037971fc65790408ee6c5b963",
+      "source_blob": "0f10f44927d6e91c1ec5ae046593130b26308aa7"
+    }
+  },
+  "original_input_used": false,
+  "real_sdcc_asm_emission_per_source": 2,
+  "real_sdcc_compilation_per_source": 2,
+  "release_approved": false,
+  "required_sdcc_runtime_symbols": [],
+  "required_unbound_hardware_api": [
+    "_jm_xread",
+    "_jm_xwrite",
+    "_jm_xwrite_PARM_2"
+  ],
+  "runtime_complete": false,
+  "schema": 1,
+  "source_git_blobs": {
+    "research/boot/phase22/jm_w2_b2ea_tail24.c": "0f10f44927d6e91c1ec5ae046593130b26308aa7"
+  },
+  "source_set": "24v",
+  "stack_auto": false,
+  "standalone_firmware_built": false,
+  "target": "mcs51",
+  "target_placement_verified": false,
+  "toolchain_package_sha256": {
+    "sdcc-libraries_4.5.0+dfsg-1_all.deb": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+    "sdcc_4.5.0+dfsg-1_amd64.deb": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3"
+  },
+  "unresolved_symbols": [
+    "_jm_xread",
+    "_jm_xwrite",
+    "_jm_xwrite_PARM_2"
+  ],
+  "w01_source_commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef"
+}

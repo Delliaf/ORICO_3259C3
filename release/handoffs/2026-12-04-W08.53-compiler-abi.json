@@ -1,0 +1,199 @@
+{
+  "callee_side_abi_verified": false,
+  "caller_side_compiler_output_observed": true,
+  "compiler_version": "SDCC 4.5.0 #15242",
+  "complete_native_image_built": false,
+  "dptr_prelude_observed_count": 312,
+  "emitted_hal_callsite_count": 312,
+  "external_hal_provider_found": false,
+  "hal_call_and_tail_branch_counts": {
+    "lcall _jm_cread": 3,
+    "lcall _jm_xread": 128,
+    "lcall _jm_xwrite": 171,
+    "ljmp _jm_xwrite": 10
+  },
+  "hal_implementation_verified": false,
+  "hardware_validated": false,
+  "image_exported": false,
+  "irq_and_stack_reentrancy_proven": false,
+  "kind": "native-target-compiler-caller-side-hal-abi-witness",
+  "model": "small",
+  "object_count": 15,
+  "per_source": {
+    "jm_w2_b2ea_tail24.c": {
+      "asm_bytes": 4967,
+      "asm_sha256": "f97acd411cc973283bb67f10231d7bded14ff8c756f06cd37c64dffd9195b8f7",
+      "direct_hal_call_and_tail_branch_counts": {
+        "lcall _jm_xread": 1,
+        "lcall _jm_xwrite": 5,
+        "ljmp _jm_xwrite": 1
+      },
+      "dptr_prelude_observed_count": 7,
+      "rel_sha256": "13c166964fc9bb50fce241a8649b811802873d7037971fc65790408ee6c5b963",
+      "xwrite_param_mov_count": 6
+    },
+    "jm_w2_buffer_followup24.c": {
+      "asm_bytes": 7428,
+      "asm_sha256": "d6d03697ecc36ccebbb76325086a4662b1d82667535f51824e70c15de299acbf",
+      "direct_hal_call_and_tail_branch_counts": {
+        "lcall _jm_xread": 8,
+        "lcall _jm_xwrite": 19
+      },
+      "dptr_prelude_observed_count": 27,
+      "rel_sha256": "27533f18b0b9e3d5a7bfd8629568cbb532965f1032c14e468b5dc5d5d8d2b281",
+      "xwrite_param_mov_count": 19
+    },
+    "jm_w2_d4b3_gate24.c": {
+      "asm_bytes": 5793,
+      "asm_sha256": "f8d11b15dce4677c680ea6da6aebd4bc2a322a7be00503cf8514d5ee7d228047",
+      "direct_hal_call_and_tail_branch_counts": {},
+      "dptr_prelude_observed_count": 0,
+      "rel_sha256": "637c2b93c39544433fa379e9a27950d457ed2daaaab918b1bf7983da935df022",
+      "xwrite_param_mov_count": 0
+    },
+    "jm_w2_d4c7_effect24.c": {
+      "asm_bytes": 4356,
+      "asm_sha256": "0b3be632cd95eb0763188c7d6ab6e820710d1b8e2d18967e8471f4f9b2122072",
+      "direct_hal_call_and_tail_branch_counts": {
+        "lcall _jm_xwrite": 3,
+        "ljmp _jm_xwrite": 1
+      },
+      "dptr_prelude_observed_count": 4,
+      "rel_sha256": "27217b51b9d916a561f5d8e3526d9addd512cad4450f6fc2fede24fbf753ac2c",
+      "xwrite_param_mov_count": 4
+    },
+    "jm_w2_data_prepare24.c": {
+      "asm_bytes": 24001,
+      "asm_sha256": "666435da6c55a5c4d2264c439cba5685be0acfa69c19cc8994670c3fda3a0689",
+      "direct_hal_call_and_tail_branch_counts": {
+        "lcall _jm_xread": 21,
+        "lcall _jm_xwrite": 34,
+        "ljmp _jm_xwrite": 3
+      },
+      "dptr_prelude_observed_count": 58,
+      "rel_sha256": "5bb014442b056ea0b258001dfe1dbc3845d853a852180052e51af55b47a37dbc",
+      "xwrite_param_mov_count": 37
+    },
+    "jm_w2_foreground24.c": {
+      "asm_bytes": 14511,
+      "asm_sha256": "54e46b7f45d909afb4609d71129ca150d89c33c5595609b8848b11df13754030",
+      "direct_hal_call_and_tail_branch_counts": {
+        "lcall _jm_xread": 13,
+        "lcall _jm_xwrite": 3
+      },
+      "dptr_prelude_observed_count": 16,
+      "rel_sha256": "414898dae56a4739f91cc505d41484b704ec56af2f229df8fc1a3084953ef98b",
+      "xwrite_param_mov_count": 3
+    },
+    "jm_w2_ingress24.c": {
+      "asm_bytes": 10604,
+      "asm_sha256": "8bc76118a8effea21577a474f33c31e4060c96beb26628a6b54f5993a1752870",
+      "direct_hal_call_and_tail_branch_counts": {
+        "lcall _jm_xread": 6,
+        "lcall _jm_xwrite": 6
+      },
+      "dptr_prelude_observed_count": 12,
+      "rel_sha256": "768aa5c5eb5e0d1642e77b44715a937b762e3653581f8075cc87535d3aad9ae6",
+      "xwrite_param_mov_count": 6
+    },
+    "jm_w2_inquiry24.c": {
+      "asm_bytes": 14494,
+      "asm_sha256": "16f160a1a67c2a4a8173fd914b101d6db409d4d684b87169710d8aab64447ca7",
+      "direct_hal_call_and_tail_branch_counts": {
+        "lcall _jm_xread": 22,
+        "lcall _jm_xwrite": 17,
+        "ljmp _jm_xwrite": 1
+      },
+      "dptr_prelude_observed_count": 40,
+      "rel_sha256": "8166baa15c52303e76107481fa467eedbcafb6a19459cc5fdc1fe3bea3d023f2",
+      "xwrite_param_mov_count": 18
+    },
+    "jm_w2_irq_completion24.c": {
+      "asm_bytes": 9724,
+      "asm_sha256": "235295f4e4dafaf7213d3f2f398d6484c783099c879745d06c69c86e82a40321",
+      "direct_hal_call_and_tail_branch_counts": {
+        "lcall _jm_xread": 1,
+        "lcall _jm_xwrite": 7
+      },
+      "dptr_prelude_observed_count": 8,
+      "rel_sha256": "928cb87832e364b9f52ede26af797af7c23c78c37c061f3694e9b8b748523d26",
+      "xwrite_param_mov_count": 7
+    },
+    "jm_w2_long_submit24.c": {
+      "asm_bytes": 5075,
+      "asm_sha256": "62bf910f4844735b56c7cb5991b04bbb59c02f41ef0b54d1918e50caaac0327b",
+      "direct_hal_call_and_tail_branch_counts": {
+        "lcall _jm_xwrite": 6,
+        "ljmp _jm_xwrite": 1
+      },
+      "dptr_prelude_observed_count": 7,
+      "rel_sha256": "d7de7f0a62fadc3c7aafd88a99a6937793176f1d6d197848347b9b9692f8c19c",
+      "xwrite_param_mov_count": 7
+    },
+    "jm_w2_nested_descriptor24.c": {
+      "asm_bytes": 9740,
+      "asm_sha256": "30ca4c30a6485832b4cc2dbfea656fc30dcc043adbdfe5f33a65aeab6b8c1511",
+      "direct_hal_call_and_tail_branch_counts": {
+        "lcall _jm_xread": 2,
+        "lcall _jm_xwrite": 2
+      },
+      "dptr_prelude_observed_count": 4,
+      "rel_sha256": "b0205167c9e6b03d097101578fd246d1e7ea0073e51bb55e722434086593ccac",
+      "xwrite_param_mov_count": 2
+    },
+    "jm_w2_queue_admission24.c": {
+      "asm_bytes": 12538,
+      "asm_sha256": "ae23ead393209dae4250b9bf79621344f98684528adff6b48228460f30769443",
+      "direct_hal_call_and_tail_branch_counts": {
+        "lcall _jm_xread": 26,
+        "lcall _jm_xwrite": 11
+      },
+      "dptr_prelude_observed_count": 37,
+      "rel_sha256": "af1843b1c43c992b147c026c462dc2492b509108816de55cbd1483bb9d5e3cd7",
+      "xwrite_param_mov_count": 11
+    },
+    "jm_w2_short_control24.c": {
+      "asm_bytes": 5866,
+      "asm_sha256": "00212628aad7c077958568566b8db892c3170e7bad85d7380a0e7bdb6467adc5",
+      "direct_hal_call_and_tail_branch_counts": {
+        "lcall _jm_xwrite": 4,
+        "ljmp _jm_xwrite": 3
+      },
+      "dptr_prelude_observed_count": 7,
+      "rel_sha256": "418c66ae69892ad73449ba0a5cad2ab1417061cf895231bb12b234b79b5b6b3b",
+      "xwrite_param_mov_count": 7
+    },
+    "jm_w2_status24.c": {
+      "asm_bytes": 20570,
+      "asm_sha256": "858914f0111b82aae1130a21875ee5317b832fb0f05956d07ff55c36ac604d7c",
+      "direct_hal_call_and_tail_branch_counts": {
+        "lcall _jm_cread": 3,
+        "lcall _jm_xread": 25,
+        "lcall _jm_xwrite": 48
+      },
+      "dptr_prelude_observed_count": 76,
+      "rel_sha256": "c42adb7e71e39784d75883cebcab48dc7120070a2cd95a7541795607a7b0facf",
+      "xwrite_param_mov_count": 48
+    },
+    "jm_w2_status_wait24.c": {
+      "asm_bytes": 6971,
+      "asm_sha256": "05cb4db1003a18bf2bb6c7294f4d1f34ae47e67f4204895e93447476b7411281",
+      "direct_hal_call_and_tail_branch_counts": {
+        "lcall _jm_xread": 3,
+        "lcall _jm_xwrite": 6
+      },
+      "dptr_prelude_observed_count": 9,
+      "rel_sha256": "d380500b0b35fd280919af0242ac3929657657edcc52613a7a3485bfdf5f45ca",
+      "xwrite_param_mov_count": 6
+    }
+  },
+  "physical_xdata_semantics_verified": false,
+  "real_code_bank_placement_verified": false,
+  "return_register_contract_proven": false,
+  "rom_abi_verified": false,
+  "schema": 1,
+  "scope": "Only exact real SDCC-emitted caller assembly for pinned W01 original-reference semantic C. The DPTR prelude and global second parameter storage are observed not an independent device/callee ABI, physical MMIO or register lifetime proof. Counts are static assembly sites, not executed calls, SCSI commands or trace coverage.",
+  "target": "mcs51",
+  "xwrite_second_param_mov_count": 181,
+  "xwrite_second_param_storage_symbol": "_jm_xwrite_PARM_2"
+}
