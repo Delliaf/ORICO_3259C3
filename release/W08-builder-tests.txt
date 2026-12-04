@@ -1,0 +1,25 @@
+Python 3.13.5
+Command: ORICO_BASELINE=local/input/binaries_only.zip python -m unittest discover -s patches -p 'test_builder.py' -v
+Local original ZIP (actual path outside repository); baseline SHA recorded in report.
+
+test_duplicate_keys (test_builder.CRC.test_duplicate_keys) ... ok
+test_two_algorithms (test_builder.CRC.test_two_algorithms) ... ok
+test_unaligned (test_builder.CRC.test_unaligned) ... ok
+test_candidate_exact_diff (test_builder.RealBaseline.test_candidate_exact_diff) ... ok
+test_crc_corruption (test_builder.RealBaseline.test_crc_corruption) ... ok
+test_deterministic (test_builder.RealBaseline.test_deterministic) ... ok
+test_footer_mirror_even_when_header_crc_valid (test_builder.RealBaseline.test_footer_mirror_even_when_header_crc_valid) ... ok
+test_known_baseline_crc (test_builder.RealBaseline.test_known_baseline_crc) ... ok
+test_noop (test_builder.RealBaseline.test_noop) ... ok
+test_output_exclusive (test_builder.RealBaseline.test_output_exclusive) ... ok
+test_overlap (test_builder.RealBaseline.test_overlap) ... ok
+test_reject_bad_edits (test_builder.RealBaseline.test_reject_bad_edits) ... ok
+test_reject_bad_manifest (test_builder.RealBaseline.test_reject_bad_manifest) ... ok
+test_unequal_zip (test_builder.RealBaseline.test_unequal_zip) ... ok
+test_untouched_original (test_builder.RealBaseline.test_untouched_original) ... ok
+test_wrong_hash (test_builder.RealBaseline.test_wrong_hash) ... ok
+
+Ran 16 tests in 3.704s
+OK
+Firmware-free run: Ran 16 tests in 0.012s, OK (skipped=13).
+Initial run: 12 subtest failures with non-palindromic CRC seeds; corrected reflection of initial register. No hardware tests.

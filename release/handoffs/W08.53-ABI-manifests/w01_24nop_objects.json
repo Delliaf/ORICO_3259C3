@@ -1,0 +1,112 @@
+{
+  "archive_bytes": 10324,
+  "archive_members": [
+    "jm_w2_d4b3_gate24.rel",
+    "jm_w2_long_submit24.rel",
+    "jm_w2_nested_descriptor24.rel"
+  ],
+  "archive_name": "w01_semantic_w2_24nop.lib",
+  "archive_sha256": "550f06ed68715bf2b46e69389c029c9c4619bbe7e00fb438e9dd4fb4e646ea2c",
+  "baseline_eight_modules_replaced": false,
+  "compiler_source_commit": "31bbf4a7bef5fabf02982e8b9f9a73f63079d542",
+  "compiler_version": "SDCC : mcs51/z80/z180/r2k/r2ka/r3ka/sm83/tlcs90/ez80_z80/z80n/r800/ds390/TININative/ds400/hc08/s08/stm8/pdk13/pdk14/pdk15/mos6502/mos65c02/f8 TD- 4.5.0 #15242 (Linux)\npublished under GNU General Public License (GPL)",
+  "hal_and_rom_abi_binding_verified": false,
+  "hardware_validated": false,
+  "image_exported": false,
+  "independent_w01_rel_sha256": {
+    "jm_w2_d4b3_gate24.c": "637c2b93c39544433fa379e9a27950d457ed2daaaab918b1bf7983da935df022",
+    "jm_w2_long_submit24.c": "d7de7f0a62fadc3c7aafd88a99a6937793176f1d6d197848347b9b9692f8c19c",
+    "jm_w2_nested_descriptor24.c": "b0205167c9e6b03d097101578fd246d1e7ea0073e51bb55e722434086593ccac"
+  },
+  "kind": "w01-w2-target-relocatable-extension",
+  "model": "small",
+  "module_count": 3,
+  "objects": {
+    "jm_w2_d4b3_gate24.c": {
+      "asm_bytes": 5793,
+      "asm_sha256": "f8d11b15dce4677c680ea6da6aebd4bc2a322a7be00503cf8514d5ee7d228047",
+      "defined_symbols": [
+        ".__.ABS.",
+        "_jm_d4b3_gate_prefix"
+      ],
+      "referenced_symbols": [
+        "__gptrget",
+        "__gptrput"
+      ],
+      "rel_bytes": 2500,
+      "rel_sha256": "637c2b93c39544433fa379e9a27950d457ed2daaaab918b1bf7983da935df022",
+      "source_blob": "f032e23168214c4acd43b840fdfaba1c6b540194"
+    },
+    "jm_w2_long_submit24.c": {
+      "asm_bytes": 5075,
+      "asm_sha256": "62bf910f4844735b56c7cb5991b04bbb59c02f41ef0b54d1918e50caaac0327b",
+      "defined_symbols": [
+        ".__.ABS.",
+        "_jm_long_submit"
+      ],
+      "referenced_symbols": [
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "rel_bytes": 2100,
+      "rel_sha256": "d7de7f0a62fadc3c7aafd88a99a6937793176f1d6d197848347b9b9692f8c19c",
+      "source_blob": "144f8437758ef9e06df6f9565ab9238bd683f95f"
+    },
+    "jm_w2_nested_descriptor24.c": {
+      "asm_bytes": 9740,
+      "asm_sha256": "30ca4c30a6485832b4cc2dbfea656fc30dcc043adbdfe5f33a65aeab6b8c1511",
+      "defined_symbols": [
+        ".__.ABS.",
+        "_jm_long_descriptor_prefix",
+        "_jm_nested_response_finish"
+      ],
+      "referenced_symbols": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "rel_bytes": 5185,
+      "rel_sha256": "b0205167c9e6b03d097101578fd246d1e7ea0073e51bb55e722434086593ccac",
+      "source_blob": "56d8145900d726cc84694996da03e7d99d6ba952"
+    }
+  },
+  "original_input_used": false,
+  "real_sdcc_asm_emission_per_source": 2,
+  "real_sdcc_compilation_per_source": 2,
+  "release_approved": false,
+  "required_sdcc_runtime_symbols": [
+    "__gptrget",
+    "__gptrput"
+  ],
+  "required_unbound_hardware_api": [
+    "_jm_xread",
+    "_jm_xwrite",
+    "_jm_xwrite_PARM_2"
+  ],
+  "runtime_complete": false,
+  "schema": 1,
+  "source_git_blobs": {
+    "research/boot/phase22/jm_w2_d4b3_gate24.c": "f032e23168214c4acd43b840fdfaba1c6b540194",
+    "research/boot/phase22/jm_w2_long_submit24.c": "144f8437758ef9e06df6f9565ab9238bd683f95f",
+    "research/boot/phase22/jm_w2_nested_descriptor24.c": "56d8145900d726cc84694996da03e7d99d6ba952"
+  },
+  "source_set": "24nop",
+  "stack_auto": false,
+  "standalone_firmware_built": false,
+  "target": "mcs51",
+  "target_placement_verified": false,
+  "toolchain_package_sha256": {
+    "sdcc-libraries_4.5.0+dfsg-1_all.deb": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+    "sdcc_4.5.0+dfsg-1_amd64.deb": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3"
+  },
+  "unresolved_symbols": [
+    "__gptrget",
+    "__gptrput",
+    "_jm_xread",
+    "_jm_xwrite",
+    "_jm_xwrite_PARM_2"
+  ],
+  "w01_source_commit": "7305d76374684461cbdc9e3adf7b8751bec3416f"
+}

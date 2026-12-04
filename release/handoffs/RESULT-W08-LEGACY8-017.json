@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-W08-LEGACY8-017",
+  "revision": 1,
+  "task_id": "legacy-issue-8/W08.51",
+  "role": "W08",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W08-offline-builder",
+  "checkpoint": "6c6eddac9672fe4e4ff191adc8eb8d7f1482f866",
+  "source": [
+    {
+      "path": "patches/REGISTERED_BUILDER.md",
+      "blob": "0e5b7eac95d3133ab93f26ba7c0398fa6bb76233",
+      "commit": "16ced407cd63cf11996669df4860d18c9a597c02"
+    },
+    {
+      "path": "patches/native/w01_object_build.py",
+      "blob": "de08fcce644547ed7c9e40a4f035a4a1dbf1d8ad",
+      "commit": "16ced407cd63cf11996669df4860d18c9a597c02"
+    },
+    {
+      "path": "patches/native_inputs.py",
+      "blob": "c1f204ccdc972b7f93631be46af318bd47f7d1b6",
+      "commit": "16ced407cd63cf11996669df4860d18c9a597c02"
+    },
+    {
+      "path": "patches/source_artifacts.py",
+      "blob": "57cd4896a9ab867c7e094bc43bc73f616b6ba600",
+      "commit": "16ced407cd63cf11996669df4860d18c9a597c02"
+    },
+    {
+      "path": "patches/source_pipeline.py",
+      "blob": "7081cbdf32135c78e1809debb8af06c5ad53b023",
+      "commit": "16ced407cd63cf11996669df4860d18c9a597c02"
+    },
+    {
+      "path": "patches/test_source_pipeline_short_actual.py",
+      "blob": "8fe8b0671449cf5e56b2cf8a42ca9d0017e02338",
+      "commit": "16ced407cd63cf11996669df4860d18c9a597c02"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.51-four-native-source-sets.md",
+      "blob": "2b370f0cc5655d22cb8e739146fd3b51eb62fd39",
+      "commit": "16ced407cd63cf11996669df4860d18c9a597c02"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.51-actual-tests.json",
+      "blob": "5c7925b7e7e1096623ae9ca27eba9dea944b792e",
+      "commit": "6c6eddac9672fe4e4ff191adc8eb8d7f1482f866"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.51-actual-pipeline.json",
+      "blob": "34651eef85fea1287e0a9fe35e0b1adf5d5dc333",
+      "commit": "6c6eddac9672fe4e4ff191adc8eb8d7f1482f866"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.51-native-prelink.json",
+      "blob": "1884292b64616d24b9e9e02f33233f1506594c25",
+      "commit": "6c6eddac9672fe4e4ff191adc8eb8d7f1482f866"
+    },
+    {
+      "path": "release/handoffs/W08.51-24T-components/w01_objects.json",
+      "blob": "ab4e84d52ed1ff40cfd46e6f4fdd483f8732cfac",
+      "commit": "6c6eddac9672fe4e4ff191adc8eb8d7f1482f866"
+    },
+    {
+      "path": "release/handoffs/W08.51-24T-components/w01_semantic_w2_24t.lib",
+      "blob": "508cbe6f4540d64be343cc978f2886b58164ce63",
+      "commit": "6c6eddac9672fe4e4ff191adc8eb8d7f1482f866"
+    },
+    {
+      "path": "release/handoffs/W08.51-24T-components/jm_w2_short_control24.rel",
+      "blob": "b8835ede3604ad659d8a1a2f692e340cd1573f62",
+      "commit": "6c6eddac9672fe4e4ff191adc8eb8d7f1482f866"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "path": "research/boot/phase22/jm_w2_short_control24.c",
+      "blob": "797201c9436b386a5dbb8553d214993aae976858",
+      "commit": "10ffd16594d3f4c91dd4a3e72dd4b72f9e4d2f86"
+    },
+    {
+      "path": "research/boot/phase22/REPORT_24T.md",
+      "blob": "3b9d6489ccdcf95f43a54defb6d344121d19adaa",
+      "commit": "10ffd16594d3f4c91dd4a3e72dd4b72f9e4d2f86"
+    },
+    {
+      "path": "research/boot/phase22/REPORT_24U.md",
+      "blob": "cf7632a06cf540a3ba8ef136ab58c6a53cbef8b1",
+      "commit": "10ffd16594d3f4c91dd4a3e72dd4b72f9e4d2f86"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner original input ZIP",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Private lab only, original ZIP read and all 10 historical registered profiles reconstructed twice, no original image exported or committed"
+    },
+    {
+      "label": "W01 Phase24T original-reference short control",
+      "sha256": "e22271e45d374717adc2dbbbab9652ccae31b5574b73fa07bfaa108dc66e9914",
+      "availability": "verified_local",
+      "scope": "Exact source Git blob and independent W01 small-model REL hash matched by two actual SDCC compiles, archive verified, no silicon equivalence"
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "W08.51-actual-original-driven-14-W2-rel-one-command-two-runs",
+      "source": [
+        {
+          "path": "patches/REGISTERED_BUILDER.md",
+          "blob": "0e5b7eac95d3133ab93f26ba7c0398fa6bb76233",
+          "commit": "16ced407cd63cf11996669df4860d18c9a597c02"
+        },
+        {
+          "path": "patches/native/w01_object_build.py",
+          "blob": "de08fcce644547ed7c9e40a4f035a4a1dbf1d8ad",
+          "commit": "16ced407cd63cf11996669df4860d18c9a597c02"
+        },
+        {
+          "path": "patches/native_inputs.py",
+          "blob": "c1f204ccdc972b7f93631be46af318bd47f7d1b6",
+          "commit": "16ced407cd63cf11996669df4860d18c9a597c02"
+        },
+        {
+          "path": "patches/source_artifacts.py",
+          "blob": "57cd4896a9ab867c7e094bc43bc73f616b6ba600",
+          "commit": "16ced407cd63cf11996669df4860d18c9a597c02"
+        },
+        {
+          "path": "patches/source_pipeline.py",
+          "blob": "7081cbdf32135c78e1809debb8af06c5ad53b023",
+          "commit": "16ced407cd63cf11996669df4860d18c9a597c02"
+        },
+        {
+          "path": "patches/test_source_pipeline_short_actual.py",
+          "blob": "8fe8b0671449cf5e56b2cf8a42ca9d0017e02338",
+          "commit": "16ced407cd63cf11996669df4860d18c9a597c02"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.51-four-native-source-sets.md",
+          "blob": "2b370f0cc5655d22cb8e739146fd3b51eb62fd39",
+          "commit": "16ced407cd63cf11996669df4860d18c9a597c02"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.51-actual-tests.json",
+          "blob": "5c7925b7e7e1096623ae9ca27eba9dea944b792e",
+          "commit": "6c6eddac9672fe4e4ff191adc8eb8d7f1482f866"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.51-actual-pipeline.json",
+          "blob": "34651eef85fea1287e0a9fe35e0b1adf5d5dc333",
+          "commit": "6c6eddac9672fe4e4ff191adc8eb8d7f1482f866"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.51-native-prelink.json",
+          "blob": "1884292b64616d24b9e9e02f33233f1506594c25",
+          "commit": "6c6eddac9672fe4e4ff191adc8eb8d7f1482f866"
+        },
+        {
+          "path": "release/handoffs/W08.51-24T-components/w01_objects.json",
+          "blob": "ab4e84d52ed1ff40cfd46e6f4fdd483f8732cfac",
+          "commit": "6c6eddac9672fe4e4ff191adc8eb8d7f1482f866"
+        },
+        {
+          "path": "release/handoffs/W08.51-24T-components/w01_semantic_w2_24t.lib",
+          "blob": "508cbe6f4540d64be343cc978f2886b58164ce63",
+          "commit": "6c6eddac9672fe4e4ff191adc8eb8d7f1482f866"
+        },
+        {
+          "path": "release/handoffs/W08.51-24T-components/jm_w2_short_control24.rel",
+          "blob": "b8835ede3604ad659d8a1a2f692e340cd1573f62",
+          "commit": "6c6eddac9672fe4e4ff191adc8eb8d7f1482f866"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner original input ZIP",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private lab only, original ZIP read and all 10 historical registered profiles reconstructed twice, no original image exported or committed"
+        },
+        {
+          "label": "W01 Phase24T original-reference short control",
+          "sha256": "e22271e45d374717adc2dbbbab9652ccae31b5574b73fa07bfaa108dc66e9914",
+          "availability": "verified_local",
+          "scope": "Exact source Git blob and independent W01 small-model REL hash matched by two actual SDCC compiles, archive verified, no silicon equivalence"
+        }
+      ],
+      "command": "orico-run --heavy w08 python3 -B patches/nas_build.py build-source OWNER_PRIVATE_ORIGINAL_ZIP --manifest-dir PINNED_MANIFEST_DIR --package-cache PINNED_SDCC --w01-sources-dir PINNED_24LM --w01-extension-sources-dir PINNED_24NOP --w01-qr-sources-dir PINNED_24QR --w01-short-sources-dir PINNED_24T --probe-native-link --report-dir NEW_PRIVATE_DIR; repeat once in another directory; validate two saved outputs with patches/test_source_pipeline_short_actual.py and verify-source-build",
+      "tool_versions": {
+        "sdcc": "4.5.0 #15242",
+        "sdar": "4.5.0 #15242",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Source-driven one-command real original profile orchestration, compiler two-repeat pin of all 14 W01 W2 C components and 3 runtime provider inputs, deterministic saved 27-file historical+Native prelink inventory; incomplete target link expected four HAL imports, no firmware export",
+      "actual": "Two full original-driven runs identical for all 27 output files, 14 W01 target objects (8+3+2+1) pinned, 10 registered historical profiles; all 22 prior W08.50 common output bytes unchanged, only pipeline/prelink reports differ. 25 named component definitions; 8992 CSEG bytes, 50 DSEG, 3 BSEG bits, 13 OSEG declarations only. Provisional actual SDCC link rc1, 37 references to same four unresolved HAL symbols, 17 .lst diagnostics, four SDCC runtime definitions resolved by actual map. Thirteen saved-output negative controls passed, three CLI early refusals passed, W08.50/49 original two-run and W08.48 linker regression passed. No target firmware, hardware or export.",
+      "result_sha256": "40a974ce4762206b313f78f0770179b2c542431291ff8740cd06f1ae938dcb1f",
+      "limitations": [
+        "Original-reference W01 finite semantic C is not original native fully-independent whole device CPU or hardware/peripheral equivalence.",
+        "No HAL/ROM ABI, W2 CODE bank physical map or CODE-as-data, IRQ/stack lifecycle, real DMA completion, final firmware link or G2–G6/EQ admission.",
+        "Pinned target linker fails intentionally on four missing HAL imports; .map is private transient and only diagnostic, no IHX/firmware output retained."
+      ],
+      "negative_controls": [
+        "mutated 24T REL",
+        "mutated 24T archive",
+        "mutated 24T manifest",
+        "mutated four-group Native prelink report",
+        "wrong external pipeline pin",
+        "wrong 24LM source manifest pin",
+        "unregistered target image in output",
+        "forged 24T replaces 24LM",
+        "forged 24T replaces 24NOP",
+        "forged 24T replaces 24QR",
+        "forged 24T HAL qualified",
+        "forged linked Native",
+        "forged 24T archive cross-report even with recalculated report/pipeline checksums",
+        "CLI 24T missing prior source sets",
+        "CLI mutated W01 24T source blob",
+        "CLI unusable standalone source manifest"
+      ]
+    }
+  ],
+  "limitations": [
+    "Original-reference W01 finite semantic C is not original native fully-independent whole device CPU or hardware/peripheral equivalence.",
+    "No HAL/ROM ABI, W2 CODE bank physical map or CODE-as-data, IRQ/stack lifecycle, real DMA completion, final firmware link or G2–G6/EQ admission.",
+    "Pinned target linker fails intentionally on four missing HAL imports; .map is private transient and only diagnostic, no IHX/firmware output retained."
+  ],
+  "negative_results": [
+    "mutated 24T REL",
+    "mutated 24T archive",
+    "mutated 24T manifest",
+    "mutated four-group Native prelink report",
+    "wrong external pipeline pin",
+    "wrong 24LM source manifest pin",
+    "unregistered target image in output",
+    "forged 24T replaces 24LM",
+    "forged 24T replaces 24NOP",
+    "forged 24T replaces 24QR",
+    "forged 24T HAL qualified",
+    "forged linked Native",
+    "forged 24T archive cross-report even with recalculated report/pipeline checksums",
+    "CLI 24T missing prior source sets",
+    "CLI mutated W01 24T source blob",
+    "CLI unusable standalone source manifest"
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "W01",
+    "GHIDRA",
+    "EMU"
+  ],
+  "handoff": {
+    "path": "release/handoffs/2026-12-04-W08.51-four-native-source-sets.md",
+    "blob": "2b370f0cc5655d22cb8e739146fd3b51eb62fd39",
+    "commit": "16ced407cd63cf11996669df4860d18c9a597c02"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

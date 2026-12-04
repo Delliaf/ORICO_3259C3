@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-W08-LEGACY8-001",
+  "revision": 1,
+  "task_id": "LEGACY-8",
+  "role": "W08",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W08-offline-builder",
+  "checkpoint": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+  "source": [
+    {
+      "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+      "path": "patches/qualification_guard.py",
+      "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
+    },
+    {
+      "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+      "path": "patches/registered_build.py",
+      "blob": "f69c043811ef1e618fdd119d267e2eb86a57b489"
+    },
+    {
+      "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+      "path": "patches/nas_build.py",
+      "blob": "3b478e1c44d9e085032c8df7c70a11bfa290c95a"
+    },
+    {
+      "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+      "path": "patches/test_registered_build.py",
+      "blob": "9a15669dd825dfb315ee7aa2793659f534f80fa2"
+    },
+    {
+      "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+      "path": "patches/prepare_cache.py",
+      "blob": "dafdd2ab450506ce2963bec8ac96448da8739921"
+    },
+    {
+      "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+      "path": "patches/native/ucsim_carry_banks.py",
+      "blob": "67e672de91c50d27e4c37c6c8289c22b1005b9cd"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+      "path": "patches/experiments/dependency-lock.json",
+      "blob": "a1d34ecbe61f25ecf9b398ad45ab9145906281d3"
+    },
+    {
+      "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+      "path": "patches/experiments/restore_env.py",
+      "blob": "af43611ddfb94d0e8535de94993e0c2db729f8de"
+    },
+    {
+      "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+      "path": "patches/native/owner_pack.py",
+      "blob": "027528719dc8731ec72596a10ad380c326548c21"
+    },
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "patches/native/carry_zero.c",
+      "blob": "f495e6943f25fdcbad1c2749ce3f4989512edea6"
+    },
+    {
+      "commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+      "path": "docs/infra/TASK-17-003-EXECUTION.md",
+      "blob": "bf4451846dddafdc0f99408e1e1831e03b4497b3"
+    },
+    {
+      "commit": "f42456a719d4737c8c94ae1bedfd04928ecb294b",
+      "path": "docs/integration/adoption/CARRY-CONTRACT.json",
+      "blob": "511dcf2cf969f69ccc6d33156bb9ee061f137ac7"
+    },
+    {
+      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+      "path": "docs/audit/reviews/AUD-TASK-17-001-03.json",
+      "blob": "386597a71f3e66b7d45fc45d8312b480b6e31ea1"
+    },
+    {
+      "commit": "d86e4365ce8b4a7714d7d32d870fe25380fc8e3c",
+      "path": "docs/audit/reviews/AUD-TASK-17-002-02-rev2.json",
+      "blob": "6a9f991e3357cc4c8e136b946d06357e2ed9a4da"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xCA3C",
+      "end": "0xCA5D",
+      "context": "Registered padded module extent; synthetic C52 candidate execution at CPU address, not actual bank placement proof"
+    },
+    {
+      "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "window": "W2",
+      "bank": "both",
+      "address_space": "CODE",
+      "start": "0xCAA2",
+      "end": "0xCAC3",
+      "context": "Same linked body, separate entry; no packed image in this result"
+    }
+  ],
+  "tests": [
+    {
+      "id": "W08.33-cache-restore",
+      "source": [
+        {
+          "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+          "path": "patches/qualification_guard.py",
+          "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
+        },
+        {
+          "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+          "path": "patches/prepare_cache.py",
+          "blob": "dafdd2ab450506ce2963bec8ac96448da8739921"
+        },
+        {
+          "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+          "path": "patches/experiments/dependency-lock.json",
+          "blob": "a1d34ecbe61f25ecf9b398ad45ab9145906281d3"
+        },
+        {
+          "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+          "path": "patches/experiments/restore_env.py",
+          "blob": "af43611ddfb94d0e8535de94993e0c2db729f8de"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy w08 python3 -B patches/prepare_cache.py DEST --source-cache CACHE --package-cache DEBS; actual nas_build.py verify-environment and restore-environment --cache",
+      "tool_versions": {
+        "python": "3.12.3",
+        "gcc": "13.3.0",
+        "sdcc": "4.5.0 #15242",
+        "ucsim": "0.8.15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "250 pinned source entries/3 packages, actual restore and version probes",
+      "actual": "250/250, 76 unique, 57 Git +19 downloaded in initial inline run, three real packages. Actual restore and postverify pass. New helper offline replay 57 Git +19 source cache, zero downloads; three negatives rejected.",
+      "result_sha256": null,
+      "limitations": [
+        "New helper network branch not separately rerun; initial inline pinned download passed",
+        "No original-dependent suite"
+      ],
+      "oracle": "Exact Git SHA1 blobs and package SHA256, versions",
+      "engine": "Actual persistent Linux role runner, Python, dpkg-deb, SDCC/uCsim version commands",
+      "negative_controls": [
+        "Existing destination, missing source, wrong source"
+      ]
+    },
+    {
+      "id": "W08.33-c52-carry",
+      "source": [
+        {
+          "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+          "path": "patches/native/ucsim_carry_banks.py",
+          "blob": "67e672de91c50d27e4c37c6c8289c22b1005b9cd"
+        },
+        {
+          "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+          "path": "patches/native/owner_pack.py",
+          "blob": "027528719dc8731ec72596a10ad380c326548c21"
+        },
+        {
+          "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+          "path": "patches/native/carry_zero.c",
+          "blob": "f495e6943f25fdcbad1c2749ce3f4989512edea6"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy w08 python3 -B patches/native/ucsim_carry_banks.py ENV/toolchain/root/usr",
+      "tool_versions": {
+        "sdcc": "4.5.0 #15242",
+        "ucsim": "0.8.15",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "16640 candidate normal-return cases, two entries, four banks, two flag seeds; two mutants rejected",
+      "actual": "Two runs same summary; 16640 each, mutated CA3C fails at0, CAA2 at8320. Linked31/padded34 digests computed separately.",
+      "result_sha256": "906f08f4ce5a9b20ed4bf4f11d2edf1b52d4f73fcc2118866d030a6dcec277b9",
+      "limitations": [
+        "Candidate-only standard C52, single DPTR, IRQ off",
+        "No original comparison, denied read, ordered bus, actual layout or physical proof",
+        "Prior source-only module compilation reused; only new harness compiled"
+      ],
+      "oracle": "Separately written normal-return register/flag/value/stack/input sentinel checks",
+      "engine": "Actual uCsim C52 with SDCC-compiled synthetic harness",
+      "negative_controls": [
+        "Invert first nonzero branch separately at CA3C and CAA2"
+      ]
+    },
+    {
+      "id": "W08.33-cli-audit-hold",
+      "source": [
+        {
+          "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+          "path": "patches/qualification_guard.py",
+          "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
+        },
+        {
+          "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+          "path": "patches/registered_build.py",
+          "blob": "f69c043811ef1e618fdd119d267e2eb86a57b489"
+        },
+        {
+          "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+          "path": "patches/nas_build.py",
+          "blob": "3b478e1c44d9e085032c8df7c70a11bfa290c95a"
+        },
+        {
+          "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+          "path": "patches/test_registered_build.py",
+          "blob": "9a15669dd825dfb315ee7aa2793659f534f80fa2"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy w08 sh -c 'GITHUB_ACTIONS=true GITHUB_RUN_ID=fixture ORICO_BASELINE=must-not-read python3 -B patches/nas_build.py selftest'",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "13 source-only groups pass; five private groups skipped; historical success cannot lift hold",
+      "actual": "13 PASS, 5 SKIP,18 total in5.130s;14 actual modified CLI export requests rejected; mocked historical success remains blocked.",
+      "result_sha256": null,
+      "limitations": [
+        "Simulated CI markers on persistent lab, not hosted CI",
+        "No actual private original output at new pin; mocked child success tests policy only"
+      ],
+      "oracle": "CLI exit/message/no output; exact hash and explicit report state assertions",
+      "engine": "Python unittest actual subprocesses and explicit mocks",
+      "negative_controls": [
+        "Nine pack, three qualify, two legacy modified export attempts; forged historical PASS; wrong reference bytes"
+      ]
+    }
+  ],
+  "limitations": [
+    "Existing legacy #8 lease; no new formal task ID self-assigned.",
+    "All four formal F03/F05 blockers open; no source adoption/target or profile qualification.",
+    "No original on source-only server, full original-dependent suite and Windows/hardware NOT RUN.",
+    "No new firmware bytes, modified image export, merge, CI activation or private transfer; G3-G6 open."
+  ],
+  "negative_results": [
+    "Uppercase W08 runner role refused exit64; lowercase w08 works.",
+    "Three cache negatives and two Carry mutations rejected; historical qualification PASS cannot authorize export."
+  ],
+  "consumers": [
+    "LEAD",
+    "INFRA",
+    "INT",
+    "AUDIT",
+    "GHIDRA",
+    "CLASSIC",
+    "EMU"
+  ],
+  "handoff": {
+    "commit": "6b12db8454443cfef752cf817aa409c49c4d5f05",
+    "path": "release/handoffs/2026-12-03-W08.33-persistent-qualification.md",
+    "blob": "939928d6e8041619ec61a6a95604f8ea32f0612d"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

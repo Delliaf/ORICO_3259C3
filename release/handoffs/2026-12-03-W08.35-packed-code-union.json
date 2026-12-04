@@ -1,0 +1,564 @@
+{
+  "W1_nested_new_targets_included": false,
+  "all_path_code_data_proven": false,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "finite_domains": {
+    "W1b0": 2231,
+    "W1b1": 1358,
+    "W2_combined": 2455,
+    "W2_local": 756,
+    "W2_prior": 1741,
+    "W2_synthetic_separate": 5
+  },
+  "hardware_validated": false,
+  "image_exported": false,
+  "negative_controls": {
+    "actual_view_positive_hits": 4,
+    "synthetic_positive_overlap": true,
+    "unregistered_diff_rejected": true
+  },
+  "profiles": {
+    "classic-e1": {
+      "sha256": "ad888728b9c9a82fc9f1be73b992107f18f84c2c0fbf96b48ce41d1dd65e7801",
+      "spi_changed_bytes": 84,
+      "views": {
+        "W1b0": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 0,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "reserved": 0,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W1b1": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 0,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "reserved": 0,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W2b0": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 26,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "local_payload_overlap": 0,
+          "prior_payload_overlap": 0,
+          "reserved": 33,
+          "synthetic_changed_overlap": 1,
+          "synthetic_reserved_overlap": 1
+        },
+        "W2b1": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 26,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "local_payload_overlap": 0,
+          "prior_payload_overlap": 0,
+          "reserved": 33,
+          "synthetic_changed_overlap": 1,
+          "synthetic_reserved_overlap": 1
+        }
+      }
+    },
+    "classic-e2": {
+      "sha256": "50ea61e565d2e8254dd19248fcd10e4d38a24051a568a2ca826529add0211ee3",
+      "spi_changed_bytes": 90,
+      "views": {
+        "W1b0": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 0,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "reserved": 0,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W1b1": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 0,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "reserved": 0,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W2b0": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 29,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "local_payload_overlap": 0,
+          "prior_payload_overlap": 0,
+          "reserved": 33,
+          "synthetic_changed_overlap": 1,
+          "synthetic_reserved_overlap": 1
+        },
+        "W2b1": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 29,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "local_payload_overlap": 0,
+          "prior_payload_overlap": 0,
+          "reserved": 33,
+          "synthetic_changed_overlap": 1,
+          "synthetic_reserved_overlap": 1
+        }
+      }
+    },
+    "classic-exp02": {
+      "sha256": "59ce311be3970c4bd88a217ad13b94cb25a6c3b8f2828f7e4d8ec0c0095b8d47",
+      "spi_changed_bytes": 42,
+      "views": {
+        "W1b0": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 0,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "reserved": 0,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W1b1": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 0,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "reserved": 0,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W2b0": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 5,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "local_payload_overlap": 0,
+          "prior_payload_overlap": 0,
+          "reserved": 7,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W2b1": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 5,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "local_payload_overlap": 0,
+          "prior_payload_overlap": 0,
+          "reserved": 7,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        }
+      }
+    },
+    "classic-exp05": {
+      "sha256": "fdc8c3a37ca91f7629ea8bcb931160a8d6330113a18b540f67b78c49e3582e4f",
+      "spi_changed_bytes": 418,
+      "views": {
+        "W1b0": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 0,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "reserved": 0,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W1b1": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 0,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "reserved": 0,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W2b0": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 193,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "local_payload_overlap": 0,
+          "prior_payload_overlap": 0,
+          "reserved": 229,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W2b1": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 193,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "local_payload_overlap": 0,
+          "prior_payload_overlap": 0,
+          "reserved": 229,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        }
+      }
+    },
+    "classic-r1": {
+      "sha256": "015f006652e1de8135850acb1113c5889b7ae01477aabd80386ffa0decab7491",
+      "spi_changed_bytes": 44,
+      "views": {
+        "W1b0": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 0,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "reserved": 0,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W1b1": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 0,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "reserved": 0,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W2b0": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 6,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "local_payload_overlap": 0,
+          "prior_payload_overlap": 0,
+          "reserved": 9,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W2b1": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 6,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "local_payload_overlap": 0,
+          "prior_payload_overlap": 0,
+          "reserved": 9,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        }
+      }
+    },
+    "classic-r2": {
+      "sha256": "b7848fadc4d1620a6ff61d0ad816d602d3cd7c078b6b996825b4a5b0c9b59dcf",
+      "spi_changed_bytes": 50,
+      "views": {
+        "W1b0": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 0,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "reserved": 0,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W1b1": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 0,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "reserved": 0,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W2b0": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 9,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "local_payload_overlap": 0,
+          "prior_payload_overlap": 0,
+          "reserved": 15,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W2b1": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 9,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "local_payload_overlap": 0,
+          "prior_payload_overlap": 0,
+          "reserved": 15,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        }
+      }
+    },
+    "hybrid-exp05": {
+      "sha256": "8085893d8bc479b86726979b8b515c8238fa3c901c01291ad0aac34824ad672f",
+      "spi_changed_bytes": 680,
+      "views": {
+        "W1b0": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 0,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "reserved": 0,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W1b1": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 0,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "reserved": 0,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W2b0": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 324,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "local_payload_overlap": 0,
+          "prior_payload_overlap": 0,
+          "reserved": 421,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W2b1": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 324,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "local_payload_overlap": 0,
+          "prior_payload_overlap": 0,
+          "reserved": 421,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        }
+      }
+    },
+    "joint-exp05": {
+      "sha256": "9c7c2fc197fa4736a3960abdde168f5a13628629eb639abc9578b10f9b858c50",
+      "spi_changed_bytes": 729,
+      "views": {
+        "W1b0": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 4,
+          "changed_payload": 41,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "reserved": 69,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W1b1": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 0,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "reserved": 0,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W2b0": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 324,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "local_payload_overlap": 0,
+          "prior_payload_overlap": 0,
+          "reserved": 421,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W2b1": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 324,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "local_payload_overlap": 0,
+          "prior_payload_overlap": 0,
+          "reserved": 421,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        }
+      }
+    },
+    "original-reference": {
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "spi_changed_bytes": 0,
+      "views": {
+        "W1b0": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 0,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "reserved": 0,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W1b1": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 0,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "reserved": 0,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W2b0": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 0,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "local_payload_overlap": 0,
+          "prior_payload_overlap": 0,
+          "reserved": 0,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W2b1": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 0,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "local_payload_overlap": 0,
+          "prior_payload_overlap": 0,
+          "reserved": 0,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        }
+      }
+    },
+    "w1-only": {
+      "sha256": "28d8c8134553b1d1d6a7e21eb538400828b03d34878009e51d64360bf8a05f3d",
+      "spi_changed_bytes": 61,
+      "views": {
+        "W1b0": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 4,
+          "changed_payload": 41,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "reserved": 69,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W1b1": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 0,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "reserved": 0,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W2b0": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 0,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "local_payload_overlap": 0,
+          "prior_payload_overlap": 0,
+          "reserved": 0,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        },
+        "W2b1": {
+          "all_path_unknown": true,
+          "changed_inner_checksum": 0,
+          "changed_payload": 0,
+          "finite_checksum_overlap": 0,
+          "finite_payload_overlap": 0,
+          "finite_reserved_overlap": 0,
+          "local_payload_overlap": 0,
+          "prior_payload_overlap": 0,
+          "reserved": 0,
+          "synthetic_changed_overlap": 0,
+          "synthetic_reserved_overlap": 0
+        }
+      }
+    }
+  },
+  "release_approved": false,
+  "schema": 1
+}

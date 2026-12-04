@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-W08-LEGACY8-011",
+  "revision": 1,
+  "task_id": "LEGACY-8",
+  "role": "W08",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W08-offline-builder",
+  "checkpoint": "5debde1e23e75a4a3d5040d8185dd46d0fd5e57e",
+  "source": [
+    {
+      "commit": "5debde1e23e75a4a3d5040d8185dd46d0fd5e57e",
+      "path": "patches/native/w01_object_build.py",
+      "blob": "3c310ca74ee970d5464126adbf36cf929ebb7a7c"
+    },
+    {
+      "commit": "5debde1e23e75a4a3d5040d8185dd46d0fd5e57e",
+      "path": "patches/source_pipeline.py",
+      "blob": "6c047bda0a81ada241f816d518c2d285ef8ddeaf"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/reconstruction_registry24lm.json",
+      "blob": "01bce97e4b260ceca355c80c38b3b2309fbd6469"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_ingress24.c",
+      "blob": "5cfa839835f9964ab95861321794587c60e2a96a"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_inquiry24.c",
+      "blob": "d2a41800e9f2d35205c09471d22f3f1dbbf9fb6b"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_foreground24.c",
+      "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_status24.c",
+      "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_status_wait24.c",
+      "blob": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_queue_admission24.c",
+      "blob": "c424d322814ab9c50aad877e2c275f90a42a2463"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_data_prepare24.c",
+      "blob": "aa572fa279d7860bcdbaa71411983ba4e7743d17"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_buffer_followup24.c",
+      "blob": "83e9b81bddcc98d8a90a501a7f6379550872e5cd"
+    },
+    {
+      "commit": "0eae301defc79d50f57723d628821fd868dfa166",
+      "path": "patches/native/ci_compile.py",
+      "blob": "0e6dcc4dd6c91a81937b6187523357378cba6268"
+    },
+    {
+      "commit": "0eae301defc79d50f57723d628821fd868dfa166",
+      "path": "patches/native/standby_scope_review.py",
+      "blob": "11e2d714e0a8495c52b7d50681aad8a131befcc0"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "owner-original-binaries_only.zip",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Verified owner original used only in final source-to-registered image run, retained private W08 lab; not uploaded."
+    },
+    {
+      "label": "pinned SDCC compiler package",
+      "sha256": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3",
+      "availability": "verified_local",
+      "scope": "Exact existing lab package cache, reused by real SDCC builds."
+    },
+    {
+      "label": "pinned SDCC libraries package",
+      "sha256": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+      "availability": "verified_local",
+      "scope": "Exact package cache, verified by compiler restoration."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "W08.43-native-object-linker-input",
+      "source": [
+        {
+          "commit": "5debde1e23e75a4a3d5040d8185dd46d0fd5e57e",
+          "path": "patches/native/w01_object_build.py",
+          "blob": "3c310ca74ee970d5464126adbf36cf929ebb7a7c"
+        },
+        {
+          "commit": "13c9d73e32f64c4ea839ed8fdafb1db21939068c",
+          "path": "release/handoffs/2026-12-04-W08.43-w01-target-objects.json",
+          "blob": "21c8c0e6edf1eb8a960d08fd52df5939c15acfd9"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy w08 python3 -B patches/native/w01_object_build.py --sources VERIFIED_8_W01_C_SOURCES --package-cache PINNED_SDCC --report-dir NEW_DIR",
+      "tool_versions": {
+        "sdcc": "4.5.0 #15242",
+        "sdar": "pinned Debian 4.5.0",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Real eight original-referenced W01 modules each compiled twice into identical .rel, deterministic lib, exact source pins, imports checked; no target image",
+      "actual": "8 distinct .rel, deterministic sdar archive SHA256 f3a2ed3401bd4a0018b0152dc57b98aaa10c008dde1e1bf7a05afa805660e85c; final manifest SHA256 bfdbba859173ce178a22028269fbb918c1e05132f67a96e437e94e6a23dfcd7a. SDCC runtime + 4 HAL symbol externals identified. All bytes match independently compiled archive.",
+      "result_sha256": "bfdbba859173ce178a22028269fbb918c1e05132f67a96e437e94e6a23dfcd7a",
+      "limitations": [
+        "Unlinked into original firmware; no physical HAL, ROM, IRQ or placement.",
+        "W01 semantic C is bounded model, not independent full original-native equivalence."
+      ],
+      "oracle": "Exact pinned W01 Git blobs, repeated compiler byte comparison, deterministic archive member list and symbol table",
+      "engine": "Real SDCC MCS-51 compiler and sdar",
+      "negative_controls": [
+        "Changed and missing source refused before expensive compilation"
+      ]
+    },
+    {
+      "id": "W08.43-source-to-profile-plus-native",
+      "source": [
+        {
+          "commit": "5debde1e23e75a4a3d5040d8185dd46d0fd5e57e",
+          "path": "patches/native/w01_object_build.py",
+          "blob": "3c310ca74ee970d5464126adbf36cf929ebb7a7c"
+        },
+        {
+          "commit": "5debde1e23e75a4a3d5040d8185dd46d0fd5e57e",
+          "path": "patches/source_pipeline.py",
+          "blob": "6c047bda0a81ada241f816d518c2d285ef8ddeaf"
+        },
+        {
+          "commit": "7bc28b141e215c1a6e58a14ef2f67ada422cdbef",
+          "path": "release/handoffs/2026-12-04-W08.43-combined-builder.json",
+          "blob": "7a91fade34555c4948226000ff2722799592172b"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "owner-original-binaries_only.zip",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Verified owner original used only in final source-to-registered image run, retained private W08 lab; not uploaded."
+        },
+        {
+          "label": "pinned SDCC compiler package",
+          "sha256": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3",
+          "availability": "verified_local",
+          "scope": "Exact existing lab package cache, reused by real SDCC builds."
+        },
+        {
+          "label": "pinned SDCC libraries package",
+          "sha256": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+          "availability": "verified_local",
+          "scope": "Exact package cache, verified by compiler restoration."
+        }
+      ],
+      "command": "orico-run --heavy w08 python3 -B patches/nas_build.py build-source OWNER_BACKUP --manifest-dir VERIFIED_W05 --package-cache PINNED_SDCC --w01-sources-dir VERIFIED_W01_24LM --standalone-manifest PINNED_STANDBY --report-dir NEW_DIR",
+      "tool_versions": {
+        "sdcc": "4.5.0 #15242",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "7 old compiled modules + 8 new W01 relocatable, 10 actual original-dependent profiles and standalone bounded review; no binary exported",
+      "actual": "Final CLI exit0, original older compiled bundle SHA256 bc676de..., old ten-profile batch SHA256 825f079... unchanged vs W08.42. Eight .rel plus correct w01_semantic_w2.lib archived digest f3a2ed..., final pipeline report SHA256 a24a3...; all eight object SHA256 verified. New linker library is NOT embedded in image.",
+      "result_sha256": "a24a3ecaac40a76e183b046852d44b9378e39e38c0c42aea8f037d8c92e1804b",
+      "limitations": [
+        "Compiled W01 library not firmware-linked; all F03/F05 and hardware/physical gates remain.",
+        "No new actual target image bytes for latest W01 C; existing registered images unchanged."
+      ],
+      "oracle": "Exact input original, old verified images and CRC/gates, W01 object manifest and actual output readback",
+      "engine": "Real pinned SDCC, deterministic ar, existing offline packer and independent bounded standalone reviewer",
+      "negative_controls": []
+    },
+    {
+      "id": "W08.43-contract-refusals",
+      "source": [
+        {
+          "commit": "5debde1e23e75a4a3d5040d8185dd46d0fd5e57e",
+          "path": "patches/native/w01_object_build.py",
+          "blob": "3c310ca74ee970d5464126adbf36cf929ebb7a7c"
+        },
+        {
+          "commit": "5debde1e23e75a4a3d5040d8185dd46d0fd5e57e",
+          "path": "patches/source_pipeline.py",
+          "blob": "6c047bda0a81ada241f816d518c2d285ef8ddeaf"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --light w08 python3 -B -c 'actual W01 source corruption/missing and saved import graph mutation checks'",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Pinned source and public-sym/unknown hardware import drift rejected",
+      "actual": "Source changed/missing two distinct CLI preflight failures, no expensive compilation; actual eight real object definitions accepted and two mutated graphs rejected (duplicate export, added unknown import).",
+      "result_sha256": null,
+      "limitations": [
+        "Checks of identity/symbol contracts, not actual HAL binding or target runtime correctness."
+      ],
+      "oracle": "Git blob identities and strict declared import closure",
+      "engine": "Real CLI and pinned saved object metadata",
+      "negative_controls": [
+        "Tampered source Git blob",
+        "missing source",
+        "duplicate public symbol",
+        "unrecognized external hardware import"
+      ]
+    }
+  ],
+  "limitations": [
+    "Source-driven real W2 relocatable components but not linked W2 in firmware. Requires reviewed HAL/ROM ABI/IRQ/code placement and independent original comparison.",
+    "Exact prior ten registered images and bounded No Auto Standby remain unchanged; four independent F03/F05 blockers and export gates open.",
+    "No modified firmware artifact, hardware, runtime/physical qualification or release."
+  ],
+  "negative_results": [
+    "Initial ad-hoc SDCC -o source basename collision reproduced `.rel` overwrite; resolved by per-source compiler CWD.",
+    "Tampered/missing W01 source and duplicate/new unexpected linker references rejected."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "W01",
+    "GHIDRA",
+    "EMU",
+    "AUDIT"
+  ],
+  "handoff": {
+    "commit": "5debde1e23e75a4a3d5040d8185dd46d0fd5e57e",
+    "path": "release/handoffs/2026-12-04-W08.43-native-W2-builder.md",
+    "blob": "a243bd64e08a68c931abad6c88a951cf8de2aba3"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

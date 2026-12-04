@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-W08-LEGACY8-009",
+  "revision": 1,
+  "task_id": "LEGACY-8",
+  "role": "W08",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W08-offline-builder",
+  "checkpoint": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
+  "source": [
+    {
+      "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
+      "path": "patches/native/w2_connected_fixture.c",
+      "blob": "222c0bdf1a3aa040d1cd534213a6a8b2afe3cb08"
+    },
+    {
+      "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
+      "path": "patches/native/w2_connected_fixture.py",
+      "blob": "dec4315d77f20e973b6d7494434f60a8cc4e4522"
+    },
+    {
+      "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
+      "path": "patches/native/w2_static_allocation.py",
+      "blob": "7fd105ef842b468219ad89023f4df9a77c9b8071"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+      "path": "research/boot/phase22/jm_w2_foreground24.c",
+      "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
+    },
+    {
+      "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+      "path": "research/boot/phase22/jm_w2_status24.c",
+      "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
+    },
+    {
+      "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+      "path": "research/boot/phase22/jm_w2_status_wait24.c",
+      "blob": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
+    },
+    {
+      "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+      "path": "research/boot/phase22/REPORT_24H.md",
+      "blob": "0320c377c8e54b692cd84697b919701dea303873"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "W08.41-connected",
+      "source": [
+        {
+          "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
+          "path": "patches/native/w2_connected_fixture.c",
+          "blob": "222c0bdf1a3aa040d1cd534213a6a8b2afe3cb08"
+        },
+        {
+          "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
+          "path": "patches/native/w2_connected_fixture.py",
+          "blob": "dec4315d77f20e973b6d7494434f60a8cc4e4522"
+        },
+        {
+          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+          "path": "research/boot/phase22/jm_w2_foreground24.c",
+          "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
+        },
+        {
+          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+          "path": "research/boot/phase22/jm_w2_status24.c",
+          "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
+        },
+        {
+          "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+          "path": "research/boot/phase22/jm_w2_status_wait24.c",
+          "blob": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy w08 python3 -B patches/native/w2_connected_fixture.py SOURCE_DIR TOOLROOT",
+      "tool_versions": {
+        "gcc": "13.3.0",
+        "sdcc": "4.5.0 #15242",
+        "ucsim": "0.8.15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Eight synthetic connected scenarios and ordered trace equality on GCC O0/O2 and standard C52 Small/Large stack-auto",
+      "actual": "All four executions matched 1920 ordered events (600 reads,1244 writes,12 synthetic CODE reads,64 markers). Wrong expectation failed at first case marker E5.",
+      "result_sha256": "8a98af2a283e531bc432eddf2d6b9512acd6c8dff40d4933683512e147569f61",
+      "limitations": [
+        "Same semantic source in both engines, not independent original equivalence; synthetic memory, IRQ off, no actual caller/transport or placement."
+      ],
+      "oracle": "Explicit fixture assertions and GCC O0/O2 trace comparison",
+      "engine": "GCC UBSan and standard C52 uCsim",
+      "negative_controls": [
+        "Wrong expected status value stops at case0"
+      ]
+    },
+    {
+      "id": "W08.41-static-allocation",
+      "source": [
+        {
+          "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
+          "path": "patches/native/w2_static_allocation.py",
+          "blob": "7fd105ef842b468219ad89023f4df9a77c9b8071"
+        },
+        {
+          "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
+          "path": "patches/native/w2_connected_fixture.c",
+          "blob": "222c0bdf1a3aa040d1cd534213a6a8b2afe3cb08"
+        },
+        {
+          "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
+          "path": "patches/native/w2_connected_fixture.py",
+          "blob": "dec4315d77f20e973b6d7494434f60a8cc4e4522"
+        },
+        {
+          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+          "path": "research/boot/phase22/jm_w2_foreground24.c",
+          "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
+        },
+        {
+          "commit": "fb344c77126c481fa57f147075bde6bcea4e9da9",
+          "path": "research/boot/phase22/jm_w2_status24.c",
+          "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
+        },
+        {
+          "commit": "fdf238fb9dfb157f03be32967618db1969298927",
+          "path": "research/boot/phase22/jm_w2_status_wait24.c",
+          "blob": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy w08 python3 -B patches/native/w2_static_allocation.py SOURCE_DIR TOOLROOT",
+      "tool_versions": {
+        "sdcc": "4.5.0 #15242",
+        "ucsim": "0.8.15"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Compare static allocation, execute both linked fixtures, match prior host trace",
+      "actual": "Small/Large without stack-auto link and execute eight cases each, same 1920 ordered events. Code bytes 5066/5611 vs 6015/6262. Link stack capacities 197/223 vs 223/223; allocated XRAM 0/68 vs 0/6, excluding fixture arrays.",
+      "result_sha256": "3d9878cdc95f674f507b23a9f1f623a61df6a37dd8405e27376d8c58cf273ac5",
+      "limitations": [
+        "Whole fixture footprint; no worst-case measured stack, target memory map, reentrancy, IRQ or physical qualification. No production model selected."
+      ],
+      "oracle": "Exact prior host trace SHA256 and fixture assertions",
+      "engine": "SDCC and standard C52 uCsim",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Existing W08 legacy #8; source-only synthetic semantic composition. No canonical adoption, placement, original comparison or new firmware bytes.",
+    "Four formal AUDIT blockers unchanged; no hardware or release."
+  ],
+  "negative_results": [
+    "Wrong expectation rejected; stack high-water not measured, static allocation reentrancy/IRQ not qualified."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "W01",
+    "AUDIT"
+  ],
+  "handoff": {
+    "commit": "ca5ff9d52b2250f45246122f5e4cbd44dfeceb0c",
+    "path": "release/handoffs/2026-12-04-W08.41-connected-and-allocation.md",
+    "blob": "028ab02158b3191c6d9cbdff6f5dd85dcfba8ad2"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

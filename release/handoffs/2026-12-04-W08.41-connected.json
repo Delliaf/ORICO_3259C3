@@ -1,0 +1,59 @@
+{
+  "cases": 8,
+  "compiler": "SDCC : mcs51/z80/z180/r2k/r2ka/r3ka/sm83/tlcs90/ez80_z80/z80n/r800/ds390/TININative/ds400/hc08/s08/stm8/pdk13/pdk14/pdk15/mos6502/mos65c02/f8 TD- 4.5.0 #15242 (Linux)",
+  "fixture_sha256": "451ff1f19df706f41039312482b1e84a5e6a378288c26c432ff8c4fce0f0a74b",
+  "hardware_validated": false,
+  "host_O0_O2_ubsan_match": true,
+  "host_compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "image_exported": false,
+  "kind": "connected-w2-semantic-source-fixture",
+  "models": {
+    "large": {
+      "cases": 8,
+      "fixture_code_bytes": 6262,
+      "fixture_code_span": 6267,
+      "link_map_summary": [
+        "Stack starts at: 0x21 (sp set to 0x20) with 223 bytes available.",
+        "EXTERNAL RAM     0xe100   0xe105       6     7936",
+        "ROM/EPROM/FLASH  0x0100   0x197a    6267    24576"
+      ],
+      "simulator_stack_summary": [],
+      "trace_sha256": "d4a9034c67e7a4645782b06a5baeb23ea30fdbc96acab01355ff506b99020392"
+    },
+    "small": {
+      "cases": 8,
+      "fixture_code_bytes": 6015,
+      "fixture_code_span": 6020,
+      "link_map_summary": [
+        "Stack starts at: 0x21 (sp set to 0x20) with 223 bytes available.",
+        "EXTERNAL RAM                           0     7936",
+        "ROM/EPROM/FLASH  0x0100   0x1883    6020    24576"
+      ],
+      "simulator_stack_summary": [],
+      "trace_sha256": "d4a9034c67e7a4645782b06a5baeb23ea30fdbc96acab01355ff506b99020392"
+    }
+  },
+  "negative_expectation": {
+    "completed_cases": 0,
+    "marker": 229
+  },
+  "ordered_events": 1920,
+  "original_equivalence_proven": false,
+  "original_input_used": false,
+  "physical_delivery_proven": false,
+  "reads": 600,
+  "release_approved": false,
+  "schema": 1,
+  "scope": "same three semantic C sources; synthetic stable logical memory; host and C52, IRQ off, stack-auto; stop at logical follow-up selection, no settlement",
+  "simulator": "/srv/orico-lab/scratch/w08/w08-34-restored-env/toolchain/root/usr/bin/ucsim_51: 0.8.15",
+  "source_blobs": {
+    "jm_w2_foreground24.c": "09b62c06a119bda9b7c3682829680be9ea329016",
+    "jm_w2_status24.c": "67da625465dc6a0dc9e539abe9a8b4d6479dde99",
+    "jm_w2_status_wait24.c": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
+  },
+  "stage_markers": 64,
+  "synthetic_code_reads": 12,
+  "target_placement_proven": false,
+  "trace_sha256": "d4a9034c67e7a4645782b06a5baeb23ea30fdbc96acab01355ff506b99020392",
+  "writes": 1244
+}

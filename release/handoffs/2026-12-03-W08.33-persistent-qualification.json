@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "checkpoint": "W08.33",
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "source_parent": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+  "environment": {
+    "verified_sources": 250,
+    "unique_source_blobs": 76,
+    "first_cache_git_objects": 57,
+    "first_cache_downloaded_objects": 19,
+    "verified_packages": 3,
+    "restore_exit": 0,
+    "post_restore_verify_exit": 0,
+    "lock_sha256": "8d71fa1cdeb8905f6211628fbe420fcb8bf6dc5f2e49b7420e77274bd5a52cf1",
+    "python": "3.12.3",
+    "gcc": "Ubuntu 13.3.0",
+    "sdcc": "4.5.0 #15242",
+    "ucsim": "0.8.15",
+    "offline_cache_replay": {
+      "git": 57,
+      "source_cache": 19,
+      "source_download": 0,
+      "package_cache": 3,
+      "package_download": 0,
+      "exit": 0
+    },
+    "negative_controls": [
+      "existing destination",
+      "missing source",
+      "incorrect source"
+    ],
+    "original_downloaded": false
+  },
+  "carry": {
+    "entries": [
+      "CA3C",
+      "CAA2"
+    ],
+    "register_banks": 4,
+    "psw_seeds_per_bank": 2,
+    "candidate_cases_per_run": 16640,
+    "runs": 2,
+    "harness_sha256": "34c0e5c9ce6d47929be02b39b9536ba3d06ab7aef0672f7be9c93df4da59856a",
+    "linked_31_sha256": "01ab640269567edbf7767e53d81aadd0c7beda61aa2980e45ab5df2d23ddb8d7",
+    "padded_34_sha256": "0c9b6c767ff9eb9e67dec29a5dd9bdf8c61bb2a5d63cd850b2258c04004b292b",
+    "padding_bytes": 3,
+    "negative_controls": {
+      "CA3C": {
+        "marker": 225,
+        "completed_before_rejection": 0
+      },
+      "CAA2": {
+        "marker": 225,
+        "completed_before_rejection": 8320
+      }
+    },
+    "second_raw_report_sha256": "906f08f4ce5a9b20ed4bf4f11d2edf1b52d4f73fcc2118866d030a6dcec277b9",
+    "scope": "new SDCC-compiled synthetic C52 harness; recovered exact linked candidate bytes, both entries, single DPTR, IRQ off, normal return; no original comparison or physical semantics"
+  },
+  "cli": {
+    "source_only_pass": 13,
+    "private_skipped": 5,
+    "total": 18,
+    "elapsed_seconds": 5.13,
+    "exit": 0,
+    "modified_export_attempts_rejected": 14,
+    "forged_pass_cannot_export": true,
+    "reference_identity_required": true
+  },
+  "prior_compile": {
+    "report_commit": "6f28a1244f525da1062fafe5ecd4341f71e0deb6",
+    "report_blob": "bf4451846dddafdc0f99408e1e1831e03b4497b3",
+    "modules": 7,
+    "compile_link_invocations": 14,
+    "repeated_here": false
+  },
+  "formal_blockers": [
+    "BLK-AUD-TASK-17-001-03-01",
+    "BLK-AUD-TASK-17-002-02-01",
+    "BLK-AUD-TASK-17-002-02-02",
+    "BLK-AUD-TASK-17-002-02-03"
+  ],
+  "full_original_dependent_qualification": "not-run",
+  "original_input_used": false,
+  "hardware_validated": false,
+  "release_approved": false,
+  "image_exported": false
+}

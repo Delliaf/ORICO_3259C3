@@ -1,0 +1,143 @@
+{
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "compiled_module_bundle_sha256": "bc676de428b7e204e8079caf886d948e170c70a95d3b2e10644d580fe4ba0881",
+  "compiled_module_count": 7,
+  "compiler_package_sha256": {
+    "sdcc-libraries_4.5.0+dfsg-1_all.deb": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+    "sdcc_4.5.0+dfsg-1_amd64.deb": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3"
+  },
+  "compiler_summary_sha256": "6d7fb266d69a047ebbaff3db1f86e7f48d2dc385d91921d0a2cfd184e8da4e02",
+  "formal_open_blockers": [
+    "BLK-AUD-TASK-17-001-03-01",
+    "BLK-AUD-TASK-17-002-02-01",
+    "BLK-AUD-TASK-17-002-02-03",
+    "BLK-AUD-TASK-17-002-02-02"
+  ],
+  "fresh_compiler_executed_this_invocation": true,
+  "full_G2_qualification": false,
+  "full_target_firmware_built": false,
+  "hardware_validated": false,
+  "image_exported": false,
+  "input_sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+  "kind": "compiled-registered-batch",
+  "native_prelink": {
+    "actual_link_attempted": true,
+    "binding_graph_sha256": "454f4c17438dcb29c3a8c9d9ec7018fe0a8770fe8c5f655565e800282f32a669",
+    "native_image_exported": false,
+    "qualified_target_link": false,
+    "report_sha256": "8dcf6f9dfee20a36e2a197fd6d3044487508ebd4d67bc4c71a896a274773aa46",
+    "runtime_provider_symbols": [
+      "__gptrget",
+      "__gptrput",
+      "__mulint",
+      "__mulint_PARM_2"
+    ],
+    "source_module_count": 15
+  },
+  "registered_batch_sha256": "825f079275dc9e65b474d7133483df3a32f9cfdc5069a4b86e98c96cba555d4c",
+  "registered_profiles": [
+    "classic-e1",
+    "classic-e2",
+    "classic-exp02",
+    "classic-exp05",
+    "classic-r1",
+    "classic-r2",
+    "hybrid-exp05",
+    "joint-exp05",
+    "original-reference",
+    "w1-only"
+  ],
+  "release_approved": false,
+  "reproducible_compilation": true,
+  "reproducible_packing": true,
+  "runtime_validation": "historical-profile-pack-and-checksums",
+  "schema": 1,
+  "source_commit": "31bbf4a7bef5fabf02982e8b9f9a73f63079d542",
+  "w01_w2_relocatable_b2ea": {
+    "archive_sha256": "88c5571a9034308e46a6817d075b34a8f9b300652e57d4acc611e6ca4da49b66",
+    "linked_into_original_firmware": false,
+    "manifest_sha256": "7afd074e504b2aa153fdffaf6e1a49961cf9d7aa851db5e50af7fcf514db646b",
+    "module_count": 1,
+    "real_hal_binding_proven": false,
+    "replaces_24lm": false,
+    "replaces_24nop": false,
+    "replaces_24qr": false,
+    "replaces_24t": false,
+    "source_commit": "11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef",
+    "target_placement_proven": false,
+    "unresolved_symbols": [
+      "_jm_xread",
+      "_jm_xwrite",
+      "_jm_xwrite_PARM_2"
+    ]
+  },
+  "w01_w2_relocatable_components": {
+    "archive_sha256": "f3a2ed3401bd4a0018b0152dc57b98aaa10c008dde1e1bf7a05afa805660e85c",
+    "linked_into_original_firmware": false,
+    "module_count": 8,
+    "real_hal_binding_proven": false,
+    "source_commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+    "target_placement_proven": false,
+    "unresolved_symbols": [
+      "__gptrget",
+      "__gptrput",
+      "__mulint",
+      "__mulint_PARM_2",
+      "_jm_cread",
+      "_jm_xread",
+      "_jm_xwrite",
+      "_jm_xwrite_PARM_2"
+    ]
+  },
+  "w01_w2_relocatable_extension": {
+    "archive_sha256": "550f06ed68715bf2b46e69389c029c9c4619bbe7e00fb438e9dd4fb4e646ea2c",
+    "linked_into_original_firmware": false,
+    "manifest_sha256": "1dad3b4d5d09be0a120cc867070234cc438f13ac05d523eedb92e5d425db9b6c",
+    "module_count": 3,
+    "real_hal_binding_proven": false,
+    "replaces_24lm": false,
+    "source_commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+    "target_placement_proven": false,
+    "unresolved_symbols": [
+      "__gptrget",
+      "__gptrput",
+      "_jm_xread",
+      "_jm_xwrite",
+      "_jm_xwrite_PARM_2"
+    ]
+  },
+  "w01_w2_relocatable_qr": {
+    "archive_sha256": "1d17be83fc4608519808ac6ecd0be5c7e4d2862dc518e2cdee2cbe4f61fb566e",
+    "linked_into_original_firmware": false,
+    "manifest_sha256": "5073845c7c213c4fe13e5f771ddb62c3e564276905d0efa9e329eb7dfee71a9e",
+    "module_count": 2,
+    "real_hal_binding_proven": false,
+    "replaces_24lm": false,
+    "replaces_24nop": false,
+    "source_commit": "e74cc4b8474f59edc3b0e91dd4e47cccf4205dae",
+    "target_placement_proven": false,
+    "unresolved_symbols": [
+      "__gptrget",
+      "__gptrput",
+      "_jm_xread",
+      "_jm_xwrite",
+      "_jm_xwrite_PARM_2"
+    ]
+  },
+  "w01_w2_relocatable_short": {
+    "archive_sha256": "462ae5636d637d994446ccff9fc93d579a2e4b22a1d9c83cf04de1bfd5995753",
+    "linked_into_original_firmware": false,
+    "manifest_sha256": "e22271e45d374717adc2dbbbab9652ccae31b5574b73fa07bfaa108dc66e9914",
+    "module_count": 1,
+    "real_hal_binding_proven": false,
+    "replaces_24lm": false,
+    "replaces_24nop": false,
+    "replaces_24qr": false,
+    "source_commit": "10ffd16594d3f4c91dd4a3e72dd4b72f9e4d2f86",
+    "target_placement_proven": false,
+    "unresolved_symbols": [
+      "_jm_xwrite",
+      "_jm_xwrite_PARM_2"
+    ]
+  }
+}

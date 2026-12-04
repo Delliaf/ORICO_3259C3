@@ -1,0 +1,54 @@
+{
+  "actual_capacity_freshness_or_mapping_proven": false,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "candidate_cases": 1952,
+  "changed_bytes": 418,
+  "classic_exp05_sha256": "fdc8c3a37ca91f7629ea8bcb931160a8d6330113a18b540f67b78c49e3582e4f",
+  "diag_source_blob": "76fdd9ccd85f0c52f8dba9e7afce2d91bbb8c8d7",
+  "extracted_view_mutants_rejected": [
+    "10000:30d8",
+    "10000:30e0",
+    "10000:312a",
+    "30000:30d8",
+    "30000:30e0",
+    "30000:312a"
+  ],
+  "fixture_atomic": false,
+  "fresh_compilation": false,
+  "hardware_validated": false,
+  "host_error_completion_proven": false,
+  "image_exported": false,
+  "inner_checksums": 2,
+  "joint_exp05_replayed": false,
+  "observed_blocks": 7814037168,
+  "observed_logical_bytes": 512,
+  "original_nonzero_beyond_observed_count": 336,
+  "outer_checksums": 10,
+  "release_approved": false,
+  "results": {
+    "invalid_index": {
+      "rejected": 16,
+      "table_consulted": 0,
+      "zero": 16
+    },
+    "observed": {
+      "accepted": 176,
+      "rejected": 336,
+      "table_consulted": 448,
+      "zero": 128
+    },
+    "synthetic_stale_zero": {
+      "accepted": 88,
+      "rejected": 424,
+      "table_consulted": 448,
+      "zero": 128
+    },
+    "synthetic_unequal": {
+      "accepted": 160,
+      "rejected": 352,
+      "table_consulted": 448,
+      "zero": 128
+    }
+  },
+  "unknown_context_fixture_traps": 48
+}

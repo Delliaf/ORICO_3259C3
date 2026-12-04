@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-W08-LEGACY8-013",
+  "revision": 1,
+  "task_id": "LEGACY-8",
+  "role": "W08",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W08-offline-builder",
+  "checkpoint": "03968a2bcd0d36647ac09a350708af9b65ba99ea",
+  "source": [
+    {
+      "commit": "6a0234d9b4df1dae19aa13f3906d75784b4426fc",
+      "path": "patches/native/w01_object_build.py",
+      "blob": "09808ca6f1868883fa586dbfab9bfdbd7b009c52"
+    },
+    {
+      "commit": "03968a2bcd0d36647ac09a350708af9b65ba99ea",
+      "path": "patches/nas_build.py",
+      "blob": "fc54bf57783b0124a269a5a039d6768787ee031b"
+    },
+    {
+      "commit": "03968a2bcd0d36647ac09a350708af9b65ba99ea",
+      "path": "patches/native_inputs.py",
+      "blob": "f0d2eee9d5fd28c5c09a3f4afbf2be7b49f7d0a5"
+    },
+    {
+      "commit": "03968a2bcd0d36647ac09a350708af9b65ba99ea",
+      "path": "patches/source_artifacts.py",
+      "blob": "19951c42e839e89418efc64552b9c53482b11fb2"
+    },
+    {
+      "commit": "03968a2bcd0d36647ac09a350708af9b65ba99ea",
+      "path": "patches/test_native_inputs_actual.py",
+      "blob": "2eb15b3655516a8545e0cadd83edf98fcc9c1783"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/reconstruction_registry24lm.json",
+      "blob": "01bce97e4b260ceca355c80c38b3b2309fbd6469"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_ingress24.c",
+      "blob": "5cfa839835f9964ab95861321794587c60e2a96a"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_inquiry24.c",
+      "blob": "d2a41800e9f2d35205c09471d22f3f1dbbf9fb6b"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_foreground24.c",
+      "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_status24.c",
+      "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_status_wait24.c",
+      "blob": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_queue_admission24.c",
+      "blob": "c424d322814ab9c50aad877e2c275f90a42a2463"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_data_prepare24.c",
+      "blob": "aa572fa279d7860bcdbaa71411983ba4e7743d17"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_buffer_followup24.c",
+      "blob": "83e9b81bddcc98d8a90a501a7f6379550872e5cd"
+    },
+    {
+      "commit": "0eae301defc79d50f57723d628821fd868dfa166",
+      "path": "patches/native/ci_compile.py",
+      "blob": "0e6dcc4dd6c91a81937b6187523357378cba6268"
+    },
+    {
+      "commit": "0eae301defc79d50f57723d628821fd868dfa166",
+      "path": "patches/native/standby_scope_review.py",
+      "blob": "11e2d714e0a8495c52b7d50681aad8a131befcc0"
+    },
+    {
+      "commit": "13c9d73e32f64c4ea839ed8fdafb1db21939068c",
+      "path": "release/handoffs/2026-12-04-W08.43-w01-target-objects.json",
+      "blob": "21c8c0e6edf1eb8a960d08fd52df5939c15acfd9"
+    },
+    {
+      "commit": "7bc28b141e215c1a6e58a14ef2f67ada422cdbef",
+      "path": "release/handoffs/2026-12-04-W08.43-combined-builder.json",
+      "blob": "7a91fade34555c4948226000ff2722799592172b"
+    },
+    {
+      "commit": "31e3701de12b13eb492bd343eb03c6db0a8f3ac0",
+      "path": "docs/integration/W08-43-READINESS.json",
+      "blob": "14c8d988e395d7ff2307704f0ced2dcfa6780631"
+    },
+    {
+      "commit": "e159a271b9d1f8f9a348c0aa40b53c81e37642f6",
+      "path": "docs/audit/reviews/TASK-17-010-EQ0-DELTA.md",
+      "blob": "dd7e1279ebd4987c13046bba2c30a477d7ab3d0a"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/jm_w2_nested_descriptor24.c",
+      "blob": "56d8145900d726cc84694996da03e7d99d6ba952"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/jm_w2_long_submit24.c",
+      "blob": "144f8437758ef9e06df6f9565ab9238bd683f95f"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/jm_w2_d4b3_gate24.c",
+      "blob": "f032e23168214c4acd43b840fdfaba1c6b540194"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/REPORT_24N.md",
+      "blob": "9adc8d854ef4610c3f0111bd2b609d848e691687"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/REPORT_24O.md",
+      "blob": "2d96487fbf1e224e5fddb84fa3a41c968b38988d"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/REPORT_24P.md",
+      "blob": "a982a8cf07affef4e32f92b7df5fcb6c80c4c8e3"
+    },
+    {
+      "commit": "6a0234d9b4df1dae19aa13f3906d75784b4426fc",
+      "path": "release/handoffs/2026-12-04-W08.46-w01-24nop-objects.json",
+      "blob": "d18abfa75a46aadaa85b0c91dc736a1f07609b76"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "owner-original-binaries_only.zip",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Verified owner original used only in final source-to-registered image run, retained private W08 lab; not uploaded."
+    },
+    {
+      "label": "pinned SDCC compiler package",
+      "sha256": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3",
+      "availability": "verified_local",
+      "scope": "Exact existing lab package cache, reused by real SDCC builds."
+    },
+    {
+      "label": "pinned SDCC libraries package",
+      "sha256": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+      "availability": "verified_local",
+      "scope": "Exact package cache, verified by compiler restoration."
+    },
+    {
+      "label": "W08.43 saved pipeline report",
+      "sha256": "a24a3ecaac40a76e183b046852d44b9378e39e38c0c42aea8f037d8c92e1804b",
+      "availability": "verified_local",
+      "scope": "Exact published report and saved W08.43 artifacts verified; no private original uploaded."
+    },
+    {
+      "label": "W08.46 three-object 24NOP manifest",
+      "sha256": "1dad3b4d5d09be0a120cc867070234cc438f13ac05d523eedb92e5d425db9b6c",
+      "availability": "verified_local",
+      "scope": "Source-only separate library and exact independently pinned W01 object bytes in W08 scratch."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "W08.46-distinct-source-set-24nop",
+      "source": [
+        {
+          "commit": "6a0234d9b4df1dae19aa13f3906d75784b4426fc",
+          "path": "patches/native/w01_object_build.py",
+          "blob": "09808ca6f1868883fa586dbfab9bfdbd7b009c52"
+        },
+        {
+          "commit": "03968a2bcd0d36647ac09a350708af9b65ba99ea",
+          "path": "patches/nas_build.py",
+          "blob": "fc54bf57783b0124a269a5a039d6768787ee031b"
+        },
+        {
+          "commit": "6a0234d9b4df1dae19aa13f3906d75784b4426fc",
+          "path": "release/handoffs/2026-12-04-W08.46-w01-24nop-objects.json",
+          "blob": "d18abfa75a46aadaa85b0c91dc736a1f07609b76"
+        },
+        {
+          "commit": "6a0234d9b4df1dae19aa13f3906d75784b4426fc",
+          "path": "release/handoffs/2026-12-04-W08.46-native-source-sets.md",
+          "blob": "7ffca3965bd87bdb83b7c468fc172c563b800452"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "pinned SDCC compiler package",
+          "sha256": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3",
+          "availability": "verified_local",
+          "scope": "Exact existing lab package cache, reused by real SDCC builds."
+        },
+        {
+          "label": "pinned SDCC libraries package",
+          "sha256": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+          "availability": "verified_local",
+          "scope": "Exact package cache, verified by compiler restoration."
+        }
+      ],
+      "command": "orico-run --light w08 python3 -B patches/nas_build.py compile-native-inputs --source-set 24nop --sources PINNED_24NOP --package-cache PINNED_SDCC --report-dir NEW_DIR",
+      "tool_versions": {
+        "python": "3.12.3",
+        "sdcc": "4.5.0 #15242"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Double compile three exact W01 extension sources; match W01 object pins and preserve prior 24LM bytes.",
+      "actual": "All six real compilations matched three W01 object hashes. Separate library SHA256 550f06ed68715bf2b46e69389c029c9c4619bbe7e00fb438e9dd4fb4e646ea2c. 24LM regression 10/10 files byte-identical. Changed and missing source refused.",
+      "result_sha256": "1dad3b4d5d09be0a120cc867070234cc438f13ac05d523eedb92e5d425db9b6c",
+      "limitations": [
+        "No final link, placement, independent target equivalence or hardware."
+      ],
+      "oracle": "Exact W01 Git blobs and reported small-model REL hashes; actual saved W08.43 bytes",
+      "engine": "Pinned SDCC and sdar",
+      "negative_controls": [
+        "Changed source Git blob",
+        "missing source"
+      ]
+    },
+    {
+      "id": "W08.47-native-prelink-inventory",
+      "source": [
+        {
+          "commit": "6a0234d9b4df1dae19aa13f3906d75784b4426fc",
+          "path": "patches/native/w01_object_build.py",
+          "blob": "09808ca6f1868883fa586dbfab9bfdbd7b009c52"
+        },
+        {
+          "commit": "03968a2bcd0d36647ac09a350708af9b65ba99ea",
+          "path": "patches/nas_build.py",
+          "blob": "fc54bf57783b0124a269a5a039d6768787ee031b"
+        },
+        {
+          "commit": "03968a2bcd0d36647ac09a350708af9b65ba99ea",
+          "path": "patches/native_inputs.py",
+          "blob": "f0d2eee9d5fd28c5c09a3f4afbf2be7b49f7d0a5"
+        },
+        {
+          "commit": "03968a2bcd0d36647ac09a350708af9b65ba99ea",
+          "path": "patches/source_artifacts.py",
+          "blob": "19951c42e839e89418efc64552b9c53482b11fb2"
+        },
+        {
+          "commit": "03968a2bcd0d36647ac09a350708af9b65ba99ea",
+          "path": "patches/test_native_inputs_actual.py",
+          "blob": "2eb15b3655516a8545e0cadd83edf98fcc9c1783"
+        },
+        {
+          "commit": "03968a2bcd0d36647ac09a350708af9b65ba99ea",
+          "path": "release/handoffs/2026-12-04-W08.47-native-input-inventory.json",
+          "blob": "9854131a3181329f4126f5c9ccd4b1aceaf6f5ec"
+        },
+        {
+          "commit": "03968a2bcd0d36647ac09a350708af9b65ba99ea",
+          "path": "release/handoffs/2026-12-04-W08.47-native-input-tests.json",
+          "blob": "4f01e330594a18a096b0f71f345bebfcbae6b86c"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "pinned SDCC compiler package",
+          "sha256": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3",
+          "availability": "verified_local",
+          "scope": "Exact existing lab package cache, reused by real SDCC builds."
+        },
+        {
+          "label": "pinned SDCC libraries package",
+          "sha256": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+          "availability": "verified_local",
+          "scope": "Exact package cache, verified by compiler restoration."
+        },
+        {
+          "label": "W08.43 saved pipeline report",
+          "sha256": "a24a3ecaac40a76e183b046852d44b9378e39e38c0c42aea8f037d8c92e1804b",
+          "availability": "verified_local",
+          "scope": "Exact published report and saved W08.43 artifacts verified; no private original uploaded."
+        },
+        {
+          "label": "W08.46 three-object 24NOP manifest",
+          "sha256": "1dad3b4d5d09be0a120cc867070234cc438f13ac05d523eedb92e5d425db9b6c",
+          "availability": "verified_local",
+          "scope": "Source-only separate library and exact independently pinned W01 object bytes in W08 scratch."
+        }
+      ],
+      "command": "orico-run --light w08 python3 -B patches/nas_build.py inspect-native-inputs --base-dir SAVED_W08_43 --base-layout pipeline --base-sha256 PIN_24LM --extension-dir SAVED_24NOP --extension-sha256 PIN_24NOP --package-cache PINNED_SDCC",
+      "tool_versions": {
+        "python": "3.12.3",
+        "sdcc": "4.5.0 #15242"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Verify actual 11 object and archive identities, import/export graph, SDCC providers and unlinked areas.",
+      "actual": "11 objects,19 named definitions, no duplicate; all 11 archive members match separate REL bytes. 8406 CSEG,50 DSEG,3 BSEG bits,6 declared OSEG bytes. Four direct runtime providers from three members in actual pinned small-model SDCC libraries. Both input layouts equal. Legacy full verifier report unchanged.",
+      "result_sha256": "20b930636ab16b3cd264736cabe6fe0e273a44ed02f4281778201b46bb869b51",
+      "limitations": [
+        "Named definitions include parameter symbols; native subset inspection is not full pipeline verification.",
+        "No final link, overlay allocation/reentrancy, IRQ, HAL/ROM or physical proof."
+      ],
+      "oracle": "Published manifest and object hashes, actual sdar archive member byte comparison and actual runtime REL definitions",
+      "engine": "Python and real pinned SDCC library tools",
+      "negative_controls": [
+        "wrong manifest pin",
+        "changed object",
+        "changed archive",
+        "extra output",
+        "archive member bytes differ from expected object",
+        "unreviewed legacy overlay",
+        "overlay address drift",
+        "duplicate named definition"
+      ]
+    }
+  ],
+  "limitations": [
+    "Separate 24NOP extension and combined Native prelink inventory; no joint link or new firmware image.",
+    "C03 direct provider evidence advanced; final binding not run. C01/C02/C04/C05/C06/C07 remain unqualified. Four formal blockers unchanged.",
+    "No original SPI input during W08.46/47, device action, modified image export or release."
+  ],
+  "negative_results": [
+    "Changed source Git blob",
+    "missing source",
+    "wrong manifest pin",
+    "changed object",
+    "changed archive",
+    "extra output",
+    "archive member bytes differ from expected object",
+    "unreviewed legacy overlay",
+    "overlay address drift",
+    "duplicate named definition"
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "W01",
+    "GHIDRA",
+    "EMU",
+    "AUDIT"
+  ],
+  "handoff": {
+    "commit": "03968a2bcd0d36647ac09a350708af9b65ba99ea",
+    "path": "release/handoffs/2026-12-04-W08.47-native-prelink-inputs.md",
+    "blob": "8b060cfdfb35607a3e635e19ac563a970f888d4e"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

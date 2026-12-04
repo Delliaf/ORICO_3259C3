@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-W08-LEGACY8-014",
+  "revision": 1,
+  "task_id": "LEGACY-8",
+  "role": "W08",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W08-offline-builder",
+  "checkpoint": "e673c99583948d7afaef12f185d491aadf926ff2",
+  "source": [
+    {
+      "commit": "e673c99583948d7afaef12f185d491aadf926ff2",
+      "path": "patches/nas_build.py",
+      "blob": "a1ad735dc84694368d44f87081a5774e371a4379"
+    },
+    {
+      "commit": "e673c99583948d7afaef12f185d491aadf926ff2",
+      "path": "patches/native_inputs.py",
+      "blob": "94f673da7075a0c762f1f617b746676e6bf7f680"
+    },
+    {
+      "commit": "e673c99583948d7afaef12f185d491aadf926ff2",
+      "path": "patches/test_native_link_actual.py",
+      "blob": "e2541317d68ed691649096362a5cae3f15ff880e"
+    },
+    {
+      "commit": "e673c99583948d7afaef12f185d491aadf926ff2",
+      "path": "patches/native/README.md",
+      "blob": "adc577582e4ad062189301c0b38af75281cf68c2"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/reconstruction_registry24lm.json",
+      "blob": "01bce97e4b260ceca355c80c38b3b2309fbd6469"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_ingress24.c",
+      "blob": "5cfa839835f9964ab95861321794587c60e2a96a"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_inquiry24.c",
+      "blob": "d2a41800e9f2d35205c09471d22f3f1dbbf9fb6b"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_foreground24.c",
+      "blob": "09b62c06a119bda9b7c3682829680be9ea329016"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_status24.c",
+      "blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_status_wait24.c",
+      "blob": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_queue_admission24.c",
+      "blob": "c424d322814ab9c50aad877e2c275f90a42a2463"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_data_prepare24.c",
+      "blob": "aa572fa279d7860bcdbaa71411983ba4e7743d17"
+    },
+    {
+      "commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3",
+      "path": "research/boot/phase22/jm_w2_buffer_followup24.c",
+      "blob": "83e9b81bddcc98d8a90a501a7f6379550872e5cd"
+    },
+    {
+      "commit": "0eae301defc79d50f57723d628821fd868dfa166",
+      "path": "patches/native/ci_compile.py",
+      "blob": "0e6dcc4dd6c91a81937b6187523357378cba6268"
+    },
+    {
+      "commit": "0eae301defc79d50f57723d628821fd868dfa166",
+      "path": "patches/native/standby_scope_review.py",
+      "blob": "11e2d714e0a8495c52b7d50681aad8a131befcc0"
+    },
+    {
+      "commit": "13c9d73e32f64c4ea839ed8fdafb1db21939068c",
+      "path": "release/handoffs/2026-12-04-W08.43-w01-target-objects.json",
+      "blob": "21c8c0e6edf1eb8a960d08fd52df5939c15acfd9"
+    },
+    {
+      "commit": "7bc28b141e215c1a6e58a14ef2f67ada422cdbef",
+      "path": "release/handoffs/2026-12-04-W08.43-combined-builder.json",
+      "blob": "7a91fade34555c4948226000ff2722799592172b"
+    },
+    {
+      "commit": "31e3701de12b13eb492bd343eb03c6db0a8f3ac0",
+      "path": "docs/integration/W08-43-READINESS.json",
+      "blob": "14c8d988e395d7ff2307704f0ced2dcfa6780631"
+    },
+    {
+      "commit": "e159a271b9d1f8f9a348c0aa40b53c81e37642f6",
+      "path": "docs/audit/reviews/TASK-17-010-EQ0-DELTA.md",
+      "blob": "dd7e1279ebd4987c13046bba2c30a477d7ab3d0a"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/jm_w2_nested_descriptor24.c",
+      "blob": "56d8145900d726cc84694996da03e7d99d6ba952"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/jm_w2_long_submit24.c",
+      "blob": "144f8437758ef9e06df6f9565ab9238bd683f95f"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/jm_w2_d4b3_gate24.c",
+      "blob": "f032e23168214c4acd43b840fdfaba1c6b540194"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/REPORT_24N.md",
+      "blob": "9adc8d854ef4610c3f0111bd2b609d848e691687"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/REPORT_24O.md",
+      "blob": "2d96487fbf1e224e5fddb84fa3a41c968b38988d"
+    },
+    {
+      "commit": "7305d76374684461cbdc9e3adf7b8751bec3416f",
+      "path": "research/boot/phase22/REPORT_24P.md",
+      "blob": "a982a8cf07affef4e32f92b7df5fcb6c80c4c8e3"
+    },
+    {
+      "commit": "6a0234d9b4df1dae19aa13f3906d75784b4426fc",
+      "path": "release/handoffs/2026-12-04-W08.46-w01-24nop-objects.json",
+      "blob": "d18abfa75a46aadaa85b0c91dc736a1f07609b76"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "pinned SDCC compiler package",
+      "sha256": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3",
+      "availability": "verified_local",
+      "scope": "SHA256-pinned SDCC 4.5.0 compiler on W08 trusted laboratory"
+    },
+    {
+      "label": "pinned SDCC libraries package",
+      "sha256": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+      "availability": "verified_local",
+      "scope": "Pinned SDCC small-model runtime libraries on W08 laboratory"
+    },
+    {
+      "label": "W08.43 Native 24LM object manifest",
+      "sha256": "bfdbba859173ce178a22028269fbb918c1e05132f67a96e437e94e6a23dfcd7a",
+      "availability": "verified_local",
+      "scope": "Pinned eight-module W01 source input group"
+    },
+    {
+      "label": "W08.46 Native 24NOP object manifest",
+      "sha256": "1dad3b4d5d09be0a120cc867070234cc438f13ac05d523eedb92e5d425db9b6c",
+      "availability": "verified_local",
+      "scope": "Pinned three-module W01 source extension"
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "W08.48-actual-pinned-target-link-probe",
+      "source": [
+        {
+          "commit": "e673c99583948d7afaef12f185d491aadf926ff2",
+          "path": "patches/nas_build.py",
+          "blob": "a1ad735dc84694368d44f87081a5774e371a4379"
+        },
+        {
+          "commit": "e673c99583948d7afaef12f185d491aadf926ff2",
+          "path": "patches/native_inputs.py",
+          "blob": "94f673da7075a0c762f1f617b746676e6bf7f680"
+        },
+        {
+          "commit": "e673c99583948d7afaef12f185d491aadf926ff2",
+          "path": "patches/test_native_link_actual.py",
+          "blob": "e2541317d68ed691649096362a5cae3f15ff880e"
+        },
+        {
+          "commit": "e673c99583948d7afaef12f185d491aadf926ff2",
+          "path": "patches/native/README.md",
+          "blob": "adc577582e4ad062189301c0b38af75281cf68c2"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "pinned SDCC compiler package",
+          "sha256": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3",
+          "availability": "verified_local",
+          "scope": "SHA256-pinned SDCC 4.5.0 compiler on W08 trusted laboratory"
+        },
+        {
+          "label": "pinned SDCC libraries package",
+          "sha256": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+          "availability": "verified_local",
+          "scope": "Pinned SDCC small-model runtime libraries on W08 laboratory"
+        },
+        {
+          "label": "W08.43 Native 24LM object manifest",
+          "sha256": "bfdbba859173ce178a22028269fbb918c1e05132f67a96e437e94e6a23dfcd7a",
+          "availability": "verified_local",
+          "scope": "Pinned eight-module W01 source input group"
+        },
+        {
+          "label": "W08.46 Native 24NOP object manifest",
+          "sha256": "1dad3b4d5d09be0a120cc867070234cc438f13ac05d523eedb92e5d425db9b6c",
+          "availability": "verified_local",
+          "scope": "Pinned three-module W01 source extension"
+        }
+      ],
+      "command": "orico-run --heavy w08 python3 -B patches/test_native_link_actual.py --base-dir VERIFIED_24LM --base-sha256 bfdbba859173ce178a22028269fbb918c1e05132f67a96e437e94e6a23dfcd7a --extension-dir VERIFIED_24NOP --extension-sha256 1dad3b4d5d09be0a120cc867070234cc438f13ac05d523eedb92e5d425db9b6c --package-cache PINNED_SDCC",
+      "tool_versions": {
+        "python": "3.12.3",
+        "sdcc": "4.5.0 #15242",
+        "sdar": "4.5.0 #15242"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Real SDCC linker with 11 exact RELs and 3 pinned runtime members, expected unresolved HAL, deterministic report, fail-closed input tests; no image export.",
+      "actual": "Two deterministic real SDCC link diagnostic executions, linker rc1 each as expected; four unresolved HAL symbols (30 references), 14 absent optional listing files; __gptrget,__gptrput,__mulint,__mulint_PARM_2 resolved in provisional map. Five refusal controls pass; prior W08.47 inventory digest unchanged.",
+      "result_sha256": "17d3581ff3865460121fdf146ce9924476ebb2f2180a1859e5cc74016f7f7000",
+      "limitations": [
+        "Not a successful target link or firmware: unknown HAL, ROM, W2 layout and IRQ/stack ABI remain unbound.",
+        "Temporary default-layout map and IHX are discarded, not target qualification.",
+        "No hardware or user SPI input used, no modified firmware export."
+      ],
+      "oracle": "Exact pinned W01 and runtime RELs; actual SDCC/ASlink linker map and diagnostics, repeated run",
+      "engine": "Pinned SDCC mcs51 model-small linker with real extracted libsdcc/libint runtime members and no HAL shims",
+      "negative_controls": [
+        "bad baseline manifest pin",
+        "bad extension manifest pin",
+        "mutated REL object",
+        "mutated archive",
+        "unexpected input file"
+      ]
+    }
+  ],
+  "limitations": [
+    "Four HAL symbols remain unbound: provisional linker exit 1 is deliberate and not a linked target.",
+    "C03 runtime binding observed only on unqualified default map; C01/C02/C04/C05/C06/C07/C08 remain open.",
+    "Formal four AUDIT blockers and G0-G6 unchanged; no firmware/physical/export."
+  ],
+  "negative_results": [
+    "Automatic runtime resolution introduced duplicate definitions; explicit pinned runtime-member linking avoids those conflicts.",
+    "bad baseline manifest pin",
+    "bad extension manifest pin",
+    "mutated REL object",
+    "mutated archive",
+    "unexpected input file"
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "W01",
+    "GHIDRA",
+    "EMU",
+    "AUDIT"
+  ],
+  "handoff": {
+    "commit": "e673c99583948d7afaef12f185d491aadf926ff2",
+    "path": "release/handoffs/2026-12-04-W08.48-target-link-probe.md",
+    "blob": "370c3e6aa4501258d4d51006a59b42d893ed8d94"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-W08-LEGACY8-020",
+  "revision": 1,
+  "task_id": "legacy-issue-8/W08.54",
+  "role": "W08",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W08-offline-builder",
+  "checkpoint": "5ac6f41212395f9629c44f6dde3931f61b6dc4b7",
+  "source": [
+    {
+      "path": "patches/REGISTERED_BUILDER.md",
+      "blob": "f457a14f60de246ca77d540a788d7f88cb706a7c",
+      "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+    },
+    {
+      "path": "patches/source_artifacts.py",
+      "blob": "5f22649e01ed2fe3fd513273aa662b47d5bd3da4",
+      "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+    },
+    {
+      "path": "patches/source_pipeline.py",
+      "blob": "9ffee7a59e72b868b33b61ee2fff02360f735869",
+      "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+    },
+    {
+      "path": "patches/native_placement.py",
+      "blob": "bcc807806eaf31d84467a82d2cceb896145bbba2",
+      "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+    },
+    {
+      "path": "patches/test_native_placement_actual.py",
+      "blob": "369ff162dd999d0d3131e7c303e60b5632f5a292",
+      "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+    },
+    {
+      "path": "patches/evidence/w2_ghidra_cfg_original_window.json",
+      "blob": "cd800e7f3af2d1d038c1d950810c73908ae17606",
+      "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.54-original-w2-code-tail-no-fit.md",
+      "blob": "2d64c9d49c7f9d9dc2335228cd08dacb4acbeb77",
+      "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.54-actual-tests.json",
+      "blob": "4d36a0aa423f21c28060ae8e6601a88f6dcd8ec7",
+      "commit": "5ac6f41212395f9629c44f6dde3931f61b6dc4b7"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.54-actual-pipeline.json",
+      "blob": "875a552ce70cadb70074efd9aab7c8881c31f8e4",
+      "commit": "5ac6f41212395f9629c44f6dde3931f61b6dc4b7"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.54-w2-tail-capacity.json",
+      "blob": "229397f584bd720739966c175805cb675fecce6a",
+      "commit": "5ac6f41212395f9629c44f6dde3931f61b6dc4b7"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "path": "tools/ghidra-jms56x/w2-cfg-dptr-original-results.json",
+      "blob": "cd800e7f3af2d1d038c1d950810c73908ae17606",
+      "commit": "a78798e2bb193c76df0e60e5c6b263a6f40689b2"
+    },
+    {
+      "path": "tools/ghidra-jms56x/W2_DYNAMIC_DPTR_CFG_AND_IRQ0003_ABI.md",
+      "blob": "927bf907156101534086e6ab988b26deecd01482",
+      "commit": "a78798e2bb193c76df0e60e5c6b263a6f40689b2"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner original ZIP in approved private W08 lab",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Private lab only; read-only original ZIP for 10 historical registered profiles, no image export"
+    },
+    {
+      "label": "GHIDRA bounded original W2 CODE source",
+      "sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+      "availability": "published_original_reference",
+      "scope": "Independent GHIDRA original code 0000..DF64 = 57189 bytes, not a complete archive or evidence of physically unused tail; source JSON exact Git blob cd800e7f3af2d1d038c1d950810c73908ae17606"
+    },
+    {
+      "label": "15 actual W01 SDCC CSEG source objects",
+      "sha256": "27406229362bd38dc1f1ff0c66460901e87d0c1d69e7097db90687270232b817",
+      "availability": "verified_local",
+      "scope": "Pinned 15 actual REL area declarations sum 9090 code bytes. Source artifact verifier checks all exact REL bytes and manifest before one-logical-space tail audit."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "W08.54-actual-two-owner-original-full-builds-verified-W2-CODE-append-only-no-fit",
+      "source": [
+        {
+          "path": "patches/REGISTERED_BUILDER.md",
+          "blob": "f457a14f60de246ca77d540a788d7f88cb706a7c",
+          "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+        },
+        {
+          "path": "patches/source_artifacts.py",
+          "blob": "5f22649e01ed2fe3fd513273aa662b47d5bd3da4",
+          "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+        },
+        {
+          "path": "patches/source_pipeline.py",
+          "blob": "9ffee7a59e72b868b33b61ee2fff02360f735869",
+          "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+        },
+        {
+          "path": "patches/native_placement.py",
+          "blob": "bcc807806eaf31d84467a82d2cceb896145bbba2",
+          "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+        },
+        {
+          "path": "patches/test_native_placement_actual.py",
+          "blob": "369ff162dd999d0d3131e7c303e60b5632f5a292",
+          "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+        },
+        {
+          "path": "patches/evidence/w2_ghidra_cfg_original_window.json",
+          "blob": "cd800e7f3af2d1d038c1d950810c73908ae17606",
+          "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.54-original-w2-code-tail-no-fit.md",
+          "blob": "2d64c9d49c7f9d9dc2335228cd08dacb4acbeb77",
+          "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.54-actual-tests.json",
+          "blob": "4d36a0aa423f21c28060ae8e6601a88f6dcd8ec7",
+          "commit": "5ac6f41212395f9629c44f6dde3931f61b6dc4b7"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.54-actual-pipeline.json",
+          "blob": "875a552ce70cadb70074efd9aab7c8881c31f8e4",
+          "commit": "5ac6f41212395f9629c44f6dde3931f61b6dc4b7"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.54-w2-tail-capacity.json",
+          "blob": "229397f584bd720739966c175805cb675fecce6a",
+          "commit": "5ac6f41212395f9629c44f6dde3931f61b6dc4b7"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner original ZIP in approved private W08 lab",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private lab only; read-only original ZIP for 10 historical registered profiles, no image export"
+        },
+        {
+          "label": "GHIDRA bounded original W2 CODE source",
+          "sha256": "2efc016a0ee58c921b0f68f3a957df6b2e45bc2607f24a479aac29b30b6b7e54",
+          "availability": "published_original_reference",
+          "scope": "Independent GHIDRA original code 0000..DF64 = 57189 bytes, not a complete archive or evidence of physically unused tail; source JSON exact Git blob cd800e7f3af2d1d038c1d950810c73908ae17606"
+        },
+        {
+          "label": "15 actual W01 SDCC CSEG source objects",
+          "sha256": "27406229362bd38dc1f1ff0c66460901e87d0c1d69e7097db90687270232b817",
+          "availability": "verified_local",
+          "scope": "Pinned 15 actual REL area declarations sum 9090 code bytes. Source artifact verifier checks all exact REL bytes and manifest before one-logical-space tail audit."
+        }
+      ],
+      "command": "orico-run --heavy w08 python3 -B patches/nas_build.py build-source OWNER_PRIVATE_ORIGINAL_ZIP --manifest-dir VERIFIED_MANIFESTS --package-cache PINNED_SDCC --w01-sources-dir PINNED_24LM --w01-extension-sources-dir PINNED_24NOP --w01-qr-sources-dir PINNED_24QR --w01-short-sources-dir PINNED_24T --w01-v-sources-dir PINNED_24V --probe-native-link --capture-native-abi --audit-w2-append-tail --report-dir NEW_PRIVATE_DIR; repeat separately; independently verify with test_native_placement_actual.py and verify-source-build",
+      "tool_versions": {
+        "sdcc": "4.5.0 #15242",
+        "sdar": "4.5.0 #15242",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Source- and compiler-derived 15 W2 original-reference .rel/.asm area requirements and independently copied exact GHIDRA original W2 57189-byte CODE window prove a necessary no-fit of appending all 15 CSEG sections after untouched original W2 in one logical 65536 CODE byte space; no physical placement/export",
+      "actual": "Actual real owner-original full source builder twice: 47/47 byte-identical persisted files, 10 historical registered profiles, 15 Native C target units and identical ABI/provisional link. 45 of 46 prior W08.53 files unchanged; only pipeline provenance changed and one new no-fit capacity JSON added. Original window 0000..DF64 57189, maximal optimistic post-original tail 8347, actual 15 REL CSEG 9090, unavoidable overflow 743 bytes before HAL/runtime/startup. 23 tamper refusals including forged physical free-bank or tail claim, changed GHIDRA source/blob, forged original code size, modified REL and nested report with hashes recomputed. 2 CLI preflight refusal, W08.47-53 actual regressions PASS. No physical target code placement, HAL/ROM ABI or image.",
+      "result_sha256": "d663bd947da51558daf2cca3b19539b540374bd7b92cb7e286f1c35515a9a29f",
+      "limitations": [
+        "The original 57189 GHIDRA bounded logical CODE window does not prove that the remaining 8347 bytes are physically unused; EMU original logical archive view may extend beyond DF64.",
+        "Only a single 64KiB logical CODE region preserving all original bytes 0000..DF64 and appending all 15 real Native CSEG objects is disproven; banked, replacement and relocation options lack validated runtime/physical CODE-as-data evidence.",
+        "The 9090-byte sum is unlinked SDCC CSEG, excludes required runtime/HAL/ROM/startup, IRQ/stack ABI and unknown bank/flash mapping. Full target link/production firmware/hardware G2–G6/EQ remains blocked."
+      ],
+      "negative_controls": [
+        "mutate capacity report",
+        "mutate Native prelink",
+        "mutate pinned 24V target REL",
+        "mutate pinned original-status ASM",
+        "wrong trusted pipeline hash",
+        "wrong native base manifest pin",
+        "unexpected target IHX",
+        "forged append fits",
+        "forged physical CODE map",
+        "forged original free tail",
+        "forged image export",
+        "forged overflow bytes",
+        "forged Native CSEG sum",
+        "forged original GHIDRA original CODE SHA",
+        "forged original GHIDRA source Git blob",
+        "forged capacity report larger tail with recalculated SHA",
+        "forged report smaller CSEG with rehashed nested/root",
+        "forged bank-placement qualified",
+        "forged physical CODE map in audit report",
+        "forged flashable firmware built",
+        "forged original source unused-tail claim",
+        "forged source object CSEG length with report/root rehash",
+        "tampered actual GHIDRA source Git blob refused",
+        "CLI orphaned audit request",
+        "CLI audit without compiler ABI capture"
+      ]
+    }
+  ],
+  "limitations": [
+    "The original 57189 GHIDRA bounded logical CODE window does not prove that the remaining 8347 bytes are physically unused; EMU original logical archive view may extend beyond DF64.",
+    "Only a single 64KiB logical CODE region preserving all original bytes 0000..DF64 and appending all 15 real Native CSEG objects is disproven; banked, replacement and relocation options lack validated runtime/physical CODE-as-data evidence.",
+    "The 9090-byte sum is unlinked SDCC CSEG, excludes required runtime/HAL/ROM/startup, IRQ/stack ABI and unknown bank/flash mapping. Full target link/production firmware/hardware G2–G6/EQ remains blocked."
+  ],
+  "negative_results": [
+    "mutate capacity report",
+    "mutate Native prelink",
+    "mutate pinned 24V target REL",
+    "mutate pinned original-status ASM",
+    "wrong trusted pipeline hash",
+    "wrong native base manifest pin",
+    "unexpected target IHX",
+    "forged append fits",
+    "forged physical CODE map",
+    "forged original free tail",
+    "forged image export",
+    "forged overflow bytes",
+    "forged Native CSEG sum",
+    "forged original GHIDRA original CODE SHA",
+    "forged original GHIDRA source Git blob",
+    "forged capacity report larger tail with recalculated SHA",
+    "forged report smaller CSEG with rehashed nested/root",
+    "forged bank-placement qualified",
+    "forged physical CODE map in audit report",
+    "forged flashable firmware built",
+    "forged original source unused-tail claim",
+    "forged source object CSEG length with report/root rehash",
+    "tampered actual GHIDRA source Git blob refused",
+    "CLI orphaned audit request",
+    "CLI audit without compiler ABI capture"
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "W01",
+    "GHIDRA",
+    "EMU"
+  ],
+  "handoff": {
+    "path": "release/handoffs/2026-12-04-W08.54-original-w2-code-tail-no-fit.md",
+    "blob": "2d64c9d49c7f9d9dc2335228cd08dacb4acbeb77",
+    "commit": "8cae9eeda6fcfdcd11087d9f810b9d8658e16299"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

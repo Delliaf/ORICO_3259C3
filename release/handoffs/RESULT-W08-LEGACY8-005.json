@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-W08-LEGACY8-005",
+  "revision": 1,
+  "task_id": "LEGACY-8",
+  "role": "W08",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W08-offline-builder",
+  "checkpoint": "d8191b02415d583bf904d7f56bf1aade51041d04",
+  "source": [
+    {
+      "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+      "path": "patches/batch_build.py",
+      "blob": "f36d19eb78946ef0d1f579766db256e659a54e71"
+    },
+    {
+      "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+      "path": "patches/batch_inputs.py",
+      "blob": "ee1d12463a3434789dfd839b5ab5d78194e9224a"
+    },
+    {
+      "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+      "path": "patches/nas_build.py",
+      "blob": "3bb1e84968e04e9b83ec27c28e2aad54ba7c603e"
+    },
+    {
+      "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+      "path": "patches/test_registered_batch.py",
+      "blob": "8e076671fbae8bdc5ce6bc1ab84284ddebb12182"
+    },
+    {
+      "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+      "path": "patches/registered_build.py",
+      "blob": "d00fae005024e64e3cd1e85679e92bfe7a9f0698"
+    },
+    {
+      "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+      "path": "patches/batch_source_kit.py",
+      "blob": "216a87c3a1ce73d2fd05feba7b347d519b9a5745"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "f6c50ad11434aaed4d3c19aa07167854bd828e05",
+      "path": "patches/baseline_input.py",
+      "blob": "5ad3c563a495e8dc4632753420bbcfef5d62fc9d"
+    },
+    {
+      "commit": "f6c50ad11434aaed4d3c19aa07167854bd828e05",
+      "path": "patches/profile_evidence.py",
+      "blob": "8ad5533cde1c3b8ca894e0b04e0cdcce5e7cf745"
+    },
+    {
+      "commit": "f6c50ad11434aaed4d3c19aa07167854bd828e05",
+      "path": "patches/qualification_guard.py",
+      "blob": "c790b7b93d6514d0fc48f8e1e91904401cd4d17e"
+    },
+    {
+      "commit": "f6c50ad11434aaed4d3c19aa07167854bd828e05",
+      "path": "patches/native/owner_pack.py",
+      "blob": "027528719dc8731ec72596a10ad380c326548c21"
+    },
+    {
+      "commit": "6933c19cd47397ccc4afa7a0181c83a5d8fd3b93",
+      "path": "release/handoffs/2026-12-03-W08.35-packed-code-union.json",
+      "blob": "43d8e5d31195fc802a147aacf8811b1d04571c7a"
+    },
+    {
+      "commit": "5bd651cf2106da9178ac39ab2eafde8345358499",
+      "path": "research/recovery/classic/resume.json",
+      "blob": "607ba0964b0bf9e989be9803d956dcf2f54fbc71"
+    },
+    {
+      "commit": "eb3da36ae5721facad1d2d8fd3f5b7b42272ef7a",
+      "path": "research/boot/phase22/resume.json",
+      "blob": "872db2cc2d83bfe1a824af847b86e7a9e87f7fc0"
+    },
+    {
+      "commit": "abefb33d67d6b3027f5a4b9cb95cbdd2de7cccc8",
+      "path": "emulator/resume.json",
+      "blob": "b1998c441685e25753a31f9b4c7c2e4d1f8f0a33"
+    },
+    {
+      "commit": "b929d0284275e4afb6a40a02085cb2023509f291",
+      "path": "tools/ghidra-jms56x/resume.json",
+      "blob": "6a7fbba6e84e51a0e858665efd61afa9e099a0d8"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "W08.37-batch-source-only",
+      "source": [
+        {
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "patches/batch_build.py",
+          "blob": "f36d19eb78946ef0d1f579766db256e659a54e71"
+        },
+        {
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "patches/batch_inputs.py",
+          "blob": "ee1d12463a3434789dfd839b5ab5d78194e9224a"
+        },
+        {
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "patches/nas_build.py",
+          "blob": "3bb1e84968e04e9b83ec27c28e2aad54ba7c603e"
+        },
+        {
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "patches/test_registered_batch.py",
+          "blob": "8e076671fbae8bdc5ce6bc1ab84284ddebb12182"
+        },
+        {
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "patches/registered_build.py",
+          "blob": "d00fae005024e64e3cd1e85679e92bfe7a9f0698"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy w08 sh -c 'GITHUB_ACTIONS=true GITHUB_RUN_ID=fixture ORICO_BASELINE=must-not-read python3 -B patches/nas_build.py selftest'",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "19 source-only tests PASS and 5 intentional private skips",
+      "actual": "Final 24 total 6.795s exit0,19 PASS/5 SKIP. Stage A 7.352s same counts; final new dependency lock included.",
+      "result_sha256": null,
+      "limitations": [
+        "Synthetic packer and images, real pinned catalog declaration; no new original batch reconstruction or hosted CI."
+      ],
+      "oracle": "Exact fixture digests and byte counts, real registry schema and historical evidence, explicit negative controls",
+      "engine": "Python unittest and actual CLI subprocesses",
+      "negative_controls": [
+        "Tampered reports, incorrect identities, dependencies, gate/export declarations, duplicate keys, oversize, CI private-input refusal"
+      ]
+    },
+    {
+      "id": "W08.37-actual-preflight",
+      "source": [
+        {
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "patches/batch_build.py",
+          "blob": "f36d19eb78946ef0d1f579766db256e659a54e71"
+        },
+        {
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "patches/batch_inputs.py",
+          "blob": "ee1d12463a3434789dfd839b5ab5d78194e9224a"
+        },
+        {
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "patches/nas_build.py",
+          "blob": "3bb1e84968e04e9b83ec27c28e2aad54ba7c603e"
+        },
+        {
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "release/handoffs/2026-12-03-W08.37-preflight.json",
+          "blob": "6b57fb0703348fb078b8ae3e685549c514e36195"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy w08 python3 -B patches/nas_build.py prepare-manifests NEW; batch-preflight --manifest-dir NEW; compare exact outputs",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "5 exact Git manifests,7 exact historical module identities and matching deterministic report",
+      "actual": "Actual local Git object preparation and separate preflight byte-identical; external historical fixture bundle verified,5 actual refusal controls passed",
+      "result_sha256": "02353aab086a11109248c4b442f1688d52b10a12938781e6a0782a69bc7a0ae4",
+      "limitations": [
+        "No fresh module compile, original or target execution; external bundle is verified historical fixture."
+      ],
+      "oracle": "Exact Git blobs, module SHA256, canonical dependency lock",
+      "engine": "Actual persistent Linux role runner with Python/Git",
+      "negative_controls": [
+        "Changed manifest, refusal before baseline, missing manifest, changed bundle, existing destination"
+      ]
+    },
+    {
+      "id": "W08.37-source-kit",
+      "source": [
+        {
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "patches/batch_source_kit.py",
+          "blob": "216a87c3a1ce73d2fd05feba7b347d519b9a5745"
+        },
+        {
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "patches/batch_build.py",
+          "blob": "f36d19eb78946ef0d1f579766db256e659a54e71"
+        },
+        {
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "patches/batch_inputs.py",
+          "blob": "ee1d12463a3434789dfd839b5ab5d78194e9224a"
+        },
+        {
+          "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+          "path": "release/handoffs/2026-12-03-W08.37-preflight.json",
+          "blob": "6b57fb0703348fb078b8ae3e685549c514e36195"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy w08 python3 -B patches/batch_source_kit.py export NEW_KIT.tar.xz --manifest-dir VERIFIED_MANIFESTS; verify; compare; isolated directory preflight and profiles",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "31 exact source files; deterministic archive; isolated preflight; reject malformed and overwrite",
+      "actual": "Two byte-identical exports,49476 bytes; actual isolated directory without Git yielded exact preflight and 10/7 catalog,6/6 controls refused",
+      "result_sha256": "eea2aa5a0d75b5fb150cd94ba3656a2e0258f90b56422da290075d78dbaa423a",
+      "limitations": [
+        "Same-host deterministic compression; cross-host transfer and actual original batch NOT RUN; not toolchain or full checkout."
+      ],
+      "oracle": "Explicit member inventory and exact trusted source bytes, SHA256, separate isolated CLI check",
+      "engine": "Python tarfile/xz and actual persistent runner",
+      "negative_controls": [
+        "Changed, missing, extra, duplicate, symlink, existing output"
+      ]
+    }
+  ],
+  "limitations": [
+    "Existing legacy #8 lease, no new task ID; no firmware bytes changed.",
+    "New actual original-dependent pack-all/verify-batch and full historical qualifier NOT RUN; source-only lab; no private transfer.",
+    "All four F03/F05 formal audit blockers open; all modified export held; no placement, hardware or release."
+  ],
+  "negative_results": [
+    "Malformed/tampered reports and incomplete input dependencies refused.",
+    "Changed/extra/duplicate/missing/symlink kit entries and overwrite refused; local source download unavailable."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "INFRA"
+  ],
+  "handoff": {
+    "commit": "d8191b02415d583bf904d7f56bf1aade51041d04",
+    "path": "release/handoffs/2026-12-03-W08.37-batch-and-preflight.md",
+    "blob": "c403f50c315c279fdd0d962cc0c63650b6f299e5"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

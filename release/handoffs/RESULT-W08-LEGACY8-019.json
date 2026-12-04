@@ -1,0 +1,453 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-W08-LEGACY8-019",
+  "revision": 1,
+  "task_id": "legacy-issue-8/W08.53",
+  "role": "W08",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W08-offline-builder",
+  "checkpoint": "de56efa71da96c88c97b022cd7ad50a0788f91b0",
+  "source": [
+    {
+      "path": "patches/REGISTERED_BUILDER.md",
+      "blob": "dbf3f389e906e7e582480ea9d67f364c2240fb52",
+      "commit": "46334b71bfe44ffdc10ee023677c463ba2648884"
+    },
+    {
+      "path": "patches/native/w01_object_build.py",
+      "blob": "cb4e0a0e01a8a0d685c450b1557266b6024596bf",
+      "commit": "46334b71bfe44ffdc10ee023677c463ba2648884"
+    },
+    {
+      "path": "patches/source_artifacts.py",
+      "blob": "272fcb5f4c64d9c275792b16043f01f1d760f8e5",
+      "commit": "46334b71bfe44ffdc10ee023677c463ba2648884"
+    },
+    {
+      "path": "patches/source_pipeline.py",
+      "blob": "666c6894d86361b5963b72dc609e68bc51d779a6",
+      "commit": "46334b71bfe44ffdc10ee023677c463ba2648884"
+    },
+    {
+      "path": "patches/native_abi.py",
+      "blob": "f94df9dbab7da976355bead6851ec6becf8e355c",
+      "commit": "46334b71bfe44ffdc10ee023677c463ba2648884"
+    },
+    {
+      "path": "patches/test_source_pipeline_abi_actual.py",
+      "blob": "5c113c24dc7977e94c9d405882abe9a3c16cba5d",
+      "commit": "46334b71bfe44ffdc10ee023677c463ba2648884"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.53-compiler-caller-abi.md",
+      "blob": "12dad4dd6180c9db7957a64edcf942908894c5b6",
+      "commit": "46334b71bfe44ffdc10ee023677c463ba2648884"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.53-actual-pipeline.json",
+      "blob": "01c5d01c36366b4817692904f07bd22c468680c3",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.53-native-prelink.json",
+      "blob": "521868203f268977e018cb12e7dab6e110412a41",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.53-compiler-abi.json",
+      "blob": "2b2e4466fb02a9bfd8ac51d2d5e70171ae6366cb",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/2026-12-04-W08.53-actual-tests.json",
+      "blob": "fde4052e17c342c1589df11e440c5169897a8d64",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/W08.53-ABI-manifests/w01_objects.json",
+      "blob": "8f91e68a0ad80ac187e07f0cba05ffb458669dac",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/W08.53-ABI-manifests/w01_24nop_objects.json",
+      "blob": "29505bfef244b71a079bed25db2853102ae37386",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/W08.53-ABI-manifests/w01_24qr_objects.json",
+      "blob": "8132b4fa12009b5f16d38ca266e9c3083a195ff3",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/W08.53-ABI-manifests/w01_24t_objects.json",
+      "blob": "917ea395c1695a5cd8e4c376502fb8ac5037f6ff",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/W08.53-ABI-manifests/w01_24v_objects.json",
+      "blob": "d4ad329f23598d27e73b771ad6a40569c19eba94",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_b2ea_tail24.asm",
+      "blob": "3745981760da8d5ca61b2a119ae14748a7513e47",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_buffer_followup24.asm",
+      "blob": "a8b1c53f0a4106bb0b042ad01d7057694dc76b0d",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_d4b3_gate24.asm",
+      "blob": "7ddc1c5224cb6adfbbe9daf5a048028ccc0a67cc",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_d4c7_effect24.asm",
+      "blob": "a3da38385aebefb6d2ba0e12c887ae4d7f25c91b",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_data_prepare24.asm",
+      "blob": "dd95146a8b0ef976ed85b3d9a67f48d659d6c3df",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_foreground24.asm",
+      "blob": "588d54290cba7895589a55d1d06b35b80583d52f",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_ingress24.asm",
+      "blob": "29088530509cb83e0f177d0e82e170ab0e0b1920",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_inquiry24.asm",
+      "blob": "0db5a8a7963bc47ca5e27e79513fc98cacd45047",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_irq_completion24.asm",
+      "blob": "6ca0082f0e143f5a656a426e5b62d7a3540c9884",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_long_submit24.asm",
+      "blob": "5a2da0adad25607225aecd22e17084e075fe8ed8",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_nested_descriptor24.asm",
+      "blob": "6a4442acf3cbf11f566be19153625d6243ee2268",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_queue_admission24.asm",
+      "blob": "4c413d741b6bda77ff96e9c53be54579c5bae3e0",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_short_control24.asm",
+      "blob": "30cd59ae8de8996c5813083371205ab267bf071f",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_status24.asm",
+      "blob": "798c1cfc19eef5c91d6283d52e62bcb08f7fefee",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    },
+    {
+      "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_status_wait24.asm",
+      "blob": "d2797b0107c71b9050a69126193fca8a18b6f559",
+      "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+    }
+  ],
+  "dependency_pins": [],
+  "local_inputs": [
+    {
+      "label": "Owner original ZIP in approved private W08 lab",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Read-only original reference input for ten historical registered profile checks; no publish or modified image output"
+    },
+    {
+      "label": "SDCC mcs51 model-small compiler pinned Debian",
+      "sha256": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3",
+      "availability": "verified_local",
+      "scope": "Pinned SDCC4.5.0 #15242 compiler that emitted actual 15 REL+ASM pairs twice each"
+    },
+    {
+      "label": "SDCC mcs51 model-small runtime package",
+      "sha256": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+      "availability": "verified_local",
+      "scope": "Pinned exact runtime provider REL archive members; target link intentionally incomplete"
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "W08.53-two-real-full-source-builds-15-SDCC-ASM-caller-ABI",
+      "source": [
+        {
+          "path": "patches/REGISTERED_BUILDER.md",
+          "blob": "dbf3f389e906e7e582480ea9d67f364c2240fb52",
+          "commit": "46334b71bfe44ffdc10ee023677c463ba2648884"
+        },
+        {
+          "path": "patches/native/w01_object_build.py",
+          "blob": "cb4e0a0e01a8a0d685c450b1557266b6024596bf",
+          "commit": "46334b71bfe44ffdc10ee023677c463ba2648884"
+        },
+        {
+          "path": "patches/source_artifacts.py",
+          "blob": "272fcb5f4c64d9c275792b16043f01f1d760f8e5",
+          "commit": "46334b71bfe44ffdc10ee023677c463ba2648884"
+        },
+        {
+          "path": "patches/source_pipeline.py",
+          "blob": "666c6894d86361b5963b72dc609e68bc51d779a6",
+          "commit": "46334b71bfe44ffdc10ee023677c463ba2648884"
+        },
+        {
+          "path": "patches/native_abi.py",
+          "blob": "f94df9dbab7da976355bead6851ec6becf8e355c",
+          "commit": "46334b71bfe44ffdc10ee023677c463ba2648884"
+        },
+        {
+          "path": "patches/test_source_pipeline_abi_actual.py",
+          "blob": "5c113c24dc7977e94c9d405882abe9a3c16cba5d",
+          "commit": "46334b71bfe44ffdc10ee023677c463ba2648884"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.53-compiler-caller-abi.md",
+          "blob": "12dad4dd6180c9db7957a64edcf942908894c5b6",
+          "commit": "46334b71bfe44ffdc10ee023677c463ba2648884"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.53-actual-pipeline.json",
+          "blob": "01c5d01c36366b4817692904f07bd22c468680c3",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.53-native-prelink.json",
+          "blob": "521868203f268977e018cb12e7dab6e110412a41",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.53-compiler-abi.json",
+          "blob": "2b2e4466fb02a9bfd8ac51d2d5e70171ae6366cb",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/2026-12-04-W08.53-actual-tests.json",
+          "blob": "fde4052e17c342c1589df11e440c5169897a8d64",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/W08.53-ABI-manifests/w01_objects.json",
+          "blob": "8f91e68a0ad80ac187e07f0cba05ffb458669dac",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/W08.53-ABI-manifests/w01_24nop_objects.json",
+          "blob": "29505bfef244b71a079bed25db2853102ae37386",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/W08.53-ABI-manifests/w01_24qr_objects.json",
+          "blob": "8132b4fa12009b5f16d38ca266e9c3083a195ff3",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/W08.53-ABI-manifests/w01_24t_objects.json",
+          "blob": "917ea395c1695a5cd8e4c376502fb8ac5037f6ff",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/W08.53-ABI-manifests/w01_24v_objects.json",
+          "blob": "d4ad329f23598d27e73b771ad6a40569c19eba94",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_b2ea_tail24.asm",
+          "blob": "3745981760da8d5ca61b2a119ae14748a7513e47",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_buffer_followup24.asm",
+          "blob": "a8b1c53f0a4106bb0b042ad01d7057694dc76b0d",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_d4b3_gate24.asm",
+          "blob": "7ddc1c5224cb6adfbbe9daf5a048028ccc0a67cc",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_d4c7_effect24.asm",
+          "blob": "a3da38385aebefb6d2ba0e12c887ae4d7f25c91b",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_data_prepare24.asm",
+          "blob": "dd95146a8b0ef976ed85b3d9a67f48d659d6c3df",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_foreground24.asm",
+          "blob": "588d54290cba7895589a55d1d06b35b80583d52f",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_ingress24.asm",
+          "blob": "29088530509cb83e0f177d0e82e170ab0e0b1920",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_inquiry24.asm",
+          "blob": "0db5a8a7963bc47ca5e27e79513fc98cacd45047",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_irq_completion24.asm",
+          "blob": "6ca0082f0e143f5a656a426e5b62d7a3540c9884",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_long_submit24.asm",
+          "blob": "5a2da0adad25607225aecd22e17084e075fe8ed8",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_nested_descriptor24.asm",
+          "blob": "6a4442acf3cbf11f566be19153625d6243ee2268",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_queue_admission24.asm",
+          "blob": "4c413d741b6bda77ff96e9c53be54579c5bae3e0",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_short_control24.asm",
+          "blob": "30cd59ae8de8996c5813083371205ab267bf071f",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_status24.asm",
+          "blob": "798c1cfc19eef5c91d6283d52e62bcb08f7fefee",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        },
+        {
+          "path": "release/handoffs/W08.53-ABI-assembler/w01_abi_jm_w2_status_wait24.asm",
+          "blob": "d2797b0107c71b9050a69126193fca8a18b6f559",
+          "commit": "de56efa71da96c88c97b022cd7ad50a0788f91b0"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner original ZIP in approved private W08 lab",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Read-only original reference input for ten historical registered profile checks; no publish or modified image output"
+        },
+        {
+          "label": "SDCC mcs51 model-small compiler pinned Debian",
+          "sha256": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3",
+          "availability": "verified_local",
+          "scope": "Pinned SDCC4.5.0 #15242 compiler that emitted actual 15 REL+ASM pairs twice each"
+        },
+        {
+          "label": "SDCC mcs51 model-small runtime package",
+          "sha256": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+          "availability": "verified_local",
+          "scope": "Pinned exact runtime provider REL archive members; target link intentionally incomplete"
+        }
+      ],
+      "command": "orico-run --heavy w08 python3 -B patches/nas_build.py build-source OWNER_PRIVATE_ORIGINAL_ZIP --manifest-dir VERIFIED_MANIFESTS --package-cache PINNED_SDCC --w01-sources-dir PINNED_24LM --w01-extension-sources-dir PINNED_24NOP --w01-qr-sources-dir PINNED_24QR --w01-short-sources-dir PINNED_24T --w01-v-sources-dir PINNED_24V --probe-native-link --capture-native-abi --report-dir NEW_PRIVATE_DIR; repeat once in another directory; validate two saved outputs with patches/test_source_pipeline_abi_actual.py and verify-source-build",
+      "tool_versions": {
+        "sdcc": "4.5.0 #15242",
+        "sdar": "4.5.0 #15242",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact real model-small emitted assembly and REL compile twice for 15 W01 sources in full original-driven source-builder; full persisted results source-locked to 15 compiler ASM Git SHA, reconstruct caller-side HAL ABI evidence, 10 historical profiles, 3 real runtime provider REL and 4 still unbound HAL, no image",
+      "actual": "Two independent complete original-driven builds each persisted 46/46 byte-identical verified files including 15 exact emitted SDCC ASM and five amended source manifests. 23/30 former W08.52 outputs unchanged; only five source manifests plus pipeline/prelink changed. Actual compiled assembly 312 static HAL call/tail-branch sites: 3 LCALL jm_cread, 128 LCALL jm_xread, 171 LCALL jm_xwrite, 10 LJMP jm_xwrite. 312 textual preceding-DPTR witnesses within 24 raw lines; 181 global jm_xwrite_PARM_2 assignments matching 181 static write sites. Actual target 15+3 link rc1 on 4 absent HAL. 18 saved-output tamper/counterfactual refusals; two CLI missing-source/link preflight refusals; W08.47–52 regressions PASS. No physical ABI, hardware, output image or release.",
+      "result_sha256": "fa3baf5798a4f3822149170d978a0813e7628eb8f4f3e87ce6268c3de5875c0f",
+      "limitations": [
+        "Compiler ABI observations are only exact pinned caller-side SDCC text, not guaranteed runtime reaching definitions for every branch, callee implementation, physical DPTR/return/stack/interrupt state, MMIO or ROM ABI.",
+        "Original W2 status XDATA000F RAM-vs-hypothetical-W1C remains ambiguous at physical silicon level, GHIDRA evidence branch-sensitive; any ROM/MMIO binding or real NAND/HDD/USB lifecycle remains unqualified.",
+        "Linker rc1 expected on four absent actual HAL definitions; no authenticated physical CODE map/CODE-as-data, qualified full target link, G2/G3-G6/EQ release or image export."
+      ],
+      "negative_controls": [
+        "modified emitted 24V ASM",
+        "modified emitted 24LM status ASM",
+        "modified 24QR interrupt ASM",
+        "mutated ABI report",
+        "mutated 24V source manifest",
+        "mutated 24NOP source manifest",
+        "wrong trusted pipeline pin",
+        "wrong 24LM source manifest pin",
+        "unexpected image export",
+        "forged external callee ABI qualification",
+        "forged ROM ABI qualification",
+        "forged physical MMIO semantics",
+        "forged image export",
+        "forged static callsite count with report rehash",
+        "forged tail branch count with rehash",
+        "forged compiler source ASM ownership with rehash",
+        "compound all-layer recomputed assembly+manifest+prelink+ABI+pipeline hash attack refused by pinned actual compiler ASM sha",
+        "locally re-pinned second-parameter clobber rejected by actual ASM parameter/call count parser",
+        "missing 5 source groups refused at CLI preflight",
+        "ABI capture without actual SDCC link refused before output creation"
+      ]
+    }
+  ],
+  "limitations": [
+    "Compiler ABI observations are only exact pinned caller-side SDCC text, not guaranteed runtime reaching definitions for every branch, callee implementation, physical DPTR/return/stack/interrupt state, MMIO or ROM ABI.",
+    "Original W2 status XDATA000F RAM-vs-hypothetical-W1C remains ambiguous at physical silicon level, GHIDRA evidence branch-sensitive; any ROM/MMIO binding or real NAND/HDD/USB lifecycle remains unqualified.",
+    "Linker rc1 expected on four absent actual HAL definitions; no authenticated physical CODE map/CODE-as-data, qualified full target link, G2/G3-G6/EQ release or image export."
+  ],
+  "negative_results": [
+    "modified emitted 24V ASM",
+    "modified emitted 24LM status ASM",
+    "modified 24QR interrupt ASM",
+    "mutated ABI report",
+    "mutated 24V source manifest",
+    "mutated 24NOP source manifest",
+    "wrong trusted pipeline pin",
+    "wrong 24LM source manifest pin",
+    "unexpected image export",
+    "forged external callee ABI qualification",
+    "forged ROM ABI qualification",
+    "forged physical MMIO semantics",
+    "forged image export",
+    "forged static callsite count with report rehash",
+    "forged tail branch count with rehash",
+    "forged compiler source ASM ownership with rehash",
+    "compound all-layer recomputed assembly+manifest+prelink+ABI+pipeline hash attack refused by pinned actual compiler ASM sha",
+    "locally re-pinned second-parameter clobber rejected by actual ASM parameter/call count parser",
+    "missing 5 source groups refused at CLI preflight",
+    "ABI capture without actual SDCC link refused before output creation"
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "W01",
+    "GHIDRA",
+    "EMU"
+  ],
+  "handoff": {
+    "path": "release/handoffs/2026-12-04-W08.53-compiler-caller-abi.md",
+    "blob": "12dad4dd6180c9db7957a64edcf942908894c5b6",
+    "commit": "46334b71bfe44ffdc10ee023677c463ba2648884"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

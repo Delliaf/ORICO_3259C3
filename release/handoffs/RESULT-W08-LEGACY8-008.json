@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-W08-LEGACY8-008",
+  "revision": 1,
+  "task_id": "LEGACY-8",
+  "role": "W08",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W08-offline-builder",
+  "checkpoint": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+  "source": [
+    {
+      "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+      "path": "patches/historical_snapshot.py",
+      "blob": "f1acdb9c80eff61904a90ff7de2b9f89a35bbed1"
+    },
+    {
+      "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+      "path": "patches/historical-source-lock.json",
+      "blob": "bf1a6b5cee6c43856fc49110c4ef99b218686847"
+    },
+    {
+      "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+      "path": "patches/qualification_guard.py",
+      "blob": "6fe3ef7909768c97ad090982c9c14fbb8f2e2ea3"
+    },
+    {
+      "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+      "path": "patches/nas_build.py",
+      "blob": "2aacb51ab3410fcaaca9913c3cc2b1eede4f49d1"
+    },
+    {
+      "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+      "path": "patches/test_registered_snapshot.py",
+      "blob": "f979f2441532abf1f8f4e3e1beb2d8da429ebeec"
+    },
+    {
+      "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+      "path": "patches/historical_contract.py",
+      "blob": "2361eb2acfcfb590710fd9bddf6128b092ad478e"
+    },
+    {
+      "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+      "path": "patches/registered_build.py",
+      "blob": "a9a73b8c415b61172b3cbcb1e22f80a5a6fcf6ee"
+    },
+    {
+      "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+      "path": "patches/qualification_inventory.py",
+      "blob": "a413bcbe8a91f23ecffcceceda87f64eb864152d"
+    },
+    {
+      "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+      "path": "patches/test_registered_build.py",
+      "blob": "4713f9bf0198d701ee6f07ba7613220e1227da81"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "43336ee12c8bea96cc5342aad4467ab68f6f470a",
+      "path": "docs/integration/delta-17-007/HANDOFF.md",
+      "blob": "a850c6960634fd17756c8890dbfae64a260d4552"
+    },
+    {
+      "commit": "3d080ccf3ec4a5d41fa98ad2a4bf706b37c2d67d",
+      "path": "docs/audit/reviews/AUD-TASK-17-008-02.json",
+      "blob": "79bc445f0515cd99633e3310e22bf3eb4cdd2548"
+    },
+    {
+      "commit": "7a6a4c9f53b54dbecf1264444df707298e1bcf0e",
+      "path": "release/handoffs/2026-12-04-W08.39-exp05-historical.md",
+      "blob": "66705a59e5d2b00e9d0588a059b06017e0325876"
+    },
+    {
+      "commit": "981c6cbc454f03fcb9bb526ab9ed8182e044f0b5",
+      "path": "patches/experiments/dependency-lock.json",
+      "blob": "a1d34ecbe61f25ecf9b398ad45ab9145906281d3"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "W08.40-source-snapshot",
+      "source": [
+        {
+          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+          "path": "patches/historical_snapshot.py",
+          "blob": "f1acdb9c80eff61904a90ff7de2b9f89a35bbed1"
+        },
+        {
+          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+          "path": "patches/historical-source-lock.json",
+          "blob": "bf1a6b5cee6c43856fc49110c4ef99b218686847"
+        },
+        {
+          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+          "path": "patches/qualification_guard.py",
+          "blob": "6fe3ef7909768c97ad090982c9c14fbb8f2e2ea3"
+        },
+        {
+          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+          "path": "patches/nas_build.py",
+          "blob": "2aacb51ab3410fcaaca9913c3cc2b1eede4f49d1"
+        },
+        {
+          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+          "path": "patches/test_registered_snapshot.py",
+          "blob": "f979f2441532abf1f8f4e3e1beb2d8da429ebeec"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --light w08 python3 -B patches/nas_build.py verify-historical-sources; actual fresh snapshot stage, restore_env.py --cache VERIFIED_CACHE, qualify.py --help and cross_complete.py --help; verify readback",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "86 exact source files, actual isolated restore 250 source paths/3 packages, both entry imports, unchanged snapshot",
+      "actual": "86 files 489712 bytes checked against exact historical Git tree; actual isolated restore and two CLI import checks exit0; all staged sources unchanged.",
+      "result_sha256": "ddb37e7b47f29d3c0d45b825c422e37eeba5756bd0741384297f3713be76f310",
+      "limitations": [
+        "Source lock digest, not a runtime result digest or execution attestation.",
+        "No original input, actual full historical run under changed wrapper NOT RUN; trusted checkout not hostile isolation."
+      ],
+      "oracle": "Exact pinned Git blobs and SHA256; isolated import, restoration and readback",
+      "engine": "Actual persistent W08 lab Python and pinned restore helper",
+      "negative_controls": [
+        "Changed/missing/redirected source, altered lock, extra files, wrong entry point and existing destination refused in source-only test"
+      ]
+    },
+    {
+      "id": "W08.40-source-only",
+      "source": [
+        {
+          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+          "path": "patches/historical_snapshot.py",
+          "blob": "f1acdb9c80eff61904a90ff7de2b9f89a35bbed1"
+        },
+        {
+          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+          "path": "patches/historical-source-lock.json",
+          "blob": "bf1a6b5cee6c43856fc49110c4ef99b218686847"
+        },
+        {
+          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+          "path": "patches/qualification_guard.py",
+          "blob": "6fe3ef7909768c97ad090982c9c14fbb8f2e2ea3"
+        },
+        {
+          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+          "path": "patches/nas_build.py",
+          "blob": "2aacb51ab3410fcaaca9913c3cc2b1eede4f49d1"
+        },
+        {
+          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+          "path": "patches/test_registered_snapshot.py",
+          "blob": "f979f2441532abf1f8f4e3e1beb2d8da429ebeec"
+        },
+        {
+          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+          "path": "patches/historical_contract.py",
+          "blob": "2361eb2acfcfb590710fd9bddf6128b092ad478e"
+        },
+        {
+          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+          "path": "patches/registered_build.py",
+          "blob": "a9a73b8c415b61172b3cbcb1e22f80a5a6fcf6ee"
+        },
+        {
+          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+          "path": "patches/qualification_inventory.py",
+          "blob": "a413bcbe8a91f23ecffcceceda87f64eb864152d"
+        },
+        {
+          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+          "path": "patches/test_registered_build.py",
+          "blob": "4713f9bf0198d701ee6f07ba7613220e1227da81"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --heavy w08 sh -c 'GITHUB_ACTIONS=true GITHUB_RUN_ID=fixture ORICO_BASELINE=must-not-read python3 -B patches/nas_build.py selftest'",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "20 source-only PASS and five intentional private-input skips",
+      "actual": "Final 25 total in 6.513s, 20 PASS/5 SKIP. Stage A 25 total in 6.060s same counts. Mock process contract verifies source paths, cwd, cleanup, snapshot required on success.",
+      "result_sha256": null,
+      "limitations": [
+        "Synthetic process and report declarations, not new actual firmware execution or hosted CI."
+      ],
+      "oracle": "Explicit path/inventory, report and gate assertions",
+      "engine": "Python unittest and actual source-only CLI subprocesses",
+      "negative_controls": [
+        "Incomplete historical sections and missing snapshot refused; restore failure prevents qualification"
+      ]
+    },
+    {
+      "id": "W08.40-common-report-contract",
+      "source": [
+        {
+          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+          "path": "patches/historical_contract.py",
+          "blob": "2361eb2acfcfb590710fd9bddf6128b092ad478e"
+        },
+        {
+          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+          "path": "patches/registered_build.py",
+          "blob": "a9a73b8c415b61172b3cbcb1e22f80a5a6fcf6ee"
+        },
+        {
+          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+          "path": "patches/qualification_inventory.py",
+          "blob": "a413bcbe8a91f23ecffcceceda87f64eb864152d"
+        },
+        {
+          "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+          "path": "release/handoffs/2026-12-04-W08.40-inventory.json",
+          "blob": "622f0439b4b1515914beeb90b694e3548f33f21e"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run --light w08 python3 -B patches/qualification_inventory.py BATCH.json --classic-exp05 CLASSIC_DIR --hybrid-exp05 HYBRID_DIR --joint-exp05 JOINT_DIR; in-memory metadata negatives",
+      "tool_versions": {
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "All three prior actual report sets validate, no retroactive snapshot; five new negative controls rejected",
+      "actual": "3/3 exact existing report sets validated, all source snapshot status not-recorded. 5/5 negative controls refused, four with updated detail hash. Synthetic matching snapshot declaration positive only. Original reports unchanged.",
+      "result_sha256": "83681945f745e4e74f6752feadca5b2576fd31c811538aa35e689a5cfa0e35b0",
+      "limitations": [
+        "Saved report validation only; not independent execution authenticity or new historical firmware execution."
+      ],
+      "oracle": "Explicit nested historical evidence and exact stored report/batch identities",
+      "engine": "Actual Python saved report validator on role-local files",
+      "negative_controls": [
+        "Joint startup missing equality, missing original W1 cases, declared output, Hybrid missing module inventory, incorrect snapshot count"
+      ]
+    }
+  ],
+  "limitations": [
+    "Legacy #8 lease; no firmware bytes changed. Full new snapshot wrapper end-to-end NOT RUN.",
+    "All four F03/F05 formal blockers open; no physical or release approval. Source identity and report consistency not execution authenticity."
+  ],
+  "negative_results": [
+    "Source inventory drift refused; missing explicit historical evidence refused; no retroactive source snapshot assertion."
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "INFRA"
+  ],
+  "handoff": {
+    "commit": "514d4b3d3057e3f5b5df0a21f03aa908c3360bf2",
+    "path": "release/handoffs/2026-12-04-W08.40-source-and-report-contract.md",
+    "blob": "fdc1d39eb00d153d8fd26f3e4f64cdd665964e80"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

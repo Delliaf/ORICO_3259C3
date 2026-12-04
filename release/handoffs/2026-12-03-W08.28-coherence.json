@@ -1,0 +1,42 @@
+{
+  "actual_producer_or_invalidation_proven": false,
+  "baseline_sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "full_packed_qualification": "not-run",
+  "hardware_concurrency_proven": false,
+  "hardware_validated": false,
+  "image_exported": false,
+  "observed_blocks": 7814037168,
+  "profiles": {
+    "classic-exp05": {
+      "descriptor_cases": 192,
+      "descriptor_high_lba_truncated": 16,
+      "descriptor_mutated": 96,
+      "descriptor_outside_capacity": 48,
+      "image_sha256": "fdc8c3a37ca91f7629ea8bcb931160a8d6330113a18b540f67b78c49e3582e4f",
+      "stable_descriptor_controls": 96,
+      "table_accepted": 1600,
+      "table_admitted_beyond_both": 48,
+      "table_admitted_beyond_new": 352,
+      "table_cases": 3808,
+      "table_injections": 3488,
+      "table_mixed_above_both_cases": 96
+    },
+    "joint-exp05": {
+      "descriptor_cases": 192,
+      "descriptor_high_lba_truncated": 16,
+      "descriptor_mutated": 96,
+      "descriptor_outside_capacity": 48,
+      "image_sha256": "9c7c2fc197fa4736a3960abdde168f5a13628629eb639abc9578b10f9b858c50",
+      "stable_descriptor_controls": 96,
+      "table_accepted": 1600,
+      "table_admitted_beyond_both": 48,
+      "table_admitted_beyond_new": 352,
+      "table_cases": 3808,
+      "table_injections": 3488,
+      "table_mixed_above_both_cases": 96
+    }
+  },
+  "release_approved": false,
+  "schema": 1,
+  "scope": "actual packed local W2 parser; explicit synthetic read-boundary updates, abstract VM stack/carry, selector0"
+}

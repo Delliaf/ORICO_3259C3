@@ -1,0 +1,231 @@
+{
+  "archive_bytes": 74744,
+  "archive_members": [
+    "jm_w2_buffer_followup24.rel",
+    "jm_w2_data_prepare24.rel",
+    "jm_w2_foreground24.rel",
+    "jm_w2_ingress24.rel",
+    "jm_w2_inquiry24.rel",
+    "jm_w2_queue_admission24.rel",
+    "jm_w2_status24.rel",
+    "jm_w2_status_wait24.rel"
+  ],
+  "archive_name": "w01_semantic_w2.lib",
+  "archive_sha256": "f3a2ed3401bd4a0018b0152dc57b98aaa10c008dde1e1bf7a05afa805660e85c",
+  "compiler_source_commit": "31bbf4a7bef5fabf02982e8b9f9a73f63079d542",
+  "compiler_version": "SDCC : mcs51/z80/z180/r2k/r2ka/r3ka/sm83/tlcs90/ez80_z80/z80n/r800/ds390/TININative/ds400/hc08/s08/stm8/pdk13/pdk14/pdk15/mos6502/mos65c02/f8 TD- 4.5.0 #15242 (Linux)\npublished under GNU General Public License (GPL)",
+  "hal_and_rom_abi_binding_verified": false,
+  "hardware_validated": false,
+  "image_exported": false,
+  "kind": "w01-w2-target-relocatable-components",
+  "model": "small",
+  "module_count": 8,
+  "objects": {
+    "jm_w2_buffer_followup24.c": {
+      "asm_bytes": 7428,
+      "asm_sha256": "d6d03697ecc36ccebbb76325086a4662b1d82667535f51824e70c15de299acbf",
+      "defined_symbols": [
+        ".__.ABS.",
+        "_jm_buffer_followup"
+      ],
+      "referenced_symbols": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "rel_bytes": 4268,
+      "rel_sha256": "27533f18b0b9e3d5a7bfd8629568cbb532965f1032c14e468b5dc5d5d8d2b281",
+      "source_blob": "83e9b81bddcc98d8a90a501a7f6379550872e5cd"
+    },
+    "jm_w2_data_prepare24.c": {
+      "asm_bytes": 24001,
+      "asm_sha256": "666435da6c55a5c4d2264c439cba5685be0acfa69c19cc8994670c3fda3a0689",
+      "defined_symbols": [
+        ".__.ABS.",
+        "_jm_data_prepare_turn"
+      ],
+      "referenced_symbols": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "rel_bytes": 17523,
+      "rel_sha256": "5bb014442b056ea0b258001dfe1dbc3845d853a852180052e51af55b47a37dbc",
+      "source_blob": "aa572fa279d7860bcdbaa71411983ba4e7743d17"
+    },
+    "jm_w2_foreground24.c": {
+      "asm_bytes": 14511,
+      "asm_sha256": "54e46b7f45d909afb4609d71129ca150d89c33c5595609b8848b11df13754030",
+      "defined_symbols": [
+        ".__.ABS.",
+        "_jm_engine_busy",
+        "_jm_foreground_ready",
+        "_jm_foreground_select",
+        "_jm_status_ready"
+      ],
+      "referenced_symbols": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "rel_bytes": 9437,
+      "rel_sha256": "414898dae56a4739f91cc505d41484b704ec56af2f229df8fc1a3084953ef98b",
+      "source_blob": "09b62c06a119bda9b7c3682829680be9ea329016"
+    },
+    "jm_w2_ingress24.c": {
+      "asm_bytes": 10604,
+      "asm_sha256": "8bc76118a8effea21577a474f33c31e4060c96beb26628a6b54f5993a1752870",
+      "defined_symbols": [
+        ".__.ABS.",
+        "_jm_ingress_select"
+      ],
+      "referenced_symbols": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "rel_bytes": 6709,
+      "rel_sha256": "768aa5c5eb5e0d1642e77b44715a937b762e3653581f8075cc87535d3aad9ae6",
+      "source_blob": "5cfa839835f9964ab95861321794587c60e2a96a"
+    },
+    "jm_w2_inquiry24.c": {
+      "asm_bytes": 14494,
+      "asm_sha256": "16f160a1a67c2a4a8173fd914b101d6db409d4d684b87169710d8aab64447ca7",
+      "defined_symbols": [
+        ".__.ABS.",
+        "_jm_cdb_control",
+        "_jm_cdb_control_PARM_2",
+        "_jm_inquiry_b1"
+      ],
+      "referenced_symbols": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "rel_bytes": 9450,
+      "rel_sha256": "8166baa15c52303e76107481fa467eedbcafb6a19459cc5fdc1fe3bea3d023f2",
+      "source_blob": "d2a41800e9f2d35205c09471d22f3f1dbbf9fb6b"
+    },
+    "jm_w2_queue_admission24.c": {
+      "asm_bytes": 12538,
+      "asm_sha256": "ae23ead393209dae4250b9bf79621344f98684528adff6b48228460f30769443",
+      "defined_symbols": [
+        ".__.ABS.",
+        "_jm_queue_admission",
+        "_jm_queue_admission_PARM_2",
+        "_jm_queue_deferred_gate"
+      ],
+      "referenced_symbols": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_ingress_select",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "rel_bytes": 7313,
+      "rel_sha256": "af1843b1c43c992b147c026c462dc2492b509108816de55cbd1483bb9d5e3cd7",
+      "source_blob": "c424d322814ab9c50aad877e2c275f90a42a2463"
+    },
+    "jm_w2_status24.c": {
+      "asm_bytes": 20570,
+      "asm_sha256": "858914f0111b82aae1130a21875ee5317b832fb0f05956d07ff55c36ac604d7c",
+      "defined_symbols": [
+        ".__.ABS.",
+        "_jm_status_prepare"
+      ],
+      "referenced_symbols": [
+        "__gptrget",
+        "__gptrput",
+        "__mulint",
+        "__mulint_PARM_2",
+        "_jm_cread",
+        "_jm_engine_busy",
+        "_jm_foreground_ready",
+        "_jm_status_ready",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "rel_bytes": 15067,
+      "rel_sha256": "c42adb7e71e39784d75883cebcab48dc7120070a2cd95a7541795607a7b0facf",
+      "source_blob": "67da625465dc6a0dc9e539abe9a8b4d6479dde99"
+    },
+    "jm_w2_status_wait24.c": {
+      "asm_bytes": 6971,
+      "asm_sha256": "05cb4db1003a18bf2bb6c7294f4d1f34ae47e67f4204895e93447476b7411281",
+      "defined_symbols": [
+        ".__.ABS.",
+        "_jm_status_followup"
+      ],
+      "referenced_symbols": [
+        "__gptrget",
+        "__gptrput",
+        "_jm_foreground_ready",
+        "_jm_xread",
+        "_jm_xwrite",
+        "_jm_xwrite_PARM_2"
+      ],
+      "rel_bytes": 3698,
+      "rel_sha256": "d380500b0b35fd280919af0242ac3929657657edcc52613a7a3485bfdf5f45ca",
+      "source_blob": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
+    }
+  },
+  "original_input_used": false,
+  "real_sdcc_asm_emission_per_source": 2,
+  "real_sdcc_compilation_per_source": 2,
+  "release_approved": false,
+  "required_sdcc_runtime_symbols": [
+    "__gptrget",
+    "__gptrput",
+    "__mulint",
+    "__mulint_PARM_2"
+  ],
+  "required_unbound_hardware_api": [
+    "_jm_cread",
+    "_jm_xread",
+    "_jm_xwrite",
+    "_jm_xwrite_PARM_2"
+  ],
+  "runtime_complete": false,
+  "schema": 1,
+  "source_git_blobs": {
+    "research/boot/phase22/jm_w2_buffer_followup24.c": "83e9b81bddcc98d8a90a501a7f6379550872e5cd",
+    "research/boot/phase22/jm_w2_data_prepare24.c": "aa572fa279d7860bcdbaa71411983ba4e7743d17",
+    "research/boot/phase22/jm_w2_foreground24.c": "09b62c06a119bda9b7c3682829680be9ea329016",
+    "research/boot/phase22/jm_w2_ingress24.c": "5cfa839835f9964ab95861321794587c60e2a96a",
+    "research/boot/phase22/jm_w2_inquiry24.c": "d2a41800e9f2d35205c09471d22f3f1dbbf9fb6b",
+    "research/boot/phase22/jm_w2_queue_admission24.c": "c424d322814ab9c50aad877e2c275f90a42a2463",
+    "research/boot/phase22/jm_w2_status24.c": "67da625465dc6a0dc9e539abe9a8b4d6479dde99",
+    "research/boot/phase22/jm_w2_status_wait24.c": "2d55b1cae3e5213444875fbfd4375f56089e1dad"
+  },
+  "stack_auto": false,
+  "standalone_firmware_built": false,
+  "target": "mcs51",
+  "target_placement_verified": false,
+  "toolchain_package_sha256": {
+    "sdcc-libraries_4.5.0+dfsg-1_all.deb": "3693c67f573663d400d95a2bad8d41ba1047decb608f4ee61d9d2e2fa96046a7",
+    "sdcc_4.5.0+dfsg-1_amd64.deb": "81dfc9e3d469b11c3465a6ebae7034679b845f4a7de4435afb3a2e974abc1ff3"
+  },
+  "unresolved_symbols": [
+    "__gptrget",
+    "__gptrput",
+    "__mulint",
+    "__mulint_PARM_2",
+    "_jm_cread",
+    "_jm_xread",
+    "_jm_xwrite",
+    "_jm_xwrite_PARM_2"
+  ],
+  "w01_source_commit": "dcf78236961cbf23ae5e1b35f211e98ca766fcb3"
+}
