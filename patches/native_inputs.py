@@ -14,6 +14,7 @@ import sys
 import tempfile
 
 import source_artifacts as artifacts
+import native_binding
 
 native = artifacts.native
 guard = artifacts.guard
@@ -184,7 +185,7 @@ def probe_target_link(groups, toolroot, stage, runtime):
                     'runtime member drift during linking')
             contents[member]=data
     require(len(contents)==sum(len(g['members']) for g in groups)+3
-            and len(contents) in (14,16,17), 'unexpected native linker input count')
+            and len(contents) in (14,16,17,18), 'unexpected native linker input count')
     for member,data in sorted(contents.items()):
         (work/member).write_bytes(data)
     command=[str(toolroot/'bin/sdcc'),'-mmcs51','--model-small',
@@ -230,7 +231,7 @@ def probe_target_link(groups, toolroot, stage, runtime):
             'scope':'Temporary default linker layout only; no physical W2 map, ROM ABI, startup, stack, IRQ, complete image, physical or release qualification'}
 
 
-def prepare(base,base_pin,extension,extension_pin,package_cache,base_layout='components',probe_link=False,qr_extension=None,qr_pin=None,short_extension=None,short_pin=None):
+def prepare(base,base_pin,extension,extension_pin,package_cache,base_layout='components',probe_link=False,qr_extension=None,qr_pin=None,short_extension=None,short_pin=None,v_extension=None,v_pin=None):
     guard.owner_local()
     require((qr_extension is None)==(qr_pin is None),
             'QR extension path and pinned manifest must be provided together')
@@ -238,6 +239,10 @@ def prepare(base,base_pin,extension,extension_pin,package_cache,base_layout='com
             '24T extension path and pinned manifest must be provided together')
     require(short_extension is None or qr_extension is not None,
             '24T requires the independently pinned preceding 24QR source set')
+    require((v_extension is None)==(v_pin is None),
+            '24V extension path and pinned manifest must be provided together')
+    require(v_extension is None or short_extension is not None,
+            '24V requires the independently pinned preceding 24T source set')
     require(base_layout in ('components','pipeline'),'unknown baseline layout')
     groups=[read_group(base,base_pin,'24lm','w01_' if base_layout=='pipeline' else ''),
             read_group(extension,extension_pin,'24nop')]
@@ -245,6 +250,8 @@ def prepare(base,base_pin,extension,extension_pin,package_cache,base_layout='com
         groups.append(read_group(qr_extension,qr_pin,'24qr'))
     if short_extension is not None:
         groups.append(read_group(short_extension,short_pin,'24t'))
+    if v_extension is not None:
+        groups.append(read_group(v_extension,v_pin,'24v'))
     rows={}
     for group in groups:
         for name,row in group['objects'].items():
@@ -257,6 +264,7 @@ def prepare(base,base_pin,extension,extension_pin,package_cache,base_layout='com
         for group in groups:
             check_group_archive(group,toolroot/'bin/sdar',stage)
         runtime=runtime_providers(toolroot,stage)
+        graph=native_binding.make(rows,runtime['direct_provider_symbols'])
         link_evidence=probe_target_link(groups,toolroot,stage,runtime) if probe_link else None
     a=[row['areas'] for row in rows.values()]
     result={'schema':1,'kind':'native-prelink-input-inventory',
@@ -273,6 +281,7 @@ def prepare(base,base_pin,extension,extension_pin,package_cache,base_layout='com
               'register_bank_area_per_object_bytes':sorted(set(x['register_bank_0_area_bytes'] for x in a)),
               'scope':'unlinked declarations only; no overlay/reentrancy, address, stack or final footprint proof'},
             'unresolved_before_link':unresolved,
+            'binding_graph':graph,
             'unbound_hal_symbols':list(native.EXPECTED_HAL),
             'runtime_provider_evidence':runtime,
             'original_input_used':False,'target_link_attempted':bool(probe_link),
@@ -297,11 +306,14 @@ def main(argv=None):
     p.add_argument('--qr-extension-sha256',help='exact Phase24QR extension manifest checksum')
     p.add_argument('--short-extension-dir',type=Path,help='optional Phase24T short primary command source/REL extension')
     p.add_argument('--short-extension-sha256',help='exact Phase24T extension manifest checksum')
+    p.add_argument('--v-extension-dir',type=Path,help='optional Phase24V B2EA source/REL extension')
+    p.add_argument('--v-extension-sha256',help='exact Phase24V extension manifest checksum')
     a=p.parse_args(argv)
     try:
         r=prepare(a.base_dir,a.base_sha256,a.extension_dir,a.extension_sha256,
                   a.package_cache,a.base_layout,a.probe_link,a.qr_extension_dir,a.qr_extension_sha256,
-                  a.short_extension_dir,a.short_extension_sha256)
+                  a.short_extension_dir,a.short_extension_sha256,
+                  a.v_extension_dir,a.v_extension_sha256)
         print(json.dumps(r,sort_keys=True,indent=2))
     except (OSError,ValueError,TypeError,KeyError,AttributeError,RuntimeError,subprocess.SubprocessError) as e:
         print('FAIL: '+str(e),file=sys.stderr)

@@ -71,10 +71,20 @@ SHORT_SOURCES={
 SHORT_REL_SHA256={
  'jm_w2_short_control24.c':'418c66ae69892ad73449ba0a5cad2ab1417061cf895231bb12b234b79b5b6b3b',
 }
+# Phase24V B2EA third original-reference direct D4B3 callsite.
+# Source and two exact small-model SDCC REL fingerprints match W01 report.
+V_COMMIT='11b42e026685f6c6447fe1da7c5ba8a1e1cda0ef'
+V_SOURCES={
+ 'jm_w2_b2ea_tail24.c':'0f10f44927d6e91c1ec5ae046593130b26308aa7',
+}
+V_REL_SHA256={
+ 'jm_w2_b2ea_tail24.c':'13c166964fc9bb50fce241a8649b811802873d7037971fc65790408ee6c5b963',
+}
 EXTENSION_PINS={
  '24nop':EXTENSION_REL_SHA256,
  '24qr':QR_REL_SHA256,
  '24t':SHORT_REL_SHA256,
+ '24v':V_REL_SHA256,
 }
 SOURCE_SETS={
  '24lm':(W01_COMMIT,SOURCES,LIB_NAME,EXPECTED_HAL,EXPECTED_SDCC_RUNTIME),
@@ -84,6 +94,8 @@ SOURCE_SETS={
          ('_jm_xread','_jm_xwrite','_jm_xwrite_PARM_2'),('__gptrget','__gptrput')),
  '24t':(SHORT_COMMIT,SHORT_SOURCES,'w01_semantic_w2_24t.lib',
          ('_jm_xwrite','_jm_xwrite_PARM_2'),()),
+ '24v':(V_COMMIT,V_SOURCES,'w01_semantic_w2_24v.lib',
+         ('_jm_xread','_jm_xwrite','_jm_xwrite_PARM_2'),()),
 }
 
 

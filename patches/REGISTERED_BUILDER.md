@@ -302,3 +302,31 @@ source-driven assembler proves silicon MMIO/interrupt behavior. No physical
 target image, placement, export, hardware or release. Actual two-build
 evidence and negatives are in
 release/handoffs/2026-12-04-W08.51-four-native-source-sets.md.
+
+## W08.52 — fifth independently pinned Native source set and verified provider graph
+
+The full original-driven build-source supports opt-in --w01-v-sources-dir:
+original-reference W01 Phase24V B2EA/D4B3/D724 command staging, after the
+previous four source sets. It recompiles 15 (8+3+2+1+1) Native W2 semantic
+sources twice each using pinned SDCC and verifies their separate REL and
+library member SHA256; the seven historical modules and ten registered
+profile reconstructions are preserved. Every complete build emits 30
+strictly verified source/profile/native reports; no firmware image is
+exported. The actual SDCC linker with 15 Native and three real runtime
+RELs still fails on four absent HAL definitions, as required.
+
+New pure native_binding.py constructs an actual per-source-object relocation
+symbol graph from the SDCC REL definition/reference records. It distinguishes
+internally defined symbols, exact pinned runtime member providers and
+unbound HAL, preserving every importer and refusing duplicate/missing
+definitions, unexpected imports, substituted runtime library members or
+falsified HAL closure. Native source_pipeline embeds that graph in the
+prelink report and pins its canonical SHA256 in the top-level pipeline.
+The independent saved-artifact verifier reconstructs the graph afresh from
+the saved REL bytes and independently checks the report, including
+cross-report hash replay attacks. A symbol-table reference is one per source
+object, not an instruction/call frequency. This is not a HAL implementation
+or C ABI/stack/physical placement proof.
+
+See release/handoffs/2026-12-04-W08.52-native-binding-evidence.md for exact
+original-driven two-run results, negative controls and owner dependencies.
