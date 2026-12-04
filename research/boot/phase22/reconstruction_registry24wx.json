@@ -1,0 +1,33 @@
+{
+  "schema": "W01 incremental reconstruction registry",
+  "phase": "24W/X",
+  "previous": "reconstruction_registry24v.json",
+  "original_w2_call_sites": [
+    "C27D",
+    "CC8E",
+    "D211",
+    "D5ED"
+  ],
+  "covered_ordinary_direct_call_pairs": 7,
+  "qualified_in_this_phase": {
+    "isolated_cases": 3072,
+    "connected_sessions": 384,
+    "connected_commands": 768,
+    "translated_steps": 587904
+  },
+  "semantics": [
+    "CC8E reverse AB00 copy 6300→342C",
+    "CC8E capture6312→343C before D3CD clear",
+    "C27D 342C→6300 and dynamic3513 header",
+    "D211 and D5ED D3CD clearing plus distinct headers"
+  ],
+  "negative_controls": 2,
+  "target": "individual SDCC small/large compile PASS, no linked target execution",
+  "remaining": [
+    "natural parent callback/IRQ ownership",
+    "dynamic/indirect ROM callsite coverage",
+    "actual hardware DMA/USB status/delivery",
+    "target ABI and full image"
+  ],
+  "physical": "NOT RUN"
+}
