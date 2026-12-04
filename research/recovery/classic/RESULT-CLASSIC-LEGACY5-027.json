@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-CLASSIC-LEGACY5-027",
+  "revision": 1,
+  "task_id": "legacy-issue-5/CLASSIC owner GUI programming fail incident read-only reverse analysis",
+  "role": "CLASSIC",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "research/W05-incident-20261201",
+  "checkpoint": "4c9fcabf58fd95833114469cd7e6db13b7beb989",
+  "source": [
+    {
+      "path": "research/recovery/classic/qualify_fwupdate_programming_fail_generic.py",
+      "blob": "4ae6d01f097365851cfb4aef632dd1dc7ef115cb",
+      "commit": "d7c0b0510e02787804177680ec88bbb2046f11d4"
+    },
+    {
+      "path": "research/recovery/classic/FWUPDATE-PROGRAMMING-FAIL-027-RESULT.json",
+      "blob": "ab7061d056439d6a388612af5ab76c33e22ab4ec",
+      "commit": "87b54a8d7512ccf107e20a42fef82fc6aaab3713"
+    },
+    {
+      "path": "research/recovery/classic/FWUPDATE-PROGRAMMING-FAIL-OWNER-INCIDENT-20261204.md",
+      "blob": "3f6c0a44aa78964dbd5e1ab5dd86b5dc113871ab",
+      "commit": "4c9fcabf58fd95833114469cd7e6db13b7beb989"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "path": "emulator/tools/w2_gateway_native.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "1eba3b839709be5b089740a47b0e237f4248bd9d"
+    },
+    {
+      "path": "emulator/tools/w2_callback_chain.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "85c3fb5d1a1e273b741cfcfcf39ecc92033ccfe9"
+    },
+    {
+      "path": "emulator/hardware/bus.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "e1e9f93932b5af30e65e65329d8999accd6a0be9"
+    },
+    {
+      "path": "emulator/memory/spi.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "44d42f5355da1ef1f110e42a7f0b9c036d0921f7"
+    },
+    {
+      "path": "emulator/memory/code_map.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "b4d1d494b25b0c4c73d7a9b59307ed1942b29779"
+    },
+    {
+      "path": "emulator/runner.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "4a8f2666ea3fe2ae0ceab286883eccb4d9344171"
+    },
+    {
+      "path": "emulator/tools/w2_bab8.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "dac2302a6f09260131aed0473e2ac109de95b21a"
+    },
+    {
+      "path": "emulator/core/cpu.c",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "8bd89b80d7070b0d1ba7bcf152de7ce7e80ff596"
+    },
+    {
+      "path": "emulator/core/cpu.h",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "b6ef4ddde296a36a0ecaf445ec343754b61c198b"
+    },
+    {
+      "path": "emulator/core/session.c",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "4be9c7b73cea224716c2e39fcc8bd32361457948"
+    },
+    {
+      "path": "emulator/core/w1_cpu.h",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "6531553378c6b952ba20e4a86b016140fcd49eb8"
+    },
+    {
+      "path": "emulator/tools/build.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "f78025bf74fb290bd60e57eafdd868ac82ea5ffb"
+    },
+    {
+      "path": "research/recovery/classic/no-auto-standby.json",
+      "commit": "9642daeea67dca785d0b2577632afda9beacbe4c",
+      "blob": "386350aab17bc977dacf5e2abd23368581cda1ca"
+    },
+    {
+      "path": "emulator/tools/w2_continuous_loop.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "5211060f15715ea266655f4e75d66464697e1f87"
+    },
+    {
+      "path": "emulator/tools/w2_boot_uart.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "ed4b8e051505c46472306165b34932f42a01c6ba"
+    },
+    {
+      "path": "emulator/tools/w2_continuous.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "7d0f0ede2a27749c35acc951fe549431e7db8e07"
+    },
+    {
+      "path": "emulator/tools/w2_contexts.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "9209f14d0cf604ed21f57650ca8a8c97de2445b1"
+    },
+    {
+      "path": "emulator/tools/w2_loop_reference.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "c5104a319402e0f587f5091c281e55e424a85348"
+    },
+    {
+      "path": "emulator/tools/w2_boot_pio.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "942123edbfca49cf57c875f50fcad087f35b5284"
+    },
+    {
+      "path": "emulator/tools/uart_events.py",
+      "commit": "ef74883c9febd9d6a8fac320f840cd75593b11ab",
+      "blob": "6653c710a91079a5b7d309b2f03b83bf6ffb436e"
+    },
+    {
+      "path": "research/recovery/classic/qualify_standalone_caller_liveness.py",
+      "commit": "14070b266f46726da9b6b8c3330b9e5117a1767b",
+      "blob": "ba2be389ba3303a4a724a47af70b14016c65b95f"
+    }
+  ],
+  "local_inputs": [
+    {
+      "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+      "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+      "availability": "verified_local",
+      "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+    },
+    {
+      "label": "Owner original SPI baseline, memory from pinned archive",
+      "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+      "availability": "verified_local",
+      "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+    }
+  ],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "CLASSIC-027-OWNER-PROGRAMMING-FAIL-GENERIC",
+      "source": [
+        {
+          "path": "research/recovery/classic/qualify_fwupdate_programming_fail_generic.py",
+          "blob": "4ae6d01f097365851cfb4aef632dd1dc7ef115cb",
+          "commit": "d7c0b0510e02787804177680ec88bbb2046f11d4"
+        },
+        {
+          "path": "research/recovery/classic/FWUPDATE-PROGRAMMING-FAIL-027-RESULT.json",
+          "blob": "ab7061d056439d6a388612af5ab76c33e22ab4ec",
+          "commit": "87b54a8d7512ccf107e20a42fef82fc6aaab3713"
+        }
+      ],
+      "inputs": [
+        {
+          "label": "Owner-local original ZIP (two complete matching raw SPI copies)",
+          "sha256": "81c287b77dfb050ee8c3ea184bc5c863466ef1245a30c0f3fc4c08531e87c311",
+          "availability": "verified_local",
+          "scope": "Private CLASSIC scratch; original contents loaded and hashed in memory; no export or physical restore."
+        },
+        {
+          "label": "Owner original SPI baseline, memory from pinned archive",
+          "sha256": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+          "availability": "verified_local",
+          "scope": "Two matching archived copies, original/CODE source loaded in memory; not an external-programmer recovery read."
+        }
+      ],
+      "command": "python3 /srv/orico-lab/scratch/classic/tmp/qualify_fwupdate_programming_fail_generic.py --exe /srv/orico-lab/scratch/classic/tmp/hostupdater_reverse_static/FwUpdateTool_v1_19_17_6.exe --dll /srv/orico-lab/scratch/classic/tmp/hostupdater_reverse_static/JMFWUpdateDll.dll",
+      "tool_versions": {
+        "host": "pinned original FW Update Utility v1.19.17.6 EXE/DLL from owner's archived source",
+        "offline": "Python3.12.3, PE x86 disassembly and exact opcode signatures",
+        "processor": "no Windows, USB, firmware commands or VM writer"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Exact GUI error Programming Fail!! is a generic text controlled by a zero-valued result from one of several DLL operations; it is not a unique flash stage or proof of zero writes.",
+      "actual": "EXE string occurs once at file offset 0x95468 (VA0x496A68), GUI compares API result local variable against zero at VA0x403D09 and branches to failure string load at VA0x403D8B. Three distinct predecessor DLL call instructions observed. Vendor DLL contains distinct low-level error strings for flash identification, erase, write, programming. No stage log, USB sense code, flash contents or current owner device status observed.",
+      "result_sha256": "56f3d3baf9b31e9287837f3239710e048e827ca8ca9fc5e8edbab397f4d6e8ac",
+      "limitations": [
+        "Owner provided only generic GUI text and no log; precise erase/program status and current USB enumeration absent.",
+        "No automatic conclusion whether any SPI sectors were touched; even GUI still enumerating does not prove active image equals stock.",
+        "Do not repeat Run/Erase/Reset or write to connected HDD. Windows PnP VID/PID presence is safe first read-only check after GUI idle."
+      ],
+      "oracle": "Exact owner text reproduced in pinned vendor EXE, original GUI fail branch and several independently called DLL exports, cryptographic EXE/DLL pin; owner report not simulated live hardware.",
+      "engine": "Source-only Python PE byte comparison plus offline objdump; no firmware/USB execution",
+      "negative_controls": [
+        "No unsupported assertion 'nothing changed' just because programming failed",
+        "No unsupported assertion 'flash bricked' just because programming failed",
+        "Earlier CLONE classified-file error is a different branch and not equivalent to this programming failure."
+      ]
+    }
+  ],
+  "limitations": [
+    "Generic Programming Fail is not informative about stage, flash integrity, chip capacity, USB sense or whether write occurred.",
+    "The owner's actual connected device state and USB re-enumeration after failed attempt is not known.",
+    "No log was produced per owner; do not infer missing log proves pre-write abort.",
+    "The original user HDD may still be attached (last GUI screenshot), so avoid active disk I/O or abrupt USB/power removal while operation is in progress.",
+    "No physical SPI or USB operation by CLASSIC; no flash release or stage promotion."
+  ],
+  "negative_results": [
+    "Do not claim this is the earlier CLONE-product type rejection. It is a later generic failure branch.",
+    "Offline tool analysis alone cannot tell whether sectors have already been erased/written or if installed firmware is recoverable.",
+    "No data justify repeating the flash, switching random checkboxes or using an erase-only action.",
+    "EXP01 still lacks verified positive B1 RPM 1518/Windows HDD classification."
+  ],
+  "consumers": [
+    "LEAD",
+    "W01",
+    "W08",
+    "DIAG",
+    "AUDIT",
+    "INT"
+  ],
+  "handoff": {
+    "path": "research/recovery/classic/FWUPDATE-PROGRAMMING-FAIL-OWNER-INCIDENT-20261204.md",
+    "blob": "3f6c0a44aa78964dbd5e1ab5dd86b5dc113871ab",
+    "commit": "4c9fcabf58fd95833114469cd7e6db13b7beb989"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
