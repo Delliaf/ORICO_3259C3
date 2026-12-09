@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-INFRA-TASK-17-006-002",
+  "revision": 1,
+  "task_id": "TASK-17-006",
+  "role": "INFRA",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "docs/infra-recovery-20261203",
+  "checkpoint": "a3987686d5490010898f46cef8d37b6578ba82e6",
+  "source": [
+    {
+      "commit": "a3987686d5490010898f46cef8d37b6578ba82e6",
+      "path": "docs/infra/TASK-17-006-PERSISTENT-ENVIRONMENT.md",
+      "blob": "72cbfb1123cac54be57bf425ed7a2df67ee044fc"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "d5b7f33bb1767f717a793d81c4ccc604a91e0838",
+      "path": "docs/infra/TASK-17-005-ENVIRONMENT.md",
+      "blob": "14493396b8c30dcb3e801cd13963952cfc1dd865"
+    },
+    {
+      "commit": "d5b7f33bb1767f717a793d81c4ccc604a91e0838",
+      "path": "docs/infra/prepare-emu-ghidra.sh",
+      "blob": "810623049105f43b5df1804a5f60eaf124a14f03"
+    },
+    {
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "path": "docs/management/schemas.json",
+      "blob": "4367015dd9678f36f414a94432548b7c863ea400"
+    },
+    {
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "path": "coordination/guard.py",
+      "blob": "07bdbdc1c44ae6a24c92fd8d63f930a3026e8bcb"
+    },
+    {
+      "commit": "e73035309c735eea787b1fc9749a9687d38c2a65",
+      "path": ".github/workflows/offline.yml",
+      "blob": "52ac39a4ab4ed57633570b77c439443d864630db"
+    },
+    {
+      "commit": "fa91e34c11c5736a92b69d5e088dd8032ccd0ac3",
+      "path": "emulator/tools/build.py",
+      "blob": "f78025bf74fb290bd60e57eafdd868ac82ea5ffb"
+    },
+    {
+      "commit": "fa91e34c11c5736a92b69d5e088dd8032ccd0ac3",
+      "path": "emulator/core/cpu.c",
+      "blob": "9d415598e8aec1af21f6a8b890dcf1ed4c6e3820"
+    },
+    {
+      "commit": "fa91e34c11c5736a92b69d5e088dd8032ccd0ac3",
+      "path": "emulator/core/session.c",
+      "blob": "096b63efaf87b523e173a117f401b8eeb53f2ecc"
+    },
+    {
+      "commit": "fa91e34c11c5736a92b69d5e088dd8032ccd0ac3",
+      "path": "emulator/resume.json",
+      "blob": "6126578dc6d679c9a9998d4fe9fcfc4a0b68d885"
+    },
+    {
+      "commit": "89c5fb6f2e01e77ae4843e5ecdb3c517fc4d6a15",
+      "path": "tools/ghidra-jms56x/resume.json",
+      "blob": "f2e21ac4b30bac452ba9d7d77d318a99d1a82104"
+    },
+    {
+      "commit": "89c5fb6f2e01e77ae4843e5ecdb3c517fc4d6a15",
+      "path": "tools/ghidra-jms56x/bootstrap-isolated.sh",
+      "blob": "f9ede8587996bd90dd3a19b23803e199f7b5ef8c"
+    },
+    {
+      "commit": "89c5fb6f2e01e77ae4843e5ecdb3c517fc4d6a15",
+      "path": "tools/ghidra-jms56x/probe_annotation_environment.py",
+      "blob": "8b99cd1d3a7667ef0ccfc82cd4d32399c47b7bfe"
+    },
+    {
+      "commit": "89c5fb6f2e01e77ae4843e5ecdb3c517fc4d6a15",
+      "path": "tools/ghidra-jms56x/W2AnnotationEnvironmentProbe.java",
+      "blob": "abfcdb242258229d61b97ea3de477b2a501be828"
+    },
+    {
+      "commit": "89c5fb6f2e01e77ae4843e5ecdb3c517fc4d6a15",
+      "path": "tools/ghidra-jms56x/CARRY_REVIEW_AND_API_PROBE.md",
+      "blob": "a989ffb8cbb625b054924ce2484671100bcff3aa"
+    },
+    {
+      "commit": "76d6c45f2f853d8df6dac28bb7f63886a3684121",
+      "path": "docs/infra/RESULT-INFRA-TASK-17-006-001.json",
+      "blob": "a610d227dc89c5fd5844409c58837a4f507fb5bb"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "persistent-public-toolchain",
+      "source": [
+        {
+          "commit": "89c5fb6f2e01e77ae4843e5ecdb3c517fc4d6a15",
+          "path": "tools/ghidra-jms56x/bootstrap-isolated.sh",
+          "blob": "f9ede8587996bd90dd3a19b23803e199f7b5ef8c"
+        },
+        {
+          "commit": "d5b7f33bb1767f717a793d81c4ccc604a91e0838",
+          "path": "docs/infra/TASK-17-005-ENVIRONMENT.md",
+          "blob": "14493396b8c30dcb3e801cd13963952cfc1dd865"
+        }
+      ],
+      "inputs": [],
+      "command": "Verify pinned public Ghidra/JDK archive SHA256, install eight profiles; compare twelve canonical toolchain files; verify exact SDCC package cache and runtime; rustc/cargo +1.91.1 --version",
+      "tool_versions": {
+        "Ghidra": "12.2",
+        "JDK": "25.0.5.1",
+        "SDCC": "4.5.0 #15242",
+        "Rust": "1.91.1"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Pinned tools and profile files present",
+      "actual": "Both archive hashes and two SDCC package hashes PASS; 8 profiles;12/12 key file comparisons; versions confirmed",
+      "result_sha256": null,
+      "limitations": [
+        "Canonical and second installation coexist; no full cross-host digest equivalence, modern uCsim NOT verified; no repeated target module compilation"
+      ],
+      "oracle": "Pinned archive/package digests, exact key file comparisons and version probes",
+      "engine": "Linux shell, SLEIGH, Git",
+      "negative_controls": []
+    },
+    {
+      "id": "persistent-EMU-native-build",
+      "source": [
+        {
+          "commit": "fa91e34c11c5736a92b69d5e088dd8032ccd0ac3",
+          "path": "emulator/tools/build.py",
+          "blob": "f78025bf74fb290bd60e57eafdd868ac82ea5ffb"
+        },
+        {
+          "commit": "fa91e34c11c5736a92b69d5e088dd8032ccd0ac3",
+          "path": "emulator/core/cpu.c",
+          "blob": "9d415598e8aec1af21f6a8b890dcf1ed4c6e3820"
+        },
+        {
+          "commit": "fa91e34c11c5736a92b69d5e088dd8032ccd0ac3",
+          "path": "emulator/core/session.c",
+          "blob": "096b63efaf87b523e173a117f401b8eeb53f2ecc"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run emulator python3 -B -m emulator.tools.build --cc gcc; ctypes.CDLL load",
+      "tool_versions": {
+        "GCC": "13.3.0",
+        "python": "3.12.3"
+      },
+      "outcome": "pass",
+      "exit_code": 0,
+      "expected": "Fresh build and load on changed host/toolchain",
+      "actual": "NATIVE_BUILD_AND_LOAD_PASS at fa91e34; no historical test rerun",
+      "result_sha256": "f83759783ef878b858a62c9acc3b4603816293867e33d9f275bb4c3f590fc597",
+      "limitations": [
+        "Digest is host native library, not target qualification; original mode6 NOT RUN"
+      ],
+      "oracle": "Actual build exit0 and successful native library load",
+      "engine": "GCC and Python ctypes",
+      "negative_controls": []
+    },
+    {
+      "id": "persistent-GHIDRA-new-api-probe",
+      "source": [
+        {
+          "commit": "89c5fb6f2e01e77ae4843e5ecdb3c517fc4d6a15",
+          "path": "tools/ghidra-jms56x/probe_annotation_environment.py",
+          "blob": "8b99cd1d3a7667ef0ccfc82cd4d32399c47b7bfe"
+        },
+        {
+          "commit": "89c5fb6f2e01e77ae4843e5ecdb3c517fc4d6a15",
+          "path": "tools/ghidra-jms56x/W2AnnotationEnvironmentProbe.java",
+          "blob": "abfcdb242258229d61b97ea3de477b2a501be828"
+        },
+        {
+          "commit": "89c5fb6f2e01e77ae4843e5ecdb3c517fc4d6a15",
+          "path": "tools/ghidra-jms56x/CARRY_REVIEW_AND_API_PROBE.md",
+          "blob": "a989ffb8cbb625b054924ce2484671100bcff3aa"
+        }
+      ],
+      "inputs": [],
+      "command": "orico-run ghidra python3 -B tools/ghidra-jms56x/probe_annotation_environment.py --ghidra \"$GHIDRA_HOME\" --timeout 120; failed API part diagnostic only with retained synthetic log",
+      "tool_versions": {
+        "Ghidra": "12.2",
+        "JDK": "25.0.5.1"
+      },
+      "outcome": "fail",
+      "exit_code": 1,
+      "expected": "Actual synthetic API commit and rollback pass, then negative original identity gate",
+      "actual": "Runner exit1 API probe failed; diagnostic import succeeded, Headless exit0 but script exception rollback did not restore existing comment; wrong-identity second part NOT RUN",
+      "result_sha256": "e9e61f4fbad37132f0eba62f16ee1929557b47905786c9ffb41f3d0ea6f5e09c",
+      "limitations": [
+        "Synthetic 0xDF65 zero bytes only; not production importer qualification; no technical source edits"
+      ],
+      "oracle": "Existing GHIDRA strict API marker and rollback assertions",
+      "engine": "Actual Headless Analyzer and Java probe",
+      "negative_controls": []
+    }
+  ],
+  "limitations": [
+    "Existing owner-provided VM; no additional purchase or ATL startup; host fee not measured",
+    "Source-only remote compute; no private original/physical/release qualification; existing four AUDIT blockers unchanged",
+    "Other chats actual access and reboot persistence NOT RUN; one heavy cooperative lease, no private transfer",
+    "GHIDRA new API rollback failure, technical work remains role-owned; original identity gate not reached",
+    "CI activation separately scoped; no new workflow/manual dispatch"
+  ],
+  "negative_results": [
+    "APT parallel lock, no force-unlock; existing setup verified",
+    "W01/DIAG 19 line-ending-only observed dirty paths each, left untouched",
+    "New GHIDRA actual synthetic rollback failure despite headless exit0; preserve as fail",
+    "Modern uCsim not verified; default Ubuntu SDCC differs from pinned 4.5"
+  ],
+  "consumers": [
+    "LEAD",
+    "EMU",
+    "GHIDRA",
+    "W01",
+    "DIAG",
+    "CLASSIC",
+    "W08"
+  ],
+  "handoff": {
+    "commit": "a3987686d5490010898f46cef8d37b6578ba82e6",
+    "path": "docs/infra/TASK-17-006-PERSISTENT-ENVIRONMENT.md",
+    "blob": "72cbfb1123cac54be57bf425ed7a2df67ee044fc"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}

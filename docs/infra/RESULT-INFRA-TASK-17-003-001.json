@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "record_type": "result",
+  "id": "RESULT-INFRA-TASK-17-003-001",
+  "revision": 1,
+  "task_id": "TASK-17-003",
+  "role": "INFRA",
+  "baseline": "6d2282b1fbbc02ab10bebd965f9c3ea0fd504baac98c542c8fa0d78504f62c3f",
+  "branch": "docs/infra-recovery-20261203",
+  "checkpoint": "c316850e79b414e5751fe0b32cba03924aaac5d3",
+  "source": [
+    {
+      "commit": "c316850e79b414e5751fe0b32cba03924aaac5d3",
+      "path": "docs/infra/TASK-17-003-CI-PLAN.md",
+      "blob": "4b047f82d3483a1c3d9fc91fdb3c6945836ea4bd"
+    }
+  ],
+  "dependency_pins": [
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": "docs/management/PROCESS.md",
+      "blob": "d1a346eab64fc6aa08c3d6a63a15dfc9e22120ab"
+    },
+    {
+      "commit": "264ea87d55708a80ae27e805af9732f2f440b2c8",
+      "path": ".github/workflows/offline.yml",
+      "blob": "52ac39a4ab4ed57633570b77c439443d864630db"
+    },
+    {
+      "commit": "a1f210c429a2e0e5293a9a357fea3be1a623874f",
+      "path": "research/recovery/classic/HANDOFF.md",
+      "blob": "452462b1cf5d45f9a6b193a10948fd9049ec1b56"
+    },
+    {
+      "commit": "f62edd880cbc55e852e3224b82326a917271af55",
+      "path": "release/handoffs/2026-12-03-W08.31-registered-builder.md",
+      "blob": "bcc826b601dae448b2a8aab6ec91ac88727477c6"
+    },
+    {
+      "commit": "f62edd880cbc55e852e3224b82326a917271af55",
+      "path": "patches/ci_safe.py",
+      "blob": "b6f366b00b319f33f7ee92d17b43685cf7a396f4"
+    },
+    {
+      "commit": "f62edd880cbc55e852e3224b82326a917271af55",
+      "path": "patches/native/ci_compile.py",
+      "blob": "0e6dcc4dd6c91a81937b6187523357378cba6268"
+    },
+    {
+      "commit": "502d3201f9bb08a4de5e0432493036f583b38acd",
+      "path": "tools/ghidra-jms56x/qualify_local.py",
+      "blob": "0f25e5ab59d0800175378b5b69d768ccefabf13f"
+    },
+    {
+      "commit": "b0455e395eac9fad212d57fd93871831bb8e0db6",
+      "path": "docs/management/state/LEAD.json",
+      "blob": "a44438aa39d1242e593820ab6b123bd379e8c051"
+    }
+  ],
+  "local_inputs": [],
+  "claims": [],
+  "affected_loci": [],
+  "tests": [
+    {
+      "id": "PR36-pin-readback",
+      "source": [
+        {
+          "commit": "b0455e395eac9fad212d57fd93871831bb8e0db6",
+          "path": "docs/management/state/LEAD.json",
+          "blob": "a44438aa39d1242e593820ab6b123bd379e8c051"
+        }
+      ],
+      "inputs": [],
+      "command": "GitHub fetch_file for each of LEAD.json dependencies and details at exact commit; compare returned blob SHA",
+      "tool_versions": {},
+      "outcome": "pass",
+      "exit_code": null,
+      "expected": "All eight declared blobs match",
+      "actual": "8/8 match; JSON parsed; existing CI run 47101823259 separately inspected",
+      "result_sha256": null,
+      "limitations": [
+        "Read-only connector checks; full schema validation and recovery drill NOT RUN"
+      ],
+      "oracle": "Declared exact Git blob identity",
+      "engine": "GitHub contents API",
+      "negative_controls": [
+        "NOT RUN; no mutation to LEAD-owned state"
+      ]
+    }
+  ],
+  "limitations": [
+    "Proposal only; candidate suites, full schema validation, target and hardware NOT RUN",
+    "No new workflow, manual dispatch, ATL startup, private inputs or paid compute; existing automatic CI may trigger from documentation push",
+    "No technical or release approval"
+  ],
+  "negative_results": [
+    "Existing ordinary CI does not run proposed W08/GHIDRA suites; integration step skipped",
+    "Path hygiene guard is not a content/secret scanner"
+  ],
+  "consumers": [
+    "LEAD",
+    "INT",
+    "AUDIT",
+    "W08",
+    "GHIDRA",
+    "W01"
+  ],
+  "handoff": {
+    "commit": "c316850e79b414e5751fe0b32cba03924aaac5d3",
+    "path": "docs/infra/TASK-17-003-CI-PLAN.md",
+    "blob": "4b047f82d3483a1c3d9fc91fdb3c6945836ea4bd"
+  },
+  "requested_stage": "knowledge",
+  "status": "submitted"
+}
